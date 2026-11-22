@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">La résolution du moniteur a changé. Lancez un nouvel enregistrement.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Une autre application utilise Entrée ou Échap. Cliquez sur Terminé ou Annuler, ou placez le focus sur cette barre pour utiliser ses touches.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Défiler vers le haut</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Mois précédent</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Mois suivant</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Défiler vers le bas</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Défiler vers la gauche</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Défiler vers la droite</sys:String>

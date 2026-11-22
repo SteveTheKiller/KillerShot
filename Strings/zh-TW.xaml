@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">顯示器解析度已變更。請開始新的錄影。</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">其他應用程式正在使用 Enter 或 Esc。請按一下完成或取消，或將焦點移至此工具列以使用這些按鍵。</sys:String>
     <sys:String x:Key="Str_Scroll_Up">向上捲動</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">上個月</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">下個月</sys:String>
     <sys:String x:Key="Str_Scroll_Down">向下捲動</sys:String>
     <sys:String x:Key="Str_Scroll_Left">向左捲動</sys:String>
     <sys:String x:Key="Str_Scroll_Right">向右捲動</sys:String>

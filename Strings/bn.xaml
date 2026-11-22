@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">মনিটরের রেজোলিউশন পরিবর্তিত হয়েছে। নতুন রেকর্ডিং শুরু করুন।</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">অন্য অ্যাপ Enter বা Esc ব্যবহার করছে। সম্পন্ন বা বাতিল ক্লিক করুন, অথবা কী ব্যবহার করতে এই বারে ফোকাস করুন।</sys:String>
     <sys:String x:Key="Str_Scroll_Up">উপরে স্ক্রল করুন</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">আগের মাস</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">পরের মাস</sys:String>
     <sys:String x:Key="Str_Scroll_Down">নিচে স্ক্রল করুন</sys:String>
     <sys:String x:Key="Str_Scroll_Left">বাঁয়ে স্ক্রল করুন</sys:String>
     <sys:String x:Key="Str_Scroll_Right">ডানে স্ক্রল করুন</sys:String>

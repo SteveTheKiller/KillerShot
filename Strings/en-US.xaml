@@ -706,6 +706,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">The monitor resolution changed. Start a new recording.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter or Esc is in use by another app. Click Done or Cancel, or focus this bar to use its keys.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Scroll up</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Previous month</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Next month</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Scroll down</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Scroll left</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Scroll right</sys:String>

@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Độ phân giải màn hình đã thay đổi. Hãy bắt đầu bản ghi mới.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Ứng dụng khác đang dùng Enter hoặc Esc. Nhấp Xong hoặc Hủy, hoặc đặt tiêu điểm vào thanh này để dùng các phím.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Cuộn lên</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Tháng trước</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Tháng sau</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Cuộn xuống</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Cuộn sang trái</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Cuộn sang phải</sys:String>

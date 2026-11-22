@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Rozdzielczość monitora uległa zmianie. Rozpocznij nowe nagranie.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Inna aplikacja używa Enter lub Esc. Kliknij Gotowe lub Anuluj albo ustaw fokus na tym pasku, aby użyć jego klawiszy.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Przewiń w górę</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Poprzedni miesiąc</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Następny miesiąc</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Przewiń w dół</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Przewiń w lewo</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Przewiń w prawo</sys:String>

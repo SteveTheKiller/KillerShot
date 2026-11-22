@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Die Monitorauflösung hat sich geändert. Starten Sie eine neue Aufnahme.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter oder Esc wird von einer anderen App verwendet. Klicken Sie auf Fertig oder Abbrechen, oder fokussieren Sie diese Leiste, um ihre Tasten zu verwenden.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Nach oben scrollen</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Vorheriger Monat</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Nächster Monat</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Nach unten scrollen</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Nach links scrollen</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Nach rechts scrollen</sys:String>

@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">La risoluzione del monitor è cambiata. Avvia una nuova registrazione.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Un'altra app usa Invio o Esc. Fai clic su Fine o Annulla, oppure attiva questa barra per usare i suoi tasti.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Scorri verso l'alto</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Mese precedente</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Mese successivo</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Scorri verso il basso</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Scorri a sinistra</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Scorri a destra</sys:String>

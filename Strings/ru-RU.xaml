@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Разрешение монитора изменилось. Начните новую запись.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter или Esc используется другим приложением. Нажмите Готово или Отмена либо переведите фокус на эту панель для использования клавиш.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Прокрутить вверх</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Предыдущий месяц</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Следующий месяц</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Прокрутить вниз</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Прокрутить влево</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Прокрутить вправо</sys:String>

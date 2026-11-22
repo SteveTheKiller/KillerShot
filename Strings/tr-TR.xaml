@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Monitör çözünürlüğü değişti. Yeni bir kayıt başlatın.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Başka bir uygulama Enter veya Esc kullanıyor. Bitti ya da İptal'e tıklayın veya tuşları kullanmak için bu çubuğa odaklanın.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Yukarı kaydır</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Önceki ay</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Sonraki ay</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Aşağı kaydır</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Sola kaydır</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Sağa kaydır</sys:String>

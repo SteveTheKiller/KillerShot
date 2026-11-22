@@ -703,6 +703,8 @@
     <sys:String x:Key="Str_Video_MonitorChanged">Skjermoppløsningen ble endret. Start et nytt opptak.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">En annen app bruker Enter eller Esc. Klikk Ferdig eller Avbryt, eller fokuser denne linjen for å bruke tastene.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rull opp</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">Forrige måned</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">Neste måned</sys:String>
     <sys:String x:Key="Str_Scroll_Down">Rull ned</sys:String>
     <sys:String x:Key="Str_Scroll_Left">Rull til venstre</sys:String>
     <sys:String x:Key="Str_Scroll_Right">Rull til høyre</sys:String>
