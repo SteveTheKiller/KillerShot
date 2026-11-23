@@ -573,7 +573,7 @@
     <sys:String x:Key="Str_Card_EditReset">기본값으로 초기화</sys:String>
     <sys:String x:Key="Str_Card_EditResetShort">초기화</sys:String>
     <sys:String x:Key="Str_Card_Hidden">숨김</sys:String>
-    <sys:String x:Key="Str_Card_HiddenHint">숨기려면 타일을 여기로 끄세요</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">숨기려면 타일을 여기로 드래그하세요</sys:String>
     <sys:String x:Key="Str_Card_AlwaysShown">항상 표시</sys:String>
     <sys:String x:Key="Str_Card_Moved">{0}, {2}개 중 {1}번째 위치</sys:String>
     <sys:String x:Key="Str_Card_ToLibraryShort">라이브러리로</sys:String>
