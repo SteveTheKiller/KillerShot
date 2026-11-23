@@ -2,10 +2,13 @@
 
 ## [1.2.3] - Unreleased
 
-KillerShot 1.2.3 makes the Trash Polka Yellow accent a real yellow.
+KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
 
 ### Changed
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
+
+### Added
+- Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 
 ## [1.2.2] - 2026-11-21
 
