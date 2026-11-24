@@ -26,6 +26,25 @@ namespace KillerShot.Shell
             SyncPrintScreenKey();
         }
 
+        // ---- What's new (Shell/WhatsNew.cs) ----
+
+        // One overlay at a time: the F1 card and About step aside before the card fades in. The
+        // card's wordmark and grain are in its markup, as on the About card.
+        partial void ShowingWhatsNew()
+        {
+            if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
+            if (AboutOverlay.Visibility == Visibility.Visible) FadeOverlayOut(AboutOverlay);
+        }
+
+        // Self-tests and the demo leave the card alone, and record nothing, so a real start after
+        // an update still shows it. Settings.Set writes at once, so WhatsNewRemembered is not needed.
+        partial void SkipWhatsNew(ref bool skip)
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            skip |= DemoMode.IsDemo
+                || args.Skip(1).Any(a => a.StartsWith("--selftest", StringComparison.OrdinalIgnoreCase));
+        }
+
         // ---- Use KillerShot for the Print Screen key ----
 
         private bool _syncingOptionsPrintScreen;

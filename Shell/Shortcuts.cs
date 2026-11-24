@@ -17,11 +17,14 @@ namespace KillerShot.Shell
 
         private bool AnyOverlayOpen =>
             ShortcutsOverlay.Visibility == Visibility.Visible ||
-            AboutOverlay.Visibility == Visibility.Visible;
+            AboutOverlay.Visibility == Visibility.Visible ||
+            WhatsNewOverlay.Visibility == Visibility.Visible;
 
         private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (Services.CaptureLibrary.VideoBusy) { e.Handled = true; return; }
+            // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
+            if (WhatsNewOwnsKey(e)) return;
             // A shortcut recorder owns every key while it is listening.
             if (_recording != null) { RecorderKey(e); return; }
             // An album switch is replacing the picture: no shortcut may change it meanwhile.

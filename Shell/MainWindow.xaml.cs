@@ -20,7 +20,7 @@ namespace KillerShot.Shell
             InitializeComponent();
             InitChromeExtras();
             new KillerFamily.Accessibility.OverlayFocus(this)
-                .Track(ShortcutsOverlay, AboutOverlay);
+                .Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);
             IsVisibleChanged += FollowOwnerVisibility;
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/kst-icon.ico"),
@@ -40,6 +40,10 @@ namespace KillerShot.Shell
                 FadeInContent();
                 ZoomToFit();
                 Editor.Focus();
+                // Once after an update, the new version's changelog (Shell/WhatsNew.cs). Loaded runs
+                // when the editor first shows, so a start in the tray waits for the editor to open.
+                Dispatcher.BeginInvoke(new Action(ShowWhatsNewAfterUpdate),
+                    System.Windows.Threading.DispatcherPriority.Background);
                 _about.CheckOnStartup();
             };
 

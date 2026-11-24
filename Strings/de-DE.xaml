@@ -807,4 +807,13 @@
     <sys:String x:Key="Str_FD_FolderFailed">Der Ordner konnte nicht erstellt werden:</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Umschalt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">Neu in {0}</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">Verstanden</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">Sicherheit</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">Behoben</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">Geändert</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">Hinzugefügt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">Entfernt</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">Veraltet</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Änderungen nach Updates anzeigen</sys:String>
 </ResourceDictionary>
