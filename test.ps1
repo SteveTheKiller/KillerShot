@@ -1,0 +1,63 @@
+#Requires -Version 7
+# test.ps1 - the release readiness tests, run before release.ps1.
+# Needs PowerShell 7: the command line checks start the app with ProcessStartInfo.ArgumentList.
+#
+#   .\test.ps1
+#
+# KillerShot has no test project. This builds the app and the CLI, then runs the checks that open
+# no window and capture nothing: the XAML rules, the style probes and the window-free command line.
+# The --selftest checks capture the real monitors, so they run on SN01 or SN02, never here.
+
+Set-Location -Path $PSScriptRoot
+
+function Fail([string]$Message) {
+    Write-Host ""
+    Write-Host "RED: $Message" -ForegroundColor Red
+    exit 1
+}
+
+function Step([string]$Message) {
+    Write-Host ""
+    Write-Host "==> $Message" -ForegroundColor Cyan
+}
+
+function Check([string]$Name, [scriptblock]$Body) {
+    $global:LASTEXITCODE = 0
+    try { & $Body }
+    catch { Fail "$Name failed - fix it before releasing: $($_.Exception.Message)" }
+    if ($LASTEXITCODE -ne 0) { Fail "$Name failed with exit code $LASTEXITCODE - fix it before releasing" }
+}
+
+$app = Join-Path $PSScriptRoot 'bin\Release\net10.0-windows\KillerShot.exe'
+$appDll = Join-Path $PSScriptRoot 'bin\Release\net10.0-windows\KillerShot.dll'
+$work = Join-Path ([IO.Path]::GetTempPath()) ('KillerShot-test-' + [guid]::NewGuid().ToString('N'))
+
+Step "Building KillerShot and the CLI (Release)"
+dotnet build (Join-Path $PSScriptRoot 'KillerShot.csproj') -c Release --nologo -v quiet
+if ($LASTEXITCODE -ne 0) { Fail 'Release build failed - fix it before releasing' }
+dotnet build (Join-Path $PSScriptRoot 'KillerShot.Cli\KillerShot.Cli.csproj') -c Release --nologo -v quiet
+if ($LASTEXITCODE -ne 0) { Fail 'Release CLI build failed - fix it before releasing' }
+
+try {
+    Step "Checking the XAML rules and the QR copy"
+    Check 'Button shadows' { & (Join-Path $PSScriptRoot 'Tests\Test-ButtonShadows.ps1') }
+    Check 'Dialog caption close' { & (Join-Path $PSScriptRoot 'Tests\Test-DialogCaptionClose.ps1') }
+    Check 'Keyboard focus rings' { & (Join-Path $PSScriptRoot 'Tests\Test-KeyboardFocusRingStyles.ps1') }
+    Check 'QR copy' { & (Join-Path $PSScriptRoot 'Tests\Test-QrCopy.ps1') }
+
+    Step "Running the style probes"
+    Check 'Culture writes' { & (Join-Path $PSScriptRoot 'Tests\CultureWrites\Test-CultureWrites.ps1') -WorkDirectory (Join-Path $work 'culture') -AppDll $appDll }
+    Check 'Dock spacing' { & (Join-Path $PSScriptRoot 'Tests\DockSpacing\Test-DockSpacing.ps1') -WorkDirectory (Join-Path $work 'dock') }
+    Check 'Outline button caption' { & (Join-Path $PSScriptRoot 'Tests\OutlineButtonCaption\Test-OutlineButtonCaption.ps1') -WorkDirectory (Join-Path $work 'outline') -AppDll $appDll }
+
+    Step "Checking the window-free command line"
+    Check 'Command entry' { & (Join-Path $PSScriptRoot 'Tests\Test-CommandEntry.ps1') -AppPath $app }
+    Check 'CLI outputs' { & (Join-Path $PSScriptRoot 'Tests\Test-CliOutputs.ps1') -AppPath $app }
+    Check 'CLI rect overflow' { & (Join-Path $PSScriptRoot 'Tests\Test-CliRectOverflow.ps1') -App $app }
+} finally {
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+Write-Host ""
+Write-Host "GREEN: release.ps1 is clear to run." -ForegroundColor Green
+exit 0
