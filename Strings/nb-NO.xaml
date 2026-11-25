@@ -462,7 +462,6 @@
     <sys:String x:Key="Str_Lib_Unlock">Lås opp</sys:String>
     <sys:String x:Key="Str_Lib_Password">Passord</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Skriv passordet på nytt</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">Passordet må ha minst {0} tegn.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">De to passordene er ikke like.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Flere karuseller</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Enkel karusell</sys:String>

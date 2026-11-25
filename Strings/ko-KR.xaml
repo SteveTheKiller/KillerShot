@@ -463,7 +463,6 @@
     <sys:String x:Key="Str_Lib_Unlock">잠금 해제</sys:String>
     <sys:String x:Key="Str_Lib_Password">암호</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">암호를 다시 입력하세요</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">암호는 {0}자 이상이어야 합니다.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">두 암호가 일치하지 않습니다.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">여러 캐러셀</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">단일 캐러셀</sys:String>

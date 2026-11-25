@@ -462,7 +462,6 @@
     <sys:String x:Key="Str_Lib_Unlock">Odemknout</sys:String>
     <sys:String x:Key="Str_Lib_Password">Heslo</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Zadejte heslo znovu</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">Heslo musí mít alespoň {0} znaků.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Hesla se neshodují.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Více karuselů</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Jeden karusel</sys:String>

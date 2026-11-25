@@ -210,12 +210,6 @@ internal static partial class SelfTestLibrary
             string unlockDir = Path.Combine(dir, "unlock-error");
             CaptureLibrary.UseFolder(unlockDir);
             if (!CaptureLibrary.OpenAuto()) throw new InvalidOperationException("Unlock fixture did not open.");
-            bool shortRefused = false;
-            try { CaptureLibrary.SetPassword(new string('x', CaptureLibrary.MinimumPasswordLength - 1)); }
-            catch (ArgumentException) { shortRefused = true; }
-            log.AppendLine($"short_password_refused={shortRefused}");
-            if (!shortRefused || CaptureLibrary.HasPassword || CaptureLibrary.MinimumPasswordLength < 8)
-                throw new InvalidOperationException("A password shorter than the minimum was accepted.");
             CaptureLibrary.SetPassword("test pass");
             CaptureLibrary.Close();
             string cs = new SqliteConnectionStringBuilder { DataSource = CaptureLibrary.FilePath, Password = "test pass" }.ConnectionString;

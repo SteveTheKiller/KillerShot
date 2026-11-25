@@ -462,7 +462,6 @@
     <sys:String x:Key="Str_Lib_Unlock">Құлыпты ашу</sys:String>
     <sys:String x:Key="Str_Lib_Password">Құпиясөз</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Құпиясөзді қайта енгізіңіз</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">Құпиясөзде кемінде {0} таңба болуы керек.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Екі құпиясөз сәйкес емес.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Бірнеше карусель</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Бір карусель</sys:String>

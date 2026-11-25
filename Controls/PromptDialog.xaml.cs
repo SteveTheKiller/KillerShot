@@ -71,16 +71,6 @@ namespace KillerShot.Controls
                 PwBox.Focus();
                 return;
             }
-            if (_kind == PromptKind.NewPassword && PwBox.Password.Length < Services.CaptureLibrary.MinimumPasswordLength)
-            {
-                ErrorText.Text = string.Format(System.Globalization.CultureInfo.CurrentCulture,
-                    (string)FindResource("Str_Lib_PasswordTooShort"), Services.CaptureLibrary.MinimumPasswordLength);
-                ErrorText.Visibility = Visibility.Visible;
-                PwBox.Clear();
-                PwConfirmBox.Clear();
-                PwBox.Focus();
-                return;
-            }
             DialogResult = true;
         }
 

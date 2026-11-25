@@ -462,7 +462,6 @@
     <sys:String x:Key="Str_Lib_Unlock">Feloldás</sys:String>
     <sys:String x:Key="Str_Lib_Password">Jelszó</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Írja be újra a jelszót</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">A jelszónak legalább {0} karakterből kell állnia.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">A két jelszó nem egyezik.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Több körhinta</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Egyetlen körhinta</sys:String>

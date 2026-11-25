@@ -466,7 +466,6 @@
     <sys:String x:Key="Str_Lib_Unlock">Unlock</sys:String>
     <sys:String x:Key="Str_Lib_Password">Password</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Type the password again</sys:String>
-    <sys:String x:Key="Str_Lib_PasswordTooShort">A password needs at least {0} characters.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">The two passwords are not the same.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Multiple carousels</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Single carousel</sys:String>
