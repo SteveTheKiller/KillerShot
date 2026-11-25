@@ -33,6 +33,7 @@ internal static class SelfTestVideoOutput
             else if (scenario == "save") await SaveAsync(folder, evidence);
             else if (scenario == "open") await OpenAsync(folder, evidence);
             else if (scenario == "cleanup-warning") await CleanupWarningAsync(evidence);
+            else if (scenario == "library-stage") await LibraryStageAsync(folder, evidence);
             else throw new ArgumentException("Unknown video output scenario.");
             File.WriteAllLines(Path.Combine(folder, "video-output-report.txt"), new[] { "PASS: " + scenario }.Concat(evidence));
             code = 0;
@@ -191,6 +192,56 @@ internal static class SelfTestVideoOutput
             CaptureLibrary.Changed -= Changed;
             await controller.StopAsync(true);
         }
+    }
+
+    /// <summary>A recording bound for the encrypted library never touches the recording folder:
+    /// it is staged in the private app data folder and imported from there. When the library cannot
+    /// take it, it lands in the recording folder as before and the private stage is emptied.</summary>
+    private static async Task LibraryStageAsync(string folder, List<string> evidence)
+    {
+        VideoSettings.Countdown = VideoSettings.CopyFile = VideoSettings.Notify = false;
+        VideoSettings.Format = "gif";
+        string videos = Path.Combine(folder, "videos");
+        string stage = Path.Combine(folder, "private-stage");
+        Directory.CreateDirectory(videos);
+        VideoSettings.OutputFolder = videos;
+        VideoController.LibraryStagingRoot = stage;
+        RecordingStorage.Choice = RecordingStorage.Library;
+        using var tray = new TrayHost();
+        bool Any(string root) => Directory.Exists(root) && Directory.EnumerateFileSystemEntries(root, "*", SearchOption.AllDirectories).Any();
+
+        async Task<(bool During, List<string> Warnings)> RecordAsync()
+        {
+            var warnings = new List<string>();
+            var frames = new TestFrames();
+            var controller = new VideoController(tray, sinkFactory: path => new PaddedGifSink(path, large: false),
+                grabberFactory: () => frames, showWarning: (_, message) => warnings.Add(message));
+            controller.AskStorage = _ => throw new InvalidOperationException("The saved storage choice was asked again.");
+            try
+            {
+                await controller.StartAsync(new Native.Win32.RECT(100, 100, 164, 164));
+                await frames.Ready.Task.WaitAsync(TimeSpan.FromSeconds(5));
+                bool during = Any(videos);
+                await controller.StopAsync(false).WaitAsync(TimeSpan.FromSeconds(30));
+                return (during, warnings);
+            }
+            finally { await controller.StopAsync(true); }
+        }
+
+        var (during, warnings) = await RecordAsync();
+        int clips = CaptureLibrary.Items().Count(item => item.Mode == VideoCaptures.Mode);
+        evidence.Add($"library: folder_during={during}; folder_after={Any(videos)}; stage_after={Any(stage)}; clips={clips}; warnings={warnings.Count}");
+        if (during || Any(videos)) throw new InvalidOperationException("A recording bound for the library was written to the recording folder.");
+        if (clips != 1 || Any(stage) || warnings.Count != 0)
+            throw new InvalidOperationException("The privately staged recording was not imported and removed: " + string.Join("; ", warnings));
+
+        CaptureLibrary.Close();
+        (during, warnings) = await RecordAsync();
+        string[] kept = Directory.GetFiles(videos);
+        evidence.Add($"locked: folder_during={during}; kept={kept.Length}; stage_after={Any(stage)}; warnings={warnings.Count}");
+        if (during) throw new InvalidOperationException("A recording bound for the library was staged in the recording folder.");
+        if (kept.Length != 1 || Directory.GetDirectories(videos).Length != 0 || Any(stage) || warnings.Count != 1)
+            throw new InvalidOperationException("A recording the locked library could not take was not kept in the recording folder: " + string.Join("; ", warnings));
     }
 
     private sealed class TestFrames : Capture.IFrameGrabber
