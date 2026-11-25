@@ -32,7 +32,15 @@ internal static class ImageOutput
         {
             try
             {
-                Clipboard.SetDataObject(ClipboardData(png, bmp, filePath, KeepCopiesOutOfHistory), true);
+                var data = new DataObject();
+                data.SetData("PNG", new MemoryStream(png), false);
+                data.SetImage(bmp);
+                if (filePath != null)
+                {
+                    data.SetText(filePath);
+                    data.SetFileDropList(new System.Collections.Specialized.StringCollection { filePath });
+                }
+                Clipboard.SetDataObject(data, true);
                 return true;
             }
             catch (Exception ex) when (ex is COMException or ExternalException)
@@ -42,30 +50,6 @@ internal static class ImageOutput
             }
         }
         return false;
-    }
-
-    /// <summary>While the album is password protected, copies stay out of Windows clipboard
-    /// history and the cloud clipboard, so a protected capture is not kept after it is pasted.</summary>
-    internal static bool KeepCopiesOutOfHistory => CaptureLibrary.HasPassword;
-
-    /// <summary>The clipboard item TryCopy places. keepOutOfHistory adds the formats Windows reads
-    /// to leave an item out of clipboard history and cloud sync.</summary>
-    internal static DataObject ClipboardData(byte[] png, BitmapSource bmp, string? filePath, bool keepOutOfHistory)
-    {
-        var data = new DataObject();
-        data.SetData("PNG", new MemoryStream(png), false);
-        data.SetImage(bmp);
-        if (filePath != null)
-        {
-            data.SetText(filePath);
-            data.SetFileDropList(new System.Collections.Specialized.StringCollection { filePath });
-        }
-        if (keepOutOfHistory)
-        {
-            data.SetData("CanIncludeInClipboardHistory", new MemoryStream(new byte[4]), false);
-            data.SetData("CanUploadToCloudClipboard", new MemoryStream(new byte[4]), false);
-        }
-        return data;
     }
 
     public static void SavePng(BitmapSource bmp, string path) => Save(bmp, path);
