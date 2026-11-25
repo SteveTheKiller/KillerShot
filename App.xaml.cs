@@ -266,7 +266,6 @@ public partial class App : Application
         Capture = new CaptureController(Tray) { HideEditor = HideEditorForCapture };
         Capture.Captured += OnCaptured;
         Capture.ReviewRequested += OnReviewRequested;
-        VideoController.ReclaimPrivateStages();
         Video = new VideoController(Tray);
         Tray.RecordRequested += () => Video.Toggle();
         Tray.OpenEditorRequested += ShowEditor;

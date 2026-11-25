@@ -26,7 +26,7 @@ internal sealed class VideoController
     private RecordingChrome? _chrome;
     private DispatcherTimer? _tick;
     private string? _path, _stagingFolder, _outputFolder, _outputName;
-    private bool _starting, _stopping, _stopRequested, _discard, _toLibrary;
+    private bool _starting, _stopping, _stopRequested, _discard;
     private TaskCompletionSource? _countdownSkip;
     private TaskCompletionSource _idle = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _stopSucceeded = true;
@@ -110,10 +110,7 @@ internal sealed class VideoController
 
             _outputFolder = outputFolder;
             _outputName = name;
-            // A recording bound for the encrypted library is staged in the private app data folder,
-            // so its plain video never reaches a recording folder a sync client may upload.
-            _toLibrary = RecordingStorage.Choice == RecordingStorage.Library;
-            _stagingFolder = Path.Combine(_toLibrary ? LibraryStagingRoot : outputFolder, $".KillerShot-staging-{Guid.NewGuid():N}");
+            _stagingFolder = Path.Combine(outputFolder, $".KillerShot-staging-{Guid.NewGuid():N}");
             Directory.CreateDirectory(_stagingFolder);
             try { File.SetAttributes(_stagingFolder, File.GetAttributes(_stagingFolder) | FileAttributes.Hidden); }
             catch { }
@@ -205,36 +202,24 @@ internal sealed class VideoController
         try { _chrome?.SetSaving(); } catch { }
         bool retainFinalizedStage = false;
         string? saved = null;
-        PrivateStage? privateStage = null;
         Exception? captureWarning = null;
         try
         {
             try { await recorder.StopAsync(); }
             catch (Exception ex) when (recorder.IsFinalized) { captureWarning = ex; }
             if (_discard) return;
-            if (_toLibrary && !_exiting)
+            string published;
+            try { published = OutputFiles.PublishUnique(_path!, _outputFolder!, _outputName!); }
+            catch (Exception ex)
             {
-                // Imported straight from the private stage once the recorder is idle.
-                privateStage = new PrivateStage(_path!, _stagingFolder!, _outputFolder!, _outputName!);
                 retainFinalizedStage = true;
                 LastVideoPath = _path;
-                _stopSucceeded = true;
+                ReportPublicationFailure(_path!, ex);
+                return;
             }
-            else
-            {
-                string published;
-                try { published = PublishToFolder(_path!, _outputFolder!, _outputName!); }
-                catch (Exception ex)
-                {
-                    retainFinalizedStage = true;
-                    LastVideoPath = _path;
-                    ReportPublicationFailure(_path!, ex);
-                    return;
-                }
-                LastVideoPath = published;
-                _stopSucceeded = true;
-                saved = published;
-            }
+            LastVideoPath = published;
+            _stopSucceeded = true;
+            saved = published;
         }
         catch (Exception ex)
         {
@@ -252,62 +237,6 @@ internal sealed class VideoController
         // After the recorder is idle again, so the first-recording question never sits on top of
         // a recording that is still being torn down.
         if (saved != null) await PlaceAsync(saved, captureWarning);
-        else if (privateStage != null) await PlaceAsync(privateStage.Path, captureWarning, privateStage);
-    }
-
-    /// <summary>A finished recording bound for the library, still in its private stage.</summary>
-    private sealed record PrivateStage(string Path, string Folder, string OutputFolder, string Name);
-
-    /// <summary>Marks a private stage that holds a recording the user was told is kept there, so
-    /// the startup sweep leaves it.</summary>
-    private const string KeepMarker = "kept.txt";
-
-    /// <summary>Where recordings bound for the encrypted library are staged: the app's local data
-    /// folder, which is never synced, instead of the recording folder. Settable by self-tests.</summary>
-    internal static string LibraryStagingRoot { get; set; } =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot", "RecordingStaging");
-
-    /// <summary>Removes stages a crashed or killed KillerShot left behind. A stage whose file is
-    /// still open, by a recording in progress, is kept.</summary>
-    internal static void ReclaimPrivateStages()
-    {
-        try
-        {
-            if (!Directory.Exists(LibraryStagingRoot)) return;
-            foreach (string folder in Directory.EnumerateDirectories(LibraryStagingRoot, ".KillerShot-staging-*"))
-            {
-                try
-                {
-                    if ((File.GetAttributes(folder) & FileAttributes.ReparsePoint) != 0 || File.Exists(Path.Combine(folder, KeepMarker))) continue;
-                    foreach (string file in Directory.GetFiles(folder))
-                    {
-                        using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
-                        File.Delete(file);
-                    }
-                    Directory.Delete(folder, false);
-                }
-                catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-            }
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-    }
-
-    /// <summary>Publishes a finished recording into the recording folder without replacing a
-    /// file. A stage on another volume is copied in under a temporary name first.</summary>
-    private static string PublishToFolder(string staged, string folder, string fileName)
-    {
-        if (string.Equals(Path.GetPathRoot(Path.GetFullPath(staged)), Path.GetPathRoot(Path.GetFullPath(folder)), StringComparison.OrdinalIgnoreCase))
-            return OutputFiles.PublishUnique(staged, folder, fileName);
-        Directory.CreateDirectory(folder);
-        string temp = Path.Combine(folder, $".KillerShot-{Guid.NewGuid():N}.tmp");
-        try
-        {
-            File.Copy(staged, temp);
-            string published = OutputFiles.PublishUnique(temp, folder, fileName);
-            TryDelete(staged);
-            return published;
-        }
-        finally { TryDelete(temp); }
     }
 
     /// <summary>Test seam: answers the first-recording question instead of showing it.</summary>
@@ -318,12 +247,9 @@ internal sealed class VideoController
 
     /// <summary>Puts a finished recording where the user wants recordings: asks once, then
     /// leaves it in the folder or moves it into the encrypted library, and says where it went.</summary>
-    /// <remarks>A recording in a private stage was already bound for the library. It is imported
-    /// from the stage, and only when the library cannot take it is it published to the recording
-    /// folder, so a protected recording never sits there as plain video.</remarks>
-    private async Task PlaceAsync(string published, Exception? captureWarning, PrivateStage? stage = null)
+    private async Task PlaceAsync(string published, Exception? captureWarning)
     {
-        string? choice = stage != null ? RecordingStorage.Library : RecordingStorage.Choice;
+        string? choice = RecordingStorage.Choice;
         bool open = false;
         if (choice == null && !_exiting)
         {
@@ -332,7 +258,6 @@ internal sealed class VideoController
         }
         RecordingStorageResult? stored = null;
         string? kept = null;
-        string folder = stage?.OutputFolder ?? Path.GetDirectoryName(published)!;
         if (choice == RecordingStorage.Library && !_exiting)
         {
             try
@@ -340,24 +265,9 @@ internal sealed class VideoController
                 stored = await RecordingStorage.MoveToLibraryAsync(published, File.GetLastWriteTime(published));
                 kept = stored.Warning(published);
             }
-            catch (VideoTooLargeException) { kept = string.Format(Loc("Str_Rec_TooLarge"), Controls.RecordingStorageDialog.ShortFolder(folder)); }
-            catch (RecordingNotRetainedException) { kept = string.Format(Loc("Str_Rec_NotRetained"), Controls.RecordingStorageDialog.ShortFolder(folder)); }
-            catch (Exception ex) { kept = string.Format(Loc("Str_Rec_KeptInFolder"), Controls.RecordingStorageDialog.ShortFolder(folder), ex.Message); }
-        }
-        if (stage != null)
-        {
-            if (stored == null)
-            {
-                try { published = PublishToFolder(stage.Path, stage.OutputFolder, stage.Name); }
-                catch (Exception ex)
-                {
-                    try { File.WriteAllText(Path.Combine(stage.Folder, KeepMarker), ""); } catch { }
-                    ReportPublicationFailure(stage.Path, ex);
-                    return;
-                }
-                LastVideoPath = published;
-            }
-            try { if (!File.Exists(stage.Path)) Directory.Delete(stage.Folder); } catch { }
+            catch (VideoTooLargeException) { kept = string.Format(Loc("Str_Rec_TooLarge"), Controls.RecordingStorageDialog.ShortFolder(Path.GetDirectoryName(published)!)); }
+            catch (RecordingNotRetainedException) { kept = string.Format(Loc("Str_Rec_NotRetained"), Controls.RecordingStorageDialog.ShortFolder(Path.GetDirectoryName(published)!)); }
+            catch (Exception ex) { kept = string.Format(Loc("Str_Rec_KeptInFolder"), Controls.RecordingStorageDialog.ShortFolder(Path.GetDirectoryName(published)!), ex.Message); }
         }
         if (stored == null && VideoSettings.CopyFile) await CopyFileToClipboardAsync(published, _showWarning);
         if (kept != null)
