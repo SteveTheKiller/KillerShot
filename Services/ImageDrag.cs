@@ -45,12 +45,8 @@ internal static class ImageDrag
         try
         {
             if (!Directory.Exists(ExportRoot) || IsLink(ExportRoot)) return;
-            // A session whose owner lock is on disk but no longer held belongs to a KillerShot that
-            // exited or crashed, so its decrypted exports go at once. Holding every file before
-            // deleting still keeps a session another program is reading. Only a session with no
-            // lock file at all waits out the age cutoff.
             foreach (string session in Directory.EnumerateDirectories(ExportRoot))
-                DeleteSession(session, File.Exists(Path.Combine(session, ".session.lock")) ? DateTime.MaxValue : DateTime.UtcNow.AddHours(-24));
+                DeleteSession(session, DateTime.UtcNow.AddHours(-24));
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
