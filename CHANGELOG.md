@@ -9,6 +9,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - While the album has a password, copied captures stay out of Windows clipboard history and the cloud clipboard.
 - A new library or album password needs at least 8 characters. An album that already has a shorter password still unlocks with it.
 - Decrypted drag and hand-off copies left behind by a KillerShot that crashed or was closed are deleted at the next start, instead of after 24 hours.
+- Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. Elevated installs and updates also refuse a signature whose revocation check couldn't reach the certificate authority, instead of accepting it from cache.
 
 ### Fixed
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.

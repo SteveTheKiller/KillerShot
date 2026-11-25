@@ -473,9 +473,9 @@ internal static class SelfTestNovemberInstall
         catch (System.Security.SecurityException) { rejected = true; }
         if (!rejected) throw new InvalidOperationException("A development copy accepted an unpinned certificate.");
         ReleaseIdentity.VerifySigner((false, ""), (true, "Open Source Developer Stephen Riley"), false,
-            "E478E4940DFD3547DAF2199494B399214FB3E0FD");
+            "E478E4940DFD3547DAF2199494B399214FB3E0FD", ReleaseIdentity.PublisherPublicKeys[0]);
         ReleaseIdentity.VerifySigner((true, "Open Source Developer Stephen Riley"),
-            (true, "Open Source Developer Stephen Riley"), true, new string('B', 40));
+            (true, "Open Source Developer Stephen Riley"), true, new string('B', 40), ReleaseIdentity.PublisherPublicKeys[0]);
     }
 
     private static void RevocationPolicy()
@@ -495,8 +495,16 @@ internal static class SelfTestNovemberInstall
         }
         int offlineCalls = 0;
         if (!CodeSignature.VerifyTrust((revocation, flags) => ++offlineCalls == 1 ? 0x80092013u
-            : revocation == 0 && flags == 0x1010 ? 0u : 1u) || offlineCalls != 2)
+            : revocation == 0 && flags == 0x1010 ? 0u : 1u, allowOfflineRetry: true) || offlineCalls != 2)
             throw new InvalidOperationException("Offline revocation did not require successful integrity and chain verification.");
+        // An elevated install or update never retries an offline revocation check.
+        int elevatedCalls = 0;
+        if (CodeSignature.VerifyTrust((_, _) => ++elevatedCalls == 1 ? 0x80092013u : 0u, allowOfflineRetry: false) || elevatedCalls != 1)
+            throw new InvalidOperationException("An elevated check accepted a revocation check that could not finish.");
+        // Windows' offline-OK policy returns 0 with an unknown revocation status on the chain.
+        if (CodeSignature.EffectiveStatus(0, 0x40) != 0x80092013u || CodeSignature.EffectiveStatus(0, 0x01000000) != 0x80092013u
+            || CodeSignature.EffectiveStatus(0, 0) != 0 || CodeSignature.EffectiveStatus(0x800B010C, 0x40) != 0x800B010C)
+            throw new InvalidOperationException("An unchecked revocation status passed as checked.");
     }
 
     private static void DeferredRemovalIncludesLeftovers(string folder)

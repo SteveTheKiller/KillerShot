@@ -106,8 +106,9 @@ namespace KillerShot.Services
                 using (var original = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     originalHash = Hex(hash.ComputeHash(original));
-                    var identity = CodeSignature.GetSignerInfo(target);
-                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName))
+                    var identity = CodeSignature.GetVerifiedSigner(target);
+                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName)
+                        || !ReleaseIdentity.IsPublisherKey(identity.key))
                         throw new SecurityException("The installed recovery image publisher is invalid.");
                     originalSigner = identity.thumb;
                 }

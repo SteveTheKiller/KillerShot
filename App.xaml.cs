@@ -198,6 +198,7 @@ public partial class App : Application
         if (SelfTestCursorOverride.TryRun(e.Args)) return;
         if (SelfTestDragCleanup.TryRun(e.Args)) return;
         if (SelfTestClipboardHistory.TryRun(e.Args)) return;
+        if (SelfTestElevatedKit.TryRun(e.Args)) return;
         if (SelfTestWorkspaceAreas.TryRun(e.Args)) return;
         if (SelfTestFileDialog.TryRun(e.Args)) return;
         if (SelfTestReviewFixes.TryRun(e.Args)) return;
