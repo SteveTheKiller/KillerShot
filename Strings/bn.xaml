@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">আনলক করুন</sys:String>
     <sys:String x:Key="Str_Lib_Password">পাসওয়ার্ড</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">পাসওয়ার্ডটি আবার লিখুন</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">পাসওয়ার্ডে কমপক্ষে {0}টি অক্ষর থাকতে হবে।</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">দুটি পাসওয়ার্ড এক নয়।</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">একাধিক ক্যারোসেল</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">একক ক্যারোসেল</sys:String>

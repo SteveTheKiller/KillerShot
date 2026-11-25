@@ -457,6 +457,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Odkleni</sys:String>
     <sys:String x:Key="Str_Lib_Password">Geslo</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Znova vnesi geslo</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Geslo mora imeti vsaj {0} znakov.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Gesli se ne ujemata.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Več vrtiljakov</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">En vrtiljak</sys:String>

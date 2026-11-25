@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Розблокувати</sys:String>
     <sys:String x:Key="Str_Lib_Password">Пароль</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Введіть пароль ще раз</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Пароль має містити щонайменше {0} символів.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Паролі не збігаються.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Кілька каруселей</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Одна карусель</sys:String>

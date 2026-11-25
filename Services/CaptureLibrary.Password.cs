@@ -29,6 +29,10 @@ internal static partial class CaptureLibrary
         }
     }
 
+    /// <summary>The shortest password a library or album can be given. PBKDF2 slows guessing, but
+    /// not enough to protect a one to four character password from an offline attacker.</summary>
+    public const int MinimumPasswordLength = 8;
+
     public static void SetPassword(string? newPassword)
         => SetPassword(newPassword, File.Replace);
 
@@ -42,6 +46,10 @@ internal static partial class CaptureLibrary
         ArgumentNullException.ThrowIfNull(replaceFile);
         ArgumentNullException.ThrowIfNull(deleteRestorationCopy);
         if (string.IsNullOrEmpty(newPassword)) newPassword = null;
+        // Only a new password is held to the minimum; an album already keyed by a shorter one
+        // still opens with it.
+        if (newPassword != null && newPassword.Length < MinimumPasswordLength)
+            throw new ArgumentException(string.Format(System.Globalization.CultureInfo.CurrentCulture, Loc("Str_Lib_PasswordTooShort"), MinimumPasswordLength), nameof(newPassword));
         RequireVideoIdle();
         lock (_gate)
         {

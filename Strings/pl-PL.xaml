@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Odblokuj</sys:String>
     <sys:String x:Key="Str_Lib_Password">Hasło</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Wpisz hasło ponownie</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Hasło musi mieć co najmniej {0} znaków.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Hasła nie są takie same.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Wiele karuzel</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Pojedyncza karuzela</sys:String>

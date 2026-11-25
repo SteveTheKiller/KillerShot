@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">ロック解除</sys:String>
     <sys:String x:Key="Str_Lib_Password">パスワード</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">パスワードをもう一度入力</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">パスワードは {0} 文字以上にしてください。</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">2 つのパスワードが一致しません。</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">複数のカルーセル</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">単一のカルーセル</sys:String>

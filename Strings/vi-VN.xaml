@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Mở khóa</sys:String>
     <sys:String x:Key="Str_Lib_Password">Mật khẩu</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Nhập lại mật khẩu</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Mật khẩu cần có ít nhất {0} ký tự.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Hai mật khẩu không giống nhau.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Nhiều băng chuyền</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Một băng chuyền</sys:String>

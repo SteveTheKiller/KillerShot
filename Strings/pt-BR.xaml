@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Desbloquear</sys:String>
     <sys:String x:Key="Str_Lib_Password">Senha</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Digite a senha novamente</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">A senha precisa ter pelo menos {0} caracteres.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">As duas senhas não são iguais.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Vários carrosséis</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Carrossel único</sys:String>

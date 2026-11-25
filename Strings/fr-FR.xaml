@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Déverrouiller</sys:String>
     <sys:String x:Key="Str_Lib_Password">Mot de passe</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Saisissez à nouveau le mot de passe</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Le mot de passe doit comporter au moins {0} caractères.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Les deux mots de passe sont différents.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Plusieurs carrousels</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Carrousel unique</sys:String>

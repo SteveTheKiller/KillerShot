@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Entsperren</sys:String>
     <sys:String x:Key="Str_Lib_Password">Kennwort</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Kennwort erneut eingeben</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">Ein Kennwort braucht mindestens {0} Zeichen.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Die beiden Kennwörter stimmen nicht überein.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Mehrere Karussells</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Einzelnes Karussell</sys:String>

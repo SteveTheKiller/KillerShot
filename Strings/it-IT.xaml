@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">Sblocca</sys:String>
     <sys:String x:Key="Str_Lib_Password">Password</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">Digita di nuovo la password</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">La password deve avere almeno {0} caratteri.</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">Le due password non coincidono.</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">Più caroselli</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">Carosello singolo</sys:String>

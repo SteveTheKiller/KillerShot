@@ -462,6 +462,7 @@
     <sys:String x:Key="Str_Lib_Unlock">解除鎖定</sys:String>
     <sys:String x:Key="Str_Lib_Password">密碼</sys:String>
     <sys:String x:Key="Str_Lib_ConfirmPassword">再次輸入密碼</sys:String>
+    <sys:String x:Key="Str_Lib_PasswordTooShort">密碼至少需要 {0} 個字元。</sys:String>
     <sys:String x:Key="Str_Lib_PasswordsDiffer">兩次輸入的密碼不一致。</sys:String>
     <sys:String x:Key="Str_Lib_ViewShelves">多個輪播</sys:String>
     <sys:String x:Key="Str_Lib_ViewFlow">單個輪播</sys:String>
