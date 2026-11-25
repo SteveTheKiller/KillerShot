@@ -420,6 +420,10 @@ internal static class SelfTestNovemberInstall
         using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire("KillerShot", folder);
         var start = TrustedUpdate.Publication(staged, target, "9.0.0", originalHash,
             int.MaxValue, 1, int.MaxValue, 1, new string('A', 40));
+        // The real helper runs elevated with TEMP in the Windows folder; this unelevated fixture
+        // can't compile its guard there, so it gets a temp folder of its own.
+        string temp = Directory.CreateDirectory(Path.Combine(folder, "publication-temp")).FullName;
+        start.Environment["TEMP"] = start.Environment["TMP"] = temp;
         using var helper = Process.Start(start) ?? throw new IOException("Publication fixture did not launch.");
         if (!helper.WaitForExit(20000)) { helper.Kill(); throw new TimeoutException("Publication fixture did not finish."); }
         string report = File.ReadAllText(staged + ".recovery.txt");

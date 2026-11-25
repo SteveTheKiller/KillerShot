@@ -31,6 +31,45 @@ internal static class SelfTestElevatedKit
                 (true, ReleaseIdentity.PublisherCommonName), true, new string('B', 40), ReleaseIdentity.PublisherPublicKeys[0]);
             report.Add($"key_pinned={pinned}; unpinned_key_refused={unpinnedRefused}");
             if (!pinned || !unpinnedRefused) throw new InvalidOperationException("The publisher key pin is missing.");
+
+            // KSH-SEC-01: startup hooks are off in the runtime, and an injection variable stops an elevated mode.
+            bool hooksOff = AppContext.TryGetSwitch("System.StartupHookProvider.IsSupported", out bool supported) && !supported;
+            string[] injected = ElevatedStart.InjectedVariables(new System.Collections.Hashtable
+            {
+                ["DOTNET_STARTUP_HOOKS"] = @"C:\evil.dll", ["COR_PROFILER_PATH"] = "x", ["DOTNET_ROOT_X64"] = "y", ["PATH"] = "z",
+            });
+            bool refused = false;
+            Environment.SetEnvironmentVariable("DOTNET_STARTUP_HOOKS", @"C:\evil.dll");
+            try { ElevatedStart.RefuseInjectedEnvironment(); }
+            catch (SecurityException) { refused = true; }
+            finally { Environment.SetEnvironmentVariable("DOTNET_STARTUP_HOOKS", null); }
+            // The elevated switches enter through ElevatedStart before doing anything. The variable is a
+            // profiler switch set to 0, which the runtime ignores, so only the refusal can stop the child.
+            bool wired = App.EntersElevatedMode("/remove-machine-conflict", elevated: false)
+                && App.EntersElevatedMode("/install-printscreen-helper", elevated: false)
+                && App.EntersElevatedMode("/remove-printscreen-helper", elevated: false)
+                && App.EntersElevatedMode("/silent", elevated: true) && !App.EntersElevatedMode("/silent", elevated: false)
+                && App.EntersElevatedMode("/uninstall", elevated: true) && App.EntersElevatedMode("/uninstall-silent", elevated: true)
+                && !App.EntersElevatedMode("/uninstall", elevated: false) && !App.EntersElevatedMode("--selftest-x", elevated: true);
+            // Only the injected run is started: a clean elevated run of this switch would really remove
+            // an all-users install. The refusal names the variable, which no other failure does.
+            var start = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!, "/remove-machine-conflict")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true };
+            start.Environment["COR_ENABLE_PROFILING"] = "0";
+            int injectedExit;
+            string error;
+            using (var child = System.Diagnostics.Process.Start(start)!)
+            {
+                error = child.StandardError.ReadToEnd();
+                if (!child.WaitForExit(60000)) child.Kill();
+                injectedExit = child.HasExited ? child.ExitCode : -1;
+            }
+            bool childRefused = injectedExit == KillerFamily.Deployment.InstallerExitCodes.SecurityRejected
+                && error.Contains("COR_ENABLE_PROFILING", StringComparison.Ordinal);
+            report.Add($"startup_hooks_off={hooksOff}; injected={string.Join(",", injected.OrderBy(v => v))}; refused={refused}; "
+                + $"switches_guarded={wired}; child_exit_injected={injectedExit}; child_refusal_named={childRefused}");
+            if (!hooksOff || injected.Length != 3 || !refused || !wired || !childRefused)
+                throw new InvalidOperationException("Elevated modes accept runtime injection.");
             code = 0;
         }
         catch (Exception ex) { report.Add("FAIL " + ex.GetType().Name + ": " + ex.Message); }

@@ -6,6 +6,10 @@ using System.Windows;
 using KillerShot.Services;
 using Microsoft.Win32;
 
+// Every DllImport in KillerShot names a Windows DLL, so none is looked for beside the exe, where a
+// planted copy would load. SQLCipher's native library is loaded by full path (SqlCipherBootstrap).
+[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
+
 namespace KillerShot
 {
     public partial class App
@@ -38,6 +42,18 @@ namespace KillerShot
         {
             exitCode = 0;
             string first = args[0];
+            if (EntersElevatedMode(first, KillerFamily.Deployment.InstallerExitCodes.IsElevated()))
+            {
+                // Before anything is read or installed as administrator: no runtime injection
+                // variables, and native DLLs without a full path load only from System32.
+                try { ElevatedStart.Enter(); }
+                catch (Exception error)
+                {
+                    Console.Error.WriteLine(error.Message);
+                    exitCode = KillerFamily.Deployment.InstallerExitCodes.FromException(error);
+                    return true;
+                }
+            }
             if (string.Equals(first, "/silent", StringComparison.OrdinalIgnoreCase))
             {
                 exitCode = DoSilentInstall(args.Skip(1).Contains("/desktop", StringComparer.OrdinalIgnoreCase));
@@ -68,6 +84,17 @@ namespace KillerShot
                 return true;
             }
             return false;
+        }
+
+        /// <summary>Whether <paramref name="first"/> starts a mode that runs as administrator: the
+        /// switches that only work elevated, and a silent install or an uninstall when elevated.</summary>
+        internal static bool EntersElevatedMode(string first, bool elevated)
+        {
+            static bool Is(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+            if (Is(first, "/remove-machine-conflict") || Is(first, "/install-printscreen-helper")
+                || Is(first, "/remove-printscreen-helper"))
+                return true;
+            return elevated && (Is(first, "/silent") || Is(first, "/uninstall") || Is(first, "/uninstall-silent"));
         }
 
         /// <summary>
@@ -135,6 +162,7 @@ namespace KillerShot
             if (!File.Exists(PrintScreenHelper.InstalledPath) || File.Exists(MachineInstallExe)) return;
             if (!CodeSignature.GetSignerInfo().valid)
                 throw new System.Security.SecurityException("The uninstall helper has no valid signature.");
+            ElevatedStart.RefuseInjectedEnvironment();
             using var child = Process.Start(new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName,
                 "/remove-printscreen-helper")
             {
@@ -176,6 +204,7 @@ namespace KillerShot
         {
             try
             {
+                ElevatedStart.RefuseInjectedEnvironment();
                 var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, "/install-printscreen-helper")
                 {
                     UseShellExecute = true,
@@ -256,6 +285,7 @@ namespace KillerShot
             {
                 try
                 {
+                    ElevatedStart.RefuseInjectedEnvironment();
                     using var p = Process.Start(new ProcessStartInfo(current, "/remove-machine-conflict")
                     { UseShellExecute = true, Verb = "runas" });
                     p?.WaitForExit();
@@ -336,6 +366,7 @@ namespace KillerShot
         {
             try
             {
+                ElevatedStart.RefuseInjectedEnvironment();
                 var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, wantDesktop ? "/silent /desktop" : "/silent")
                 {
                     UseShellExecute = true,
@@ -591,13 +622,17 @@ namespace KillerShot
         {
             return UninstallWorkflow.RequestElevation(machine,
                 KillerFamily.Deployment.InstallerExitCodes.IsElevated,
-                () => Process.Start(new ProcessStartInfo(
-                    Process.GetCurrentProcess().MainModule!.FileName,
-                    (silent ? "/uninstall-silent " : "/uninstall ") + operationId)
+                () =>
                 {
-                    UseShellExecute = true,
-                    Verb = "runas",
-                }), ex =>
+                    ElevatedStart.RefuseInjectedEnvironment();
+                    return Process.Start(new ProcessStartInfo(
+                        Process.GetCurrentProcess().MainModule!.FileName,
+                        (silent ? "/uninstall-silent " : "/uninstall ") + operationId)
+                    {
+                        UseShellExecute = true,
+                        Verb = "runas",
+                    });
+                }, ex =>
                 {
                     string message = "Uninstall could not request administrator access:\n" + ex.Message;
                     if (silent) Console.Error.WriteLine(message);
