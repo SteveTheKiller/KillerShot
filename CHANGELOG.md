@@ -4,6 +4,9 @@
 
 KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
 
+### Security
+- Decrypted drag and hand-off copies left behind by a KillerShot that crashed or was closed are deleted at the next start, instead of after 24 hours.
+
 ### Fixed
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
