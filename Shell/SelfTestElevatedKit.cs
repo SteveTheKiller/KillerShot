@@ -70,6 +70,30 @@ internal static class SelfTestElevatedKit
                 + $"switches_guarded={wired}; child_exit_injected={injectedExit}; child_refusal_named={childRefused}");
             if (!hooksOff || injected.Length != 3 || !refused || !wired || !childRefused)
                 throw new InvalidOperationException("Elevated modes accept runtime injection.");
+
+            // KSH-SEC-02: the silent install copies the mapped running image, never the path it started from.
+            string target = Path.Combine(folder, "installed", "KillerShot.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            ExecutableDeployment.InstallRunningImage(target, requireSignature: false);
+            bool same;
+            using (var image = ExecutableDeployment.OpenRunningImage())
+            using (var copy = File.OpenRead(target))
+                same = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(image))
+                    == Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(copy));
+            // The silent install's own copy step: the staged copy is the held image, and a signed
+            // install of this unsigned build is refused and leaves nothing behind.
+            string staged = Path.Combine(folder, "silent", ".copy.verify");
+            Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
+            bool stagedSame = App.StageRunningImage(staged, requireSignature: false);
+            using (var image = ExecutableDeployment.OpenRunningImage())
+            using (var copy = File.OpenRead(staged))
+                stagedSame &= Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(image))
+                    == Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(copy));
+            File.Delete(staged);
+            bool unsignedRefused = CodeSignature.GetSignerInfo().valid
+                || (!App.StageRunningImage(staged, requireSignature: true) && !File.Exists(staged));
+            report.Add($"running_image_installed={same}; silent_copy_is_running_image={stagedSame}; unsigned_image_refused={unsignedRefused}");
+            if (!same || !stagedSame || !unsignedRefused) throw new InvalidOperationException("The installed copy is not the verified running image.");
             code = 0;
         }
         catch (Exception ex) { report.Add("FAIL " + ex.GetType().Name + ": " + ex.Message); }

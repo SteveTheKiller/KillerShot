@@ -418,12 +418,28 @@ namespace KillerShot
         // Silent install - winget / choco / RMM and the Microsoft Store
         // ============================================================
 
+        /// <summary>Writes the running image, read through a held handle, to <paramref name="copy"/>
+        /// and checks the copy. False, with the copy removed, when <paramref name="requireSignature"/>
+        /// is set and the copy isn't validly signed by the publisher on a pinned key. Throws
+        /// <see cref="InvalidDataException"/> when the copy doesn't hash to the held image.</summary>
+        internal static bool StageRunningImage(string copy, bool requireSignature)
+        {
+            using (var image = ExecutableDeployment.OpenRunningImage())
+                ExecutableDeployment.Install(image, copy, new ExecutableDeployment.FileOperations());
+            if (!requireSignature) return true;
+            var signer = CodeSignature.GetVerifiedSigner(copy);
+            if (signer.valid && CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
+                && ReleaseIdentity.IsPublisherKey(signer.key))
+                return true;
+            try { File.Delete(copy); } catch { }
+            return false;
+        }
+
         private static int DoSilentInstall(bool wantDesktop = false)
         {
             string? verified = null;
             try
             {
-                string src = Process.GetCurrentProcess().MainModule!.FileName;
                 var (valid, _, _) = CodeSignature.GetSignerInfo();
                 if (!valid)
                 {
@@ -445,14 +461,15 @@ namespace KillerShot
                 RegistryKey hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
 
                 Directory.CreateDirectory(installDir);
-                // The signature is checked again on a private copy inside the install folder, and that
-                // copy is what gets published, so replacing the downloaded file after the first check
-                // (it may sit in a folder other programs can write) cannot slip an unsigned one in.
+                // The private copy inside the install folder is made from the image this process
+                // mapped, held against writers, and that copy is what gets published, so a file
+                // swapped in at the downloaded path (it may sit in a folder other programs can write)
+                // is never read. The copy must hash to the held image and be signed by the publisher
+                // on a pinned key, so another signed program can't land under KillerShot's name.
                 verified = Path.Combine(installDir, "." + Guid.NewGuid().ToString("N") + ".verify");
-                File.Copy(src, verified);
-                if (!CodeSignature.GetSignerInfo(verified).valid)
+                if (!StageRunningImage(verified, requireSignature: true))
                 {
-                    Console.Error.WriteLine("Silent install refused: the copied EXE has no valid Authenticode signature.");
+                    Console.Error.WriteLine("Silent install refused: the copied EXE is not signed by the publisher.");
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 }
                 if (File.Exists(installExe))
