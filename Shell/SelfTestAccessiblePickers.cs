@@ -73,7 +73,8 @@ internal static class SelfTestAccessiblePickers
                 dialog.UpdateLayout();
                 var boxes = Descendants<TextBox>(dialog).ToArray();
                 var names = boxes.Select(b => UIElementAutomationPeer.CreatePeerForElement(b).GetName()).ToArray();
-                var expected = new[] { "Str_Color_Red", "Str_Color_Green", "Str_Color_Blue", "Str_Color_Hex" }.Select(LocaleManager.Loc).ToArray();
+                // Hex leads the row, as in KillerPDF's layout, so it is first in reading and tab order.
+                var expected = new[] { "Str_Color_Hex", "Str_Color_Red", "Str_Color_Green", "Str_Color_Blue" }.Select(LocaleManager.Loc).ToArray();
                 if (!names.SequenceEqual(expected) || names.Distinct().Count() != 4 || names.Any(string.IsNullOrWhiteSpace))
                     throw new InvalidOperationException($"{locale}: color fields are named [{string.Join(", ", names)}].");
                 if (UIElementAutomationPeer.CreatePeerForElement(boxes[0]).GetPattern(PatternInterface.Value) is not IValueProvider value)
