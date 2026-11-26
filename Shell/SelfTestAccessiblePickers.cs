@@ -77,7 +77,8 @@ internal static class SelfTestAccessiblePickers
                 var expected = new[] { "Str_Color_Hex", "Str_Color_Red", "Str_Color_Green", "Str_Color_Blue" }.Select(LocaleManager.Loc).ToArray();
                 if (!names.SequenceEqual(expected) || names.Distinct().Count() != 4 || names.Any(string.IsNullOrWhiteSpace))
                     throw new InvalidOperationException($"{locale}: color fields are named [{string.Join(", ", names)}].");
-                if (UIElementAutomationPeer.CreatePeerForElement(boxes[0]).GetPattern(PatternInterface.Value) is not IValueProvider value)
+                var red = boxes[Array.IndexOf(names, LocaleManager.Loc("Str_Color_Red"))];
+                if (UIElementAutomationPeer.CreatePeerForElement(red).GetPattern(PatternInterface.Value) is not IValueProvider value)
                     throw new InvalidOperationException("The Red field cannot be edited through automation.");
                 value.SetValue("200");
                 dialog.Close();
