@@ -31,6 +31,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
+- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 
 ## [1.2.2] - 2026-11-21
 
