@@ -587,6 +587,8 @@
     <sys:String x:Key="Str_Dock_Menu">Vị trí của dải</sys:String>
     <sys:String x:Key="Str_Dock_Resize">Đổi cỡ dải bộ sưu tập</sys:String>
     <sys:String x:Key="Str_KS_DockStrip">Chuyển thanh bên (trái, phải) hoặc băng chuyền (lên, xuống) sang phía đó, hoặc ẩn khi ở đúng phía của nó</sys:String>
+    <sys:String x:Key="Str_KS_MoveWindow">Di chuyển cửa sổ</sys:String>
+    <sys:String x:Key="Str_KS_ResizeWindow">Đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất</sys:String>
     <sys:String x:Key="Str_KS_DeleteCapture">Xóa ảnh chụp đang chọn; tệp trong thư mục được chuyển vào Thùng rác</sys:String>
     <sys:String x:Key="Str_TT_QrReading">Đọc mã QR</sys:String>
     <sys:String x:Key="Str_QrWarn_PlainHttp">Liên kết HTTP không được mã hóa.</sys:String>

@@ -61,6 +61,9 @@ namespace KillerShot.Shell
             new("Alt+M",    "Str_Toolbar_Hide",  KsCat.View, false, "M"),
             new("Alt+Shift+G", "Str_Theme_FilmGrain", KsCat.View, false),
             new("Alt+Shift+Arrows", "Str_KS_DockStrip", KsCat.View, false),
+            // Controls/AltDrag.cs: every window, mouse gestures, so no keycap to light.
+            new("Alt+drag", "Str_KS_MoveWindow", KsCat.View, false),
+            new("Alt+right-drag", "Str_KS_ResizeWindow", KsCat.View, false),
             new("F5",       "Str_Lib_ViewShelves",  KsCat.View, false, "F5"),
             new("F7",       "Str_Lib_ViewGrid",     KsCat.View, false, "F7"),
             new("F8",       "Str_Lib_ViewTimeline", KsCat.View, false, "F8"),

@@ -587,6 +587,8 @@
     <sys:String x:Key="Str_Dock_Menu">收藏集列位置</sys:String>
     <sys:String x:Key="Str_Dock_Resize">調整收藏集列大小</sys:String>
     <sys:String x:Key="Str_KS_DockStrip">將側邊欄 (左、右) 或輪播 (上、下) 移到該側，在原側則隱藏</sys:String>
+    <sys:String x:Key="Str_KS_MoveWindow">移動視窗</sys:String>
+    <sys:String x:Key="Str_KS_ResizeWindow">從最近的邊緣或角落調整視窗大小</sys:String>
     <sys:String x:Key="Str_KS_DeleteCapture">刪除所選擷取；資料夾中的檔案會移至資源回收筒</sys:String>
     <sys:String x:Key="Str_TT_QrReading">讀取 QR 碼</sys:String>
     <sys:String x:Key="Str_QrWarn_PlainHttp">未加密的 HTTP 連結。</sys:String>

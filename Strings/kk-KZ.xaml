@@ -587,6 +587,8 @@
     <sys:String x:Key="Str_Dock_Menu">Жолақ орны</sys:String>
     <sys:String x:Key="Str_Dock_Resize">Жинақ жолағының өлшемін өзгерту</sys:String>
     <sys:String x:Key="Str_KS_DockStrip">Бүйірлік тақтаны (сол, оң) немесе каруселді (жоғары, төмен) сол жаққа жылжыту не өз жағында жасыру</sys:String>
+    <sys:String x:Key="Str_KS_MoveWindow">Терезені жылжыту</sys:String>
+    <sys:String x:Key="Str_KS_ResizeWindow">Терезе өлшемін ең жақын жиектен не бұрыштан өзгерту</sys:String>
     <sys:String x:Key="Str_KS_DeleteCapture">Таңдалған түсірілімді жою; қалтадағы файл қоқыс жәшігіне жіберіледі</sys:String>
     <sys:String x:Key="Str_TT_QrReading">QR кодтарын оқу</sys:String>
     <sys:String x:Key="Str_QrWarn_PlainHttp">Шифрланбаған HTTP сілтемесі.</sys:String>

@@ -588,6 +588,8 @@
     <sys:String x:Key="Str_Files_SelectedCount">{0} objekt markerade</sys:String>
     <sys:String x:Key="Str_Dock_Resize">Ändra storlek på samlingsremsan</sys:String>
     <sys:String x:Key="Str_KS_DockStrip">Flytta sidofältet (Vänster, Höger) eller karusellen (Upp, Ned) till den sidan, eller dölj det på sin egen sida</sys:String>
+    <sys:String x:Key="Str_KS_MoveWindow">Flytta fönstret</sys:String>
+    <sys:String x:Key="Str_KS_ResizeWindow">Ändra storlek på fönstret från närmaste kant eller hörn</sys:String>
     <sys:String x:Key="Str_KS_DeleteCapture">Ta bort den markerade skärmbilden; en fil från en mapp hamnar i Papperskorgen</sys:String>
     <sys:String x:Key="Str_TT_QrReading">Läsning av QR-koder</sys:String>
     <sys:String x:Key="Str_QrWarn_PlainHttp">Okrypterad HTTP-länk.</sys:String>

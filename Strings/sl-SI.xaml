@@ -582,6 +582,8 @@
     <sys:String x:Key="Str_Dock_Menu">Položaj traku</sys:String>
     <sys:String x:Key="Str_Dock_Resize">Spremeni velikost traku zbirk</sys:String>
     <sys:String x:Key="Str_KS_DockStrip">Premakni stransko vrstico (levo, desno) ali vrtiljak (gor, dol) na to stran ali ga skrij na njegovi strani</sys:String>
+    <sys:String x:Key="Str_KS_MoveWindow">Premakni okno</sys:String>
+    <sys:String x:Key="Str_KS_ResizeWindow">Spremeni velikost okna od najbližjega roba ali kota</sys:String>
     <sys:String x:Key="Str_KS_DeleteCapture">Izbriši izbrani posnetek; datoteka iz mape gre v Koš</sys:String>
     <sys:String x:Key="Str_TT_QrReading">Branje kod QR</sys:String>
     <sys:String x:Key="Str_QrWarn_PlainHttp">Nešifrirana povezava HTTP.</sys:String>

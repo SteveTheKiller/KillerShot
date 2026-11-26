@@ -3493,3 +3493,26 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  "mcp_tool_15_title": "이미지 편집",
  "mcp_tool_15_body": "사진을 다듬고, 회전하고, 뒤집고, 크기를 바꾸거나 테두리를 추가하여 새 PNG나 JPEG로 저장하며, 원본은 절대 바꾸지 않습니다."
 });
+// Alt+drag moves and Alt+right-drag resizes any KillerShot window (help.html, View shortcuts).
+Object.assign(I18N["en"] || (I18N["en"] = {}), {"hk_altmove":"Move the window","hk_altresize":"Resize the window from the nearest edge or corner"});
+if (I18N["ru"]) Object.assign(I18N["ru"], {"hk_altmove":"Переместить окно","hk_altresize":"Изменить размер окна от ближайшего края или угла"});
+if (I18N["it"]) Object.assign(I18N["it"], {"hk_altmove":"Sposta la finestra","hk_altresize":"Ridimensiona la finestra dal bordo o dall'angolo più vicino"});
+if (I18N["hu"]) Object.assign(I18N["hu"], {"hk_altmove":"Az ablak áthelyezése","hk_altresize":"Az ablak átméretezése a legközelebbi széltől vagy saroktól"});
+if (I18N["pl"]) Object.assign(I18N["pl"], {"hk_altmove":"Przenieś okno","hk_altresize":"Zmień rozmiar okna od najbliższej krawędzi lub narożnika"});
+if (I18N["cs"]) Object.assign(I18N["cs"], {"hk_altmove":"Přesunout okno","hk_altresize":"Změnit velikost okna od nejbližšího okraje nebo rohu"});
+if (I18N["es"]) Object.assign(I18N["es"], {"hk_altmove":"Mover la ventana","hk_altresize":"Cambiar el tamaño de la ventana desde el borde o la esquina más cercanos"});
+if (I18N["de"]) Object.assign(I18N["de"], {"hk_altmove":"Fenster verschieben","hk_altresize":"Fenstergröße vom nächsten Rand oder der nächsten Ecke aus ändern"});
+if (I18N["fr"]) Object.assign(I18N["fr"], {"hk_altmove":"Déplacer la fenêtre","hk_altresize":"Redimensionner la fenêtre depuis le bord ou le coin le plus proche"});
+if (I18N["tr"]) Object.assign(I18N["tr"], {"hk_altmove":"Pencereyi taşı","hk_altresize":"Pencereyi en yakın kenardan veya köşeden yeniden boyutlandır"});
+if (I18N["zh"]) Object.assign(I18N["zh"], {"hk_altmove":"移動視窗","hk_altresize":"從最近的邊緣或角落調整視窗大小"});
+if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {"hk_altmove":"移动窗口","hk_altresize":"从最近的边缘或角落调整窗口大小"});
+if (I18N["bn"]) Object.assign(I18N["bn"], {"hk_altmove":"উইন্ডো সরান","hk_altresize":"নিকটতম কিনারা বা কোণ থেকে উইন্ডোর আকার বদলান"});
+if (I18N["ja"]) Object.assign(I18N["ja"], {"hk_altmove":"ウィンドウを移動","hk_altresize":"最も近い端または角からウィンドウのサイズを変更"});
+if (I18N["kk"]) Object.assign(I18N["kk"], {"hk_altmove":"Терезені жылжыту","hk_altresize":"Терезе өлшемін ең жақын жиектен не бұрыштан өзгерту"});
+if (I18N["vi"]) Object.assign(I18N["vi"], {"hk_altmove":"Di chuyển cửa sổ","hk_altresize":"Đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất"});
+if (I18N["uk"]) Object.assign(I18N["uk"], {"hk_altmove":"Перемістити вікно","hk_altresize":"Змінити розмір вікна від найближчого краю або кута"});
+if (I18N["nb"]) Object.assign(I18N["nb"], {"hk_altmove":"Flytt vinduet","hk_altresize":"Endre størrelsen på vinduet fra nærmeste kant eller hjørne"});
+if (I18N["pt"]) Object.assign(I18N["pt"], {"hk_altmove":"Mover a janela","hk_altresize":"Redimensionar a janela pela borda ou pelo canto mais próximo"});
+if (I18N["sl"]) Object.assign(I18N["sl"], {"hk_altmove":"Premakni okno","hk_altresize":"Spremeni velikost okna od najbližjega roba ali kota"});
+if (I18N["sv"]) Object.assign(I18N["sv"], {"hk_altmove":"Flytta fönstret","hk_altresize":"Ändra storlek på fönstret från närmaste kant eller hörn"});
+if (I18N["ko"]) Object.assign(I18N["ko"], {"hk_altmove":"창 이동","hk_altresize":"가장 가까운 가장자리나 모서리에서 창 크기 조정"});
