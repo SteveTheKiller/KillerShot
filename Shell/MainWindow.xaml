@@ -139,7 +139,8 @@
                 <TextBlock x:Name="TitleFileLabel" Visibility="Collapsed" IsHitTestVisible="False"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
-                           TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="16,0,12,0"
+                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="16,0,12,0"
                            MaxWidth="420" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
 
@@ -156,7 +157,8 @@
                 <TextBlock x:Name="PlainTitleFileLabel" Visibility="Collapsed" IsHitTestVisible="False"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
-                           TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="16,0,12,0"
+                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="16,0,12,0"
                            MaxWidth="420" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
 
@@ -172,7 +174,8 @@
                            RenderTransform="{x:Static Transform.Identity}"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}"
-                           TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="12,0,12,0"
+                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,12,0"
                            MaxWidth="240" TextTrimming="CharacterEllipsis" Cursor="Hand"
                            MouseLeftButtonUp="TitleLibraryLabel_Click"/>
                 <Button x:Name="LibrarySettingsButton" Click="LibrarySettingsButton_Click"

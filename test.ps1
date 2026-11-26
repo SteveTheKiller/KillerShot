@@ -42,6 +42,7 @@ try {
     Step "Checking the XAML rules and the QR copy"
     Check 'Button shadows' { & (Join-Path $PSScriptRoot 'Tests\Test-ButtonShadows.ps1') }
     Check 'Dialog caption close' { & (Join-Path $PSScriptRoot 'Tests\Test-DialogCaptionClose.ps1') }
+    Check 'Title bar text' { & (Join-Path $PSScriptRoot 'Tests\Test-TitleBarText.ps1') }
     Check 'Keyboard focus rings' { & (Join-Path $PSScriptRoot 'Tests\Test-KeyboardFocusRingStyles.ps1') }
     Check 'QR copy' { & (Join-Path $PSScriptRoot 'Tests\Test-QrCopy.ps1') }
 
