@@ -28,6 +28,8 @@ namespace KillerShot.Shell
                 HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(SystemMenuHook);
                 Services.ThemeManager.ThemeChanged += ApplyWindowFrameTheme;
                 ApplyWindowFrameTheme();
+                Services.ThemeManager.ThemeChanged += SyncCaptionHeight;
+                SyncCaptionHeight();
             };
             // A shortcut recorder suspends every global shortcut while it listens, so leaving the
             // window ends the recording instead of leaving Print Screen dead until the user returns.
@@ -35,11 +37,22 @@ namespace KillerShot.Shell
             Closed += (_, _) =>
             {
                 Services.ThemeManager.ThemeChanged -= ApplyWindowFrameTheme;
+                Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
                 StopRecording(apply: null);
                 DetachDocument();
                 _strip?.Dispose();
                 _navigationStrip?.Dispose();
             };
+        }
+
+        // WindowChrome's drag band is a plain number measured from the top of the window, and a
+        // DynamicResource never reaches it (WindowChrome is not in the visual tree). It follows
+        // TitleBarHeight here, or a band taller than the bar swallows clicks on the toolbar below.
+        private void SyncCaptionHeight()
+        {
+            var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
+            if (chrome != null && TryFindResource("TitleBarHeight") is double bar && bar > 0)
+                chrome.CaptionHeight = bar;
         }
 
         // Swallow the two messages that raise Windows' stock white system menu and show the

@@ -4,7 +4,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- About and Keyboard Shortcuts: the modern close button and header, not the Win98 caption. -->
-    <Thickness x:Key="AboutBodyMargin">8,10,8,18</Thickness>
+    <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
+    <Thickness x:Key="AboutBodyMargin">4,10,4,18</Thickness>
     <Thickness x:Key="AboutCaptionCloseMargin">0</Thickness>
     <Visibility x:Key="AboutCaptionVisibility">Collapsed</Visibility>
     <Visibility x:Key="AboutModernCloseVisibility">Visible</Visibility>
@@ -22,13 +23,13 @@
     <!-- The 98SE sunken well on password fields; none elsewhere. -->
     <Thickness x:Key="CheckSunkenDarkThickness">0</Thickness>
     <Thickness x:Key="CheckSunkenLightThickness">0</Thickness>
-    <!-- The editor's content pane and title row: the pane keeps its 8px gutter on the right,
-         and the logo sits 4px off the top-left corner as in KillerPDF. -->
-    <Thickness x:Key="ContentPaneMargin">0,0,8,0</Thickness>
-    <Thickness x:Key="TitleLogoMargin">4,4,0,0</Thickness>
+    <!-- The editor's content pane keeps the family's 4px gutter on the right (8 until KillerPDF
+         1.9.7). The logo takes the family TitleLogoMargin, as KillerPDF's does, so the title text
+         lines up with "Killer". The title row is the family's 29px bar. -->
+    <Thickness x:Key="ContentPaneMargin">0,0,4,0</Thickness>
     <Thickness x:Key="ContentPaneBaseBorderThickness">0</Thickness>
     <Thickness x:Key="ContentPaneOutlineThickness">1</Thickness>
-    <GridLength x:Key="TitleBarGridLength">32</GridLength>
+    <GridLength x:Key="TitleBarGridLength">29</GridLength>
     <!-- The album's slider track, the toolbar width bar and the selected tile's shadow. -->
     <CornerRadius x:Key="LibrarySliderTrackCornerRadius">1</CornerRadius>
     <sys:Double x:Key="ToolbarWidthBarRadius">1</sys:Double>

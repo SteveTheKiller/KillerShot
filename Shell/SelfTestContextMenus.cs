@@ -287,7 +287,7 @@ internal static class SelfTestContextMenus
             card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             card.Arrange(new Rect(card.DesiredSize));
             card.UpdateLayout();
-            double titleBar = window.TryFindResource("TitleBarHeight") is double t ? t : 32;
+            double titleBar = window.TryFindResource("TitleBarHeight") is double t ? t : 29;
             double visible = card.DesiredSize.Height - card.Margin.Top - card.Margin.Bottom;
             var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap((int)Math.Ceiling(card.ActualWidth + card.Margin.Left + card.Margin.Right),
                 (int)Math.Ceiling(card.ActualHeight + card.Margin.Top + card.Margin.Bottom), 96, 96, System.Windows.Media.PixelFormats.Pbgra32);

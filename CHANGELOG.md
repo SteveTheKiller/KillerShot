@@ -17,9 +17,11 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - The arrow on a card tile is as bright as its label.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
-- The file and library names in the title bar draw with ClearType like KillerPDF's file name.
+- The file and library names in the title bar draw with ClearType like KillerPDF's file name, on the baseline of "Killer" in the wordmark.
 
 ### Changed
+- The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The editor pane, the About and settings cards and the What's new notes sit 4px in from the edge instead of 8.
+- Confirm dialogs have 16px around their text and buttons instead of 24.
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
 - Dialog buttons, card toggles and segment buttons carry less padding at their sides.
 

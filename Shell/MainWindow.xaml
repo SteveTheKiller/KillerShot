@@ -17,7 +17,7 @@
         PreviewKeyDown="Window_PreviewKeyDown" PreviewKeyUp="Window_PreviewKeyUp">
 
     <shell:WindowChrome.WindowChrome>
-        <shell:WindowChrome CaptionHeight="32" ResizeBorderThickness="8" CornerRadius="0"
+        <shell:WindowChrome CaptionHeight="29" ResizeBorderThickness="8" CornerRadius="0"
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
@@ -113,9 +113,14 @@
 
             <!-- Wordmark: "Killer" in the text color, "Shot" 1.3x in the accent.
                  Blurred dark copy underneath is the soft drop shadow. -->
-            <StackPanel x:Name="LogoBar" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"
-                        Margin="{DynamicResource TitleLogoMargin}" Background="Transparent"
-                        Visibility="{DynamicResource WordmarkVisibility}"
+            <!-- The logo and the file name are side by side, each centered in the whole bar, as KillerPDF lays
+                 them out in their own columns. Inside the logo row the name would take the logo's top margin
+                 too and sit below "Killer". -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"
+                        Visibility="{DynamicResource WordmarkVisibility}">
+            <StackPanel x:Name="LogoBar" Orientation="Horizontal" VerticalAlignment="Center"
+                        Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
+                        Background="Transparent"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel"
                         MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
@@ -135,12 +140,13 @@
                                Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shot" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="Black"/></TextBlock>
                     <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shot" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                 </Grid>
+            </StackPanel>
                 <!-- The open file's name, after the wordmark as KillerPDF shows it. -->
                 <TextBlock x:Name="TitleFileLabel" Visibility="Collapsed" IsHitTestVisible="False"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
                            TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="16,0,12,0"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="{DynamicResource FileNameMargin}"
                            MaxWidth="420" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
 
@@ -158,7 +164,7 @@
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
                            TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="16,0,12,0"
+                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="{DynamicResource FileNameMargin}"
                            MaxWidth="420" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
 
@@ -168,10 +174,9 @@
                 <Button x:Name="ToolbarOverflowButton" Style="{StaticResource ChromeButton}" Content="&#xE712;"
                         Visibility="Collapsed" ToolTip="{DynamicResource Str_CustomizeToolbar_More}"
                         Click="TitleToolbarOverflow_Click"/>
-                <!-- The database name shares Notes and Calendar's filename face and size,
-                     with no downward shift, aligned to the library icon. -->
+                <!-- The library name draws exactly like the file name, on the "Killer" baseline. -->
                 <TextBlock x:Name="TitleLibraryLabel"
-                           RenderTransform="{x:Static Transform.Identity}"
+                           RenderTransform="{DynamicResource FileNameTransform}"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
                            FontSize="{DynamicResource FileNameFontSize}"
                            TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
@@ -1418,8 +1423,9 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- The notes pane: 8px in from the card, lifted with the About info panel's shadow. -->
-                        <Grid Grid.Row="2" Margin="8,0,8,8">
+                        <!-- The notes pane: 4px in from the card (the family gutter, 8 until KillerPDF 1.9.7),
+                             lifted with the About info panel's shadow. -->
+                        <Grid Grid.Row="2" Margin="4,0,4,4">
                             <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
                                 <Border.Effect>
                                     <DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270" Opacity="{DynamicResource FlyoutShadowOpacity}"/>

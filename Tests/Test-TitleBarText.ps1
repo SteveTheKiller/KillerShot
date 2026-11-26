@@ -14,6 +14,7 @@ $expected = [ordered]@{
     'TextOptions.TextFormattingMode' = 'Ideal'
     'TextOptions.TextRenderingMode' = 'ClearType'
     'RenderOptions.ClearTypeHint' = 'Enabled'
+    'RenderTransform' = '{DynamicResource FileNameTransform}'
 }
 $labels = 'TitleFileLabel', 'PlainTitleFileLabel', 'TitleLibraryLabel'
 foreach ($name in $labels) {
@@ -29,6 +30,46 @@ foreach ($name in $labels) {
             ($element.Attributes() | Where-Object { $_.Name.LocalName -eq 'Bevel.Enabled' })
         if ($hasEffect) { $failures.Add("$name sits under an Effect, which draws it grayscale") }
     }
+}
+# KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift, file name margin
+# 16,3 and a 1px drop, with the name centered in the whole bar beside the logo, not inside the logo row.
+# Nothing else may set those keys; KillerShot's own -1 shift and 4,4 logo were drift. The title row, the
+# drag band and the pane gutter follow the same bar, or the row stays 32 and the toolbar drops.
+$logo = $xaml.Descendants() | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq 'LogoBar' }
+if (-not $logo -or $logo.Attribute('RenderTransform').Value -ne '{DynamicResource TitleLogoTransform}') { $failures.Add('LogoBar RenderTransform is not TitleLogoTransform') }
+$defaults = [System.Xml.Linq.XDocument]::Load((Join-Path $Root 'Themes\App\Defaults.xaml'))
+foreach ($pair in @(@('TitleBarGridLength', '29'), @('ContentPaneMargin', '0,0,4,0'), @('AboutBodyMargin', '4,10,4,18'))) {
+    $entry = $defaults.Root.Elements() | Where-Object { $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq $pair[0] }
+    if (-not $entry -or $entry.Value -ne $pair[1]) { $failures.Add("Defaults.xaml $($pair[0]) is not $($pair[1])") }
+}
+if (-not (Get-Content -Raw -LiteralPath (Join-Path $Root 'Shell\Chrome.Extras.cs')).Contains('chrome.CaptionHeight = bar;')) { $failures.Add('the drag band does not follow TitleBarHeight') }
+foreach ($theme in Get-ChildItem -LiteralPath (Join-Path $Root 'Themes') -Filter *.xaml) {
+    $m = [regex]::Match((Get-Content -Raw -LiteralPath $theme.FullName), 'x:Key="TitleBarHeight"[^>]*>([0-9.]+)<')
+    if ($m.Success -and $theme.Name -ne '98SE.xaml' -and $m.Groups[1].Value -ne '29') { $failures.Add("$($theme.Name) sets TitleBarHeight $($m.Groups[1].Value)") }
+}
+foreach ($name in 'TitleFileLabel', 'PlainTitleFileLabel') {
+    $label = $xaml.Descendants() | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $name }
+    if ($label -and $label.Attribute('Margin').Value -ne '{DynamicResource FileNameMargin}') { $failures.Add("$name Margin is not FileNameMargin") }
+    if ($label -and ($label.Ancestors() | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq 'LogoBar' })) {
+        $failures.Add("$name sits inside LogoBar, so it takes the logo's top margin")
+    }
+}
+$manager = Get-Content -Raw -LiteralPath (Join-Path $Root 'Services\ThemeManager.cs')
+foreach ($line in 'SetIfAbsent("TitleBarHeight", 29.0);',
+                  '? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));',
+                  'new TranslateTransform(0, captionLogo ? 0 : 3);',
+                  'new TranslateTransform(0, flatTitle ? 0 : 1);',
+                  'SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));') {
+    if (-not $manager.Contains($line)) { $failures.Add("ThemeManager is missing: $line") }
+}
+$others = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Themes') -Recurse -Filter *.xaml) +
+          @(Get-ChildItem -LiteralPath (Join-Path $Root 'Services') -Filter *.cs | Where-Object { $_.Name -ne 'ThemeManager.cs' })
+foreach ($file in $others) {
+    $text = Get-Content -Raw -LiteralPath $file.FullName
+    foreach ($key in 'FileNameTransform', 'FileNameMargin') {
+        if ($text.Contains("""$key""")) { $failures.Add("$($file.Name) sets $key") }
+    }
+    if ($file.Name -ne '98SE.xaml' -and $text.Contains('"TitleLogoMargin"')) { $failures.Add("$($file.Name) sets TitleLogoMargin") }
 }
 if ($failures.Count -gt 0) { $failures | ForEach-Object { Write-Host "FAIL $_" }; exit 1 }
 Write-Host "PASS $($labels.Count) title bar labels draw in the file name face with ClearType."

@@ -45,15 +45,7 @@ namespace KillerShot.Services
             if (ThemeManager.SupportsAccents(theme))
                 Merge(d, $"Themes/App/Accents/{FileName(theme)}/{accent}.xaml", overwrite: true);
             Merge(d, "Themes/App/Defaults.xaml", overwrite: false);
-
-            // The title bar file name sits on the "Killer" baseline of KillerShot's title bar, one
-            // pixel up, as KillerPDF's does; 98SE's plain caption keeps it level.
-            if (!d.Contains("FileNameTransform"))
-            {
-                var shift = new TranslateTransform(0, theme == Theme.SE98 ? 0 : -1);
-                shift.Freeze();
-                d["FileNameTransform"] = shift;
-            }
+            // No FileNameTransform or TitleLogoMargin here: the title bar keeps KillerPDF's block from ThemeManager.
         }
 
         // After the family contract: tokens built from family ones.
