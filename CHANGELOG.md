@@ -29,6 +29,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - The color picker has the same title bar as the other dialogs, with KillerPDF's color wheel icon and a ColorShot wordmark in the theme's colors.
 - The color picker's fields are laid out in even rows, as in KillerPDF. The preview and a larger eyedropper sit side by side, then Hex, R, G and B under small captions, with Replace and Reset as an even pair under the swatches.
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
+- In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
 
 ### Added
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
