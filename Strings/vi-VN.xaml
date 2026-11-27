@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Văn bản bên dưới biểu tượng</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Tùy chỉnh thanh công cụ...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Ẩn thanh công cụ</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Hiện thanh công cụ</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Tùy chỉnh thanh công cụ</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Các nút phía trên vạch đánh dấu nằm bên trái thanh công cụ, các nút phía dưới nằm bên phải. Các nút trong menu Thêm nằm dưới mũi tên ở cuối thanh công cụ. Kéo để sắp xếp lại, hoặc nhấp đúp để chuyển một nút giữa hai danh sách.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Thanh công cụ</sys:String>

@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Texto abaixo dos ícones</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Personalizar barra de ferramentas...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Ocultar barra de ferramentas</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Mostrar barra de ferramentas</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Personalizar barra de ferramentas</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Os botões acima do marcador ficam à esquerda da barra de ferramentas, e os abaixo dele, à direita. Os botões do menu Mais ficam sob a seta no fim da barra. Arraste para reorganizar ou clique duas vezes para mover um botão entre as listas.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Barra de ferramentas</sys:String>

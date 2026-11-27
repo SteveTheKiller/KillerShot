@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Testo sotto le icone</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Personalizza barra degli strumenti...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Nascondi barra strumenti</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Mostra barra strumenti</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Personalizza barra degli strumenti</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">I pulsanti sopra il segnaposto stanno a sinistra della barra degli strumenti, quelli sotto a destra. I pulsanti del menu Altro aspettano sotto la freccia alla fine della barra. Trascina per riordinare, oppure fai doppio clic per spostare un pulsante tra gli elenchi.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Barra degli strumenti</sys:String>

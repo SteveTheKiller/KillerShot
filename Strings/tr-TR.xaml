@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Simgelerin altında metin</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Araç çubuğunu özelleştir...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Araç çubuğunu gizle</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Araç çubuğunu göster</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Araç çubuğunu özelleştir</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">İşaretin üstündeki düğmeler araç çubuğunun solunda, altındakiler sağında yer alır. Diğer menüsündeki düğmeler araç çubuğunun sonundaki okun altında bekler. Yeniden sıralamak için sürükleyin veya bir düğmeyi listeler arasında taşımak için çift tıklayın.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Araç çubuğu</sys:String>

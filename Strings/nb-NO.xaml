@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Tekst under ikoner</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Tilpass verktøylinjen...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Skjul verktøylinjen</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Vis verktøylinjen</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Tilpass verktøylinjen</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Knapper over markøren står til venstre på verktøylinjen, knapper under den til høyre. Knapper i Mer-menyen venter under pilen i enden av verktøylinjen. Dra for å endre rekkefølgen, eller dobbeltklikk for å flytte en knapp mellom listene.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Verktøylinje</sys:String>

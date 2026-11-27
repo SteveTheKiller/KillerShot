@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Text unter Symbolen</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Symbolleiste anpassen...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Symbolleiste ausblenden</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Symbolleiste einblenden</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Symbolleiste anpassen</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Schaltflächen über der Markierung stehen links in der Symbolleiste, Schaltflächen darunter rechts. Schaltflächen im Menü Mehr warten unter dem Pfeil am Ende der Symbolleiste. Zum Umordnen ziehen oder doppelklicken, um eine Schaltfläche zwischen den Listen zu verschieben.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Symbolleiste</sys:String>

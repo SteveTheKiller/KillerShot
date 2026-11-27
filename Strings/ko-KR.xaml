@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">아이콘 아래에 텍스트</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">도구 모음 사용자 지정...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">도구 모음 숨기기</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">도구 모음 표시</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">도구 모음 사용자 지정</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">표식 위의 단추는 도구 모음 왼쪽에, 아래의 단추는 오른쪽에 놓입니다. 더 보기 메뉴의 단추는 도구 모음 끝의 갈매기형 단추 아래에 있습니다. 끌어서 순서를 바꾸거나, 두 번 클릭하여 단추를 다른 목록으로 옮기세요.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">도구 모음</sys:String>

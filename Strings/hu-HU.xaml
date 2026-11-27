@@ -104,6 +104,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Szöveg az ikonok alatt</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Eszköztár testreszabása...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Eszköztár elrejtése</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Eszköztár megjelenítése</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Eszköztár testreszabása</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">A jelölő feletti gombok az eszköztár bal oldalára kerülnek, az alatta lévők a jobb oldalára. A Továbbiak menü gombjai az eszköztár végén lévő nyíl alatt várnak. Húzással rendezheti át őket, dupla kattintással áthelyezhet egy gombot a listák között.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Eszköztár</sys:String>

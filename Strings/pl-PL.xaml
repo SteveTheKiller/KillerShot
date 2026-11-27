@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Tekst pod ikonami</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Dostosuj pasek narzędzi...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Ukryj pasek narzędzi</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Pokaż pasek narzędzi</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Dostosuj pasek narzędzi</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Przyciski nad znacznikiem są po lewej stronie paska narzędzi, a pod nim po prawej. Przyciski w menu Więcej czekają pod strzałką na końcu paska. Przeciągnij, aby zmienić kolejność, lub kliknij dwukrotnie, aby przenieść przycisk między listami.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Pasek narzędzi</sys:String>

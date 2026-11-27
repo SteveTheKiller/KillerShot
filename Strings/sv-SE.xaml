@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Text under ikoner</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Anpassa verktygsfältet...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Dölj verktygsfältet</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Visa verktygsfältet</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Anpassa verktygsfältet</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Knappar ovanför markören hamnar till vänster i verktygsfältet och knappar under den till höger. Knappar i menyn Mer ligger under vinkelpilen i slutet av verktygsfältet. Dra för att ändra ordningen, eller dubbelklicka för att flytta en knapp mellan listorna.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Verktygsfält</sys:String>

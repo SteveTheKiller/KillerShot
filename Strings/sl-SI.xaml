@@ -103,6 +103,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Besedilo pod ikonami</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Prilagodi orodno vrstico...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Skrij orodno vrstico</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Pokaži orodno vrstico</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Prilagodi orodno vrstico</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Gumbi nad oznako so na levi strani orodne vrstice, gumbi pod njo pa na desni. Gumbi v meniju Več so pod puščico na koncu orodne vrstice. Povleci za prerazporeditev ali dvoklikni za premik gumba med seznamoma.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Orodna vrstica</sys:String>

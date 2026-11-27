@@ -105,6 +105,7 @@
     <sys:String x:Key="Str_Toolbar_TextUnder">Мәтін белгішелердің астында</sys:String>
     <sys:String x:Key="Str_Toolbar_Customize">Құралдар тақтасын баптау...</sys:String>
     <sys:String x:Key="Str_Toolbar_Hide">Құралдар тақтасын жасыру</sys:String>
+    <sys:String x:Key="Str_Toolbar_Show">Құралдар тақтасын көрсету</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Title">Құралдар тақтасын баптау</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Hint">Белгіден жоғарыдағы түймелер құралдар тақтасының сол жағында, төмендегілері оң жағында тұрады. Қосымша мәзірдегі түймелер тақтаның соңындағы көрсеткі астында тұрады. Ретін өзгерту үшін сүйреңіз немесе түймені тізімдер арасында жылжыту үшін екі рет басыңыз.</sys:String>
     <sys:String x:Key="Str_CustomizeToolbar_Toolbar">Құралдар тақтасы</sys:String>
