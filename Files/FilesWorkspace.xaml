@@ -15,10 +15,15 @@
   <!-- Files folder tabs only. The strip is KillerShell's (Controls/FilePane.xaml): a transparent
        band on the window, transparent inactive tabs split by a fading divider, and an opaque
        active tab that joins the Files page below it. Collections are never tabs; they are
-       picked from the toolbar picker and the sidebar. -->
+       picked from the toolbar picker and the sidebar.
+       Trash Polka: the band sits inside the content pane, so see-through would show the pane's
+       art. It paints the window's chrome ink instead, like the toolbar row above it. The
+       transparent background is a style setter, not local, so leaving Trash Polka clears back to it. -->
   <Border x:Name="TabBar" Grid.Row="0" Panel.ZIndex="20" Margin="{DynamicResource TabBarMargin}"
-          Height="{DynamicResource TabBandHeight}" Background="Transparent" Visibility="Collapsed"
+          Height="{DynamicResource TabBandHeight}" Visibility="Collapsed"
+          kc:ThemeMotif.Part="Chrome" kc:ThemeMotif.BaseBrush="BackgroundBrush"
           SizeChanged="TabBar_SizeChanged">
+   <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="Transparent"/></Style></Border.Style>
    <Grid>
     <Border x:Name="TabBandShadow" IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}" RenderTransformOrigin="0.5,0.5">
      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">

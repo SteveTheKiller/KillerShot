@@ -214,6 +214,25 @@ internal static class SelfTestFilesTabs
                     using var output = File.Create(Path.Combine(folder, $"tabs-{theme}.png"));
                     encoder.Save(output);
                 }
+                // Trash Polka: the strip shows the window's ink like the toolbar row above it, not the
+                // content pane's art it sits inside (Steve 2026-11-28). Other themes keep it see-through.
+                var tabBar = (Border)workspace.FindName("TabBar");
+                ThemeManager.Apply(Theme.TrashPolka);
+                await Idle();
+                window.UpdateLayout();
+                await Idle();
+                Check(KillerShot.Controls.ThemeMotif.GetPart(tabBar) == KillerShot.Controls.MotifPart.Chrome
+                      && KillerShot.Controls.ThemeMotif.GetBaseBrush(tabBar) == "BackgroundBrush",
+                    "TrashPolka tab strip carries the window's chrome ink");
+                Check(tabBar.Background is not null and not SolidColorBrush, "TrashPolka tab strip paints the ink, not a see-through band");
+                var inked = new RenderTargetBitmap((int)workspace.ActualWidth, (int)workspace.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+                inked.Render(workspace);
+                var inkedEncoder = new PngBitmapEncoder();
+                inkedEncoder.Frames.Add(BitmapFrame.Create(inked));
+                using (var inkedOutput = File.Create(Path.Combine(folder, "tabs-TrashPolka.png"))) inkedEncoder.Save(inkedOutput);
+                ThemeManager.Apply(Theme.Dark);
+                await Idle();
+                Check(tabBar.Background is SolidColorBrush { Color.A: 0 }, "Dark tab strip stays see-through after Trash Polka");
                 workspace.SaveSession();
             }
             File.WriteAllText(Path.Combine(folder, restore ? "files-tabs-restore-report.txt" : "files-tabs-report.txt"), $"PASS: {checks} assertions.\n{report}");

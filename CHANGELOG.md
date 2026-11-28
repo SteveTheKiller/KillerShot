@@ -18,6 +18,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
 - A tab joins its page without a seam line at app sizes other than 100%.
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
+- In Trash Polka, the band behind the Files tabs shows the window's ink like the toolbar row above it, instead of the page art.
 - The arrow on a card tile is as bright as its label.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
 - The file and library names in the title bar draw with ClearType like KillerPDF's file name, on the baseline of "Killer" in the wordmark.
