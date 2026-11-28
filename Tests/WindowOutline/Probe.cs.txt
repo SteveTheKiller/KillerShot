@@ -1,0 +1,207 @@
+using System.Collections;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+// Window capture geometry, checked without a window: where the visible frame sits in the captured
+// surface, how a layered dialog's shadow halo is cut away, which target the picker offers over an
+// owner and its dialog, and how the owner and dialog are composed into one picture.
+internal static class WindowOutline
+{
+    const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+    static int failures;
+    static Assembly asm = null!;
+    static Type rect = null!;
+
+    static void Check(string what, bool ok, string detail = "")
+    {
+        Console.WriteLine((ok ? "PASS: " : "FAIL: ") + what + (detail.Length > 0 ? " " + detail : ""));
+        if (!ok) failures++;
+    }
+
+    static object Rect(int l, int t, int r, int b) => Activator.CreateInstance(rect, l, t, r, b)!;
+    static int F(object o, string name) => (int)rect.GetField(name)!.GetValue(o)!;
+    static string Show(object r) => $"{F(r, "Left")},{F(r, "Top")},{F(r, "Right")},{F(r, "Bottom")}";
+    static bool Same(object r, int l, int t, int ri, int b) => F(r, "Left") == l && F(r, "Top") == t && F(r, "Right") == ri && F(r, "Bottom") == b;
+
+    static object? Call(Type type, string name, params object?[] args) =>
+        type.GetMethod(name, Any)!.Invoke(null, args);
+
+    static int Main(string[] args)
+    {
+        asm = Assembly.LoadFrom(args[0]);
+        rect = asm.GetType("KillerShot.Native.Win32+RECT", true)!;
+        var capture = asm.GetType("KillerShot.Capture.WindowCapture", true)!;
+
+        SurfaceFrame(capture);
+        LayeredOutline(capture);
+        PickerTargets();
+        OwnerWithDialog(capture);
+
+        Console.WriteLine(failures == 0 ? "PASS: window outline" : $"FAIL: {failures} window outline checks");
+        return failures == 0 ? 0 : 1;
+    }
+
+    // Windows Graphics Capture hands back the whole window rectangle, invisible resize borders
+    // included. The frame bounds are the visible window, so the picture is cut to them.
+    static void SurfaceFrame(Type capture)
+    {
+        var window = Rect(-2483, -941, -2483 + 1514, -941 + 1466);
+        var frame = Rect(-2474, -941, -2474 + 1496, -941 + 1457);
+        var inside = Call(capture, "SurfaceFrame", window, frame, 1514, 1466)!;
+        Check("A framed window is cut to its frame inside the surface", Same(inside, 9, 0, 9 + 1496, 1457), Show(inside));
+
+        // A borderless window's surface already is its frame.
+        var plain = Call(capture, "SurfaceFrame", Rect(10, 20, 410, 320), Rect(10, 20, 410, 320), 400, 300)!;
+        Check("A borderless window keeps its whole surface", Same(plain, 0, 0, 400, 300), Show(plain));
+
+        // A surface that is already the frame size is used from its corner.
+        var framed = Call(capture, "SurfaceFrame", window, frame, 1496, 1457)!;
+        Check("A surface the size of the frame is used whole", Same(framed, 0, 0, 1496, 1457), Show(framed));
+    }
+
+    // A premultiplied BGRA picture of a layered dialog: a 6 px drop shadow halo around an opaque
+    // card with rounded corners, the way a WPF AllowsTransparency dialog draws.
+    const int HaloW = 40, HaloH = 30, Halo = 6, Radius = 4;
+    static byte[] HaloDialog(out (int X, int Y) edge)
+    {
+        var px = new byte[HaloW * HaloH * 4];
+        for (int y = 0; y < HaloH; y++)
+            for (int x = 0; x < HaloW; x++)
+                px[(y * HaloW + x) * 4 + 3] = 60;   // black shadow at 60 alpha, premultiplied black
+        int cw = HaloW - 2 * Halo, ch = HaloH - 2 * Halo;
+        for (int y = 0; y < ch; y++)
+            for (int x = 0; x < cw; x++)
+            {
+                // Distance outside the rounded corner, if the pixel is in a corner square.
+                double cx = Math.Clamp(x + 0.5, Radius, cw - Radius), cy = Math.Clamp(y + 0.5, Radius, ch - Radius);
+                double d = Math.Sqrt((x + 0.5 - cx) * (x + 0.5 - cx) + (y + 0.5 - cy) * (y + 0.5 - cy));
+                if (d > Radius + 0.5) continue;
+                int i = ((y + Halo) * HaloW + x + Halo) * 4;
+                if (d > Radius - 0.5) { px[i] = 180; px[i + 1] = 90; px[i + 2] = 45; px[i + 3] = 230; }   // antialiased edge
+                else { px[i] = 200; px[i + 1] = 100; px[i + 2] = 50; px[i + 3] = 255; }
+            }
+        edge = (0, Radius);   // the left edge pixel of the card at the end of the corner arc, card-relative
+        return px;
+    }
+
+    static int Alpha(byte[] px, int w, int x, int y) => px[(y * w + x) * 4 + 3];
+
+    static void LayeredOutline(Type capture)
+    {
+        var dialog = HaloDialog(out var edge);
+        var result = (ITuple)Call(capture, "Outline", dialog, HaloW, HaloH, true)!;
+        var px = (byte[])result[0]!;
+        int w = (int)result[1]!, h = (int)result[2]!, left = (int)result[3]!, top = (int)result[4]!;
+        Check("A layered dialog is cut to its card, without the shadow halo",
+            w == HaloW - 2 * Halo && h == HaloH - 2 * Halo && left == Halo && top == Halo, $"{left},{top} {w}x{h}");
+        if (w != HaloW - 2 * Halo || h != HaloH - 2 * Halo) return;
+        Check("The card's rounded corners are transparent, not shadow",
+            Alpha(px, w, 0, 0) == 0 && Alpha(px, w, w - 1, 0) == 0 && Alpha(px, w, 0, h - 1) == 0 && Alpha(px, w, w - 1, h - 1) == 0,
+            $"{Alpha(px, w, 0, 0)} {Alpha(px, w, w - 1, 0)} {Alpha(px, w, 0, h - 1)} {Alpha(px, w, w - 1, h - 1)}");
+        Check("The card itself stays opaque", Alpha(px, w, w / 2, h / 2) == 255 && Alpha(px, w, edge.X, edge.Y) >= 230,
+            $"{Alpha(px, w, w / 2, h / 2)} {Alpha(px, w, edge.X, edge.Y)}");
+
+        // A window that is not layered has no halo. Its transparency comes from Windows rounding its
+        // corners, so its picture keeps its size.
+        var plain = (ITuple)Call(capture, "Outline", HaloDialog(out _), HaloW, HaloH, false)!;
+        Check("A window that is not layered keeps its frame", (int)plain[1]! == HaloW && (int)plain[2]! == HaloH && (int)plain[3]! == 0 && (int)plain[4]! == 0,
+            $"{plain[3]},{plain[4]} {plain[1]}x{plain[2]}");
+    }
+
+    static IList Typed(Type item, params object[] items)
+    {
+        var list = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(item))!;
+        foreach (var i in items) list.Add(i);
+        return list;
+    }
+
+    // A main window with its settings dialog open over it, the dialog hanging past its right edge,
+    // and an unrelated window of another app further down.
+    static object OwnerAndDialogDesktop()
+    {
+        var frozenType = asm.GetType("KillerShot.Capture.FrozenDesktop", true)!;
+        var windowBounds = asm.GetType("KillerShot.Capture.WindowBounds", true)!;
+        var topWindow = asm.GetType("KillerShot.Capture.TopWindow", true)!;
+        var monitor = asm.GetType("KillerShot.Capture.MonitorBounds", true)!;
+        IntPtr main = 0x100, dialog = 0x200, other = 0x300;
+        object WB(IntPtr h, object r) => Activator.CreateInstance(windowBounds, h, r)!;
+        object TW(IntPtr h, uint pid, object r, bool popup, IntPtr[] owners) =>
+            Activator.CreateInstance(topWindow, h, pid, r, popup, owners)!;
+        var mainRect = Rect(0, 0, 800, 600);
+        var dialogRect = Rect(500, 300, 900, 650);
+        var otherRect = Rect(0, 0, 1000, 800);
+        var windows = Typed(windowBounds, WB(dialog, dialogRect), WB(main, mainRect), WB(other, otherRect));
+        var tops = Typed(topWindow, TW(dialog, 7, dialogRect, true, [main]), TW(main, 7, mainRect, false, []), TW(other, 9, otherRect, false, []));
+        var monitors = Typed(monitor, Activator.CreateInstance(monitor, IntPtr.Zero, Rect(0, 0, 1000, 800), true)!);
+        return frozenType.GetConstructors(Any)[0].Invoke([Rect(0, 0, 1000, 800), new byte[1000 * 800 * 4], monitors, windows, tops]);
+    }
+
+    static object Point(int x, int y)
+    {
+        var point = asm.GetType("KillerShot.Native.Win32+POINT", true)!;
+        var p = Activator.CreateInstance(point)!;
+        point.GetField("X")!.SetValue(p, x);
+        point.GetField("Y")!.SetValue(p, y);
+        return p;
+    }
+
+    static void PickerTargets()
+    {
+        var frozen = OwnerAndDialogDesktop();
+        var at = frozen.GetType().GetMethod("WindowAt", Any)!;
+        (IntPtr Handle, object Bounds) Hit(int x, int y)
+        {
+            var hit = at.Invoke(frozen, [Point(x, y)])!;
+            return ((IntPtr)hit.GetType().GetProperty("Handle")!.GetValue(hit)!, hit.GetType().GetProperty("Bounds")!.GetValue(hit)!);
+        }
+        var overDialog = Hit(600, 400);
+        Check("Pointing at the dialog picks the dialog alone", overDialog.Handle == 0x200 && Same(overDialog.Bounds, 500, 300, 900, 650),
+            $"0x{overDialog.Handle:X} {Show(overDialog.Bounds)}");
+        var overMain = Hit(100, 100);
+        Check("Pointing at the main window picks it with its open dialog", overMain.Handle == 0x100 && Same(overMain.Bounds, 0, 0, 900, 650),
+            $"0x{overMain.Handle:X} {Show(overMain.Bounds)}");
+        // The part of the dialog that hangs past the main window still belongs to the dialog.
+        var past = Hit(850, 620);
+        Check("The dialog past the main window's edge is still the dialog", past.Handle == 0x200, $"0x{past.Handle:X}");
+        // Beside the main window and above the dialog is neither of them, so the window beneath has it.
+        var beside = Hit(850, 100);
+        Check("The corner the dialog and main window leave open is the window beneath", beside.Handle == 0x300, $"0x{beside.Handle:X}");
+        var otherApp = Hit(950, 750);
+        Check("Another app's window keeps its own frame", otherApp.Handle == 0x300 && Same(otherApp.Bounds, 0, 0, 1000, 800),
+            $"0x{otherApp.Handle:X} {Show(otherApp.Bounds)}");
+
+        // The keyboard cycle offers both pictures.
+        var windows = (IEnumerable)frozen.GetType().GetProperty("Windows")!.GetValue(frozen)!;
+        var listed = windows.Cast<object>().Select(w => ((IntPtr)w.GetType().GetProperty("Handle")!.GetValue(w)!, Show(w.GetType().GetProperty("Bounds")!.GetValue(w)!))).ToList();
+        Check("F2 lists the dialog and the main window with its dialog",
+            listed.Contains((0x200, "500,300,900,650")) && listed.Contains((0x100, "0,0,900,650")), string.Join("; ", listed));
+    }
+
+    static byte[] Solid(int w, int h, byte b, byte g, byte r)
+    {
+        var px = new byte[w * h * 4];
+        for (int i = 0; i < px.Length; i += 4) { px[i] = b; px[i + 1] = g; px[i + 2] = r; px[i + 3] = 255; }
+        return px;
+    }
+
+    static string Pixel(byte[] px, int w, int x, int y) { int i = (y * w + x) * 4; return $"{px[i]},{px[i + 1]},{px[i + 2]},{px[i + 3]}"; }
+
+    // The main window and its dialog in one picture: the dialog over the main window where they
+    // overlap, the dialog's own pixels where it hangs past, and nothing where neither is.
+    static void OwnerWithDialog(Type capture)
+    {
+        var owner = Solid(800, 600, 40, 40, 40);
+        var dialog = Solid(400, 350, 200, 100, 50);
+        dialog[0] = dialog[1] = dialog[2] = dialog[3] = 0;   // a transparent rounded corner pixel
+        var layer = typeof(ValueTuple<,>).MakeGenericType(typeof(byte[]), rect);
+        var layers = Typed(layer, Activator.CreateInstance(layer, owner, Rect(0, 0, 800, 600))!, Activator.CreateInstance(layer, dialog, Rect(500, 300, 900, 650))!);
+        var px = (byte[])Call(capture, "Compose", Rect(0, 0, 900, 650), layers)!;
+        Check("The composed picture covers both windows", px.Length == 900 * 650 * 4, $"{px.Length / 4} pixels");
+        if (px.Length != 900 * 650 * 4) return;
+        Check("The main window shows where the dialog is not", Pixel(px, 900, 100, 100) == "40,40,40,255", Pixel(px, 900, 100, 100));
+        Check("The dialog sits over the main window", Pixel(px, 900, 600, 400) == "200,100,50,255", Pixel(px, 900, 600, 400));
+        Check("The main window shows through the dialog's rounded corner", Pixel(px, 900, 500, 300) == "40,40,40,255", Pixel(px, 900, 500, 300));
+        Check("The dialog past the main window's edge is kept", Pixel(px, 900, 850, 620) == "200,100,50,255", Pixel(px, 900, 850, 620));
+        Check("Where neither window is, the picture is transparent", Pixel(px, 900, 850, 100) == "0,0,0,0", Pixel(px, 900, 850, 100));
+    }
+}

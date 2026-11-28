@@ -24,11 +24,14 @@ internal sealed class FrozenDesktop
 
     public Win32.RECT Bounds { get; }
     public IReadOnlyList<MonitorBounds> Monitors { get; }
-    /// <summary>Capturable windows, topmost first, as they were when the desktop was frozen.</summary>
+    /// <summary>Capturable windows, topmost first, as they were when the desktop was frozen. A window
+    /// with dialogs open over it is listed with their frames too, since its capture keeps them.</summary>
     public IReadOnlyList<WindowBounds> Windows { get; }
     /// <summary>Every visible top-level window, topmost first, popups included.</summary>
     public IReadOnlyList<TopWindow> TopWindows { get; }
     private readonly byte[] _pixels;   // BGRA rows, top-down, stride Bounds.Width * 4
+    // Each window's own frame, in the same order as Windows, for hit testing.
+    private readonly IReadOnlyList<WindowBounds> _frames;
 
     internal FrozenDesktop(Win32.RECT bounds, byte[] pixels, IReadOnlyList<MonitorBounds> monitors, IReadOnlyList<WindowBounds> windows,
         IReadOnlyList<TopWindow>? topWindows = null)
@@ -36,8 +39,33 @@ internal sealed class FrozenDesktop
         Bounds = bounds;
         _pixels = pixels;
         Monitors = monitors;
-        Windows = windows;
+        _frames = windows;
         TopWindows = topWindows ?? [];
+        Windows = windows.Select(w => w with { Bounds = WithOwnedDialogs(w) }).ToList();
+    }
+
+    /// <summary>The window's frame joined with the frames of the capturable windows it owns that sat
+    /// over it: its dialogs, directly or through another dialog.</summary>
+    private Win32.RECT WithOwnedDialogs(WindowBounds window)
+    {
+        var r = window.Bounds;
+        foreach (var owned in OwnedOver(window.Handle))
+            if (_frames.FirstOrDefault(f => f.Handle == owned.Handle) is { } frame)
+                r = Win32.RECT.Union(r, frame.Bounds);
+        return r;
+    }
+
+    /// <summary>The same app's windows above <paramref name="window"/> in z-order that it owns,
+    /// directly or through another of them, topmost first.</summary>
+    public IEnumerable<TopWindow> OwnedOver(IntPtr window)
+    {
+        var owner = TopWindows.FirstOrDefault(t => t.Handle == window);
+        if (owner is null) yield break;
+        foreach (var t in TopWindows)
+        {
+            if (t.Handle == window) yield break;
+            if (t.ProcessId == owner.ProcessId && t.Owners?.Contains(window) == true) yield return t;
+        }
     }
 
     /// <summary>Visible top-level windows in z-order, topmost first, with their process and popup style.</summary>
@@ -77,15 +105,18 @@ internal sealed class FrozenDesktop
     /// <summary>The app's own popups that sat over <paramref name="window"/> when the desktop froze: its context
     /// menus, flyouts and tooltips. Window capture reads only the window's surface, so these come from the
     /// frozen desktop instead. Dialogs the window owns count too, directly or through another dialog, since they read as part of it on screen.</summary>
-    public IEnumerable<Win32.RECT> PopupsOver(IntPtr window)
+    public IEnumerable<Win32.RECT> PopupsOver(IntPtr window) => KeptOver(window).Select(t => t.Bounds);
+
+    /// <summary>What sits over <paramref name="window"/> that its capture keeps, topmost first: the
+    /// same app's popups and the windows it owns. These are the windows <see cref="PopupsOver"/> names.</summary>
+    public IEnumerable<TopWindow> KeptOver(IntPtr window)
     {
         var owner = TopWindows.FirstOrDefault(t => t.Handle == window);
         if (owner is null) yield break;
         foreach (var t in TopWindows)
         {
             if (t.Handle == window) yield break;
-            if (t.ProcessId != owner.ProcessId) continue;
-            if (t.Popup || t.Owners?.Contains(window) == true) yield return t.Bounds;
+            if (t.ProcessId == owner.ProcessId && (t.Popup || t.Owners?.Contains(window) == true)) yield return t;
         }
     }
 
@@ -102,14 +133,15 @@ internal sealed class FrozenDesktop
         return list;
     }
 
-    /// <summary>The topmost recorded window under a point, clipped to the desktop.</summary>
+    /// <summary>The topmost recorded window whose own frame is under a point, with the dialogs it
+    /// keeps, clipped to the desktop.</summary>
     public WindowBounds? WindowAt(Win32.POINT p)
     {
-        foreach (var w in Windows)
-            if (w.Bounds.Contains(p))
+        for (int i = 0; i < _frames.Count; i++)
+            if (_frames[i].Bounds.Contains(p))
             {
-                var r = Win32.RECT.Intersect(w.Bounds, Bounds);
-                return r.IsEmpty ? null : w with { Bounds = r };
+                var r = Win32.RECT.Intersect(Windows[i].Bounds, Bounds);
+                return r.IsEmpty ? null : Windows[i] with { Bounds = r };
             }
         return null;
     }

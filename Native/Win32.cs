@@ -55,6 +55,9 @@ internal static class Win32
             var r = new RECT(Math.Max(a.Left, b.Left), Math.Max(a.Top, b.Top), Math.Min(a.Right, b.Right), Math.Min(a.Bottom, b.Bottom));
             return r.IsEmpty ? default : r;
         }
+        public static RECT Union(RECT a, RECT b) =>
+            a.IsEmpty ? b : b.IsEmpty ? a
+            : new RECT(Math.Min(a.Left, b.Left), Math.Min(a.Top, b.Top), Math.Max(a.Right, b.Right), Math.Max(a.Bottom, b.Bottom));
         public override readonly string ToString() => $"{Left},{Top} {Width}x{Height}";
     }
 
@@ -126,6 +129,8 @@ internal static class Win32
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] public static extern int GetWindowLong(IntPtr hwnd, int index);
     public const int GWL_STYLE = -16;
+    public const int GWL_EXSTYLE = -20;
+    public const uint WS_EX_LAYERED = 0x00080000;
     public const uint WS_POPUP = 0x80000000, WS_CAPTION = 0x00C00000;
     [DllImport("user32.dll")] public static extern bool GetCursorInfo(ref CURSORINFO info);
     [DllImport("user32.dll")] public static extern bool GetIconInfo(IntPtr hIcon, out ICONINFO info);

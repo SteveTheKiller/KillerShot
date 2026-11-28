@@ -10,6 +10,8 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
+- A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.
+- With a dialog open, pointing at the dialog captures it alone and pointing at the window behind it captures both as one picture, including any part of the dialog that hangs past the window's edge.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - Save and Open in the file dialog turn on as soon as a folder is read, instead of staying grayed out while thousands of files are drawn.

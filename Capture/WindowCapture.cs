@@ -5,9 +5,8 @@ using KillerShot.Native;
 namespace KillerShot.Capture;
 
 /// <summary>Captures a single window through Windows Graphics Capture, which reads the window's
-/// own surface, so a covered window still comes back whole. Rounded-corner transparency is
-/// filled with the frozen desktop behind the window, because clipboard consumers handle alpha
-/// inconsistently.</summary>
+/// own surface, so a covered window still comes back whole. The picture is cut to the window's
+/// outline, and the dialogs it has open are drawn over it, with transparent rounded corners.</summary>
 internal static class WindowCapture
 {
     [StructLayout(LayoutKind.Sequential)]
@@ -43,6 +42,78 @@ internal static class WindowCapture
         return null;
     }
 
+    /// <summary>Where the visible frame sits inside a captured surface. Graphics Capture hands back
+    /// the whole window rectangle, invisible resize borders included, so a framed window's picture
+    /// starts at its border and is wider than its frame. A surface that is already the frame's size
+    /// is used from its corner.</summary>
+    internal static Win32.RECT SurfaceFrame(Win32.RECT window, Win32.RECT frame, int surfaceWidth, int surfaceHeight)
+    {
+        int x = 0, y = 0;
+        if (surfaceWidth == window.Width && surfaceHeight == window.Height)
+        {
+            x = Math.Max(0, frame.Left - window.Left);
+            y = Math.Max(0, frame.Top - window.Top);
+        }
+        return new Win32.RECT(x, y, Math.Min(surfaceWidth, x + frame.Width), Math.Min(surfaceHeight, y + frame.Height));
+    }
+
+    // A corner arc is never larger than this, so clearing a shadow stays inside the corners.
+    private const int MaxCornerRadius = 32;
+    // Antialiased edge pixels of the card are at least this opaque; shadow pixels are fainter.
+    private const int EdgeAlpha = 192;
+
+    /// <summary>The window's own outline in its premultiplied picture. A layered window (a WPF
+    /// dialog with a transparent background) draws its shadow into its own surface, a halo around
+    /// the card. The picture is cut to the card's opaque pixels, and the shadow left in the card's
+    /// rounded corners is cleared, so the corners are transparent. A window that is not layered has
+    /// no halo: Windows rounds its corners, which come back transparent already.</summary>
+    internal static (byte[] Pixels, int Width, int Height, int Left, int Top) Outline(byte[] px, int width, int height, bool layered)
+    {
+        if (!layered || width <= 0 || height <= 0) return (px, width, height, 0, 0);
+        int left = width, top = height, right = -1, bottom = -1;
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+                if (px[(y * width + x) * 4 + 3] == 255)
+                {
+                    if (x < left) left = x;
+                    if (x > right) right = x;
+                    if (y < top) top = y;
+                    if (y > bottom) bottom = y;
+                }
+        if (right < 0) return (px, width, height, 0, 0);   // nothing opaque: keep the picture as it is
+        int w = right - left + 1, h = bottom - top + 1;
+        var cut = new byte[w * h * 4];
+        for (int row = 0; row < h; row++)
+            Buffer.BlockCopy(px, ((top + row) * width + left) * 4, cut, row * w * 4, w * 4);
+        ClearCornerShadow(cut, w, h);
+        return (cut, w, h, left, top);
+    }
+
+    /// <summary>Clears the faint shadow pixels reachable from each corner of the card, stopping at
+    /// the card's opaque and antialiased edge.</summary>
+    private static void ClearCornerShadow(byte[] px, int w, int h)
+    {
+        int size = Math.Min(MaxCornerRadius, Math.Min(w, h) / 2);
+        if (size <= 0) return;
+        var stack = new Stack<(int X, int Y)>();
+        var seen = new bool[w * h];
+        foreach (var (cx, cy) in new[] { (0, 0), (w - size, 0), (0, h - size), (w - size, h - size) })
+        {
+            stack.Clear();
+            stack.Push((cx == 0 ? 0 : w - 1, cy == 0 ? 0 : h - 1));
+            while (stack.Count > 0)
+            {
+                var (x, y) = stack.Pop();
+                if (x < cx || x >= cx + size || y < cy || y >= cy + size || seen[y * w + x]) continue;
+                seen[y * w + x] = true;
+                int i = (y * w + x) * 4;
+                if (px[i + 3] >= EdgeAlpha) continue;
+                px[i] = px[i + 1] = px[i + 2] = px[i + 3] = 0;
+                stack.Push((x + 1, y)); stack.Push((x - 1, y)); stack.Push((x, y + 1)); stack.Push((x, y - 1));
+            }
+        }
+    }
+
     private static readonly HashSet<IntPtr> OwnCapturable = [];
 
     /// <summary>Lets one of KillerShot's own windows be picked and captured, as any other app's
@@ -69,70 +140,111 @@ internal static class WindowCapture
         return hwnd;
     }
 
-    /// <summary>Captures the window, composites it over the frozen desktop and returns a
-    /// 96-DPI bitmap. Falls back to cropping the frozen desktop when capture is unavailable.</summary>
+    /// <summary>Captures the window with the dialogs it has open over it and returns a 96-DPI
+    /// bitmap cut to their outlines, transparent outside them. Falls back to cropping the frozen
+    /// desktop when capture is unavailable.</summary>
     public static async Task<(BitmapSource? Bitmap, bool UsedGraphicsCapture)> CaptureAsync(IntPtr hwnd, FrozenDesktop frozen, int timeoutMs = 1500, bool? includeCursor = null)
     {
         var bounds = FrameBounds(hwnd);
         if (bounds is null) return (null, false);
+        bool cursor = includeCursor ?? Services.CaptureSettings.IncludeCursor;
 
-        (byte[] Px, int W, int H)? shot = null;
-        if (IsSupported)
+        var main = IsSupported ? await GrabOutlineAsync(hwnd, bounds.Value, timeoutMs, cursor) : null;
+        if (main is null)
         {
-            try { shot = await GrabAsync(hwnd, timeoutMs, includeCursor ?? Services.CaptureSettings.IncludeCursor); }
-            catch { shot = null; }
-        }
-
-        var (desk, deskRect) = frozen.CopyPixels(bounds.Value);
-        if (shot is null)
+            var (desk, deskRect) = frozen.CopyPixels(bounds.Value);
             return (deskRect.IsEmpty ? null : FrozenDesktop.ToBitmap(desk, deskRect.Width, deskRect.Height), false);
+        }
 
-        var (px, w, h) = shot.Value;
-        CompositeOverDesktop(px, w, h, bounds.Value, desk, deskRect);
-        PastePopups(px, w, h, bounds.Value, frozen, hwnd);
-        return (FrozenDesktop.ToBitmap(px, w, h), true);
-    }
-
-    /// <summary>Premultiplied BGRA over the desktop pixels at the same screen position. Pixels
-    /// outside the frozen desktop are composited over black.</summary>
-    private static void CompositeOverDesktop(byte[] px, int w, int h, Win32.RECT bounds, byte[] desk, Win32.RECT deskRect)
-    {
-        for (int y = 0; y < h; y++)
+        // Bottom first: the window, then what sat over it. A dialog it owns is read from its own
+        // surface. A menu, flyout or tooltip is a separate popup that has usually closed by now,
+        // so the frozen desktop's copy of it is used, as for a dialog that could not be read.
+        var layers = new List<(byte[] Pixels, Win32.RECT Rect)> { main.Value };
+        var canvas = main.Value.Rect;
+        var pasted = new List<Win32.RECT>();
+        foreach (var t in frozen.KeptOver(hwnd).Reverse())
         {
-            int sy = bounds.Top + y;
-            for (int x = 0; x < w; x++)
+            if (t.Owners?.Contains(hwnd) == true && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
+                && await GrabOutlineAsync(t.Handle, frame, timeoutMs, cursor) is { } dialog)
             {
-                int i = (y * w + x) * 4;
-                int a = px[i + 3];
-                if (a == 255) continue;
-                int sx = bounds.Left + x;
-                byte db = 0, dg = 0, dr = 0;
-                if (sx >= deskRect.Left && sx < deskRect.Right && sy >= deskRect.Top && sy < deskRect.Bottom)
-                {
-                    int d = ((sy - deskRect.Top) * deskRect.Width + (sx - deskRect.Left)) * 4;
-                    db = desk[d]; dg = desk[d + 1]; dr = desk[d + 2];
-                }
-                int inv = 255 - a;
-                px[i] = (byte)Math.Min(255, px[i] + (db * inv + 127) / 255);
-                px[i + 1] = (byte)Math.Min(255, px[i + 1] + (dg * inv + 127) / 255);
-                px[i + 2] = (byte)Math.Min(255, px[i + 2] + (dr * inv + 127) / 255);
-                px[i + 3] = 255;
+                layers.Add(dialog);
+                canvas = Win32.RECT.Union(canvas, dialog.Rect);
             }
+            else layers.Add((Array.Empty<byte>(), t.Bounds));
         }
+
+        // Popups are cut to the windows they sit over, as on screen they belong to them.
+        for (int i = 0; i < layers.Count; i++)
+            if (layers[i].Pixels.Length == 0)
+            {
+                var (desk, r) = frozen.CopyPixels(Win32.RECT.Intersect(layers[i].Rect, canvas));
+                for (int a = 3; a < desk.Length; a += 4) desk[a] = 255;
+                layers[i] = (desk, r);
+            }
+        var px = Compose(canvas, layers);
+        return (ToTransparentBitmap(px, canvas.Width, canvas.Height), true);
     }
 
-    /// <summary>A context menu or flyout is a separate popup window, so Graphics Capture of the app window leaves
-    /// it out. The frozen desktop holds it as it looked, so its pixels are copied over the window's.</summary>
-    private static void PastePopups(byte[] px, int w, int h, Win32.RECT bounds, FrozenDesktop frozen, IntPtr hwnd)
+    /// <summary>Grabs one window and cuts it to its outline: the frame inside the surface, then the
+    /// card of a layered window. The rectangle is where the outline sits on screen.</summary>
+    private static async Task<(byte[] Pixels, Win32.RECT Rect)?> GrabOutlineAsync(IntPtr hwnd, Win32.RECT frame, int timeoutMs, bool includeCursor)
     {
-        var shot = new Win32.RECT(bounds.Left, bounds.Top, bounds.Left + w, bounds.Top + h);
-        foreach (var popup in frozen.PopupsOver(hwnd))
+        (byte[] Px, int W, int H)? shot;
+        try { shot = await GrabAsync(hwnd, timeoutMs, includeCursor); }
+        catch { shot = null; }
+        if (shot is not { } s || s.W <= 0 || s.H <= 0) return null;
+
+        var window = Win32.GetWindowRect(hwnd, out var r) ? r : frame;
+        var inside = SurfaceFrame(window, frame, s.W, s.H);
+        if (inside.IsEmpty) return null;
+        var cut = new byte[inside.Width * inside.Height * 4];
+        for (int row = 0; row < inside.Height; row++)
+            Buffer.BlockCopy(s.Px, ((inside.Top + row) * s.W + inside.Left) * 4, cut, row * inside.Width * 4, inside.Width * 4);
+
+        bool layered = (unchecked((uint)Win32.GetWindowLong(hwnd, Win32.GWL_EXSTYLE)) & Win32.WS_EX_LAYERED) != 0;
+        var (px, w, h, left, top) = Outline(cut, inside.Width, inside.Height, layered);
+        return (px, new Win32.RECT(frame.Left + left, frame.Top + top, frame.Left + left + w, frame.Top + top + h));
+    }
+
+    /// <summary>Premultiplied BGRA layers drawn bottom first into one picture of <paramref name="canvas"/>,
+    /// transparent where no layer is. Each layer's pixels fill its rectangle, in screen coordinates.</summary>
+    internal static byte[] Compose(Win32.RECT canvas, IReadOnlyList<(byte[] Pixels, Win32.RECT Rect)> layers)
+    {
+        int cw = canvas.Width, ch = canvas.Height;
+        var dst = new byte[cw * ch * 4];
+        foreach (var (px, r) in layers)
         {
-            var (desk, r) = frozen.CopyPixels(Win32.RECT.Intersect(popup, shot));
-            if (r.IsEmpty) continue;
-            for (int row = 0; row < r.Height; row++)
-                Buffer.BlockCopy(desk, row * r.Width * 4, px, ((r.Top - shot.Top + row) * w + (r.Left - shot.Left)) * 4, r.Width * 4);
+            var clip = Win32.RECT.Intersect(r, canvas);
+            if (clip.IsEmpty || px.Length < r.Width * r.Height * 4) continue;
+            for (int y = clip.Top; y < clip.Bottom; y++)
+                for (int x = clip.Left; x < clip.Right; x++)
+                {
+                    int s = ((y - r.Top) * r.Width + (x - r.Left)) * 4;
+                    int d = ((y - canvas.Top) * cw + (x - canvas.Left)) * 4;
+                    int a = px[s + 3];
+                    if (a == 0) continue;
+                    if (a == 255) { Buffer.BlockCopy(px, s, dst, d, 4); continue; }
+                    int inv = 255 - a;
+                    for (int c = 0; c < 4; c++)
+                        dst[d + c] = (byte)Math.Min(255, px[s + c] + (dst[d + c] * inv + 127) / 255);
+                }
         }
+        return dst;
+    }
+
+    /// <summary>A frozen 96-DPI bitmap with straight alpha from premultiplied BGRA, so the
+    /// transparent corners survive into PNG files and the clipboard's PNG.</summary>
+    private static BitmapSource ToTransparentBitmap(byte[] px, int w, int h)
+    {
+        for (int i = 0; i < px.Length; i += 4)
+        {
+            int a = px[i + 3];
+            if (a is 0 or 255) continue;
+            for (int c = 0; c < 3; c++) px[i + c] = (byte)Math.Min(255, (px[i + c] * 255 + a / 2) / a);
+        }
+        var bmp = BitmapSource.Create(w, h, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, px, w * 4);
+        bmp.Freeze();
+        return bmp;
     }
 
     private static void EnsureDevice() => _device ??= new GraphicsCapture.Device();
