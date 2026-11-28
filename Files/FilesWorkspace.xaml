@@ -20,7 +20,7 @@
           Height="{DynamicResource TabBandHeight}" Background="Transparent" Visibility="Collapsed"
           SizeChanged="TabBar_SizeChanged">
    <Grid>
-    <Border IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}" RenderTransformOrigin="0.5,0.5">
+    <Border x:Name="TabBandShadow" IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}" RenderTransformOrigin="0.5,0.5">
      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
       <GradientStop Color="#00000000" Offset="0"/><GradientStop Color="#00000000" Offset="0.45"/><GradientStop Color="#59000000" Offset="1"/>
      </LinearGradientBrush></Border.Background>
@@ -57,19 +57,28 @@
         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
          <DataTemplate DataType="{x:Type files:FilesTab}">
+          <!-- KillerPDF's tab (#528), as KillerShell's FilePane draws it: 165px at most, rounded on top,
+               and the active tab's foot curves out onto the Files page's measured edge line (FootEdge)
+               under the band's shadow (FootShade). -->
           <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
-                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}" MinWidth="160" MaxWidth="260"
+                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}" MinWidth="160" MaxWidth="165"
                   RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
                   UseLayoutRounding="True" SnapsToDevicePixels="True" Cursor="Hand" MenuBackground="Transparent"
                   ContentBackground="{DynamicResource MenuBackgroundBrush}" BorderThickness="0,0,1,0"
-                  DividerBrush="{DynamicResource PaneEdgeBrush}"
-                  BorderBrush="{Binding FadedDividerBrush, RelativeSource={RelativeSource Self}}"
+                  FootEdge="{Binding FootEdge}"
+                  FootShade="{Binding TabFootShade, RelativeSource={RelativeSource AncestorType=files:FilesWorkspace}}"
+                  DividerBrush="{DynamicResource PaneBorderBrush}"
+                  BorderBrush="{DynamicResource TabDividerFadeBrush}"
                   Focusable="True" AutomationProperties.Name="{Binding Title}" AllowDrop="True"
                   MouseDown="Tab_MouseDown" KeyDown="Tab_KeyDown" Drop="Tab_Drop"
                   PreviewMouseLeftButtonDown="Tab_DragDown" PreviewMouseMove="Tab_DragMove">
            <Grid>
-            <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
-                    Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
+            <!-- The grain reaches out under the foot's curves (TabSurfaceBorder.FaceBleed), so the face
+                 inside each curve carries the same texture as the tab. -->
+            <Grid IsHitTestVisible="False" Margin="{Binding FaceBleed, ElementName=tabBd}">
+             <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
+                     Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
+            </Grid>
             <Border x:Name="tabActiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabActiveOuterOutlineMargin}"
                     BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
                     SnapsToDevicePixels="True" Visibility="Collapsed"/>
@@ -92,14 +101,49 @@
              <Image x:Name="tabFolderIcon" DockPanel.Dock="Left" Width="{DynamicResource TabIconSize}" Height="{DynamicResource TabIconSize}"
                     Stretch="Uniform" Margin="{DynamicResource TabIconMargin}" VerticalAlignment="Center"
                     RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Icon}"/>
-             <TextBlock x:Name="tabLbl" Text="{Binding Title}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
-                        Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+             <!-- A title too long for the tab fades out on the right and scrolls to its end while the
+                  pointer is on the tab (KillerUI TabTitleScroll). -->
+             <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
+                     kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
+              <StackPanel Orientation="Horizontal">
+               <TextBlock x:Name="tabLbl" Text="{Binding Title}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
+                          Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Left"
+                          TextTrimming="None" TextWrapping="NoWrap">
+                <TextBlock.RenderTransform><TranslateTransform/></TextBlock.RenderTransform>
+               </TextBlock>
+              </StackPanel>
+             </Border>
             </DockPanel>
+            <!-- The accent line along the active tab's foot, fading out at both ends. -->
+            <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8"
+                    Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
+                    Background="{DynamicResource TabActiveRingBrush}"
+                    SnapsToDevicePixels="True" Visibility="Collapsed">
+             <Border.OpacityMask>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+               <GradientStop Color="#00000000" Offset="0"/>
+               <GradientStop Color="#FF000000" Offset="0.3"/>
+               <GradientStop Color="#FF000000" Offset="0.7"/>
+               <GradientStop Color="#00000000" Offset="1"/>
+              </LinearGradientBrush>
+             </Border.OpacityMask>
+            </Border>
            </Grid>
           </kc:TabSurfaceBorder>
           <DataTemplate.Triggers>
            <DataTrigger Binding="{Binding Icon}" Value="{x:Null}">
             <Setter TargetName="tabFolderIcon" Property="Visibility" Value="Collapsed"/>
+           </DataTrigger>
+           <!-- A tab on the strip's edge runs its side straight down into the page's border. -->
+           <DataTrigger Binding="{Binding IsFirst}" Value="True">
+            <Setter TargetName="tabBd" Property="FlareLeft" Value="False"/>
+           </DataTrigger>
+           <DataTrigger Binding="{Binding IsLast}" Value="True">
+            <Setter TargetName="tabBd" Property="FlareRight" Value="False"/>
+           </DataTrigger>
+           <!-- The active tab is the divider on its own sides, so the tab just left of it drops its own. -->
+           <DataTrigger Binding="{Binding BeforeActive}" Value="True">
+            <Setter TargetName="tabBd" Property="BorderThickness" Value="0"/>
            </DataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
@@ -116,7 +160,7 @@
             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabInactiveLastMargin}"/>
            </MultiDataTrigger>
            <DataTrigger Binding="{Binding IsActive}" Value="True">
-            <Setter TargetName="tabBd" Property="CornerRadius" Value="3,3,0,0"/>
+            <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabCornerRadius}"/>
             <Setter TargetName="tabClose" Property="Style" Value="{StaticResource DangerButton}"/>
             <Setter TargetName="tabBd" Property="BlendProgress" Value="0"/>
             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
@@ -128,12 +172,14 @@
             <Setter TargetName="tabActiveRetroOuterOutline" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
             <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
             <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabActivePadding}"/>
-            <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource TabActiveRingBrush}"/>
-            <Setter TargetName="tabBd" Property="Effect" Value="{DynamicResource BarShadowEffect}"/>
+            <!-- The outline is the page's own border, curving out at the foot, and the accent rides
+                 the line along the foot. No shadow: it would darken the strip around the curves. -->
+            <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+            <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
             <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TextBrush}"/>
            </DataTrigger>
            <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
-            <Setter TargetName="tabBd" Property="Effect" Value="{x:Null}"/>
+            <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
            </DataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
@@ -171,11 +217,11 @@
             </MultiDataTrigger.Conditions>
             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveOnlyMargin}"/>
            </MultiDataTrigger>
-           <!-- One pane, as KillerShell with a single pane: the accent sides fade into the page. -->
+           <!-- One pane, as KillerShell with a single pane: the tab is outlined in the page's own border. -->
            <DataTrigger Binding="{Binding IsActive}" Value="True">
             <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
             <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabFocusPadding}"/>
-            <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource TabActiveRingFadeBrush}"/>
+            <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
            </DataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>

@@ -190,6 +190,18 @@ internal static class SelfTestFilesTabs
                     var top = first.View.FindName("MenuBars") as FrameworkElement;
                     var bottom = first.View.FindName("StatusBar") as FrameworkElement;
                     Check(frame != null && top != null && bottom != null, $"{theme} exposes the Files page and menu bands");
+                    // KillerPDF's tab (#528): 165px at most, the active tab's foot lands on its own page's
+                    // edge, the tab before it drops its divider, and the accent line sits on the foot.
+                    var faces = Descendants<KillerShot.Controls.TabSurfaceBorder>(strip).Where(face => face.Name == "tabBd" && face.IsVisible).ToList();
+                    Check(faces.Count == 2 && faces.All(face => face.ActualWidth <= 165.5), $"{theme} tabs are at most 165px wide");
+                    var activeFace = faces[workspace.Tabs.IndexOf(first)];
+                    Check(ReferenceEquals(activeFace.FootEdge, frame) && activeFace.FootShade == workspace.TabFootShade,
+                        $"{theme} active tab's foot lands on its page edge under the band shadow");
+                    bool retro = theme == Theme.SE98;
+                    Check(workspace.Tabs[0].BeforeActive == !retro && !first.BeforeActive, $"{theme} only the tab before the active one drops its divider");
+                    var accent = Descendants<Border>(activeFace).Single(line => line.Name == "tabAccentLine");
+                    Check(accent.IsVisible == !retro, $"{theme} accent line on the active tab's foot");
+                    Check(retro || activeFace.CornerRadius.TopLeft >= 8, $"{theme} active tab has 8px rounded corners");
                     Check(Math.Abs(first.View.ActualWidth - frame!.ActualWidth) < 1,
                         $"{theme} page reaches both pane edges");
                     double inner = frame.ActualWidth - frame.BorderThickness.Left - frame.BorderThickness.Right;

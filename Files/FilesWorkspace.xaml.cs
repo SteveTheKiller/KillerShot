@@ -45,6 +45,11 @@ public sealed class FilesTab : INotifyPropertyChanged
     public bool IsActive { get; internal set; }
     public bool IsFirst { get; internal set; }
     public bool IsLast { get; internal set; }
+    /// <summary>The visible tab just left of the active one. The active tab is the divider on its
+    /// own sides, so this one drops its right divider (KillerPDF's BeforeActive).</summary>
+    public bool BeforeActive { get; internal set; }
+    /// <summary>The Files page border the active tab's foot curves land on (TabSurfaceBorder.FootEdge).</summary>
+    public Border? FootEdge => View?.PaneFrame;
     public bool IsStripVisible { get; internal set; } = true;
     public bool UseRetroTabChrome => Services.ThemeManager.Current == Services.Theme.SE98;
     internal FilesTabState? Pending;
@@ -100,6 +105,8 @@ public partial class FilesWorkspace : UserControl, IDisposable
     /// <summary>The active tab's Files page, or null while the collection page is shown.</summary>
     public FilesView? ActiveView => ActiveTab.View;
     public bool ActiveIsFolder => ActiveTab.IsFolder;
+    /// <summary>The band's shadow, which the active tab's foot curves take on (TabSurfaceBorder.FootShade).</summary>
+    public Border TabFootShade => TabBandShadow;
     public event Action? ResultsChanged;
     /// <summary>Raised after another tab became active, with the tab that was active before.</summary>
     public event Action<FilesTab?>? ActiveChanged;
@@ -401,19 +408,22 @@ public partial class FilesWorkspace : UserControl, IDisposable
         count = Math.Min(count, _tabs.Count);
         TabOverflowButton.Visibility = overflow ? Visibility.Visible : Visibility.Collapsed;
         double stripAvailable = Math.Max(0, available - (overflow ? 26 : 0));
-        TabStripHost.Width = Math.Max(0, Math.Min(stripAvailable, count * 260));
+        // KillerPDF's 165px tab (#528), matching the tab face's MaxWidth in FilesWorkspace.xaml.
+        TabStripHost.Width = Math.Max(0, Math.Min(stripAvailable, count * 165));
         _tabWindow = Math.Clamp(_tabWindow, 0, Math.Max(0, _tabs.Count - count));
         int active = _tabs.IndexOf(ActiveTab);
         if (active >= 0 && active < _tabWindow) _tabWindow = active;
         else if (active >= _tabWindow + count) _tabWindow = active - count + 1;
         bool fills = !overflow && TabStripHost.Width >= available - 0.5;
         var radius = (CornerRadius)FindResource("PanelCornerRadius");
+        bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
         for (int i = 0; i < _tabs.Count; i++)
         {
             var tab = _tabs[i];
             tab.IsStripVisible = i >= _tabWindow && i < _tabWindow + count;
             tab.IsFirst = i == _tabWindow;
             tab.IsLast = fills && i == _tabWindow + count - 1;
+            tab.BeforeActive = !retroTabs && i + 1 == active && i >= _tabWindow;
             if (tab.View != null)
                 tab.View.PaneFrame.CornerRadius = new CornerRadius(show && tab.IsActive && tab.IsFirst ? 0 : radius.TopLeft,
                     show && tab.IsActive && tab.IsLast ? 0 : radius.TopRight, radius.BottomRight, radius.BottomLeft);
