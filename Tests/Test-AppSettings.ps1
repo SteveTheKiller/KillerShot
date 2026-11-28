@@ -69,7 +69,7 @@ Assert-Source 'CloseToTrayCheck is not wired to CloseToTray_Changed' $settings '
 Assert-Source 'RenderModeCombo is not wired to RenderMode_SelectionChanged' $settings 'RenderModeCombo\.SelectionChanged \+= RenderMode_SelectionChanged;'
 Assert-Source 'gear tooltip does not carry Ctrl+,' $settings 'WithHint\(Loc\("Str_Settings_Title"\), "Ctrl\+,"\)'
 
-# Dialog spacing: 8 px sides, 4 px between the boxes, 8 px inside each box, 6 px between rows.
+# Dialog spacing: 8 px sides and 16 px between the columns.
 $dialog = [System.Xml.Linq.XDocument]::Load((Join-Path $Root 'Controls\AppSettingsDialog.xaml'))
 $all = @($dialog.Descendants())
 function Get-Named([string]$name) { @($all | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $name }) }
@@ -78,10 +78,19 @@ $gap = @($all | Where-Object { $_.Name.LocalName -eq 'ColumnDefinition' -and $_.
 if ($gap.Count -ne 1) { $failures.Add('the two columns are not 16 px apart') }
 $box = @($all | Where-Object { $_.Name.LocalName -eq 'Style' -and $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq 'SettingsBox' })
 if ($box.Count -ne 0) { $failures.Add('the settings are boxed in again; App Settings is a plain window') }
+# Every option is a SettingsCheck row, the ThemeCheck row that lights up under the pointer; its own
+# padding spaces the rows. Behavior is the left column and Close sits at the foot of the Startup column.
+$check = @($all | Where-Object { $_.Name.LocalName -eq 'Style' -and $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq 'SettingsCheck' })
+if ($check.Count -ne 1 -or $check[0].Attribute('BasedOn').Value -ne '{StaticResource ThemeCheck}') { $failures.Add('SettingsCheck is not the ThemeCheck row') }
+foreach ($element in @($all | Where-Object { $_.Name.LocalName -eq 'CheckBox' })) {
+    if (-not $element.Attribute('Style') -or $element.Attribute('Style').Value -ne '{StaticResource SettingsCheck}') { $failures.Add("$($element.Attribute($x + 'Name').Value) is not a SettingsCheck row") }
+}
+$headings = @($all | Where-Object { $_.Attribute('Style') -and $_.Attribute('Style').Value -eq '{StaticResource SettingsHeading}' })
+if ($headings.Count -lt 1 -or $headings[0].Attribute('Text').Value -ne '{DynamicResource Str_Settings_Behavior}') { $failures.Add('Behavior is not the left column') }
+$closeButton = Get-Named 'CloseButton'
+if ($closeButton.Count -eq 1 -and ($closeButton[0].Attribute('DockPanel.Dock').Value -ne 'Bottom' -or $closeButton[0].Parent.Attribute('Grid.Column').Value -ne '2')) { $failures.Add('Close is not at the foot of the Startup column') }
 foreach ($name in 'StartupUpdateCheckBox', 'WhatsNewBox', 'PrintScreenKeyBox', 'ShowShortcutsBox') {
-    $element = Get-Named $name
-    if ($element.Count -ne 1) { $failures.Add("dialog has no $name"); continue }
-    if ($element[0].Attribute('Margin').Value -ne '0,6,0,0') { $failures.Add("$name is not 6 px below the row above") }
+    if ((Get-Named $name).Count -ne 1) { $failures.Add("dialog has no $name") }
 }
 foreach ($name in 'StartWithWindowsBox', 'CloseToTrayBox', 'RenderModeBox', 'CloseButton') {
     if ((Get-Named $name).Count -ne 1) { $failures.Add("dialog has no $name") }

@@ -35,7 +35,14 @@
             <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
             <Setter Property="FontSize" Value="10.5"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="20,2,0,0"/>
+            <Setter Property="Margin" Value="24,0,0,4"/>
+        </Style>
+        <!-- Each option is the theme flyout's on/off row, so it lights up under the pointer. Its hover
+             fill reaches 4px past the box on the left and its own padding spaces the rows. Each box
+             sets Foreground itself so the label keeps the text color when ticked. A note under a box
+             starts where the box's label starts. -->
+        <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
+            <Setter Property="Margin" Value="4,0,0,0"/>
         </Style>
     </Window.Resources>
 
@@ -107,7 +114,9 @@
                 </Border>
 
                 <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <!-- Startup and Behavior side by side. Tab runs down the left column, then the right. -->
+                    <!-- Behavior on the left and Startup on the right. Tab runs down the left column, then
+                         the right. There is no footer row: Close sits at the foot of the Startup column,
+                         and the row grows if it needs the room. -->
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -116,25 +125,9 @@
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
                             <StackPanel Grid.Row="1">
-                                <!-- Start with Windows starts KillerShot quietly in the tray. -->
-                                <CheckBox x:Name="StartWithWindowsBox">
-                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="StartupUpdateCheckBox" Margin="0,6,0,0">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- The What's new card's own box, so a user who cleared it can turn it back on
-                                     (Shell/WhatsNew.cs keeps the two in step). -->
-                                <CheckBox x:Name="WhatsNewBox" Margin="0,6,0,0">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                            </StackPanel>
-
-                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                            <StackPanel Grid.Column="2" Grid.Row="1">
-                                <CheckBox x:Name="CloseToTrayBox">
+                                <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                     <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
                                 </CheckBox>
                                 <TextBlock Text="{DynamicResource Str_About_CloseToTrayHint}" Style="{StaticResource SettingsNote}"/>
@@ -142,17 +135,17 @@
                                      runs, a keyboard hook takes the Print Screen shortcuts ahead of Snipping Tool,
                                      and Windows' own setting is never changed. The same switch is a tick item in
                                      the tray menu. Its explanation is the tooltip. -->
-                                <CheckBox x:Name="PrintScreenKeyBox" Margin="0,6,0,0"
+                                <CheckBox x:Name="PrintScreenKeyBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
                                           ToolTip="{DynamicResource Str_CS_PrintScreenKeyHint}">
                                     <TextBlock Text="{DynamicResource Str_CS_PrintScreenKey}" TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <CheckBox x:Name="ShowShortcutsBox" Margin="0,6,0,0"
+                                <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
                                           IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                                     <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                                 </CheckBox>
                                 <!-- Rendering is a dropdown: three radio rows took more room than the choice is
                                      worth. The Remote Desktop explanation lives in the tooltip. -->
-                                <Grid Margin="0,6,0,0" ToolTip="{DynamicResource Str_About_RenderHint}">
+                                <Grid Margin="0,2,0,0" ToolTip="{DynamicResource Str_About_RenderHint}">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
@@ -167,13 +160,28 @@
                                     </ComboBox>
                                 </Grid>
                             </StackPanel>
-                    </Grid>
 
-                    <!-- Footer: KillerShot has no Clear all Data, so the only button is Close at the right. -->
-                    <Grid Margin="0,8,0,0">
-                        <Button x:Name="CloseButton" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
-                                Style="{StaticResource OutlineButton}" IsCancel="True"
-                                HorizontalAlignment="Right" Height="28" MinWidth="80" Padding="12,2"/>
+                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                            <DockPanel Grid.Column="2" Grid.Row="1" LastChildFill="False">
+                                <StackPanel DockPanel.Dock="Top">
+                                    <!-- Start with Windows starts KillerShot quietly in the tray. -->
+                                    <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                        <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <!-- The What's new card's own box, so a user who cleared it can turn it back on
+                                         (Shell/WhatsNew.cs keeps the two in step). -->
+                                    <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                </StackPanel>
+                                <!-- KillerShot has no Clear all Data, so the only button is Close at the right. -->
+                                <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
+                                        Style="{StaticResource OutlineButton}" IsCancel="True"
+                                        HorizontalAlignment="Right" Height="28" MinWidth="80" Padding="12,2"/>
+                            </DockPanel>
                     </Grid>
                 </StackPanel>
             </Grid>
