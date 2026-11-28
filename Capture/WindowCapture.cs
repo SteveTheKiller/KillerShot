@@ -149,7 +149,7 @@ internal static class WindowCapture
         if (bounds is null) return (null, false);
         bool cursor = includeCursor ?? Services.CaptureSettings.IncludeCursor;
 
-        var main = IsSupported ? await GrabOutlineAsync(hwnd, bounds.Value, timeoutMs, cursor) : null;
+        var main = IsSupported ? await GrabOutlineAsync(hwnd, bounds.Value, frozen, timeoutMs, cursor) : null;
         if (main is null)
         {
             var (desk, deskRect) = frozen.CopyPixels(bounds.Value);
@@ -165,7 +165,7 @@ internal static class WindowCapture
         foreach (var t in frozen.KeptOver(hwnd).Reverse())
         {
             if (t.Owners?.Contains(hwnd) == true && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
-                && await GrabOutlineAsync(t.Handle, frame, timeoutMs, cursor) is { } dialog)
+                && await GrabOutlineAsync(t.Handle, frame, frozen, timeoutMs, cursor) is { } dialog)
             {
                 layers.Add(dialog);
                 canvas = Win32.RECT.Union(canvas, dialog.Rect);
@@ -182,12 +182,12 @@ internal static class WindowCapture
                 layers[i] = (desk, r);
             }
         var px = Compose(canvas, layers);
-        return (ToTransparentBitmap(px, canvas.Width, canvas.Height), true);
+        return (ToTransparentBitmap(px, canvas.Width, canvas.Height, DesktopBehind(frozen, canvas)), true);
     }
 
     /// <summary>Grabs one window and cuts it to its outline: the frame inside the surface, then the
     /// card of a layered window. The rectangle is where the outline sits on screen.</summary>
-    private static async Task<(byte[] Pixels, Win32.RECT Rect)?> GrabOutlineAsync(IntPtr hwnd, Win32.RECT frame, int timeoutMs, bool includeCursor)
+    private static async Task<(byte[] Pixels, Win32.RECT Rect)?> GrabOutlineAsync(IntPtr hwnd, Win32.RECT frame, FrozenDesktop frozen, int timeoutMs, bool includeCursor)
     {
         (byte[] Px, int W, int H)? shot;
         try { shot = await GrabAsync(hwnd, timeoutMs, includeCursor); }
@@ -203,7 +203,42 @@ internal static class WindowCapture
 
         bool layered = (unchecked((uint)Win32.GetWindowLong(hwnd, Win32.GWL_EXSTYLE)) & Win32.WS_EX_LAYERED) != 0;
         var (px, w, h, left, top) = Outline(cut, inside.Width, inside.Height, layered);
-        return (px, new Win32.RECT(frame.Left + left, frame.Top + top, frame.Left + left + w, frame.Top + top + h));
+        var onScreen = new Win32.RECT(frame.Left + left, frame.Top + top, frame.Left + left + w, frame.Top + top + h);
+        Settle(px, w, h, DesktopBehind(frozen, onScreen));
+        return (px, onScreen);
+    }
+
+    /// <summary>Only the rounded corners stay transparent. Any other pixel the window left clear,
+    /// such as glass or a GDI-painted area, is laid over <paramref name="desk"/>, the desktop behind
+    /// it at the same size, as it looked on screen.</summary>
+    internal static void Settle(byte[] px, int w, int h, byte[] desk)
+    {
+        int corner = Math.Min(MaxCornerRadius, Math.Min(w, h) / 2);
+        for (int y = 0; y < h; y++)
+        {
+            bool cornerRow = y < corner || y >= h - corner;
+            for (int x = 0; x < w; x++)
+            {
+                if (cornerRow && (x < corner || x >= w - corner)) continue;
+                int i = (y * w + x) * 4;
+                int a = px[i + 3];
+                if (a == 255) continue;
+                int inv = 255 - a;
+                for (int c = 0; c < 3; c++) px[i + c] = (byte)Math.Min(255, px[i + c] + (desk[i + c] * inv + 127) / 255);
+                px[i + 3] = 255;
+            }
+        }
+    }
+
+    /// <summary>The frozen desktop under a screen rectangle at its full size, black where the
+    /// rectangle runs past the desktop.</summary>
+    private static byte[] DesktopBehind(FrozenDesktop frozen, Win32.RECT r)
+    {
+        var full = new byte[r.Width * r.Height * 4];
+        var (desk, c) = frozen.CopyPixels(r);
+        for (int row = 0; row < c.Height; row++)
+            Buffer.BlockCopy(desk, row * c.Width * 4, full, ((c.Top - r.Top + row) * r.Width + (c.Left - r.Left)) * 4, c.Width * 4);
+        return full;
     }
 
     /// <summary>Premultiplied BGRA layers drawn bottom first into one picture of <paramref name="canvas"/>,
@@ -233,13 +268,16 @@ internal static class WindowCapture
     }
 
     /// <summary>A frozen 96-DPI bitmap with straight alpha from premultiplied BGRA, so the
-    /// transparent corners survive into PNG files and the clipboard's PNG.</summary>
-    private static BitmapSource ToTransparentBitmap(byte[] px, int w, int h)
+    /// transparent corners survive into PNG files and the clipboard's PNG. A fully transparent
+    /// pixel carries the desktop's color from <paramref name="desk"/>, so a JPEG or a plain
+    /// clipboard bitmap, which drop transparency, show the desktop there instead of black.</summary>
+    internal static BitmapSource ToTransparentBitmap(byte[] px, int w, int h, byte[] desk)
     {
         for (int i = 0; i < px.Length; i += 4)
         {
             int a = px[i + 3];
-            if (a is 0 or 255) continue;
+            if (a == 0) { px[i] = desk[i]; px[i + 1] = desk[i + 1]; px[i + 2] = desk[i + 2]; continue; }
+            if (a == 255) continue;
             for (int c = 0; c < 3; c++) px[i + c] = (byte)Math.Min(255, (px[i + c] * 255 + a / 2) / a);
         }
         var bmp = BitmapSource.Create(w, h, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, px, w * 4);

@@ -11,7 +11,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 
 ### Fixed
 - A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.
-- With a dialog open, pointing at the dialog captures it alone and pointing at the window behind it captures both as one picture, including any part of the dialog that hangs past the window's edge.
+- A window captured with its dialog open keeps the part of the dialog that hangs past the window's edge, and the window picker's highlight covers it. The dialog is drawn from its own surface, with its rounded corners showing the window behind.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - Save and Open in the file dialog turn on as soon as a folder is read, instead of staying grayed out while thousands of files are drawn.

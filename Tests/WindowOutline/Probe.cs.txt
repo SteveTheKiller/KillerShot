@@ -36,6 +36,8 @@ internal static class WindowOutline
         LayeredOutline(capture);
         PickerTargets();
         OwnerWithDialog(capture);
+        OnlyCornersTransparent(capture);
+        TransparentPixelsKeepDesktopColor(capture);
 
         Console.WriteLine(failures == 0 ? "PASS: window outline" : $"FAIL: {failures} window outline checks");
         return failures == 0 ? 0 : 1;
@@ -203,5 +205,53 @@ internal static class WindowOutline
         Check("The main window shows through the dialog's rounded corner", Pixel(px, 900, 500, 300) == "40,40,40,255", Pixel(px, 900, 500, 300));
         Check("The dialog past the main window's edge is kept", Pixel(px, 900, 850, 620) == "200,100,50,255", Pixel(px, 900, 850, 620));
         Check("Where neither window is, the picture is transparent", Pixel(px, 900, 850, 100) == "0,0,0,0", Pixel(px, 900, 850, 100));
+    }
+
+    // Only the rounded corners may be transparent. A window can leave holes in its own surface
+    // (glass, a GDI-painted area), and those show the desktop behind, as they did on screen.
+    static void OnlyCornersTransparent(Type capture)
+    {
+        var px = Solid(120, 90, 200, 100, 50);
+        int I(int x, int y) => (y * 120 + x) * 4;
+        px[I(0, 0) + 3] = 0; px[I(0, 0)] = px[I(0, 0) + 1] = px[I(0, 0) + 2] = 0;               // corner arc
+        px[I(119, 89) + 3] = 0; px[I(119, 89)] = px[I(119, 89) + 1] = px[I(119, 89) + 2] = 0;   // corner arc
+        px[I(60, 45) + 3] = 0; px[I(60, 45)] = px[I(60, 45) + 1] = px[I(60, 45) + 2] = 0;       // a hole in the middle
+        px[I(60, 0) + 3] = 128; px[I(60, 0)] = 50; px[I(60, 0) + 1] = 25; px[I(60, 0) + 2] = 12; // half clear on the top edge
+        var desk = Solid(120, 90, 10, 20, 30);
+        Call(capture, "Settle", px, 120, 90, desk);
+        Check("A hole in the middle of a window shows the desktop behind it", Pixel(px, 120, 60, 45) == "10,20,30,255", Pixel(px, 120, 60, 45));
+        Check("A half clear pixel on an edge is laid over the desktop", Pixel(px, 120, 60, 0) == "55,35,27,255", Pixel(px, 120, 60, 0));
+        Check("The rounded corners stay transparent", Pixel(px, 120, 0, 0).EndsWith(",0") && Pixel(px, 120, 119, 89).EndsWith(",0"),
+            Pixel(px, 120, 0, 0) + " " + Pixel(px, 120, 119, 89));
+    }
+
+    // A JPEG or a plain clipboard bitmap drops transparency, so a transparent pixel carries the
+    // desktop's color for those instead of turning black.
+    static void TransparentPixelsKeepDesktopColor(Type capture)
+    {
+        var px = new byte[] { 0, 0, 0, 0, 50, 25, 12, 128, 200, 100, 50, 255 };
+        var desk = new byte[] { 10, 20, 30, 0, 99, 99, 99, 0, 99, 99, 99, 0 };
+        var bmp = Call(capture, "ToTransparentBitmap", px, 3, 1, desk)!;
+        var source = (System.Windows.Media.Imaging.BitmapSource)bmp;
+        var straight = new byte[12];
+        source.CopyPixels(straight, 12, 0);
+        Check("A transparent pixel keeps the desktop color", Pixel(straight, 3, 0, 0) == "10,20,30,0", Pixel(straight, 3, 0, 0));
+        Check("A half clear pixel has straight color", Pixel(straight, 3, 1, 0) == "100,50,24,128", Pixel(straight, 3, 1, 0));
+        Check("An opaque pixel is unchanged", Pixel(straight, 3, 2, 0) == "200,100,50,255", Pixel(straight, 3, 2, 0));
+
+        // A whole 16 x 16 block of transparent corner, so JPEG's color blocks see only that.
+        var clear = (System.Windows.Media.Imaging.BitmapSource)Call(capture, "ToTransparentBitmap", new byte[16 * 16 * 4], 16, 16, Solid(16, 16, 10, 20, 30))!;
+        var jpeg = new System.Windows.Media.Imaging.JpegBitmapEncoder { QualityLevel = 100 };
+        jpeg.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(clear));
+        using var ms = new System.IO.MemoryStream();
+        jpeg.Save(ms);
+        ms.Position = 0;
+        var decoded = new System.Windows.Media.Imaging.FormatConvertedBitmap(
+            System.Windows.Media.Imaging.BitmapDecoder.Create(ms, System.Windows.Media.Imaging.BitmapCreateOptions.None, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames[0],
+            System.Windows.Media.PixelFormats.Bgra32, null, 0);
+        var back = new byte[16 * 16 * 4];
+        decoded.CopyPixels(back, 16 * 4, 0);
+        Check("A JPEG shows the desktop color where the picture is transparent",
+            Math.Abs(back[0] - 10) <= 3 && Math.Abs(back[1] - 20) <= 3 && Math.Abs(back[2] - 30) <= 3, Pixel(back, 16, 0, 0));
     }
 }
