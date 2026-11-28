@@ -284,6 +284,34 @@ internal static class SelfTestAlbumLayout
                 Check(dock.ShowPane && dock.Side == DockSide.Left && Visuals(dock).Contains(pane)
                     && chevron.Visibility == Visibility.Visible, "The album view hides its existing sidebar and chevron: " + view);
             }
+            {
+                // The sidebar's first card starts level with the Files tabs beside it, not a few px
+                // lower (Steve 2026-11-28).
+                library.SetView("files");
+                await library.FilesNavigation;
+                // The strip shows from the second tab on.
+                while (library.FilesWorkspace.Tabs.Count < 2) await library.FilesWorkspace.NewTab(folder);
+                Layout(root);
+                await Task.Delay(100);
+                Layout(root);
+                var firstRow = (ListBoxItem)browser.ItemContainerGenerator.ContainerFromIndex(0);
+                var card = (FrameworkElement)firstRow.Template.FindName("row", firstRow);
+                double cardTop = card.TransformToAncestor(root).Transform(new Point()).Y;
+                var tabFace = Visuals(library).OfType<KillerShot.Controls.TabSurfaceBorder>().First(face => face.Name == "tabBd" && face.IsVisible);
+                double tabTop = tabFace.TransformToAncestor(root).Transform(new Point()).Y;
+                // Pile photos reach up to 12px above their preview and the list's viewport clips, so the
+                // row stops where the first preview still has those 12px; that is 4px under the tab tops.
+                var viewport = Visuals(browser).OfType<ScrollContentPresenter>().First();
+                var preview = Visuals(firstRow).OfType<CollectionPreview>().First();
+                double viewportTop = viewport.TransformToAncestor(root).Transform(new Point()).Y;
+                double previewTop = preview.TransformToAncestor(root).Transform(new Point()).Y;
+                report.Add($"files: sidebar_card_top={cardTop:0.##} tab_top={tabTop:0.##} pile_reach={previewTop - viewportTop:0.##}");
+                Render(root, Path.Combine(folder, "files-sidebar-top.png"));
+                Check(cardTop >= tabTop && cardTop - tabTop <= 4.5, $"The sidebar's first card must start within 4px under the Files tabs (card {cardTop:0.##}, tab {tabTop:0.##}).");
+                Check(previewTop - viewportTop >= 12, $"The first collection preview must keep 12px above it for pile photos ({previewTop - viewportTop:0.##}).");
+                library.SetView("timeline");
+                Layout(root);
+            }
             Render(root, Path.Combine(folder, "album-sidebar-expanded.png"));
             chevron.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             // Minimizing slides the pane shut over 180 ms before it counts as minimized.

@@ -145,8 +145,11 @@ internal sealed class CollectionBrowser : ListBox
                             </Grid>
                         </ControlTemplate></ScrollViewer.Template>
                         <!-- The gutters sit inside the viewport, which clips: pile photos reach a few
-                             pixels past their card and stay whole there, at the top as at the sides. -->
-                        <ItemsPresenter Margin="8,8,8,0"/>
+                             pixels past their card and stay whole there, at the top as at the sides.
+                             The top is 5: with the row's 2px margin and 5px padding that is the 12px a
+                             pile photo can reach above its preview, and no more, so the first card starts
+                             close to the Files tabs. -->
+                        <ItemsPresenter Margin="8,5,8,0"/>
                     </ScrollViewer>
                 </Border>
             </ControlTemplate>
