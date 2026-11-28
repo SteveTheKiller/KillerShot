@@ -17,6 +17,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - Save and Open in the file dialog turn on as soon as a folder is read, instead of staying grayed out while thousands of files are drawn.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
 - A tab joins its page without a seam line at app sizes other than 100%.
+- With Windows scaling above 100%, such as a 4K monitor at 150%, the Files page's border no longer shows as a line under the active tab.
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
 - In Trash Polka, the band behind the Files tabs shows the window's ink like the toolbar row above it, instead of the page art.
 - The collections sidebar starts 9px higher, close to the top of the Files tabs, instead of leaving a gap under the toolbar.

@@ -429,7 +429,22 @@ public partial class FilesWorkspace : UserControl, IDisposable
                     show && tab.IsActive && tab.IsLast ? 0 : radius.TopRight, radius.BottomRight, radius.BottomLeft);
             tab.Notify();
         }
-        Pages.Margin = show ? new Thickness(0, -1, 0, 0) : new Thickness(0);
+        // The page tucks 1px under the strip, and one stroke more off whole device rows, by app size and
+        // Windows scaling together, or its border shows as a line under the active tab (KillerUI TabTuck,
+        // Steve 2026-11-28). Checked again on Loaded, on DPI change and after an app size step.
+        double tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(TabBar),
+            ActiveTab.View?.PaneFrame.BorderThickness.Top ?? 0);
+        var margin = show ? new Thickness(0, -tuck, 0, 0) : new Thickness(0);
+        if (Pages.Margin != margin) Pages.Margin = margin;
+    }
+
+    /// <summary>Tucks the page again for a new app size. MainWindow calls it once that size is laid out.</summary>
+    internal void RefreshTabTuck() => UpdateTabLayout();
+
+    protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+    {
+        base.OnDpiChanged(oldDpi, newDpi);
+        UpdateTabLayout();
     }
     private void TabOverflow_Click(object sender, RoutedEventArgs e)
     {

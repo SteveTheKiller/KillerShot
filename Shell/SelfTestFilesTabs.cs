@@ -233,6 +233,23 @@ internal static class SelfTestFilesTabs
                 ThemeManager.Apply(Theme.Dark);
                 await Idle();
                 Check(tabBar.Background is SolidColorBrush { Color.A: 0 }, "Dark tab strip stays see-through after Trash Polka");
+                // The page tucks 1px under the strip on whole device rows and one stroke more off them (KillerUI
+                // TabTuck). The app size scales an ancestor, as ScaleHost does; this desktop runs at 100% scaling.
+                var pages = (FrameworkElement)workspace.FindName("Pages");
+                double stroke = workspace.ActiveTab.View!.PaneFrame.BorderThickness.Top;
+                window.UpdateLayout();
+                Check(Math.Abs(pages.Margin.Top + 1) < 0.001, $"Dark page tucks 1px under the tabs at 100% (got {-pages.Margin.Top})");
+                library.LayoutTransform = new ScaleTransform(1.24, 1.24);
+                window.UpdateLayout();
+                workspace.RefreshTabTuck();
+                window.UpdateLayout();
+                Check(Math.Abs(pages.Margin.Top + 1 + stroke) < 0.001,
+                    $"Dark page tucks one stroke more at a 124% app size (got {-pages.Margin.Top}, stroke {stroke})");
+                library.LayoutTransform = Transform.Identity;
+                window.UpdateLayout();
+                workspace.RefreshTabTuck();
+                window.UpdateLayout();
+                Check(Math.Abs(pages.Margin.Top + 1) < 0.001, $"Dark page tucks 1px again back at 100% (got {-pages.Margin.Top})");
                 workspace.SaveSession();
             }
             File.WriteAllText(Path.Combine(folder, restore ? "files-tabs-restore-report.txt" : "files-tabs-report.txt"), $"PASS: {checks} assertions.\n{report}");

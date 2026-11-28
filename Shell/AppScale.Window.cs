@@ -14,6 +14,13 @@ namespace KillerShot.Shell
 
         partial void ApplyAppScaleTo(double scale, ref bool handled)
         {
+            // The Files tab tuck depends on the scale. The kit sets the new transform after this hook, and
+            // the strip reads its old size until layout runs, so the tuck is measured once the new size is
+            // laid out, still before that frame is drawn (KillerUI TabTuck).
+            EventHandler? tuck = null;
+            tuck = (_, _) => { LayoutUpdated -= tuck; Library.FilesWorkspace.RefreshTabTuck(); };
+            LayoutUpdated += tuck;
+
             MinWidth = Math.Min(BaseMinWidth * Math.Max(1.0, scale), SystemParameters.WorkArea.Width);
             MinHeight = Math.Min(FixedChromeHeight + BaseContentMinHeight * scale,
                                  SystemParameters.WorkArea.Height);
