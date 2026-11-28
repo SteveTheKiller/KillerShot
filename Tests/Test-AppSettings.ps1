@@ -74,10 +74,10 @@ $dialog = [System.Xml.Linq.XDocument]::Load((Join-Path $Root 'Controls\AppSettin
 $all = @($dialog.Descendants())
 function Get-Named([string]$name) { @($all | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $name }) }
 if (@($all | Where-Object { $_.Name.LocalName -eq 'StackPanel' -and $_.Attribute('Margin') -and $_.Attribute('Margin').Value -eq '8,8,8,8' }).Count -ne 1) { $failures.Add('dialog body is not inset 8 px') }
-$gap = @($all | Where-Object { $_.Name.LocalName -eq 'ColumnDefinition' -and $_.Attribute('Width') -and $_.Attribute('Width').Value -eq '4' })
-if ($gap.Count -ne 1) { $failures.Add('the two boxes are not 4 px apart') }
+$gap = @($all | Where-Object { $_.Name.LocalName -eq 'ColumnDefinition' -and $_.Attribute('Width') -and $_.Attribute('Width').Value -eq '16' })
+if ($gap.Count -ne 1) { $failures.Add('the two columns are not 16 px apart') }
 $box = @($all | Where-Object { $_.Name.LocalName -eq 'Style' -and $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq 'SettingsBox' })
-if ($box.Count -ne 1 -or -not @($box[0].Elements() | Where-Object { $_.Attribute('Property').Value -eq 'Padding' -and $_.Attribute('Value').Value -eq '8' })) { $failures.Add('settings boxes are not padded 8 px') }
+if ($box.Count -ne 0) { $failures.Add('the settings are boxed in again; App Settings is a plain window') }
 foreach ($name in 'StartupUpdateCheckBox', 'WhatsNewBox', 'PrintScreenKeyBox', 'ShowShortcutsBox') {
     $element = Get-Named $name
     if ($element.Count -ne 1) { $failures.Add("dialog has no $name"); continue }

@@ -3,9 +3,8 @@
      grain, shadow, bevels, the title band, the wordmark and subtitle, the family close button).
      The window only lays the settings out; Shell/AppSettings.cs binds each box to the value it
      stands for every time the window opens and sends each click to the existing handler.
-     Spacing follows the family dialog rule: the body sits 8px in from the window's sides, headings
-     go above their boxes, boxes side by side are 4px apart, their content is inset 8px all round
-     and rows are 6px apart. -->
+     It is a plain window: the body sits 8px in from the window's sides, headings sit above their
+     settings with no boxes, the columns are 16px apart and rows are 6px apart. -->
 <Window x:Class="KillerShot.Controls.AppSettingsDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -30,14 +29,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="0,0,0,4"/>
-        </Style>
-        <Style x:Key="SettingsBox" TargetType="Border">
-            <Setter Property="Background" Value="{DynamicResource TextFieldBrush}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
-            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
         <Style x:Key="SettingsNote" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
@@ -115,20 +107,17 @@
                 </Border>
 
                 <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <!-- Startup and Behavior side by side. Headings share the first row and the boxes
-                         the second, so the two boxes are always the same height. Tab runs down the
-                         left box, then down the right. -->
+                    <!-- Startup and Behavior side by side. Tab runs down the left column, then the right. -->
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="4"/>
+                            <ColumnDefinition Width="16"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
                         <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                        <Border Grid.Row="1" Style="{StaticResource SettingsBox}">
-                            <StackPanel>
+                            <StackPanel Grid.Row="1">
                                 <!-- Start with Windows starts KillerShot quietly in the tray. -->
                                 <CheckBox x:Name="StartWithWindowsBox">
                                     <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
@@ -142,11 +131,9 @@
                                     <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                                 </CheckBox>
                             </StackPanel>
-                        </Border>
 
                         <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                        <Border Grid.Column="2" Grid.Row="1" Style="{StaticResource SettingsBox}">
-                            <StackPanel>
+                            <StackPanel Grid.Column="2" Grid.Row="1">
                                 <CheckBox x:Name="CloseToTrayBox">
                                     <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
                                 </CheckBox>
@@ -180,7 +167,6 @@
                                     </ComboBox>
                                 </Grid>
                             </StackPanel>
-                        </Border>
                     </Grid>
 
                     <!-- Footer: KillerShot has no Clear all Data, so the only button is Close at the right. -->
