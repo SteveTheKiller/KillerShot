@@ -51,6 +51,9 @@ namespace KillerShot.Shell
 
             if (e.Key == Key.F1) { ToggleShortcutsOverlay(); e.Handled = true; return; }
             if (e.Key == Key.F12) { ShowAboutOverlay(); e.Handled = true; return; }
+            // Ctrl+, opens App Settings, as in every family app. Like F1 and F12 it works over an
+            // open card and with focus in a text field; App Settings puts the card away.
+            if (ctrl && !alt && !shift && e.Key == Key.OemComma) { ShowAppSettings(); e.Handled = true; return; }
             if (AnyOverlayOpen) return;
 
             // Alt+Left leaves the open picture for the library, as the toolbar's Back and the
@@ -158,6 +161,16 @@ namespace KillerShot.Shell
                 return;
             }
 
+            // Ctrl+Alt+, opens Capture Settings, which had Ctrl+, before App Settings took it. Some
+            // layouts type a character with AltGr (Ctrl+Alt) and the comma key, so a text field
+            // keeps it.
+            if (ctrl && alt && !shift && dockKey == Key.OemComma && !TypingInField())
+            {
+                ShowCaptureSettings();
+                e.Handled = true;
+                return;
+            }
+
             if (ctrl && !alt)
             {
                 bool handled = true;
@@ -173,7 +186,6 @@ namespace KillerShot.Shell
                     case Key.Q when shift: QrReadingButton_Click(QrReadingButton, new RoutedEventArgs()); break;
                     case Key.Q: StartCapture(Capture.CaptureMode.Qr); break;
                     case Key.OemComma when shift: ShowVideoSettings(); break;
-                    case Key.OemComma: ShowCaptureSettings(); break;
                     case Key.Delete when InReview && !TypingInField(): DiscardReview(); break;
                     case Key.L when shift: ShowLibrarySettings(); break;
                     case Key.L: ToggleLibrary(); break;

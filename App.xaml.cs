@@ -275,7 +275,7 @@ public partial class App : Application
         if (!demo)
         {
             Tray.Start();
-            // Start with Windows (About card): keep the Run value pointing at this exe.
+            // Start with Windows (App Settings): keep the Run value pointing at this exe.
             KillerFamily.Deployment.StartupRegistration.Refresh(KillerShot.Services.AppInfo.DisplayName,
                                                                 KillerShot.Features.About.AboutController.StartArgument);
         }

@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows için şifreli bir albümde ekran görüntüsü alın, düzenleyin ve sıralayın. Bir GPLv3 </sys:String>
-    <sys:String x:Key="Str_About_Rendering">İŞLEME</sys:String>
+    <sys:String x:Key="Str_About_Rendering">İşleme</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Otomatik</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Donanım</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Yazılım</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Otomatik, donanımla işlemenin siyah pencere gösterebildiği Uzak Masaüstü ve uzaktan kontrol oturumlarında yazılımla işleme kullanır. Değişiklikler pencere bir sonraki açılışında geçerli olur.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Sistem tepsisine kapat</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Windows ile başlat</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Menülerde kısayolları göster</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Kapalıyken pencereyi kapatmak KillerShot'tan çıkar ve kısayolları çalışmayı durdurur.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">%100</sys:String>

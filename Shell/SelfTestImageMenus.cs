@@ -385,9 +385,9 @@ internal static class SelfTestImageMenus
                 (Button)window.FindName("LibrarySearchButton"),
                 (Button)window.FindName("CaptureSettingsButton"), (Button)window.FindName("VideoSettingsButton"),
                 (Button)window.FindName("QrReadingButton"), (Button)window.FindName("ShortcutsButton"),
-                (Button)window.FindName("LangButton"), themeButton];
+                (Button)window.FindName("LangButton"), themeButton, (Button)window.FindName("SettingsButton")];
             if (!rail.Children.Cast<UIElement>().SequenceEqual(expectedRail))
-                throw new InvalidOperationException("Rail order must put app controls before Shortcuts, Language and Theme.");
+                throw new InvalidOperationException("Rail order must put app controls before Shortcuts, Language and Theme, with the App Settings gear last.");
             // The rail belongs to the sidebar, so its menu holds sidebar options only: no reverse
             // order, no album views (those are the content area's), and the sides it can take.
             OpenRail();

@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Ta, redigera och ordna skärmbilder i ett krypterat album för Windows. Ett GPLv3-verktyg från </sys:String>
-    <sys:String x:Key="Str_About_Rendering">RENDERING</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Rendering</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatisk</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Maskinvara</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Programvara</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automatisk använder programvarurendering under fjärrskrivbords- och fjärrstyrningssessioner, där maskinvarurendering kan visa ett svart fönster. Ändringarna gäller nästa gång fönstret öppnas.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Stäng till systemfältet</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Starta med Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Visa kortkommandon i menyer</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">När det här är avstängt avslutas KillerShot när du stänger fönstret, och kortkommandona slutar fungera.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

@@ -337,11 +337,16 @@ internal static class SelfTestContextMenus
             var back = (ColumnDefinition?)Field(dock, "_paneTrack");
             Check(back != null && Math.Abs(back.ActualWidth - width) < 2, "The sidebar must reopen at its own width.");
             report.Add("toggling during a slide reverses it and never shrinks the saved width: PASS");
-            // The Print Screen switch lives in About (and the tray menu), not in Capture settings.
+            // The Print Screen switch lives in App Settings (and the tray menu), not in Capture
+            // settings or on the About card, so nothing in the main window's markup carries it.
             var printScreen = (CheckBox?)window.FindName("PrintScreenKeyToggle");
-            Check(printScreen != null && !IsInside(printScreen, (FrameworkElement)window.FindName("CaptureSettingsCard")),
-                "The Print Screen switch must be in About, not Capture settings.");
-            report.Add("Print Screen switch is in About: PASS");
+            window.ShowAppSettings();
+            await Idle();
+            var appSettings = (KillerShot.Controls.AppSettingsDialog?)window.TestAppSettingsWindow;
+            Check(printScreen == null && appSettings?.PrintScreenKeyBox != null,
+                "The Print Screen switch must be in App Settings, not Capture settings or About.");
+            appSettings?.Close();
+            report.Add("Print Screen switch is in App Settings: PASS");
 
             // Close to system tray keeps the window: closing the app's editor hides it, Open shows
             // the same window again, and nothing is rebuilt.

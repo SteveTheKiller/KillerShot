@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA">Ta, rediger og organiser skjermbilder i et kryptert album for Windows. Et GPLv3-</sys:String>
-    <sys:String x:Key="Str_About_Rendering">GJENGIVELSE</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Gjengivelse</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatisk</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Maskinvare</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Programvare</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automatisk bruker programvaregjengivelse i Eksternt skrivebord og fjernstyringsøkter, der maskinvaregjengivelse kan vise et svart vindu. Endringer gjelder neste gang vinduet åpnes.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Lukk til systemstatusfeltet</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Start når Windows starter</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Appinnstillinger</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Vis hurtigtaster i menyer</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Når dette er av, avslutter KillerShot når vinduet lukkes, og hurtigtastene slutter å virke.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100 %</sys:String>

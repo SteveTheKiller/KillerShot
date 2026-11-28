@@ -129,13 +129,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Capture, edit and organize screenshots in an encrypted album for Windows. A GPLv3 </sys:String>
-    <sys:String x:Key="Str_About_Rendering">RENDERING</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Rendering</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatic</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Software</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automatic uses software rendering during Remote Desktop or remote-control sessions, where hardware rendering can show a black window. Changes apply the next time the window opens.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Close to system tray</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Start with Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Show Shortcuts in Menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">When this is off, closing the window quits KillerShot and its shortcuts stop working.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

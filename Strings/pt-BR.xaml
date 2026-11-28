@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Capture, edite e organize capturas de tela em um álbum criptografado para Windows. Um utilitário GPLv3 do </sys:String>
-    <sys:String x:Key="Str_About_Rendering">RENDERIZAÇÃO</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Renderização</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automático</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Software</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automático usa renderização por software em sessões de Área de Trabalho Remota ou de acesso remoto, onde a renderização por hardware pode mostrar uma janela preta. As mudanças valem na próxima vez que a janela abrir.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Fechar para a bandeja do sistema</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Iniciar com o Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Configurações do aplicativo</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Mostrar atalhos nos menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Quando desativado, fechar a janela encerra o KillerShot e seus atalhos param de funcionar.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

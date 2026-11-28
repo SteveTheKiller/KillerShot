@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Создавайте, редактируйте и упорядочивайте снимки экрана в зашифрованном альбоме для Windows. Утилита GPLv3 от </sys:String>
-    <sys:String x:Key="Str_About_Rendering">ОТРИСОВКА</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Отрисовка</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Автоматически</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Аппаратная</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Программная</sys:String>
     <sys:String x:Key="Str_About_RenderHint">В автоматическом режиме используется программная отрисовка в сеансах удалённого рабочего стола и удалённого управления, где аппаратная отрисовка может показать чёрное окно. Изменения вступают в силу при следующем открытии окна.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Сворачивать в системный трей при закрытии</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Запускать вместе с Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Показывать сочетания клавиш в меню</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Если отключено, закрытие окна завершает KillerShot, и его сочетания клавиш перестают работать.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

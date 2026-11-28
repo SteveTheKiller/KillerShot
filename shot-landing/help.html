@@ -174,14 +174,14 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <h2 class="help-cat" id="getting-started" data-i18n="help_start">Getting started</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_first_t">Take your first capture</span><span class="kbd">Print Screen</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="h_first_1">Run KillerShot. It opens the editor and puts its icon in the notification area. Press <b>Print Screen</b> anywhere in Windows, drag around what you want, and let go. The picture is on the clipboard, ready to paste.</p>
-<p data-i18n="h_first_2">KillerShot is a system tray app. Close the editor and it keeps running in the notification area, so Print Screen keeps working. Turn off <b>Close to system tray</b> in About (F12) to quit when the window closes instead. Click the tray icon to open KillerShot, or to stop a recording. Right-click it to capture in a specific mode, record, save or print the last capture, open the output folder, or exit.</p>
+<p data-i18n="h_first_2">KillerShot is a system tray app. Close the editor and it keeps running in the notification area, so Print Screen keeps working. Turn off <b>Close to system tray</b> in App Settings (Ctrl+,) to quit when the window closes instead. Click the tray icon to open KillerShot, or to stop a recording. Right-click it to capture in a specific mode, record, save or print the last capture, open the output folder, or exit.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_prtsc_t">When Print Screen opens Snipping Tool instead</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="h_prtsc_1">Windows 11 gives Print Screen to Snipping Tool by default, so KillerShot only gets the key while its own window has focus.</p>
-<p data-i18n="h_prtsc_2">Tick <b>Use KillerShot for the Print Screen key</b> in <b>About</b>, or <b>Use for Print Screen</b> in the tray icon's menu. While KillerShot is running, Print Screen opens it instead of Snipping Tool; close KillerShot and Print Screen opens Snipping Tool again. Windows' own setting is never changed, and Win+Shift+S still opens Snipping Tool.</p>
+<p data-i18n="h_prtsc_2">Tick <b>Use KillerShot for the Print Screen key</b> in <b>App Settings</b> (Ctrl+,), or <b>Use for Print Screen</b> in the tray icon's menu. While KillerShot is running, Print Screen opens it instead of Snipping Tool; close KillerShot and Print Screen opens Snipping Tool again. Windows' own setting is never changed, and Win+Shift+S still opens Snipping Tool.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_startup_t">Start with Windows</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="h_startup_1">Turn on <b>Start with Windows</b> on the About card (F12). KillerShot then starts in the notification area without opening the editor, and Print Screen works from the moment you sign in.</p>
+<p data-i18n="h_startup_1">Turn on <b>Start with Windows</b> in App Settings (Ctrl+,). KillerShot then starts in the notification area without opening the editor, and Print Screen works from the moment you sign in.</p>
 </div></div></div>
 <h2 class="help-cat" id="modes" data-i18n="h_modes">Capture modes</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_region_t">Region</span><span class="kbd">Print Screen</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
@@ -342,7 +342,8 @@ ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equal
   T:['view','Library: new tab'], W:['view','Library: close tab'], Tab:['view','Library: next tab (Shift: previous)'],
   Z:['appt','Undo'], Y:['appt','Redo'], C:['appt','Copy the finished picture'],
   N:['file','Capture a region'], L:['file','Show or hide the capture library'], F:['file','Search the library'], R:['file','Start or stop a video recording'],
-  O:['file','Open an image'], S:['file','Save'], P:['file','Print'], PrtSc:['file','Capture the monitor under the mouse'] },
+  O:['file','Open an image'], S:['file','Save'], P:['file','Print'], PrtSc:['file','Capture the monitor under the mouse'],
+  Comma:['help','App Settings'] },
 alt: { M:['view','Hide or show the toolbar'], PrtSc:['file','Capture the active window'] },
 shift: { Enter:['appt','Start a new line of text'], Left:['appt','Move the selected mark 10 px'], Right:['appt','Move the selected mark 10 px'],
   Up:['appt','Move the selected mark 10 px'], Down:['appt','Move the selected mark 10 px'], PrtSc:['file','Capture all monitors'] },
@@ -421,6 +422,8 @@ document.addEventListener('kshot-languagechange', function(){
     if (row) KBL.ctrl[pair[0]][1] = row.textContent;
   });
   KBL.ctrlshift.Tab[1] = KBL.ctrl.Tab[1];
+  var settings = document.querySelector('[data-i18n="hk_appsettings"]');
+  if (settings) KBL.ctrl.Comma[1] = settings.textContent;
   paint();
 });
 paint();
@@ -460,6 +463,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-group"><h4 data-i18n="hk_help">Help</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="hk_f1">Keyboard shortcuts, as a list or a keyboard map</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="hk_f12">About KillerShot</span></div>
+<div class="kbd-row"><span class="k">Ctrl + ,</span><span class="d" data-i18n="hk_appsettings">App Settings</span></div>
 <div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="hk_esc">Close a card, go back from the library to the open image, cancel the current mark or text, or cancel a capture</span></div>
 </div>
 </div><div class="kbd-col">

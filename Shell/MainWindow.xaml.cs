@@ -18,6 +18,7 @@ namespace KillerShot.Shell
         {
             _shortcutHost = shortcutHost;
             InitializeComponent();
+            InitAppSettingsValues();
             InitChromeExtras();
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);

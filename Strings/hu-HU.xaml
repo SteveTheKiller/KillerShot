@@ -125,13 +125,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Képernyőképek készítése, szerkesztése és rendszerezése titkosított albumban Windowson. Egy GPLv3 </sys:String>
-    <sys:String x:Key="Str_About_Rendering">MEGJELENÍTÉS</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Megjelenítés</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatikus</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardveres</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Szoftveres</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Az automatikus mód szoftveres megjelenítést használ Távoli asztal és távvezérlési munkamenetekben, ahol a hardveres megjelenítés fekete ablakot mutathat. A változás az ablak következő megnyitásakor lép életbe.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Bezárás az értesítési területre</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Indítás a Windows-zal</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Billentyűparancsok megjelenítése a menükben</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Ha ki van kapcsolva, az ablak bezárása kilép a KillerShotból, és a billentyűparancsai nem működnek tovább.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

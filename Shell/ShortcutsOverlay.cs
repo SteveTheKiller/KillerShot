@@ -131,7 +131,7 @@ namespace KillerShot.Shell
             new("Alt+1…9", "Str_Region_Saved", KsCat.File, false),
             new("Ctrl+Shift+X", "Str_Tray_Exit", KsCat.File, true, "X"),
             new("Ctrl+Delete", "Str_Review_Discard", KsCat.File, true, "Del"),
-            new("Ctrl+,",   "Str_TT_CaptureSettings", KsCat.View, true, "Comma"),
+            new("Ctrl+Alt+,", "Str_TT_CaptureSettings", KsCat.View, false),
             new("Ctrl+Shift+,", "Str_TT_VideoSettings", KsCat.View, true, "Comma"),
             new("Ctrl+Shift+L", "Str_Btn_Library", KsCat.View, true, "L"),
             new("Ctrl+Shift+N", "Str_Lib_NewCollection", KsCat.File, true, "N"),
@@ -144,6 +144,7 @@ namespace KillerShot.Shell
 
             new("F1",       "Str_KS_ThisList", KsCat.Help, false, "F1"),
             new("F12",      "Str_KS_About",    KsCat.Help, false, "F12"),
+            new("Ctrl+,",   "Str_Settings_Title", KsCat.Help, true, "Comma"),
             new("Esc",      "Str_KS_Close",    KsCat.Help, false, "Esc"),
         ];
 

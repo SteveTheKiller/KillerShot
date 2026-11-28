@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Capturez, modifiez et organisez vos captures d’écran dans un album chiffré pour Windows. Un utilitaire GPLv3 de </sys:String>
-    <sys:String x:Key="Str_About_Rendering">RENDU</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Rendu</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatique</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Matériel</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Logiciel</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automatique utilise le rendu logiciel pendant les sessions Bureau à distance ou de prise en main, où le rendu matériel peut afficher une fenêtre noire. Les changements s'appliquent à la prochaine ouverture de la fenêtre.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Fermer dans la zone de notification</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Lancer au démarrage de Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Paramètres de l'application</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Comportement</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Afficher les raccourcis dans les menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Si cette option est désactivée, fermer la fenêtre quitte KillerShot et ses raccourcis cessent de fonctionner.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100 %</sys:String>

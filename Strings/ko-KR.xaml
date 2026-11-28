@@ -133,6 +133,9 @@
     <sys:String x:Key="Str_About_RenderHint">자동은 원격 데스크톱이나 원격 제어 세션에서 소프트웨어 렌더링을 사용합니다. 이런 세션에서는 하드웨어 렌더링 때 창이 검게 표시될 수 있습니다. 변경 사항은 다음에 창을 열 때 적용됩니다.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">닫을 때 시스템 트레이로</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Windows와 함께 시작</sys:String>
+    <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">메뉴에 바로 가기 키 표시</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">이 옵션을 끄면 창을 닫을 때 KillerShot이 종료되고 바로 가기 키도 작동하지 않습니다.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

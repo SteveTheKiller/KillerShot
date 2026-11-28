@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Pořizujte, upravujte a organizujte snímky obrazovky v šifrovaném albu pro Windows. Nástroj GPLv3 od </sys:String>
-    <sys:String x:Key="Str_About_Rendering">VYKRESLOVÁNÍ</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Vykreslování</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automaticky</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Software</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Automaticky používá softwarové vykreslování ve Vzdálené ploše a při vzdálené správě, kde hardwarové vykreslování může zobrazit černé okno. Změny platí při příštím otevření okna.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Zavírat do oznamovací oblasti</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Spouštět se systémem Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Zobrazovat zkratky v nabídkách</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Když je tato možnost vypnutá, zavřením okna se KillerShot ukončí a jeho klávesové zkratky přestanou fungovat.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100 %</sys:String>

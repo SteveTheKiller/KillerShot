@@ -29,6 +29,7 @@ namespace KillerShot.Shell
             BuildCaptureMenu();
             RefreshDocumentUi();
             RelocalizeSettingsWindows();
+            RelocalizeAppSettings();
             if (CaptureSettingsOpen) SyncCaptureOptions();
             if (VideoSettingsOpen) SyncVideoOptions();
             if (CaptureSettingsOpen || VideoSettingsOpen) BuildShortcutRows();

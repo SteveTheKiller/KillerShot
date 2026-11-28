@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Chụp, chỉnh sửa và sắp xếp ảnh chụp màn hình trong album được mã hóa cho Windows. Một tiện ích GPLv3 của </sys:String>
-    <sys:String x:Key="Str_About_Rendering">KẾT XUẤT</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Kết xuất</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Tự động</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Phần cứng</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Phần mềm</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Chế độ tự động dùng kết xuất phần mềm trong phiên Remote Desktop hoặc điều khiển từ xa, nơi kết xuất phần cứng có thể hiện cửa sổ màu đen. Thay đổi có hiệu lực ở lần mở cửa sổ tiếp theo.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Đóng xuống khay hệ thống</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Khởi động cùng Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Hiển thị phím tắt trong menu</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Khi tắt, đóng cửa sổ sẽ thoát KillerShot và các phím tắt của nó ngừng hoạt động.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

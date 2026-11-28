@@ -5,17 +5,17 @@ using KillerShot.Services;
 namespace KillerShot.Shell
 {
     /// <summary>
-    /// APP-OWNED: the rows KillerShot's About card adds to the shared core (Shell/About.cs): Start
-    /// with Windows (which starts in the tray), Close to system tray (on by default, kept in
-    /// KillerShot's own settings), and the rendering mode. Also dims the classic frame behind an
-    /// open overlay.
+    /// APP-OWNED: KillerShot's additions to the shared About core (Shell/About.cs), and the handlers
+    /// behind the App Settings boxes (Shell/AppSettings.cs): Start with Windows (which starts in the
+    /// tray), Close to system tray (on by default, kept in KillerShot's own settings), the Print
+    /// Screen key and the rendering mode. Also dims the classic frame behind an open overlay.
     /// </summary>
     public partial class MainWindow : IAboutStartup, IAboutExtras
     {
         bool IAboutStartup.StartWithWindows { set => AboutStartWithWindows.IsChecked = value; }
 
-        /// <summary>Runs as the card is filled: one overlay at a time, and the rows read their
-        /// current values.</summary>
+        /// <summary>Runs as the About card is filled: one overlay at a time, and the App Settings
+        /// values read their current state.</summary>
         void IAboutExtras.SyncExtraRows()
         {
             if (ShortcutsOverlay.Visibility == Visibility.Visible) ShortcutsOverlay.Visibility = Visibility.Collapsed;
@@ -75,7 +75,7 @@ namespace KillerShot.Shell
 
         private void PrintScreenKey_Click(object sender, RoutedEventArgs e) => SetPrintScreenKey(PrintScreenKeyToggle.IsChecked == true);
 
-        /// <summary>The tray menu changed it: the card shows the new state if it is open.</summary>
+        /// <summary>The tray menu changed it: App Settings shows the new state if it is open.</summary>
         internal void PrintScreenKeyChangedElsewhere() => SyncPrintScreenKey();
 
         /// <summary>The Print Screen checkbox, with what it does in its tooltip.</summary>

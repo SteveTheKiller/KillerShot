@@ -89,6 +89,7 @@ namespace KillerShot.Shell
         /// window does not hide with it, so the settings windows follow it by hand.</summary>
         private void FollowOwnerVisibility(object sender, DependencyPropertyChangedEventArgs e)
         {
+            AppSettingsFollowOwner();
             foreach (var lent in LentCards)
             {
                 if (lent.Window is not { } window) continue;

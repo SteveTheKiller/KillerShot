@@ -366,8 +366,9 @@
                     <Button x:Name="LibrarySearchButton" Style="{StaticResource RailButton}"
                             Click="LibrarySearchButton_Click" Content="&#xE721;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_Lib_Search}"/>
+                    <!-- E722, the camera, beside Video's E714: the gear (E713) is App Settings'. -->
                     <Button x:Name="CaptureSettingsButton" Style="{StaticResource RailButton}"
-                            Click="CaptureSettingsButton_Click" Content="&#xE713;" Margin="0,0,0,10"
+                            Click="CaptureSettingsButton_Click" Content="&#xE722;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_CaptureSettings}"/>
                     <Button x:Name="VideoSettingsButton" Style="{StaticResource RailButton}"
                             Click="VideoSettingsButton_Click" Content="&#xE714;" Margin="0,0,0,10"
@@ -388,7 +389,7 @@
                         </Button.ContextMenu>
                     </Button>
                     <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
-                            Click="ThemeButton_Click" Content="&#xE790;"
+                            Click="ThemeButton_Click" Content="&#xE790;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_Theme}">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ThemeMenu">
@@ -409,6 +410,11 @@
                             </ContextMenu>
                         </Button.ContextMenu>
                     </Button>
+                    <!-- App Settings (Ctrl+,): the bottom of the rail, below Theme. The tooltip, with
+                         its shortcut, is set in Shell/AppSettings.cs. -->
+                    <Button x:Name="SettingsButton" Style="{StaticResource RailButton}"
+                            Click="SettingsButton_Click" Content="&#xE713;"
+                            AutomationProperties.Name="{DynamicResource Str_Settings_Title}"/>
                 </StackPanel>
                 </kl:DockHost.Rail>
                 </kl:DockHost>
@@ -1267,64 +1273,10 @@
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
                             </Grid>
 
-                            <!-- About options belong below the raised identity pane, matching the
-                                 shared KillerPDF/Killer Tools About hierarchy. -->
-                            <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <CheckBox x:Name="AboutStartupUpdateCheck" FontSize="11" Margin="0,0,0,6"
-                                              Click="AboutStartupUpdateCheck_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <CheckBox x:Name="AboutStartWithWindows" FontSize="11" Click="AboutStartWithWindows_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <CheckBox x:Name="AboutShowShortcutsInMenus" FontSize="11" Margin="0,6,0,0"
-                                              IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                        <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <!-- The What's new card's own box, so a user who cleared it can turn it back on
-                                         (Shell/WhatsNew.cs keeps the two in step). -->
-                                    <CheckBox x:Name="AboutWhatsNewCheck" FontSize="11" Margin="0,6,0,0" Click="AboutWhatsNewCheck_Click">
-                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <!-- Use KillerShot for Print Screen (Services/PrintScreenKey.cs): while KillerShot
-                                         runs, a keyboard hook takes the Print Screen shortcuts ahead of Snipping Tool, and
-                                         Windows' own setting is never changed. The same switch is a tick item in the tray
-                                         menu. Its explanation is the tooltip. -->
-                                    <CheckBox x:Name="PrintScreenKeyToggle" FontSize="11" Margin="0,6,0,0" Click="PrintScreenKey_Click">
-                                        <TextBlock Text="{DynamicResource Str_CS_PrintScreenKey}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                </StackPanel>
-                                <!-- Two columns of even length, each ending with its option that carries an
-                                     explanation: Print Screen on the left, Close to system tray on the right. -->
-                                <StackPanel Grid.Column="2">
-                                <!-- Rendering is a dropdown: three radio rows took more room than the choice is
-                                     worth. The Remote Desktop explanation lives in the tooltip. -->
-                                <DockPanel ToolTip="{DynamicResource Str_About_RenderHint}">
-                                    <TextBlock Text="{DynamicResource Str_About_Rendering}" Foreground="{DynamicResource DimTextBrush}"
-                                               FontFamily="{DynamicResource UiFont}" FontSize="10" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <ComboBox x:Name="RenderModeCombo" FontSize="11"
-                                              SelectionChanged="RenderMode_SelectionChanged"
-                                              AutomationProperties.Name="{DynamicResource Str_About_Rendering}">
-                                        <ComboBoxItem Tag="Auto" Content="{DynamicResource Str_About_RenderAuto}"/>
-                                        <ComboBoxItem Tag="Hardware" Content="{DynamicResource Str_About_RenderHardware}"/>
-                                        <ComboBoxItem Tag="Software" Content="{DynamicResource Str_About_RenderSoftware}"/>
-                                    </ComboBox>
-                                </DockPanel>
-                                    <CheckBox x:Name="CloseToTrayCheck" FontSize="11" Margin="0,10,0,0"
-                                              Checked="CloseToTray_Changed" Unchecked="CloseToTray_Changed">
-                                        <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <TextBlock Text="{DynamicResource Str_About_CloseToTrayHint}"
-                                               Foreground="{DynamicResource DimTextBrush}" FontSize="10" Margin="0,4,0,0"
-                                               TextWrapping="Wrap"/>
-                                </StackPanel>
-                            </Grid>
+                            <!-- The app-wide options that sat here (start with Windows, the update check,
+                                 What's new, close to tray, Print Screen, shortcut hints and rendering) are
+                                 in App Settings now (Controls/AppSettingsDialog.xaml, Shell/AppSettings.cs).
+                                 About keeps only what the app is. -->
 
                             <!-- Update notice: shown only when a newer release is found -->
                             <Button x:Name="AboutUpdateButton" Style="{StaticResource OutlineButton}" Padding="14,7" Visibility="Collapsed" Margin="0,14,0,0"

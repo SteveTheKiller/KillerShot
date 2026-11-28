@@ -1,6 +1,7 @@
 namespace KillerShot.Features.About
 {
-    /// <summary>APP-OWNED: KillerShot's rows on the About card, filled as the card opens.</summary>
+    /// <summary>APP-OWNED: refreshes KillerShot's App Settings values as the About card opens. The
+    /// boxes themselves are in App Settings (Shell/AppSettings.cs).</summary>
     internal interface IAboutExtras
     {
         void SyncExtraRows();

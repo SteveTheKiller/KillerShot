@@ -122,13 +122,16 @@
     <sys:String x:Key="Str_KS_ToolbarStyle">Videz orodne vrstice</sys:String>
     <sys:String x:Key="Str_Btn_OK">V redu</sys:String>
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Zajemaj, urejaj in razvrščaj posnetke zaslona v šifriranem albumu za Windows. Z licenco GPLv3 je na voljo v zbirki </sys:String>
-    <sys:String x:Key="Str_About_Rendering">IZRISOVANJE</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Izrisovanje</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Samodejno</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Strojno</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Programsko</sys:String>
     <sys:String x:Key="Str_About_RenderHint">Samodejni način med sejami oddaljenega namizja ali oddaljenega upravljanja uporablja programsko izrisovanje, saj lahko strojno izrisovanje prikaže črno okno. Spremembe začnejo veljati ob naslednjem odprtju okna.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Ob zapiranju skrij v območje za obvestila</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Zaženi ob prijavi v Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavitve aplikacije</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Prikaži bližnjice v menijih</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Ko je ta možnost izklopljena, zapiranje okna konča KillerShot in njegove bližnjice prenehajo delovati.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>

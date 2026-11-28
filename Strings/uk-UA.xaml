@@ -126,13 +126,16 @@
 
     <!-- KillerShot -->
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Створюйте, редагуйте та впорядковуйте знімки екрана в зашифрованому альбомі для Windows. Утиліта з ліцензією GPLv3 від </sys:String>
-    <sys:String x:Key="Str_About_Rendering">ВІДОБРАЖЕННЯ</sys:String>
+    <sys:String x:Key="Str_About_Rendering">Відображення</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Автоматично</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Апаратне</sys:String>
     <sys:String x:Key="Str_About_RenderSoftware">Програмне</sys:String>
     <sys:String x:Key="Str_About_RenderHint">В автоматичному режимі використовується програмне відображення в сеансах віддаленого робочого стола та віддаленого керування, де апаратне відображення може показати чорне вікно. Зміни діють з наступного відкриття вікна.</sys:String>
     <sys:String x:Key="Str_About_CloseToTray">Згортати в системний трей під час закриття</sys:String>
     <sys:String x:Key="Str_About_StartWithWindows">Запускати разом із Windows</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметри застосунку</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Показувати сполучення клавіш у меню</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Якщо вимкнено, закриття вікна завершує KillerShot, і його сполучення клавіш перестають працювати.</sys:String>
     <sys:String x:Key="Str_Btn_ActualSize">100%</sys:String>
