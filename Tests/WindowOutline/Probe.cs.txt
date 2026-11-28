@@ -118,24 +118,29 @@ internal static class WindowOutline
     }
 
     // A main window with its settings dialog open over it, the dialog hanging past its right edge,
-    // and an unrelated window of another app further down.
-    static object OwnerAndDialogDesktop()
+    // a dialog opened from that dialog, an owned tool window (a palette or a menu) at the bottom
+    // right, and an unrelated window of another app further down.
+    static object OwnerAndDialogDesktop(bool joinDialogs = true)
     {
         var frozenType = asm.GetType("KillerShot.Capture.FrozenDesktop", true)!;
         var windowBounds = asm.GetType("KillerShot.Capture.WindowBounds", true)!;
         var topWindow = asm.GetType("KillerShot.Capture.TopWindow", true)!;
         var monitor = asm.GetType("KillerShot.Capture.MonitorBounds", true)!;
-        IntPtr main = 0x100, dialog = 0x200, other = 0x300;
+        IntPtr main = 0x100, dialog = 0x200, other = 0x300, nested = 0x400, tool = 0x500;
         object WB(IntPtr h, object r) => Activator.CreateInstance(windowBounds, h, r)!;
-        object TW(IntPtr h, uint pid, object r, bool popup, IntPtr[] owners) =>
-            Activator.CreateInstance(topWindow, h, pid, r, popup, owners)!;
+        object TW(IntPtr h, uint pid, object r, bool popup, IntPtr[] owners, bool isDialog) =>
+            Activator.CreateInstance(topWindow, h, pid, r, popup, owners, isDialog)!;
         var mainRect = Rect(0, 0, 800, 600);
         var dialogRect = Rect(500, 300, 900, 650);
+        var nestedRect = Rect(700, 500, 780, 560);
+        // Off to the side, where no hit test below points.
+        var toolRect = Rect(910, 10, 990, 100);
         var otherRect = Rect(0, 0, 1000, 800);
-        var windows = Typed(windowBounds, WB(dialog, dialogRect), WB(main, mainRect), WB(other, otherRect));
-        var tops = Typed(topWindow, TW(dialog, 7, dialogRect, true, [main]), TW(main, 7, mainRect, false, []), TW(other, 9, otherRect, false, []));
+        var windows = Typed(windowBounds, WB(tool, toolRect), WB(nested, nestedRect), WB(dialog, dialogRect), WB(main, mainRect), WB(other, otherRect));
+        var tops = Typed(topWindow, TW(tool, 7, toolRect, true, [main], false), TW(nested, 7, nestedRect, false, [dialog, main], true),
+            TW(dialog, 7, dialogRect, true, [main], true), TW(main, 7, mainRect, false, [], false), TW(other, 9, otherRect, false, [], false));
         var monitors = Typed(monitor, Activator.CreateInstance(monitor, IntPtr.Zero, Rect(0, 0, 1000, 800), true)!);
-        return frozenType.GetConstructors(Any)[0].Invoke([Rect(0, 0, 1000, 800), new byte[1000 * 800 * 4], monitors, windows, tops]);
+        return frozenType.GetConstructors(Any)[0].Invoke([Rect(0, 0, 1000, 800), new byte[1000 * 800 * 4], monitors, windows, tops, joinDialogs]);
     }
 
     static object Point(int x, int y)
@@ -177,6 +182,22 @@ internal static class WindowOutline
         var listed = windows.Cast<object>().Select(w => ((IntPtr)w.GetType().GetProperty("Handle")!.GetValue(w)!, Show(w.GetType().GetProperty("Bounds")!.GetValue(w)!))).ToList();
         Check("F2 lists the dialog and the main window with its dialog",
             listed.Contains((0x200, "500,300,900,650")) && listed.Contains((0x100, "0,0,900,650")), string.Join("; ", listed));
+
+        // The window shortcut takes the active window. When that is a dialog, it takes the window
+        // the dialog belongs to, which brings the dialog with it.
+        var ownerOf = frozen.GetType().GetMethod("DialogOwner", Any)!;
+        Check("The window shortcut on a dialog takes the window it belongs to", (IntPtr)ownerOf.Invoke(frozen, [(IntPtr)0x200])! == 0x100);
+        Check("The window shortcut on a dialog's dialog takes the main window", (IntPtr)ownerOf.Invoke(frozen, [(IntPtr)0x400])! == 0x100);
+        Check("The window shortcut on a main window keeps it", (IntPtr)ownerOf.Invoke(frozen, [(IntPtr)0x100])! == 0x100);
+        Check("The window shortcut on a tool window keeps it", (IntPtr)ownerOf.Invoke(frozen, [(IntPtr)0x500])! == 0x500);
+
+        // With dialogs left out, every window is its own frame, and the shortcut takes the dialog.
+        var alone = OwnerAndDialogDesktop(joinDialogs: false);
+        var hitAlone = alone.GetType().GetMethod("WindowAt", Any)!.Invoke(alone, [Point(100, 100)])!;
+        var aloneBounds = hitAlone.GetType().GetProperty("Bounds")!.GetValue(hitAlone)!;
+        Check("With dialogs left out, the main window is picked alone", Same(aloneBounds, 0, 0, 800, 600), Show(aloneBounds));
+        Check("With dialogs left out, the window shortcut on a dialog takes the dialog",
+            (IntPtr)alone.GetType().GetMethod("DialogOwner", Any)!.Invoke(alone, [(IntPtr)0x200])! == 0x200);
     }
 
     static byte[] Solid(int w, int h, byte b, byte g, byte r)

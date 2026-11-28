@@ -159,6 +159,14 @@ internal static class CaptureSettings
         set => Settings.SetBool("PickWindow", value);
     }
 
+    /// <summary>A window capture brings the dialogs the window has open over it, and the window
+    /// shortcut on a dialog takes the window it belongs to. Off, every window is captured alone.</summary>
+    public static bool WindowDialogs
+    {
+        get => Settings.GetBool("WindowDialogs", true);
+        set => Settings.SetBool("WindowDialogs", value);
+    }
+
     public static bool PrintShrink
     {
         get => Settings.GetBool("PrintShrink", true);

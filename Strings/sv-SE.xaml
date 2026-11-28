@@ -363,6 +363,7 @@
     <sys:String x:Key="Str_CS_Format">Format</sys:String>
     <sys:String x:Key="Str_CS_Output">UTDATAFIL</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Med fönsterkortkommandot kan jag klicka på fönstret jag vill ta en skärmbild av</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Ta en skärmbild av ett fönster tillsammans med dess öppna dialogrutor</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Platshållare: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Förstora små bilder så att de fyller sidan</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Rotera så att bilden följer sidans orientering</sys:String>

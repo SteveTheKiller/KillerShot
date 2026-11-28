@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Format</sys:String>
     <sys:String x:Key="Str_CS_Output">AUSGABEDATEI</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Mit der Fenster-Tastenkombination das Fenster per Klick wählen</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Ein Fenster zusammen mit seinen offenen Dialogen aufnehmen</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Platzhalter: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Kleine Bilder auf Seitengröße vergrößern</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Zur Anpassung an die Seitenausrichtung drehen</sys:String>

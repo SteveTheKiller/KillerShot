@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Формат</sys:String>
     <sys:String x:Key="Str_CS_Output">ВЫХОДНОЙ ФАЙЛ</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Сочетание для окна позволяет выбрать окно щелчком</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Снимать окно вместе с открытыми в нём диалогами</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Подстановки: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Увеличивать маленькие изображения до размера страницы</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Поворачивать по ориентации страницы</sys:String>

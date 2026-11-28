@@ -131,6 +131,8 @@ internal static class Win32
     public const int GWL_STYLE = -16;
     public const int GWL_EXSTYLE = -20;
     public const uint WS_EX_LAYERED = 0x00080000;
+    public const uint WS_EX_TOOLWINDOW = 0x00000080;
+    public const uint WS_EX_NOACTIVATE = 0x08000000;
     public const uint WS_POPUP = 0x80000000, WS_CAPTION = 0x00C00000;
     [DllImport("user32.dll")] public static extern bool GetCursorInfo(ref CURSORINFO info);
     [DllImport("user32.dll")] public static extern bool GetIconInfo(IntPtr hIcon, out ICONINFO info);

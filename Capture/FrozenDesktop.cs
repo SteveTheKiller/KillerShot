@@ -12,8 +12,9 @@ internal sealed record MonitorBounds(IntPtr Handle, Win32.RECT Bounds, bool Prim
 internal sealed record WindowBounds(IntPtr Handle, Win32.RECT Bounds);
 
 /// <summary>A visible top-level window recorded at freeze time, with its process and whether it is a
-/// captionless popup: a context menu, flyout or tooltip that floats over its app's window.</summary>
-internal sealed record TopWindow(IntPtr Handle, uint ProcessId, Win32.RECT Bounds, bool Popup, IReadOnlyList<IntPtr>? Owners = null);
+/// captionless popup: a context menu, flyout or tooltip that floats over its app's window. A dialog
+/// is an owned window that can take focus, unlike a tool window, menu or tooltip.</summary>
+internal sealed record TopWindow(IntPtr Handle, uint ProcessId, Win32.RECT Bounds, bool Popup, IReadOnlyList<IntPtr>? Owners = null, bool Dialog = false);
 
 /// <summary>A copy of the whole virtual desktop taken the moment a capture starts. Region,
 /// monitor and all-monitor modes crop from it, so open menus and tooltips stay in the picture
@@ -33,39 +34,57 @@ internal sealed class FrozenDesktop
     // Each window's own frame, in the same order as Windows, for hit testing.
     private readonly IReadOnlyList<WindowBounds> _frames;
 
+    /// <summary>Whether a window capture brings the dialogs the window has open over it.</summary>
+    public bool JoinsDialogs { get; }
+
     internal FrozenDesktop(Win32.RECT bounds, byte[] pixels, IReadOnlyList<MonitorBounds> monitors, IReadOnlyList<WindowBounds> windows,
-        IReadOnlyList<TopWindow>? topWindows = null)
+        IReadOnlyList<TopWindow>? topWindows = null, bool joinDialogs = true)
     {
         Bounds = bounds;
         _pixels = pixels;
         Monitors = monitors;
         _frames = windows;
         TopWindows = topWindows ?? [];
-        Windows = windows.Select(w => w with { Bounds = WithOwnedDialogs(w) }).ToList();
+        JoinsDialogs = joinDialogs;
+        Windows = joinDialogs ? windows.Select(w => w with { Bounds = WithDialogs(w) }).ToList() : windows;
     }
 
-    /// <summary>The window's frame joined with the frames of the capturable windows it owns that sat
-    /// over it: its dialogs, directly or through another dialog.</summary>
-    private Win32.RECT WithOwnedDialogs(WindowBounds window)
+    /// <summary>The window's frame joined with the frames of the dialogs it has open over it,
+    /// directly or through another dialog.</summary>
+    private Win32.RECT WithDialogs(WindowBounds window)
     {
         var r = window.Bounds;
-        foreach (var owned in OwnedOver(window.Handle))
-            if (_frames.FirstOrDefault(f => f.Handle == owned.Handle) is { } frame)
+        foreach (var dialog in DialogsOver(window.Handle))
+            if (_frames.FirstOrDefault(f => f.Handle == dialog.Handle) is { } frame)
                 r = Win32.RECT.Union(r, frame.Bounds);
         return r;
     }
 
-    /// <summary>The same app's windows above <paramref name="window"/> in z-order that it owns,
-    /// directly or through another of them, topmost first.</summary>
-    public IEnumerable<TopWindow> OwnedOver(IntPtr window)
+    /// <summary>The same app's dialogs above <paramref name="window"/> in z-order that it owns,
+    /// directly or through another dialog, topmost first.</summary>
+    public IEnumerable<TopWindow> DialogsOver(IntPtr window)
     {
         var owner = TopWindows.FirstOrDefault(t => t.Handle == window);
         if (owner is null) yield break;
         foreach (var t in TopWindows)
         {
             if (t.Handle == window) yield break;
-            if (t.ProcessId == owner.ProcessId && t.Owners?.Contains(window) == true) yield return t;
+            if (t.Dialog && t.ProcessId == owner.ProcessId && t.Owners?.Contains(window) == true) yield return t;
         }
+    }
+
+    /// <summary>The window a window capture of <paramref name="window"/> takes: for a dialog, while
+    /// dialogs join their windows, the outermost capturable window it belongs to, which brings the
+    /// dialog with it. Any other window is taken as it is.</summary>
+    public IntPtr DialogOwner(IntPtr window)
+    {
+        if (!JoinsDialogs || TopWindows.FirstOrDefault(t => t.Handle == window) is not { Dialog: true, Owners: { } owners } dialog)
+            return window;
+        for (int i = owners.Count - 1; i >= 0; i--)
+            if (_frames.Any(f => f.Handle == owners[i])
+                && TopWindows.FirstOrDefault(t => t.Handle == owners[i]) is { } owner && owner.ProcessId == dialog.ProcessId)
+                return owners[i];
+        return window;
     }
 
     /// <summary>Visible top-level windows in z-order, topmost first, with their process and popup style.</summary>
@@ -80,7 +99,10 @@ internal sealed class FrozenDesktop
             Win32.GetWindowThreadProcessId(h, out uint pid);
             uint style = unchecked((uint)Win32.GetWindowLong(h, Win32.GWL_STYLE));
             bool popup = (style & Win32.WS_POPUP) != 0 && (style & Win32.WS_CAPTION) != Win32.WS_CAPTION;
-            list.Add(new TopWindow(h, pid, r, popup, OwnerChain(h)));
+            uint ex = unchecked((uint)Win32.GetWindowLong(h, Win32.GWL_EXSTYLE));
+            var owners = OwnerChain(h);
+            bool dialog = owners.Count > 0 && (ex & (Win32.WS_EX_TOOLWINDOW | Win32.WS_EX_NOACTIVATE)) == 0;
+            list.Add(new TopWindow(h, pid, r, popup, owners, dialog));
             return true;
         }, IntPtr.Zero);
         return list;
@@ -190,7 +212,8 @@ internal sealed class FrozenDesktop
             GdiFlush();
             var pixels = new byte[(long)w * h * 4];
             Marshal.Copy(bits, pixels, 0, pixels.Length);
-            return new FrozenDesktop(new Win32.RECT(x, y, x + w, y + h), pixels, EnumerateMonitors(), EnumerateWindows(), EnumerateTopWindows());
+            return new FrozenDesktop(new Win32.RECT(x, y, x + w, y + h), pixels, EnumerateMonitors(), EnumerateWindows(), EnumerateTopWindows(),
+                Services.CaptureSettings.WindowDialogs);
         }
         finally
         {

@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">ফরম্যাট</sys:String>
     <sys:String x:Key="Str_CS_Output">আউটপুট ফাইল</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">উইন্ডো শর্টকাটে ক্লিক করে ক্যাপচারের উইন্ডো বেছে নিতে দিন</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">উইন্ডোর সাথে তার খোলা ডায়ালগগুলোও ক্যাপচার করুন</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">প্লেসহোল্ডার: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">ছোট ছবি পৃষ্ঠার মাপে বড় করুন</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">পৃষ্ঠার দিক অনুযায়ী ঘোরান</sys:String>

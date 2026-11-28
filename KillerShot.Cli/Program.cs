@@ -544,6 +544,7 @@ public static class Program
 
         var frozen = Freeze(cursor);
         if (shutter) ShutterSound.Play();
+        if (mode == CaptureMode.Window && !pick && o.Value("window") is null) window = frozen.DialogOwner(window);
         BitmapSource? bmp = null;
         bool usedGraphicsCapture = false;
         switch (mode)
@@ -1292,6 +1293,7 @@ public static class Program
             ("includeCursor", CaptureSettings.IncludeCursor),
             ("playSound", CaptureSettings.PlaySound),
             ("pickWindow", CaptureSettings.PickWindow),
+            ("windowDialogs", CaptureSettings.WindowDialogs),
             ("askToSave", CaptureSettings.AskToSave),
             ("openEditorAfterCapture", CaptureSettings.OpenEditorAfterCapture),
             ("notify", CaptureSettings.Notify),
@@ -1396,6 +1398,7 @@ public static class Program
             "capture.includecursor" => () => CaptureSettings.IncludeCursor = Bool(raw),
             "capture.playsound" => () => CaptureSettings.PlaySound = Bool(raw),
             "capture.pickwindow" => () => CaptureSettings.PickWindow = Bool(raw),
+            "capture.windowdialogs" => () => CaptureSettings.WindowDialogs = Bool(raw),
             "capture.asktosave" => () => CaptureSettings.AskToSave = Bool(raw),
             "capture.openeditoraftercapture" => () => CaptureSettings.OpenEditorAfterCapture = Bool(raw),
             "capture.notify" => () => CaptureSettings.Notify = Bool(raw),

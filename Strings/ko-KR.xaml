@@ -363,6 +363,7 @@
     <sys:String x:Key="Str_CS_Format">형식</sys:String>
     <sys:String x:Key="Str_CS_Output">출력 파일</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">창 바로 가기 키를 누른 뒤 캡처할 창을 클릭해서 선택</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">창을 열려 있는 대화 상자와 함께 캡처</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">자리 표시자: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">작은 사진을 페이지에 맞게 확대</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">페이지 방향에 맞게 회전</sys:String>

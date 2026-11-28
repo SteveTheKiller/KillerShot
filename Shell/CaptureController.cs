@@ -141,7 +141,8 @@ internal sealed partial class CaptureController
             else switch (mode)
             {
                 case CaptureMode.Window:
-                    var target = WindowCapture.CapturableRoot(foreground);
+                    // A dialog in front brings the window it belongs to, unless dialogs are captured alone.
+                    var target = frozen.DialogOwner(WindowCapture.CapturableRoot(foreground));
                     if (target == IntPtr.Zero)
                     {
                         // Nothing capturable in front (desktop, taskbar, our own window): use the monitor.

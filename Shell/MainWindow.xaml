@@ -789,6 +789,7 @@
                                         <CheckBox x:Name="CursorToggle" Content="{DynamicResource Str_CS_Cursor}" Style="{StaticResource CsCheck}"/>
                                         <CheckBox x:Name="SoundToggle" Content="{DynamicResource Str_CS_Sound}" Style="{StaticResource CsCheck}"/>
                                         <CheckBox x:Name="PickWindowToggle" Content="{DynamicResource Str_CS_PickWindow}" Style="{StaticResource CsCheck}"/>
+                                        <CheckBox x:Name="WindowDialogsToggle" Content="{DynamicResource Str_CS_WindowDialogs}" Style="{StaticResource CsCheck}"/>
 
                                         <!-- Printing sits under Capture so the two columns end near the same height. -->
                                         <TextBlock Text="{DynamicResource Str_CS_Printing}" Style="{StaticResource CsHeading}" Margin="0,16,0,6"/>

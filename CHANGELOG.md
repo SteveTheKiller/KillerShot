@@ -11,7 +11,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 
 ### Fixed
 - A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.
-- A window captured with its dialog open keeps the part of the dialog that hangs past the window's edge, and the window picker's highlight covers it. The dialog is drawn from its own surface, with its rounded corners showing the window behind.
+- A window captured with its dialog open keeps the part of the dialog that hangs past the window's edge, and the window picker's highlight covers it. The dialog is drawn from its own surface, with its rounded corners showing the window behind. The window shortcut pressed on a dialog captures the window it belongs to with the dialog over it, instead of the dialog alone.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - Save and Open in the file dialog turn on as soon as a folder is read, instead of staying grayed out while thousands of files are drawn.
@@ -35,6 +35,7 @@ KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - Files tabs take KillerPDF's shape: 165px wide with rounded tops, and the active tab's foot curves out into its page under an accent line. A long folder name fades out and scrolls to its end when you point at the tab.
 
 ### Added
+- Capture Settings has a "Capture a window together with the dialogs it has open" box, on by default. Turned off, the window picker picks a dialog or its window on its own, and the window shortcut takes whichever is in front. The command line sets it as `capture.windowDialogs`.
 - Swedish and Korean interface languages. Both start as machine translations for native speakers to refine.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds Start with Windows, the startup update check, What's new, close to tray, the Print Screen key, shortcuts in menus and rendering, and About keeps the version, signature and update check. Behavior and Startup sit side by side, and every option lights up under the pointer.

@@ -366,6 +366,7 @@
     <sys:String x:Key="Str_CS_Format">Format</sys:String>
     <sys:String x:Key="Str_CS_Output">OUTPUT FILE</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">The window shortcut lets me click the window to capture</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Capture a window together with the dialogs it has open</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Placeholders: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Enlarge small pictures to fit the page</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Rotate to match the page orientation</sys:String>

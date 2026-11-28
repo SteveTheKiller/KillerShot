@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">形式</sys:String>
     <sys:String x:Key="Str_CS_Output">出力ファイル</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">ウィンドウのショートカットでは、キャプチャするウィンドウをクリックで選ぶ</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">ウィンドウを開いているダイアログと一緒にキャプチャする</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">プレースホルダー: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">小さい画像をページに合わせて拡大</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">ページの向きに合わせて回転</sys:String>

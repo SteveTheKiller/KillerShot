@@ -359,6 +359,7 @@
     <sys:String x:Key="Str_CS_Format">Oblika</sys:String>
     <sys:String x:Key="Str_CS_Output">IZHODNA DATOTEKA</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Bližnjica za okno omogoča izbiro okna s klikom</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Zajemi okno skupaj z odprtimi pogovornimi okni</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Nadomestna polja: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Povečaj majhne slike, da zapolnijo stran</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Zasukaj glede na usmerjenost strani</sys:String>

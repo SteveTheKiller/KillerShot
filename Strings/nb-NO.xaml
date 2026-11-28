@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Format</sys:String>
     <sys:String x:Key="Str_CS_Output">UTDATAFIL</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Vindu-hurtigtasten lar meg klikke på vinduet som skal tas</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Ta et vindu sammen med dialogboksene det har åpne</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Plassholdere: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Forstørr små bilder til siden</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Roter etter sideretningen</sys:String>

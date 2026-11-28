@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Пішім</sys:String>
     <sys:String x:Key="Str_CS_Output">ШЫҒЫС ФАЙЛ</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Терезе тіркесімі түсірілетін терезені басып таңдауға мүмкіндік береді</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Терезені ашық тұрған диалогтарымен бірге түсіру</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Толтырғыштар: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Кіші суреттерді бетке дейін үлкейту</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Бет бағдарына қарай бұру</sys:String>

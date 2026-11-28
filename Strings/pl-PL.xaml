@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Format</sys:String>
     <sys:String x:Key="Str_CS_Output">PLIK WYJŚCIOWY</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Skrót okna pozwala kliknąć okno do przechwycenia</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Przechwytuj okno razem z otwartymi w nim oknami dialogowymi</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Symbole: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Powiększaj małe obrazy do rozmiaru strony</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Obracaj zgodnie z orientacją strony</sys:String>

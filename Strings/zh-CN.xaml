@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">格式</sys:String>
     <sys:String x:Key="Str_CS_Output">输出文件</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">窗口快捷键改为点击选择要截取的窗口</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">截取窗口时一并截取它打开的对话框</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">占位符：{0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">将小图放大以适应页面</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">按页面方向旋转</sys:String>

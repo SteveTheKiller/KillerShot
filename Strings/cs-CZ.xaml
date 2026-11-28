@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Formát</sys:String>
     <sys:String x:Key="Str_CS_Output">VÝSTUPNÍ SOUBOR</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Zkratka okna mi dovolí kliknout na okno, které chci zachytit</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Zachytit okno spolu s dialogy, které má otevřené</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Zástupné symboly: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Zvětšit malé obrázky na stránku</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Otočit podle orientace stránky</sys:String>

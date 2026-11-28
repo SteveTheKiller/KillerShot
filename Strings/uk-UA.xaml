@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Формат</sys:String>
     <sys:String x:Key="Str_CS_Output">ВИХІДНИЙ ФАЙЛ</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Сполучення для вікна дає змогу вибрати вікно клацанням</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Знімати вікно разом із відкритими в ньому діалогами</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Підстановки: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Збільшувати малі зображення до розміру сторінки</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Повертати за орієнтацією сторінки</sys:String>

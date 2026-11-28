@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Formato</sys:String>
     <sys:String x:Key="Str_CS_Output">ARQUIVO DE SAÍDA</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">O atalho de janela me deixa clicar na janela a capturar</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Capturar a janela junto com as caixas de diálogo que ela tem abertas</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Marcadores: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Ampliar imagens pequenas para caber na página</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Girar conforme a orientação da página</sys:String>

@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Formato</sys:String>
     <sys:String x:Key="Str_CS_Output">FILE DI OUTPUT</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">La scorciatoia finestra mi fa scegliere la finestra con un clic</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Cattura una finestra insieme alle finestre di dialogo che ha aperte</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Segnaposto: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Ingrandisci le immagini piccole alla pagina</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Ruota secondo l'orientamento della pagina</sys:String>

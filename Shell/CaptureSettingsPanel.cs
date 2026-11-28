@@ -67,6 +67,7 @@ namespace KillerShot.Shell
             CursorToggle.IsChecked = CaptureSettings.IncludeCursor;
             SoundToggle.IsChecked = CaptureSettings.PlaySound;
             PickWindowToggle.IsChecked = CaptureSettings.PickWindow;
+            WindowDialogsToggle.IsChecked = CaptureSettings.WindowDialogs;
             PrintShrinkToggle.IsChecked = CaptureSettings.PrintShrink;
             PrintEnlargeToggle.IsChecked = CaptureSettings.PrintEnlarge;
             PrintRotateToggle.IsChecked = CaptureSettings.PrintRotate;
@@ -227,6 +228,7 @@ namespace KillerShot.Shell
             else if (box == CursorToggle) CaptureSettings.IncludeCursor = on;
             else if (box == SoundToggle) CaptureSettings.PlaySound = on;
             else if (box == PickWindowToggle) CaptureSettings.PickWindow = on;
+            else if (box == WindowDialogsToggle) CaptureSettings.WindowDialogs = on;
             else if (box == PrintShrinkToggle) CaptureSettings.PrintShrink = on;
             else if (box == PrintEnlargeToggle) CaptureSettings.PrintEnlarge = on;
             else if (box == PrintRotateToggle) CaptureSettings.PrintRotate = on;

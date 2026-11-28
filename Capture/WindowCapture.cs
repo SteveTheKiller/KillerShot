@@ -164,11 +164,13 @@ internal static class WindowCapture
         var pasted = new List<Win32.RECT>();
         foreach (var t in frozen.KeptOver(hwnd).Reverse())
         {
-            if (t.Owners?.Contains(hwnd) == true && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
-                && await GrabOutlineAsync(t.Handle, frame, frozen, timeoutMs, cursor) is { } dialog)
+            bool dialog = t.Dialog && t.Owners?.Contains(hwnd) == true;
+            if (dialog && !frozen.JoinsDialogs) continue;
+            if (dialog && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
+                && await GrabOutlineAsync(t.Handle, frame, frozen, timeoutMs, cursor) is { } grabbed)
             {
-                layers.Add(dialog);
-                canvas = Win32.RECT.Union(canvas, dialog.Rect);
+                layers.Add(grabbed);
+                canvas = Win32.RECT.Union(canvas, grabbed.Rect);
             }
             else layers.Add((Array.Empty<byte>(), t.Bounds));
         }

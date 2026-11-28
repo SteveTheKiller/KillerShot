@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Định dạng</sys:String>
     <sys:String x:Key="Str_CS_Output">TỆP ĐẦU RA</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Phím tắt cửa sổ cho phép tôi bấm chọn cửa sổ cần chụp</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Chụp cửa sổ cùng với các hộp thoại nó đang mở</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Biến thay thế: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Phóng to ảnh nhỏ cho vừa trang</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Xoay theo hướng trang</sys:String>

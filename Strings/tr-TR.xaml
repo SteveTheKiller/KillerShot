@@ -362,6 +362,7 @@
     <sys:String x:Key="Str_CS_Format">Biçim</sys:String>
     <sys:String x:Key="Str_CS_Output">ÇIKTI DOSYASI</sys:String>
     <sys:String x:Key="Str_CS_PickWindow">Pencere kısayolu yakalanacak pencereyi tıklayarak seçmemi sağlasın</sys:String>
+    <sys:String x:Key="Str_CS_WindowDialogs">Pencereyi açık iletişim kutularıyla birlikte yakala</sys:String>
     <sys:String x:Key="Str_CS_Placeholders">Yer tutucular: {0}</sys:String>
     <sys:String x:Key="Str_CS_PrintEnlarge">Küçük resimleri sayfaya sığacak şekilde büyüt</sys:String>
     <sys:String x:Key="Str_CS_PrintRotate">Sayfa yönüne göre döndür</sys:String>
