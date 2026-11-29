@@ -10,6 +10,7 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
+- In Light, text fields have a darker edge, so they stand out from the window.
 - A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.
 - A window captured with its dialog open keeps the part of the dialog that hangs past the window's edge, and the window picker's highlight covers it. The dialog is drawn from its own surface, with its rounded corners showing the window behind. The window shortcut pressed on a dialog captures the window it belongs to with the dialog over it, instead of the dialog alone.
 - Dialogs sit 8px from the window's sides, under the title bar and above their buttons, instead of up to 24px.
@@ -38,7 +39,6 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - The color picker's hue strip reaches the right edge, and its handle is the theme's slider thumb. The color square sits closer to the title.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
 - Files tabs take KillerPDF's shape: 165px wide with rounded tops, and the active tab's foot curves out into its page under an accent line. A long folder name fades out and scrolls to its end when you point at the tab.
-- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
 - The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
