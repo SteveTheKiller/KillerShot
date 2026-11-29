@@ -39,6 +39,8 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - Files tabs take KillerPDF's shape: 165px wide with rounded tops, and the active tab's foot curves out into its page under an accent line. A long folder name fades out and scrolls to its end when you point at the tab.
 - The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 - The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
+- The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
+- Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
 
 ### Added
 - Capture Settings has a "Capture a window together with the dialogs it has open" box, on by default. Turned off, the window picker picks a dialog or its window on its own, and the window shortcut takes whichever is in front. The command line sets it as `capture.windowDialogs`.
