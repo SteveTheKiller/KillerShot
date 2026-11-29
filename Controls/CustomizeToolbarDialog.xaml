@@ -8,7 +8,7 @@
         xmlns:icons="clr-namespace:KillerShot.Controls"
         xmlns:kui="clr-namespace:KillerShot.Controls"
         Title="KillerShot"
-        Width="660" Height="580"
+        Width="632" Height="560"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -91,10 +91,10 @@
                 </Border>
 
                 <!-- Body: the hint, the toolbar list, the move buttons and the More menu list. -->
-                <Grid x:Name="BodyHost" Grid.Row="1" Margin="22,12,22,6"/>
+                <Grid x:Name="BodyHost" Grid.Row="1" Margin="8,8,8,0"/>
 
                 <!-- Buttons: Reset on the left, Cancel and OK on the right. -->
-                <DockPanel Grid.Row="2" LastChildFill="False" Margin="22,6,22,20">
+                <DockPanel Grid.Row="2" LastChildFill="False" Margin="8,8,8,8">
                     <Button x:Name="ResetButton" DockPanel.Dock="Left" Click="Reset_Click"
                             Style="{StaticResource SurfaceButton}"
                             Height="28" MinWidth="80" Padding="12,2"/>

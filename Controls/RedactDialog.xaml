@@ -7,7 +7,7 @@
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:local="clr-namespace:KillerShot.Controls"
         Title="KillerShot"
-        Width="430" SizeToContent="Height"
+        Width="398" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -83,7 +83,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="24,16,24,6">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock Text="{DynamicResource Str_Redact_Title}" Foreground="{DynamicResource TextBrush}"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                TextOptions.TextFormattingMode="Ideal" TextWrapping="Wrap"/>
@@ -129,7 +129,7 @@
                                Margin="0,12,0,0" Visibility="Collapsed"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,14,24,20">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Close_Click" IsCancel="True"
                             Style="{StaticResource SurfaceButton}"
                             Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>

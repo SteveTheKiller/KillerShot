@@ -8,7 +8,7 @@
         xmlns:kui="clr-namespace:KillerShot.Controls"
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         Title="KillerShot"
-        Width="400" SizeToContent="Height"
+        Width="368" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -87,7 +87,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="24,18,24,16">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock x:Name="HeadingText" theme:HeadingAccent.Enabled="True"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="17"
                                TextOptions.TextFormattingMode="Ideal" TextWrapping="Wrap" Margin="0,0,0,10"/>
@@ -111,7 +111,7 @@
                                TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,0,24,20">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="CancelButton" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Style="{StaticResource SurfaceButton}" Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>
                     <Button x:Name="OkButton" Click="OK_Click" Style="{StaticResource OutlineButton}"

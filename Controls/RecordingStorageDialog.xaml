@@ -7,7 +7,7 @@
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:local="clr-namespace:KillerShot.Controls"
         Title="KillerShot"
-        Width="470" SizeToContent="Height"
+        Width="438" SizeToContent="Height"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -134,7 +134,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="24,16,24,6">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <!-- The clip first, so the dialog opens by saying where it went. -->
                     <Grid Margin="0,0,0,16">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -183,7 +183,7 @@
                                FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,14,24,20">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="OpenClipButton" Content="{DynamicResource Str_Rec_OpenClip}" Click="OpenClip_Click"
                             Style="{StaticResource SurfaceButton}"
                             Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>
