@@ -1,8 +1,8 @@
 # KillerShot Changelog
 
-## [1.2.3] - Unreleased
+## [1.3.0] - Unreleased
 
-KillerShot 1.2.3 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
+KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
 
 ### Security
 - Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. Elevated installs and updates also refuse a signature whose revocation check couldn't reach the certificate authority, instead of accepting it from cache.
