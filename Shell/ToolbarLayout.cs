@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using KillerFamily.Controls;
@@ -382,13 +383,83 @@ namespace KillerShot.Shell
         private void SetToolbarHidden(bool hidden, bool announce)
         {
             _toolbarHidden = hidden;
-            ToolbarGrid.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+            // Startup restores the saved state instantly; a toggle from the user glides.
+            if (announce && IsLoaded) AnimateToolbarRow(hidden);
+            else
+            {
+                ++_toolbarSlideGeneration;
+                ToolbarRowDef.BeginAnimation(RowDefinition.MaxHeightProperty, null);
+                ToolbarRowDef.ClearValue(RowDefinition.MaxHeightProperty);
+                ToolbarGrid.ClearValue(HeightProperty);
+                ToolbarGrid.ClearValue(VerticalAlignmentProperty);
+                ToolbarGrid.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
+                ToolbarRowDef.MinHeight = hidden ? 0 : ToolbarRowMinHeight;
+            }
             ToolbarOverflowButton.Visibility = hidden ? Visibility.Visible : Visibility.Collapsed;
-            ToolbarRowDef.MinHeight = hidden ? 0 : 42;
             Settings.SetBool("ToolbarHidden", hidden);
             SyncToolbarMenuChecks();
             if (announce) StatusText.Text = Loc(hidden ? "Str_St_ToolbarHidden" : "Str_St_ToolbarShown");
             if (!hidden) QueueToolbarReflow();
+        }
+
+        // The toolbar row glides shut and open the way KillerPDF's toolbar and sidebar do: 280 ms on
+        // a cubic ease. ToolbarGrid is frozen at its full height and pinned to the top of its row
+        // while the row's MaxHeight runs, so the shrinking row clips the buttons instead of
+        // squeezing them and the editor card slides up over them. The frozen size also keeps the
+        // overflow reflow from running on every frame.
+        private const double ToolbarRowMinHeight = 42;
+        private const int ToolbarSlideMs = 280;
+        private long _toolbarSlideGeneration;
+
+        private void AnimateToolbarRow(bool hide)
+        {
+            long generation = ++_toolbarSlideGeneration;
+            RowDefinition row = ToolbarRowDef;
+
+            // Start from wherever the row is now, so a toggle that reverses a glide mid-way turns
+            // around in place instead of jumping.
+            double from = ToolbarGrid.Visibility == Visibility.Visible ? row.ActualHeight : 0;
+            if (!hide)
+            {
+                // Lay the row out once at its natural height to learn the target. UpdateLayout runs
+                // before the next render, so the full-height row never paints.
+                row.BeginAnimation(RowDefinition.MaxHeightProperty, null);
+                row.ClearValue(RowDefinition.MaxHeightProperty);
+                ToolbarGrid.ClearValue(HeightProperty);
+                ToolbarGrid.ClearValue(VerticalAlignmentProperty);
+                ToolbarGrid.Visibility = Visibility.Visible;
+                row.MinHeight = ToolbarRowMinHeight;
+                UpdateLayout();
+            }
+            double full = hide ? from : row.ActualHeight;
+            if (full <= 0)
+            {
+                ToolbarGrid.Visibility = hide ? Visibility.Collapsed : Visibility.Visible;
+                row.MinHeight = hide ? 0 : ToolbarRowMinHeight;
+                return;
+            }
+
+            ToolbarGrid.Height = ToolbarGrid.ActualHeight;
+            ToolbarGrid.VerticalAlignment = VerticalAlignment.Top;
+            row.MinHeight = 0;
+            row.MaxHeight = from;
+
+            var anim = new DoubleAnimation(from, hide ? 0 : full, new Duration(TimeSpan.FromMilliseconds(ToolbarSlideMs)))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
+            };
+            anim.Completed += (_, _) =>
+            {
+                // A newer toggle took over mid-glide; it owns the row now.
+                if (generation != _toolbarSlideGeneration) return;
+                row.BeginAnimation(RowDefinition.MaxHeightProperty, null);
+                row.ClearValue(RowDefinition.MaxHeightProperty);
+                ToolbarGrid.ClearValue(HeightProperty);
+                ToolbarGrid.ClearValue(VerticalAlignmentProperty);
+                if (hide) ToolbarGrid.Visibility = Visibility.Collapsed;
+                row.MinHeight = hide ? 0 : ToolbarRowMinHeight;
+            };
+            row.BeginAnimation(RowDefinition.MaxHeightProperty, anim);
         }
     }
 }
