@@ -27,7 +27,7 @@ namespace KillerShot.Shell
                 new System.Uri("pack://application:,,,/Resources/kst-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
                 System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames;
-            foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon })
+            foreach (var icon in new[] { WordmarkTitleIcon, PlainTitleIcon, WhatsNewTitleIcon })
             {
                 icon.Source = titleFrames[0];
             }
