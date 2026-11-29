@@ -1030,7 +1030,8 @@ namespace KillerShot.Shell
                 => new(glyph, Loc(key), keys, Guard(action), false, enabled) { Shown = shortKey == null ? null : Loc(shortKey), Id = id };
             menu.Items.Add(ShotCards.Header(menu, Title(item), item.Taken.ToString("g", CultureInfo.CurrentCulture) + "  ·  "
                 + item.Width.ToString(CultureInfo.CurrentCulture) + " x " + item.Height.ToString(CultureInfo.CurrentCulture),
-                Loc("Str_Lib_Delete"), deleteGesture, Guard(() => Delete(item))));
+                Loc("Str_Lib_Delete"), deleteGesture, Guard(() => Delete(item)),
+                icon: ShotCards.HeaderPicture(() => Task.Run<ImageSource?>(() => CaptureLibrary.IsCurrent(item) ? CaptureLibrary.LoadThumb(item) : null))));
             bool video = VideoCaptures.IsVideo(item), inFolder = FolderCaptures.IsFolderId(item.Id);
             void Print()
             {

@@ -57,23 +57,16 @@ internal static class ShotCards
     }
 
     /// <summary>
-    /// The card's header: its title, an optional dim line under it, and, on a card for one thing, that
-    /// thing's Delete as an icon button at the right end (the KillerPDF mark card's WithHeaderDelete).
+    /// The card's header, the kit's (CardBuilder.Header): an optional icon at the left, its title, up to two
+    /// dim lines under it that fade and scroll when too long (App sets CardBuilder.LineScroll), a divider under
+    /// it, and, on a card for one thing, that thing's Delete as an icon button at the right end (the KillerPDF
+    /// mark card's WithHeaderDelete).
     /// </summary>
     public static MenuItem Header(ContextMenu card, string title, string? meta = null,
-        string? deleteName = null, string? deleteKeys = null, Action? delete = null, bool deleteEnabled = true)
+        string? deleteName = null, string? deleteKeys = null, Action? delete = null, bool deleteEnabled = true,
+        FrameworkElement? icon = null, string? detail = null)
     {
-        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        var head = new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-        head.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-        text.Children.Add(head);
-        if (!string.IsNullOrEmpty(meta))
-        {
-            var sub = new TextBlock { Text = meta, FontSize = 11, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-            sub.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
-            text.Children.Add(sub);
-        }
-        var dock = new DockPanel { LastChildFill = true };
+        Button? deleteButton = null;
         if (delete != null && deleteName != null)
         {
             var button = new Button
@@ -90,8 +83,7 @@ internal static class ShotCards
             ToolTipService.SetShowOnDisabled(button, true);
             var run = delete;
             button.Click += (_, _) => { card.IsOpen = false; run(); };
-            DockPanel.SetDock(button, Dock.Right);
-            dock.Children.Add(button);
+            deleteButton = button;
             card.SetValue(DeleteButtonProperty, button);
             if (!(bool)card.GetValue(WatchedProperty))
             {
@@ -111,10 +103,26 @@ internal static class ShotCards
                 };
             }
         }
-        dock.Children.Add(text);
-        var slot = CardBuilder.Slot(dock, new Thickness(4, 2, 4, 6));
-        AutomationProperties.SetName(slot, title);
-        return slot;
+        return CardBuilder.Header(title, meta, icon, detail, deleteButton);
+    }
+
+    /// <summary>
+    /// The header icon on a card for one picture or file: its thumbnail, fitted into a 48 x 32 box at the header's
+    /// left (Steve 2026-11-28). The card opens at once and the picture lands when <paramref name="load"/> has it; a
+    /// load that fails or finds nothing leaves the box empty.
+    /// </summary>
+    public static FrameworkElement HeaderPicture(Func<Task<ImageSource?>> load)
+    {
+        var image = new System.Windows.Controls.Image { Width = 48, Height = 32, Stretch = Stretch.Uniform, IsHitTestVisible = false };
+        RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
+        Fill();
+        return image;
+
+        async void Fill()
+        {
+            try { image.Source = await load(); }
+            catch { }
+        }
     }
 
     /// <summary>

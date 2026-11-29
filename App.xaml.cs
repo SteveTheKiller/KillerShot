@@ -9,6 +9,14 @@ namespace KillerShot;
 
 public partial class App : Application
 {
+    // Card header lines too long for the card fade, scroll once after the card opens and again under the
+    // pointer, like a tab title; set here so the self-tests get it too.
+    static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+    {
+        Controls.TabTitleScroll.SetHoverSource(clip, clip);
+        Controls.TabTitleScroll.PlayWhenShown(clip);
+    };
+
     private Mutex? _instance;
     private EventWaitHandle? _wake;
     private RegisteredWaitHandle? _wakeWait;

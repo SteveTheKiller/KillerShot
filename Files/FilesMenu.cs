@@ -48,7 +48,13 @@ public partial class FilesView
             string? meta = count > 1 ? Navigation.CurrentFolder
                 : first == null ? null : first.IsDirectory || first.SizeLabel.Length == 0 ? first.TypeName : first.TypeName + "  ·  " + first.SizeLabel;
             menu.Items.Add(KillerShot.Shell.ShotCards.Header(menu, title, meta, Loc("Str_Btn_Delete"), "Delete",
-                Guarded(() => StartCommand(RecycleSelection())), CanRecycle));
+                Guarded(() => StartCommand(RecycleSelection())), CanRecycle,
+                // One item shows its thumbnail, or its file-type or folder icon; a multiple selection shows none.
+                icon: count == 1 && first != null ? KillerShot.Shell.ShotCards.HeaderPicture(async () =>
+                {
+                    var tile = await IconCache.ForTileAsync(first.FilePath, 64, first.IsDirectory);
+                    return tile.Late != null ? await tile.Late ?? tile.Image : tile.Image;
+                }) : null));
             bool host = ResultsList.SelectedItem is FileEntry { IsDirectory: false } file && CanOpenInHost?.Invoke(file.FilePath) == true;
             groups.Add(
             [

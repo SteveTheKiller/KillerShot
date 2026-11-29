@@ -44,6 +44,15 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.
+- A divider separates every card's header from its tiles, and card dividers and menu separators fade out toward their ends.
+- The card for a capture, the picture in the editor or one file shows its thumbnail at the left of the header. A folder or a file without a picture shows its icon there.
+- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
+- A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
+- Every button fills with the selection color while pressed, including card segments and toggles, check rows, column headings and the window's caption buttons.
+- The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
+- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them. The main button is Windows 98 gray with black text instead of the accent color, and every button sinks when pressed.
+- Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
+- Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
 
 ### Added
 - Capture Settings has a "Capture a window together with the dialogs it has open" box, on by default. Turned off, the window picker picks a dialog or its window on its own, and the window shortcut takes whichever is in front. The command line sets it as `capture.windowDialogs`.

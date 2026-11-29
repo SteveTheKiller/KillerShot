@@ -38,7 +38,8 @@ public partial class MainWindow
             : _doc.PixelWidth.ToString(System.Globalization.CultureInfo.CurrentCulture) + " x " + _doc.PixelHeight.ToString(System.Globalization.CultureInfo.CurrentCulture);
         menu.Items.Add(current != null
             ? ShotCards.Header(menu, title, size, Loc("Str_Lib_Delete"), null,
-                () => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Library.Delete(current))))
+                () => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Library.Delete(current))),
+                icon: ShotCards.HeaderPicture(() => Task.Run<System.Windows.Media.ImageSource?>(() => Services.CaptureLibrary.IsCurrent(current) ? Services.CaptureLibrary.LoadThumb(current) : null)))
             : ShotCards.Header(menu, title, size));
         CardTile ToolbarAction(string id, bool? isChecked = null)
         {
