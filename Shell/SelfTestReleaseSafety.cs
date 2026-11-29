@@ -159,9 +159,9 @@ internal static class SelfTestReleaseSafety
             var shortcutWindow = new MainWindow(tray) { Left = -30000, Top = -30000, ShowInTaskbar = false };
             shortcutWindow.Show();
             // This build runs from the scratch folder, so it is a portable copy and offers to install.
-            Check(App.IsPortable() && shortcutWindow.FindName("PortableBadge") is Button { Visibility: Visibility.Visible },
-                "A portable copy must show the install badge.");
-            Check(System.Windows.Automation.AutomationProperties.GetName((Button)shortcutWindow.FindName("PortableBadge"))
+            Check(App.IsPortable() && shortcutWindow.FindName("PortableBadge") is TextBlock { Visibility: Visibility.Visible },
+                "A portable copy must show the install link.");
+            Check(System.Windows.Automation.AutomationProperties.GetName((TextBlock)shortcutWindow.FindName("PortableBadge"))
                     .StartsWith(LocaleManager.Loc("Str_Portable"), StringComparison.Ordinal),
                 "The install badge's spoken name must start with its visible text.");
             report.Add("portable_badge=True");

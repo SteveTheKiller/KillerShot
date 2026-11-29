@@ -41,7 +41,7 @@ internal static class SelfTestFooterLayout
                 ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual };
             window.Show();
             var footer = (FrameworkElement)window.FindName("FooterBar");
-            var portable = (Button)window.FindName("PortableBadge");
+            var portable = (TextBlock)window.FindName("PortableBadge");
             portable.Visibility = Visibility.Visible;
             foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
             foreach (var locale in new[] { Locale.EnUS, Locale.De })
@@ -70,7 +70,7 @@ internal static class SelfTestFooterLayout
                         throw new InvalidOperationException("Portable is outside the footer.");
                     if (editor && Rect.Intersect(badge, Bounds(information)) is { IsEmpty: false, Width: > .5 })
                         throw new InvalidOperationException("Portable overlaps the image dimensions and cursor readout.");
-                    foreach (var button in Visuals(footer).OfType<ButtonBase>().Where(b => b != portable && b.IsVisible))
+                    foreach (var button in Visuals(footer).OfType<ButtonBase>().Where(b => b.IsVisible))
                     {
                         Rect bounds = Bounds(button);
                         if (bounds.Left < -.5 || bounds.Right > footer.ActualWidth + .5 || bounds.Width < 8)

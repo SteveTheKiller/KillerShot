@@ -41,6 +41,8 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - The title text's shadow on Light is soft, as in the rest of the family, instead of the dark themes' heavier one.
 - The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
+- The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
+- The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
 
 ### Added
 - Capture Settings has a "Capture a window together with the dialogs it has open" box, on by default. Turned off, the window picker picks a dialog or its window on its own, and the window shortcut takes whichever is in front. The command line sets it as `capture.windowDialogs`.

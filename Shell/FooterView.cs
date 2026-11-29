@@ -60,9 +60,9 @@ namespace KillerShot.Shell
             if (FooterCopyright.Visibility != copyright)
             {
                 FooterCopyright.Visibility = copyright;
-                // With the copyright hidden the version label is the last text, so it takes the copyright's 25px
-                // trailing space and stays 8px clear of the corner grip instead of running into it.
-                VersionLabel.Margin = new Thickness(0, 0, copyright == Visibility.Collapsed ? 25 : 12, 0);
+                // The copyright only hides beside PORTABLE, which is then the last text, so it takes the
+                // copyright's 25px trailing space and stays 8px clear of the corner grip.
+                PortableBadge.Margin = new Thickness(0, 0, copyright == Visibility.Collapsed ? 25 : 12, 0);
                 return;
             }
             var controls = FooterViewCell.Children.OfType<StackPanel>().Single();
@@ -73,32 +73,11 @@ namespace KillerShot.Shell
                 FooterViewCell.MinWidth = controlsWidth;
                 return;
             }
-            bool portable = PortableBadge.IsVisible && PortableBadge.ActualWidth > 0;
+            // PORTABLE lives in the branding cell, so that cell's width already makes room for it.
             double informationWidth = Math.Max(0, FooterBar.ActualWidth - FooterViewCell.DesiredSize.Width
-                - FooterBrandingCell.DesiredSize.Width - (portable ? PortableBadge.ActualWidth + 100 : 60));
+                - FooterBrandingCell.DesiredSize.Width - 60);
             if (Math.Abs(ImageInfoText.MaxWidth - informationWidth) > .5)
-            {
                 ImageInfoText.MaxWidth = informationWidth;
-                return;
-            }
-            if (!portable)
-            {
-                FooterStatusCell.MaxWidth = double.PositiveInfinity;
-                return;
-            }
-            double right = FooterViewCell.TranslatePoint(new Point(), FooterBar).X;
-            if (ImageInfoText.IsVisible && ImageInfoText.ActualWidth > 0)
-                right = Math.Min(right, ImageInfoText.TranslatePoint(new Point(), FooterBar).X);
-            double left = Math.Max(4, Math.Min((FooterBar.ActualWidth - PortableBadge.ActualWidth) / 2,
-                right - PortableBadge.ActualWidth - 8));
-            if (PortableBadge.HorizontalAlignment != HorizontalAlignment.Left || Math.Abs(PortableBadge.Margin.Left - left) > .5)
-            {
-                PortableBadge.HorizontalAlignment = HorizontalAlignment.Left;
-                PortableBadge.Margin = new Thickness(left, 0, 0, 0);
-            }
-            double statusWidth = Math.Max(0, left - FooterStatusCell.TranslatePoint(new Point(), FooterBar).X - 8);
-            if (Math.Abs(FooterStatusCell.MaxWidth - statusWidth) > .5)
-                FooterStatusCell.MaxWidth = statusWidth;
         }
 
         private Button StripRailButton(object icon, string key)
