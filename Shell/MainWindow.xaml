@@ -1192,7 +1192,7 @@
                             </Grid>
                         </Border>
 
-                        <StackPanel Margin="{DynamicResource AboutBodyMargin}">
+                        <StackPanel Margin="{DynamicResource AboutCardBodyMargin}">
                             <!-- Header: icon left of the wordmark, width pinned to the info panel so a
                                  long tagline wraps instead of widening the card. -->
                             <Grid Margin="0,4,0,14" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
