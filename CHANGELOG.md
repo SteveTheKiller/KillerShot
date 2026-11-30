@@ -1,6 +1,6 @@
 # KillerShot Changelog
 
-## [1.3.0] - 2026-11-29
+## [1.3.0] - 2026-11-30
 
 KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
 
