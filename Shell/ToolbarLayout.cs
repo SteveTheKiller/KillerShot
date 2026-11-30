@@ -384,7 +384,8 @@ namespace KillerShot.Shell
         {
             _toolbarHidden = hidden;
             // Startup restores the saved state instantly; a toggle from the user glides.
-            if (announce && IsLoaded) AnimateToolbarRow(hidden);
+            // With Windows' animation effects off the row snaps shut or open instead of gliding.
+            if (announce && IsLoaded && SystemParameters.ClientAreaAnimation) AnimateToolbarRow(hidden);
             else
             {
                 ++_toolbarSlideGeneration;

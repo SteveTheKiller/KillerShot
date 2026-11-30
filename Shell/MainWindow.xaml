@@ -589,18 +589,18 @@
                     <!-- FontSize 14.5 in the wordmark face (Killer Sans draws small for its em). The status line on the left stays 11.5. -->
                     <!-- The version, PORTABLE and the copyright are three links with one hover and press look
                          (Controls/FooterLink.cs). -->
-                    <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v1.0.0"
+                    <kfc:LinkText x:Name="VersionLabel" Opacity="0.75" Text="v1.0.0"
                                Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"
                                kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"/>
                     <!-- Shown only on a portable copy; opens the install dialog. Both links' clicks are wired in
                          MainWindow.xaml.cs, since the markup compiler drops kfc:FooterLink.Click without an error. -->
-                    <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
+                    <kfc:LinkText x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
                                ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard). -->
-                    <TextBlock x:Name="FooterCopyright" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                    <kfc:LinkText x:Name="FooterCopyright" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>

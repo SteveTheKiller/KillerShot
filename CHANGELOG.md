@@ -32,7 +32,7 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last. It has a Show toolbar tile, so a hidden toolbar can come back without Alt+M.
-- Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF.
+- Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF. With Windows' animation effects off, it snaps instead.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The editor pane, the About and settings cards and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
@@ -46,11 +46,11 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked. The version opens About from Enter and Space as well as a click.
+- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked. The version opens About from Enter and Space as well as a click, and screen readers announce all three as links they can activate.
 - A card flyout of four tiles sits two by two instead of three and a lone one.
 - A divider separates every card's header from its tiles, and card dividers and menu separators fade out toward their ends.
 - The card for a capture, the picture in the editor or one file shows its thumbnail at the left of the header. A folder or a file without a picture shows its icon there.
-- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
+- A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens, unless Windows' animation effects are off, and again when you point at it, as tab titles do.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
 - Every button fills with the selection color while pressed, including card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
@@ -65,7 +65,7 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - App Settings opens with Ctrl+, or the new gear at the bottom of the sidebar rail, below Theme. It holds Start with Windows, the startup update check, What's new, close to tray, the Print Screen key, shortcuts in menus and rendering, and About keeps the version, signature and update check. Behavior and Startup sit side by side, and every option lights up under the pointer.
 - Capture settings open with Ctrl+Alt+, now, since Ctrl+, opens App Settings. Their rail button shows a camera instead of a gear.
-- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
+- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux, and the edge stays on the pointer when it crosses onto a monitor with other scaling. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 
 ## [1.2.2] - 2026-11-21
