@@ -20,7 +20,7 @@
     <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
     <FileVersion>1.3.0.0</FileVersion>
     <!-- Shown on the About card beside the version. Keep this as Unreleased during development. -->
-    <ReleaseDate>2026-11-21</ReleaseDate>
+    <ReleaseDate>2026-11-29</ReleaseDate>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- The runtime reads DOTNET_STARTUP_HOOKS before Main, so only this setting keeps a hook set in
          the user's environment out of an elevated install or update (Services/ElevatedStart.cs). -->
