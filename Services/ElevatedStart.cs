@@ -31,6 +31,8 @@ namespace KillerShot.Services
         {
             "DOTNET_STARTUP_HOOKS", "DOTNET_ADDITIONAL_DEPS", "DOTNET_SHARED_STORE", "DOTNET_ADDITIONAL_PROBING_PATHS",
             "COR_ENABLE_PROFILING", "CORECLR_ENABLE_PROFILING",
+            // A standalone GC: CoreCLR loads the named DLL before Main, under either prefix.
+            "DOTNET_GCName", "DOTNET_GCPath", "COMPlus_GCName", "COMPlus_GCPath",
         };
         private static readonly string[] Prefixes =
         {

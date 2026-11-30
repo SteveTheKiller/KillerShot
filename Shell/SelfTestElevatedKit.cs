@@ -37,6 +37,7 @@ internal static class SelfTestElevatedKit
             string[] injected = ElevatedStart.InjectedVariables(new System.Collections.Hashtable
             {
                 ["DOTNET_STARTUP_HOOKS"] = @"C:\evil.dll", ["COR_PROFILER_PATH"] = "x", ["DOTNET_ROOT_X64"] = "y", ["PATH"] = "z",
+                ["DOTNET_GCPath"] = @"C:\evil.dll", ["DOTNET_gcServer"] = "1",
             });
             bool refused = false;
             Environment.SetEnvironmentVariable("DOTNET_STARTUP_HOOKS", @"C:\evil.dll");
@@ -68,7 +69,7 @@ internal static class SelfTestElevatedKit
                 && error.Contains("COR_ENABLE_PROFILING", StringComparison.Ordinal);
             report.Add($"startup_hooks_off={hooksOff}; injected={string.Join(",", injected.OrderBy(v => v))}; refused={refused}; "
                 + $"switches_guarded={wired}; child_exit_injected={injectedExit}; child_refusal_named={childRefused}");
-            if (!hooksOff || injected.Length != 3 || !refused || !wired || !childRefused)
+            if (!hooksOff || injected.Length != 4 ||!refused || !wired || !childRefused)
                 throw new InvalidOperationException("Elevated modes accept runtime injection.");
 
             // KSH-SEC-02: the silent install copies the mapped running image, never the path it started from.
