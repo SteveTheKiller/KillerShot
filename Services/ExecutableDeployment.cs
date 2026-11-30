@@ -92,7 +92,7 @@ namespace KillerShot.Services
             Install(image, destination, new FileOperations(), staged =>
             {
                 if (!requireSignature) return;
-                var signer = CodeSignature.GetVerifiedSigner(staged);
+                var signer = CodeSignature.GetOwnImageSigner(staged);
                 if (!signer.valid || !CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
                     || !ReleaseIdentity.IsPublisherKey(signer.key))
                     throw new SecurityException("The installed copy is not signed by the publisher.");

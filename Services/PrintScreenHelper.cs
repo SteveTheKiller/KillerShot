@@ -49,7 +49,7 @@ namespace KillerShot.Services
                     ?? throw new FileNotFoundException("This build of KillerShot does not carry the Print Screen helper."))
                 using (var copy = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                     source.CopyTo(copy);
-                if (requireSignature && !CodeSignature.GetSignerInfo(temp).valid)
+                if (requireSignature && !CodeSignature.GetOwnImageSigner(temp).valid)
                     throw new System.Security.SecurityException("The Print Screen helper has no valid signature.");
                 File.Move(temp, target, overwrite: true);
             }

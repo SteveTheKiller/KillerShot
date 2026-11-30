@@ -108,7 +108,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.GetSignerInfo().valid)
+                if (!CodeSignature.OwnImageValid())
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 PrintScreenHelper.Install(PrintScreenHelper.InstalledPath, requireSignature: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
@@ -126,7 +126,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.GetSignerInfo().valid)
+                if (!CodeSignature.OwnImageValid())
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
                 if (!Directory.Exists(MachineInstallDir)) return 0;
@@ -427,7 +427,7 @@ namespace KillerShot
             using (var image = ExecutableDeployment.OpenRunningImage())
                 ExecutableDeployment.Install(image, copy, new ExecutableDeployment.FileOperations());
             if (!requireSignature) return true;
-            var signer = CodeSignature.GetVerifiedSigner(copy);
+            var signer = CodeSignature.GetOwnImageSigner(copy);
             if (signer.valid && CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
                 && ReleaseIdentity.IsPublisherKey(signer.key))
                 return true;
@@ -440,8 +440,7 @@ namespace KillerShot
             string? verified = null;
             try
             {
-                var (valid, _, _) = CodeSignature.GetSignerInfo();
-                if (!valid)
+                if (!CodeSignature.OwnImageValid())
                 {
                     Console.Error.WriteLine("Silent install refused: EXE has no valid Authenticode signature.");
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
@@ -517,8 +516,7 @@ namespace KillerShot
         {
             string src = Process.GetCurrentProcess().MainModule!.FileName;
 
-            var (valid, _, _) = CodeSignature.GetSignerInfo();
-            if (!valid)
+            if (!CodeSignature.OwnImageValid())
             {
                 ShowInstallDialog(
                     "Installation refused: the running EXE does not carry a valid Authenticode " +

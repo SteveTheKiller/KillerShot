@@ -5,7 +5,7 @@
 KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
 
 ### Security
-- Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. Elevated installs and updates also refuse a signature whose revocation check couldn't reach the certificate authority, instead of accepting it from cache.
+- Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. An elevated update also refuses a downloaded file whose revocation check couldn't reach the certificate authority, instead of accepting it from cache. An all-users install still works without internet, which is how winget tests it, and a tampered or revoked copy is still refused.
 - Installs, uninstalls and updates that run as administrator refuse to start while a variable that loads code into .NET (such as `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT` or a `COR_PROFILER` setting) is set, and say which one to remove. Startup hooks are turned off entirely, native libraries load only from System32, and the update helper's PowerShell runs with an environment built from Windows instead of the user's.
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 

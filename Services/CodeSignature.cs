@@ -55,10 +55,15 @@ namespace KillerShot.Services
 
         /// <summary>Reads the running exe's Authenticode certificate for display and validates the
         /// signature, including chain revocation. An offline revocation server permits a second
-        /// cache-only integrity and chain check; other trust failures remain rejected.</summary>
+        /// cache-only integrity and chain check, even elevated, because this is the running exe
+        /// checking itself (see GetOwnImageSigner); other trust failures remain rejected.</summary>
         internal static (bool valid, string subject, string thumb) GetSignerInfo()
         {
-            try { return GetSignerInfo(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty); }
+            try
+            {
+                var (valid, subject, thumb, _) = GetOwnImageSigner(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty);
+                return (valid, subject, thumb);
+            }
             catch { return (false, "(unavailable)", "(none)"); }
         }
 
@@ -75,6 +80,25 @@ namespace KillerShot.Services
         {
             var (valid, subject, thumb, _, key) = Inspect(exePath);
             return (valid, subject, thumb, key);
+        }
+
+        /// <summary>An install's check of its own bytes: the running exe, a copy that hashed to it, or
+        /// the Print Screen helper carried inside it. It keeps the cache-only retry when the revocation
+        /// server can't be reached, even elevated: the code checking is already running as
+        /// administrator, so refusing it offline protects nothing and only breaks offline installs
+        /// (winget's validation VMs, air-gapped RMM targets). A revoked certificate still fails, and
+        /// downloaded update files keep the strict elevated rule.</summary>
+        internal static (bool valid, string subject, string thumb, string key) GetOwnImageSigner(string exePath)
+        {
+            var (valid, subject, thumb, _, key) = Inspect(exePath, allowOfflineRetry: true);
+            return (valid, subject, thumb, key);
+        }
+
+        /// <summary><see cref="GetOwnImageSigner"/> for the running exe.</summary>
+        internal static bool OwnImageValid()
+        {
+            try { return GetOwnImageSigner(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty).valid; }
+            catch { return false; }
         }
 
         /// <summary>True when both signatures validate, name the same publisher, and the candidate's
@@ -101,7 +125,9 @@ namespace KillerShot.Services
                 // Keep the current bytes stable while distinguishing an unsigned local image
                 // from a signed image whose verification failed or could not be completed.
                 using var currentImage = new FileStream(current, FileMode.Open, FileAccess.Read, FileShare.Read);
-                var (currentValid, currentSubject, _, currentPublisher, currentKey) = Inspect(current);
+                // The current copy is the running install checking itself, so it keeps the offline
+                // retry; the candidate is a download and keeps the strict elevated rule.
+                var (currentValid, currentSubject, _, currentPublisher, currentKey) = Inspect(current, allowOfflineRetry: true);
                 if (!currentValid)
                     return currentPublisher.Length == 0 && IsUnsignedImage(currentImage);
                 var (candidateValid, candidateSubject, _, _, candidateKey) = Inspect(candidate);
@@ -313,7 +339,8 @@ namespace KillerShot.Services
             // Only a revocation server that could not be reached permits an integrity and trusted-chain
             // retry. Windows reports that as CRYPT_E_REVOCATION_OFFLINE or, when its offline-OK policy is
             // off, CERT_E_REVOCATION_FAILURE. A revoked certificate is never retried, and an elevated
-            // install or update never retries at all: it waits until revocation can be checked.
+            // update never retries at all: it waits until revocation can be checked. An install's
+            // check of its own bytes passes true (GetOwnImageSigner).
             return allowOfflineRetry && (status == 0x80092013 || status == 0x800B010E) && nativeVerify(0, 0x1010) == 0;
         }
 
