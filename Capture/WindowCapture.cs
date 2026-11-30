@@ -162,12 +162,14 @@ internal static class WindowCapture
         var layers = new List<(byte[] Pixels, Win32.RECT Rect)> { main.Value };
         var canvas = main.Value.Rect;
         var over = new List<TopWindow>();
+        var dialogs = new List<bool>();
         var grabs = new List<Func<int, Task<(byte[] Pixels, Win32.RECT Rect)?>>>();
         foreach (var t in frozen.KeptOver(hwnd).Reverse())
         {
             bool dialog = t.Dialog && t.Owners?.Contains(hwnd) == true;
             if (dialog && !frozen.JoinsDialogs) continue;
             over.Add(t);
+            dialogs.Add(dialog);
             grabs.Add(ms => dialog && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
                 ? GrabOutlineAsync(t.Handle, frame, frozen, ms, cursor)
                 : Task.FromResult<(byte[] Pixels, Win32.RECT Rect)?>(null));
@@ -182,7 +184,13 @@ internal static class WindowCapture
                 layers.Add(grabbed);
                 canvas = Win32.RECT.Union(canvas, grabbed.Rect);
             }
-            else layers.Add((Array.Empty<byte>(), over[i].Bounds));
+            else
+            {
+                layers.Add((Array.Empty<byte>(), over[i].Bounds));
+                // A dialog that could not be read is still the window's dialog, so the part of it
+                // past the window's edge is kept, as when it is read.
+                if (dialogs[i]) canvas = Win32.RECT.Union(canvas, over[i].Bounds);
+            }
         }
 
         // Popups are cut to the windows they sit over, as on screen they belong to them.
@@ -236,16 +244,16 @@ internal static class WindowCapture
 
     /// <summary>Only the rounded corners stay transparent. Any other pixel the window left clear,
     /// such as glass or a GDI-painted area, is laid over <paramref name="desk"/>, the desktop behind
-    /// it at the same size, as it looked on screen.</summary>
+    /// it at the same size, as it looked on screen. A square window, whose corner pixels are opaque,
+    /// has no rounded corners to keep.</summary>
     internal static void Settle(byte[] px, int w, int h, byte[] desk)
     {
-        int corner = Math.Min(MaxCornerRadius, Math.Min(w, h) / 2);
+        var rounded = RoundedCorners(px, w, h);
         for (int y = 0; y < h; y++)
         {
-            bool cornerRow = y < corner || y >= h - corner;
             for (int x = 0; x < w; x++)
             {
-                if (cornerRow && (x < corner || x >= w - corner)) continue;
+                if (rounded[y * w + x]) continue;
                 int i = (y * w + x) * 4;
                 int a = px[i + 3];
                 if (a == 255) continue;
@@ -254,6 +262,31 @@ internal static class WindowCapture
                 px[i + 3] = 255;
             }
         }
+    }
+
+    /// <summary>The pixels outside the window's rounded corners: the ones that are not fully opaque
+    /// and are reached from an outer corner without leaving that corner's square, antialiased rim
+    /// included.</summary>
+    private static bool[] RoundedCorners(byte[] px, int w, int h)
+    {
+        var mask = new bool[w * h];
+        int size = Math.Min(MaxCornerRadius, Math.Min(w, h) / 2);
+        if (size <= 0) return mask;
+        var stack = new Stack<(int X, int Y)>();
+        foreach (var (cx, cy) in new[] { (0, 0), (w - size, 0), (0, h - size), (w - size, h - size) })
+        {
+            stack.Clear();
+            stack.Push((cx == 0 ? 0 : w - 1, cy == 0 ? 0 : h - 1));
+            while (stack.Count > 0)
+            {
+                var (x, y) = stack.Pop();
+                if (x < cx || x >= cx + size || y < cy || y >= cy + size || mask[y * w + x]) continue;
+                if (px[(y * w + x) * 4 + 3] == 255) continue;
+                mask[y * w + x] = true;
+                stack.Push((x + 1, y)); stack.Push((x - 1, y)); stack.Push((x, y + 1)); stack.Push((x, y - 1));
+            }
+        }
+        return mask;
     }
 
     /// <summary>The frozen desktop under a screen rectangle at its full size, black where the
