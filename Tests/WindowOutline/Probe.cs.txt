@@ -38,6 +38,7 @@ internal static class WindowOutline
         OwnerWithDialog(capture);
         OnlyCornersTransparent(capture);
         TransparentPixelsKeepDesktopColor(capture);
+        HungDialogsShareOneTimeout(capture);
 
         Console.WriteLine(failures == 0 ? "PASS: window outline" : $"FAIL: {failures} window outline checks");
         return failures == 0 ? 0 : 1;
@@ -45,6 +46,30 @@ internal static class WindowOutline
 
     // Windows Graphics Capture hands back the whole window rectangle, invisible resize borders
     // included. The frame bounds are the visible window, so the picture is cut to them.
+    // A window with several open dialogs that don't answer: each grab waits out whatever time it
+    // is given, so the capture must hand them one shared budget instead of a full timeout each.
+    static void HungDialogsShareOneTimeout(Type capture)
+    {
+        var method = capture.GetMethod("GrabWithinAsync", Any);
+        Check("Dialog grabs run under one shared timeout", method is not null, "GrabWithinAsync is missing");
+        if (method is null) return;
+        var generic = method.MakeGenericMethod(typeof(string));
+        var given = new List<int>();
+        var grabs = new List<Func<int, Task<string>>>();
+        for (int i = 0; i < 4; i++)
+        {
+            int n = i;
+            grabs.Add(async ms => { lock (given) given.Add(ms); await Task.Delay(ms); return "hung" + n; });
+        }
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var results = ((Task<string[]>)generic.Invoke(null, new object?[] { grabs, 300, "skipped" })!).GetAwaiter().GetResult();
+        clock.Stop();
+        Check("Four hung dialogs take about one timeout, not four", clock.ElapsedMilliseconds < 600, clock.ElapsedMilliseconds + " ms");
+        Check("Every dialog keeps its place in the layer order", results.Length == 4 && results[0] == "hung0", string.Join(",", results));
+        Check("No grab is handed more than the shared budget", given.Count > 0 && given.All(ms => ms is > 0 and <= 300), string.Join(",", given));
+        Check("A dialog past the budget falls back without waiting", results.Skip(1).All(r => r == "skipped"), string.Join(",", results));
+    }
+
     static void SurfaceFrame(Type capture)
     {
         var window = Rect(-2483, -941, -2483 + 1514, -941 + 1466);

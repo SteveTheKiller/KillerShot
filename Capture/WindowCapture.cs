@@ -161,18 +161,28 @@ internal static class WindowCapture
         // so the frozen desktop's copy of it is used, as for a dialog that could not be read.
         var layers = new List<(byte[] Pixels, Win32.RECT Rect)> { main.Value };
         var canvas = main.Value.Rect;
-        var pasted = new List<Win32.RECT>();
+        var over = new List<TopWindow>();
+        var grabs = new List<Func<int, Task<(byte[] Pixels, Win32.RECT Rect)?>>>();
         foreach (var t in frozen.KeptOver(hwnd).Reverse())
         {
             bool dialog = t.Dialog && t.Owners?.Contains(hwnd) == true;
             if (dialog && !frozen.JoinsDialogs) continue;
-            if (dialog && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
-                && await GrabOutlineAsync(t.Handle, frame, frozen, timeoutMs, cursor) is { } grabbed)
+            over.Add(t);
+            grabs.Add(ms => dialog && Win32.IsWindowVisible(t.Handle) && FrameBounds(t.Handle) is { } frame
+                ? GrabOutlineAsync(t.Handle, frame, frozen, ms, cursor)
+                : Task.FromResult<(byte[] Pixels, Win32.RECT Rect)?>(null));
+        }
+        // The dialogs share one timeout, so a window with several hung dialogs still captures in
+        // about one timeout instead of one per dialog.
+        var grabbedOver = await GrabWithinAsync(grabs, timeoutMs, null);
+        for (int i = 0; i < over.Count; i++)
+        {
+            if (grabbedOver[i] is { } grabbed)
             {
                 layers.Add(grabbed);
                 canvas = Win32.RECT.Union(canvas, grabbed.Rect);
             }
-            else layers.Add((Array.Empty<byte>(), t.Bounds));
+            else layers.Add((Array.Empty<byte>(), over[i].Bounds));
         }
 
         // Popups are cut to the windows they sit over, as on screen they belong to them.
@@ -185,6 +195,20 @@ internal static class WindowCapture
             }
         var px = Compose(canvas, layers);
         return (ToTransparentBitmap(px, canvas.Width, canvas.Height, DesktopBehind(frozen, canvas)), true);
+    }
+
+    /// <summary>Runs the grabs in order under one shared budget. Each grab is handed the time left,
+    /// and a grab with none left is not started, so its slot gets <paramref name="skipped"/>.</summary>
+    internal static async Task<T[]> GrabWithinAsync<T>(IReadOnlyList<Func<int, Task<T>>> grabs, int budgetMs, T skipped)
+    {
+        var results = new T[grabs.Count];
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; i < grabs.Count; i++)
+        {
+            int left = budgetMs - (int)clock.ElapsedMilliseconds;
+            results[i] = left > 0 ? await grabs[i](left) : skipped;
+        }
+        return results;
     }
 
     /// <summary>Grabs one window and cuts it to its outline: the frame inside the surface, then the
