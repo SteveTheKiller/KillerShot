@@ -10,6 +10,7 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
+- Release metadata commits use the required format and stop if staging fails.
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
 - In Light, text fields have a darker edge, so they stand out from the window.
 - A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.

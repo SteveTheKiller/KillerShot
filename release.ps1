@@ -431,8 +431,10 @@ try {
     Write-Host "`n==> Updating the landing page release facts..." -ForegroundColor Cyan
     $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe
     if ($pages.Count) {
-        git add -- shot-landing
-        git commit -m "Landing: $Tag release facts" --quiet -- shot-landing
+        $siteCommitFiles = @($pages | ForEach-Object { Join-Path (Join-Path $PSScriptRoot 'shot-landing') $_ })
+        git add -- @siteCommitFiles
+        if ($LASTEXITCODE -ne 0) { throw "Landing page staging failed. The release is published; stage shot-landing by hand." }
+        git commit --only @siteCommitFiles -m "v${Version} - docs: update landing release facts" --quiet
         if ($LASTEXITCODE -ne 0) { throw "Landing page commit failed. The release is published; commit shot-landing by hand." }
         git push origin $defaultBranch --quiet
         if ($LASTEXITCODE -ne 0) { throw "Landing page push failed. The release is published; push $defaultBranch by hand." }
