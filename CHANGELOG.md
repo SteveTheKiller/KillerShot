@@ -16,6 +16,9 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - Dialogs sit 8px from the window's sides, under the title bar and above their buttons, instead of up to 24px.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching to its widest size and leaving them in empty space.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
+- In the file dialog, F4 or Alt+Down opens the recent locations and the arrow keys walk them. The path box, sort button and file list have screen reader names.
+- A tile's flyout opened while another tile's flyout is open stays open, instead of snapping shut.
+- Under 98SE, the file dialog's path row sits under the caption band instead of climbing into it, and the theme menu's radio rings sit level with their labels.
 - Save and Open in the file dialog turn on as soon as a folder is read, instead of staying grayed out while thousands of files are drawn.
 - One mouse wheel notch scrolls 120 pixels at the Windows default in the file dialog's folder tree and the card customize drawer, up from 60 and 40 pixels.
 - A tab joins its page without a seam line at app sizes other than 100%.
@@ -43,16 +46,18 @@ KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent
 - The language menu shows a round flag before each language, and a dropdown that opens upward squares the corners where it meets its box.
 - Confirmation boxes size to their message, and the file dialog and cards scroll 40px per wheel line, as in the rest of the family.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.
+- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked. The version opens About from Enter and Space as well as a click.
+- A card flyout of four tiles sits two by two instead of three and a lone one.
 - A divider separates every card's header from its tiles, and card dividers and menu separators fade out toward their ends.
 - The card for a capture, the picture in the editor or one file shows its thumbnail at the left of the header. A folder or a file without a picture shows its icon there.
 - A card header line too long to fit fades out at its end instead of ending in an ellipsis. It scrolls to show the rest once after the card opens and again when you point at it, as tab titles do.
 - A card tile's caption wraps in full instead of stopping after two lines, and a card widens its tiles when one word, such as a long Russian or German one, is wider than a tile.
 - Every button fills with the selection color while pressed, including card segments and toggles, check rows, column headings and the window's caption buttons.
 - The horizontal scrollbar floats over scrolling views, as the vertical one does, instead of taking its own strip along the bottom. 98SE keeps its Windows 98 bar row.
-- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them. The main button is Windows 98 gray with black text instead of the accent color, and every button sinks when pressed.
+- Under 98SE, secondary buttons such as Cancel stand raised like the main button beside them. The main button is Windows 98 gray with black text instead of the accent color, and every button sinks when pressed. Icon-only buttons sit flat like Windows 98 toolbar buttons and raise only under the pointer.
 - Under 98SE, the button Enter presses has Windows 98's black frame, and button bevels meet at their inner corners as Windows 98 draws them.
 - Under 98SE, the app icon in a dialog's title bar is 19px instead of 16, so it fills the bar.
+- Under 98SE, the Files tabs share one Windows 98 bevel with cut top corners, and the selected tab covers its neighbors' facing edges. Theme menu rows have a little more room between them.
 
 ### Added
 - Capture Settings has a "Capture a window together with the dialogs it has open" box, on by default. Turned off, the window picker picks a dialog or its window on its own, and the window shortcut takes whichever is in front. The command line sets it as `capture.windowDialogs`.

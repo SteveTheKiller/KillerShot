@@ -812,6 +812,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">নামটি অনেক দীর্ঘ। সর্বোচ্চ ২৫৫টি অক্ষর ব্যবহার করুন।</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">এখানে এই নামে আগে থেকেই একটি ফোল্ডার বা ফাইল আছে।</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">ফোল্ডারটি তৈরি করা যায়নি:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">সাজান</sys:String>
+    <sys:String x:Key="Str_FD_Location">অবস্থান</sys:String>
+    <sys:String x:Key="Str_FD_Files">ফাইল</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
     <sys:String x:Key="Str_WhatsNew_Title">{0}-এ নতুন কী</sys:String>

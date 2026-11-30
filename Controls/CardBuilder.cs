@@ -1604,6 +1604,9 @@ namespace KillerFamily.Controls
             flyout.Closed += (_, _) =>
             {
                 if (picked || !card.IsOpen) return;
+                // A popup closes a beat after IsOpen drops. A tile clicked while this flyout was open has opened its own
+                // flyout by now, which holds the mouse; taking it back for the card would snap that one shut.
+                if (Mouse.Captured is { } holder && !ReferenceEquals(holder, card)) return;
                 if (!byKeyboard && card.InputHitTest(Mouse.GetPosition(card)) is null) { card.IsOpen = false; return; }
                 Mouse.Capture(card, CaptureMode.SubTree);
                 if (byKeyboard) tile.Focus();
@@ -1622,8 +1625,10 @@ namespace KillerFamily.Controls
             TextOptions.SetTextFormattingMode(flyout, TextFormattingMode.Display);
             TextOptions.SetTextRenderingMode(flyout, TextRenderingMode.Grayscale);
             var lists = groups.Select(g => g.ToList()).Where(g => g.Count > 0).ToList();
-            // The tiles close the card, not the flyout, so picking one ends the whole menu.
-            var strip = GroupGrid(card, name, lists, CardColumns);
+            // The tiles close the card, not the flyout, so picking one ends the whole menu. Four tiles are two rows of
+            // two, never three and a lone one beside two empty spots (Steve 2026-11-29).
+            int columns = lists.Sum(l => l.Count) == RowOfFour ? 2 : CardColumns;
+            var strip = GroupGrid(card, name, lists, columns);
             flyout.Items.Add(Slot(strip, new Thickness(0)));
             AutomationProperties.SetName(flyout, name);
             flyout.PlacementTarget = tile;
@@ -1638,8 +1643,9 @@ namespace KillerFamily.Controls
             flyout.Opened += (_, _) =>
             {
                 byKeyboard = false;
-                // As wide as the card, so three tiles here are exactly as wide as three tiles there.
-                if (card.ActualWidth > 0) flyout.Width = card.ActualWidth;
+                // Tiles exactly as wide as the card's: three across is the card's width, two across is two tiles of it.
+                if (card.ActualWidth > 0)
+                    flyout.Width = columns == CardColumns ? card.ActualWidth : (card.ActualWidth - 44) / CardColumns * columns + 44;
                 if (InputManager.Current.MostRecentInputDevice is KeyboardDevice)
                     flyout.Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
                         Descendants(strip).OfType<Button>().FirstOrDefault(b => b.IsEnabled)?.Focus());
@@ -1647,6 +1653,8 @@ namespace KillerFamily.Controls
             flyout.Closed += (_, _) =>
             {
                 if (!card.IsOpen) return;
+                // Another tile's flyout may already hold the mouse (see TileFlyout).
+                if (Mouse.Captured is { } holder && !ReferenceEquals(holder, card)) return;
                 if (!byKeyboard && card.InputHitTest(Mouse.GetPosition(card)) is null) { card.IsOpen = false; return; }
                 Mouse.Capture(card, CaptureMode.SubTree);
                 if (byKeyboard) tile.Focus();
