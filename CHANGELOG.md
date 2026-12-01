@@ -6,7 +6,7 @@
 
 ### Security
 - Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. An elevated update also refuses a downloaded file whose revocation check couldn't reach the certificate authority, instead of accepting it from cache. An all-users install still works without internet, which is how winget tests it, and a tampered or revoked copy is still refused.
-- Installs, uninstalls and updates that run as administrator refuse to start while a variable that loads code into .NET (such as `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_GCPath` or a `COR_PROFILER` setting) is set, and say which one to remove. Startup hooks are turned off entirely, native libraries load only from System32, and the update helper's PowerShell runs with an environment built from Windows instead of the user's.
+- Installs, uninstalls and updates that run as administrator refuse to start while a variable that loads code into .NET (such as `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_GCPath` or a `COR_PROFILER` setting) is set, and say which one to remove. Startup hooks are turned off entirely, Windows libraries loaded by name come only from System32, and the update helper's PowerShell runs with an environment built from Windows instead of the user's.
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
@@ -34,7 +34,7 @@
 - The close button's red hover stops 1px above the bottom of the title bar, so it no longer touches the page under it.
 
 ### Changed
-- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last. It has a Show toolbar tile, so a hidden toolbar can come back without Alt+M.
+- The window menu (Alt+Space, or a right-click on the title bar) is now a card of tiles, three across, with Close last. It has a Show toolbar tile, so a hidden toolbar can come back without Alt+M.
 - Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF.
 - The sidebar rail's Strip position button is gone. Right-click the sidebar to put it left or right, or the carousel over a picture to put it at the top or bottom and minimize it, as in KillerPDF and KillerNotes. The side tiles say Left, Right, Top and Bottom with the family's dock icons.
 - In Video Settings, each dropdown is as wide as its longest choice and sits beside its label, instead of stretching across a fixed column. The left column is only as wide as its labels, and the card has 16px at its sides.
