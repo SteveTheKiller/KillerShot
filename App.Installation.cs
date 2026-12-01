@@ -108,7 +108,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.OwnImageValid())
+                if (UpdateService.IsStoreBuild || !CodeSignature.OwnImageValid())
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 PrintScreenHelper.Install(PrintScreenHelper.InstalledPath, requireSignature: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
@@ -186,7 +186,8 @@ namespace KillerShot
         /// </summary>
         internal static void OfferPrintScreenHelper()
         {
-            if (!PrintScreenKey.Enabled || PrintScreenHelper.IsInstalled || !CodeSignature.GetSignerInfo().valid) return;
+            if (UpdateService.IsStoreBuild || !PrintScreenKey.Enabled || PrintScreenHelper.IsInstalled
+                || !CodeSignature.GetSignerInfo().valid) return;
             var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_CS_PrintScreenKey"),
                 LocaleManager.Loc("Str_CS_PrintScreenHelperOffer"),
                 LocaleManager.Loc("Str_CS_PrintScreenHelperInstall"), LocaleManager.Loc("Str_Btn_Cancel"));
@@ -204,6 +205,8 @@ namespace KillerShot
         /// False when it was declined or failed.</summary>
         internal static bool RunElevatedPrintScreenHelperInstall()
         {
+            // The Store build unpacks its runtime where the user can write, so it never elevates itself.
+            if (UpdateService.IsStoreBuild) return false;
             try
             {
                 ElevatedStart.RefuseInjectedEnvironment();
@@ -372,6 +375,9 @@ namespace KillerShot
         /// <summary>Re-run this exe elevated with /silent and wait for it to finish.</summary>
         private static bool RunElevatedSilentInstall(bool wantDesktop)
         {
+            // The Store build unpacks its runtime where the user can write, so it never elevates itself.
+            // The Store's own elevated /silent install is not this path and still works.
+            if (UpdateService.IsStoreBuild) return false;
             try
             {
                 ElevatedStart.RefuseInjectedEnvironment();

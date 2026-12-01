@@ -7,6 +7,7 @@
 ### Security
 - Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. An elevated update also refuses a downloaded file whose revocation check couldn't reach the certificate authority, instead of accepting it from cache. An all-users install still works without internet, which is how winget tests it, and a tampered or revoked copy is still refused.
 - Installs, uninstalls and updates that run as administrator refuse to start while a variable that loads code into .NET (such as `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_GCPath` or a `COR_PROFILER` setting) is set, and say which one to remove. Startup hooks are turned off entirely, Windows libraries loaded by name come only from System32, and the update helper's PowerShell runs with an environment built from Windows instead of the user's.
+- The Microsoft Store copy never asks to run as administrator: its install dialog has no all-users box, and it doesn't offer the Print Screen helper for windows run as administrator. It unpacks its runtime into a folder your account can write to, so an elevated copy could load a file planted there.
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
