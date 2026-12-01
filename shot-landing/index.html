@@ -88,6 +88,13 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
   .hero .tagline { font-size: 15px; }
   .features h2 { font-size: 20px; margin-bottom: 20px; }
 }
+/* Package manager commands */
+.package-commands { display: grid; grid-template-columns: 56px max-content; justify-content: center; align-items: center; gap: 2px 12px; width: 100%; margin: 0; text-align: center; }
+.package-commands .terminal-icon { width: 56px; height: 56px; }
+.package-commands pre { min-width: 0; margin: 0 auto; padding: 2px 10px; border: 0; border-radius: 3px; background: rgba(0, 0, 0, 0.22); color: var(--text); overflow-x: auto; }
+.package-commands code { font: 13px/1.6 Consolas, 'Courier New', monospace; white-space: pre; user-select: all; }
+.package-commands .manager { color: var(--accent); font-weight: 700; }
+.package-commands .verb { color: var(--text2); }
 </style>
 </head>
 <body>
@@ -174,7 +181,6 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 </div>
 <div class="package-commands">
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
-<pre><code><span class="manager">winget</span> <span class="verb">install</span> killershot</code></pre>
 <pre><code><span class="manager">choco</span> <span class="verb">install</span> killershot</code></pre>
 </div>
 <a href="https://github.com/SteveTheKiller/KillerShot" class="gh-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.29 3.44 9.77 8.2 11.36.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0112 6.8c1.02 0 2.05.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/></svg><span data-i18n="gh_btn">Source on GitHub</span></a>
@@ -263,19 +269,19 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 </div>
 
 <div hidden id="screenshotDescriptions">
-<span data-i18n="shot_shelves">Dark theme with a red accent: shelves by collection, one carousel per week of screenshots, with the sidebar on the left.</span>
+<span data-i18n="shot_shelves">Dark theme with a red accent: shelves by collection, one carousel per app, with the sidebar on the left.</span>
 <span data-i18n="shot_grid_collection">Cyanotic theme: the grid by collection, with the photo carousel across the top.</span>
 <span data-i18n="shot_docked">Ectoplasm theme: the sidebar docked on the right and the photo carousel along the bottom.</span>
 <span data-i18n="shot_grid">Mourning theme: the grid by date, newest day first, with the sidebar on the right.</span>
 <span data-i18n="shot_timeline">Malaise theme: the timeline, one day per row with each capture's time.</span>
-<span data-i18n="shot_editor">Delirium theme: a KillerPDF capture open in the editor, with its collection running along the bottom.</span>
+<span data-i18n="shot_editor">Delirium theme: a KillerShell capture open in the editor, with its collection running along the bottom.</span>
 <span data-i18n="shot_files_icons">Light theme: the Files view in icons, browsing the Screenshots folder.</span>
 <span data-i18n="shot_files_details">Blood theme: the Files view in details, with each file's size, date and type.</span>
-<span data-i18n="shot_settings">Trash Polka theme: capture settings with global shortcuts, what happens after a capture, and the output file.</span>
+<span data-i18n="shot_settings">Dark theme with a magenta accent: capture settings with global shortcuts, what happens after a capture, and the output file.</span>
 <span data-i18n="shot_classic">98SE theme: shelves by date in the classic look, with the sidebar on the right.</span>
 </div>
 
-<script src="kst-i18n.js?v=11"></script>
+<script src="kst-i18n.js?v=12"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=6"></script>
 <script src="feature-carousel.js?v=5"></script>
@@ -284,10 +290,10 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
   // Actual app renders of a demo album filled from Killer Tools screenshots, screened for private text.
   // Each localized description supplies alt text, a tooltip and the lightbox caption.
   // Strip order, top first: each entry pairs a description key with its file in screenshots/.
-  // Trash Polka leads because 1.2.0 features the theme.
-  var screenshots = [['shot_settings', '09'], ['shot_shelves', '01'], ['shot_grid_collection', '02'],
-    ['shot_docked', '03'], ['shot_grid', '04'], ['shot_timeline', '05'], ['shot_editor', '06'],
-    ['shot_files_icons', '07'], ['shot_files_details', '08'], ['shot_classic', '10']];
+  // Capture settings and the Files tabs lead because 1.3.0 features them.
+  var screenshots = [['shot_settings', '09'], ['shot_files_icons', '07'], ['shot_shelves', '01'],
+    ['shot_grid_collection', '02'], ['shot_docked', '03'], ['shot_grid', '04'], ['shot_timeline', '05'],
+    ['shot_editor', '06'], ['shot_files_details', '08'], ['shot_classic', '10']];
   var sbThumbs = document.getElementById('sbThumbs');
   var empty = sbThumbs.querySelector('.sb-empty');
   var lightbox = document.getElementById('lightbox');
