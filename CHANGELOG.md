@@ -1,6 +1,6 @@
 # KillerShot Changelog
 
-## [1.3.0] - 2026-11-30
+## [1.3.0] - 2026-12-01
 
 1.3.0 locks updates to the publisher's own signing key, captures a window together with its open dialogs, and adds an App Settings card and Alt+right-drag resizing.
 
