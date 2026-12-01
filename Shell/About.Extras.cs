@@ -38,10 +38,8 @@ namespace KillerShot.Shell
             {
                 // The clip is a local value cut to one theme's corner, so a theme change cuts it again.
                 _whatsNewClipFollowsTheme = true;
-                System.Action recut = () => Dispatcher.BeginInvoke(new System.Action(() => { SpaceWhatsNewNotes(); ClipWhatsNewNotes(); }),
+                Services.ThemeManager.ThemeChanged += () => Dispatcher.BeginInvoke(new System.Action(() => { SpaceWhatsNewNotes(); ClipWhatsNewNotes(); }),
                     System.Windows.Threading.DispatcherPriority.Background);
-                Services.ThemeManager.ThemeChanged += recut;
-                Closed += (_, _) => Services.ThemeManager.ThemeChanged -= recut;
             }
             SpaceWhatsNewNotes();
             ClipWhatsNewNotes();

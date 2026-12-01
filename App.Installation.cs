@@ -108,7 +108,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (UpdateService.IsStoreBuild || !CodeSignature.OwnImageValid())
+                if (!CodeSignature.OwnImageValid())
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 PrintScreenHelper.Install(PrintScreenHelper.InstalledPath, requireSignature: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
@@ -152,10 +152,8 @@ namespace KillerShot
             if (!File.Exists(helperPath) || File.Exists(machineExe)) return null;
             if (silent) return helperPath;
             try { removeElevated(); }
-            // A refused environment or an unsigned helper says why, so the leftover is not a mystery.
-            catch (System.Security.SecurityException error) { ShowInstallDialog(error.Message); }
             catch (Exception error) when (error is System.ComponentModel.Win32Exception or IOException
-                or UnauthorizedAccessException) { }
+                or UnauthorizedAccessException or System.Security.SecurityException) { }
             return File.Exists(helperPath) ? helperPath : null;
         }
 
@@ -186,8 +184,7 @@ namespace KillerShot
         /// </summary>
         internal static void OfferPrintScreenHelper()
         {
-            if (UpdateService.IsStoreBuild || !PrintScreenKey.Enabled || PrintScreenHelper.IsInstalled
-                || !CodeSignature.GetSignerInfo().valid) return;
+            if (!PrintScreenKey.Enabled || PrintScreenHelper.IsInstalled || !CodeSignature.GetSignerInfo().valid) return;
             var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_CS_PrintScreenKey"),
                 LocaleManager.Loc("Str_CS_PrintScreenHelperOffer"),
                 LocaleManager.Loc("Str_CS_PrintScreenHelperInstall"), LocaleManager.Loc("Str_Btn_Cancel"));
@@ -205,8 +202,6 @@ namespace KillerShot
         /// False when it was declined or failed.</summary>
         internal static bool RunElevatedPrintScreenHelperInstall()
         {
-            // The Store build unpacks its runtime where the user can write, so it never elevates itself.
-            if (UpdateService.IsStoreBuild) return false;
             try
             {
                 ElevatedStart.RefuseInjectedEnvironment();
@@ -218,12 +213,6 @@ namespace KillerShot
                 using var p = Process.Start(psi);
                 p?.WaitForExit();
                 return p is not null && p.ExitCode == 0 && PrintScreenHelper.IsInstalled;
-            }
-            catch (System.Security.SecurityException error)
-            {
-                // The environment was refused before any prompt: say which variable to remove.
-                ShowInstallDialog(error.Message);
-                return false;
             }
             catch
             {
@@ -375,9 +364,6 @@ namespace KillerShot
         /// <summary>Re-run this exe elevated with /silent and wait for it to finish.</summary>
         private static bool RunElevatedSilentInstall(bool wantDesktop)
         {
-            // The Store build unpacks its runtime where the user can write, so it never elevates itself.
-            // The Store's own elevated /silent install is not this path and still works.
-            if (UpdateService.IsStoreBuild) return false;
             try
             {
                 ElevatedStart.RefuseInjectedEnvironment();
@@ -389,12 +375,6 @@ namespace KillerShot
                 using var p = Process.Start(psi);
                 p?.WaitForExit();
                 return p is not null && p.ExitCode == 0 && File.Exists(MachineInstallExe);
-            }
-            catch (System.Security.SecurityException error)
-            {
-                // The environment was refused before any prompt: say which variable to remove.
-                ShowInstallDialog(error.Message);
-                return false;
             }
             catch
             {

@@ -10,9 +10,7 @@ public partial class MainWindow
 {
     partial void ConfigureInstall(InstallOptions options)
     {
-        // The Store build runs its runtime from a folder the user can write to, so it never
-        // relaunches itself as administrator: it installs for this user only.
-        options.OfferAllUsers = !UpdateService.IsStoreBuild;
+        options.OfferAllUsers = true;
         // The installed copy replaces this one, so unsaved edits, a recording and captures still
         // waiting for the album go through the same checks as Exit first.
         options.CanInstallAsync = () => App.Instance.CanExitAsync();
