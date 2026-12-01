@@ -200,6 +200,7 @@
                             </Grid.ColumnDefinitions>
                             <!-- Its right-click card shows or hides the search bar (TitleSearch.cs). -->
                             <Button x:Name="TitleSearchIcon" Grid.Column="0" Content="&#xE721;"
+                                    AutomationProperties.Name="{DynamicResource Str_Lib_Search}"
                                     Style="{StaticResource RailButton}" FontSize="14" Width="26" Height="20"
                                     Foreground="{DynamicResource DimTextBrush}" Margin="1,0,0,0" VerticalAlignment="Center"
                                     Focusable="False" Click="TitleSearchIcon_Click"
