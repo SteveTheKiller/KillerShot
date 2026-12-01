@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Zapisano {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} folder(y), {1} plik(i)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Zamknij</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Karty na pasku tytułu</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Pokaż pasek wyszukiwania</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Ukryj pasek wyszukiwania</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maksymalizuj</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimalizuj</sys:String>
     <sys:String x:Key="Str_Sys_Move">Przenieś</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Otworzyć inny zrzut?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Oznaczenia na tym obrazie nie są zapisane i zostaną utracone.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Otwórz</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Pasek boczny po lewej</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karuzela u góry</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Pasek boczny po prawej</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karuzela na dole</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Lewa</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Góra</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Prawa</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Dół</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimalizuj</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Minimalizuj kolekcje</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Pasek boczny</sys:String>

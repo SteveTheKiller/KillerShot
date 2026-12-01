@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} сақталды</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} қалта, {1} файл</sys:String>
     <sys:String x:Key="Str_Sys_Close">Жабу</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Қойындылар тақырып жолында</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Іздеу жолағын көрсету</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Іздеу жолағын жасыру</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Жаю</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Қайыру</sys:String>
     <sys:String x:Key="Str_Sys_Move">Жылжыту</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Басқа түсірілімді ашу керек пе?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Бұл суреттегі белгілер сақталмаған, олар жоғалады.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Ашу</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Бүйірлік тақта сол жақта</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Карусель жоғарыда</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Бүйірлік тақта оң жақта</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Карусель төменде</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Сол</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Жоғары</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Оң</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Төмен</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Кішірейту</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Жинақтарды кішірейту</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Бүйірлік тақта</sys:String>

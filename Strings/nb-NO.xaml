@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Lagret {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mappe(r), {1} fil(er)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Lukk</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Faner i tittellinjen</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Vis søkefeltet</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Skjul søkefeltet</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maksimer</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimer</sys:String>
     <sys:String x:Key="Str_Sys_Move">Flytt</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Åpne et annet skjermbilde?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Markeringene på dette bildet er ikke lagret og vil gå tapt.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Åpne</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Sidepanel til venstre</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karusell øverst</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Sidepanel til høyre</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karusell nederst</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Venstre</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Øverst</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Høyre</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Nederst</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimer</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Minimer samlinger</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidepanel</sys:String>

@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} kaydedildi</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} klasör, {1} dosya</sys:String>
     <sys:String x:Key="Str_Sys_Close">Kapat</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Sekmeler başlık çubuğunda</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Arama çubuğunu göster</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Arama çubuğunu gizle</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Ekranı Kapla</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Simge Durumuna Küçült</sys:String>
     <sys:String x:Key="Str_Sys_Move">Taşı</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Başka bir yakalama açılsın mı?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Bu resimdeki işaretler kaydedilmedi ve kaybolacak.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Aç</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Kenar çubuğu solda</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karusel üstte</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Kenar çubuğu sağda</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karusel altta</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Sol</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Üst</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Sağ</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Alt</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Simge durumuna küçült</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Koleksiyonları küçült</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Kenar çubuğu</sys:String>

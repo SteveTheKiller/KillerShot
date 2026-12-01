@@ -4,8 +4,10 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- About and Keyboard Shortcuts: the modern close button and header, not the Win98 caption. -->
-    <!-- The settings cards' inset: 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
-    <Thickness x:Key="AboutBodyMargin">4,10,4,18</Thickness>
+    <!-- The Capture and Video Settings cards' inset: 16 in from the card's sides. The 4px family gutter is for
+         panes against the window edge; on a card of loose labels and checkboxes it left the text touching the
+         card's edge. -->
+    <Thickness x:Key="AboutBodyMargin">16,10,16,18</Thickness>
     <!-- The About card: 8 in from the card's sides with an 18px chin, as KillerPDF's About (Steve 2026-11-29). -->
     <Thickness x:Key="AboutCardBodyMargin">8,10,8,18</Thickness>
     <Thickness x:Key="AboutCaptionCloseMargin">0</Thickness>

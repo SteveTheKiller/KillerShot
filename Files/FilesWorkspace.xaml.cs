@@ -132,6 +132,10 @@ public partial class FilesWorkspace : UserControl, IDisposable
         InitializeComponent();
         Tabs = new(_tabs);
         TabStrip.ItemsSource = _tabs;
+        // The tabs find their foot shade on the strip, not on this control, so it still reaches them when the
+        // band sits in the title bar outside this control's tree.
+        TabStrip.Tag = TabBandShadow;
+        _tabBandHome = (Panel)TabBar.Parent;
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); SaveSession(); };
         Restore(collectionFirst: false);
@@ -397,31 +401,81 @@ public partial class FilesWorkspace : UserControl, IDisposable
         _saveTimer.Start();
     }
     private void TabBar_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateTabLayout();
-    private void UpdateTabLayout()
+
+    // The tab widths: KillerPDF's 160 to 165px in the band's own row, narrower in the title bar (SetTitleTabs).
+    private double _tabMin = 160, _tabMax = 165;
+
+    /// <summary>The new tab and overflow buttons' room each, 22px wide with 2px either side.</summary>
+    internal const double TabButtonRoom = 26;
+
+    /// <summary>True while the window shows the band in its title bar (Shell/TitleBarTabs.cs).</summary>
+    internal bool TabsInTitle { get; private set; }
+
+    /// <summary>True when the strip shows: a second tab is open and a Files page is in front.</summary>
+    internal bool TabsShown => ActiveTab.IsFolder && _tabs.Count > 1;
+
+    /// <summary>The band, for the window to move into its title bar and back.</summary>
+    internal Border TabBand => TabBar;
+
+    /// <summary>The open tabs, Files folders only.</summary>
+    internal int TabCount => _tabs.Count;
+
+    // The band's own row, above the pages, that the window takes it from and gives it back to.
+    private readonly Panel _tabBandHome;
+
+    /// <summary>Puts the band back in its own row above the pages, when the window gives it back.</summary>
+    internal void ReturnTabBand()
+    {
+        if (ReferenceEquals(TabBar.Parent, _tabBandHome)) return;
+        (TabBar.Parent as Panel)?.Children.Remove(TabBar);
+        _tabBandHome.Children.Insert(0, TabBar);
+        Grid.SetRow(TabBar, 0);
+        Panel.SetZIndex(TabBar, 20);
+        Grid.SetColumnSpan(TabBar, 1);
+    }
+
+    /// <summary>Raised after every tab layout, so the window can fit the band in its title bar again.</summary>
+    internal event Action? TabLayoutChanged;
+
+    /// <summary>The window's title bar takes the band (on) or gives it back (off), with the tab widths to use.</summary>
+    internal void SetTitleTabs(bool on, double min, double max)
+    {
+        TabsInTitle = on;
+        _tabMin = on ? min : 160;
+        _tabMax = on ? max : 165;
+        TabBar.Resources["FilesTabMinWidth"] = _tabMin;
+        TabBar.Resources["FilesTabMaxWidth"] = _tabMax;
+        UpdateTabLayout(notify: false);
+    }
+
+    private void UpdateTabLayout() => UpdateTabLayout(notify: true);
+
+    private void UpdateTabLayout(bool notify)
     {
         // As in KillerShell, the strip shows once a second tab opens, and only over a Files page.
-        bool show = ActiveTab.IsFolder && _tabs.Count > 1;
+        bool show = TabsShown;
         TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : ActualWidth) - 26);
-        bool overflow = available / 160 < _tabs.Count;
-        int count = overflow ? Math.Max(1, (int)((available - 26) / 160)) : _tabs.Count;
+        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : ActualWidth) - TabButtonRoom);
+        bool overflow = available / _tabMin < _tabs.Count;
+        int count = overflow ? Math.Max(1, (int)((available - TabButtonRoom) / _tabMin)) : _tabs.Count;
         count = Math.Min(count, _tabs.Count);
         TabOverflowButton.Visibility = overflow ? Visibility.Visible : Visibility.Collapsed;
-        double stripAvailable = Math.Max(0, available - (overflow ? 26 : 0));
+        double stripAvailable = Math.Max(0, available - (overflow ? TabButtonRoom : 0));
         // KillerPDF's 165px tab (#528), matching the tab face's MaxWidth in FilesWorkspace.xaml.
-        TabStripHost.Width = Math.Max(0, Math.Min(stripAvailable, count * 165));
+        TabStripHost.Width = Math.Max(0, Math.Min(stripAvailable, count * _tabMax));
         _tabWindow = Math.Clamp(_tabWindow, 0, Math.Max(0, _tabs.Count - count));
         int active = _tabs.IndexOf(ActiveTab);
         if (active >= 0 && active < _tabWindow) _tabWindow = active;
         else if (active >= _tabWindow + count) _tabWindow = active - count + 1;
-        bool fills = !overflow && TabStripHost.Width >= available - 0.5;
+        // In the title bar the strip stands clear of the page's rounded corners, so no tab squares one.
+        bool fills = !TabsInTitle && !overflow && TabStripHost.Width >= available - 0.5;
         var radius = (CornerRadius)FindResource("PanelCornerRadius");
         bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
         for (int i = 0; i < _tabs.Count; i++)
         {
             var tab = _tabs[i];
             tab.IsStripVisible = i >= _tabWindow && i < _tabWindow + count;
-            tab.IsFirst = i == _tabWindow;
+            tab.IsFirst = !TabsInTitle && i == _tabWindow;
             tab.IsLast = fills && i == _tabWindow + count - 1;
             tab.BeforeActive = !retroTabs && i + 1 == active && i >= _tabWindow;
             if (tab.View != null)
@@ -434,8 +488,10 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // Steve 2026-11-28). Checked again on Loaded, on DPI change and after an app size step.
         double tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(TabBar),
             ActiveTab.View?.PaneFrame.BorderThickness.Top ?? 0);
-        var margin = show ? new Thickness(0, -tuck, 0, 0) : new Thickness(0);
+        // In the title bar the band's own bottom margin does the tuck (TitleBarTabs.cs), so the page stays put.
+        var margin = show && !TabsInTitle ? new Thickness(0, -tuck, 0, 0) : new Thickness(0);
         if (Pages.Margin != margin) Pages.Margin = margin;
+        if (notify) TabLayoutChanged?.Invoke();
     }
 
     /// <summary>Tucks the page again for a new app size. MainWindow calls it once that size is laid out.</summary>

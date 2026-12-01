@@ -87,8 +87,15 @@ internal static class SelfTestFilesIntegration
             window.Show();
             await Task.Delay(100);
             var library = (LibraryView)window.FindName("Library");
+            SendKey(window, library, Key.F6);
+            Check(library.CurrentView == "files" && Settings.Get("LibraryView") == "files", "F6 selects and persists Files");
+            var sidebarDock = window.TestNavigationDock;
+            bool sidebarWasClosed = sidebarDock.ClosedOrClosing;
             SendKey(window, library, Key.F9);
-            Check(library.CurrentView == "files" && Settings.Get("LibraryView") == "files", "F9 selects and persists Files");
+            bool sidebarFlipped = sidebarDock.ClosedOrClosing != sidebarWasClosed;
+            SendKey(window, library, Key.F9);
+            Check(sidebarFlipped && sidebarDock.ClosedOrClosing == sidebarWasClosed && library.CurrentView == "files",
+                "F9 hides and shows the collections sidebar without changing the view");
             var footer = (System.Windows.Controls.Panel)window.FindName("FooterLibraryViews");
             var filesButton = footer.Children.OfType<System.Windows.Controls.RadioButton>().SingleOrDefault(button =>
                 Convert.ToString(button.Content) == "\uE8B7" && button.GroupName == "FooterLibraryView");
@@ -155,15 +162,15 @@ internal static class SelfTestFilesIntegration
             string navigated = Directory.CreateDirectory(Path.Combine(folder, "browsed")).FullName;
             await files.NavigateTo(navigated);
             library.Reload();
-            SendKey(window, files.ResultsList, Key.F9);
+            SendKey(window, files.ResultsList, Key.F6);
             await library.FilesNavigation;
-            Check(files.Navigation.CurrentFolder == navigated, "reload and repeated F9 preserve Files navigation");
+            Check(files.Navigation.CurrentFolder == navigated, "reload and repeated F6 preserve Files navigation");
             library.SetView("grid");
             library.SetView("files");
             await library.FilesNavigation;
             Check(files.Navigation.CurrentFolder == navigated, "returning from library preserves the active Files folder");
             await files.NavigateTo(CaptureSettings.OutputFolder);
-            var search = (System.Windows.Controls.TextBox)library.FindName("SearchBox");
+            var search = library.SearchField;
             library.SetView("grid");
             search.Text = "capture query";
             library.SetView("files");
@@ -186,7 +193,7 @@ internal static class SelfTestFilesIntegration
             var dirty = new EditorDocument(image, editorPath);
             Check(App.Instance.SetDocument(dirty), "owned editor document opens");
             dirty.Add(new ShapeAnnotation(ShapeKind.Rectangle, new Point(1, 1), new Point(10, 10), Colors.Red, 1));
-            SendKey(window, window.Editor, Key.F9);
+            SendKey(window, window.Editor, Key.F6);
             await library.FilesNavigation;
             files.SetFilter("");
             search.Text = "";
@@ -294,12 +301,12 @@ internal static class SelfTestFilesIntegration
             SendKey(window, flow, Key.Delete);
             Check(CaptureLibrary.Items().All(item => item.Id != flowId) && File.Exists(movedImage)
                 && ReferenceEquals(App.Instance.Document, opened) && opened.Dirty, "Shelf Delete removes selected capture and preserves file and dirty editor");
-            SendKey(window, library, Key.F9);
+            SendKey(window, library, Key.F6);
             await library.FilesNavigation;
             var contentMenu = library.ContextMenu!;
             contentMenu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
             Check(SelfTestCards.TextRows(contentMenu) == null && SelfTestCards.Tiles(contentMenu)
-                .Count(tile => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(tile) is "F5" or "F7" or "F8" or "F9") == 4,
+                .Count(tile => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(tile) is "F5" or "F6" or "F7" or "F8") == 4,
                 "content card exposes all four library views as tiles without opening a popup");
             Check(!footer.Children.OfType<RadioButton>().Any(button => button.GroupName == "FooterLibraryGroup"), "the footer has no separate grouping buttons");
             string fallback = Directory.CreateDirectory(Path.Combine(folder, "fallback")).FullName;
@@ -329,7 +336,7 @@ internal static class SelfTestFilesIntegration
             library.FilesWorkspace.SaveSession();
             var startupView = new LibraryView();
             Check(startupView.FilesActive, "persisted Files view survives constructor startup whitelist");
-            Check(((TextBlock)startupView.FindName("SearchHint")).Text == LocaleManager.Loc("Str_TT_FilterResults"),
+            Check(startupView.SearchHintText == LocaleManager.Loc("Str_TT_FilterResults"),
                 "startup Files search describes filtering files");
             startupView.FilesWorkspace.Dispose();
             await files.NavigateTo(pasteFolder);
@@ -356,7 +363,7 @@ internal static class SelfTestFilesIntegration
             Task obsoleteListing = library.ListingTask;
             for (int wait = 0; wait < 200 && !listingStarted.IsSet; wait++) await Task.Delay(5);
             Check(listingStarted.IsSet, "owned obsolete capture listing reaches database read boundary");
-            SendKey(window, library, Key.F9);
+            SendKey(window, library, Key.F6);
             listingRelease.Set();
             await obsoleteListing;
             library.ListingReader = originalReader;
@@ -372,7 +379,7 @@ internal static class SelfTestFilesIntegration
             var photoStrip = (CollectionStrip)((KillerFamily.Layout.DockHost)window.FindName("StripDock")).Pane!;
             var stripFlow = Children<Controls.CoverFlow>(photoStrip).Single();
             stripFlow.SelectedIndex = stripFlow.SelectedIndex == 0 ? 1 : 0;
-            SendKey(window, library, Key.F9);
+            SendKey(window, library, Key.F6);
             await Task.Delay(350);
             Check(library.FilesActive && library.IsVisible && ReferenceEquals(App.Instance.Document, opened) && opened.Dirty,
                 "delayed photo-strip selection cannot reopen capture over Files");

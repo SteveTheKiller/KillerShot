@@ -74,9 +74,10 @@ internal static class SelfTestAlbumLayout
             await App.Instance.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.Loaded);
             await Task.Delay(350);
             var library = (LibraryView)window.FindName("Library");
-            Check(window.FindName("LibrarySearchButton") is Button searchButton
-                && ReferenceEquals(searchButton.Parent, window.FindName("RailStack")),
-                "Search captures needs its own button in the left menu.");
+            Check(window.FindName("LibrarySearchButton") == null
+                && window.FindName("TitleSearch") is FrameworkElement titleSearch
+                && ReferenceEquals(titleSearch.Parent, window.FindName("TitleSearchSlot")),
+                "Search lives in the title bar, as KillerNotes has it, with no second button in the left menu.");
             Check(window.FindName("NewCollectionButton") == null
                 && window.FindName("NewCollectionBtn") is Button newCollectionButton
                 && ReferenceEquals(newCollectionButton.Parent, window.FindName("LeftBar")),
@@ -362,35 +363,24 @@ internal static class SelfTestAlbumLayout
             Render(root, Path.Combine(folder, "toolbar-collection-chooser.png"));
             report.Add("toolbar_collection_chooser_switches_source=True");
 
-            ((Button)window.FindName("LibrarySearchButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            ((Button)window.FindName("TitleSearchIcon")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             await Task.Delay(150);
-            var popup = (Popup)library.FindName("SearchPopup");
-            report.Add($"search_state open={popup.IsOpen} anchor={(popup.PlacementTarget as FrameworkElement)?.Name} libraryVisible={library.IsVisible} loaded={library.IsLoaded} windowLoaded={window.IsLoaded} windowVisible={window.IsVisible} searchAnchor={library.SearchAnchor?.Name}");
-            Check(popup.IsOpen && ReferenceEquals(popup.PlacementTarget, window.FindName("LibrarySearchButton")),
-                "The search button did not open its own search flyout.");
-            var contentPane = (FrameworkElement)window.FindName("ContentPane");
-            Point popupPoint = ((FrameworkElement)popup.Child).PointToScreen(new Point());
-            Point panePoint = contentPane.PointToScreen(new Point());
-            var dpi = VisualTreeHelper.GetDpi(contentPane);
-            var anchor = (FrameworkElement)popup.PlacementTarget;
-            var face = (FrameworkElement)popup.Child;
-            var placement = popup.CustomPopupPlacementCallback(face.RenderSize, anchor.RenderSize, new Point())[0];
-            report.Add($"search_debug pane={panePoint} anchor={anchor.PointToScreen(new Point())} face={popupPoint} pane_size={contentPane.RenderSize} window={window.Left},{window.Top},{window.ActualWidth},{window.ActualHeight} work={workArea} dpi={dpi.DpiScaleX},{dpi.DpiScaleY} popup_dpi={VisualTreeHelper.GetDpi(face).DpiScaleX} anchor_dpi={VisualTreeHelper.GetDpi(anchor).DpiScaleX} placement={placement.Point} margin={face.Margin}");
-            report.Add($"search_flyout_inside_pane_x={(popupPoint.X-panePoint.X)/dpi.DpiScaleX:0.##} y={(popupPoint.Y-panePoint.Y)/dpi.DpiScaleY:0.##}");
-            Check(Math.Abs((popupPoint.X - panePoint.X) / dpi.DpiScaleX - 8) < 1.1
-                && Math.Abs((popupPoint.Y - panePoint.Y) / dpi.DpiScaleY - 8) < 1.1,
-                "The Search flyout must open eight pixels inside the content pane after leaving the editor.");
-            var search = (TextBox)library.FindName("SearchBox");
+            var search = (TextBox)window.FindName("SearchBox");
+            Check(ReferenceEquals(library.SearchField, search) && search.IsKeyboardFocusWithin,
+                "The title bar's magnifier did not put the cursor in the album search.");
             search.Text = "absent sample";
             await Task.Delay(350);
             Check(((FrameworkElement)library.FindName("EmptyPanel")).Visibility == Visibility.Visible,
-                "Typing in the rail search flyout did not filter the album.");
+                "Typing in the title-bar search did not filter the album.");
+            var count = (TextBlock)window.FindName("SearchCount");
+            Check(count.Visibility == Visibility.Visible && count.Text == "0", "The search field did not show its match count.");
+            Render(root, Path.Combine(folder, "title-search.png"));
             search.Clear();
             await Task.Delay(350);
-            Check(((FrameworkElement)library.FindName("EmptyPanel")).Visibility != Visibility.Visible,
-                "Clearing the rail search did not restore the album.");
-            popup.IsOpen = false;
-            report.Add("rail_search_opens_and_filters_album=True");
+            Check(((FrameworkElement)library.FindName("EmptyPanel")).Visibility != Visibility.Visible
+                && count.Visibility != Visibility.Visible,
+                "Clearing the title-bar search did not restore the album.");
+            report.Add("title_search_filters_album=True");
             var promptTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
             promptTimer.Tick += (_, _) =>
             {

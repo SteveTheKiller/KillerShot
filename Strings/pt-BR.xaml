@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} salvo</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} pasta(s), {1} arquivo(s)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Fechar</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Abas na barra de título</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Mostrar barra de pesquisa</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Ocultar barra de pesquisa</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximizar</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimizar</sys:String>
     <sys:String x:Key="Str_Sys_Move">Mover</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Abrir outra captura?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">As marcações desta imagem não foram salvas e serão perdidas.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Abrir</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Barra lateral à esquerda</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Carrossel no topo</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Barra lateral à direita</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Carrossel embaixo</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Esquerda</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Em cima</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Direita</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Embaixo</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimizar</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Minimizar coleções</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barra lateral</sys:String>

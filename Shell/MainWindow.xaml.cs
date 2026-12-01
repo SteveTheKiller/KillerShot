@@ -48,7 +48,7 @@ namespace KillerShot.Shell
                 _about.CheckOnStartup();
             };
 
-            Controls.FlyoutPlacement.UsePane(ContentPane);
+            Controls.FlyoutPlacement.UsePane(FlyoutCorner);
             // Back from the tray: the same window, faded in as on first open.
             IsVisibleChanged += (_, e) => { if (e.NewValue is true && IsLoaded) FadeInContent(); };
             // The editor can be picked in Window mode like any other app's window.

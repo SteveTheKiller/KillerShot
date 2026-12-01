@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">已儲存 {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} 個資料夾，{1} 個檔案</sys:String>
     <sys:String x:Key="Str_Sys_Close">關閉</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">索引標籤放在標題列</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">顯示搜尋列</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">隱藏搜尋列</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">最大化</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">最小化</sys:String>
     <sys:String x:Key="Str_Sys_Move">移動</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">開啟另一個擷取?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">此圖片上的標記尚未儲存，將會遺失。</sys:String>
     <sys:String x:Key="Str_Strip_Discard">開啟</sys:String>
-    <sys:String x:Key="Str_Dock_Left">側邊欄在左側</sys:String>
-    <sys:String x:Key="Str_Dock_Top">輪播在上方</sys:String>
-    <sys:String x:Key="Str_Dock_Right">側邊欄在右側</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">輪播在下方</sys:String>
+    <sys:String x:Key="Str_Dock_Left">左側</sys:String>
+    <sys:String x:Key="Str_Dock_Top">頂部</sys:String>
+    <sys:String x:Key="Str_Dock_Right">右側</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">底部</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">最小化</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">最小化收藏集</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">側邊欄</sys:String>

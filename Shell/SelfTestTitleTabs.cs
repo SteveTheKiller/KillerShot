@@ -1,0 +1,160 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using KillerShot.Services;
+
+namespace KillerShot.Shell;
+
+/// <summary>
+/// The Files tabs go in the row right above the Files page (TitleBarTabs.cs): the toolbar row's right
+/// end while the toolbar shows, the title bar while it is hidden, their own row on 98SE without the
+/// toolbar and with the setting off. Up top, the active tab's foot lands on the page's top edge, the
+/// band stays inside the page's rounded corners, and the toolbar ends before the band.
+/// </summary>
+internal static class SelfTestTitleTabs
+{
+    internal static bool TryRun(string[] args)
+    {
+        if (args.Length != 2 || args[0] != "--selftest-title-tabs") return false;
+        _ = RunAsync(Path.GetFullPath(args[1]));
+        return true;
+    }
+
+    private static async Task RunAsync(string folder)
+    {
+        int code = 1;
+        var report = new List<string>();
+        MainWindow? window = null;
+        try
+        {
+            if (Directory.Exists(folder)) throw new InvalidOperationException("Use a new title-tabs test folder.");
+            Directory.CreateDirectory(folder);
+            Settings.UseFolder(Path.Combine(folder, "settings"));
+            CaptureLibrary.UseFolder(Path.Combine(folder, "library"));
+            CaptureLibrary.BackgroundWork = false;
+            CaptureSettings.OutputFolder = Directory.CreateDirectory(Path.Combine(folder, "first")).FullName;
+            string second = Directory.CreateDirectory(Path.Combine(folder, "second")).FullName;
+            string third = Directory.CreateDirectory(Path.Combine(folder, "third")).FullName;
+            App.InitializeKit();
+            LocaleManager.Apply(Locale.EnUS);
+            if (!CaptureLibrary.OpenAuto()) throw new InvalidOperationException("The scratch library did not open.");
+            window = new MainWindow { ShowActivated = false, Left = 40, Top = 40, Width = 1280, Height = 760, WindowStartupLocation = WindowStartupLocation.Manual };
+            window.Show();
+            await Task.Delay(300);
+            var library = window.TestLibrary;
+            library.SetView("files");
+            await library.FilesNavigation;
+            var workspace = library.FilesWorkspace;
+            await workspace.NewTab(second);
+            await workspace.NewTab(third);
+            await Settle(window);
+            if (!workspace.TabsShown) throw new InvalidOperationException("The Files tabs did not show.");
+            var root = (Grid)window.FindName("RootGrid");
+            var toolbar = (FrameworkElement)window.FindName("ToolbarGrid");
+
+            async Task Expect(string label, bool up, bool inToolbarRow)
+            {
+                await Settle(window);
+                var band = workspace.TabBand;
+                bool isUp = ReferenceEquals(band.Parent, root);
+                report.Add($"{label}: up={isUp} theme={ThemeManager.Current} vis={band.Visibility}/{band.IsVisible} size={band.ActualWidth:0.#}x{band.ActualHeight:0.#} desired={band.DesiredSize} height={band.Height} margin={band.Margin} row={Grid.GetRow(band)}+{Grid.GetRowSpan(band)} rows={string.Join(",", root.RowDefinitions.Select(d => d.ActualHeight.ToString("0.#")))}");
+                Render(window, Path.Combine(folder, label + ".png"));
+                if (isUp != up) throw new InvalidOperationException($"{label}: the tabs should {(up ? "" : "not ")}be up top.");
+                if (!up) return;
+                var card = workspace.ActiveTab.FootEdge!;
+                var radius = (CornerRadius)window.FindResource("PanelCornerRadius");
+                double cardTop = card.TranslatePoint(new Point(), root).Y;
+                double stroke = card.TranslatePoint(new Point(0, card.BorderThickness.Top), root).Y - cardTop;
+                double bandLeft = band.TranslatePoint(new Point(), root).X;
+                double bandRight = band.TranslatePoint(new Point(band.ActualWidth, 0), root).X;
+                double bandFoot = band.TranslatePoint(new Point(0, band.ActualHeight), root).Y;
+                double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), root).X;
+                double cardRight = card.TranslatePoint(new Point(card.ActualWidth - radius.TopRight, 0), root).X;
+                double footError = bandFoot - (cardTop + stroke);
+                report.Add($"  band {bandLeft:0.#}-{bandRight:0.#} foot {bandFoot:0.##}, card {cardLeft:0.#}-{cardRight:0.#} top {cardTop:0.##} stroke {stroke:0.##}, foot_error={footError:0.##}");
+                if (footError < -0.5 || footError > stroke + 1.5) throw new InvalidOperationException($"{label}: the tabs' foot misses the page's top edge by {footError:0.##}px.");
+                if (bandLeft < cardLeft - 0.5 || bandRight > cardRight + 0.5) throw new InvalidOperationException($"{label}: the tabs run past the page's rounded corners.");
+                double titleBottom = ((FrameworkElement)window.FindName("TitleLead")).TranslatePoint(new Point(), root).Y
+                    + ((RowDefinition)root.RowDefinitions[0]).ActualHeight;
+                if (inToolbarRow)
+                {
+                    double toolbarRight = toolbar.TranslatePoint(new Point(toolbar.ActualWidth, 0), root).X;
+                    report.Add($"  toolbar ends {toolbarRight:0.#}");
+                    if (toolbarRight > bandLeft + 0.5) throw new InvalidOperationException($"{label}: the toolbar runs under the tabs.");
+                    if (band.TranslatePoint(new Point(), root).Y < root.RowDefinitions[0].ActualHeight - 0.5)
+                        throw new InvalidOperationException($"{label}: the tabs climbed into the title bar over the toolbar.");
+                }
+                else
+                {
+                    double captionLeft = ((FrameworkElement)((FrameworkElement)window.FindName("CloseBtn")).Parent).TranslatePoint(new Point(), root).X;
+                    if (bandRight > captionLeft - MainWindow.TitleTabGap + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
+                    if (bandFoot > titleBottom + 12) throw new InvalidOperationException($"{label}: the tabs are not in the title bar.");
+                }
+            }
+
+            ThemeManager.Apply(Theme.Dark);
+            await Expect("dark-toolbar", up: true, inToolbarRow: true);
+            window.TestSetToolbarHidden(true);
+            await Expect("dark-titlebar", up: true, inToolbarRow: false);
+            // The close button's red hover stops one pixel above the page, so it never touches it.
+            var close = (Button)window.FindName("CloseBtn");
+            if (close.Template.FindName("Bd", close) is Border closeFill)
+            {
+                closeFill.Background = (Brush)window.FindResource("CaptionCloseHoverBrush");
+                await Settle(window);
+                double closeFoot = close.TranslatePoint(new Point(0, close.ActualHeight), root).Y;
+                double pageTop = workspace.ActiveTab.FootEdge!.TranslatePoint(new Point(), root).Y;
+                report.Add($"close hover foot {closeFoot:0.##}, page top {pageTop:0.##}");
+                Render(window, Path.Combine(folder, "dark-close-hover.png"));
+                closeFill.ClearValue(Border.BackgroundProperty);
+                if (closeFoot > pageTop - 1 + 0.01) throw new InvalidOperationException($"The close hover reaches {closeFoot:0.##}, touching the page at {pageTop:0.##}.");
+            }
+            else throw new InvalidOperationException("The close button has no Bd fill.");
+            ThemeManager.Apply(Theme.TrashPolka);
+            await Expect("trashpolka-titlebar", up: true, inToolbarRow: false);
+            ThemeManager.Apply(Theme.SE98);
+            await Expect("98se-no-toolbar", up: false, inToolbarRow: false);
+            window.TestSetToolbarHidden(false);
+            await Expect("98se-toolbar", up: true, inToolbarRow: true);
+            ThemeManager.Apply(Theme.Light);
+            window.SetTabsInTitleBar(false);
+            await Expect("light-off", up: false, inToolbarRow: false);
+            window.SetTabsInTitleBar(true);
+            await Expect("light-toolbar", up: true, inToolbarRow: true);
+            code = 0;
+        }
+        catch (Exception error) { report.Add(error.ToString()); }
+        finally
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllLines(Path.Combine(folder, "title-tabs-report.txt"), report);
+            window?.Close();
+            App.Instance.Shutdown(code);
+        }
+    }
+
+    private static async Task Settle(Window window)
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            window.UpdateLayout();
+            await window.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+            await Task.Delay(100);
+        }
+    }
+
+    private static void Render(Window window, string path)
+    {
+        var root = (FrameworkElement)window.Content;
+        var dpi = VisualTreeHelper.GetDpi(root);
+        var shot = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * dpi.DpiScaleX), (int)Math.Ceiling(root.ActualHeight * dpi.DpiScaleY),
+            dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
+        shot.Render(root);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(shot));
+        using var output = File.Create(path);
+        png.Save(output);
+    }
+}

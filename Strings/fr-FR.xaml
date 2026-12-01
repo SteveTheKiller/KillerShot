@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} enregistré</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} dossier(s), {1} fichier(s)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Fermer</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Onglets dans la barre de titre</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Afficher la barre de recherche</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Masquer la barre de recherche</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Agrandir</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Réduire</sys:String>
     <sys:String x:Key="Str_Sys_Move">Déplacer</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Ouvrir une autre capture ?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Les annotations de cette image ne sont pas enregistrées et seront perdues.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Ouvrir</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Barre latérale à gauche</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Carrousel en haut</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Barre latérale à droite</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Carrousel en bas</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Gauche</sys:String>
+    <sys:String x:Key="Str_Dock_Top">En haut</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Droite</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">En bas</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Réduire</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Réduire les collections</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barre latérale</sys:String>

@@ -142,11 +142,12 @@ internal static class SelfTestImageMenus
             window.TestNavigationDock.DockTo(DockSide.Left);
             report.Add("Resize handles: hit target and working pane resize on all four edges PASS");
             var rail = (StackPanel)window.FindName("RailStack");
-            var dockButton = rail.Children.OfType<Button>().SingleOrDefault(button =>
-                System.Windows.Automation.AutomationProperties.GetName(button) == LocaleManager.Loc("Str_Dock_Menu"));
-            if (dockButton == null || !dockButton.IsVisible)
-                throw new InvalidOperationException("Strip position must be available in the rail.");
-            report.Add("Collection-strip position button: available in rail PASS");
+            // Placement lives on the sidebar's and the carousel's own right-click cards, as in KillerPDF and
+            // KillerNotes; a rail button for it was a second home (Steve 2026-11-30).
+            if (rail.Children.OfType<Button>().Any(button =>
+                System.Windows.Automation.AutomationProperties.GetName(button) == LocaleManager.Loc("Str_Dock_Menu")))
+                throw new InvalidOperationException("Strip position belongs to the sidebar and carousel cards, not a rail button.");
+            report.Add("Rail: no strip position button PASS");
             if (window.FindName("FooterStripControls") != null)
                 throw new InvalidOperationException("Carousel placement belongs to the carousel card, not footer buttons.");
             report.Add("Footer: no carousel placement buttons PASS");
@@ -390,9 +391,7 @@ internal static class SelfTestImageMenus
                 throw new InvalidOperationException("The theme flyout does not open in the content pane's corner.");
             report.Add("Theme flyout inset: " + CheckThemeMenuInset(themeMenu) + " PASS");
             themeMenu.IsOpen = false;
-            FrameworkElement[] expectedRail = [dockButton,
-                (Button)window.FindName("LibrarySearchButton"),
-                (Button)window.FindName("CaptureSettingsButton"), (Button)window.FindName("VideoSettingsButton"),
+            FrameworkElement[] expectedRail = [(Button)window.FindName("CaptureSettingsButton"), (Button)window.FindName("VideoSettingsButton"),
                 (Button)window.FindName("QrReadingButton"), (Button)window.FindName("ShortcutsButton"),
                 (Button)window.FindName("LangButton"), themeButton, (Button)window.FindName("SettingsButton")];
             if (!rail.Children.Cast<UIElement>().SequenceEqual(expectedRail))

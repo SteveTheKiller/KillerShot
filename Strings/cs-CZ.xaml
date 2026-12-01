@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} uloženo</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Složek: {0}, souborů: {1}</sys:String>
     <sys:String x:Key="Str_Sys_Close">Zavřít</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Karty v záhlaví</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Zobrazit vyhledávací panel</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Skrýt vyhledávací panel</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximalizovat</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimalizovat</sys:String>
     <sys:String x:Key="Str_Sys_Move">Přesunout</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Otevřít jiný snímek?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Značky na tomto obrázku nejsou uložené a ztratí se.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Otevřít</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Postranní panel vlevo</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karusel nahoře</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Postranní panel vpravo</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karusel dole</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Vlevo</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Nahoře</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Vpravo</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Dole</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimalizovat</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Minimalizovat kolekce</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Postranní panel</sys:String>

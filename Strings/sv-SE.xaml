@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Sparade {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mapp(ar), {1} fil(er)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Stäng</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Flikar i namnlisten</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Visa sökfältet</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Dölj sökfältet</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximera</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimera</sys:String>
     <sys:String x:Key="Str_Sys_Move">Flytta</sys:String>
@@ -559,10 +562,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Vill du öppna en annan skärmbild?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Markeringarna på den här bilden är inte sparade och går förlorade.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Öppna den</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Sidofält till vänster</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karusell överst</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Sidofält till höger</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karusell nederst</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Vänster</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Överst</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Höger</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Nederst</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimera</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Minimera samlingar</sys:String>
     <sys:String x:Key="Str_Dock_Restore">Visa samlingsremsan</sys:String>

@@ -9,7 +9,8 @@ using KillerFamily.Layout;
 
 // The footer's view cell, as KillerPDF has it: icon radio buttons with the accent underline on the
 // one in use. They pick the library's view (F5 to F9) and its grouping, and with a picture open
-// they bring the library up in that view. Strip positioning and side views live in the rail.
+// they bring the library up in that view. Strip placement lives on the sidebar's and the carousel's
+// right-click cards.
 namespace KillerShot.Shell
 {
     public partial class MainWindow
@@ -24,7 +25,6 @@ namespace KillerShot.Shell
         private readonly List<(RadioButton Button, string View)> _footerViews = [];
         private readonly List<(RadioButton Button, string Group)> _footerGroups = [];
         private readonly List<(RadioButton Button, string View)> _footerStripViews = [];
-        private Button? _stripButton;
         private bool _footerSyncing;
 
         private void InitFooterView()
@@ -33,7 +33,7 @@ namespace KillerShot.Shell
             {
                 ("shelves", "\uE8F1", "Str_Lib_ViewShelves", "F5"),
                 ("grid", "\uE80A", "Str_Lib_ViewGrid", "F7"), ("timeline", "\uE823", "Str_Lib_ViewTimeline", "F8"),
-                ("files", "\uE8B7", "Str_Lib_ViewFiles", "F9"),
+                ("files", "\uE8B7", "Str_Lib_ViewFiles", "F6"),
             })
             {
                 string target = view;
@@ -41,10 +41,6 @@ namespace KillerShot.Shell
                 _footerViews.Add((button, view));
                 FooterLibraryViews.Children.Add(button);
             }
-
-            _stripButton = StripRailButton(DockIcon(StripDock.Side, typeof(Button)), "Str_Dock_Menu");
-            _stripButton.Click += (_, _) => ShowStripMenu();
-            RailStack.Children.Insert(0, _stripButton);
 
             Library.ViewChanged += SyncFooterView;
             StripDock.LayoutChanged += SyncFooterView;
@@ -78,31 +74,6 @@ namespace KillerShot.Shell
                 - FooterBrandingCell.DesiredSize.Width - 60);
             if (Math.Abs(ImageInfoText.MaxWidth - informationWidth) > .5)
                 ImageInfoText.MaxWidth = informationWidth;
-        }
-
-        private Button StripRailButton(object icon, string key)
-        {
-            // These geometry icons use the same rail size and states as font glyphs.
-            var border = new FrameworkElementFactory(typeof(Border));
-            border.SetValue(Border.BackgroundProperty, System.Windows.Media.Brushes.Transparent);
-            var content = new FrameworkElementFactory(typeof(ContentPresenter));
-            content.SetValue(ContentPresenter.ContentSourceProperty, "Content");
-            content.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Center);
-            content.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
-            border.AppendChild(content);
-            var style = new Style(typeof(Button), (Style)FindResource("RailButton"));
-            style.Setters.Add(new Setter(Control.TemplateProperty, new ControlTemplate(typeof(Button)) { VisualTree = border }));
-            style.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("TextBrush")));
-            foreach (var state in new[] { new Trigger { Property = IsMouseOverProperty, Value = true }, new Trigger { Property = TagProperty, Value = "on" } })
-            {
-                state.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("SelectionAccent")));
-                style.Triggers.Add(state);
-            }
-            var button = new Button { Content = icon, Style = style,
-                Margin = new Thickness(0, 0, 0, 6) };
-            button.SetResourceReference(ToolTipProperty, key);
-            button.SetResourceReference(AutomationProperties.NameProperty, key);
-            return button;
         }
 
         /// <summary>One radio button: a glyph, a tooltip that follows the language with its shortcut
@@ -145,72 +116,12 @@ namespace KillerShot.Shell
             return line;
         }
 
-        private static Binding IconColor(Type owner) => new(nameof(Control.Foreground))
-        {
-            RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, owner, 1),
-        };
-
-        /// <summary>A small window outline with a solid bar on the side the strip docks to, drawn in
-        /// its button's or menu item's own color so hover and the accent reach it.</summary>
-        private static Grid DockIcon(DockSide side, Type owner)
-        {
-            var icon = new Grid { Width = 14, Height = 11 };
-            var frame = new Border { BorderThickness = new Thickness(1) };
-            frame.SetBinding(Border.BorderBrushProperty, IconColor(owner));
-            var bar = new Rectangle();
-            bar.SetBinding(Shape.FillProperty, IconColor(owner));
-            switch (side)
-            {
-                case DockSide.Left: bar.Width = 4; bar.HorizontalAlignment = HorizontalAlignment.Left; break;
-                case DockSide.Right: bar.Width = 4; bar.HorizontalAlignment = HorizontalAlignment.Right; break;
-                case DockSide.Top: bar.Height = 4; bar.VerticalAlignment = VerticalAlignment.Top; break;
-                default: bar.Height = 4; bar.VerticalAlignment = VerticalAlignment.Bottom; break;
-            }
-            icon.Children.Add(frame);
-            icon.Children.Add(bar);
-            return icon;
-        }
-
-
-
-        /// <summary>The strip's card: the sidebar's two sides, the carousel's two sides, each filled
-        /// where its dock sits, and Minimize.</summary>
-        private void ShowStripMenu()
-        {
-            if (_stripButton == null) return;
-            var menu = ShotCards.Menu();
-            menu.PlacementTarget = _stripButton;
-            menu.Placement = NavigationDock.Side switch { DockSide.Left => PlacementMode.Right, DockSide.Right => PlacementMode.Left,
-                DockSide.Top => PlacementMode.Bottom, _ => PlacementMode.Top };
-            menu.HorizontalOffset = 4;
-            menu.Items.Add(ShotCards.Header(menu, Loc("Str_Dock_Menu")));
-            IEnumerable<KillerFamily.Controls.CardTile> Sides(bool sidebar) => StripSides
-                .Where(s => (s.Side is DockSide.Left or DockSide.Right) == sidebar)
-                .Select(s => SideTile(s.Side, s.Key, s.Arrow, sidebar ? NavigationDock : StripDock));
-            var minimizeHost = StripDock;
-            var arrowOfSide = StripSides.First(s => s.Side == minimizeHost.Side).Arrow;
-            var minimize = new KillerFamily.Controls.CardTile(minimizeHost.IsMinimized ? "\uE923" : "\uE921",
-                Loc(minimizeHost.IsMinimized ? "Str_Dock_Restore" : "Str_Dock_Minimize"), "Alt+Shift+" + arrowOfSide, () => minimizeHost.Toggle());
-            // Two full rows: the sidebar's sides and its compact switch, then the carousel's sides and Minimize.
-            var sidebar = Sides(true).ToList();
-            if (_navigationStrip is { } strip)
-                sidebar.Add(new KillerFamily.Controls.CardTile("\uE8FD", Loc("Str_Sidebar_Compact"), null, () => strip.Compact = !strip.Compact)
-                    { Checked = strip.Compact, KeepsOpen = true });
-            menu.Items.Add(ShotCards.Grid(menu, sidebar, Sides(false), [minimize]));
-            menu.IsOpen = true;
-        }
-
         /// <summary>Shows the buttons that apply and marks the ones in use.</summary>
         private void SyncFooterView()
         {
             bool library = Library.Visibility == Visibility.Visible;
             bool picture = !library && _doc != null;
             FooterZoomControls.Visibility = picture ? Visibility.Visible : Visibility.Collapsed;
-            if (_stripButton != null)
-            {
-                _stripButton.Visibility = Visibility.Visible;
-                _stripButton.Content = DockIcon(StripDock.Side, typeof(Button));
-            }
             _footerSyncing = true;
             try
             {

@@ -460,6 +460,12 @@ namespace KillerShot.Services
             SetIfAbsent("CaptionButtonBrush", Transparent);
             // The caption buttons fill the main title bar, so they follow its height.
             SetIfAbsent("CaptionButtonHeight", combined["TitleBarHeight"] is double captionBar ? captionBar : 29.0);
+            // The close button's red hover stops one row short of the bar's foot, so it never touches the page
+            // or the title bar tabs under it (Steve 2026-11-30). 98SE's bevelled 18px button is already shorter.
+            double closeFull = combined["CaptionButtonHeight"] is double closeH ? closeH : 29.0;
+            double closeRoom = (combined["TitleBarHeight"] is double closeBar ? closeBar : 29.0) - 1;
+            SetIfAbsent("CaptionCloseHeight", Math.Min(closeFull, closeRoom));
+            SetIfAbsent("CaptionCloseAlignment", closeFull < closeRoom ? VerticalAlignment.Center : VerticalAlignment.Top);
             SetIfAbsent("CaptionButtonMargin", new Thickness(0));
             SetIfAbsent("CaptionButtonWidth", 44.0);
             SetIfAbsent("CaptionButtonsMargin", new Thickness(0));
@@ -540,6 +546,12 @@ namespace KillerShot.Services
             SetIfAbsent("ThemeCommandRowPadding", new Thickness(14, 5, 6, 5));
             SetIfAbsent("ThemeFlyoutInnerMargin", new Thickness(15, 7, 5, 7));
             SetIfAbsent("AccentStripDotMargin", new Thickness(0, 0, 0, 8));
+            // The two-column language lists (the locale picker and any other language list) share one
+            // row spacing: the gap under a row and the top and bottom padding inside it. On the card
+            // themes it is the flyout rows' spacing; 98SE sets its own, between its 18px menu rows and
+            // the card themes' (Steve 2026-11-26).
+            SetIfAbsent("LanguageRowMargin", new Thickness(0, 0, 0, 8));
+            SetIfAbsent("LanguageRowPadding", new Thickness(0, 4, 0, 4));
             // The icon rail column. 98SE narrows it to hug the 20px rail buttons.
             SetIfAbsent("RailColumnWidth", new GridLength(24));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
@@ -1089,9 +1101,9 @@ namespace KillerShot.Services
             SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             if (!combined.Contains("FileNameTransform"))
             {
-                // 1 puts the name's baseline on the wordmark's in the running app. Screenshots of the real title bar
-                // showed 3 leaving the name 2px low and 2 leaving it 1px low (#490).
-                var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 1);
+                // 0 puts the name's baseline on the wordmark's in KillerShot's title bar. KillerPDF takes 1 (#490);
+                // the same 1 here left the name 1px low in Steve's screenshot of the running app.
+                var fileNameShift = new TranslateTransform(0, 0);
                 fileNameShift.Freeze();
                 combined["FileNameTransform"] = fileNameShift;
             }

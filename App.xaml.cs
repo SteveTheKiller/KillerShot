@@ -182,6 +182,8 @@ public partial class App : Application
         if (SelfTestMenuOverflow.TryRun(e.Args)) return;
         if (SelfTestFlyoutScale.TryRun(e.Args)) return;
         if (SelfTestFlyoutSide.TryRun(e.Args)) return;
+        if (SelfTestTitleTabs.TryRun(e.Args)) return;
+        if (SelfTestCarouselCard.TryRun(e.Args)) return;
         if (SelfTestTray.TryRun(e.Args)) return;
         if (SelfTestPrintScreenHelper.TryRun(e.Args)) return;
         if (SelfTestGifDuration.TryRun(e.Args)) return;
@@ -457,6 +459,7 @@ public partial class App : Application
         }));
         RenderModeService.Apply();
         Controls.PointerMenus.Register();
+        Controls.TextFieldCard.Register();   // every text box's right-click tile card
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
         ThemeManager.Initialize();
         FilmGrain.Initialize();

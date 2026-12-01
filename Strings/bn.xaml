@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} সংরক্ষণ করা হয়েছে</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} টি ফোল্ডার, {1} টি ফাইল</sys:String>
     <sys:String x:Key="Str_Sys_Close">বন্ধ করুন</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">টাইটেল বারে ট্যাব</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">অনুসন্ধান বার দেখান</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">অনুসন্ধান বার লুকান</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">বড় করুন</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">ছোট করুন</sys:String>
     <sys:String x:Key="Str_Sys_Move">সরান</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">অন্য একটি ক্যাপচার খুলবেন?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">এই ছবির চিহ্নগুলো সংরক্ষিত নয় এবং হারিয়ে যাবে।</sys:String>
     <sys:String x:Key="Str_Strip_Discard">খুলুন</sys:String>
-    <sys:String x:Key="Str_Dock_Left">বাঁ দিকে সাইডবার</sys:String>
-    <sys:String x:Key="Str_Dock_Top">উপরে ক্যারোসেল</sys:String>
-    <sys:String x:Key="Str_Dock_Right">ডান দিকে সাইডবার</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">নিচে ক্যারোসেল</sys:String>
+    <sys:String x:Key="Str_Dock_Left">বাঁ দিকে</sys:String>
+    <sys:String x:Key="Str_Dock_Top">উপরে</sys:String>
+    <sys:String x:Key="Str_Dock_Right">ডান দিকে</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">নিচে</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">ছোট করুন</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">সংগ্রহ ছোট করুন</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">সাইডবার</sys:String>

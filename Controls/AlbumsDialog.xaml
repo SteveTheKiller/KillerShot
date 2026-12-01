@@ -92,7 +92,9 @@
                 </Border>
 
                 <!-- Body: the album and library controls, lent by MainWindow while the window is open. -->
-                <ContentControl x:Name="BodyHost" Grid.Row="1" Margin="8,6,8,8" Focusable="False"/>
+                <!-- The family dialog body inset (DialogBodyMargin, 8 on card themes); the lent scroller drops
+                     its own popup padding while it is here (LibrarySettingsPanel.ShowLibrarySettings). -->
+                <ContentControl x:Name="BodyHost" Grid.Row="1" Margin="{DynamicResource DialogBodyMargin}" Focusable="False"/>
             </Grid>
             <Border Panel.ZIndex="9000" IsHitTestVisible="False" BorderBrush="{DynamicResource OverlayBevelOuterLightBrush}" BorderThickness="{DynamicResource OverlayBevelLightThickness}"/>
             <Border Panel.ZIndex="9000" IsHitTestVisible="False" BorderBrush="{DynamicResource OverlayBevelOuterDarkBrush}" BorderThickness="{DynamicResource OverlayBevelDarkThickness}"/>

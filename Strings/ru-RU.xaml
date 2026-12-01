@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Сохранено {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">папок: {0}, файлов: {1}</sys:String>
     <sys:String x:Key="Str_Sys_Close">Закрыть</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Вкладки в заголовке</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Показать строку поиска</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Скрыть строку поиска</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Развернуть</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Свернуть</sys:String>
     <sys:String x:Key="Str_Sys_Move">Переместить</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Открыть другой снимок?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Пометки на этом изображении не сохранены и будут потеряны.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Открыть</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Боковая панель слева</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Карусель сверху</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Боковая панель справа</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Карусель снизу</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Слева</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Сверху</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Справа</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Снизу</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Свернуть</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Свернуть коллекции</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Боковая панель</sys:String>

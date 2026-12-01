@@ -64,11 +64,15 @@ namespace KillerShot.Shell
             // The window grows to fit the controls and scrolls only on a screen too short for them.
             LibrarySettingsScroll.MaxHeight = Math.Max(240, SystemParameters.WorkArea.Height - 120);
             AlbumsHeading.Visibility = Visibility.Collapsed;   // the caption carries "Albums"
+            // The dialog's body margin is the inset; the popup's 14 on top of it doubled the sides.
+            var padding = LibrarySettingsScroll.Padding;
+            LibrarySettingsScroll.Padding = new Thickness(0);
             var dialog = new AlbumsDialog(this, LibrarySettingsScroll);
             dialog.PreviewKeyDown += LibrarySettingsPopup_PreviewKeyDown;
             dialog.Closed += (_, _) =>
             {
                 dialog.Release();
+                LibrarySettingsScroll.Padding = padding;
                 home.Children.Insert(index, LibrarySettingsScroll);
                 AlbumsHeading.Visibility = Visibility.Visible;
                 _albumsDialog = null;

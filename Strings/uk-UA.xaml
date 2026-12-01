@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Збережено {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Папок: {0}, файлів: {1}</sys:String>
     <sys:String x:Key="Str_Sys_Close">Закрити</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Вкладки в заголовку</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Показати рядок пошуку</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Сховати рядок пошуку</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Розгорнути</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Згорнути</sys:String>
     <sys:String x:Key="Str_Sys_Move">Перемістити</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Відкрити інший знімок?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Позначки на цьому зображенні не збережено, їх буде втрачено.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Відкрити</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Бічна панель ліворуч</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Карусель угорі</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Бічна панель праворуч</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Карусель унизу</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Ліворуч</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Угорі</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Праворуч</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Унизу</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Згорнути</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Згорнути колекції</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Бічна панель</sys:String>

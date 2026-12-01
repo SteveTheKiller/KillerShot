@@ -86,6 +86,53 @@ internal static class SelfTestFlyoutSide
                 }
             }
 
+            // The carousel docked below the pane: the rail buttons sit beside it, so the big menus'
+            // foot lines up with the carousel's, 8px above it, and the language menu still opens
+            // and switches the language.
+            window.TestNavigationDock.DockTo(DockSide.Left);
+            // Grid: the shelves and flow views are a carousel themselves, so the carousel steps aside there.
+            window.TestLibrary.SetView("grid");
+            window.TestCarouselDock.DockTo(DockSide.Bottom);
+            window.TestCarouselDock.IsMinimized = false;
+            window.UpdateLayout();
+            await Task.Delay(400);
+            await PaneSettled(window, pane);
+            var carousel = (FrameworkElement)window.TestCarouselDock.Pane!;
+            if (!carousel.IsVisible) throw new InvalidOperationException("The carousel did not show below the pane.");
+            foreach (var (buttonName, menuName) in new[] { ("ThemeButton", "ThemeMenu"), ("LangButton", "LangMenu") })
+            {
+                var button = (Button)window.FindName(buttonName);
+                var menu = (ContextMenu)window.FindName(menuName);
+                button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                await Task.Delay(300);
+                if (!menu.IsOpen) throw new InvalidOperationException(menuName + " did not open beside the carousel.");
+                var card = (FrameworkElement)menu.Template.FindName("MenuRoot", menu);
+                double cardFoot = card.PointToScreen(new Point(0, card.ActualHeight)).Y;
+                double carouselFoot = carousel.PointToScreen(new Point(0, carousel.ActualHeight)).Y;
+                double inset = pane.PointToScreen(new Point(0, 8)).Y - pane.PointToScreen(new Point()).Y;
+                double vertical = carouselFoot - inset - cardFoot;
+                report.Add($"carousel below {menuName}: vertical_error_px={vertical:0.##}");
+                Point windowTopLeft = window.PointToScreen(new Point());
+                Point windowBottomRight = window.PointToScreen(new Point(window.ActualWidth, window.ActualHeight));
+                SaveShot(windowTopLeft, windowBottomRight, Path.Combine(folder, $"carousel-below-{menuName}.png"));
+                if (menuName == "LangMenu")
+                {
+                    var german = Descendants(card).OfType<RadioButton>().Single(radio => Equals(radio.Tag, Locale.De));
+                    german.IsChecked = true;
+                    await Task.Delay(300);
+                    if (LocaleManager.Current != Locale.De) throw new InvalidOperationException("Picking Deutsch did not change the language.");
+                    if (menu.IsOpen) throw new InvalidOperationException("The language menu stayed open after a pick.");
+                    report.Add("carousel below LangMenu: Deutsch applied PASS");
+                    LocaleManager.Apply(Locale.EnUS);
+                }
+                menu.IsOpen = false;
+                await Task.Delay(100);
+                if (Math.Abs(vertical) > 2) throw new InvalidOperationException($"{menuName} missed the carousel's foot by {vertical:0.#}px.");
+            }
+            window.TestCarouselDock.DockTo(DockSide.Top);
+            window.UpdateLayout();
+            await Task.Delay(400);
+
             // A short window, at 100% and a larger app size: the big menus stay inside the pane
             // and scroll, instead of running past the bottom of the window.
             window.TestNavigationDock.DockTo(DockSide.Left);

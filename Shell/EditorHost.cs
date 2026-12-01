@@ -445,7 +445,9 @@ namespace KillerShot.Shell
         {
             InitLibraryVideoWork();
             Closed += (_, _) => Library.FilesWorkspace.Dispose();
-            Library.SearchAnchor = LibrarySearchButton;
+            Library.AttachSearch(SearchBox, SearchHint, SearchCount, TitleSearch);
+            InitTitleSearch();   // TitleSearch.cs: the magnifier that grows into the field
+            InitTitleBarTabs();  // TitleBarTabs.cs: the Files tabs in the title bar or the toolbar row
             static bool CanOpenFile(string path) => System.IO.Path.GetExtension(path).ToLowerInvariant()
                 is ".png" or ".jpg" or ".jpeg" or ".bmp" or ".gif" or ".tif" or ".tiff";
             Library.FilesWorkspace.ConfigureEditor(CanOpenFile, path =>
@@ -476,11 +478,14 @@ namespace KillerShot.Shell
             Library.LinkRequested += (payload, anchor) => ShowPayloadCard(payload, anchor, Loc("Str_Ocr_Links"));
         }
 
-        private void LibrarySearchButton_Click(object sender, RoutedEventArgs e)
+        /// <summary>The title-bar search filters the album or the Files page, so it brings the library back
+        /// over an open picture as the rail's search button did.</summary>
+        private void SearchBox_GotKeyboardFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
         {
-            if (_doc != null && !_libraryShown) ToggleLibrary();
-            UpdateLayout();
-            Library.FocusSearch();
+            if (_doc == null || _libraryShown) return;
+            ToggleLibrary();
+            // Showing the library hands it focus; the box keeps it, since that is where the typing goes.
+            SearchBox.Focus();
         }
 
         private void NewCollectionButton_Click(object sender, RoutedEventArgs e) => Library.CreateCollection();
@@ -536,9 +541,13 @@ namespace KillerShot.Shell
                 ContentPane.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
                 ContentPane.SetResourceReference(Border.BorderThicknessProperty, "ContentPaneBaseBorderThickness");
                 ContentPane.Effect = _paneShadow;
+                Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.Window);
             }
             else
             {
+                // The Trash Polka ink steps aside first: the motif repaints any background it did not
+                // set, so a transparent pane came back as the ink's black ground behind the Files tabs.
+                Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.None);
                 ContentPane.Background = Brushes.Transparent;
                 ContentPane.BorderThickness = new Thickness(0);
                 ContentPane.Effect = null;

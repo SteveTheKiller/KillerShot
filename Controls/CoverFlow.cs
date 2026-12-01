@@ -552,6 +552,9 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
 
     // ---- input ----
 
+    /// <summary>Self-test hook: which picture a point lands on.</summary>
+    internal int? TestIndexAt(Point p) => IndexAt(p);
+
     private int? IndexAt(Point p)
     {
         int? found = null;

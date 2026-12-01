@@ -12,18 +12,26 @@
  </UserControl.Resources>
  <Grid>
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-  <!-- Files folder tabs only. The strip is KillerShell's (Controls/FilePane.xaml): a transparent
-       band on the window, transparent inactive tabs split by a fading divider, and an opaque
-       active tab that joins the Files page below it. Collections are never tabs; they are
-       picked from the toolbar picker and the sidebar.
-       Trash Polka: the band sits inside the content pane, so see-through would show the pane's
-       art. It paints the window's chrome ink instead, like the toolbar row above it. The
-       transparent background is a style setter, not local, so leaving Trash Polka clears back to it. -->
+  <!-- Files folder tabs only. The strip is KillerShell's (Controls/FilePane.xaml): transparent
+       inactive tabs split by a fading divider on the window's chrome, and an opaque active tab
+       that joins the Files page below it. Collections are never tabs; they are picked from the
+       toolbar picker and the sidebar.
+       The band is TRANSPARENT, as KillerShell's is, and never paints a background of its own. On
+       Decay, Delirium, Ectoplasm, Malaise and Sepulchre BackgroundBrush is a gradient across the
+       whole window, so painting it here ramped the gradient again inside the band, a strip of the
+       wrong color above every tab. See-through, the band shows the content row's
+       own chrome, grain and Trash Polka ink, the same surface the toolbar row sits on, because the
+       editor pane (MainWindow ContentPane) drops its surface and its ink while Files is showing
+       (EditorHost.ShowContentPane). -->
   <Border x:Name="TabBar" Grid.Row="0" Panel.ZIndex="20" Margin="{DynamicResource TabBarMargin}"
-          Height="{DynamicResource TabBandHeight}" Visibility="Collapsed"
-          kc:ThemeMotif.Part="Chrome" kc:ThemeMotif.BaseBrush="BackgroundBrush"
+          Height="{DynamicResource TabBandHeight}" Visibility="Collapsed" Background="Transparent"
           SizeChanged="TabBar_SizeChanged">
-   <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="Transparent"/></Style></Border.Style>
+   <!-- The tab widths, here on the band so they travel with it when the window puts it in the title bar
+        (Shell/TitleBarTabs.cs), which sets narrower ones (SetTitleTabs). -->
+   <Border.Resources>
+    <sys:Double x:Key="FilesTabMinWidth" xmlns:sys="clr-namespace:System;assembly=mscorlib">160</sys:Double>
+    <sys:Double x:Key="FilesTabMaxWidth" xmlns:sys="clr-namespace:System;assembly=mscorlib">165</sys:Double>
+   </Border.Resources>
    <Grid>
     <Border x:Name="TabBandShadow" IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}" RenderTransformOrigin="0.5,0.5">
      <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -66,12 +74,13 @@
                and the active tab's foot curves out onto the Files page's measured edge line (FootEdge)
                under the band's shadow (FootShade). -->
           <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
-                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}" MinWidth="160" MaxWidth="165"
+                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}"
+                  MinWidth="{DynamicResource FilesTabMinWidth}" MaxWidth="{DynamicResource FilesTabMaxWidth}"
                   RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
                   UseLayoutRounding="True" SnapsToDevicePixels="True" Cursor="Hand" MenuBackground="Transparent"
                   ContentBackground="{DynamicResource MenuBackgroundBrush}" BorderThickness="0,0,1,0"
                   FootEdge="{Binding FootEdge}"
-                  FootShade="{Binding TabFootShade, RelativeSource={RelativeSource AncestorType=files:FilesWorkspace}}"
+                  FootShade="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                   DividerBrush="{DynamicResource PaneBorderBrush}"
                   BorderBrush="{DynamicResource TabDividerFadeBrush}"
                   Focusable="True" AutomationProperties.Name="{Binding Title}" AllowDrop="True"

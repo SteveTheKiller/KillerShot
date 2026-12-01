@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} 저장됨</sys:String>
     <sys:String x:Key="Str_Sum_Counts">폴더 {0}개, 파일 {1}개</sys:String>
     <sys:String x:Key="Str_Sys_Close">닫기</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">제목 표시줄에 탭</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">검색 표시줄 표시</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">검색 표시줄 숨기기</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">최대화</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">최소화</sys:String>
     <sys:String x:Key="Str_Sys_Move">이동</sys:String>
@@ -559,10 +562,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">다른 캡처를 여시겠습니까?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">이 사진의 표시는 저장되지 않았으며 사라집니다.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">열기</sys:String>
-    <sys:String x:Key="Str_Dock_Left">왼쪽 사이드바</sys:String>
-    <sys:String x:Key="Str_Dock_Top">위쪽 캐러셀</sys:String>
-    <sys:String x:Key="Str_Dock_Right">오른쪽 사이드바</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">아래쪽 캐러셀</sys:String>
+    <sys:String x:Key="Str_Dock_Left">왼쪽</sys:String>
+    <sys:String x:Key="Str_Dock_Top">위쪽</sys:String>
+    <sys:String x:Key="Str_Dock_Right">오른쪽</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">아래쪽</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">최소화</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">컬렉션 최소화</sys:String>
     <sys:String x:Key="Str_Dock_Restore">컬렉션 막대 표시</sys:String>

@@ -112,22 +112,6 @@
         </DockPanel>
 
         <TextBlock x:Name="CountText" Visibility="Collapsed"/>
-        <Popup x:Name="SearchPopup" AllowsTransparency="True" StaysOpen="False" Opened="SearchPopup_Opened">
-            <Border Style="{StaticResource FlyoutCard}">
-                <Grid>
-                    <Grid Width="240" Margin="8">
-                        <TextBox x:Name="SearchBox" Style="{StaticResource DarkTextBox}" FontSize="12" Padding="24,0,6,0"
-                                 TextChanged="SearchBox_TextChanged" KeyDown="SearchBox_KeyDown"
-                                 AutomationProperties.Name="{DynamicResource Str_Lib_Search}"/>
-                        <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="11" IsHitTestVisible="False"
-                                   Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
-                        <TextBlock x:Name="SearchHint" Text="{DynamicResource Str_Lib_Search}" IsHitTestVisible="False"
-                                   Foreground="{DynamicResource DimTextBrush}" FontSize="12" VerticalAlignment="Center" Margin="26,0,0,0"/>
-                    </Grid>
-                    <Border Style="{StaticResource FlyoutGrain}"/>
-                </Grid>
-            </Border>
-        </Popup>
 
         <!-- One tab strip: a folder tab shows its Files page, and every collection tab shows
              this one capture view, pointed at the tab's collection. The page is declared here so

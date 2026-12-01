@@ -38,14 +38,19 @@ namespace KillerShot.Shell
             _navigationStrip = new CollectionStrip(NavigationDock, (Style)Library.FindResource("LibSlider"));
             _navigationStrip.ClipToBounds = true;
             // Each collection in the sidebar has its own card, the same one its header carries in
-            // Grid and Timeline. All captures and Unfiled keep the sidebar's menu.
+            // Grid and Timeline, plus the sidebar's Collection previews, since the row is a preview. All
+            // captures and Unfiled keep the sidebar's menu, which has the same flyout.
             _navigationStrip.RowMenu = (choice, menu) =>
             {
-                if (FolderCaptures.IsSource(choice.Source)) { Library.FillFolderMenu(menu, choice.Source, choice.Name); return true; }
+                if (FolderCaptures.IsSource(choice.Source))
+                {
+                    Library.FillFolderMenu(menu, choice.Source, choice.Name, SidebarPreviewTile(_navigationStrip));
+                    return true;
+                }
                 if (choice.Source.Length > 1 && choice.Source[0] == 'c'
                     && long.TryParse(choice.Source.AsSpan(1), NumberStyles.None, CultureInfo.InvariantCulture, out long id) && id > 0)
                 {
-                    Library.FillCollectionMenu(menu, id, choice.Name, CaptureLibrary.Session, choice.Detail);
+                    Library.FillCollectionMenu(menu, id, choice.Name, CaptureLibrary.Session, choice.Detail, SidebarPreviewTile(_navigationStrip));
                     return true;
                 }
                 return false;
@@ -86,6 +91,10 @@ namespace KillerShot.Shell
             SyncLibraryVisibility();
             if (_doc != null) _strip.Follow(App.Instance.CurrentItem, _doc.FilePath);
             SyncEditorPaneMargin();
+            // Any layout pass can move the pane or the carousel (a docked side, a dragged split, the
+            // carousel stepping aside), so the corner follows every pass. It is two transforms, and
+            // an unchanged margin is left alone, so the pass it causes is the last one.
+            WorkspaceGrid.LayoutUpdated += (_, _) => SyncFlyoutCorner();
         }
 
         private void SyncFooterCollection()
@@ -139,8 +148,32 @@ namespace KillerShot.Shell
                 _ => margin,
             };
             // The rail's flyouts open in the pane's corner on the rail's side, so they follow it too.
-            FlyoutPlacement.UsePane(ContentPane,
+            FlyoutPlacement.UsePane(FlyoutCorner,
                 NavigationDock.Side == DockSide.Right ? SidebarSide.Right : SidebarSide.Left);
+            SyncFlyoutCorner();
+        }
+
+        /// <summary>
+        /// The rail's flyouts take their corner from FlyoutCorner: the content pane's sides and top,
+        /// and its foot, or the carousel's foot while the carousel shows below the pane. The rail
+        /// buttons then sit beside the carousel, and a flyout's foot lines up with the carousel's
+        /// instead of hanging above it (2026-11-30).
+        /// </summary>
+        private void SyncFlyoutCorner()
+        {
+            if (WorkspaceGrid.ActualWidth <= 0 || !ContentPane.IsDescendantOf(WorkspaceGrid)) return;
+            Rect pane = ContentPane.TransformToAncestor(WorkspaceGrid)
+                .TransformBounds(new Rect(ContentPane.RenderSize));
+            double foot = pane.Bottom;
+            if (_strip != null && StripDock.Side == DockSide.Bottom && !StripDock.IsMinimized
+                && _strip.IsVisible && _strip.ActualHeight > 0 && _strip.IsDescendantOf(WorkspaceGrid))
+            {
+                Rect carousel = _strip.TransformToAncestor(WorkspaceGrid).TransformBounds(new Rect(_strip.RenderSize));
+                if (carousel.Top >= pane.Bottom - 1) foot = carousel.Bottom;
+            }
+            var margin = new Thickness(pane.Left, pane.Top,
+                Math.Max(0, WorkspaceGrid.ActualWidth - pane.Right), Math.Max(0, WorkspaceGrid.ActualHeight - foot));
+            if (FlyoutCorner.Margin != margin) FlyoutCorner.Margin = margin;
         }
 
         /// <summary>A picture chosen in the strip replaces the one in the editor. Marks that were
@@ -158,5 +191,6 @@ namespace KillerShot.Shell
         internal void TestShowLibraryView(string view) => ShowLibraryView(view);
         internal CollectionStrip? TestNavigationStrip => _navigationStrip;
         internal DockHost TestNavigationDock => NavigationDock;
+        internal DockHost TestCarouselDock => StripDock;
     }
 }

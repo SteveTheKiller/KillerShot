@@ -10,7 +10,6 @@
 - A silent install copies the KillerShot that's actually running, read through a handle that blocks changes, instead of whatever file sits at the path it started from. The copy is installed only when it matches byte for byte and is signed with the publisher's key.
 
 ### Fixed
-- Release metadata commits use the required format and stop if staging fails.
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
 - In Light, text fields have a darker edge, so they stand out from the window.
 - A window capture is cut to the window's outline with transparent rounded corners, instead of carrying a margin from the window's invisible resize border or a dialog's shadow.
@@ -26,15 +25,24 @@
 - A tab joins its page without a seam line at app sizes other than 100%.
 - With Windows scaling above 100%, such as a 4K monitor at 150%, the Files page's border no longer shows as a line under the active tab.
 - A Trash Polka tab keeps its ink after it moves, instead of turning gray.
-- In Trash Polka, the band behind the Files tabs shows the window's ink like the toolbar row above it, instead of the page art.
+- The band behind the Files tabs shows the window through it, as in KillerShell, so an inactive tab sits on the window instead of a gray slab. Gradient themes run unbroken behind the tabs, and Trash Polka shows the ink like the toolbar row above it.
 - The collections sidebar starts 9px higher, close to the top of the Files tabs, instead of leaving a gap under the toolbar.
 - The arrow on a card tile is as bright as its label.
 - Under the 98SE Yellow accent, a turned-on card tile shows dark text.
 - The file and library names in the title bar draw with ClearType like KillerPDF's file name, on the baseline of "Killer" in the wordmark.
+- With the carousel at the bottom, the theme and language menus sit just above it instead of high up the window.
+- The close button's red hover stops 1px above the bottom of the title bar, so it no longer touches the page under it.
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last. It has a Show toolbar tile, so a hidden toolbar can come back without Alt+M.
 - Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF.
+- The sidebar rail's Strip position button is gone. Right-click the sidebar to put it left or right, or the carousel over a picture to put it at the top or bottom and minimize it, as in KillerPDF and KillerNotes. The side tiles say Left, Right, Top and Bottom with the family's dock icons.
+- In Video Settings, each dropdown is as wide as its longest choice and sits beside its label, instead of stretching across a fixed column. The left column is only as wide as its labels, and the card has 16px at its sides.
+- Search sits in the title bar as in KillerNotes, with a magnifier, a hint and a match count, instead of a rail button and a flyout. It rests as a magnifier left of the file name and opens when clicked, like KillerPDF's tool search, and Alt+F3 keeps the whole bar showing. Ctrl+F still jumps to it.
+- In Capture Settings, the shortcut names take only the width they need, and the shortcut buttons get the rest.
+- Right-clicking a collection or folder in the sidebar offers Collection previews (stack, grid, mini or pile) on its own card.
+- Right-clicking a text field opens KillerNotes' text card, with Cut, Copy, Paste, Undo, Redo and Select all as tiles, instead of the plain Windows menu.
+- F9 hides and shows the collections sidebar, as in KillerPDF. The Files view moves from F9 to F6, so F5 to F8 are the four library views.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The editor pane, the About and settings cards and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
@@ -69,6 +77,7 @@
 - Capture settings open with Ctrl+Alt+, now, since Ctrl+, opens App Settings. Their rail button shows a camera instead of a gear.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux, and the edge stays on the pointer when it crosses onto a monitor with other scaling. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
+- The Files tabs move up next to the title, as in KillerScan and KillerNotes: into the title bar while the toolbar is hidden, and onto the right end of the toolbar row while it shows. Tabs in title bar on the window menu (Alt+Space) puts them back in their own row. Under 98SE they keep their own row while the toolbar is hidden.
 
 ## [1.2.2] - 2026-11-21
 

@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} gespeichert</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} Ordner, {1} Datei(en)</sys:String>
     <sys:String x:Key="Str_Sys_Close">Schließen</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Tabs in der Titelleiste</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Suchleiste einblenden</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Suchleiste ausblenden</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Maximieren</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Minimieren</sys:String>
     <sys:String x:Key="Str_Sys_Move">Verschieben</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Andere Aufnahme öffnen?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Die Markierungen auf diesem Bild sind nicht gespeichert und gehen verloren.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Öffnen</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Seitenleiste links</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Karussell oben</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Seitenleiste rechts</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Karussell unten</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Links</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Oben</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Rechts</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Unten</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimieren</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Sammlungen minimieren</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Seitenleiste</sys:String>

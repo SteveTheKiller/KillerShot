@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Salvato {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} cartella/e, {1} file</sys:String>
     <sys:String x:Key="Str_Sys_Close">Chiudi</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Schede nella barra del titolo</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Mostra barra di ricerca</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Nascondi barra di ricerca</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Ingrandisci</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Riduci a icona</sys:String>
     <sys:String x:Key="Str_Sys_Move">Sposta</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Aprire un'altra cattura?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">I segni su questa immagine non sono salvati e andranno persi.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Apri</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Barra laterale a sinistra</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Carosello in alto</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Barra laterale a destra</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Carosello in basso</sys:String>
+    <sys:String x:Key="Str_Dock_Left">A sinistra</sys:String>
+    <sys:String x:Key="Str_Dock_Top">In alto</sys:String>
+    <sys:String x:Key="Str_Dock_Right">A destra</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">In basso</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Riduci</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Riduci le raccolte</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Barra laterale</sys:String>

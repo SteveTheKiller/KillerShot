@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">Đã lưu {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} thư mục, {1} tệp</sys:String>
     <sys:String x:Key="Str_Sys_Close">Đóng</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Thẻ trên thanh tiêu đề</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Hiện thanh tìm kiếm</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Ẩn thanh tìm kiếm</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Phóng to</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Thu nhỏ</sys:String>
     <sys:String x:Key="Str_Sys_Move">Di chuyển</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Mở ảnh chụp khác?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Các đánh dấu trên ảnh này chưa được lưu và sẽ bị mất.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Mở</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Thanh bên ở bên trái</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Băng chuyền ở trên</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Thanh bên ở bên phải</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Băng chuyền ở dưới</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Trái</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Trên</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Phải</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Dưới</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Thu nhỏ</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Thu nhỏ bộ sưu tập</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Thanh bên</sys:String>

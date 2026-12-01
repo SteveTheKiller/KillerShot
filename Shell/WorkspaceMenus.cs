@@ -58,15 +58,35 @@ public partial class MainWindow
         }
     }
 
-    /// <summary>The glyph of a dock side's tile: an arrow toward that edge.</summary>
+    /// <summary>The glyph of a dock side's tile, KillerPDF's and KillerNotes' (Segoe MDL2 DockLeft, DockRight,
+    /// DockBottom). The font has no DockTop, so Top uses DockBottom turned upside down (FlipTopGlyph).</summary>
     internal static string SideGlyph(DockSide side) => side switch
     {
-        DockSide.Left => "\uE72B", DockSide.Right => "\uE72A", DockSide.Top => "\uE74A", _ => "\uE74B",
+        DockSide.Left => "\uE90C", DockSide.Right => "\uE90D", _ => "\uE90E",
     };
 
-    /// <summary>A dock side's tile, filled while the dock is on that side.</summary>
+    /// <summary>A dock side's tile, filled while the dock is on that side. The card's header names what
+    /// moves, so the tile only names the side, as in KillerPDF and KillerNotes (Steve 2026-11-30).</summary>
     private CardTile SideTile(DockSide side, string key, string arrow, DockHost host)
         => new(SideGlyph(side), Loc(key), "Alt+Shift+" + arrow, () => host.DockTo(side)) { Checked = host.Side == side };
+
+    /// <summary>Turns the Top tile's DockBottom glyph upside down, the way KillerPDF's sidebar card does.</summary>
+    private MenuItem FlipTopGlyph(MenuItem grid)
+    {
+        foreach (var button in ShotCards.ButtonsIn(grid).Where(b =>
+            System.Windows.Automation.AutomationProperties.GetName(b) == Loc("Str_Dock_Top")))
+            button.Loaded += (_, _) =>
+            {
+                if (button.Template?.FindName("Glyph", button) is not TextBlock glyph) return;
+                glyph.RenderTransformOrigin = new Point(0.5, 0.5);
+                glyph.RenderTransform = new ScaleTransform(1, -1);
+            };
+        return grid;
+    }
+
+    /// <summary>The sidebar's Collection previews flyout: stack, grid, mini or pile.</summary>
+    private CardTile SidebarPreviewTile(CollectionStrip strip)
+        => ShotCards.Flyout("", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu()));
 
     /// <summary>The collections sidebar's card: which side and how compact, then which collection and how it looks.</summary>
     private void FillSidebarMenu(ContextMenu menu)
@@ -78,7 +98,7 @@ public partial class MainWindow
         var look = new List<CardTile>
         {
             ShotCards.Flyout("\uE8B7", Loc("Str_Strip_Collection"), null, ShotCards.RowsOf(strip.SourceMenu(CollectionPickerBtn))),
-            ShotCards.Flyout("\uE8A9", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu())),
+            SidebarPreviewTile(strip),
             new("\uE8FD", Loc("Str_Sidebar_Compact"), null, () => strip.Compact = !strip.Compact) { Checked = strip.Compact, KeepsOpen = true },
         };
         var sides = StripSides.Where(s => s.Side is DockSide.Left or DockSide.Right)
@@ -86,14 +106,18 @@ public partial class MainWindow
         menu.Items.Add(ShotCards.Grid(menu, sides.Append(look[2]), look.Take(2)));
     }
 
-    /// <summary>The photo carousel's card: where it sits, and the cards under its pictures.</summary>
+    /// <summary>The photo carousel's card, which only exists over an open picture: where it sits, Minimize,
+    /// and the cards under its pictures. The rail's Strip position button used to carry Minimize.</summary>
     private void FillCarouselMenu(ContextMenu menu)
     {
         menu.Items.Clear();
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Carousel_Title"), _strip?.SourceCaption));
         var sides = StripSides.Where(s => s.Side is DockSide.Top or DockSide.Bottom)
             .Select(s => SideTile(s.Side, s.Key, s.Arrow, StripDock));
-        menu.Items.Add(ShotCards.Grid(menu, sides, [ViewInfoCards.Tile()]));
+        string arrow = StripSides.First(s => s.Side == StripDock.Side).Arrow;
+        var minimize = new CardTile(StripDock.IsMinimized ? "\uE923" : "\uE921",
+            Loc(StripDock.IsMinimized ? "Str_Dock_Restore" : "Str_Dock_Minimize"), "Alt+Shift+" + arrow, () => StripDock.Toggle());
+        menu.Items.Add(FlipTopGlyph(ShotCards.Grid(menu, sides.Append(minimize), [ViewInfoCards.Tile()])));
     }
 
     /// <summary>The content area's card: the album views, and info cards, dimmed where the view
@@ -105,7 +129,7 @@ public partial class MainWindow
         {
             ("shelves", "\uE8F1", "Str_Lib_ViewShelves", "F5"),
             ("grid", "\uE80A", "Str_Lib_ViewGrid", "F7"), ("timeline", "\uE823", "Str_Lib_ViewTimeline", "F8"),
-            ("files", "\uE8B7", "Str_Lib_ViewFiles", "F9"),
+            ("files", "\uE8B7", "Str_Lib_ViewFiles", "F6"),
         };
         string? shown = Library.IsVisible ? views.FirstOrDefault(v => v.Item1 == Library.CurrentView).Item3 : null;
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Btn_Library"), shown == null ? null : Loc(shown)));

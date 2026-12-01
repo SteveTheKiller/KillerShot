@@ -81,6 +81,16 @@ internal static class SelfTestAlbumSurfaces
                 window.TestShowLibraryView(view);
                 await Task.Delay(400);
                 var pane = (Border)window.FindName("ContentPane");
+                if (view == "files")
+                {
+                    // Files is KillerShell's layout: the tabs sit on the window's chrome and the page carries its own
+                    // ink, so the editor pane steps aside, ink and all.
+                    window.UpdateLayout();
+                    if (pane.Background is not SolidColorBrush { Color.A: 0 } || KillerShot.Controls.ThemeMotif.GetPart(pane) != KillerShot.Controls.MotifPart.None)
+                        throw new InvalidOperationException("TrashPolka/files: the editor pane must step aside, ink and all, under the Files tabs.");
+                    report.Add("TrashPolka/files: editor pane steps aside for the Files page PASS");
+                    continue;
+                }
                 for (int wait = 0; wait < 400 && pane.Background is SolidColorBrush; wait++) { await Task.Delay(50); window.UpdateLayout(); }
                 if (pane.Background is SolidColorBrush flat)
                     throw new InvalidOperationException($"TrashPolka/{view}: album pane is a flat {flat.Color} fill without the ink piece.");
@@ -94,6 +104,29 @@ internal static class SelfTestAlbumSurfaces
                 bitmap.Render((Visual)window.Content);
                 ImageOutput.SavePng(bitmap, Path.Combine(folder, $"TrashPolka-{view}.png"));
                 report.Add($"TrashPolka/{view}: album pane carries the ink piece PASS");
+            }
+            // Two Files tabs in the real window, in a flat, a light, a gradient, the retro and the ink theme: the band
+            // must show the window behind it in every one.
+            window.TestShowLibraryView("files");
+            await window.Library.FilesNavigation;
+            var tabsFolder = Directory.CreateDirectory(Path.Combine(folder, "tabs-second")).FullName;
+            for (int i = 0; i < 6; i++) File.WriteAllText(Path.Combine(tabsFolder, $"note-{i}.txt"), "tab");
+            var workspace = window.Library.FilesWorkspace;
+            if (workspace.Tabs.Count < 2) await workspace.NewTab(tabsFolder);
+            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.Delirium, Theme.Malaise, Theme.SE98, Theme.TrashPolka })
+            {
+                ThemeManager.Apply(theme);
+                await Task.Delay(theme == Theme.TrashPolka ? 1500 : 400);
+                window.UpdateLayout();
+                await Task.Delay(100);
+                var pane = (Border)window.FindName("ContentPane");
+                var band = (Border)workspace.FindName("TabBar");
+                if (!band.IsVisible || band.Background is not SolidColorBrush { Color.A: 0 } || pane.Background is not SolidColorBrush { Color.A: 0 })
+                    throw new InvalidOperationException($"{theme}/files tabs: the band and the editor pane behind it must be see-through.");
+                var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+                bitmap.Render((Visual)window.Content);
+                ImageOutput.SavePng(bitmap, Path.Combine(folder, $"files-tabs-{theme}.png"));
+                report.Add($"{theme}/files tabs: band shows the window PASS");
             }
             ThemeManager.Apply(Theme.Dark);
 

@@ -67,6 +67,9 @@
     <sys:String x:Key="Str_Status_Saved">{0} を保存しました</sys:String>
     <sys:String x:Key="Str_Sum_Counts">フォルダー {0}、ファイル {1}</sys:String>
     <sys:String x:Key="Str_Sys_Close">閉じる</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">タブをタイトル バーに</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">検索バーを表示</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">検索バーを隠す</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">最大化</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">最小化</sys:String>
     <sys:String x:Key="Str_Sys_Move">移動</sys:String>
@@ -558,10 +561,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">別のキャプチャを開きますか?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">この画像の書き込みは保存されておらず、失われます。</sys:String>
     <sys:String x:Key="Str_Strip_Discard">開く</sys:String>
-    <sys:String x:Key="Str_Dock_Left">サイドバーを左に</sys:String>
-    <sys:String x:Key="Str_Dock_Top">カルーセルを上に</sys:String>
-    <sys:String x:Key="Str_Dock_Right">サイドバーを右に</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">カルーセルを下に</sys:String>
+    <sys:String x:Key="Str_Dock_Left">左</sys:String>
+    <sys:String x:Key="Str_Dock_Top">上</sys:String>
+    <sys:String x:Key="Str_Dock_Right">右</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">下</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">最小化</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">コレクションを最小化</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">サイドバー</sys:String>

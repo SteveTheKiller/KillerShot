@@ -406,7 +406,7 @@ internal static class SelfTestFilesVerification
             window.Show();
             await Idle();
             var library = (LibraryView)window.FindName("Library");
-            check(SendKey(window, library, Key.F9), "routed F9 is handled by actual MainWindow");
+            check(SendKey(window, library, Key.F6), "routed F6 is handled by actual MainWindow");
             await library.FilesNavigation;
             var files = library.Files;
             await files.NavigateTo(owned);

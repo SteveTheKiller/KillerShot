@@ -351,13 +351,13 @@ namespace KillerShot.Shell
                 return;
             }
 
-            SyncHeader();
             string? folderStatus = FolderReadStatus();
             CountText.Text = search.Length > 0
                 ? string.Format(CultureInfo.CurrentCulture, Loc("Str_Lib_CountMatches"), _items.Count, total)
                 : string.Format(CultureInfo.CurrentCulture, Loc(total == 1 ? "Str_Lib_CountOne" : "Str_Lib_Count"), total);
             if (folderStatus != null) CountText.Text += " (" + Loc(folderStatus) + ")";
             CountChanged?.Invoke(CountText.Text);
+            ShowSearchCount(search.Length > 0 ? _items.Count : null);
 
             // The Screenshots folder shows as a collection, so only where collections do.
             bool linkedPhotos = listing.LinkedPhotos;
@@ -419,10 +419,6 @@ namespace KillerShot.Shell
             EmptyCaptureBtn.Visibility = searching || folderStatus != null ? Visibility.Collapsed : Visibility.Visible;
         }
 
-        private void SyncHeader()
-        {
-            SearchHint.Visibility = SearchBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
 
         // ============================================================
         // Groups and rows
@@ -817,10 +813,43 @@ namespace KillerShot.Shell
             ViewChanged?.Invoke();
         }
 
+        // The search field lives in the main window's title bar; a bare view (the self-tests) keeps these stand-ins.
+        private TextBox SearchBox = new();
+        private TextBlock SearchHint = new();
+        private TextBlock? _searchCount;
+        private FrameworkElement? _searchField;
+
+        /// <summary>Set by the main window: opens a search field that rests as its magnifier (TitleSearch.cs).</summary>
+        internal Action? ExpandSearch { get; set; }
+
+        /// <summary>The box the album and Files search type into.</summary>
+        internal TextBox SearchField => SearchBox;
+        internal string SearchHintText => SearchHint.Text;
+
+        /// <summary>Takes over the title bar's search field: its text filters this view.</summary>
+        internal void AttachSearch(TextBox box, TextBlock hint, TextBlock count, FrameworkElement field)
+        {
+            box.Text = SearchBox.Text;
+            SearchBox = box;
+            SearchHint = hint;
+            _searchCount = count;
+            _searchField = field;
+            box.TextChanged += SearchBox_TextChanged;
+            box.PreviewKeyDown += SearchBox_KeyDown;
+            SyncSearchPresentation();
+        }
+
+        /// <summary>The match count at the end of the field, only while something is typed.</summary>
+        private void ShowSearchCount(int? matches)
+        {
+            if (_searchCount == null) return;
+            _searchCount.Visibility = matches == null ? Visibility.Collapsed : Visibility.Visible;
+            _searchCount.Text = matches?.ToString("N0", CultureInfo.CurrentCulture) ?? "";
+        }
+
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            SearchHint.Visibility = SearchBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (SearchAnchor != null) SearchAnchor.Tag = SearchBox.Text.Length > 0 ? "on" : null;
+            if (SearchBox.Text.Trim().Length == 0) ShowSearchCount(null);
             if (_syncingSearch) return;
             if (FilesActive) { Files.SetFilter(SearchBox.Text); return; }
             _searchDelay.Stop();
@@ -835,6 +864,7 @@ namespace KillerShot.Shell
                 if (entry.IsDirectory) folders++; else files++;
             CountText.Text = string.Format(CultureInfo.CurrentCulture, Loc("Str_Sum_Counts"), folders, files);
             CountChanged?.Invoke(CountText.Text);
+            ShowSearchCount(SearchBox.Text.Trim().Length > 0 ? folders + files : null);
         }
 
         private void SyncSearchPresentation()
@@ -842,7 +872,9 @@ namespace KillerShot.Shell
             string key = FilesActive ? "Str_TT_FilterResults" : "Str_Lib_Search";
             SearchHint.SetResourceReference(TextBlock.TextProperty, key);
             SearchBox.SetResourceReference(AutomationProperties.NameProperty, key);
-            SearchAnchor?.SetResourceReference(ToolTipProperty, key);
+            // The tooltip always names Ctrl+F, which only the Files wording carries itself.
+            string tip = Loc(key);
+            if (_searchField != null) _searchField.ToolTip = tip.Contains("Ctrl+F", StringComparison.Ordinal) ? tip : tip + " (Ctrl+F)";
         }
 
         private void SearchBox_KeyDown(object sender, KeyEventArgs e)
@@ -860,24 +892,18 @@ namespace KillerShot.Shell
             }
             else if (e.Key == Key.Escape)
             {
-                SearchPopup.IsOpen = false;
+                // An empty box hands the keys back to the album or the Files list.
+                if (FilesActive) Files.ResultsList.Focus();
+                else MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
                 e.Handled = true;
             }
         }
 
-        internal FrameworkElement? SearchAnchor { get; set; }
-
         /// <summary>Puts the cursor in the search box (Ctrl+F on the library).</summary>
         public void FocusSearch()
         {
-            if (SearchAnchor == null) return;
-            SearchAnchor.UpdateLayout();
-            FlyoutPlacement.AttachInsidePane(SearchPopup, SearchAnchor);
-            SearchPopup.IsOpen = true;
-        }
-
-        private void SearchPopup_Opened(object sender, EventArgs e)
-        {
+            // The title bar's search may rest as its magnifier; it opens the field before the caret goes in.
+            ExpandSearch?.Invoke();
             SearchBox.Focus();
             SearchBox.SelectAll();
         }
@@ -1102,7 +1128,7 @@ namespace KillerShot.Shell
 
         /// <summary>The card for a folder on disk shown as a collection (Screenshots or a linked
         /// folder): open it as a collection tab, a folder tab or in File Explorer, and Make PDF.</summary>
-        internal void FillFolderMenu(ContextMenu menu, string folderSource, string title)
+        internal void FillFolderMenu(ContextMenu menu, string folderSource, string title, CardTile? sidebarLook = null)
         {
             MakeCard(menu);
             menu.Items.Add(ShotCards.Header(menu, title, FolderCaptures.PathForSource(folderSource)));
@@ -1118,12 +1144,14 @@ namespace KillerShot.Shell
                     if (KillerPdfHandoff.MessageKey(KillerPdfHandoff.MakePdf(FolderCaptures.PathForSource(folderSource))) is { } problem)
                         ConfirmDialog.ShowNotice(Loc(problem), Window.GetWindow(this));
                 }));
+            if (sidebarLook != null) make.Add(sidebarLook);
             menu.Items.Add(ShotCards.Grid(menu, open, make));
         }
 
         /// <summary>The collection card: its name and count with Delete in the header, then tiles to
-        /// open it in a tab of its own, rename it and make a PDF of it, and its color.</summary>
-        internal void FillCollectionMenu(ContextMenu menu, long id, string name, long session, string? detail = null)
+        /// open it in a tab of its own, rename it and make a PDF of it, and its color. In the sidebar,
+        /// <paramref name="sidebarLook"/> adds the Collection previews flyout to the color row.</summary>
+        internal void FillCollectionMenu(ContextMenu menu, long id, string name, long session, string? detail = null, CardTile? sidebarLook = null)
         {
             MakeCard(menu);
             string source = "c" + id.ToString(CultureInfo.InvariantCulture);
@@ -1160,6 +1188,7 @@ namespace KillerShot.Shell
                 new("\uF570", Loc("Str_Lib_CollectionColorNone"), null,
                     () => TryChangeAlbum(() => CardColors.SetCollection(id, null, session)), false, CardColors.Collection(id) != null),
             };
+            if (sidebarLook != null) color.Add(sidebarLook);
             menu.Items.Add(ShotCards.Grid(menu, use, color));
         }
 

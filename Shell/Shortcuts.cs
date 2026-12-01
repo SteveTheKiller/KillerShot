@@ -78,11 +78,26 @@ namespace KillerShot.Shell
                 return;
             }
 
-            // F5 to F9 pick the library's view, as they pick KillerPDF's view mode, and bring the
-            // library up over an open picture.
-            if (!ctrl && !alt && !shift && e.Key is >= Key.F5 and <= Key.F9 and not Key.F6)
+            // F5 to F8 pick the library's view, as they pick KillerPDF's view mode, and bring the
+            // library up over an open picture. F9 is the family's sidebar key.
+            if (!ctrl && !alt && !shift && e.Key is >= Key.F5 and <= Key.F8)
             {
-                ShowLibraryView(e.Key switch { Key.F5 => "shelves", Key.F7 => "grid", Key.F8 => "timeline", _ => "files" });
+                ShowLibraryView(e.Key switch { Key.F5 => "shelves", Key.F6 => "files", Key.F7 => "grid", _ => "timeline" });
+                e.Handled = true;
+                return;
+            }
+            if (!ctrl && !alt && !shift && e.Key == Key.F9)
+            {
+                if (!e.IsRepeat && NavigationDock.ShowPane) NavigationDock.Toggle();
+                e.Handled = true;
+                return;
+            }
+
+            // Alt+F3 keeps the title bar's search field open or lets it rest as its magnifier (TitleSearch.cs),
+            // as in KillerNotes.
+            if (alt && !ctrl && !shift && e.Key == Key.System && e.SystemKey == Key.F3)
+            {
+                if (!e.IsRepeat) ToggleSearchBar();
                 e.Handled = true;
                 return;
             }

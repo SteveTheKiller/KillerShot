@@ -66,13 +66,15 @@ internal static class SelfTestContextMenus
             var strip = Rows(carousel);
             report.Add("carousel=" + string.Join(" | ", strip));
             Check(strip.Contains(L("Str_Dock_Top")) && strip.Contains(L("Str_Dock_Bottom")) && !strip.Contains(L("Str_Dock_Left"))
-                && !strip.Contains(L("Str_Lib_ViewGrid")), "The carousel menu must hold the carousel's positions only.");
+                && (strip.Contains(L("Str_Dock_Minimize")) || strip.Contains(L("Str_Dock_Restore")))
+                && !strip.Contains(L("Str_Lib_ViewGrid")), "The carousel menu must hold the carousel's positions and Minimize only.");
             var content = Rows(library);
             report.Add("content=" + string.Join(" | ", content));
             Check(content.Contains(L("Str_Lib_ViewGrid")) && content.Contains(L("Str_Lib_ViewTimeline"))
                 && !content.Any(row => row == L("Str_Dock_Left") || row == L("Str_Dock_Top") || row == L("Str_Sidebar_Compact")),
                 "The content menu must hold the views and nothing from the sidebar or carousel.");
-            Check(L("Str_Dock_Left") == "Sidebar on the left" && L("Str_Dock_Top") == "Carousel at the top", "The dock options must name what they move.");
+            // The card's header names what moves, so a side tile names only the side, as in KillerPDF (Steve 2026-11-30).
+            Check(L("Str_Dock_Left") == "Left" && L("Str_Dock_Top") == "Top", "The dock options must name the side, under a header naming what moves.");
             // Every workspace menu is a KillerUI card: the card style, and a header naming the area.
             foreach (var (area, owner, title) in new (string, FrameworkElement, string)[]
                 { ("sidebar", navigation, L("Str_Sidebar_Title")), ("carousel", carousel, L("Str_Carousel_Title")), ("content", library, L("Str_Btn_Library")) })
@@ -156,6 +158,21 @@ internal static class SelfTestContextMenus
                     report.Add($"sidebar_{source}_card=" + string.Join(" | ", labels));
                     Check(head == name, $"{name}'s card must be titled {name}, not '{head}'.");
                     Check(labels.Contains(L("Str_Menu_MakePdf")), $"{name}'s card must offer Make PDF when KillerPDF is installed.");
+                    Check(labels.Contains(L("Str_CollectionPreview")), $"{name}'s card must offer the sidebar's preview modes.");
+                    rowCard.PlacementTarget = holder;
+                    rowCard.IsOpen = true;
+                    await Idle();
+                    await Task.Delay(500); // past the card's fade-in
+                    var rowSurface = (FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(rowCard, 0);
+                    rowSurface.Opacity = 1; rowSurface.Margin = new Thickness(0);
+                    rowSurface.Measure(new Size(500, double.PositiveInfinity));
+                    rowSurface.Arrange(new Rect(rowSurface.DesiredSize));
+                    rowSurface.UpdateLayout();
+                    var rowShot = new System.Windows.Media.Imaging.RenderTargetBitmap((int)Math.Ceiling(rowSurface.ActualWidth), (int)Math.Ceiling(rowSurface.ActualHeight), 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                    rowShot.Render(rowSurface);
+                    ImageOutput.SavePng(rowShot, Path.Combine(folder, $"sidebar-row-card-{source}.png"));
+                    rowCard.IsOpen = false;
+                    await Idle();
                 }
                 // A folder with no pictures has nothing to put in a PDF, so its card leaves the tile out.
                 File.Delete(picture);
@@ -191,6 +208,7 @@ internal static class SelfTestContextMenus
                 sidebarCard.PlacementTarget = navigation;
                 sidebarCard.IsOpen = true;
                 await Idle();
+                await Task.Delay(500); // past the card's fade-in
                 Check(sidebarCard.Items.OfType<MenuItem>().First().Header is FrameworkElement, $"{theme} sidebar card opens with its title.");
                 var surface = (FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(sidebarCard, 0);
                 surface.Opacity = 1; surface.Margin = new Thickness(0);
@@ -204,7 +222,7 @@ internal static class SelfTestContextMenus
                 await Idle();
             }
             ThemeManager.Apply(Theme.Dark);
-            report.Add("sidebar card renders in Dark, Light and SE98: PASS");
+            report.Add("sidebar cards render in Dark, Light and SE98: PASS");
 
             navigation.Compact = true;
             await Idle();
@@ -226,6 +244,33 @@ internal static class SelfTestContextMenus
             long id = CaptureLibrary.AddNow(pixels, DateTime.Now, "region", "Menu sample", null);
             App.Instance.OpenLibraryCapture(CaptureLibrary.Items().Single(item => item.Id == id));
             await Idle();
+            // The carousel's card, which took over Minimize from the rail's Strip position button. The carousel only
+            // shows over an open picture, so it draws here, in the three base themes.
+            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
+            {
+                ThemeManager.Apply(theme);
+                await Idle();
+                var carouselCard = carousel.ContextMenu!;
+                _ = new ContextMenuEventArgsProbe(carousel);
+                carouselCard.PlacementTarget = carousel;
+                carouselCard.IsOpen = true;
+                await Idle();
+                await Task.Delay(500); // past the card's fade-in
+                Check(System.Windows.Media.VisualTreeHelper.GetChildrenCount(carouselCard) > 0, $"{theme} carousel card opens over a picture.");
+                var carouselSurface = (FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(carouselCard, 0);
+                carouselSurface.Opacity = 1; carouselSurface.Margin = new Thickness(0);
+                carouselSurface.Measure(new Size(500, double.PositiveInfinity));
+                carouselSurface.Arrange(new Rect(carouselSurface.DesiredSize));
+                carouselSurface.UpdateLayout();
+                var carouselShot = new System.Windows.Media.Imaging.RenderTargetBitmap((int)Math.Ceiling(carouselSurface.ActualWidth), (int)Math.Ceiling(carouselSurface.ActualHeight), 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                carouselShot.Render(carouselSurface);
+                ImageOutput.SavePng(carouselShot, Path.Combine(folder, $"carousel-card-{theme}.png"));
+                carouselCard.IsOpen = false;
+                await Idle();
+            }
+            ThemeManager.Apply(Theme.Dark);
+            await Idle();
+            report.Add("carousel cards render over a picture in Dark, Light and SE98: PASS");
             opening = new ContextMenuEventArgsProbe(stage);
             Check(!opening.Cancelled, "With a picture open, the picture menu must open.");
             report.Add("picture_menu=" + string.Join(" | ", SelfTestCards.Names(editor)));

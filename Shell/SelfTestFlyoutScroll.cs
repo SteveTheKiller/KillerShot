@@ -112,6 +112,12 @@ internal static class SelfTestFlyoutScroll
                 CheckCues(normalScroll, false, false, theme, theme + " normal", failures);
                 Render((FrameworkElement)VisualTreeHelper.GetParent(normalScroll), Path.Combine(folder, theme + "-Capture-normal.png"));
                 window.TestCloseOverlays();
+                // Video Settings at a normal size: each dropdown as wide as its longest choice, beside its label.
+                window.TestShowVideoSettings();
+                await SettleOn(videoCard, 1024, 820);
+                var videoScroll = (ScrollViewer)window.FindName("VideoSettingsScroll");
+                Render((FrameworkElement)VisualTreeHelper.GetParent(videoScroll), Path.Combine(folder, theme + "-Video-normal.png"));
+                window.TestCloseOverlays();
                 Check(captureCard.Parent == window.FindName("CaptureSettingsHome"), theme + " a closed settings window must hand the card back", failures);
                 window.SettingsWindowLimit = new Size(640, 460);
                 window.TestShowCaptureSettings();

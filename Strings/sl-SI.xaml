@@ -65,6 +65,9 @@
     <sys:String x:Key="Str_Status_Saved">Shranjeno: {0}</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Mape: {0}; datoteke: {1}</sys:String>
     <sys:String x:Key="Str_Sys_Close">Zapri</sys:String>
+    <sys:String x:Key="Str_Sys_TabsInTitle">Zavihki v naslovni vrstici</sys:String>
+    <sys:String x:Key="Str_Search_ShowBar">Prikaži iskalno vrstico</sys:String>
+    <sys:String x:Key="Str_Search_HideBar">Skrij iskalno vrstico</sys:String>
     <sys:String x:Key="Str_Sys_Maximize">Povečaj</sys:String>
     <sys:String x:Key="Str_Sys_Minimize">Pomanjšaj</sys:String>
     <sys:String x:Key="Str_Sys_Move">Premakni</sys:String>
@@ -553,10 +556,10 @@
     <sys:String x:Key="Str_Strip_DiscardTitle">Odprem drug posnetek?</sys:String>
     <sys:String x:Key="Str_Strip_DiscardDetail">Oznake na tej sliki niso shranjene in bodo izgubljene.</sys:String>
     <sys:String x:Key="Str_Strip_Discard">Odpri</sys:String>
-    <sys:String x:Key="Str_Dock_Left">Stranska vrstica levo</sys:String>
-    <sys:String x:Key="Str_Dock_Top">Vrtiljak zgoraj</sys:String>
-    <sys:String x:Key="Str_Dock_Right">Stranska vrstica desno</sys:String>
-    <sys:String x:Key="Str_Dock_Bottom">Vrtiljak spodaj</sys:String>
+    <sys:String x:Key="Str_Dock_Left">Levo</sys:String>
+    <sys:String x:Key="Str_Dock_Top">Zgoraj</sys:String>
+    <sys:String x:Key="Str_Dock_Right">Desno</sys:String>
+    <sys:String x:Key="Str_Dock_Bottom">Spodaj</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Pomanjšaj</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Pomanjšaj zbirke</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Stranska vrstica</sys:String>

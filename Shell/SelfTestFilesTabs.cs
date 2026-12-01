@@ -49,6 +49,40 @@ internal static class SelfTestFilesTabs
             library.SetView("files");
             await library.FilesNavigation;
             var workspace = library.FilesWorkspace;
+            // What each tab face and the band paint, for the Trash Polka black-tab and wrong-color reports.
+            static string Describe(Brush? brush) => brush switch
+            {
+                null => "null",
+                SolidColorBrush solid => $"Solid {solid.Color}",
+                _ => brush.GetType().Name,
+            };
+            void DumpTabs(string label)
+            {
+                var strip = (ItemsControl)workspace.FindName("TabStrip");
+                var bar = (Border)workspace.FindName("TabBar");
+                report.AppendLine($"DUMP {label}: band {Describe(bar.Background)} part {KillerShot.Controls.ThemeMotif.GetPart(bar)}");
+                foreach (var face in Descendants<KillerShot.Controls.TabSurfaceBorder>(strip).Where(f => f.Name == "tabBd"))
+                {
+                    var tab = face.DataContext as FilesTab;
+                    var grain = Descendants<Border>(face).FirstOrDefault(b => b.Name == "tabGrain");
+                    var local = face.ReadLocalValue(Border.BackgroundProperty);
+                    report.AppendLine($"  tab active={tab?.IsActive} retro={tab?.UseRetroTabChrome} bg={Describe(face.Background)}"
+                        + $" local={(local == DependencyProperty.UnsetValue ? "unset" : local is System.Windows.Expression ? "resource" : "value")}"
+                        + $" menu={Describe(face.MenuBackground)} content={Describe(face.ContentBackground)} part={KillerShot.Controls.ThemeMotif.GetPart(face)}"
+                        + $" base={KillerShot.Controls.ThemeMotif.GetBaseBrush(face)} grain={grain?.Opacity:0.##}/{Describe(grain?.Background)}"
+                        + $" grainOpacityRes={window!.TryFindResource("GrainOpacity")}");
+                }
+            }
+            void RenderWindow(string name)
+            {
+                var root = (FrameworkElement)window!.Content;
+                var shot = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+                shot.Render(root);
+                var png = new PngBitmapEncoder();
+                png.Frames.Add(BitmapFrame.Create(shot));
+                using var output = File.Create(Path.Combine(folder, name));
+                png.Save(output);
+            }
             Check(workspace.FindName("TabStrip") != null, "Files exposes its tab strip");
             Check(workspace.Tabs.All(tab => tab.IsFolder), "the tab strip holds folder tabs only");
             if (restore)
@@ -211,25 +245,47 @@ internal static class SelfTestFilesTabs
                     bitmap.Render(workspace);
                     var encoder = new PngBitmapEncoder();
                     encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                    using var output = File.Create(Path.Combine(folder, $"tabs-{theme}.png"));
-                    encoder.Save(output);
+                    using (var output = File.Create(Path.Combine(folder, $"tabs-{theme}.png"))) encoder.Save(output);
+                    DumpTabs(theme.ToString());
+                    // KillerShell's band: see-through, so the window's own chrome shows behind the inactive tabs and
+                    // a gradient theme's one gradient runs on unbroken behind the strip.
+                    var band = (Border)workspace.FindName("TabBar");
+                    Check(band.Background is SolidColorBrush { Color.A: 0 }, $"{theme} tab band is see-through to the window");
+                    Check(faces[1 - workspace.Tabs.IndexOf(first)].Background is SolidColorBrush { Color.A: 0 } || retro,
+                        $"{theme} inactive tab is see-through to the band");
                 }
-                // Trash Polka: the strip shows the window's ink like the toolbar row above it, not the
-                // content pane's art it sits inside (Steve 2026-11-28). Other themes keep it see-through.
                 var tabBar = (Border)workspace.FindName("TabBar");
                 ThemeManager.Apply(Theme.TrashPolka);
                 await Idle();
                 window.UpdateLayout();
                 await Idle();
-                Check(KillerShot.Controls.ThemeMotif.GetPart(tabBar) == KillerShot.Controls.MotifPart.Chrome
-                      && KillerShot.Controls.ThemeMotif.GetBaseBrush(tabBar) == "BackgroundBrush",
-                    "TrashPolka tab strip carries the window's chrome ink");
-                Check(tabBar.Background is not null and not SolidColorBrush, "TrashPolka tab strip paints the ink, not a see-through band");
+                Check(KillerShot.Controls.ThemeMotif.GetPart(tabBar) == KillerShot.Controls.MotifPart.None
+                      && tabBar.Background is SolidColorBrush { Color.A: 0 },
+                    "TrashPolka tab strip stays see-through, so the window's ink shows behind it");
                 var inked = new RenderTargetBitmap((int)workspace.ActualWidth, (int)workspace.ActualHeight, 96, 96, PixelFormats.Pbgra32);
                 inked.Render(workspace);
                 var inkedEncoder = new PngBitmapEncoder();
                 inkedEncoder.Frames.Add(BitmapFrame.Create(inked));
                 using (var inkedOutput = File.Create(Path.Combine(folder, "tabs-TrashPolka.png"))) inkedEncoder.Save(inkedOutput);
+                DumpTabs("TrashPolka");
+                // Steve's path: switch tabs under Trash Polka, so each face goes active and back.
+                await workspace.SelectTab(second);
+                await Idle();
+                await workspace.SelectTab(first);
+                await Idle();
+                window.UpdateLayout();
+                await Idle();
+                DumpTabs("TrashPolka after switching");
+                RenderWindow("window-TrashPolka-switched.png");
+                foreach (var theme in new[] { Theme.Dark, Theme.Light })
+                {
+                    ThemeManager.Apply(theme);
+                    await Idle();
+                    window.UpdateLayout();
+                    await Idle();
+                    DumpTabs(theme + " after Trash Polka");
+                    RenderWindow($"window-{theme}-after-TrashPolka.png");
+                }
                 ThemeManager.Apply(Theme.Dark);
                 await Idle();
                 Check(tabBar.Background is SolidColorBrush { Color.A: 0 }, "Dark tab strip stays see-through after Trash Polka");

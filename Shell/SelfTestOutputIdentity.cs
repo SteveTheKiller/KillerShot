@@ -121,7 +121,7 @@ internal static class SelfTestOutputIdentity
                 }
             }
 
-            var search = (TextBox)window.Library.FindName("SearchBox");
+            var search = window.Library.SearchField;
             window.Activate();
             window.Library.FocusSearch();
             await Task.Delay(200);
