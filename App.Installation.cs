@@ -152,8 +152,10 @@ namespace KillerShot
             if (!File.Exists(helperPath) || File.Exists(machineExe)) return null;
             if (silent) return helperPath;
             try { removeElevated(); }
+            // A refused environment or an unsigned helper says why, so the leftover is not a mystery.
+            catch (System.Security.SecurityException error) { ShowInstallDialog(error.Message); }
             catch (Exception error) when (error is System.ComponentModel.Win32Exception or IOException
-                or UnauthorizedAccessException or System.Security.SecurityException) { }
+                or UnauthorizedAccessException) { }
             return File.Exists(helperPath) ? helperPath : null;
         }
 
@@ -213,6 +215,12 @@ namespace KillerShot
                 using var p = Process.Start(psi);
                 p?.WaitForExit();
                 return p is not null && p.ExitCode == 0 && PrintScreenHelper.IsInstalled;
+            }
+            catch (System.Security.SecurityException error)
+            {
+                // The environment was refused before any prompt: say which variable to remove.
+                ShowInstallDialog(error.Message);
+                return false;
             }
             catch
             {
@@ -375,6 +383,12 @@ namespace KillerShot
                 using var p = Process.Start(psi);
                 p?.WaitForExit();
                 return p is not null && p.ExitCode == 0 && File.Exists(MachineInstallExe);
+            }
+            catch (System.Security.SecurityException error)
+            {
+                // The environment was refused before any prompt: say which variable to remove.
+                ShowInstallDialog(error.Message);
+                return false;
             }
             catch
             {
