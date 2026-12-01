@@ -350,7 +350,11 @@ internal static class SelfTestImageMenus
             var hideToolbar = SelfTestCards.Tile(toolbarMenu, LocaleManager.Loc("Str_Toolbar_Hide"));
             SelfTestCards.Click(hideToolbar);
             var overflow = (Button)window.FindName("ToolbarOverflowButton");
+            // Hiding glides the row shut over 280 ms, as in KillerPDF; check where it lands.
+            await Task.Delay(600);
             window.UpdateLayout();
+            if (((RowDefinition)window.FindName("ToolbarRowDef")).ActualHeight > 0.5)
+                throw new InvalidOperationException("The toolbar row must close all the way when the glide ends.");
             if (!overflow.IsVisible || ((FrameworkElement)window.FindName("ToolbarGrid")).IsVisible)
                 throw new InvalidOperationException("A hidden toolbar must have a visible title-bar overflow.");
             overflow.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -363,6 +367,11 @@ internal static class SelfTestImageMenus
                 throw new InvalidOperationException("The More card must offer Hide toolbar, filled, while the toolbar is hidden.");
             more.IsOpen = false;
             SelfTestCards.Click(showToolbar);
+            await Task.Delay(600);
+            window.UpdateLayout();
+            if (((RowDefinition)window.FindName("ToolbarRowDef")).ActualHeight < 41.5 || !((FrameworkElement)window.FindName("ToolbarGrid")).IsVisible)
+                throw new InvalidOperationException("The toolbar row must open to its full height when the glide ends.");
+            report.Add("Toolbar: Alt+M glides the row shut and open again PASS");
             report.Add("Rail and toolbar: fixed right end survives layout; hidden actions remain in title-bar overflow PASS");
             var railMenu = rail.ContextMenu!;
             void OpenRail() => railMenu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));

@@ -383,9 +383,9 @@ namespace KillerShot.Shell
         private void SetToolbarHidden(bool hidden, bool announce)
         {
             _toolbarHidden = hidden;
-            // Startup restores the saved state instantly; a toggle from the user glides.
-            // With Windows' animation effects off the row snaps shut or open instead of gliding.
-            if (announce && IsLoaded && SystemParameters.ClientAreaAnimation) AnimateToolbarRow(hidden);
+            // Startup restores the saved state instantly; a toggle from the user glides, as in KillerPDF,
+            // which slides whatever Windows' animation-effects setting says (Steve 2026-11-30).
+            if (announce && IsLoaded) AnimateToolbarRow(hidden);
             else
             {
                 ++_toolbarSlideGeneration;

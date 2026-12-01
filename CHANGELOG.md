@@ -34,7 +34,7 @@
 
 ### Changed
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last. It has a Show toolbar tile, so a hidden toolbar can come back without Alt+M.
-- Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF. With Windows' animation effects off, it snaps instead.
+- Hiding and showing the toolbar (Alt+M) slides it shut and open, as in KillerPDF.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The editor pane, the About and settings cards and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - The Trash Polka Yellow accent is a bright yellow with dark text on selected rows and turned-on tiles, instead of a brownish gold.
