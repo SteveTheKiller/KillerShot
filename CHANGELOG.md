@@ -2,7 +2,7 @@
 
 ## [1.3.0] - 2026-11-30
 
-KillerShot 1.3.0 adds Swedish and Korean and makes the Trash Polka Yellow accent a real yellow.
+1.3.0 locks updates to the publisher's own signing key, captures a window together with its open dialogs, and adds an App Settings card and Alt+right-drag resizing.
 
 ### Security
 - Updates must be signed with the publisher's own signing key, not just a certificate that carries the publisher's name. An elevated update also refuses a downloaded file whose revocation check couldn't reach the certificate authority, instead of accepting it from cache. An all-users install still works without internet, which is how winget tests it, and a tampered or revoked copy is still refused.
