@@ -24,7 +24,6 @@
 <meta name="twitter:image" content="https://killershot.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="f4edadab-be79-4795-a3a4-b27491501f36"></script>
 <link rel="stylesheet" href="kst.css?v=6">
-<link rel="stylesheet" href="feature-carousel.css?v=3">
 <style>
 /* ---- Page-specific (landing) ---- */
 .content-inner { max-width: 1100px; margin: 0 auto; padding: 0 28px 50px; }
@@ -95,9 +94,11 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands code { font: 13px/1.6 Consolas, 'Courier New', monospace; white-space: pre; user-select: all; }
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
+.shotfade { --shot-ratio: 1380 / 900; }
 </style>
+<link rel="stylesheet" href="landing-tabs.css?v=1">
 </head>
-<body>
+<body class="kp-tabbed" data-tabs="home">
 
 <div class="topbar">
 <a href="index.html" class="tb-home" title="KillerShot home">
@@ -168,14 +169,13 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="content-scroll">
 <div class="content-inner">
 
-<section class="hero">
+<section class="hero2">
+<div class="hero2-copy">
 <div class="hero-lockup">
 <span class="hero-icon-frame"><img class="hero-icon" src="kst-icon.png" alt="" aria-hidden="true" width="230" height="230"></span>
 <span class="hero-wordmark-frame"><img class="wm-logo" src="brand/killershot-logo-black-teal.svg" alt="KillerShot"></span>
 </div>
 <p class="tagline" data-i18n="tagline"><b>Encrypted screenshot album and screen capture tool.</b> Capture a region, a window or every monitor with Print Screen, mark it up and redact it, and find it again by the text inside the picture. When a picture is not enough, record the screen to MP4 or GIF.</p>
-<div class="hero-grid">
-<div class="hero-cta">
 <div class="cta-row">
 <a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot.exe" class="download-btn"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg><span data-i18n="download">Download for Windows</span></a>
 </div>
@@ -183,38 +183,50 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
 <pre><code><span class="manager">choco</span> <span class="verb">install</span> killershot</code></pre>
 </div>
-<a href="https://github.com/SteveTheKiller/KillerShot" class="gh-btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.29 3.44 9.77 8.2 11.36.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0112 6.8c1.02 0 2.05.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/></svg><span data-i18n="gh_btn">Source on GitHub</span></a>
+<div class="b-links">
+<a href="https://github.com/SteveTheKiller/KillerShot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.29 3.44 9.77 8.2 11.36.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23A11.5 11.5 0 0112 6.8c1.02 0 2.05.14 3 .4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/></svg><span data-i18n="gh_btn">Source on GitHub</span></a>
 </div>
-<div class="hero-info">
+<div class="b-facts">
 <div class="row"><span class="k" data-i18n="ui_version">version</span>&nbsp;<span class="v">KillerShot v1.3.0</span></div>
 <div class="row"><span class="k" data-i18n="ui_released">released</span>&nbsp;<span class="v">2026-12-01</span></div>
 <div class="row"><span class="k" data-i18n="ui_size">size</span>&nbsp;<span class="v">11.12 MB exe</span></div>
 <div class="row"><span class="k" data-i18n="ui_platform">platform</span>&nbsp;<span class="v">Windows 11 x64</span></div>
 <div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash">8d58bd3bfc147eba458698e8dfdb2d3d<br>b1b7c323f9d1fdc3eef5282f54268b3e</span></div>
-<p class="note" data-i18n="hero_note">Install or run portable. Free, open source, GPLv3.<br>No account, subscription, or ads.<br>The app sends no usage analytics.</p>
 </div>
 </div>
-<div class="hero-blurbs">
-<div class="blurb"><h3 data-i18n="b3_t">What it is for</h3><p data-i18n="b3_d0"><b>Finding it again.</b> Keep screenshots in an encrypted album on your PC, with collections, notes and search. Find a retained picture from a word Windows recognized inside it, even if you only copied it to a ticket when you took it.</p><br><p data-i18n="b3_d1"><b>Grabbing proof for a ticket.</b> Press Print Screen, drag around the error, and release to capture it. With clipboard copying enabled, the picture is ready to paste into the ticket.</p><br><p data-i18n="b3_d2"><b>Showing someone where to click.</b> Add an arrow, a box and a line of text, black out the account number, and copy the result.</p><br><p data-i18n="b3_d3"><b>When a picture is not enough.</b> Record the steps as a short MP4 or GIF, with the sound if it matters.</p><br><p data-i18n="b3_d4">Read the story behind it on the <a href="about.html">About</a> page.</p></div>
-<div class="blurb"><h3 data-i18n="b2_t">Built from scratch</h3><p data-i18n="b2_d">KillerShot is written in C# and WPF on .NET 10 for Windows 11.<br><br>The album is a SQLCipher database encrypted with AES-256, with a full-text index over the text Windows reads from each picture.<br><br>Captures crop from one copy of the whole desktop taken at 96 DPI, one image pixel per screen pixel, so nothing is rescaled.<br><br>MP4 uses the H.264 and AAC encoders built into Windows. The GIF encoder, the region selector and the editor were written for KillerShot.<br><br>The <a href="technical.html">Technical</a> page explains the album and the capture and recording pipelines.</p></div>
-<div class="blurb"><h3 data-i18n="b1_t">Fully featured</h3><ul class="blurb-list" data-i18n="b1_d">
-<li>An encrypted album of every capture, searchable by the text in each picture</li>
-<li>Collections, notes, and shelf, grid, timeline and Files views</li>
-<li>Region, window, monitor and all-monitor capture from Print Screen</li>
-<li>A frozen desktop, so menus and tooltips stay in the picture</li>
-<li>Covered windows captured whole through Windows Graphics Capture</li>
-<li>PNG and bitmap on the clipboard, PNG or JPEG to a folder</li>
-<li>Editor with arrows, shapes, text, numbered steps, callouts, redaction, auto redact and crop</li>
-<li>MP4 with system sound and microphone, or animated GIF</li>
-<li>Headless command line and KillerMCP tools for scripts and agents</li>
-<li>Fourteen themes, eight accents and 22 languages</li>
-</ul></div>
+<div class="hero2-shots">
+<button class="shotfade" type="button">
+<img class="on" src="screenshots/01.jpg" data-idx="3" alt="" width="1380" height="900">
+<img src="screenshots/02.jpg" data-idx="4" alt="" width="1230" height="820">
+<img src="screenshots/03.jpg" data-idx="5" alt="" width="1230" height="790">
+<img src="screenshots/04.jpg" data-idx="6" alt="" width="1230" height="900">
+<img src="screenshots/05.jpg" data-idx="7" alt="" width="1102" height="860">
+<img src="screenshots/07.jpg" data-idx="2" alt="" width="1340" height="860">
+</button>
+<div class="feature-rail" role="tablist">
+<button class="feature-tab" type="button" role="tab" aria-selected="true">1</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">2</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">3</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">4</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">5</button>
+<button class="feature-tab" type="button" role="tab" aria-selected="false">6</button>
+</div>
 </div>
 </section>
 
-<section class="features">
-<h2 data-i18n="features_h">What it does</h2>
-<div class="feature-grid">
+<section class="features2" aria-labelledby="features-title">
+<h2 class="sec-h" id="features-title" data-i18n="features_h">What it does</h2>
+<div class="tabs" role="tablist">
+<button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_album">Album &amp; search</button>
+<button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_capture">Capture</button>
+<button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_edit">Edit &amp; record</button>
+<button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_automate">Print &amp; automate</button>
+<button class="tab" type="button" role="tab" id="grp-tab-4" aria-controls="grp-4" aria-selected="false" data-tab="4" data-i18n="grp_privacy">Privacy &amp; setup</button>
+</div>
+<div class="feature-stage first-on">
+<div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
+<button class="fx-shot" type="button" data-idx="4"><img src="screenshots/02.jpg" alt="" width="1230" height="820" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_recent_t">Encrypted screenshot album</h3><p data-i18n="f_recent_d">Screenshots, thumbnails, notes and searchable text live together in an AES-256 encrypted database. Its key is protected by your Windows account by default, or you can set an album password. <a href="technical.html#album">See how the encryption works.</a></p></div>
 <div class="feature-card"><h3 data-i18n="f_protection_t">Know what stays protected</h3><p data-i18n="f_protection_d">Album encryption protects the saved library, including recordings you move into it. Exported PNGs and JPEGs, recordings kept as plain video files, and pictures in the live Screenshots folder are ordinary files. Clipboard copies follow your Windows history and sync settings.</p></div>
 <div class="feature-card"><h3 data-i18n="f_search_t">Search inside your screenshots</h3><p data-i18n="f_search_d">Windows reads the text in every capture in the background, so a search finds the screenshot with the error code in it. Window titles, program names, notes and collection names are searched too.</p></div>
@@ -222,35 +234,53 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_strip_t">The collection strip</h3><p data-i18n="f_strip_d">With a picture open, the rest of its collection runs in a photo carousel above or below it, and the collections sit in a sidebar to the left or right. Move either with Alt+Shift and an arrow key, or minimize the sidebar to one line per collection.</p></div>
 <div class="feature-card"><h3 data-i18n="f_folder_t">Your Screenshots folder, live</h3><p data-i18n="f_folder_d">Windows' own Screenshots folder shows up as a collection, read straight from the files, so new pictures appear as they arrive. Add any of them to the encrypted album to keep it there.</p></div>
 <div class="feature-card"><h3><span data-i18n="hk_files">Files</span> (F9)</h3><p data-i18n="f_files_d">Press F9 to browse folders in tabs, in list, icons or details view. Rename, copy, move and recycle files, star the folders you use, export a listing as CSV or HTML, open images in the editor, or turn a folder of pictures into one PDF with Make PDF when KillerPDF is installed. Files stay in their original folders.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
+<button class="fx-shot" type="button" data-idx="1"><img src="screenshots/09.jpg" alt="" width="1230" height="790" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_prtsc_t">Print Screen, taken over</h3><p data-i18n="f_prtsc_d">Plain Print Screen starts a region rectangle. Alt+Print Screen takes the active window, Ctrl+Print Screen the monitor under the pointer, Shift+Print Screen every monitor, and Ctrl+Shift+Print Screen starts or stops a recording. One switch, in App Settings or the tray menu, takes Print Screen back from Snipping Tool. Every shortcut can be changed or turned off.</p></div>
 <div class="feature-card"><h3 data-i18n="f_frozen_t">Frozen desktop</h3><p data-i18n="f_frozen_d">The whole desktop is copied the moment you press the key, so open menus and tooltips stay in the picture and the selection overlay never does. Drag a rectangle across monitors with different scaling; Window mode lets you highlight and click a window. Escape or a right-click cancels with nothing copied.</p></div>
 <div class="feature-card"><h3 data-i18n="f_window_t">Window capture</h3><p data-i18n="f_window_d">Window mode uses Windows Graphics Capture, so a window that is partly covered still comes out whole, and its rounded corners are filled from the desktop behind it. Turn on window picking to click the window you want instead of taking the active one.</p></div>
 <div class="feature-card"><h3 data-i18n="f_clipboard_t">Clipboard first</h3><p data-i18n="f_clipboard_d">Every capture goes straight to the clipboard as PNG for apps that read it and as a standard bitmap for everything else. A clipboard another program is holding is retried, then reported instead of silently skipped.</p></div>
 <div class="feature-card"><h3 data-i18n="f_save_t">Save without asking</h3><p data-i18n="f_save_d">Captures can also save straight into a folder, Windows' own Screenshots folder by default, named from a pattern with the date, time, mode and size. Choose PNG or JPEG with a quality setting, add a delay of up to 30 seconds, or have KillerShot ask where to save each one.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
+<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/06.jpg" alt="" width="1500" height="890" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_editor_t">Editor</h3><p data-i18n="f_editor_d">Pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, plus select and move, 50 steps of undo and redo, Fit and 100% zoom. The finished picture exports at the capture's exact pixel size, and the colors you pick are the colors you get.</p></div>
 <div class="feature-card"><h3 data-i18n="f_redact_t">Redaction that holds</h3><p data-i18n="f_redact_d">Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and covers each one with a box you can remove before saving. The saved file and the clipboard copy carry the flattened pixels, so nothing hidden rides along underneath.</p></div>
 <div class="feature-card"><h3 data-i18n="f_record_t">Screen recording</h3><p data-i18n="f_record_d">Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. A countdown, then a frame and a Pause, Stop and Discard bar that never appear in the video. Recordings show up in the library, as plain video files or inside the encrypted album, your choice.</p></div>
 <div class="feature-card"><h3 data-i18n="f_gif_t">GIFs that stay small</h3><p data-i18n="f_gif_d">The GIF encoder was written for KillerShot. Each frame stores only what changed, with its own palette, and the size, color count, frame rate and looping are yours to set.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
+<button class="fx-shot" type="button" data-idx="2"><img src="screenshots/07.jpg" alt="" width="1340" height="860" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_print_t">Print</h3><p data-i18n="f_print_d">Print the capture from the editor with Ctrl+P or straight from the tray, with options to shrink, enlarge and rotate it to fit the page.</p></div>
 <div class="feature-card"><h3 data-i18n="f_cli_t">Command line ready</h3><p data-i18n="f_cli_d">Capture a monitor, window, rectangle or every monitor, record for a set time, and list, search, copy or export library captures from scripts and scheduled tasks, with JSON output and dependable exit codes. <a href="help.html#command-line">See every command.</a></p></div>
 <div class="feature-card"><h3 data-i18n="f_mcp_t">Works with KillerMCP</h3><p data-i18n="f_mcp_d">Agents connected through KillerMCP can list monitors and windows, take screenshots and recordings, and open an image in the editor on your screen. <a href="mcp.html">See the tools.</a></p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="4" id="grp-4" role="tabpanel" aria-labelledby="grp-tab-4">
+<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/10.jpg" alt="" width="1306" height="860" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">No account, no analytics and nothing uploaded. Captures stay on your PC unless you paste, save or share them yourself.</p></div>
 <div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fourteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 22 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
 <div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="getit">
+<p class="note" data-i18n="hero_note">Install or run portable. Free, open source, GPLv3.<br>No account, subscription, or ads.<br>The app sends no usage analytics.</p>
 </section>
 
 </div>
 </div>
 </div>
-
-<aside class="sidebar">
-<div class="sb-thumbs" id="sbThumbs">
-<div class="sb-empty" data-i18n="sb_empty">Screenshots<br>coming soon</div>
-</div>
-<div class="sb-fade sb-fade-top" aria-hidden="true"></div>
-<div class="sb-fade sb-fade-bottom" aria-hidden="true"></div>
-</aside>
 </div>
 
 <footer class="statusbar">
@@ -281,21 +311,18 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <span data-i18n="shot_classic">98SE theme: shelves by date in the classic look, with the sidebar on the right.</span>
 </div>
 
-<script src="kst-i18n.js?v=12"></script>
+<script src="landing-tabs.js?v=1"></script>
+<script src="kst-i18n.js?v=13"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=6"></script>
-<script src="feature-carousel.js?v=5"></script>
 <script>
 (function () {
   // Actual app renders of a demo album filled from Killer Tools screenshots, screened for private text.
   // Each localized description supplies alt text, a tooltip and the lightbox caption.
-  // Strip order, top first: each entry pairs a description key with its file in screenshots/.
-  // Capture settings and the Files tabs lead because 1.3.0 features them.
+  // data-idx N on a shown picture names entry N here: a description key and its file in screenshots/.
   var screenshots = [['shot_settings', '09'], ['shot_files_icons', '07'], ['shot_shelves', '01'],
     ['shot_grid_collection', '02'], ['shot_docked', '03'], ['shot_grid', '04'], ['shot_timeline', '05'],
     ['shot_editor', '06'], ['shot_files_details', '08'], ['shot_classic', '10']];
-  var sbThumbs = document.getElementById('sbThumbs');
-  var empty = sbThumbs.querySelector('.sb-empty');
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxCaption = document.getElementById('lightboxCaption');
@@ -309,10 +336,13 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
     return caption ? caption.textContent : '';
   }
   function refreshDescriptions() {
-    sbThumbs.querySelectorAll('.sb-thumb').forEach(function (b) {
+    document.querySelectorAll('.shotfade img[data-idx]').forEach(function (img) {
+      img.alt = descriptionFor(+img.dataset.idx);
+    });
+    document.querySelectorAll('.fx-shot[data-idx]').forEach(function (b) {
       var description = descriptionFor(+b.dataset.idx);
       b.title = description; b.setAttribute('aria-label', description);
-      var img = b.querySelector('img'); if (img) { img.alt = description; img.title = description; }
+      var img = b.querySelector('img'); if (img) img.alt = description;
     });
     if (lastTrigger) {
       var description = descriptionFor(+lastTrigger.dataset.idx);
@@ -358,35 +388,12 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
     if (e.key === 'Escape') { closeLightbox(); e.preventDefault(); }
   });
 
-  // Probe each still before adding its thumbnail, in strip order whichever loads first,
-  // so a missing file leaves the rest of the strip usable.
-  screenshots.forEach(function (_, i) {
-    var n = i + 1, img = new Image();
-    img.onload = function () {
-      if (empty) { empty.remove(); empty = null; }
-      var b = document.createElement('button');
-      b.className = 'sb-thumb'; b.type = 'button'; b.dataset.idx = n;
-      b.appendChild(img);
-      b.addEventListener('click', function () { openLightbox(b); });
-      var next = null, kids = sbThumbs.children;
-      for (var k = 0; k < kids.length; k++) if (kids[k].dataset && +kids[k].dataset.idx > n) { next = kids[k]; break; }
-      sbThumbs.insertBefore(b, next);
-      refreshDescriptions();
-      updateFade();
-    };
-    img.src = file(n);
+  // The hero frame carries the shown picture's data-idx (landing-tabs.js mirrors it); each group's
+  // screenshot carries its own. Either opens the lightbox.
+  document.querySelectorAll('.shotfade, .fx-shot').forEach(function (b) {
+    b.addEventListener('click', function () { if (b.dataset.idx) openLightbox(b); });
   });
-
-  // Fade the strip's edges while more shots sit beyond them, as the app's sidebar does.
-  var fadeTop = document.querySelector('.sb-fade-top');
-  var fadeBottom = document.querySelector('.sb-fade-bottom');
-  function updateFade() {
-    if (fadeTop) fadeTop.classList.toggle('on', sbThumbs.scrollTop > 2);
-    if (fadeBottom) fadeBottom.classList.toggle('on', sbThumbs.scrollHeight - sbThumbs.clientHeight - sbThumbs.scrollTop > 2);
-  }
-  sbThumbs.addEventListener('scroll', updateFade, { passive: true });
-  window.addEventListener('resize', updateFade);
-  updateFade();
+  refreshDescriptions();
 })();
 </script>
 <script src="brand-layout.js?v=1"></script>
