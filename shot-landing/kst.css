@@ -972,3 +972,38 @@ html[data-theme="trashpolka"][data-theme] .accent-bar .pill {
   background-position: 0 0, 0 0;
   background-attachment: local, local;
 }
+
+/* ---- Arabic, Hebrew, Persian, Urdu and Hindi ----
+   The brand fonts carry Latin only, and their Courier New fallback has Arabic and Hebrew
+   letters, so without this those scripts would come out in monospace. Each stack keeps the
+   brand font first for any Latin in the string, then a proper face for the script.
+   Hindi needs no mirroring, only a Devanagari face ahead of the monospace fallback. */
+html:lang(ar), html:lang(fa), html:lang(ur) {
+  --kt-script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, 'Arial', sans-serif;
+}
+html:lang(he) { --kt-script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', 'Arial', sans-serif; }
+html:lang(hi) { --kt-script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif; }
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi) {
+  --kt-font-killer: 'KtKiller', var(--kt-script);
+  --kt-font-wordmark: 'KtPunk', 'KtKiller', var(--kt-script);
+  --kt-font-accent: 'KtAccent', 'KtKiller', var(--kt-script);
+}
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body,
+html:lang(ar) .hero-info .note, html:lang(fa) .hero-info .note, html:lang(ur) .hero-info .note,
+html:lang(he) .hero-info .note, html:lang(hi) .hero-info .note { font-family: var(--kt-script); }
+/* The Consolas labels would fall back to a monospace face for these scripts; keep Consolas for
+   any Latin and use the script face for the rest. */
+:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi)) :is(.statusbar, .sb-tabs, .lbl, .k, .tb-sub, .tlabel, .contact-grid .sub, .acc-pop-label) { font-family: Consolas, var(--kt-script) !important; }
+/* Arabic-script and Devanagari marks sit above and below the Latin line box; give them room. */
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
+/* Letter-spacing pulls joined Arabic letters apart and breaks Devanagari clusters, so those
+   scripts set it to normal everywhere except the Latin wordmarks. */
+:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi)) body :not(.wm-logo, .wm-logo *, .tb-mcp-wordmark, .tb-mcp-wordmark *, .killermcp-wordmark, .killermcp-wordmark *) { letter-spacing: normal !important; }
+
+/* Right to left: kst.js sets dir="rtl" on <html>, and flex and grid rows mirror on their own.
+   Logos, wordmarks, code and locale tags stay left to right, or the bidi algorithm reorders them. */
+html[dir="rtl"] .hero-lockup, html[dir="rtl"] .wm-logo, html[dir="rtl"] .tb-mcp-wordmark,
+html[dir="rtl"] .killermcp-wordmark, html[dir="rtl"] code, html[dir="rtl"] pre, html[dir="rtl"] kbd,
+html[dir="rtl"] .codeblock, html[dir="rtl"] .lang-code, html[dir="rtl"] .b-facts .v,
+html[dir="rtl"] .hero-info .v { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .codeblock { text-align: left; }
