@@ -49,11 +49,22 @@ Check 'The footer copyright stays left to right' (Pinned 'Shell\MainWindow.xaml'
 # Each language name in the menu reads in its own direction.
 Check 'Language names read in their own direction' ((Read 'Controls\LanguageMenu.cs').Contains('nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));'))
 
-# Twenty-six languages: English and the twenty-five translations, four of them right to left.
+# Twenty-eight languages: English and the twenty-seven translations, four of them right to left.
 $strings = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Strings') -Filter *.xaml)
-Check "Twenty-six strings files ship (found $($strings.Count))" ($strings.Count -eq 26)
-foreach ($code in 'ar', 'he-IL', 'fa-IR', 'ur-PK') {
+Check "Twenty-eight strings files ship (found $($strings.Count))" ($strings.Count -eq 28)
+foreach ($code in 'ar', 'he-IL', 'fa-IR', 'ur-PK', 'hi-IN', 'id-ID') {
     Check "The $code strings file ships" (Test-Path -LiteralPath (Join-Path $Root "Strings\$code.xaml"))
+}
+# Every translation carries every English key, so no language falls back to English anywhere.
+function Keys([string]$Path) {
+    $doc = [System.Xml.Linq.XDocument]::Load($Path)
+    @($doc.Root.Elements() | ForEach-Object { $_.Attribute($x + 'Key') } | Where-Object { $_ } | ForEach-Object { $_.Value })
+}
+$english = Keys (Join-Path $Root 'Strings\en-US.xaml')
+foreach ($file in $strings | Where-Object { $_.Name -ne 'en-US.xaml' }) {
+    $keys = Keys $file.FullName
+    $missing = @($english | Where-Object { $keys -notcontains $_ })
+    Check "$($file.BaseName) has every English key (missing $($missing.Count))" ($missing.Count -eq 0)
 }
 
 if ($failures -gt 0) { Write-Host "FAIL: $failures right-to-left checks" -ForegroundColor Red; exit 1 }

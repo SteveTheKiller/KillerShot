@@ -23,7 +23,7 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 - **Make PDF.** With KillerPDF installed, a folder's or a collection's pictures become one PDF from its right-click card.
 - **Clipboard and files.** Every capture goes to the clipboard as PNG and as a standard bitmap, and can save to a folder as PNG or JPEG, named from a pattern.
 - **Scripts and agents.** A headless command line with JSON output and dependable exit codes covers capture, recording, the album, text and QR reading. Run `KillerShot.exe --help` for the commands. KillerMCP gives connected agents the same tools.
-- **Fourteen themes.** Dark with Teal is the default, and the new Trash Polka puts a tattoo-style ink background behind everything in your accent color. Eight accents, Film Grain on or off, and 26 languages, including Arabic, Hebrew, Persian and Urdu right to left. F1 shows every shortcut as a list or a keyboard map.
+- **Fourteen themes.** Dark with Teal is the default, and the new Trash Polka puts a tattoo-style ink background behind everything in your accent color. Eight accents, Film Grain on or off, and 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left. F1 shows every shortcut as a list or a keyboard map.
 - **Private by design.** There's no account, no analytics and nothing uploaded. The only network request is the update check against GitHub releases, which you can turn off in App Settings (Ctrl+,).
 
 ## Requirements
