@@ -385,6 +385,9 @@ internal sealed class RegionOverlay : Window
         canvas.Children.Add(_label);
 
         var root = new Grid { Background = Brushes.Transparent };
+        // The frozen desktop, the selection and its size label sit where they are on screen, whatever
+        // way the interface reads (Services/LayoutDirection.cs). Only the hint reads in the language's direction.
+        root.FlowDirection = FlowDirection.LeftToRight;
         root.Children.Add(image);
         root.Children.Add(canvas);
         _hint = new TextBlock
@@ -392,7 +395,8 @@ internal sealed class RegionOverlay : Window
             Text = Services.LocaleManager.Loc("Str_Capture_Keyboard"), Foreground = Brushes.White,
             Background = LabelBack, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(12), Padding = new Thickness(6),
             VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center,
-            MaxWidth = 600, IsHitTestVisible = false
+            MaxWidth = 600, IsHitTestVisible = false,
+            FlowDirection = Services.LayoutDirection.Current,
         };
         AutomationProperties.SetLiveSetting(_hint, AutomationLiveSetting.Polite);
         root.Children.Add(_hint);

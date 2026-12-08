@@ -156,6 +156,9 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
 
     public CoverFlow()
     {
+        // A perspective scene of captures: the cards, their captions and the drag direction are drawn
+        // in place, so a right-to-left interface must not mirror it (Services/LayoutDirection.cs).
+        FlowDirection = FlowDirection.LeftToRight;
         _motion = new CarouselMotion(this, Rebuild, false,
             () => ActualWidth * SideStep / Math.Max(.1, _visibleWidth),
             () => Math.Max(0, _items.Count - 1), index => SetCurrentValue(SelectedIndexProperty, index));

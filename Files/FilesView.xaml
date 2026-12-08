@@ -187,7 +187,7 @@
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="86" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                     <TextBlock Text="{DynamicResource Str_Details_Path}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10" />
-                                    <TextBlock x:Name="DetailsPathText" Grid.Column="1" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                    <TextBlock x:Name="DetailsPathText" Grid.Column="1" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11" TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
                                 </Grid>
                             </StackPanel>
                             <Border x:Name="DetailsDivider" Grid.Column="1" Width="{DynamicResource DetailsDividerWidth}" HorizontalAlignment="Center" Margin="0,2" Background="{DynamicResource PaneBorderBrush}" />
@@ -287,8 +287,8 @@
                                 </Button.ContextMenu>
                             </Button>
                             <TextBlock x:Name="ScopePrefixText" Text="{DynamicResource Str_Lbl_In}" FontFamily="{DynamicResource MonoFont}" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <TextBlock x:Name="ScopePathLabel" Grid.Column="1" Foreground="{DynamicResource PrimaryBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" MouseLeftButtonDown="ScopeBar_Click" />
-                            <TextBox x:Name="AddressBox" AutomationProperties.Name="{DynamicResource Str_Col_Folder}" Grid.Column="1" Visibility="Collapsed" Height="22" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource SearchFieldBrush}" Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource PrimaryBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" FontFamily="{DynamicResource MonoFont}" FontSize="12" Padding="4,1" KeyDown="AddressBox_KeyDown" LostKeyboardFocus="AddressBox_LostKeyboardFocus" />
+                            <TextBlock x:Name="ScopePathLabel" Grid.Column="1" FlowDirection="LeftToRight" Foreground="{DynamicResource PrimaryBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" MouseLeftButtonDown="ScopeBar_Click" />
+                            <TextBox x:Name="AddressBox" AutomationProperties.Name="{DynamicResource Str_Col_Folder}" Grid.Column="1" FlowDirection="LeftToRight" Visibility="Collapsed" Height="22" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource SearchFieldBrush}" Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource PrimaryBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" FontFamily="{DynamicResource MonoFont}" FontSize="12" Padding="4,1" KeyDown="AddressBox_KeyDown" LostKeyboardFocus="AddressBox_LostKeyboardFocus" />
                         </Grid>
                     </Border>
                 </DockPanel>

@@ -106,6 +106,8 @@ internal sealed class PrintPreviewWindow : Window
         var previewBackground = new Border { Margin = new Thickness(0, 8, 16, 12), Padding = new Thickness(18) };
         previewBackground.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
         previewBackground.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
+        // The sheet shows the page as the printer gets it, so its margins stay put in a right-to-left language.
+        _preview.FlowDirection = FlowDirection.LeftToRight;
         previewBackground.Child = new Viewbox { Stretch = Stretch.Uniform, Child = _preview };
         Grid.SetColumn(previewBackground, 1); body.Children.Add(previewBackground);
         var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(16, 0, 16, 16) };

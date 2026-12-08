@@ -1,5 +1,12 @@
 # KillerShot Changelog
 
+## [1.3.1] - Unreleased
+
+KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left interface.
+
+### Added
+- Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, dialogs and tooltips read right to left, while captures, the editor canvas, the selection overlay, the print preview and the carousel keep their real orientation, and folder paths and file name patterns stay left to right.
+
 ## [1.3.0] - 2026-12-01
 
 1.3.0 locks updates to the publisher's own signing key, captures a window together with its open dialogs, and adds an App Settings card and Alt+right-drag resizing.

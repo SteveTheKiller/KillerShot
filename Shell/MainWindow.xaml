@@ -437,7 +437,9 @@
 
                         <!-- The capture. The canvas sizes itself to the picture at the current zoom;
                              the scroller centers it when it is smaller than the pane. -->
-                        <ScrollViewer x:Name="EditorScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                        <!-- Always left to right: a right-to-left interface language must not mirror the
+                             capture, its marks or where the zoomed view scrolls (Services/LayoutDirection.cs). -->
+                        <ScrollViewer x:Name="EditorScroll" FlowDirection="LeftToRight" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                                       Focusable="False" Margin="1" PreviewMouseWheel="EditorScroll_PreviewMouseWheel"
                                       SizeChanged="EditorScroll_SizeChanged">
                             <Grid x:Name="EditorStage" Background="Transparent" MinWidth="{Binding ViewportWidth, ElementName=EditorScroll}"
@@ -720,7 +722,7 @@
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard). -->
-                    <kfc:LinkText x:Name="FooterCopyright" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                    <kfc:LinkText x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>
@@ -866,14 +868,14 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="OutputFolderBox" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_Folder}" LostKeyboardFocus="OutputFolderBox_LostFocus"/>
+                                            <TextBox x:Name="OutputFolderBox" FlowDirection="LeftToRight" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_Folder}" LostKeyboardFocus="OutputFolderBox_LostFocus"/>
                                             <Button Grid.Column="1" Content="{DynamicResource Str_CS_Browse}" Style="{StaticResource OutlineButton}"
                                                     Padding="10,3" Margin="6,0,0,0" Click="BrowseFolder_Click"/>
                                             <Button Grid.Column="2" Content="{DynamicResource Str_CS_Default}" Style="{StaticResource OutlineButton}"
                                                     Padding="10,3" Margin="6,0,0,0" Click="DefaultFolder_Click"/>
                                         </Grid>
                                         <TextBlock Text="{DynamicResource Str_CS_FileName}" Style="{StaticResource CsLabel}"/>
-                                        <TextBox x:Name="FileNamePatternBox" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_FileName}" Margin="0,2,0,2" TextChanged="FileNamePatternBox_TextChanged"/>
+                                        <TextBox x:Name="FileNamePatternBox" FlowDirection="LeftToRight" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_FileName}" Margin="0,2,0,2" TextChanged="FileNamePatternBox_TextChanged"/>
                                         <TextBlock x:Name="FileNamePlaceholdersText" Foreground="{DynamicResource DimTextBrush}" FontSize="10" TextWrapping="Wrap"/>
                                         <TextBlock x:Name="FileNameExampleText" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,8"/>
                                         <Grid Margin="0,0,0,4">
@@ -1092,14 +1094,14 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBox x:Name="VideoFolderBox" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_Folder}" LostKeyboardFocus="VideoFolderBox_LostFocus"/>
+                                            <TextBox x:Name="VideoFolderBox" FlowDirection="LeftToRight" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_Folder}" LostKeyboardFocus="VideoFolderBox_LostFocus"/>
                                             <Button Grid.Column="1" Content="{DynamicResource Str_CS_Browse}" Style="{StaticResource OutlineButton}"
                                                     Padding="10,3" Margin="6,0,0,0" Click="VideoBrowseFolder_Click"/>
                                             <Button Grid.Column="2" Content="{DynamicResource Str_CS_Default}" Style="{StaticResource OutlineButton}"
                                                     Padding="10,3" Margin="6,0,0,0" Click="VideoDefaultFolder_Click"/>
                                         </Grid>
                                         <TextBlock Text="{DynamicResource Str_CS_FileName}" Style="{StaticResource VsLabel}"/>
-                                        <TextBox x:Name="VideoFileNameBox" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_FileName}" Margin="0,2,0,2" TextChanged="VideoFileNameBox_TextChanged"/>
+                                        <TextBox x:Name="VideoFileNameBox" FlowDirection="LeftToRight" FontSize="12" AutomationProperties.Name="{DynamicResource Str_CS_FileName}" Margin="0,2,0,2" TextChanged="VideoFileNameBox_TextChanged"/>
                                         <TextBlock x:Name="VideoFileNameExampleText" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,8"/>
                                     </StackPanel>
                                 </WrapPanel>

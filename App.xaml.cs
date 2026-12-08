@@ -83,6 +83,8 @@ public partial class App : Application
         KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
         AppTheme.Configure();
         base.OnStartup(e);
+        // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
+        Services.LayoutDirection.Install();
 
         // The motif cache builder: a windowless child the editor starts at idle priority (Controls/ThemeMotif.cs).
         if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)

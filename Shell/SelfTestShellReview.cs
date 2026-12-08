@@ -21,8 +21,8 @@ namespace KillerShot.Shell;
 internal static class SelfTestShellReview
 {
     private static readonly string[] LocaleFiles =
-        ["bn", "cs-CZ", "de-DE", "en-US", "es", "fr-FR", "hu-HU", "it-IT", "ja-JP", "kk-KZ", "ko-KR", "nb-NO", "pl-PL",
-         "pt-BR", "ru-RU", "sl-SI", "sv-SE", "tr-TR", "uk-UA", "vi-VN", "zh-CN", "zh-TW"];
+        ["ar", "bn", "cs-CZ", "de-DE", "en-US", "es", "fa-IR", "fr-FR", "he-IL", "hu-HU", "it-IT", "ja-JP", "kk-KZ", "ko-KR",
+         "nb-NO", "pl-PL", "pt-BR", "ru-RU", "sl-SI", "sv-SE", "tr-TR", "uk-UA", "ur-PK", "vi-VN", "zh-CN", "zh-TW"];
 
     public static bool TryRun(string[] args)
     {
@@ -66,7 +66,7 @@ internal static class SelfTestShellReview
             await Check("SH-012 tray Open folder reports a failure", () => CheckTrayOpenFolder(dir));
             await Check("SR-001 a cancelled exit does not suppress the next recording's question", () => CheckExitReset(dir));
             await Check("UI-001 every accent has a distinct name in every language", () => Sync(CheckAccentNames));
-            await Check("UI-003/008 new strings exist in all 22 languages and the FPS names differ", () => Sync(CheckNewStrings));
+            await Check("UI-003/008 new strings exist in all 26 languages and the FPS names differ", () => Sync(CheckNewStrings));
             await Check("UI-006/007 AboutCloseFontSize and TabPlacementTransform resolve in Dark and 98SE", () => Sync(() => CheckThemeKeys(dir)));
             await Check("UP-001 the update check returns the release tag as published", () => Sync(CheckReleaseTag));
             await Check("UP-005 a failed re-read of the translation file keeps the last good one", () => Sync(() => CheckExternalLocale(dir)));

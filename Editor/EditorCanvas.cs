@@ -38,6 +38,8 @@ public sealed partial class EditorCanvas : Canvas
 
     public EditorCanvas()
     {
+        // The capture and its marks keep their real orientation when the interface reads right to left.
+        FlowDirection = FlowDirection.LeftToRight;
         ClipToBounds = true;
         Focusable = true;
         Background = Brushes.Transparent;
