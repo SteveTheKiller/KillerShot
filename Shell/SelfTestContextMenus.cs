@@ -295,8 +295,16 @@ internal static class SelfTestContextMenus
                     "Above, the card's bottom must touch the pointer, not sit 30px over it.");
                 Check(Math.Abs(places[2].X + 300 * scale - halo.Right * scale - (pointer.X - 2 * scale)) < .01,
                     "To the left, the card's right edge must touch the pointer.");
+                // Right to left, the reading direction runs the other way, so the card opens below
+                // and to the left first, its right edge against the pointer, and right only when left will not fit.
+                var mirrored = PointerMenus.Candidates(pointer, new Size(300 * scale, 400 * scale), halo, scale, scale, rightToLeft: true);
+                Check(Math.Abs(mirrored[0].X - places[2].X) < .01 && Math.Abs(mirrored[0].Y - places[0].Y) < .01,
+                    "Right to left, the first choice must be below and to the left of the pointer.");
+                Check(Math.Abs(mirrored[2].X - places[0].X) < .01 && Math.Abs(mirrored[2].Y - places[0].Y) < .01,
+                    "Right to left, below and to the right must follow both left-hand choices.");
             }
             report.Add("menu cards open against the pointer in every direction, at 100% and 150%: PASS");
+            report.Add("right to left, menu cards open below and to the left of the pointer first: PASS");
             // The tray icon's menu has no element to measure from: it must keep WPF's own pointer
             // placement, not land in the screen's top-left corner.
             Check(!PointerMenus.Takes(new ContextMenu()), "A menu with no target, like the tray menu, must not be taken over.");

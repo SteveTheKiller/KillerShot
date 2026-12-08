@@ -72,19 +72,27 @@ internal static class PointerMenus
         Vector pointer = at - target.PointToScreen(new Point());
         // The card's transparent shadow halo, read from the template so a theme change follows it.
         Thickness halo = menu.Template?.FindName("MenuRoot", menu) is FrameworkElement root ? root.Margin : new Thickness(22, 18, 22, 26);
-        return Candidates(pointer, popupSize, halo, device.TransformToDevice.M11, device.TransformToDevice.M22)
+        // A right-to-left menu mirrors its template, so its halo's left margin shows on the right.
+        // The pointer and the offsets are plain screen pixels from the target's visual corner here,
+        // so no FlyoutPlacement.ScreenX: a right-to-left window only changes which side comes first.
+        bool rightToLeft = menu.FlowDirection == FlowDirection.RightToLeft;
+        if (rightToLeft) halo = new Thickness(halo.Right, halo.Top, halo.Left, halo.Bottom);
+        return Candidates(pointer, popupSize, halo, device.TransformToDevice.M11, device.TransformToDevice.M22, rightToLeft)
             .Select(point => new CustomPopupPlacement(point, PopupPrimaryAxis.None)).ToArray();
     }
 
     /// <summary>Where the popup can go, best first, in device pixels from the target's corner: its
     /// visible card's corner two pixels from the pointer, below right, above right, below left,
-    /// above left. WPF takes the first that fits the screen, and otherwise the one that shows most.</summary>
-    internal static Point[] Candidates(Vector pointer, Size popupSize, Thickness halo, double scaleX, double scaleY)
+    /// above left. Right to left, the two left-hand places come first, as Windows opens its own
+    /// menus there. WPF takes the first that fits the screen, and otherwise the one that shows most.</summary>
+    internal static Point[] Candidates(Vector pointer, Size popupSize, Thickness halo, double scaleX, double scaleY, bool rightToLeft = false)
     {
         const double gap = 2;
         double rightX = pointer.X - (halo.Left - gap) * scaleX, leftX = pointer.X - popupSize.Width + (halo.Right - gap) * scaleX;
         double downY = pointer.Y - (halo.Top - gap) * scaleY, upY = pointer.Y - popupSize.Height + (halo.Bottom - gap) * scaleY;
-        return [new(rightX, downY), new(rightX, upY), new(leftX, downY), new(leftX, upY)];
+        return rightToLeft
+            ? [new(leftX, downY), new(leftX, upY), new(rightX, downY), new(rightX, upY)]
+            : [new(rightX, downY), new(rightX, upY), new(leftX, downY), new(leftX, upY)];
     }
 
     [StructLayout(LayoutKind.Sequential)]
