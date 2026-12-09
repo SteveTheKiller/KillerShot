@@ -7,6 +7,9 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 ### Fixed
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 
+### Changed
+- The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
+
 ### Added
 - Hindi and Indonesian, bringing KillerShot to 28 languages.
 - Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, dialogs and tooltips read right to left, while captures, the editor canvas, the selection overlay, the print preview and the carousel keep their real orientation, and folder paths and file name patterns stay left to right.

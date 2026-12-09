@@ -47,7 +47,14 @@ Check 'The video file name pattern stays left to right' (Pinned 'Shell\MainWindo
 Check 'The footer copyright stays left to right' (Pinned 'Shell\MainWindow.xaml' 'FooterCopyright')
 
 # Each language name in the menu reads in its own direction.
-Check 'Language names read in their own direction' ((Read 'Controls\LanguageMenu.cs').Contains('nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));'))
+# The family rule (2026-12-08): a pick leaves the menu open, and a pick across reading directions reopens
+# it turned, beside the rail's new side.
+$languageMenu = (Read 'Controls\LanguageMenu.cs').Replace("`r`n", "`n")
+$pick = $languageMenu.Substring($languageMenu.IndexOf('private void LocaleItem_Checked'))
+$pick = $pick.Substring(0, $pick.IndexOf("`n        }"))
+Check 'Picking a language leaves the menu open' (-not $pick.Contains("_localeChanged();`n            _menu.IsOpen = false;"))
+Check 'A pick across reading directions reopens the menu turned' ($pick.Contains('LayoutDirection.Current != before') -and $pick.Contains('FlyoutPlacement.Attach(_menu, null);'))
+Check 'Language names read in their own direction'((Read 'Controls\LanguageMenu.cs').Contains('nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));'))
 
 # Twenty-eight languages: English and the twenty-seven translations, four of them right to left.
 $strings = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Strings') -Filter *.xaml)
