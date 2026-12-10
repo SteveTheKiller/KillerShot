@@ -46,6 +46,16 @@ Check 'The video file name pattern stays left to right' (Pinned 'Shell\MainWindo
 # The English copyright line keeps its own reading order, so its sign stays in front.
 Check 'The footer copyright stays left to right' (Pinned 'Shell\MainWindow.xaml' 'FooterCopyright')
 
+# The resize grip mirrors into the bottom-left corner; Chrome.cs finds both grips by name to give them
+# the diagonal cursor that matches, so the 98SE line grip needs its name as much as the dots do.
+function Named([string]$File, [string]$Name) {
+    $doc = [System.Xml.Linq.XDocument]::Load((Join-Path $Root $File))
+    $null -ne ($doc.Descendants() | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $Name } | Select-Object -First 1)
+}
+foreach ($grip in 'ResizeGripDots', 'ResizeGripLines') {
+    Check "The $grip resize grip is named for its mirrored cursor" (Named 'Shell\MainWindow.xaml' $grip)
+}
+
 # Each language name in the menu reads in its own direction.
 # The family rule (2026-12-08): a pick leaves the menu open, and a pick across reading directions reopens
 # it turned, beside the rail's new side.
