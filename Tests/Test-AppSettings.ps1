@@ -98,7 +98,7 @@ foreach ($name in 'StartWithWindowsBox', 'CloseToTrayBox', 'RenderModeBox', 'Clo
 
 # Every language has the three new strings.
 $strings = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Strings') -Filter *.xaml)
-if ($strings.Count -ne 22) { $failures.Add("expected 22 Strings files, found $($strings.Count)") }
+if ($strings.Count -ne 28) { $failures.Add("expected 28 Strings files, found $($strings.Count)") }
 foreach ($file in $strings) {
     $text = [IO.File]::ReadAllText($file.FullName)
     foreach ($key in 'Str_Settings_Title', 'Str_Settings_Startup', 'Str_Settings_Behavior') {
