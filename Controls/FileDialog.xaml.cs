@@ -700,6 +700,23 @@ namespace KillerShot.Controls
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
+
+            // OneDrive goes right below Pictures (or after the pins when Pictures is not listed);
+            // the folder name is its label. One the user pinned stays where they put it.
+            string pictures = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+            int at = found.FindIndex(f => OneDriveFolders.SameFolder(f.Path, pictures)) + 1;
+            if (at == 0) at = found.FindLastIndex(f => f.Pinned) + 1;
+            foreach (var folder in OneDriveFolders.Find())
+            {
+                if (pinnedPaths.Any(p => OneDriveFolders.SameFolder(p, folder))) continue;
+                int listed = found.FindIndex(f => OneDriveFolders.SameFolder(f.Path, folder));
+                if (listed >= 0)
+                {
+                    found.RemoveAt(listed);
+                    if (listed < at) at--;
+                }
+                found.Insert(at++, (null, folder, false, true));
+            }
             return found;
         }
 
@@ -1988,8 +2005,11 @@ namespace KillerShot.Controls
         /// whole shadow halo outside the card.</summary>
         private const double ResizeGrabInside = 4;
 
-        /// <summary>Which edge the pointer is in, or 0 for none.</summary>
-        private int HitTestEdge(Point p)
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes: the
+        /// position is measured in this window's layout, which a right-to-left language mirrors.</summary>
+        private int HitTestEdge(Point p) => Services.LayoutDirection.MirrorHit(LayoutEdge(p), FlowDirection);
+
+        private int LayoutEdge(Point p)
         {
             // An 8 band from the window's edge sat wholly in the 10 halo, so a drag had to start
             // out in the shadow, past the card's visible edge.

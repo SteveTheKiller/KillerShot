@@ -15,7 +15,7 @@ namespace KillerShot.Controls
     /// </summary>
     /// <remarks>
     /// The move is the system's own (DragMove, the same SC_MOVE loop a title-bar drag starts), so
-    /// snapping and multi-monitor behaviour are Windows'. A maximized window restores first and
+    /// snapping and multi-monitor behavior are Windows'. A maximized window restores first and
     /// keeps the cursor at the same relative spot across its width, as Windows' title-bar drag
     /// does. Letting go of Alt after a drag would normally open the window menu (SC_KEYMENU) or
     /// put WPF into access-key mode; both are swallowed for that one release. A window that must

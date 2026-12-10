@@ -7,13 +7,17 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 ### Fixed
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 - Right-click menus open 5px from the pointer, as in the rest of the family, instead of 2px.
+- The file dialog no longer reports a folder as timed out when its listing finished in time.
+- A picture the file dialog can't open no longer stays locked, so it can be renamed or deleted right away.
+- In the 98SE theme, menu names sit level with their check rings.
 
 ### Changed
 - The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
 
 ### Added
 - Hindi and Indonesian, bringing KillerShot to 28 languages.
-- Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, dialogs and tooltips read right to left, while captures, the editor canvas, the selection overlay, the print preview and the carousel keep their real orientation, and folder paths and file name patterns stay left to right.
+- Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, dialogs and tooltips read right to left, while captures, the editor canvas, the selection overlay, the print preview and the carousel keep their real orientation, and folder paths and file name patterns stay left to right. The resize grip moves to the bottom-left corner, and the tray menu opens to the left of the pointer.
+- The file dialog lists OneDrive below Pictures, with Explorer's icon, while Explorer shows the account.
 
 ## [1.3.0] - 2026-12-01
 
