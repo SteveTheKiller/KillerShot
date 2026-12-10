@@ -289,12 +289,13 @@ internal static class SelfTestContextMenus
             {
                 var pointer = new Vector(500, 600);
                 var places = PointerMenus.Candidates(pointer, new Size(300 * scale, 400 * scale), halo, scale, scale);
-                Check(Math.Abs(places[0].X + halo.Left * scale - (pointer.X + 2 * scale)) < .01
-                    && Math.Abs(places[0].Y + halo.Top * scale - (pointer.Y + 2 * scale)) < .01, "Below right, the card's corner must touch the pointer.");
-                Check(Math.Abs(places[1].Y + 400 * scale - halo.Bottom * scale - (pointer.Y - 2 * scale)) < .01,
-                    "Above, the card's bottom must touch the pointer, not sit 30px over it.");
-                Check(Math.Abs(places[2].X + 300 * scale - halo.Right * scale - (pointer.X - 2 * scale)) < .01,
-                    "To the left, the card's right edge must touch the pointer.");
+                // The family gap: every Killer app's right-click card keeps its corner 5px from the pointer.
+                Check(Math.Abs(places[0].X + halo.Left * scale - (pointer.X + 5 * scale)) < .01
+                    && Math.Abs(places[0].Y + halo.Top * scale - (pointer.Y + 5 * scale)) < .01, "Below right, the card's corner must sit 5px from the pointer.");
+                Check(Math.Abs(places[1].Y + 400 * scale - halo.Bottom * scale - (pointer.Y - 5 * scale)) < .01,
+                    "Above, the card's bottom must sit 5px over the pointer, not 30px.");
+                Check(Math.Abs(places[2].X + 300 * scale - halo.Right * scale - (pointer.X - 5 * scale)) < .01,
+                    "To the left, the card's right edge must sit 5px from the pointer.");
                 // Right to left, the reading direction runs the other way, so the card opens below
                 // and to the left first, its right edge against the pointer, and right only when left will not fit.
                 var mirrored = PointerMenus.Candidates(pointer, new Size(300 * scale, 400 * scale), halo, scale, scale, rightToLeft: true);
