@@ -300,16 +300,35 @@
                            RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,12,0"
                            MaxWidth="240" TextTrimming="CharacterEllipsis" Cursor="Hand"
                            MouseLeftButtonUp="TitleLibraryLabel_Click"/>
+                <!-- Sized and spaced like KillerShell's search button, the one other button it keeps beside the window buttons. -->
                 <Button x:Name="LibrarySettingsButton" Click="LibrarySettingsButton_Click"
-                        Style="{StaticResource ChromeButton}" FontSize="16" Content="&#xE8F1;"
-                        Foreground="{DynamicResource CaptionGlyphBrush}" ToolTip="{DynamicResource Str_Btn_Library}"/>
-                <Button x:Name="MinimizeBtn" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}"
-                        Content="&#xE921;" ToolTip="{DynamicResource Str_Sys_Minimize}"/>
-                <Button x:Name="MaximizeBtn" Click="MaximizeBtn_Click" Style="{StaticResource ChromeButton}"
-                        Content="&#xE922;" ToolTip="{DynamicResource Str_Sys_Maximize}"/>
-                <Button x:Name="CloseBtn" Click="CloseBtn_Click" Style="{StaticResource ChromeCloseButton}"
-                        Height="{DynamicResource CaptionCloseHeight}" VerticalAlignment="{DynamicResource CaptionCloseAlignment}"
-                        Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>
+                        Style="{StaticResource ChromeButton}" Content="&#xE8F1;"
+                        FontSize="{DynamicResource CaptionSearchGlyphSize}" Margin="{DynamicResource CaptionSearchMargin}"
+                        ToolTip="{DynamicResource Str_Btn_Library}"/>
+                <!-- KillerShell's window buttons, copied as they are. 98SE swaps the font glyphs for Win98's
+                     drawn ones: the minimize bar sits at the foot, the maximize box has its thick title bar
+                     (Chrome.Extras.cs UpdateCaptionGlyphs). -->
+                <Button x:Name="MinimizeBtn" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}" ToolTip="{DynamicResource Str_Sys_Minimize}">
+                    <Grid Height="{DynamicResource CaptionButtonHeight}">
+                        <TextBlock x:Name="MinimizeGlyph" Text="&#xE921;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Rectangle x:Name="ClassicMinimizeGlyph" Width="6" Height="2" Fill="{DynamicResource CaptionGlyphBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3" SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                    </Grid>
+                </Button>
+                <Button x:Name="MaximizeBtn" Click="MaximizeBtn_Click" Style="{StaticResource ChromeButton}" ToolTip="{DynamicResource Str_Sys_Maximize}">
+                    <Grid>
+                        <TextBlock x:Name="MaximizeGlyph" Text="&#xE922;"/>
+                        <Grid x:Name="ClassicMaximizeGlyph" Width="9" Height="9" Margin="0,0,0,1" SnapsToDevicePixels="True" Visibility="Collapsed">
+                            <Rectangle Stroke="{DynamicResource CaptionGlyphBrush}" StrokeThickness="1" Fill="Transparent"/>
+                            <Rectangle Height="2" Fill="{DynamicResource CaptionGlyphBrush}" VerticalAlignment="Top"/>
+                        </Grid>
+                        <Grid x:Name="ClassicRestoreGlyph" Width="10" Height="9" SnapsToDevicePixels="True" Visibility="Collapsed">
+                            <Border Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{DynamicResource CaptionButtonBrush}" BorderBrush="{DynamicResource CaptionGlyphBrush}" BorderThickness="1,2,1,1"/>
+                            <Border Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="{DynamicResource CaptionButtonBrush}" BorderBrush="{DynamicResource CaptionGlyphBrush}" BorderThickness="1,2,1,1"/>
+                        </Grid>
+                    </Grid>
+                </Button>
+                <Button x:Name="CloseBtn"    Click="CloseBtn_Click"    Style="{StaticResource ChromeCloseButton}" Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>
             </StackPanel>
 
         </Grid>
@@ -1565,10 +1584,9 @@
         <Border
                 BorderBrush="{DynamicResource FrameOuterDarkBrush}"
                 BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-        <Border
-                Margin="{DynamicResource WindowFrameMargin}"
-                BorderBrush="{DynamicResource WindowFrameBrush}"
-                BorderThickness="{DynamicResource WindowFrameThickness}"/>
+        <!-- No 3px WindowFrameThickness face here. KillerShell has none: its title band, toolbars and
+             footer run right up to the inner bevel. Drawn on top, that face covered 3px of every edge
+             of the window and pushed the caption band down under the buttons. -->
         <Border
                 Margin="{DynamicResource FrameInnerMargin}"
                 BorderBrush="{DynamicResource FrameInnerLightBrush}"
