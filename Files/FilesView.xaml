@@ -123,6 +123,33 @@
         </DataTemplate>
     </UserControl.Resources>
     <local:PickerBorder x:Name="PaneFrame" Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}" Effect="{DynamicResource PaneShadowEffect}">
+        <!-- KillerShell's Win98 tab page (FilePane.xaml PaneBevel* and RetroTabInnerJoin, Tabs.cs). With the
+             folder tabs showing on 98SE the page is a RAISED box: white then #dfdfdf down the left, #808080 then
+             black down the right and along the foot, and a white row over a #dfdfdf row across the top that
+             breaks under the selected tab. FilesWorkspace.UpdateRetroPage sets the thicknesses and the breaks;
+             every one is 0 or collapsed elsewhere. -->
+        <Grid>
+            <Border x:Name="PaneBevelOuterDark" IsHitTestVisible="False" Panel.ZIndex="110"
+                    BorderBrush="{DynamicResource DocumentPaneBevelTopLeftBrush}"/>
+            <Border x:Name="PaneBevelOuterLight" IsHitTestVisible="False" Panel.ZIndex="110"
+                    BorderBrush="{DynamicResource DocumentPaneBevelBottomRightBrush}"/>
+            <Border x:Name="PaneBevelInnerDark" IsHitTestVisible="False" Panel.ZIndex="110" Margin="1"
+                    BorderBrush="{DynamicResource DocumentPaneBevelInnerTopLeftBrush}"/>
+            <Border x:Name="PaneBevelInnerLight" IsHitTestVisible="False" Panel.ZIndex="110" Margin="1"
+                    BorderBrush="{DynamicResource DocumentPaneBevelInnerBottomRightBrush}"/>
+            <Canvas x:Name="RetroTabInnerJoin" Height="1" VerticalAlignment="Top" Margin="-2,-2,-2,0"
+                    Panel.ZIndex="111" Visibility="Collapsed" IsHitTestVisible="False" SnapsToDevicePixels="True">
+                <Border x:Name="RetroTabInnerJoinLeft" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
+                <Border x:Name="RetroTabInnerJoinLeftInner" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
+                <Border x:Name="RetroTabInnerJoinRight" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
+            </Canvas>
+            <Canvas x:Name="RetroTabPageInner" Height="1" VerticalAlignment="Top" Margin="-2,-1,-2,0"
+                    Panel.ZIndex="111" Visibility="Collapsed" IsHitTestVisible="False" SnapsToDevicePixels="True">
+                <Border x:Name="RetroTabPageInnerLeft" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
+                <Border x:Name="RetroTabPageInnerTabLight" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
+                <Border x:Name="RetroTabPageInnerTabInner" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
+                <Border x:Name="RetroTabPageInnerRight" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
+            </Canvas>
         <DockPanel PreviewKeyDown="Files_KeyDown">
             <!-- Shown only while it has something to say: a file operation's progress and Cancel,
                  or a result or error line. The footer already carries the item counts. -->
@@ -495,5 +522,6 @@
                 </Canvas>
             </Grid>
         </DockPanel>
+        </Grid>
     </local:PickerBorder>
 </UserControl>

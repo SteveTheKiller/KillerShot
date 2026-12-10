@@ -483,6 +483,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
                     show && tab.IsActive && tab.IsLast ? 0 : radius.TopRight, radius.BottomRight, radius.BottomLeft);
             tab.Notify();
         }
+        UpdateRetroPage(show, retroTabs);
         // The page tucks 1px under the strip, and one stroke more off whole device rows, by app size and
         // Windows scaling together, or its border shows as a line under the active tab (KillerUI TabTuck,
         // Steve 2026-11-28). Checked again on Loaded, on DPI change and after an app size step.
@@ -492,6 +493,106 @@ public partial class FilesWorkspace : UserControl, IDisposable
         var margin = show && !TabsInTitle ? new Thickness(0, -tuck, 0, 0) : new Thickness(0);
         if (Pages.Margin != margin) Pages.Margin = margin;
         if (notify) TabLayoutChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// KillerShell's Win98 tab page (Tabs.cs and its UpdateRetroTabInnerJoin), copied as they are. With the
+    /// tabs showing on 98SE the page is a raised box whose edges sit in 2px of padding; on 98SE with one tab
+    /// it is a 1px frame with a white top and left inside it; every other theme keeps the page's own edge.
+    /// </summary>
+    private void UpdateRetroPage(bool show, bool retroTheme)
+    {
+        foreach (var tab in _tabs)
+        {
+            if (tab.View is not { } page) continue;
+            bool retroTabs = show && retroTheme && tab.IsActive;
+            var frame = page.PaneFrame;
+            page.RetroTabInnerJoin.Visibility = Visibility.Collapsed;
+            page.RetroTabPageInner.Visibility = Visibility.Collapsed;
+            if (retroTabs)
+            {
+                // KillerScan's page (Theme.cs RaisePageBevel): two pixels a side, white then #dfdfdf down the left,
+                // #808080 then black down the right and along the foot. The page's two top rows are the join
+                // lines, so the content starts under them, two rows below the page top.
+                frame.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                frame.BorderThickness = new Thickness(0);
+                frame.Padding = new Thickness(2, 2, 2, 2);
+                page.PaneBevelOuterDark.Margin = new Thickness(-2, 0, -2, -2);
+                page.PaneBevelOuterDark.BorderThickness = new Thickness(1, 0, 0, 0);
+                page.PaneBevelOuterLight.Margin = new Thickness(-2, 0, -2, -2);
+                page.PaneBevelOuterLight.BorderThickness = new Thickness(0, 0, 1, 1);
+                page.PaneBevelInnerDark.Margin = new Thickness(-1, 1, -1, -1);
+                page.PaneBevelInnerDark.BorderThickness = new Thickness(1, 0, 0, 0);
+                page.PaneBevelInnerLight.Margin = new Thickness(-1, 1, -1, -1);
+                page.PaneBevelInnerLight.BorderThickness = new Thickness(0, 0, 1, 1);
+                Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => UpdateRetroTabInnerJoin(tab));
+            }
+            else if (retroTheme)
+            {
+                frame.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                frame.BorderThickness = new Thickness(1);
+                frame.Padding = new Thickness(0);
+                page.PaneBevelOuterLight.Margin = new Thickness(0);
+                page.PaneBevelInnerLight.Margin = new Thickness(1);
+                page.PaneBevelOuterDark.Margin = new Thickness(1);
+                page.PaneBevelOuterDark.BorderThickness = new Thickness(1, 1, 0, 0);
+                page.PaneBevelOuterLight.BorderThickness = new Thickness(0);
+                page.PaneBevelInnerDark.BorderThickness = new Thickness(0);
+                page.PaneBevelInnerLight.BorderThickness = new Thickness(0);
+            }
+            else
+            {
+                frame.SetResourceReference(Border.BorderBrushProperty, "PaneEdgeBrush");
+                frame.SetResourceReference(Border.BorderThicknessProperty, "PaneEdgeSideThickness");
+                frame.Padding = new Thickness(0);
+                foreach (var bevel in new[] { page.PaneBevelOuterDark, page.PaneBevelOuterLight, page.PaneBevelInnerDark, page.PaneBevelInnerLight })
+                    bevel.BorderThickness = new Thickness(0);
+            }
+        }
+    }
+
+    /// <summary>The page's white top row and the #dfdfdf row under it, broken where the selected tab stands
+    /// (KillerShell Tabs.cs UpdateRetroTabInnerJoin, top strip).</summary>
+    private void UpdateRetroTabInnerJoin(FilesTab tab)
+    {
+        if (tab.View is not { } page || !tab.IsActive || !TabsShown ||
+            Services.ThemeManager.Current != Services.Theme.SE98) return;
+        page.RetroTabInnerJoin.Visibility = Visibility.Visible;
+        page.UpdateLayout();
+        TabStrip.UpdateLayout();
+        if (TabStrip.ItemContainerGenerator.ContainerFromItem(tab) is not FrameworkElement activeTab ||
+            activeTab.ActualWidth <= 0 || page.RetroTabInnerJoin.ActualWidth <= 0) return;
+        // Measure the tab's own face, not its container: the selected tab overhangs its cell on 98SE.
+        if (VisualTreeHelper.GetChildrenCount(activeTab) > 0 &&
+            VisualTreeHelper.GetChild(activeTab, 0) is FrameworkElement tabRoot && tabRoot.ActualWidth > 0)
+            activeTab = tabRoot;
+
+        Point activeOrigin = activeTab.TranslatePoint(new Point(0, 0), page.RetroTabInnerJoin);
+        double joinWidth = page.RetroTabInnerJoin.ActualWidth;
+        double activeLeft = Math.Max(0, Math.Min(joinWidth, Math.Round(activeOrigin.X)));
+        double activeRight = Math.Max(activeLeft, Math.Min(joinWidth, Math.Round(activeOrigin.X + activeTab.ActualWidth)));
+        // The rows end on the page's own right edge: the white row one short of its black column.
+        if (joinWidth > 1) joinWidth -= 1;
+        double outer = Math.Min(joinWidth, activeRight);
+        double tabLeft = Math.Round(activeOrigin.X);
+        page.RetroTabInnerJoinLeft.Width = Math.Max(0, Math.Min(joinWidth, tabLeft + 1));
+        Canvas.SetLeft(page.RetroTabInnerJoinLeft, 0);
+        page.RetroTabInnerJoinLeftInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < joinWidth ? 1 : 0;
+        Canvas.SetLeft(page.RetroTabInnerJoinLeftInner, tabLeft + 1);
+        page.RetroTabInnerJoinRight.Width = Math.Max(0, joinWidth - outer);
+        Canvas.SetLeft(page.RetroTabInnerJoinRight, outer);
+
+        double innerWidth = Math.Max(0, joinWidth - 1);
+        page.RetroTabPageInner.Visibility = Visibility.Visible;
+        page.RetroTabPageInnerLeft.Width = Math.Max(0, Math.Min(innerWidth, tabLeft));
+        Canvas.SetLeft(page.RetroTabPageInnerLeft, 0);
+        page.RetroTabPageInnerTabLight.Width = tabLeft >= 0 && tabLeft < innerWidth ? 1 : 0;
+        Canvas.SetLeft(page.RetroTabPageInnerTabLight, tabLeft);
+        page.RetroTabPageInnerTabInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < innerWidth ? 1 : 0;
+        Canvas.SetLeft(page.RetroTabPageInnerTabInner, tabLeft + 1);
+        double innerRight = Math.Min(innerWidth, activeRight - 1);
+        page.RetroTabPageInnerRight.Width = Math.Max(0, innerWidth - innerRight);
+        Canvas.SetLeft(page.RetroTabPageInnerRight, innerRight);
     }
 
     /// <summary>Tucks the page again for a new app size. MainWindow calls it once that size is laid out.</summary>
