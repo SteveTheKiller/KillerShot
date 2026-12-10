@@ -6,6 +6,7 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 
 ### Fixed
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
+- Right-click menus open 5px from the pointer, as in the rest of the family, instead of 2px.
 
 ### Changed
 - The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
