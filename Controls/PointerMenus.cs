@@ -82,12 +82,13 @@ internal static class PointerMenus
     }
 
     /// <summary>Where the popup can go, best first, in device pixels from the target's corner: its
-    /// visible card's corner two pixels from the pointer, below right, above right, below left,
-    /// above left. Right to left, the two left-hand places come first, as Windows opens its own
-    /// menus there. WPF takes the first that fits the screen, and otherwise the one that shows most.</summary>
+    /// visible card's corner the family 5px gap from the pointer, the same gap every Killer app's
+    /// right-click card keeps: below right, above right, below left, above left. Right to left, the
+    /// two left-hand places come first, as Windows opens its own menus there. WPF takes the first
+    /// that fits the screen, and otherwise the one that shows most.</summary>
     internal static Point[] Candidates(Vector pointer, Size popupSize, Thickness halo, double scaleX, double scaleY, bool rightToLeft = false)
     {
-        const double gap = 2;
+        const double gap = 5;
         double rightX = pointer.X - (halo.Left - gap) * scaleX, leftX = pointer.X - popupSize.Width + (halo.Right - gap) * scaleX;
         double downY = pointer.Y - (halo.Top - gap) * scaleY, upY = pointer.Y - popupSize.Height + (halo.Bottom - gap) * scaleY;
         return rightToLeft
