@@ -12,6 +12,7 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 - In the 98SE theme, menu names sit level with their check rings.
 
 ### Changed
+- The tray card opens with KillerShot's icon and wordmark, like the rest of the family, instead of a plain title.
 - The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
 
 ### Added

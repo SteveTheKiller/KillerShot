@@ -306,7 +306,17 @@ internal sealed class TrayHost : IDisposable
         var menu = ShotCards.Menu();
         _lastMenu = menu;
         KillerFamily.Shell.CloseToTray.AnchorToPointer(menu);
-        menu.Items.Add(ShotCards.Header(menu, "KillerShot"));
+        // The family tray brand, as on KillerNotes' tray card: the app's icon and wordmark centered over the tiles.
+        var titleIcon = System.Windows.Media.Imaging.BitmapDecoder.Create(
+            new Uri("pack://application:,,,/Resources/kst-icon.ico"),
+            System.Windows.Media.Imaging.BitmapCreateOptions.None,
+            System.Windows.Media.Imaging.BitmapCacheOption.OnLoad).Frames[0];
+        var brand = KillerFamily.Shell.CloseToTray.Brand(new Controls.AppIcon { Source = titleIcon }, "Killer", "Shot");
+        if (brand is FrameworkElement brandElement) brandElement.HorizontalAlignment = HorizontalAlignment.Center;
+        var brandRow = CardBuilder.Slot(brand, new Thickness(4, 0, 4, 8));
+        brandRow.HorizontalContentAlignment = HorizontalAlignment.Center;
+        System.Windows.Automation.AutomationProperties.SetName(brandRow, "KillerShot");
+        menu.Items.Add(brandRow);
         static string? Keys(string text) => text.Length == 0 ? null : text;
         CardTile Tile(string id, string glyph, string caption, string gesture, Action click, bool enabled = true)
             => new(glyph, caption, Keys(gesture), click, false, enabled) { Id = id };
