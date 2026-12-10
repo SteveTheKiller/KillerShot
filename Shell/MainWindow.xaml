@@ -638,8 +638,9 @@
                     </Border.Background>
                 </Border>
 
+                <!-- Fills its * column, as KillerShell's status cell does, so the footer runs all the way across. -->
                 <Grid x:Name="FooterStatusCell" Grid.Column="0" Margin="{DynamicResource FooterCellMargin}"
-                      HorizontalAlignment="Left" ClipToBounds="True">
+                      ClipToBounds="True">
                     <DockPanel LastChildFill="True">
                     <!-- Hidden: the toolbar carries the same collection dropdown. It stays as the menu's
                          anchor name for code that falls back past it when it is not visible. -->
