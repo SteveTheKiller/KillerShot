@@ -4,7 +4,7 @@ namespace KillerTools.Qr;
 internal static class Binarizer
 {
     /// <summary>Uses nearby blocks to separate ink from paper under uneven lighting.</summary>
-    public static BitImage Local(byte[] luma, int width, int height, CancellationToken cancellationToken = default)
+    public static BitImage Local(byte[] luma, int width, int height, QrBudget budget)
     {
         const int block = 8;
         int columns = (width + block - 1) / block, rows = (height + block - 1) / block;
@@ -13,7 +13,7 @@ internal static class Binarizer
         for (int row = 0; row < rows; row++)
             for (int col = 0; col < columns; col++)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                budget.Check();
                 byte lo = 255, hi = 0;
                 for (int y = row * block; y < Math.Min(height, (row + 1) * block); y++)
                     for (int x = col * block; x < Math.Min(width, (col + 1) * block); x++)
@@ -27,7 +27,7 @@ internal static class Binarizer
         for (int row = 0; row < rows; row++)
             for (int col = 0; col < columns; col++)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                budget.Check();
                 int lo = 255, hi = 0;
                 for (int r = Math.Max(0, row - 2); r <= Math.Min(rows - 1, row + 2); r++)
                     for (int c = Math.Max(0, col - 2); c <= Math.Min(columns - 1, col + 2); c++)
@@ -43,12 +43,12 @@ internal static class Binarizer
     }
 
     /// <summary>One threshold for the whole image, chosen by Otsu's method.</summary>
-    public static BitImage Global(byte[] luma, int width, int height, CancellationToken cancellationToken = default)
+    public static BitImage Global(byte[] luma, int width, int height, QrBudget budget)
     {
         var histogram = new int[256];
         for (int i = 0; i < luma.Length; i++)
         {
-            if ((i & 4095) == 0) cancellationToken.ThrowIfCancellationRequested();
+            if ((i & 4095) == 0) budget.Check();
             histogram[luma[i]]++;
         }
         long total = luma.Length, sumAll = 0;
@@ -70,7 +70,7 @@ internal static class Binarizer
         var bits = new BitImage(width, height);
         for (int i = 0; i < luma.Length; i++)
         {
-            if ((i & 4095) == 0) cancellationToken.ThrowIfCancellationRequested();
+            if ((i & 4095) == 0) budget.Check();
             bits.Dark[i] = luma[i] <= threshold;
         }
         return bits;

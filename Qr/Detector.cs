@@ -77,7 +77,7 @@ internal static class Detector
     }
 
     /// <summary>Finds the bottom-right alignment square near its estimated position.</summary>
-    public static IEnumerable<QrPoint> Alignments(BitImage image, Finder tl, Finder tr, Finder bl, int dimension, CancellationToken cancellationToken = default)
+    public static IEnumerable<QrPoint> Alignments(BitImage image, Finder tl, Finder tr, Finder bl, int dimension, QrBudget budget)
     {
         if (dimension == 21) yield break;
         double span = dimension - 7;
@@ -90,7 +90,7 @@ internal static class Detector
         for (double y = Math.Max(0, ey - radius); y < Math.Min(image.Height, ey + radius); y += 0.5)
             for (double x = Math.Max(0, ex - radius); x < Math.Min(image.Width, ex + radius); x += 0.5)
             {
-                cancellationToken.ThrowIfCancellationRequested();
+                budget.Check();
                 if (!image.At(x, y)) continue;
                 int score = 0;
                 for (int row = -2; row <= 2; row++)

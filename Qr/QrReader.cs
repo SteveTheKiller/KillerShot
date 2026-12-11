@@ -21,29 +21,28 @@ public static class QrReader
             throw new ArgumentException("The pixel buffer length must equal width times height.", nameof(gray));
         var results = new List<QrResult>();
         cancellationToken.ThrowIfCancellationRequested();
-        using var budget = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        budget.CancelAfter(TimeSpan.FromSeconds(2));
+        var budget = QrBudget.Start(cancellationToken, TimeSpan.FromSeconds(2));
         try
         {
-            var image = Binarizer.Global(gray, width, height, budget.Token);
-            ReadAll(image, results, budget.Token);
+            var image = Binarizer.Global(gray, width, height, budget);
+            ReadAll(image, results, budget);
             // Light-on-dark codes (dark themes, terminals) read on the inverted image.
-            ReadAll(image.Inverted(), results, budget.Token);
-            var local = Binarizer.Local(gray, width, height, budget.Token);
-            ReadAll(local, results, budget.Token);
-            ReadAll(local.Inverted(), results, budget.Token);
+            ReadAll(image.Inverted(), results, budget);
+            var local = Binarizer.Local(gray, width, height, budget);
+            ReadAll(local, results, budget);
+            ReadAll(local.Inverted(), results, budget);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { }
         return results;
     }
 
-    private static void ReadAll(BitImage image, List<QrResult> results, CancellationToken cancellationToken)
+    private static void ReadAll(BitImage image, List<QrResult> results, QrBudget budget)
     {
-        var finders = FinderLocator.Find(image, cancellationToken);
+        var finders = FinderLocator.Find(image, budget);
         var used = new HashSet<Finder>();
         foreach (var (a, b, c) in Triples(finders))
         {
-            cancellationToken.ThrowIfCancellationRequested();
+            budget.Check();
             if (used.Contains(a) || used.Contains(b) || used.Contains(c)) continue;
             if (results.Any(r => Inside(r.Corners, a) || Inside(r.Corners, b) || Inside(r.Corners, c))) continue;
             var (tl, tr, bl) = Detector.Order(a, b, c);
@@ -57,7 +56,7 @@ public static class QrReader
                 if (size < 21 || size > 177) continue;
                 result = Decode(image, Detector.Place(tl, tr, bl, size));
                 if (result is not null) break;
-                foreach (var alignment in Detector.Alignments(image, tl, tr, bl, size, cancellationToken))
+                foreach (var alignment in Detector.Alignments(image, tl, tr, bl, size, budget))
                 {
                     result = Decode(image, Detector.Place(tl, tr, bl, size, alignment));
                     result ??= Decode(image, Detector.Place(tl, tr, bl, size, alignment, bilinear: true));
