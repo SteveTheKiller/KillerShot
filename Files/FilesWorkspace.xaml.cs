@@ -507,6 +507,13 @@ public partial class FilesWorkspace : UserControl, IDisposable
             if (tab.View is not { } page) continue;
             bool retroTabs = show && retroTheme && tab.IsActive;
             var frame = page.PaneFrame;
+            // A tabbed 98SE page holds the listing straight inside its own raised edge, so the listing's
+            // sunken well stands down while the strip shows (KillerShell Tabs.cs). Without a strip it comes back.
+            foreach (string key in new[] { "PaneBevelLightThickness", "PaneBevelDarkThickness", "PaneBevel2LightThickness", "PaneBevel2DarkThickness" })
+            {
+                if (retroTabs) page.Resources[key] = new Thickness(0);
+                else page.Resources.Remove(key);
+            }
             if (!retroTabs)
             {
                 page.RetroTabInnerJoin.Visibility = Visibility.Collapsed;
