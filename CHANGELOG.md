@@ -5,6 +5,9 @@
 ### Fixed
 - The library's carousel cards sit on the theme's menu color, so a picture's card and its details no longer blend into the pane behind them in 98SE and other themes.
 
+### Changed
+- Pointing at a Files tab that isn't open draws a faded gray line where the open tab's accent line goes.
+
 ## [1.3.1] - 2026-12-10
 
 KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left interface, and Hindi and Indonesian.
