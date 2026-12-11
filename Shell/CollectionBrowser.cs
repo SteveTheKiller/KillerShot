@@ -157,6 +157,9 @@ internal sealed class CollectionBrowser : ListBox
         ScrollViewer.SetHorizontalScrollBarVisibility(this, ScrollBarVisibility.Disabled);
         VirtualizingPanel.SetIsVirtualizing(this, true);
         VirtualizingPanel.SetVirtualizationMode(this, VirtualizationMode.Recycling);
+        // Pixel scrolling, as in the capture grid and KillerShell's folder tree. Item scrolling counts
+        // whole cards, so the bar ran on past the last card into empty sidebar.
+        VirtualizingPanel.SetScrollUnit(this, ScrollUnit.Pixel);
         AutomationProperties.SetName(this, LocaleManager.Loc("Str_Strip_Collection"));
         ItemTemplate = (DataTemplate)System.Windows.Markup.XamlReader.Parse("""
             <DataTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
