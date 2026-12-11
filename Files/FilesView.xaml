@@ -122,7 +122,13 @@
             </Border>
         </DataTemplate>
     </UserControl.Resources>
-    <local:PickerBorder x:Name="PaneFrame" Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}" Effect="{DynamicResource PaneShadowEffect}">
+    <Grid>
+    <!-- The page's shadow sits on its own childless sibling, as the family DialogCard does, never on the
+         page itself: a DropShadowEffect draws the page into its own bitmap, and at app sizes off whole
+         device rows that bitmap lands between rows and blurs the page's edge line under the tabs. -->
+    <Border Background="{DynamicResource MenuBackgroundBrush}" IsHitTestVisible="False"
+            CornerRadius="{Binding CornerRadius, ElementName=PaneFrame}" Effect="{DynamicResource PaneShadowEffect}"/>
+    <local:PickerBorder x:Name="PaneFrame" Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
         <!-- KillerShell's Win98 tab page (FilePane.xaml PaneBevel* and RetroTabInnerJoin, Tabs.cs). With the
              folder tabs showing on 98SE the page is a RAISED box: white then #dfdfdf down the left, #808080 then
              black down the right and along the foot, and a white row over a #dfdfdf row across the top that
@@ -523,4 +529,5 @@
         </DockPanel>
         </Grid>
     </local:PickerBorder>
+    </Grid>
 </UserControl>
