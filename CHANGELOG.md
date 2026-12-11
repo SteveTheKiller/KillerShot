@@ -10,6 +10,7 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 - Right-click menus open 5px from the pointer, as in the rest of the family, instead of 2px.
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 - A window snapped to half or a quarter of the screen has square corners and a 1px edge, so it stands out from the window beside it.
+- The library's carousels keep each picture's rendered card between frames instead of redrawing every card on every frame, so an idle library window no longer keeps a processor core busy, and Print Screen and scrolling no longer wait behind it.
 - The collections sidebar scrolls smoothly and stops at its last collection, instead of jumping a card at a time and running on into empty space.
 - In the 98SE theme, the title bar meets the window frame with its buttons centered in it and drawn the Windows 98 way, menu names sit level with their check rings, the Files tabs stand on a raised Windows 98 tab page, the Files toolbar has its raised bottom edge, the status bar runs all the way across, and the capture bar's mode dropdown and buttons are tall enough to show their whole text.
 

@@ -457,8 +457,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
             }
             cardDrawing = drawing;
         }
-        faceBrush = new DrawingBrush(cardDrawing) { Stretch = Stretch.Fill };
-        faceBrush.Freeze();
+        faceBrush = Cached(new DrawingBrush(cardDrawing) { Stretch = Stretch.Fill });
         var face = new GeometryModel3D(Quad(w, 0, h, flipV: false), new DiffuseMaterial(faceBrush))
         {
             BackMaterial = new DiffuseMaterial(faceBrush),
@@ -474,8 +473,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
                 new Point(0, 0), new Point(0, 1)),
         };
         reflectionDrawing.Children.Add(cardDrawing);
-        var reflectionBrush = new DrawingBrush(reflectionDrawing) { Stretch = Stretch.Fill };
-        reflectionBrush.Freeze();
+        var reflectionBrush = Cached(new DrawingBrush(reflectionDrawing) { Stretch = Stretch.Fill });
         var reflection = new GeometryModel3D(Quad(w, -h, 0, flipV: true), new DiffuseMaterial(reflectionBrush))
         {
             BackMaterial = new DiffuseMaterial(reflectionBrush),
@@ -492,6 +490,20 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         _scene.Children.Add(group);
         _hits[face] = index;
         return new Card { Group = group, Face = face, Rotation = rotation, Translation = translation };
+    }
+
+    /// <summary>A card's face or reflection brush, frozen, with its rendered texture kept between
+    /// frames. Without the hint the render thread draws every card's picture, marks, caption and
+    /// fade into a new texture on every frame, which on a GPU kept a full core busy and stalled the
+    /// UI thread for seconds. The texture is redrawn when the card grows a quarter past the size it
+    /// was drawn at, so a card sliding to the front stays sharp, or shrinks below half of it.</summary>
+    private static DrawingBrush Cached(DrawingBrush brush)
+    {
+        RenderOptions.SetCachingHint(brush, CachingHint.Cache);
+        RenderOptions.SetCacheInvalidationThresholdMinimum(brush, 0.5);
+        RenderOptions.SetCacheInvalidationThresholdMaximum(brush, 1.25);
+        brush.Freeze();
+        return brush;
     }
 
     private (double Width, double Height) PictureSize(CaptureItem? item)
