@@ -33,9 +33,8 @@ namespace KillerShot.Services
                 _colorGeneration++;
             }
         }
-        /// <summary>The fallback when no card color is picked. The library and the strip draw their
-        /// cards in the theme's pane gray instead (StripCard), since both sit on the window's own
-        /// background.</summary>
+        /// <summary>The fallback when no card color is picked. The carousels draw their cards in the
+        /// theme's menu color instead (StripCard).</summary>
         public static readonly Color DefaultCard = Color.FromRgb(0x14, 0x14, 0x14);
 
         /// <summary>The card color or a collection's color changed.</summary>
@@ -45,12 +44,13 @@ namespace KillerShot.Services
 
         public static bool CardIsDefault => Parse(Settings.Get("CardColor")) == null;
 
-        /// <summary>The card color in the strip and the library, which sit on the window's own
-        /// background: the picked card color, or the theme's pane gray by default.</summary>
+        /// <summary>The card color behind each carousel picture and its details: the picked card color, or
+        /// the theme's context menu color by default. The pane gray it used before matched the pane the
+        /// carousels sit on in some themes, so the card and its caption vanished into it.</summary>
         public static Color StripCard()
         {
             if (!CardIsDefault) return Card;
-            return Application.Current?.TryFindResource("ContentPaneBrush") is SolidColorBrush pane ? pane.Color : Color.FromRgb(0x3A, 0x3A, 0x3A);
+            return Application.Current?.TryFindResource("MenuBackgroundBrush") is SolidColorBrush menu ? menu.Color : Color.FromRgb(0x2B, 0x2B, 0x2B);
         }
 
         public static void SetCard(Color? color)
