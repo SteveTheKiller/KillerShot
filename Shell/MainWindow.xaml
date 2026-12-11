@@ -300,10 +300,11 @@
                            RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,12,0"
                            MaxWidth="240" TextTrimming="CharacterEllipsis" Cursor="Hand"
                            MouseLeftButtonUp="TitleLibraryLabel_Click"/>
-                <!-- Sized and spaced like KillerShell's search button, the one other button it keeps beside the window buttons. -->
+                <!-- 16pt on every theme but 98SE, which sizes and spaces it like KillerShell's search button
+                     (Chrome.Extras.cs UpdateCaptionGlyphs). CaptionSearchMargin is 0 off 98SE. -->
                 <Button x:Name="LibrarySettingsButton" Click="LibrarySettingsButton_Click"
                         Style="{StaticResource ChromeButton}" Content="&#xE8F1;"
-                        FontSize="{DynamicResource CaptionSearchGlyphSize}" Margin="{DynamicResource CaptionSearchMargin}"
+                        FontSize="16" Margin="{DynamicResource CaptionSearchMargin}"
                         ToolTip="{DynamicResource Str_Btn_Library}"/>
                 <!-- KillerShell's window buttons, copied as they are. 98SE swaps the font glyphs for Win98's
                      drawn ones: the minimize bar sits at the foot, the maximize box has its thick title bar

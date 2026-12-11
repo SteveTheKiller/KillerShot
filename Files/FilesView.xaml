@@ -259,17 +259,15 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Border Grid.ColumnSpan="2" IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}" />
-                <!-- KillerShell's LocationRow edges (FilePane.xaml), copied as they are. RAISED: light on the
-                     LightThickness, the gray foot on BarEdgeDarkThickness, and the underline that 98SE sets to 0. -->
+                <!-- KillerShell's 98SE LocationRow edges (FilePane.xaml): light on the LightThickness and the
+                     gray foot on BarEdgeDarkThickness, both 0 on every other theme. KillerShell's underline
+                     is left out, so the other themes keep the row as it was, with no rule under it. -->
                 <Border x:Name="LocationBarEdge" Grid.ColumnSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
                         BorderBrush="{DynamicResource BarEdgeBrush}"
                         BorderThickness="{DynamicResource LocationBarEdgeThickness}"/>
                 <Border x:Name="LocationBarEdgeDark" Grid.ColumnSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
                         BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                         BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
-                <Border x:Name="LocationUnderline" Grid.ColumnSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
-                        BorderBrush="{DynamicResource PaneBorderBrush}"
-                        BorderThickness="{DynamicResource BarUnderlineThickness}"/>
                 <DockPanel Grid.Column="0" LastChildFill="True" VerticalAlignment="Center">
                     <StackPanel x:Name="NavStrip" DockPanel.Dock="Left" Orientation="Horizontal" Margin="4,0,0,0" VerticalAlignment="Center" TextOptions.TextRenderingMode="Grayscale">
                         <Button x:Name="NavBackBtn" Style="{StaticResource PaneViewButton}" ToolTip="{DynamicResource Str_TT_Back}" Click="Back_Click">
