@@ -12,19 +12,18 @@ using KillerShot.Services;
 // KillerScan.
 //
 // KillerShot keeps its toolbar in a row of its own between the title bar and the page, so "the row
-// right above the page" depends on the toolbar (Steve 2026-11-30):
+// right above the page" depends on the toolbar:
 //   - Toolbar hidden: the title bar, right-aligned before the caption buttons, leaving at least
 //     TitleTabGrab of empty bar after the search to drag the window by, as in KillerNotes.
-//   - Toolbar showing: the toolbar row's right end. The toolbar gives the tabs up to half its row
-//     and lays its buttons out in the rest, sending what no longer fits to its More menu.
-//   - 98SE: a navy Win98 caption has no tabs in it, so only the toolbar row takes them, as
-//     KillerScan's 98SE puts them in its scan row.
-// Either way the strip stays inside the page's rounded top corners. When the room is too short
-// for TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row as before; the setting
-// stays on and they come back up once there is room again.
+//   - Toolbar showing: their own row under the toolbar. Tabs after the toolbar's buttons, at the
+//     right end of its row, read as more toolbar, not as the page's tabs.
+//   - 98SE: a navy Win98 caption has no tabs in it, so they always keep their own row.
+// The strip stays inside the page's rounded top corners. When the title bar is too short for
+// TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row; the setting stays on and they
+// come back up once there is room again.
 //
 // The band lives in RootGrid while it is up, across the title bar and content rows and above
-// both, so one placement serves either row. It keeps the title bar's fixed size at any app size,
+// both. It keeps the title bar's fixed size at any app size,
 // as the wordmark and caption buttons do. KillerShot's tabs carry a folder icon, so they take
 // KillerScan's widths (150 to 120), not KillerNotes' narrower note tabs.
 // ============================================================
@@ -35,13 +34,12 @@ namespace KillerShot.Shell
         private const string TabsInTitleBarSetting = "TabsInTitleBar";
         internal const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGrab = 120, TitleTabGap = 8;
         internal const int TitleTabsShown = 3;
-        private const double ToolbarRightMargin = 18;
 
-        private enum TitleTabRow { Own, TitleBar, Toolbar }
+        private enum TitleTabRow { Own, TitleBar }
 
         private bool _tabsInTitleSetting;
         private TitleTabRow _titleTabRow = TitleTabRow.Own;
-        private double _titleTabLeft, _titleTabWidth, _titleTabTop, _toolbarTabReserve;
+        private double _titleTabLeft, _titleTabWidth, _titleTabTop;
         private bool _titleTabsQueued;
 
         private Files.FilesWorkspace TitleTabWorkspace => Library.FilesWorkspace;
@@ -89,18 +87,17 @@ namespace KillerShot.Shell
             UpdateTitleTabs(force: true);
         }
 
-        /// <summary>Puts the tabs in the title bar, the toolbar row or their own row, whichever applies now.</summary>
+        /// <summary>Puts the tabs in the title bar or their own row, whichever applies now.</summary>
         private void UpdateTitleTabs(bool force = false)
         {
-            var row = TitleTabsFit(out double left, out double width, out double top, out double reserve);
+            var row = TitleTabsFit(out double left, out double width, out double top);
             bool moved = row != TitleTabRow.Own && (Math.Abs(left - _titleTabLeft) > 0.25 || Math.Abs(width - _titleTabWidth) > 0.01
-                || Math.Abs(top - _titleTabTop) > 0.01 || Math.Abs(reserve - _toolbarTabReserve) > 0.25);
+                || Math.Abs(top - _titleTabTop) > 0.01);
             if (!force && row == _titleTabRow && !moved) return;
             _titleTabRow = row;
             _titleTabLeft = left;
             _titleTabWidth = width;
             _titleTabTop = top;
-            _toolbarTabReserve = row == TitleTabRow.Toolbar ? reserve : 0;
             PlaceTitleTabBand();
             // Moving the band moves the page under it (its own row closes or opens), so fit once more after that
             // layout; the second pass finds nothing moved and stops.
@@ -108,12 +105,11 @@ namespace KillerShot.Shell
         }
 
         /// <summary>
-        /// Which row the strip goes in, by the rule in the header. Left, width and top place the band in RootGrid;
-        /// reserve is how much of the toolbar's right end the band takes, in the toolbar's own units.
+        /// Which row the strip goes in, by the rule in the header. Left, width and top place the band in RootGrid.
         /// </summary>
-        private TitleTabRow TitleTabsFit(out double left, out double width, out double top, out double reserve)
+        private TitleTabRow TitleTabsFit(out double left, out double width, out double top)
         {
-            left = width = top = reserve = 0;
+            left = width = top = 0;
             var workspace = TitleTabWorkspace;
             if (!_tabsInTitleSetting || !IsLoaded || Library.Visibility != Visibility.Visible || !Library.FilesActive
                 || !workspace.TabsShown)
@@ -121,31 +117,17 @@ namespace KillerShot.Shell
             var card = workspace.ActiveTab.FootEdge;
             if (card == null || !card.IsVisible || card.ActualWidth <= 0 || !card.IsDescendantOf(RootGrid)) return TitleTabRow.Own;
 
-            bool toolbar = ToolbarGrid.IsVisible && ToolbarGrid.ActualHeight > 0.5 && ToolbarGrid.Parent is FrameworkElement;
-            bool retro = ThemeManager.Current == Theme.SE98;
-            if (!toolbar && retro) return TitleTabRow.Own;
+            // A showing toolbar keeps the tabs in their own row under it, and a 98SE caption never takes them.
+            if (ToolbarGrid.IsVisible || ThemeManager.Current == Theme.SE98) return TitleTabRow.Own;
 
             var radius = TryFindResource("PanelCornerRadius") is CornerRadius r ? r : new CornerRadius(0);
             double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), RootGrid).X;
             double cardRight = card.TranslatePoint(new Point(card.ActualWidth - radius.TopRight, 0), RootGrid).X;
-            double from, to;
-            FrameworkElement? rows = toolbar ? (FrameworkElement)ToolbarGrid.Parent : null;
-            if (rows != null)
-            {
-                // The toolbar row: up to its right half, ending where the toolbar ends today.
-                double rowLeft = rows.TranslatePoint(new Point(0, 0), RootGrid).X;
-                double rowRight = rows.TranslatePoint(new Point(rows.ActualWidth - ToolbarRightMargin, 0), RootGrid).X;
-                from = Math.Max(rowLeft + (rowRight - rowLeft) / 2, cardLeft);
-                to = Math.Min(rowRight, cardRight);
-            }
-            else
-            {
-                double titleEnd = TitleLead.TranslatePoint(new Point(TitleLead.ActualWidth, 0), RootGrid).X;
-                double buttons = CloseBtn.Parent is FrameworkElement caption && caption.IsVisible
-                    ? caption.TranslatePoint(new Point(0, 0), RootGrid).X : RootGrid.ActualWidth;
-                from = Math.Max(titleEnd + TitleTabGrab, cardLeft);
-                to = Math.Min(buttons - TitleTabGap, cardRight);
-            }
+            double titleEnd = TitleLead.TranslatePoint(new Point(TitleLead.ActualWidth, 0), RootGrid).X;
+            double buttons = CloseBtn.Parent is FrameworkElement caption && caption.IsVisible
+                ? caption.TranslatePoint(new Point(0, 0), RootGrid).X : RootGrid.ActualWidth;
+            double from = Math.Max(titleEnd + TitleTabGrab, cardLeft);
+            double to = Math.Min(buttons - TitleTabGap, cardRight);
             if (!FitTitleTabs(from, to, workspace.TabCount, out left, out width)) return TitleTabRow.Own;
 
             // The band's foot ends one stroke of the page's top border below the page's top edge, and one
@@ -161,14 +143,6 @@ namespace KillerShot.Shell
             double height = !double.IsNaN(band.Height) ? band.Height
                 : band.ActualHeight > 0 ? band.ActualHeight : band.DesiredSize.Height;
             top = edge.Y + tuck - height;
-
-            if (rows != null)
-            {
-                // The toolbar stops TitleTabGap short of the band, in its own (scaled) units.
-                double bandLeftInRow = RootGrid.TranslatePoint(new Point(left - TitleTabGap, 0), rows).X;
-                reserve = Math.Max(0, rows.ActualWidth - ToolbarRightMargin - bandLeftInRow);
-                return TitleTabRow.Toolbar;
-            }
             return TitleTabRow.TitleBar;
         }
 
@@ -233,21 +207,15 @@ namespace KillerShot.Shell
                 System.Windows.Shell.WindowChrome.SetIsHitTestVisibleInChrome(band, false);
                 workspace.SetTitleTabs(false, 0, 0);
             }
-            var toolbarMargin = new Thickness(0, 2, ToolbarRightMargin + _toolbarTabReserve, 2);
-            if (ToolbarGrid.Margin != toolbarMargin)
-            {
-                ToolbarGrid.Margin = toolbarMargin;
-                QueueToolbarReflow();
-            }
         }
 
         /// <summary>
-        /// The window card's tile, beside the toolbar's (SystemMenu.Extras.cs). It dims on 98SE with the toolbar
-        /// hidden, where the tabs keep their own row. E737 is KillerScan's glyph for the same tile.
+        /// The window card's tile, beside the toolbar's (SystemMenu.Extras.cs). It dims on 98SE, where the tabs
+        /// always keep their own row. E737 is KillerScan's glyph for the same tile.
         /// </summary>
         private KillerFamily.Controls.CardTile TabsInTitleTile()
         {
-            bool enabled = ThemeManager.Current != Theme.SE98 || !_toolbarHidden;
+            bool enabled = ThemeManager.Current != Theme.SE98;
             return new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE737), Loc("Str_Sys_TabsInTitle"), null,
                 () => SetTabsInTitleBar(!_tabsInTitleSetting), false, enabled)
             { Checked = _tabsInTitleSetting, Id = "TabsInTitle" };

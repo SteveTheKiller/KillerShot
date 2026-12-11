@@ -8,10 +8,9 @@ using KillerShot.Services;
 namespace KillerShot.Shell;
 
 /// <summary>
-/// The Files tabs go in the row right above the Files page (TitleBarTabs.cs): the toolbar row's right
-/// end while the toolbar shows, the title bar while it is hidden, their own row on 98SE without the
-/// toolbar and with the setting off. Up top, the active tab's foot lands on the page's top edge, the
-/// band stays inside the page's rounded corners, and the toolbar ends before the band.
+/// The Files tabs go in the title bar while the toolbar is hidden (TitleBarTabs.cs), and keep their own
+/// row under a showing toolbar, on 98SE and with the setting off. Up top, the active tab's foot lands on
+/// the page's top edge and the band stays inside the page's rounded corners.
 /// </summary>
 internal static class SelfTestTitleTabs
 {
@@ -52,9 +51,8 @@ internal static class SelfTestTitleTabs
             await Settle(window);
             if (!workspace.TabsShown) throw new InvalidOperationException("The Files tabs did not show.");
             var root = (Grid)window.FindName("RootGrid");
-            var toolbar = (FrameworkElement)window.FindName("ToolbarGrid");
 
-            async Task Expect(string label, bool up, bool inToolbarRow)
+            async Task Expect(string label, bool up)
             {
                 await Settle(window);
                 var band = workspace.TabBand;
@@ -78,26 +76,15 @@ internal static class SelfTestTitleTabs
                 if (bandLeft < cardLeft - 0.5 || bandRight > cardRight + 0.5) throw new InvalidOperationException($"{label}: the tabs run past the page's rounded corners.");
                 double titleBottom = ((FrameworkElement)window.FindName("TitleLead")).TranslatePoint(new Point(), root).Y
                     + ((RowDefinition)root.RowDefinitions[0]).ActualHeight;
-                if (inToolbarRow)
-                {
-                    double toolbarRight = toolbar.TranslatePoint(new Point(toolbar.ActualWidth, 0), root).X;
-                    report.Add($"  toolbar ends {toolbarRight:0.#}");
-                    if (toolbarRight > bandLeft + 0.5) throw new InvalidOperationException($"{label}: the toolbar runs under the tabs.");
-                    if (band.TranslatePoint(new Point(), root).Y < root.RowDefinitions[0].ActualHeight - 0.5)
-                        throw new InvalidOperationException($"{label}: the tabs climbed into the title bar over the toolbar.");
-                }
-                else
-                {
-                    double captionLeft = ((FrameworkElement)((FrameworkElement)window.FindName("CloseBtn")).Parent).TranslatePoint(new Point(), root).X;
-                    if (bandRight > captionLeft - MainWindow.TitleTabGap + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
-                    if (bandFoot > titleBottom + 12) throw new InvalidOperationException($"{label}: the tabs are not in the title bar.");
-                }
+                double captionLeft = ((FrameworkElement)((FrameworkElement)window.FindName("CloseBtn")).Parent).TranslatePoint(new Point(), root).X;
+                if (bandRight > captionLeft - MainWindow.TitleTabGap + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
+                if (bandFoot > titleBottom + 12) throw new InvalidOperationException($"{label}: the tabs are not in the title bar.");
             }
 
             ThemeManager.Apply(Theme.Dark);
-            await Expect("dark-toolbar", up: true, inToolbarRow: true);
+            await Expect("dark-toolbar", up: false);
             window.TestSetToolbarHidden(true);
-            await Expect("dark-titlebar", up: true, inToolbarRow: false);
+            await Expect("dark-titlebar", up: true);
             // The close button's red hover stops one pixel above the page, so it never touches it.
             var close = (Button)window.FindName("CloseBtn");
             if (close.Template.FindName("Bd", close) is Border closeFill)
@@ -113,16 +100,19 @@ internal static class SelfTestTitleTabs
             }
             else throw new InvalidOperationException("The close button has no Bd fill.");
             ThemeManager.Apply(Theme.TrashPolka);
-            await Expect("trashpolka-titlebar", up: true, inToolbarRow: false);
+            await Expect("trashpolka-titlebar", up: true);
             ThemeManager.Apply(Theme.SE98);
-            await Expect("98se-no-toolbar", up: false, inToolbarRow: false);
+            await Expect("98se-no-toolbar", up: false);
             window.TestSetToolbarHidden(false);
-            await Expect("98se-toolbar", up: true, inToolbarRow: true);
+            await Expect("98se-toolbar", up: false);
             ThemeManager.Apply(Theme.Light);
+            window.TestSetToolbarHidden(true);
             window.SetTabsInTitleBar(false);
-            await Expect("light-off", up: false, inToolbarRow: false);
+            await Expect("light-off", up: false);
             window.SetTabsInTitleBar(true);
-            await Expect("light-toolbar", up: true, inToolbarRow: true);
+            await Expect("light-titlebar", up: true);
+            window.TestSetToolbarHidden(false);
+            await Expect("light-toolbar", up: false);
             code = 0;
         }
         catch (Exception error) { report.Add(error.ToString()); }

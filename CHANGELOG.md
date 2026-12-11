@@ -17,6 +17,7 @@ KillerShot 1.3.1 adds Arabic, Hebrew, Persian and Urdu, with a right-to-left int
 ### Changed
 - The language menu stays open after you pick a language, and a pick that changes the reading direction turns the menu and moves it beside the rail.
 - The tray card opens with KillerShot's icon and wordmark, like the rest of the family, instead of a plain title.
+- While the toolbar shows, the Files tabs sit in their own row under it instead of at the end of the toolbar row, and the toolbar gets its whole row back. With the toolbar hidden they still move up into the title bar, except under 98SE.
 
 ### Added
 - Arabic, Hebrew, Persian and Urdu. In these languages the window, menus, dialogs and tooltips read right to left, while captures, the editor canvas, the selection overlay, the print preview and the carousel keep their real orientation, and folder paths and file name patterns stay left to right. The resize grip moves to the bottom-left corner, and the tray menu opens to the left of the pointer.
