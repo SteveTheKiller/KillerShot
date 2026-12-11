@@ -43,8 +43,9 @@ internal sealed class CaptureBar : Window
         Left = -20000; Top = -20000;
         SetResourceReference(ForegroundProperty, "TextBrush");
         // The bar is title-bar height, like the mode dropdown in it: every control is the same
-        // height, two pixels inside the card and its 1px border.
-        _controlHeight = Math.Max(16, (TryFindResource("TitleBarHeight") is double bar ? bar : 29) - 6);
+        // height, two pixels inside the card and its 1px border. 98SE's 22px bar would leave 16px,
+        // which cuts the bottom off the dropdown's text, so the controls never go below 20px there.
+        _controlHeight = Math.Max(20, (TryFindResource("TitleBarHeight") is double bar ? bar : 29) - 6);
         _modes.Height = _controlHeight;
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 2, 6, 2), VerticalAlignment = VerticalAlignment.Center };
         var dots = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
