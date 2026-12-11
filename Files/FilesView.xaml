@@ -142,6 +142,7 @@
                 <Border x:Name="RetroTabInnerJoinLeft" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
                 <Border x:Name="RetroTabInnerJoinLeftInner" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
                 <Border x:Name="RetroTabInnerJoinRight" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
+                <Border x:Name="RetroTabInnerJoinCorner" Height="1" Width="0" Background="{DynamicResource BevelDarkBrush}"/>
             </Canvas>
             <Canvas x:Name="RetroTabPageInner" Height="1" VerticalAlignment="Top" Margin="-2,-1,-2,0"
                     Panel.ZIndex="111" Visibility="Collapsed" IsHitTestVisible="False" SnapsToDevicePixels="True">

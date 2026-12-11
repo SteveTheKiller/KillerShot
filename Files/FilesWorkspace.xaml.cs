@@ -507,8 +507,11 @@ public partial class FilesWorkspace : UserControl, IDisposable
             if (tab.View is not { } page) continue;
             bool retroTabs = show && retroTheme && tab.IsActive;
             var frame = page.PaneFrame;
-            page.RetroTabInnerJoin.Visibility = Visibility.Collapsed;
-            page.RetroTabPageInner.Visibility = Visibility.Collapsed;
+            if (!retroTabs)
+            {
+                page.RetroTabInnerJoin.Visibility = Visibility.Collapsed;
+                page.RetroTabPageInner.Visibility = Visibility.Collapsed;
+            }
             if (retroTabs)
             {
                 // KillerScan's page (Theme.cs RaisePageBevel): two pixels a side, white then #dfdfdf down the left,
@@ -525,6 +528,10 @@ public partial class FilesWorkspace : UserControl, IDisposable
                 page.PaneBevelInnerDark.BorderThickness = new Thickness(1, 0, 0, 0);
                 page.PaneBevelInnerLight.Margin = new Thickness(-1, 1, -1, -1);
                 page.PaneBevelInnerLight.BorderThickness = new Thickness(0, 0, 1, 1);
+                // Break the line now, in the pass that moved the tab, and again once layout settles, as
+                // KillerShell does: deferred alone, the page's top rows blinked out for a frame.
+                page.RetroTabInnerJoin.Visibility = Visibility.Visible;
+                UpdateRetroTabInnerJoin(tab);
                 Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => UpdateRetroTabInnerJoin(tab));
             }
             else if (retroTheme)
@@ -555,10 +562,14 @@ public partial class FilesWorkspace : UserControl, IDisposable
     /// (KillerShell Tabs.cs UpdateRetroTabInnerJoin, top strip).</summary>
     private void UpdateRetroTabInnerJoin(FilesTab tab)
     {
-        if (tab.View is not { } page || !tab.IsActive || !TabsShown ||
-            Services.ThemeManager.Current != Services.Theme.SE98) return;
-        page.RetroTabInnerJoin.Visibility = Visibility.Visible;
-        page.UpdateLayout();
+        if (tab.View is not { } page) return;
+        // Clear the old break first, so a pass that bails out below never leaves a stale one.
+        page.RetroTabInnerJoinLeft.Width = 0;
+        page.RetroTabInnerJoinLeftInner.Width = 0;
+        page.RetroTabInnerJoinRight.Width = 0;
+        page.RetroTabInnerJoinCorner.Width = 0;
+        page.RetroTabPageInner.Visibility = Visibility.Collapsed;
+        if (!tab.IsActive || !TabsShown || Services.ThemeManager.Current != Services.Theme.SE98) return;
         TabStrip.UpdateLayout();
         if (TabStrip.ItemContainerGenerator.ContainerFromItem(tab) is not FrameworkElement activeTab ||
             activeTab.ActualWidth <= 0 || page.RetroTabInnerJoin.ActualWidth <= 0) return;
@@ -579,6 +590,9 @@ public partial class FilesWorkspace : UserControl, IDisposable
         Canvas.SetLeft(page.RetroTabInnerJoinLeft, 0);
         page.RetroTabInnerJoinLeftInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < joinWidth ? 1 : 0;
         Canvas.SetLeft(page.RetroTabInnerJoinLeftInner, tabLeft + 1);
+        // The selected tab's #808080 right column runs on through the white row.
+        page.RetroTabInnerJoinCorner.Width = activeRight - 1 > activeLeft ? 1 : 0;
+        Canvas.SetLeft(page.RetroTabInnerJoinCorner, activeRight - 1);
         page.RetroTabInnerJoinRight.Width = Math.Max(0, joinWidth - outer);
         Canvas.SetLeft(page.RetroTabInnerJoinRight, outer);
 

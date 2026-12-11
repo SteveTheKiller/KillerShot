@@ -311,7 +311,7 @@
                 <Button x:Name="MinimizeBtn" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}" ToolTip="{DynamicResource Str_Sys_Minimize}">
                     <Grid Height="{DynamicResource CaptionButtonHeight}">
                         <TextBlock x:Name="MinimizeGlyph" Text="&#xE921;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        <Rectangle x:Name="ClassicMinimizeGlyph" Width="6" Height="2" Fill="{DynamicResource CaptionGlyphBrush}"
+                        <Rectangle x:Name="ClassicMinimizeGlyph" Width="6" Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3" SnapsToDevicePixels="True" Visibility="Collapsed"/>
                     </Grid>
                 </Button>
@@ -319,16 +319,21 @@
                     <Grid>
                         <TextBlock x:Name="MaximizeGlyph" Text="&#xE922;"/>
                         <Grid x:Name="ClassicMaximizeGlyph" Width="9" Height="9" Margin="0,0,0,1" SnapsToDevicePixels="True" Visibility="Collapsed">
-                            <Rectangle Stroke="{DynamicResource CaptionGlyphBrush}" StrokeThickness="1" Fill="Transparent"/>
-                            <Rectangle Height="2" Fill="{DynamicResource CaptionGlyphBrush}" VerticalAlignment="Top"/>
+                            <Rectangle Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Fill="Transparent"/>
+                            <Rectangle Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" VerticalAlignment="Top"/>
                         </Grid>
-                        <Grid x:Name="ClassicRestoreGlyph" Width="10" Height="9" SnapsToDevicePixels="True" Visibility="Collapsed">
-                            <Border Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{DynamicResource CaptionButtonBrush}" BorderBrush="{DynamicResource CaptionGlyphBrush}" BorderThickness="1,2,1,1"/>
-                            <Border Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="{DynamicResource CaptionButtonBrush}" BorderBrush="{DynamicResource CaptionGlyphBrush}" BorderThickness="1,2,1,1"/>
-                        </Grid>
+                        <!-- The drawn glyphs take the button's foreground, so they turn white on the pressed face
+                             as the close X does. The back window is drawn only where the front one doesn't cover
+                             it, so neither box needs a gray fill that would show on the pressed face. -->
+                        <Canvas x:Name="ClassicRestoreGlyph" Width="10" Height="9" SnapsToDevicePixels="True" Visibility="Collapsed">
+                            <Rectangle Canvas.Left="3" Canvas.Top="0" Width="7" Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <Rectangle Canvas.Left="9" Canvas.Top="2" Width="1" Height="5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <Rectangle Canvas.Left="7" Canvas.Top="6" Width="3" Height="1" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <Border Canvas.Left="0" Canvas.Top="2" Width="7" Height="7" Background="Transparent" BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" BorderThickness="1,2,1,1"/>
+                        </Canvas>
                     </Grid>
                 </Button>
-                <Button x:Name="CloseBtn"    Click="CloseBtn_Click"    Style="{StaticResource ChromeCloseButton}" Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>
+                <Button x:Name="CloseBtn"    Click="CloseBtn_Click"    Style="{StaticResource ChromeCloseButton}" Height="{DynamicResource CaptionCloseHeight}" VerticalAlignment="{DynamicResource CaptionCloseAlignment}" Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>
             </StackPanel>
 
         </Grid>
