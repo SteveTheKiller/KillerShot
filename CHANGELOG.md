@@ -10,6 +10,7 @@
 ### Changed
 - The open library's name and its icon in the title bar are one outlined button that opens the album manager.
 - Pointing at a Files tab that isn't open draws a faded gray line where the open tab's accent line goes.
+- On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
 
 ## [1.3.1] - 2026-12-10
 
