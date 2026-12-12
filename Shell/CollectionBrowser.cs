@@ -182,7 +182,7 @@ internal sealed class CollectionBrowser : ListBox
                         <!-- Grain over the hover fill, under the row's content, as on menu rows and card tiles. -->
                         <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
                                 Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                        <ContentPresenter x:Name="content" Margin="{TemplateBinding Padding}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/><Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/></Trigger>
@@ -384,14 +384,16 @@ public sealed class CollectionPreview : StackPanel
             {
                 var button = new Button
                 {
-                    Content = next ? "\uE76C" : "\uE76B", FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                    FontFamily = new FontFamily("Segoe MDL2 Assets"),
                     Width = 22, Height = 24, Padding = new Thickness(0),
                     HorizontalAlignment = next ? HorizontalAlignment.Right : HorizontalAlignment.Left,
                     VerticalAlignment = VerticalAlignment.Center,
-                    ToolTip = LocaleManager.Loc(next ? "Str_PreviewNext" : "Str_PreviewPrevious"),
                 };
-                AutomationProperties.SetName(button, button.ToolTip.ToString());
-                button.Click += (_, e) => { current = (current + (next ? 1 : bitmaps.Length - 1)) % bitmaps.Length; Show(); e.Handled = true; };
+                Controls.SideArrow.SetGlyph(button, next ? "" : "");
+                string name = next ? "Str_PreviewNext" : "Str_PreviewPrevious";
+                button.SetResourceReference(ToolTipProperty, name);
+                button.SetResourceReference(AutomationProperties.NameProperty, name);
+                button.Click += (_, e) => { current =(current + (next ? 1 : bitmaps.Length - 1)) % bitmaps.Length; Show(); e.Handled = true; };
                 _photos.Children.Add(button);
             }
             Show();

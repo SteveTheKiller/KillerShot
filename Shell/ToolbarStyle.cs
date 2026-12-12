@@ -216,7 +216,7 @@ namespace KillerShot.Shell
             if (art != null) art.VerticalAlignment = VerticalAlignment.Center;
             FrameworkElement icon = art != null ? new Grid { Height = glyphSize, Children = { art } } : new Glyph
             {
-                Text = ((char)glyph).ToString(),
+                Text = ToolbarGlyph(glyph),
                 FontFamily = MdlFont,
                 FontSize = glyphSize,
                 HorizontalAlignment = HorizontalAlignment.Center,

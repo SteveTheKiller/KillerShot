@@ -352,20 +352,28 @@ namespace KillerShot.Shell
             if (dialog.ShowDialog() == true && dialog.Result is { } layout) SetToolbarLayout(layout);
         }
 
-        /// <summary>A unit's icon for a list row: its glyph, or the drawn color and width icons.</summary>
+        /// <summary>A toolbar glyph as text. Back points right in a right-to-left language, the way it goes there. The
+        /// Arrow tool's own arrow is a picture of what it draws, so it stays as it is.</summary>
+        private static string ToolbarGlyph(int glyph)
+        {
+            string text = ((char)glyph).ToString();
+            return glyph == 0xE72B ? Controls.SideArrow.For(text, Services.LayoutDirection.Current) : text;
+        }
+
         /// <summary>A toolbar unit's glyph for a card tile. The buttons the bar draws itself (color, width, fill,
         /// step) have no glyph, so their tiles take one that says the same thing.</summary>
-        private static string CardGlyph(ToolbarUnit unit) => unit.Glyph != 0 ? ((char)unit.Glyph).ToString() : unit.Id switch
+        private static string CardGlyph(ToolbarUnit unit) => unit.Glyph != 0 ? ToolbarGlyph(unit.Glyph) : unit.Id switch
         {
             "color" => "\uE790", "width" => "\uEDA8", "fill" => "\uEB42", "step" => "\uF146", _ => "\uE76F",
         };
 
+        /// <summary>A unit's icon for a list row: its glyph, or the drawn color and width icons.</summary>
         private FrameworkElement ToolbarUnitIcon(string id)
         {
             ToolbarUnit unit = _toolbarUnits.First(u => u.Id == id);
             FrameworkElement icon = DrawnIcon(unit.Main) is { } drawn ? drawn(14) : new KillerFamily.Accessibility.Glyph
             {
-                Text = ((char)unit.Glyph).ToString(),
+                Text = ToolbarGlyph(unit.Glyph),
                 FontFamily = MdlFont,
                 FontSize = 14,
             };

@@ -219,7 +219,7 @@ namespace KillerShot.Shell
             Load(keepCurrent: true);
             for (int i = 0; i < _browser.Items.Count; i++)
                 if (_browser.ItemContainerGenerator.ContainerFromIndex(i) is ListBoxItem row
-                    && row.Template.FindName("row", row) is Border { Child: ContentPresenter presenter })
+                    && row.Template.FindName("content", row) is ContentPresenter presenter)
                 {
                     presenter.ApplyTemplate();
                     if (VisualTreeHelper.GetChildrenCount(presenter) > 0
