@@ -103,6 +103,7 @@ namespace KillerShot.Shell
             Child = _root;
 
             _host.SideChanged += Relayout;
+            _host.Turned += RefreshDockText;
             CaptureLibrary.Changed += OnLibraryChanged;
             FolderCaptures.Changed += OnFolderChanged;
             IsVisibleChanged += OnIsVisibleChanged;
@@ -204,8 +205,9 @@ namespace KillerShot.Shell
         /// restoring and resizing change only these, so they never reload the album.</summary>
         public void RefreshDockText()
         {
-            _host.RestoreText = Loc("Str_Dock_Restore") + "  (Alt+Shift+" + Arrow(_host.Side) + ")";
-            _host.CollapseText = Loc("Str_Dock_Minimize") + "  (Alt+Shift+" + Arrow(_host.Side) + ")";
+            string arrow = Arrow(_host.SeenAs(_host.Side));
+            _host.RestoreText = Loc("Str_Dock_Restore") + "  (Alt+Shift+" + arrow + ")";
+            _host.CollapseText = Loc("Str_Dock_Minimize") + "  (Alt+Shift+" + arrow + ")";
             _host.ResizeText = Loc("Str_Dock_Resize");
         }
 

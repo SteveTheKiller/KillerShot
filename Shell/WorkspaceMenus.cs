@@ -66,9 +66,15 @@ public partial class MainWindow
     };
 
     /// <summary>A dock side's tile, filled while the dock is on that side. The card's header names what
-    /// moves, so the tile only names the side, as in KillerPDF and KillerNotes (Steve 2026-11-30).</summary>
-    private CardTile SideTile(DockSide side, string key, string arrow, DockHost host)
-        => new(SideGlyph(side), Loc(key), "Alt+Shift+" + arrow, () => host.DockTo(side)) { Checked = host.Side == side };
+    /// moves, so the tile only names the side, as in KillerPDF and KillerNotes (Steve 2026-11-30).
+    /// The icon and the keys go by the side you see; the right-to-left strings files already name
+    /// Str_Dock_Left as the right.</summary>
+    private CardTile SideTile(DockSide side, string key, DockHost host)
+    {
+        var seen = host.SeenAs(side);
+        string arrow = StripSides.First(s => s.Side == seen).Arrow;
+        return new(SideGlyph(seen), Loc(key), "Alt+Shift+" + arrow, () => host.DockTo(side)) { Checked = host.Side == side };
+    }
 
     /// <summary>Turns the Top tile's DockBottom glyph upside down, the way KillerPDF's sidebar card does.</summary>
     private MenuItem FlipTopGlyph(MenuItem grid)
@@ -102,7 +108,7 @@ public partial class MainWindow
             new("\uE8FD", Loc("Str_Sidebar_Compact"), null, () => strip.Compact = !strip.Compact) { Checked = strip.Compact, KeepsOpen = true },
         };
         var sides = StripSides.Where(s => s.Side is DockSide.Left or DockSide.Right)
-            .Select(s => SideTile(s.Side, s.Key, s.Arrow, NavigationDock));
+            .Select(s => SideTile(s.Side, s.Key, NavigationDock));
         menu.Items.Add(ShotCards.Grid(menu, sides.Append(look[2]), look.Take(2)));
     }
 
@@ -113,7 +119,7 @@ public partial class MainWindow
         menu.Items.Clear();
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Carousel_Title"), _strip?.SourceCaption));
         var sides = StripSides.Where(s => s.Side is DockSide.Top or DockSide.Bottom)
-            .Select(s => SideTile(s.Side, s.Key, s.Arrow, StripDock));
+            .Select(s => SideTile(s.Side, s.Key, StripDock));
         string arrow = StripSides.First(s => s.Side == StripDock.Side).Arrow;
         var minimize = new CardTile(StripDock.IsMinimized ? "\uE923" : "\uE921",
             Loc(StripDock.IsMinimized ? "Str_Dock_Restore" : "Str_Dock_Minimize"), "Alt+Shift+" + arrow, () => StripDock.Toggle());

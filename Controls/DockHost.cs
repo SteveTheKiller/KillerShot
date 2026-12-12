@@ -155,12 +155,36 @@ namespace KillerFamily.Layout
                 Key.Right => DockSide.Right, Key.Down => DockSide.Bottom,
                 _ => null,
             };
-            if (side is not DockSide target || !Allows(target)) return false;
+            if (side is not DockSide seen) return false;
+            var target = SeenAs(seen);
+            if (!Allows(target)) return false;
             if (target == Side) Toggle();
             else DockTo(target);
             e.Handled = true;
             return true;
         }
+
+        /// <summary>Where a side shows on screen, and the other way round: a right-to-left window is
+        /// mirrored, so its left and right trade places. Arrows, shortcut hints and the keys go by
+        /// the side you see.</summary>
+        public DockSide SeenAs(DockSide side) => (side, FlowDirection) switch
+        {
+            (DockSide.Left, FlowDirection.RightToLeft) => DockSide.Right,
+            (DockSide.Right, FlowDirection.RightToLeft) => DockSide.Left,
+            _ => side,
+        };
+
+        /// <summary>A language switch turned the window, so the chevron turns with it.</summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property != FlowDirectionProperty) return;
+            UpdateToggle();
+            Turned?.Invoke();
+        }
+
+        /// <summary>The window turned to read the other way, so the dock shows on its other side.</summary>
+        public event Action? Turned;
 
         public void DockTo(DockSide side)
         {
@@ -410,7 +434,7 @@ namespace KillerFamily.Layout
         {
             if (_toggle == null) return;
             bool open = !IsMinimized;
-            _toggle.Content = (Side, open) switch
+            _toggle.Content = (SeenAs(Side), open) switch
             {
                 (DockSide.Left, true) or (DockSide.Right, false) => "\uE76B",
                 (DockSide.Right, true) or (DockSide.Left, false) => "\uE76C",
