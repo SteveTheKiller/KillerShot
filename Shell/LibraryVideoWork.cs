@@ -29,7 +29,6 @@ public partial class MainWindow
         ScaleHost.IsEnabled = !busy;
         ToolbarOverflowButton.IsEnabled = !busy;
         LibrarySettingsButton.IsEnabled = !busy;
-        TitleLibraryLabel.IsEnabled = !busy;
         if (busy)
         {
             _videoPreviousStatus = StatusText.Text;

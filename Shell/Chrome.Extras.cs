@@ -71,11 +71,7 @@ namespace KillerShot.Shell
             MinimizeGlyph.Visibility = MaximizeGlyph.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
             ClassicMinimizeGlyph.Visibility = classic ? Visibility.Visible : Visibility.Collapsed;
             ClassicMaximizeGlyph.Visibility = classic && !restored ? Visibility.Visible : Visibility.Collapsed;
-            ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;
-            // The library gear takes KillerShell's search button size on 98SE and keeps its 16pt elsewhere.
-            if (classic) LibrarySettingsButton.SetResourceReference(FontSizeProperty, "CaptionSearchGlyphSize");
-            else LibrarySettingsButton.FontSize = 16;
-        }
+            ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;        }
 
         // Swallow the two messages that raise Windows' stock white system menu and show the
         // themed one instead. (SystemMenu.cs)

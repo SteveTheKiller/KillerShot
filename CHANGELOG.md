@@ -6,6 +6,7 @@
 - The library's carousel cards sit on the theme's menu color, so a picture's card and its details no longer blend into the pane behind them in 98SE and other themes.
 
 ### Changed
+- The open library's name and its icon in the title bar are one outlined button that opens the album manager.
 - Pointing at a Files tab that isn't open draws a faded gray line where the open tab's accent line goes.
 
 ## [1.3.1] - 2026-12-10

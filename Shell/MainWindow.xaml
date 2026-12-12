@@ -7,6 +7,7 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:kfc="clr-namespace:KillerFamily.Controls"
+        xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="KillerShot"
         Icon="/Resources/kst-icon.ico"
@@ -291,21 +292,21 @@
                 <Button x:Name="ToolbarOverflowButton" Style="{StaticResource ChromeButton}" Content="&#xE712;"
                         Visibility="Collapsed" ToolTip="{DynamicResource Str_CustomizeToolbar_More}"
                         Click="TitleToolbarOverflow_Click"/>
-                <!-- The library name draws exactly like the file name, on the "Killer" baseline. -->
-                <TextBlock x:Name="TitleLibraryLabel"
-                           RenderTransform="{DynamicResource FileNameTransform}"
-                           Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
-                           FontSize="{DynamicResource FileNameFontSize}"
-                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="12,0,12,0"
-                           MaxWidth="240" TextTrimming="CharacterEllipsis" Cursor="Hand"
-                           MouseLeftButtonUp="TitleLibraryLabel_Click"/>
-                <!-- 16pt on every theme but 98SE, which sizes and spaces it like KillerShell's search button
-                     (Chrome.Extras.cs UpdateCaptionGlyphs). CaptionSearchMargin is 0 off 98SE. -->
+                <!-- The library icon and the open library's name are one button (the kit's TitleNameButton), as in
+                     Killendar and KillerNotes. The name draws exactly like the file name, on the "Killer"
+                     baseline. CaptionSearchMargin parts the button from minimize on 98SE and is 0 elsewhere. -->
                 <Button x:Name="LibrarySettingsButton" Click="LibrarySettingsButton_Click"
-                        Style="{StaticResource ChromeButton}" Content="&#xE8F1;"
-                        FontSize="16" Margin="{DynamicResource CaptionSearchMargin}"
-                        ToolTip="{DynamicResource Str_Btn_Library}"/>
+                        Style="{StaticResource TitleNameButton}" Margin="{DynamicResource CaptionSearchMargin}"
+                        ToolTip="{DynamicResource Str_Btn_Library}">
+                    <StackPanel Orientation="Horizontal">
+                        <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TitleLibraryLabel" RenderTransform="{DynamicResource FileNameTransform}"
+                                   FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
+                                   TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
+                                   RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="6,0,0,0"
+                                   MaxWidth="240" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Button>
                 <!-- KillerShell's window buttons, copied as they are. 98SE swaps the font glyphs for Win98's
                      drawn ones: the minimize bar sits at the foot, the maximize box has its thick title bar
                      (Chrome.Extras.cs UpdateCaptionGlyphs). -->

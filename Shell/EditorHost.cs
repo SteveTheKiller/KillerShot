@@ -490,14 +490,6 @@ namespace KillerShot.Shell
 
         private void NewCollectionButton_Click(object sender, RoutedEventArgs e) => Library.CreateCollection();
 
-
-        /// <summary>The library's title-bar name opens its database settings.</summary>
-        private void TitleLibraryLabel_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            e.Handled = true;
-            ShowLibrarySettings();
-        }
-
         /// <summary>Ctrl+L: the library over the open image, and back. With no image open the
         /// library is already showing, so it only takes focus.</summary>
         private void ToggleLibrary()
