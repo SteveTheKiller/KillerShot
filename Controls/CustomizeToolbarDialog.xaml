@@ -75,8 +75,19 @@
                                    FontFamily="{DynamicResource ChromeFontFamily}" FontSize="11" FontWeight="Bold"
                                    Foreground="{DynamicResource ChromeTextBrush}"/>
                         <TextBlock x:Name="SubtitleText" VerticalAlignment="Center" Margin="10,0,0,0"
-                                   FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                   Foreground="{DynamicResource MutedTextBrush}"/>
+                                   FontFamily="{DynamicResource UiFont}" FontSize="12" Tag="{DynamicResource UseDialogCaption}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                                    <!-- 98SE's caption is a dark gradient, where the muted gray can't be read. -->
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource ChromeTextBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         </StackPanel>
                         <!-- Same X as the About card: the family overlay glyph on a card, the classic caption button on 98SE. -->
                         <Button Content="&#xE8BB;" Click="Cancel_Click" Style="{StaticResource ChromeCloseButton}" ToolTip="{DynamicResource Str_Sys_Close}"

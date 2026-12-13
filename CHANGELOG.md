@@ -9,6 +9,7 @@
 - Window capture skips KillerShell's taskbar and desktop, as it does Windows' own, instead of offering them as windows.
 - Under a Windows contrast theme, the delete button in a confirm dialog keeps the contrast theme's colors.
 - In the keyboard shortcuts, the Edit heading and the editing keys have their color again instead of black.
+- In 98SE, the album manager's list, text and buttons keep their distance from the window's frame, and its name and the toolbar dialog's are readable in the title bar.
 
 ### Changed
 - The open library's name and its icon in the title bar are one outlined button that opens the album manager.
@@ -17,7 +18,7 @@
 - On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
 
 ### Added
-- The Scenes page (F10) puts your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, drag and resize anything in it, and switch scenes with Ctrl+Alt+1 to 9 and a fade, slide or cut. Record scene (Ctrl+R) saves it all as an MP4, scene changes included. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. While the page is open, KillerShot's own windows stay out of screenshots and screen shares, so a scene of your screen doesn't show itself.
+- The Scenes page (F10) puts your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, drag and resize anything in it, and switch scenes with Ctrl+Alt+1 to 9 and a fade, slide or cut. Record scene (Ctrl+R) saves it all as an MP4, scene changes included. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot.
 
 ## [1.3.1] - 2026-12-10
 

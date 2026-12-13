@@ -76,8 +76,19 @@
                                    FontFamily="{DynamicResource ChromeFontFamily}" FontSize="11" FontWeight="Bold"
                                    Foreground="{DynamicResource ChromeTextBrush}"/>
                         <TextBlock x:Name="SubtitleText" VerticalAlignment="Center" Margin="10,0,0,0"
-                                   FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                   Foreground="{DynamicResource MutedTextBrush}"/>
+                                   FontFamily="{DynamicResource UiFont}" FontSize="12" Tag="{DynamicResource UseDialogCaption}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                                    <!-- 98SE's caption is a dark gradient, where the muted gray can't be read. -->
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource ChromeTextBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                         </StackPanel>
                         <!-- Same X as the About card: the family overlay glyph on a card, the classic caption button on 98SE. -->
                         <Button Content="&#xE8BB;" Click="Cancel_Click" Style="{StaticResource ChromeCloseButton}" ToolTip="{DynamicResource Str_Sys_Close}"
@@ -92,9 +103,11 @@
                 </Border>
 
                 <!-- Body: the album and library controls, lent by MainWindow while the window is open. -->
-                <!-- The family dialog body inset (DialogBodyMargin, 8 on card themes); the lent scroller drops
-                     its own popup padding while it is here (LibrarySettingsPanel.ShowLibrarySettings). -->
-                <ContentControl x:Name="BodyHost" Grid.Row="1" Margin="{DynamicResource DialogBodyMargin}" Focusable="False"/>
+                <!-- 8 in every theme. 98SE's DialogBodyMargin is 1 at the sides, for a dialog that is one sunken
+                     list like Win98 Explorer's. This one has text, tiles and fields, which would touch the frame.
+                     The lent scroller drops its own popup padding while it is here
+                     (LibrarySettingsPanel.ShowLibrarySettings). -->
+                <ContentControl x:Name="BodyHost" Grid.Row="1" Margin="8" Focusable="False"/>
             </Grid>
             <Border Panel.ZIndex="9000" IsHitTestVisible="False" BorderBrush="{DynamicResource OverlayBevelOuterLightBrush}" BorderThickness="{DynamicResource OverlayBevelLightThickness}"/>
             <Border Panel.ZIndex="9000" IsHitTestVisible="False" BorderBrush="{DynamicResource OverlayBevelOuterDarkBrush}" BorderThickness="{DynamicResource OverlayBevelDarkThickness}"/>
