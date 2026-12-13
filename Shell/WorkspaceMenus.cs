@@ -97,6 +97,8 @@ public partial class MainWindow
     /// <summary>The collections sidebar's card: which side and how compact, then which collection and how it looks.</summary>
     private void FillSidebarMenu(ContextMenu menu)
     {
+        // The rail's right-click lands here too, whichever sidebar is beside it.
+        if (_scenesShown) { FillScenesSidebarMenu(menu); return; }
         menu.Items.Clear();
         if (_navigationStrip is not { } strip) return;
         // A collection's own card names it; the sidebar's card is about the sidebar.
@@ -140,7 +142,8 @@ public partial class MainWindow
         string? shown = Library.IsVisible ? views.FirstOrDefault(v => v.Item1 == Library.CurrentView).Item3 : null;
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Btn_Library"), shown == null ? null : Loc(shown)));
         var tiles = views.Select(v => new CardTile(v.Item2, Loc(v.Item3), v.Item4, () => ShowLibraryView(v.Item1))
-            { Checked = Library.IsVisible && Library.CurrentView == v.Item1 });
+            { Checked = Library.IsVisible && Library.CurrentView == v.Item1 })
+            .Append(new CardTile("", Loc("Str_Scenes"), "F10", ShowScenes) { Checked = _scenesShown });
         bool cards = Library.IsVisible && Library.CurrentView is "shelves";
         menu.Items.Add(ShotCards.Grid(menu, tiles, [ViewInfoCards.Tile(cards)]));
     }

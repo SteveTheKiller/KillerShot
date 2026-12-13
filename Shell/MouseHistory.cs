@@ -66,10 +66,12 @@ public partial class MainWindow
         bool files = Library.IsVisible && Library.FilesActive;
         if (direction < 0)
         {
+            if (LeaveScenes()) return true;
             if (_doc != null && !_libraryShown) { ToggleLibrary(); return true; }
             if (files && Library.Files.Navigation.CanGoBack) { _ = Library.Files.GoBack(); return true; }
             return false;
         }
+        if (_scenesShown) return false;
         // The picture was opened from this very place, so it is newer than any folder ahead in the
         // Files history; that history only comes next once the user leaves this place.
         if (_doc != null && _libraryShown && _pictureReturnPlace == LibraryPlace()) { ToggleLibrary(); return true; }

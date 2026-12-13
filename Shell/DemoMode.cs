@@ -296,6 +296,7 @@ internal static class SelfTestDemo
                 w.TestStripDock.DockTo(carousel);
                 await Shot($"demo-editor-{sidebar}-{carousel}");
             }
+            await w.TestScenes(Shot);
             w.Close();
             log.AppendLine("result=ok");
         }

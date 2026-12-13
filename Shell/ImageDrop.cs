@@ -167,6 +167,7 @@ public partial class MainWindow
         if (ImageDrag.Active || !HasImages(data)) return false;
         if (data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } paths)
         {
+            if (_scenesShown) return DropOnScene(paths);
             // A single dropped file follows Open, including the existing unsaved-edit prompt.
             if (!Library.IsVisible) return OpenPath(paths[0]);
             foreach (string path in paths) AddDroppedImage(ImageOutput.Load(path), File.GetLastWriteTime(path), Path.GetFileNameWithoutExtension(path));

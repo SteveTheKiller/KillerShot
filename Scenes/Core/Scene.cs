@@ -58,6 +58,14 @@ internal sealed class SceneSource
         copy.Effects = new(Effects);
         return copy;
     }
+
+    /// <summary>The same source again, as one of its own.</summary>
+    internal SceneSource Duplicate()
+    {
+        var copy = Copy();
+        copy.Id = Guid.NewGuid().ToString("N");
+        return copy;
+    }
 }
 
 /// <summary>A named arrangement of sources, from the back of the picture to the front.</summary>
@@ -68,4 +76,7 @@ internal sealed class Scene
     public List<SceneSource> Sources { get; set; } = [];
 
     internal Scene Copy() => new() { Id = Id, Name = Name, Sources = [.. Sources.Select(s => s.Copy())] };
+
+    /// <summary>The same arrangement as a scene of its own.</summary>
+    internal Scene Duplicate(string name) => new() { Name = name, Sources = [.. Sources.Select(s => s.Duplicate())] };
 }

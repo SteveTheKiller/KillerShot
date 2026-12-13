@@ -15,6 +15,24 @@ namespace KillerShot.Shell
 
         internal void TestShowAbout() => ShowAboutOverlay();
 
+        /// <summary>The Scenes page from nothing: no scenes, then one from each layout, a source with
+        /// its settings, and text with its own.</summary>
+        internal async Task TestScenes(Func<string, Task> shot)
+        {
+            ShowScenes();
+            await shot("demo-scenes-none");
+            foreach (var (layout, name) in SceneLayoutNames) Studio.Set.Add(CreateScene(layout, Loc(name)));
+            Studio.Edited();
+            await shot("demo-scenes-empty");
+            Studio.SwitchTo(Studio.Set.Scenes[0].Id);
+            _scenesPage!.Select(Studio.Set.Current!.Sources[^1].Id);
+            await shot("demo-scenes-webcam");
+            Studio.SwitchTo(Studio.Set.Scenes[4].Id);
+            _scenesPage.Select(Studio.Set.Current!.Sources[^1].Id);
+            await shot("demo-scenes-text");
+            LeaveScenes();
+        }
+
         internal void TestShowCaptureSettings() => ShowCaptureSettings();
 
         /// <summary>Self-test shots: the window content, with an open settings window drawn over it

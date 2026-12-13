@@ -6,7 +6,7 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
 {
     private readonly object _gate = new();
     private readonly Dictionary<(SourceKind, string), SceneFeed> _open = [];
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SceneFeed Feed, long Version, string Effects, SceneFrame Frame)> _changed = [];
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SceneFeed Feed, long Version, string Effects, SceneFrame Frame, SceneFrame? Spare)> _changed = [];
 
     /// <summary>Opens what these scenes show and closes everything else. A hidden source counts as
     /// not shown, so hiding the webcam turns its light off. During a change from one scene to
@@ -49,10 +49,11 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
         // A still monitor sends nothing new, so its effects are worked out once.
         string effects = string.Join('|', source.Effects.OrderBy(e => e.Key, StringComparer.Ordinal).Select(e => FormattableString.Invariant($"{e.Key}={e.Value}")));
         if (_changed.TryGetValue(source.Id, out var kept) && kept.Feed == feed && kept.Version == feed.Version && kept.Effects == effects) return kept.Frame;
-        var result = SourceEffects.Apply(source, frame, kept.Frame);
+        // Two buffers take turns, because the mixer tells a new picture from the last one by its frame.
+        var result = SourceEffects.Apply(source, frame, kept.Spare);
         // With every effect at zero the result is the feed's own buffer, which is not ours to keep.
         if (ReferenceEquals(result, frame)) _changed.TryRemove(source.Id, out _);
-        else _changed[source.Id] = (feed, feed.Version, effects, result);
+        else _changed[source.Id] = (feed, feed.Version, effects, result, kept.Frame);
         return result;
     }
 

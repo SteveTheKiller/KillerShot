@@ -1,0 +1,110 @@
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Media;
+using KillerShot.Scenes;
+
+namespace KillerShot.Shell;
+
+/// <summary>The scenes beside the stage. Choosing one puts it on right away.</summary>
+internal sealed class SceneSidebar : Border
+{
+    private readonly SceneStudio _studio;
+    private readonly ListBox _list = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0) };
+    private string _built = "";
+    private bool _syncing;
+
+    internal event Action? NewRequested;
+    /// <summary>Fills the card of the scene that was right-clicked.</summary>
+    internal Action<Scene, ContextMenu>? RowMenu { get; set; }
+    internal Button NewButton { get; }
+
+    internal SceneSidebar(SceneStudio studio)
+    {
+        _studio = studio;
+        Background = Brushes.Transparent;
+        Padding = new Thickness(8, 2, 8, 6);
+        ClipToBounds = true;
+        _list.ItemContainerStyle = CollectionBrowser.RowStyle();
+        _list.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        _list.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
+        ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
+        ScrollViewer.SetCanContentScroll(_list, false);
+        _list.SelectionChanged += (_, _) =>
+        {
+            if (!_syncing && _list.SelectedItem is ListBoxItem { Tag: string id }) _studio.SwitchTo(id);
+        };
+
+        NewButton = new Button { Margin = new Thickness(5, 10, 5, 4), Padding = new Thickness(10, 6, 10, 6), Content = PlusAnd("Str_Scene_New") };
+        NewButton.SetResourceReference(StyleProperty, "OutlineButton");
+        NewButton.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_New");
+        NewButton.Click += (_, _) => NewRequested?.Invoke();
+
+        // The button follows the last scene, and stays in view when the scenes scroll.
+        var grid = new Grid { VerticalAlignment = VerticalAlignment.Top };
+        grid.RowDefinitions.Add(new RowDefinition());
+        grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Grid.SetRow(NewButton, 1);
+        grid.Children.Add(_list);
+        grid.Children.Add(NewButton);
+        Child = grid;
+        _studio.Changed += Refresh;
+        Refresh();
+    }
+
+    internal static StackPanel PlusAnd(string key)
+    {
+        var text = new TextBlock { Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        text.SetResourceReference(TextBlock.TextProperty, key);
+        return new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Children = { new TextBlock { Text = "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 11, VerticalAlignment = VerticalAlignment.Center }, text },
+        };
+    }
+
+    /// <summary>Rebuilds the rows only when the scenes themselves changed, so switching keeps the
+    /// keyboard where it is.</summary>
+    internal void Refresh()
+    {
+        string now = string.Join('\n', _studio.Set.Scenes.Select(s => s.Id + s.Name));
+        _syncing = true;
+        try
+        {
+            if (now != _built)
+            {
+                _built = now;
+                _list.Items.Clear();
+                for (int i = 0; i < _studio.Set.Scenes.Count; i++) _list.Items.Add(Row(_studio.Set.Scenes[i], i));
+            }
+            _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == _studio.Set.Current?.Id);
+            if (_list.SelectedItem is ListBoxItem row) row.BringIntoView();
+        }
+        finally { _syncing = false; }
+        RefreshPictures();
+    }
+
+    /// <summary>The scenes that are not showing are drawn again, after a new theme or language.</summary>
+    internal void RefreshPictures()
+    {
+        foreach (var scene in _studio.Set.Scenes) _studio.ThumbOf(scene);
+    }
+
+    private ListBoxItem Row(Scene scene, int index)
+    {
+        var picture = new Image { Source = _studio.ThumbOf(scene), Stretch = Stretch.Uniform, FlowDirection = FlowDirection.LeftToRight };
+        RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
+        var frame = new Border { Child = picture, BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 0, 5) };
+        frame.SetResourceReference(BorderBrushProperty, "CardBorderBrush");
+        var lines = new StackPanel { Children = { frame, new TextBlock { Text = scene.Name, TextTrimming = TextTrimming.CharacterEllipsis } } };
+        string keys = index < 9 ? "Ctrl+Alt+" + (index + 1) : "";
+        if (keys.Length > 0) lines.Children.Add(new TextBlock { Text = keys, FontSize = 11, Opacity = .75, Margin = new Thickness(0, 2, 0, 0) });
+        var row = new ListBoxItem { Tag = scene.Id, Content = lines, ContextMenu = ShotCards.Menu() };
+        AutomationProperties.SetName(row, scene.Name);
+        if (keys.Length > 0) AutomationProperties.SetAcceleratorKey(row, keys);
+        // A right-click asks about a scene. It must not put it on the camera.
+        row.PreviewMouseRightButtonDown += (_, e) => e.Handled = true;
+        row.ContextMenuOpening += (_, _) => RowMenu?.Invoke(scene, row.ContextMenu);
+        return row;
+    }
+}

@@ -241,6 +241,7 @@ namespace KillerShot.Shell
         /// More menu in ToolbarShedOrder until the bar fits its width.</summary>
         private void ReflowToolbar()
         {
+            if (_scenesShown) { ApplySceneBar(); return; }
             if (_toolbarUnits.Count == 0) return;
             var byId = _toolbarUnits.ToDictionary(unit => unit.Id);
             var chosen = _toolbarLayout.More.ToHashSet();
@@ -322,7 +323,8 @@ namespace KillerShot.Shell
             var ids = _toolbarHidden ? _toolbarLayout.Left.Concat(_toolbarLayout.Right).Concat(_toolbarLayout.More).Distinct()
                 : _toolbarLayout.More.Concat(_toolbarLayout.Left.Concat(_toolbarLayout.Right).Where(_toolbarShed.Contains));
             var buttons = new List<CardTile>();
-            foreach (string id in ids)
+            if (_scenesShown) buttons.AddRange(SceneTiles());
+            else foreach (string id in ids)
             {
                 if (!byId.TryGetValue(id, out ToolbarUnit? unit)) continue;
                 Button target = unit.Main;

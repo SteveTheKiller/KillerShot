@@ -14,6 +14,11 @@ internal sealed class SceneMixer(int width, int height, Func<SceneSource, SceneF
     private TimeSpan? _switchedAt;
     private SceneTransition _how;
 
+    private Scene? _drawn;
+    private SceneFrame?[] _drawnFrom = [];
+
+    /// <summary>The last Render drew something. A scene where nothing moves is not drawn again.</summary>
+    internal bool Changed { get; private set; }
     internal int Width => width;
     internal int Height => height;
     internal SceneTransition Transition { get; set; }
@@ -53,12 +58,22 @@ internal sealed class SceneMixer(int width, int height, Func<SceneSource, SceneF
             if (_switchedAt is { } start && TransitionTime > TimeSpan.Zero) done = (now - start) / TransitionTime;
             if (done >= 1) _switchedAt = null;
         }
+        // Every new picture arrives in another frame than the one before it, so the same frames mean
+        // the same picture. An edit arrives as another scene.
+        var from = new SceneFrame?[scene.Sources.Count];
+        for (int i = 0; i < from.Length; i++)
+            if (scene.Sources[i].Visible) from[i] = frameOf(scene.Sources[i]);
+        SceneFrame? Taken(SceneSource source) => from[scene.Sources.IndexOf(source)];
         if (done >= 1)
         {
-            SceneCompositor.Draw(scene, frameOf, _output);
+            Changed = !ReferenceEquals(scene, _drawn) || !from.SequenceEqual(_drawnFrom);
+            if (Changed) SceneCompositor.Draw(scene, Taken, _output);
+            (_drawn, _drawnFrom) = (scene, from);
             return _output;
         }
-        SceneCompositor.Draw(scene, frameOf, _scene);
+        Changed = true;
+        _drawn = null;
+        SceneCompositor.Draw(scene, Taken, _scene);
         SceneTransitions.Blend(how, _before, _scene, done, _output);
         return _output;
     }

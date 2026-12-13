@@ -167,7 +167,11 @@ internal sealed class CollectionBrowser : ListBox
                 <s:CollectionPreview/>
             </DataTemplate>
             """);
-        ItemContainerStyle = (Style)System.Windows.Markup.XamlReader.Parse("""
+        ItemContainerStyle = RowStyle();
+    }
+
+    /// <summary>The sidebar's rows: hover, grain and the selection fill. The scenes use it too.</summary>
+    internal static Style RowStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
             <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                    xmlns:c="clr-namespace:KillerShot.Controls;assembly=KillerShot" TargetType="ListBoxItem">
                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -192,7 +196,6 @@ internal sealed class CollectionBrowser : ListBox
                 </ControlTemplate></Setter.Value></Setter>
             </Style>
             """);
-    }
 }
 
 /// <summary>A small photo preview for a virtualized collection row.</summary>

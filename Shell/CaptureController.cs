@@ -219,6 +219,25 @@ internal sealed partial class CaptureController
         Publish(result, taken, mode, interval, scanned: scanned);
     }
 
+    /// <summary>Lets the user draw a region and returns it, without taking a capture. Null when they
+    /// changed their mind.</summary>
+    internal async Task<Win32.RECT?> PickRegionAsync()
+    {
+        if (_busy || (_video ?? App.Instance.Video)?.IsRecording == true) return null;
+        _busy = true;
+        Action? restore = null;
+        try
+        {
+            if (HideEditor != null) restore = await HideEditor();
+            return await new RegionSelector(Freeze(false)).RunAsync() is { Width: >= 8, Height: >= 8 } region ? region : null;
+        }
+        finally
+        {
+            _busy = false;
+            restore?.Invoke();
+        }
+    }
+
     /// <summary>Scrolling capture: pick a region, scroll it, and the stitched page is delivered like
     /// any capture. Nothing is sent to the scrolled program.</summary>
     public async Task ScrollingCapture()

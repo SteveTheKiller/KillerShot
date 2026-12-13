@@ -78,7 +78,7 @@ public partial class MainWindow
     /// and a turn or trim of a very large picture that runs out of memory leaves it as it was.</summary>
     private bool RunImageCommand(Action action)
     {
-        if (_doc == null || Library.IsVisible) return false;
+        if (_doc == null || Library.IsVisible || _scenesShown) return false;
         Editor.CommitText();
         try { action(); }
         catch (OutOfMemoryException error) { StatusText.Text = error.Message; }
@@ -118,7 +118,7 @@ public partial class MainWindow
             if (ClipboardImages.FromClipboard() is not { } image) { StatusText.Text = Loc("Str_Status_NoClipboardImage"); return; }
             if (App.Instance.SetDocument(new KillerShot.Editor.EditorDocument(image)))
             {
-                if (_libraryShown) { _libraryShown = false; SyncLibraryVisibility(); }
+                if (_libraryShown || _scenesShown) { _libraryShown = _scenesShown = false; SyncLibraryVisibility(); }
                 StatusText.Text = string.Format(Loc("Str_Status_Pasted"), image.PixelWidth, image.PixelHeight);
             }
         }

@@ -43,6 +43,7 @@ namespace KillerShot.Shell
             {
                 if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
                 else if (AboutOverlay.Visibility == Visibility.Visible) FadeOverlayOut(AboutOverlay);
+                else if (_scenesShown) EscapeOnScenes();
                 else if (_libraryShown && !TypingInField()) ToggleLibrary();   // back to the open image
                 else if (!Editor.CancelGesture()) return;
                 e.Handled = true;
@@ -58,7 +59,7 @@ namespace KillerShot.Shell
 
             // Alt+Left leaves the open picture for the library, as the toolbar's Back and the
             // mouse's back button do. In the library the Files page walks its own folder history.
-            if (alt && !ctrl && !shift && dockKey == Key.Left && EditorWorkspaceActive && !TypingInField())
+            if (alt && !ctrl && !shift && dockKey == Key.Left && (EditorWorkspaceActive || _scenesShown) && !TypingInField())
             {
                 HistoryStep(-1);
                 e.Handled = true;
@@ -89,6 +90,14 @@ namespace KillerShot.Shell
             if (!ctrl && !alt && !shift && e.Key == Key.F9)
             {
                 if (!e.IsRepeat && NavigationDock.ShowPane) NavigationDock.Toggle();
+                e.Handled = true;
+                return;
+            }
+
+            // F10 opens the Scenes page. Windows sends it as a system key, for the menu bar there isn't.
+            if (!ctrl && !alt && !shift && dockKey == Key.F10)
+            {
+                if (!e.IsRepeat) ShowScenes();
                 e.Handled = true;
                 return;
             }
@@ -184,6 +193,13 @@ namespace KillerShot.Shell
                 ShowCaptureSettings();
                 e.Handled = true;
                 return;
+            }
+
+            // The picture under the Scenes page is out of sight, so its keys stop here.
+            if (_scenesShown)
+            {
+                if (HandleSceneKey(dockKey, ctrl, alt, shift)) { e.Handled = true; return; }
+                if (!ctrl || alt || !SceneAllows(e.Key, shift)) return;
             }
 
             if (ctrl && !alt)

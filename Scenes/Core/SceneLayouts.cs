@@ -21,5 +21,14 @@ internal static class SceneLayouts
         },
     };
 
+    /// <summary>Where a source lands when it is added to a scene.</summary>
+    internal static SceneRect PlaceFor(SourceKind kind, Scene scene) => kind switch
+    {
+        SourceKind.Text => new(0.1, 0.41, 0.8, 0.18),
+        _ when scene.Sources.Count == 0 => SceneRect.Full,
+        SourceKind.Webcam => new(0.72, 0.69, 0.25, 0.27),
+        _ => new(0.2, 0.2, 0.6, 0.6),
+    };
+
     private static SceneSource Source(SourceKind kind, SceneRect place) => new() { Kind = kind, Place = place };
 }

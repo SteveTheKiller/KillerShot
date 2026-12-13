@@ -94,7 +94,7 @@ namespace KillerShot.Shell
             if (_doc != null) _doc.Changed -= RefreshDocumentUi;
             // A new image comes to the front; the library steps back.
             bool changed = !ReferenceEquals(doc, _doc);
-            if (changed) _libraryShown = false;
+            if (changed) _libraryShown = _scenesShown = false;
             _doc = doc;
             Editor.Document = doc;
             if (_doc != null) _doc.Changed += RefreshDocumentUi;
@@ -128,14 +128,14 @@ namespace KillerShot.Shell
             string name = _doc?.FilePath is string p ? System.IO.Path.GetFileName(p) : "";
             RefreshDocumentQr();
             TitleFileLabel.Text = PlainTitleFileLabel.Text = name + (_doc?.Dirty == true && name.Length > 0 ? " *" : "");
-            TitleFileLabel.Visibility = PlainTitleFileLabel.Visibility = name.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            SyncTitleFile();
             Title = name.Length > 0 ? name + " - KillerShot" : "KillerShot";
             RefreshFooter();
         }
 
         private void RefreshFooter()
         {
-            if (_doc == null) { ImageInfoText.Text = ""; return; }
+            if (_doc == null || _scenesShown) { ImageInfoText.Text = ""; return; }
             // The zoom shows on the footer's zoom button (FooterView.cs).
             string zoom = Math.Round(Editor.Zoom * 100).ToString(CultureInfo.CurrentCulture) + "%";
             if (!Equals(ZoomLevelBtn.Content, zoom)) ZoomLevelBtn.Content = zoom;
@@ -427,7 +427,7 @@ namespace KillerShot.Shell
         private bool _libraryShown;
 
         [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(_doc))]
-        private bool EditorWorkspaceActive => _doc != null && !_libraryShown;
+        private bool EditorWorkspaceActive => _doc != null && !_libraryShown && !_scenesShown;
 
         private void SyncEditorCommands()
         {
@@ -482,7 +482,7 @@ namespace KillerShot.Shell
         /// over an open picture as the rail's search button did.</summary>
         private void SearchBox_GotKeyboardFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
         {
-            if (_doc == null || _libraryShown) return;
+            if (!_scenesShown && (_doc == null || _libraryShown)) return;
             ToggleLibrary();
             // Showing the library hands it focus; the box keeps it, since that is where the typing goes.
             SearchBox.Focus();
@@ -495,7 +495,9 @@ namespace KillerShot.Shell
         private void ToggleLibrary()
         {
             Editor.CommitText();
-            _libraryShown = _doc != null && !_libraryShown;
+            // From the Scenes page it always means the library, whatever was under the page.
+            _libraryShown = _doc != null && (_scenesShown || !_libraryShown);
+            _scenesShown = false;
             SyncLibraryVisibility();
             RememberPictureReturn();
             if (Library.IsVisible) Library.Focus();
@@ -503,10 +505,11 @@ namespace KillerShot.Shell
 
         private void SyncLibraryVisibility()
         {
-            bool library = _doc == null || _libraryShown;
+            bool library = !_scenesShown && (_doc == null || _libraryShown);
             Library.Visibility = library ? Visibility.Visible : Visibility.Collapsed;
             SyncStripPlacement();
-            EditorScroll.Visibility = library ? Visibility.Collapsed : Visibility.Visible;
+            EditorScroll.Visibility = library || _scenesShown ? Visibility.Collapsed : Visibility.Visible;
+            SyncSceneChrome();
             SyncEditorCommands();
             SyncContentPane();
             SyncFooterView();
@@ -603,7 +606,7 @@ namespace KillerShot.Shell
             }
             menu.Items.Add(new Separator());
             var library = new MenuItem { Header = Loc("Str_Recent_ShowLibrary"), InputGestureText = "Ctrl+L" };
-            library.Click += (_, _) => { if (_doc != null) { _libraryShown = true; SyncLibraryVisibility(); RememberPictureReturn(); } };
+            library.Click += (_, _) => { if (_scenesShown || _doc != null && !_libraryShown) ToggleLibrary(); };
             menu.Items.Add(library);
         }
 
@@ -674,7 +677,7 @@ namespace KillerShot.Shell
         internal void CommitPendingText() => Editor.CommitText();
         internal void SaveDocumentForExit()
         {
-            _libraryShown = false;
+            _libraryShown = _scenesShown = false;
             SyncLibraryVisibility();
             Save();
         }

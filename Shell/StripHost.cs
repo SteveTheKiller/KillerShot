@@ -131,7 +131,7 @@ namespace KillerShot.Shell
         private void SyncStripPane()
         {
             // Visibility, not IsVisible: this also runs before the window is shown and while it is in the tray.
-            bool showPane = !(Library.Visibility == Visibility.Visible && Library.CurrentView is "flow" or "shelves" or "files");
+            bool showPane = !_scenesShown && !(Library.Visibility == Visibility.Visible && Library.CurrentView is "flow" or "shelves" or "files");
             bool railChanged = StripDock.RailSize != 24;
             bool paneChanged = StripDock.ShowPane != showPane;
             StripDock.RailSize = 24;

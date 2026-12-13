@@ -29,8 +29,9 @@ namespace KillerShot.Shell
     {
         /// <summary>What a binding belongs to. Drives the color of the bar under a key on the
         /// map and the group it lands in on the list. The names match the KsCat theme brushes:
-        /// View is zoom, Nav is the tools, Appt is editing, File is files and capture.</summary>
-        private enum KsCat { View, Nav, Appt, File, Help }
+        /// View is zoom, Nav is the tools, Edit is editing, File is files and capture. Every name
+        /// here needs its brush in every theme, or the group is drawn in black.</summary>
+        private enum KsCat { View, Nav, Edit, File, Help }
         private enum KsLayer { Base, Ctrl, Alt, CtrlShift }
 
         /// <summary>
@@ -69,6 +70,8 @@ namespace KillerShot.Shell
             new("F7",       "Str_Lib_ViewGrid",     KsCat.View, false, "F7"),
             new("F8",       "Str_Lib_ViewTimeline", KsCat.View, false, "F8"),
             new("F9",       "Str_Sidebar_Title",    KsCat.View, false, "F9"),
+            new("F10",      "Str_Scenes",           KsCat.View, false, "F10"),
+            new("Ctrl+Alt+1-9", "Str_KS_Scene",     KsCat.View, false),
             new("Ctrl+T",   "Str_TT_NewTab", KsCat.File, true, "T"),
             new("Ctrl+W",   "Str_TT_CloseTab", KsCat.File, true, "W"),
             new("Ctrl+Tab", "Str_Ks_NextTab", KsCat.File, true, "Tab"),
@@ -87,32 +90,32 @@ namespace KillerShot.Shell
             new("X",        "Str_Tool_Redact",      KsCat.Nav, false, "X"),
             new("C",        "Str_Tool_Crop",        KsCat.Nav, false, "C"),
 
-            new("Ctrl+Z",   "Str_KS_Undo",      KsCat.Appt, true,  "Z"),
-            new("Ctrl+Y",   "Str_KS_Redo",      KsCat.Appt, true,  "Y"),
-            new("Ctrl+Shift+Z", "Str_KS_Redo",  KsCat.Appt, true,  "Z"),
-            new("Ctrl+C",   "Str_KS_Copy",      KsCat.Appt, true,  "C"),
-            new("Ctrl+V",   "Str_Img_Paste",    KsCat.Appt, true,  "V"),
-            new("Ctrl+Shift+C", "Str_Btn_CopyText", KsCat.Appt, true, "C"),
+            new("Ctrl+Z",   "Str_KS_Undo",      KsCat.Edit, true,  "Z"),
+            new("Ctrl+Y",   "Str_KS_Redo",      KsCat.Edit, true,  "Y"),
+            new("Ctrl+Shift+Z", "Str_KS_Redo",  KsCat.Edit, true,  "Z"),
+            new("Ctrl+C",   "Str_KS_Copy",      KsCat.Edit, true,  "C"),
+            new("Ctrl+V",   "Str_Img_Paste",    KsCat.Edit, true,  "V"),
+            new("Ctrl+Shift+C", "Str_Btn_CopyText", KsCat.Edit, true, "C"),
             new("Ctrl+Shift+V", "Str_Img_PasteNew", KsCat.File, true, "V"),
-            new("Del or Backspace", "Str_KS_Delete", KsCat.Appt, false, "Del", "Back"),
-            new("Ctrl+A",   "Str_KS_SelectAllMarks", KsCat.Appt, true, "A"),
-            new("Ctrl+click", "Str_KS_AddToSelection", KsCat.Appt, true),
-            new("Ctrl+D",   "Str_KS_Duplicate",  KsCat.Appt, true, "D"),
-            new("Ctrl+] or Ctrl+[", "Str_KS_Layer", KsCat.Appt, true, "RBr", "LBr"),
-            new("F2",       "Str_KS_EditText",   KsCat.Appt, false, "F2"),
-            new("Arrows",   "Str_KS_Nudge",     KsCat.Appt, false, "Left", "Up", "Right", "Down"),
-            new("Ctrl+Arrows", "Str_KS_ResizeMark", KsCat.Appt, true, "Left", "Up", "Right", "Down"),
-            new("Tab or Shift+Tab", "Str_KS_NextMark", KsCat.Appt, false, "Tab"),
-            new("Enter",    "Str_KS_PlaceMark", KsCat.Appt, false, "Enter"),
-            new("Shift+Enter", "Str_KS_NewLine", KsCat.Appt, false),
-            new("Ctrl+H",   "Str_Img_RotateRight", KsCat.Appt, true, "H"),
-            new("Ctrl+G",   "Str_Img_RotateLeft",  KsCat.Appt, true, "G"),
-            new("Ctrl+Shift+H", "Str_Img_FlipH",   KsCat.Appt, true, "H"),
-            new("Ctrl+Shift+G", "Str_Img_FlipV",   KsCat.Appt, true, "G"),
-            new("Ctrl+I",   "Str_Img_Resize",      KsCat.Appt, true, "I"),
-            new("Ctrl+M",   "Str_Img_Margin",      KsCat.Appt, true, "M"),
-            new("Ctrl+T",   "Str_Img_AutoCrop",    KsCat.Appt, true, "T"),
-            new("Ctrl+Shift+O", "Str_Img_InsertFile", KsCat.Appt, true, "O"),
+            new("Del or Backspace", "Str_KS_Delete", KsCat.Edit, false, "Del", "Back"),
+            new("Ctrl+A",   "Str_KS_SelectAllMarks", KsCat.Edit, true, "A"),
+            new("Ctrl+click", "Str_KS_AddToSelection", KsCat.Edit, true),
+            new("Ctrl+D",   "Str_KS_Duplicate",  KsCat.Edit, true, "D"),
+            new("Ctrl+] or Ctrl+[", "Str_KS_Layer", KsCat.Edit, true, "RBr", "LBr"),
+            new("F2",       "Str_KS_EditText",   KsCat.Edit, false, "F2"),
+            new("Arrows",   "Str_KS_Nudge",     KsCat.Edit, false, "Left", "Up", "Right", "Down"),
+            new("Ctrl+Arrows", "Str_KS_ResizeMark", KsCat.Edit, true, "Left", "Up", "Right", "Down"),
+            new("Tab or Shift+Tab", "Str_KS_NextMark", KsCat.Edit, false, "Tab"),
+            new("Enter",    "Str_KS_PlaceMark", KsCat.Edit, false, "Enter"),
+            new("Shift+Enter", "Str_KS_NewLine", KsCat.Edit, false),
+            new("Ctrl+H",   "Str_Img_RotateRight", KsCat.Edit, true, "H"),
+            new("Ctrl+G",   "Str_Img_RotateLeft",  KsCat.Edit, true, "G"),
+            new("Ctrl+Shift+H", "Str_Img_FlipH",   KsCat.Edit, true, "H"),
+            new("Ctrl+Shift+G", "Str_Img_FlipV",   KsCat.Edit, true, "G"),
+            new("Ctrl+I",   "Str_Img_Resize",      KsCat.Edit, true, "I"),
+            new("Ctrl+M",   "Str_Img_Margin",      KsCat.Edit, true, "M"),
+            new("Ctrl+T",   "Str_Img_AutoCrop",    KsCat.Edit, true, "T"),
+            new("Ctrl+Shift+O", "Str_Img_InsertFile", KsCat.Edit, true, "O"),
 
             new("Ctrl+N",   "Str_KS_NewCapture", KsCat.File, true, "N"),
             new("Ctrl+Enter", "Str_Review_Accept", KsCat.File, true, "Enter"),
@@ -189,7 +192,7 @@ namespace KillerShot.Shell
         private static readonly (KsCat Cat, string TitleKey)[] KsGroups =
         [
             (KsCat.View, "Str_KS_GrpView"), (KsCat.Nav,  "Str_KS_GrpTools"),
-            (KsCat.Help, "Str_KS_GrpHelp"), (KsCat.Appt, "Str_KS_GrpEdit"),
+            (KsCat.Help, "Str_KS_GrpHelp"), (KsCat.Edit, "Str_KS_GrpEdit"),
             (KsCat.File, "Str_KS_GrpFile"),
         ];
 

@@ -16,6 +16,9 @@ namespace KillerShot
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KillerShot");
         private static string FilePath => Path.Combine(Dir, "settings.json");
 
+        /// <summary>The folder the settings are in, for what is kept beside them.</summary>
+        internal static string Folder { get { lock (Gate) return Dir; } }
+
         /// <summary>Points the settings at another folder. Used by the self-tests so a test run
         /// never touches the user's choices. Call before the first read.</summary>
         internal static void UseFolder(string dir)

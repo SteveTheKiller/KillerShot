@@ -41,6 +41,8 @@ namespace KillerShot.Shell
                 _footerViews.Add((button, view));
                 FooterLibraryViews.Children.Add(button);
             }
+            _scenesRadio = FooterRadio("FooterLibraryView", "", "Str_Scenes", "F10", ShowScenes);
+            FooterLibraryViews.Children.Add(_scenesRadio);
 
             Library.ViewChanged += SyncFooterView;
             StripDock.LayoutChanged += SyncFooterView;
@@ -98,14 +100,14 @@ namespace KillerShot.Shell
         private void ShowLibraryView(string view)
         {
             Library.SetView(view);
-            if (_doc != null && !_libraryShown) ToggleLibrary();
+            if (_scenesShown || _doc != null && !_libraryShown) ToggleLibrary();
             SyncFooterView();
         }
 
         private void ShowLibraryGroup(string group)
         {
             Library.SetGroup(group);
-            if (_doc != null && !_libraryShown) ToggleLibrary();
+            if (_scenesShown || _doc != null && !_libraryShown) ToggleLibrary();
             SyncFooterView();
         }
 
@@ -120,7 +122,7 @@ namespace KillerShot.Shell
         private void SyncFooterView()
         {
             bool library = Library.Visibility == Visibility.Visible;
-            bool picture = !library && _doc != null;
+            bool picture = !library && !_scenesShown && _doc != null;
             FooterZoomControls.Visibility = picture ? Visibility.Visible : Visibility.Collapsed;
             _footerSyncing = true;
             try
@@ -129,6 +131,7 @@ namespace KillerShot.Shell
                 foreach (var (button, view) in _footerStripViews) button.IsChecked = stripView == view;
                 // Over a picture none is underlined: the library is not what is showing.
                 foreach (var (button, view) in _footerViews) button.IsChecked = library && Library.CurrentView == view;
+                if (_scenesRadio != null) _scenesRadio.IsChecked = _scenesShown;
                 // The timeline is a line of days, so it is always by date.
                 bool grouped = Library.CurrentView != "timeline" && !Library.FilesActive;
                 foreach (var (button, group) in _footerGroups)
