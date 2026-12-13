@@ -59,9 +59,15 @@ internal abstract class SceneFeed : IDisposable
         }
     }
 
-    /// <summary>Hands over the picture from Begin.</summary>
+    /// <summary>Hands over the picture from Begin, unless it is the same as the last one. Windows
+    /// sends a screen again whenever anything on it is redrawn, even a window that is kept out of
+    /// capture. Passing that on would redraw the scene, which redraws the screen, without end.</summary>
     protected void Publish()
     {
+        SceneFrame? last;
+        lock (_gate) last = !_hasPicture ? null : _waiting ? _finished : _drawing;
+        // Only this thread fills a picture, so the last one cannot change while it is compared.
+        if (last != null && last.Width == _filling!.Width && last.Height == _filling.Height && last.Pixels.AsSpan().SequenceEqual(_filling.Pixels)) return;
         lock (_gate)
         {
             (_filling, _finished) = (_finished, _filling);

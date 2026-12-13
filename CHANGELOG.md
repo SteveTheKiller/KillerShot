@@ -17,7 +17,7 @@
 - On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
 
 ### Added
-- The Scenes page (F10) puts your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, drag and resize anything in it, and switch scenes with Ctrl+Alt+1 to 9 and a fade, slide or cut. Record scene (Ctrl+R) saves it all as an MP4, scene changes included.
+- The Scenes page (F10) puts your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, drag and resize anything in it, and switch scenes with Ctrl+Alt+1 to 9 and a fade, slide or cut. Record scene (Ctrl+R) saves it all as an MP4, scene changes included. While the page is open, KillerShot's own windows stay out of screenshots and screen shares, so a scene of your screen doesn't show itself.
 
 ## [1.3.1] - 2026-12-10
 
