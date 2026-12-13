@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">הצגת יומן שינויים לאחר עדכונים</sys:String>
     <sys:String x:Key="Str_Scenes">סצנות</sys:String>
     <sys:String x:Key="Str_KS_Scene">מעבר לסצנה 1 עד 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">הקלטת הסצנה</sys:String>
+    <sys:String x:Key="Str_KS_Camera">הפעלה או עצירה של המצלמה</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">הפעלת המצלמה</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">עצירת המצלמה</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">במצלמה</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">המצלמה מופעלת</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">המצלמה פועלת, 1080p ב-30 פריימים לשנייה</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">המצלמה לא הופעלה.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">מצלמת KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ותוכנות אחרות יכולות להציג את הסצנה כמצלמת רשת בשם KillerShot. כדי להוסיף אותה נדרשת הרשאת מנהל מערכת פעם אחת.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">הוספת המצלמה</sys:String>
     <sys:String x:Key="Str_Scene_New">סצנה חדשה</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">בחירת פריסה. אפשר להזיז או לשנות כל דבר בה אחר כך.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">מסך ומצלמת רשת</sys:String>

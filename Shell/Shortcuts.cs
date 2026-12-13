@@ -221,6 +221,7 @@ namespace KillerShot.Shell
                     case Key.L when shift: ShowLibrarySettings(); break;
                     case Key.L: ToggleLibrary(); break;
                     case Key.F when Library.IsVisible: Library.FocusSearch(); break;
+                    case Key.K when _scenesShown && !shift: if (!e.IsRepeat) ToggleCamera(); break;
                     case Key.R when shift: if (!e.IsRepeat) App.Instance.Video?.TogglePause(); break;
                     case Key.D when shift:
                         if (!e.IsRepeat && App.Instance.Video is { IsRecording: true } recording) _ = recording.StopAsync(true);

@@ -30,6 +30,13 @@ namespace KillerShot.Shell
             Studio.SwitchTo(Studio.Set.Scenes[4].Id);
             _scenesPage.Select(Studio.Set.Current!.Sources[^1].Id);
             await shot("demo-scenes-text");
+            // The page as it looks with the camera on. No camera is made.
+            Studio.SwitchTo(Studio.Set.Scenes[0].Id);
+            _scenesPage.Select(null);
+            Camera.Pretend(Scenes.CameraState.On);
+            await shot("demo-scenes-camera");
+            Camera.Pretend(Scenes.CameraState.Off);
+            await shot("demo-scenes-camera-off");
             LeaveScenes();
         }
 

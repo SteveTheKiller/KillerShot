@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Жаңартудан кейін өзгерістер тізімін көрсету</sys:String>
     <sys:String x:Key="Str_Scenes">Көріністер</sys:String>
     <sys:String x:Key="Str_KS_Scene">1-ден 9-ға дейінгі көрініске ауысу</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Көріністі жазу</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Камераны қосу немесе өшіру</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Камераны қосу</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Камераны өшіру</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Камерада</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Камера қосылуда</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Камера қосулы, 1080p, 30 кадр/с</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Камера қосылмады.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot камерасы</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom және басқа қолданбалар көріністі KillerShot атты веб-камера ретінде көрсете алады. Оны қосу үшін бір рет әкімші рұқсаты қажет.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Камера қосу</sys:String>
     <sys:String x:Key="Str_Scene_New">Жаңа көрініс</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Орналасуды таңдаңыз. Ондағы барлық нәрсені кейін жылжытуға немесе өзгертуге болады.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Экран және веб-камера</sys:String>

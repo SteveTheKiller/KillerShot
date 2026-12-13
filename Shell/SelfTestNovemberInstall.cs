@@ -26,6 +26,8 @@ internal static class SelfTestNovemberInstall
             report.Add("a Store build reports updates through the Microsoft Store and never downloads the framework-dependent exe PASS");
             PerUserHelperUninstall(folder);
             report.Add("per-user uninstall removes the Print Screen helper before the worker, silent mode reports it as a leftover, and a helper relaunch is never rejected PASS");
+            CameraInstall(folder);
+            report.Add("the camera installs, replaces an older one that Windows still has open, refuses an unsigned one and leaves nothing registered after removal PASS");
             CompanionConfigurationRequired(folder);
             report.Add("configured companion requires complete launch arguments before publication is prepared PASS");
             ConfiguredCompanionLaunch(folder, fail: false);
@@ -129,6 +131,53 @@ internal static class SelfTestNovemberInstall
                 throw new InvalidOperationException($"The Store About card offered an update: text={host.UpdateText}, visible={host.UpdateVisible}, enabled={host.UpdateEnabled}.");
         }
         finally { UpdateService.IsStoreBuild = original; }
+    }
+
+    /// <summary>In a scratch folder and a scratch key. A loaded DLL stands in for Windows' camera
+    /// service, which can keep the file open.</summary>
+    private static void CameraInstall(string folder)
+    {
+        static void Check(bool met, string problem) { if (!met) throw new InvalidOperationException(problem); }
+        string target = Path.Combine(folder, "camera", CameraSetup.FileName);
+        string scratch = @"Software\KillerShot.SelfTest." + Guid.NewGuid().ToString("N");
+        var later = new List<string>();
+        var schedule = DeferredUninstall.ScheduleRemoval;
+        DeferredUninstall.ScheduleRemoval = path => { later.Add(path); return true; };
+        IntPtr loaded = IntPtr.Zero;
+        try
+        {
+            using var classes = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(scratch);
+            Check(!CameraSetup.IsInstalled(target, classes), "A camera that was never installed counts as installed.");
+            bool refused = false;
+            string unsigned = Path.Combine(folder, "unsigned", CameraSetup.FileName);
+            try { CameraSetup.Install(unsigned, classes, requireSignature: true); }
+            catch (System.Security.SecurityException) { refused = true; }
+            // Once the camera in the repository is signed, the check passes instead.
+            Check(refused != File.Exists(unsigned), "The camera's signature was not checked before it went in.");
+            Check(!refused || classes.SubKeyCount == 0, "A refused camera was registered.");
+
+            CameraSetup.Install(target, classes, requireSignature: false);
+            Check(CameraSetup.IsInstalled(target, classes), "The installed camera does not count as installed.");
+            loaded = System.Runtime.InteropServices.NativeLibrary.Load(target);
+            CameraSetup.Install(target, classes, requireSignature: false);
+            Check(later.Count == 0, "Installing the same camera again replaced it.");
+            CameraSetup.Remove(target, classes);
+            Check(!File.Exists(target) && later.Count == 1 && File.Exists(later[0]), "A camera in use was not moved aside.");
+            Check(classes.SubKeyCount == 0, "The removed camera is still registered.");
+
+            File.WriteAllText(target, "an older camera");
+            Check(!CameraSetup.IsInstalled(target, classes), "An older camera counts as installed.");
+            CameraSetup.Install(target, classes, requireSignature: false);
+            Check(CameraSetup.IsInstalled(target, classes), "The older camera was not replaced.");
+            CameraSetup.Remove(target, classes);
+            Check(!File.Exists(target), "The camera stayed after removal.");
+        }
+        finally
+        {
+            if (loaded != IntPtr.Zero) System.Runtime.InteropServices.NativeLibrary.Free(loaded);
+            DeferredUninstall.ScheduleRemoval = schedule;
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(scratch, throwOnMissingSubKey: false);
+        }
     }
 
     private static void PerUserHelperUninstall(string folder)

@@ -34,6 +34,7 @@ internal static class SelfTestVideoOutput
             else if (scenario == "open") await OpenAsync(folder, evidence);
             else if (scenario == "cleanup-warning") await CleanupWarningAsync(evidence);
             else if (scenario == "scene") await SceneAsync(folder, evidence);
+            else if (scenario == "camera") await CameraAsync(folder, evidence);
             else throw new ArgumentException("Unknown video output scenario.");
             File.WriteAllLines(Path.Combine(folder, "video-output-report.txt"), new[] { "PASS: " + scenario }.Concat(evidence));
             code = 0;
@@ -242,15 +243,9 @@ internal static class SelfTestVideoOutput
         }
     }
 
-    /// <summary>Records the showing scene, switches scenes on the way, and looks at what was encoded.</summary>
-    private static async Task SceneAsync(string folder, List<string> evidence)
+    /// <summary>A studio with a blue scene and a red one, which is showing.</summary>
+    private static Scenes.SceneStudio RedAndBlue(string folder, out Scenes.Scene red, out Scenes.Scene blue)
     {
-        VideoSettings.Countdown = VideoSettings.CopyFile = VideoSettings.Notify = false;
-        // A scene is always a video, whatever the recordings of the desktop are.
-        VideoSettings.Format = "gif";
-        VideoSettings.Sound = Video.SoundSource.None;
-        RecordingStorage.Choice = RecordingStorage.Folder;
-
         Scenes.Scene Plain(string name, System.Windows.Media.Color color)
         {
             string file = Path.Combine(folder, name + ".png");
@@ -261,12 +256,81 @@ internal static class SelfTestVideoOutput
             using (var stream = File.Create(file)) encoder.Save(stream);
             return new() { Name = name, Sources = [new() { Kind = Scenes.SourceKind.Picture, Target = file }] };
         }
-        using var studio = new Scenes.SceneStudio(Path.Combine(folder, "scenes.json"));
+        var studio = new Scenes.SceneStudio(Path.Combine(folder, "scenes.json"));
         studio.Set.Transition = Scenes.SceneTransition.Cut;
-        var red = Plain("red", System.Windows.Media.Colors.Red);
-        var blue = Plain("blue", System.Windows.Media.Colors.Blue);
+        red = Plain("red", System.Windows.Media.Colors.Red);
+        blue = Plain("blue", System.Windows.Media.Colors.Blue);
         studio.Set.Add(blue);
         studio.Set.Add(red);
+        return studio;
+    }
+
+    /// <summary>Starts the camera and opens it the way another app does, through Windows. Needs the
+    /// camera installed (Services/CameraSetup.cs).</summary>
+    private static async Task CameraAsync(string folder, List<string> evidence)
+    {
+        if (!CameraSetup.IsReady) throw new InvalidOperationException("The camera this KillerShot carries is not installed.");
+        using var studio = RedAndBlue(folder, out var red, out var blue);
+        using var camera = new Scenes.SceneCamera(studio);
+        async Task Until(Func<bool> met, string what)
+        {
+            var limit = System.Diagnostics.Stopwatch.StartNew();
+            while (!met())
+            {
+                if (limit.Elapsed > TimeSpan.FromSeconds(20)) throw new InvalidOperationException($"{what}; state={camera.State}; sent={camera.Sent}; problem={camera.Problem}");
+                await Task.Delay(20);
+            }
+        }
+        // The colors went to the camera's format and back, so they are close and not exact.
+        async Task Shows(Scenes.WebcamFeed feed, int strong, string color)
+        {
+            await Until(() =>
+            {
+                if (feed.Latest() is not { } picture) return false;
+                int middle = (picture.Height / 2 * picture.Width + picture.Width / 2) * 4;
+                return picture.Pixels[middle + strong] > 200 && picture.Pixels[middle + 2 - strong] < 60 && picture.Pixels[middle + 1] < 60;
+            }, $"The camera never showed {color}; feed={feed.State} {feed.LastError?.Message}");
+        }
+        // Twice, because a camera that was stopped has to start again.
+        for (int round = 1; round <= 2; round++)
+        {
+            studio.SwitchTo(red.Id);
+            camera.Start();
+            await Until(() => camera.State == Scenes.CameraState.On, "The camera did not start");
+            using (var feed = new Scenes.WebcamFeed(Scenes.WebcamFeed.OwnCameraName))
+            {
+                feed.Start();
+                await Shows(feed, 2, "red");
+                studio.SwitchTo(blue.Id);
+                await Shows(feed, 0, "blue");
+                // A still scene has to keep coming, or the camera goes blank after two seconds.
+                int before = camera.Sent;
+                await Task.Delay(5000);
+                int sent = camera.Sent - before;
+                await Shows(feed, 0, "blue after five seconds");
+                evidence.Add($"round={round}; size={feed.Latest()!.Width}x{feed.Latest()!.Height}; sent_in_5s={sent}");
+                if (sent is < 135 or > 155) throw new InvalidOperationException($"The camera got {sent} pictures in five seconds instead of 150.");
+            }
+            camera.Stop();
+            await Until(() => camera.State == Scenes.CameraState.Off, "The camera did not stop");
+            if (camera.Problem != null) throw camera.Problem;
+            if (studio.Running) throw new InvalidOperationException("The scene's sources stayed open after the camera stopped.");
+        }
+        using var gone = new Scenes.WebcamFeed(Scenes.WebcamFeed.OwnCameraName);
+        gone.Start();
+        await Until(() => gone.State == Scenes.FeedState.Failed, "The stopped camera was still there");
+        evidence.Add("gone_after_stop=" + gone.Problem);
+    }
+
+    /// <summary>Records the showing scene, switches scenes on the way, and looks at what was encoded.</summary>
+    private static async Task SceneAsync(string folder, List<string> evidence)
+    {
+        VideoSettings.Countdown = VideoSettings.CopyFile = VideoSettings.Notify = false;
+        // A scene is always a video, whatever the recordings of the desktop are.
+        VideoSettings.Format = "gif";
+        VideoSettings.Sound = Video.SoundSource.None;
+        RecordingStorage.Choice = RecordingStorage.Folder;
+        using var studio = RedAndBlue(folder, out _, out var blue);
 
         using var tray = new TrayHost();
         var warnings = new List<string>();

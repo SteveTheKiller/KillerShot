@@ -824,6 +824,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Po posodobitvi pokaži seznam sprememb</sys:String>
     <sys:String x:Key="Str_Scenes">Prizori</sys:String>
     <sys:String x:Key="Str_KS_Scene">Preklopi na prizor od 1 do 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Posnemi prizor</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Vklopi ali izklopi kamero</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Vklopi kamero</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Izklopi kamero</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Na kameri</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Vklapljanje kamere</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera je vklopljena, 1080p, 30 sličic/s</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kamera se ni vklopila.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom in druge aplikacije lahko prikažejo prizor kot spletno kamero z imenom KillerShot. Za dodajanje je enkrat potrebno skrbniško dovoljenje.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Dodaj kamero</sys:String>
     <sys:String x:Key="Str_Scene_New">Nov prizor</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Izberite postavitev. Vse v njej lahko pozneje premaknete ali spremenite.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Zaslon in spletna kamera</sys:String>

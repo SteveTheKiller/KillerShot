@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Änderungen nach Updates anzeigen</sys:String>
     <sys:String x:Key="Str_Scenes">Szenen</sys:String>
     <sys:String x:Key="Str_KS_Scene">Zu Szene 1 bis 9 wechseln</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Szene aufnehmen</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Kamera starten oder beenden</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Kamera starten</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Kamera beenden</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Auf Kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Kamera wird gestartet</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera an, 1080p mit 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Die Kamera wurde nicht gestartet.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot-Kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom und andere Apps können die Szene als Webcam namens KillerShot anzeigen. Zum Hinzufügen ist einmal die Administratorberechtigung nötig.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Kamera hinzufügen</sys:String>
     <sys:String x:Key="Str_Scene_New">Neue Szene</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Layout auswählen. Alles darin lässt sich danach verschieben oder ändern.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Bildschirm und Webcam</sys:String>

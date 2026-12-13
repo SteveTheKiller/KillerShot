@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Mostrar as novidades após atualizações</sys:String>
     <sys:String x:Key="Str_Scenes">Cenas</sys:String>
     <sys:String x:Key="Str_KS_Scene">Alternar para a cena de 1 a 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Gravar cena</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Iniciar ou parar a câmera</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Iniciar câmera</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Parar câmera</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Na câmera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Iniciando a câmera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Câmera ligada, 1080p a 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">A câmera não iniciou.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Câmera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">O Teams, o Zoom e outros aplicativos podem mostrar sua cena como uma webcam chamada KillerShot. Para adicioná-la, é preciso permissão de administrador uma vez.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Adicionar câmera</sys:String>
     <sys:String x:Key="Str_Scene_New">Nova cena</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Escolha um layout. Tudo nele pode ser movido ou alterado depois.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Tela e webcam</sys:String>

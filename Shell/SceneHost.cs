@@ -26,7 +26,7 @@ public partial class MainWindow
     private SceneSidebar? _sceneSidebar;
     private RadioButton? _scenesRadio;
     private Popup? _newScene;
-    private Button? _recordScene;
+    private Button? _recordScene, _cameraButton;
     private readonly List<(Button Button, int Glyph, string Label, string? Keys, SourceKind? Adds)> _sceneButtons = [];
 
     private SceneStudio Studio => App.Instance.Studio;
@@ -166,6 +166,13 @@ public partial class MainWindow
         _recordScene.SetResourceReference(StyleProperty, "OutlineButton");
         _recordScene.Click += (_, _) => RecordScene();
         SceneActions.Children.Add(_recordScene);
+        _cameraButton = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(6, 0, 0, 0) };
+        _cameraButton.SetResourceReference(StyleProperty, "PrimaryButton");
+        _cameraButton.Click += (_, _) => ToggleCamera();
+        SceneActions.Children.Add(_cameraButton);
+        Camera.StateChanged += CameraChanged;
+        Closed += (_, _) => Camera.StateChanged -= CameraChanged;
+        CameraChanged();
         void Sync() { if (_scenesShown) ApplySceneBar(); }
         void VideoChanged() => Dispatcher.BeginInvoke(Sync);
         Studio.Changed += Sync;
@@ -192,15 +199,45 @@ public partial class MainWindow
         _ = video.StartSceneAsync(Studio, window);
     }
 
-    /// <summary>What the record button says, and whether there is anything to record.</summary>
-    private void SyncRecordScene(bool text = true)
+    // ---- the scene as a camera ----
+
+    private static SceneCamera Camera => App.Instance.Camera;
+
+    /// <summary>Starts the camera, installing it first when it never was, or stops it.</summary>
+    private void ToggleCamera()
     {
-        if (_recordScene == null) return;
-        string name = Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record");
-        _recordScene.Content = BuildToolbarContent(IconSize.Small,text ? LabelMode.Beside : LabelMode.None, Recording ? 0xE71A : 0xE7C8, name);
-        _recordScene.ToolTip = ShortcutHints.WithHint(name, "Ctrl+R");
-        AutomationProperties.SetName(_recordScene, name);
-        _recordScene.IsEnabled = Recording || Studio.Set.Current != null;
+        if (Camera.State != CameraState.Off) { Camera.Stop(); return; }
+        if (Studio.Set.Current == null) return;
+        StatusText.Text = "";
+        if (App.OfferCamera(this, out bool failed)) Camera.Start();
+        else if (failed) StatusText.Text = Loc("Str_Scene_CameraFailed");
+    }
+
+    private void CameraChanged()
+    {
+        if (_sceneSidebar != null) _sceneSidebar.OnCamera = Camera.State == CameraState.On;
+        if (!_scenesShown) return;
+        if (Camera.State == CameraState.Off && Camera.Problem is { } problem) StatusText.Text = Loc("Str_Scene_CameraFailed") + " " + problem.Message;
+        RefreshFooter();
+        ApplySceneBar();
+    }
+
+    private string CameraLabel => Loc(Camera.State == CameraState.Off ? "Str_Scene_StartCamera" : "Str_Scene_StopCamera");
+
+    /// <summary>What the record and camera buttons say, and whether there is anything to show.</summary>
+    private void SyncSceneActions(bool text = true)
+    {
+        if (_recordScene == null || _cameraButton == null) return;
+        void Say(Button button, int glyph, string name, string keys, bool enabled)
+        {
+            button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, glyph, name);
+            button.ToolTip = ShortcutHints.WithHint(name, keys);
+            AutomationProperties.SetName(button, name);
+            button.IsEnabled = enabled;
+        }
+        bool any = Studio.Set.Current != null;
+        Say(_recordScene, Recording ? 0xE71A : 0xE7C8, Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", Recording || any);
+        Say(_cameraButton, 0xE714, CameraLabel, "Ctrl+K", Camera.State is CameraState.On or CameraState.Starting || (Camera.State == CameraState.Off && any));
     }
 
     /// <summary>The user's icon size and text choice. With no text chosen the sources still get
@@ -231,8 +268,8 @@ public partial class MainWindow
             SceneActions.Measure(any);
             return SceneBar.DesiredSize.Width + SceneActions.DesiredSize.Width - SceneActions.Margin.Right <= room;
         }
-        SyncRecordScene();
-        if (!Fits()) SyncRecordScene(text: false);
+        SyncSceneActions();
+        if (!Fits()) SyncSceneActions(text: false);
         if (!Fits()) Lay(LabelMode.None);
     }
 
@@ -246,6 +283,8 @@ public partial class MainWindow
                 new Action(() => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button)))));
         if (Recording || Studio.Set.Current != null)
             yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene);
+        if (Camera.State != CameraState.Off || Studio.Set.Current != null)
+            yield return new CardTile(ToolbarGlyph(0xE714), CameraLabel, "Ctrl+K", ToggleCamera);
     }
 
     // ---- adding and changing sources ----
@@ -564,7 +603,7 @@ public partial class MainWindow
     /// opening a picture and the settings.</summary>
     private static bool SceneAllows(Key key, bool shift) => key switch
     {
-        Key.N or Key.O => !shift,
+        Key.N or Key.O or Key.K => !shift,
         Key.P or Key.X or Key.D => shift,
         Key.V => shift && !TypingInField(),
         Key.Q or Key.OemComma or Key.L or Key.R => true,

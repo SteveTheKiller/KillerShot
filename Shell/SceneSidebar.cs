@@ -11,8 +11,17 @@ internal sealed class SceneSidebar : Border
 {
     private readonly SceneStudio _studio;
     private readonly ListBox _list = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0) };
+    private static readonly SolidColorBrush OnAir = new(Color.FromRgb(0xF0, 0x47, 0x47));
     private string _built = "";
-    private bool _syncing;
+    private bool _syncing, _onCamera;
+    private readonly Dictionary<string, FrameworkElement> _marks = [];
+
+    /// <summary>Marks the showing scene as the one the camera has.</summary>
+    internal bool OnCamera
+    {
+        get => _onCamera;
+        set { _onCamera = value; SyncMarks(); }
+    }
 
     internal event Action? NewRequested;
     /// <summary>Fills the card of the scene that was right-clicked.</summary>
@@ -75,6 +84,7 @@ internal sealed class SceneSidebar : Border
             {
                 _built = now;
                 _list.Items.Clear();
+                _marks.Clear();
                 for (int i = 0; i < _studio.Set.Scenes.Count; i++) _list.Items.Add(Row(_studio.Set.Scenes[i], i));
             }
             _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == _studio.Set.Current?.Id);
@@ -82,7 +92,19 @@ internal sealed class SceneSidebar : Border
             if (_list.SelectedItem is ListBoxItem row) Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(row.BringIntoView));
         }
         finally { _syncing = false; }
+        SyncMarks();
         RefreshPictures();
+    }
+
+    private void SyncMarks()
+    {
+        foreach (var row in _list.Items.OfType<ListBoxItem>())
+        {
+            bool live = _onCamera && (string)row.Tag == _studio.Set.Current?.Id;
+            _marks[(string)row.Tag].Visibility = live ? Visibility.Visible : Visibility.Hidden;
+            if (live) row.SetResourceReference(AutomationProperties.ItemStatusProperty, "Str_Scene_OnCamera");
+            else row.ClearValue(AutomationProperties.ItemStatusProperty);
+        }
     }
 
     /// <summary>The scenes that are not showing are drawn again, after a new theme or language.</summary>
@@ -99,7 +121,17 @@ internal sealed class SceneSidebar : Border
         frame.SetResourceReference(BorderBrushProperty, "CardBorderBrush");
         var lines = new StackPanel { Children = { frame, new TextBlock { Text = scene.Name, TextTrimming = TextTrimming.CharacterEllipsis } } };
         string keys = index < 9 ? "Ctrl+Alt+" + (index + 1) : "";
-        if (keys.Length > 0) lines.Children.Add(new TextBlock { Text = keys, FontSize = 11, Opacity = .75, Margin = new Thickness(0, 2, 0, 0) });
+        var live = new TextBlock { FontSize = 11, Margin = new Thickness(5, 0, 0, 0) };
+        live.SetResourceReference(TextBlock.TextProperty, "Str_Scene_OnCamera");
+        var dot = new System.Windows.Shapes.Ellipse { Width = 7, Height = 7, Fill = OnAir, VerticalAlignment = VerticalAlignment.Center };
+        var mark = new StackPanel { Orientation = Orientation.Horizontal, Children = { dot, live } };
+        _marks[scene.Id] = mark;
+        DockPanel.SetDock(mark, Dock.Right);
+        lines.Children.Add(new DockPanel
+        {
+            Margin = new Thickness(0, 2, 0, 0),
+            Children = { mark, new TextBlock { Text = keys, FontSize = 11, Opacity = .75, TextTrimming = TextTrimming.CharacterEllipsis } },
+        });
         var row = new ListBoxItem { Tag = scene.Id, Content = lines, ContextMenu = ShotCards.Menu() };
         AutomationProperties.SetName(row, scene.Name);
         if (keys.Length > 0) AutomationProperties.SetAcceleratorKey(row, keys);

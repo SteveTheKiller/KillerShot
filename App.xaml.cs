@@ -41,6 +41,9 @@ public partial class App : Application
     /// window does not take the scene off the camera.</summary>
     internal Scenes.SceneStudio Studio => _studio ??= new(Path.Combine(KillerShot.Settings.Folder, "scenes.json"));
 
+    private Scenes.SceneCamera? _camera;
+    internal Scenes.SceneCamera Camera => _camera ??= new(Studio);
+
     /// <summary>The picture in the editor. It lives here rather than in the window, so closing the
     /// editor keeps the work and its undo history until the next capture replaces it.</summary>
     internal EditorDocument? Document { get; private set; }
@@ -605,6 +608,7 @@ public partial class App : Application
 
     internal void ReleaseOnExit()
     {
+        _camera?.Dispose();
         _studio?.Dispose();
         ImageDrag.Cleanup();
         // Only the running app owns the playback copies. A command line call, a second launch or a

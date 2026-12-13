@@ -18,8 +18,9 @@ namespace KillerShot
         private const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerShot";
         private static readonly string AppName = "KillerShot";
         private static readonly string ExeName = "KillerShot.exe";
-        // The Print Screen helper sits beside the exe in an all-users install (Services/PrintScreenHelper.cs).
-        private static readonly string[] InstalledFiles = { ExeName, PrintScreenHelper.FileName };
+        // The Print Screen helper (Services/PrintScreenHelper.cs) and the camera
+        // (Services/CameraSetup.cs) sit beside the exe in an all-users install.
+        private static readonly string[] InstalledFiles = { ExeName, PrintScreenHelper.FileName, CameraSetup.FileName };
 
         private static readonly string InstallDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppName);
@@ -78,6 +79,11 @@ namespace KillerShot
                 exitCode = InstallPrintScreenHelper();
                 return true;
             }
+            if (string.Equals(first, "/install-camera", StringComparison.OrdinalIgnoreCase))
+            {
+                exitCode = InstallCamera();
+                return true;
+            }
             if (string.Equals(first, "/remove-printscreen-helper", StringComparison.OrdinalIgnoreCase))
             {
                 exitCode = RemovePrintScreenHelper();
@@ -92,7 +98,7 @@ namespace KillerShot
         {
             static bool Is(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
             if (Is(first, "/remove-machine-conflict") || Is(first, "/install-printscreen-helper")
-                || Is(first, "/remove-printscreen-helper"))
+                || Is(first, "/remove-printscreen-helper") || Is(first, "/install-camera"))
                 return true;
             return elevated && (Is(first, "/silent") || Is(first, "/uninstall") || Is(first, "/uninstall-silent"));
         }
@@ -120,6 +126,29 @@ namespace KillerShot
             }
         }
 
+        /// <summary>/install-camera, run elevated the first time the camera is started. Only a signed
+        /// KillerShot.exe may do it.</summary>
+        private static int InstallCamera()
+        {
+            try
+            {
+                if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
+                    return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
+                if (!CodeSignature.OwnImageValid())
+                    return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
+                using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
+                CameraSetup.Install();
+                return KillerFamily.Deployment.InstallerExitCodes.Success;
+            }
+            catch (Exception error)
+            {
+                Console.Error.WriteLine("The camera was not installed: " + error.Message);
+                return KillerFamily.Deployment.InstallerExitCodes.FromException(error);
+            }
+        }
+
+        /// <summary>/remove-printscreen-helper: takes out what a per-user copy put in Program Files,
+        /// the Print Screen helper and the camera, unless an all-users install owns them.</summary>
         private static int RemovePrintScreenHelper()
         {
             try
@@ -132,6 +161,7 @@ namespace KillerShot
                 if (!Directory.Exists(MachineInstallDir)) return 0;
                 using var pinned = InstallationFiles.PinDirectory(MachineInstallDir, mustExist: true);
                 ExecutableDeployment.RemoveCompanionIfUnowned(MachineInstallExe, PrintScreenHelper.InstalledPath);
+                if (!File.Exists(MachineInstallExe)) CameraSetup.Remove();
                 return 0;
             }
             catch (Exception error)
@@ -159,7 +189,8 @@ namespace KillerShot
 
         private static void RemovePerUserPrintScreenHelper()
         {
-            if (!File.Exists(PrintScreenHelper.InstalledPath) || File.Exists(MachineInstallExe)) return;
+            if (File.Exists(MachineInstallExe)
+                || (!File.Exists(PrintScreenHelper.InstalledPath) && !File.Exists(CameraSetup.InstalledPath))) return;
             if (!CodeSignature.GetSignerInfo().valid)
                 throw new System.Security.SecurityException("The uninstall helper has no valid signature.");
             ElevatedStart.RefuseInjectedEnvironment();
@@ -200,19 +231,38 @@ namespace KillerShot
 
         /// <summary>Runs /install-printscreen-helper through a permission prompt and waits for it.
         /// False when it was declined or failed.</summary>
-        internal static bool RunElevatedPrintScreenHelperInstall()
+        internal static bool RunElevatedPrintScreenHelperInstall() =>
+            RunElevatedSwitch("/install-printscreen-helper") && PrintScreenHelper.IsInstalled;
+
+        /// <summary>Called when the camera is started. The first time, asks once whether to install it
+        /// and goes through a permission prompt. False when it was declined or failed, and
+        /// <paramref name="failed"/> tells the two apart.</summary>
+        internal static bool OfferCamera(Window owner, out bool failed)
+        {
+            failed = false;
+            if (CameraSetup.IsReady) return true;
+            var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_Scene_CameraName"),
+                LocaleManager.Loc("Str_Scene_CameraOffer"),
+                LocaleManager.Loc("Str_Scene_CameraInstall"), LocaleManager.Loc("Str_Btn_Cancel")) { Owner = owner };
+            dialog.ShowDialog();
+            if (!dialog.Confirmed) return false;
+            failed = !RunElevatedSwitch("/install-camera") || !CameraSetup.IsReady;
+            return !failed;
+        }
+
+        private static bool RunElevatedSwitch(string argument)
         {
             try
             {
                 ElevatedStart.RefuseInjectedEnvironment();
-                var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, "/install-printscreen-helper")
+                var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, argument)
                 {
                     UseShellExecute = true,
                     Verb = "runas",
                 };
                 using var p = Process.Start(psi);
                 p?.WaitForExit();
-                return p is not null && p.ExitCode == 0 && PrintScreenHelper.IsInstalled;
+                return p is not null && p.ExitCode == 0;
             }
             catch
             {
@@ -303,6 +353,7 @@ namespace KillerShot
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
                 using var lifecycle = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
+                CameraSetup.Remove();
                 KillerFamily.Deployment.InstalledFileCleanup.Remove(MachineInstallDir, InstalledFiles);
                 string common = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), AppName);
                 try { Registry.LocalMachine.DeleteSubKeyTree(RegKey, false); } catch { }
@@ -492,6 +543,9 @@ namespace KillerShot
                 {
                     try { PrintScreenHelper.Install(Path.Combine(installDir, PrintScreenHelper.FileName), requireSignature: true); }
                     catch (Exception helperError) { Console.Error.WriteLine("The Print Screen helper was not installed: " + helperError.Message); }
+                    // Starting the camera offers to install it again when this fails.
+                    try { CameraSetup.Install(); }
+                    catch (Exception cameraError) { Console.Error.WriteLine("The camera was not installed: " + cameraError.Message); }
                 }
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
             }
@@ -708,11 +762,14 @@ namespace KillerShot
 
             string? helperLeftover = machine ? null : RemoveHelperBeforeUserUninstall(silent,
                 PrintScreenHelper.InstalledPath, MachineInstallExe, RemovePerUserPrintScreenHelper);
+            // One permission prompt takes out both, so a declined one is not asked again for the camera.
+            string? cameraLeftover = machine ? null : RemoveHelperBeforeUserUninstall(silent || helperLeftover != null,
+                CameraSetup.InstalledPath, MachineInstallExe, RemovePerUserPrintScreenHelper);
+            string[] leftovers = new[] { helperLeftover, cameraLeftover }.OfType<string>().ToArray();
             int result = new DeferredUninstall().Start(Process.GetCurrentProcess().MainModule!.FileName,
-                UninstallStagingRoot(machine), machine ? MachineInstallDir : InstallDir, InstalledFiles, machine, operationId,
-                helperLeftover == null ? null : [helperLeftover]);
-            if (helperLeftover != null)
-                Console.Error.WriteLine("The Print Screen helper stays in " + helperLeftover + ". To remove it, run as administrator: KillerShot.exe "
+                UninstallStagingRoot(machine), machine ? MachineInstallDir : InstallDir, InstalledFiles, machine, operationId, leftovers);
+            if (leftovers.Length > 0)
+                Console.Error.WriteLine("Still in Program Files: " + string.Join(", ", leftovers) + ". To remove, run as administrator: KillerShot.exe "
                     + DeferredUninstall.RemovePrintScreenHelperArgument);
             if (result == UninstallWorkflow.Pending && machine && requestedOperationId == null)
                 RemoveUserUninstallIntegration();
@@ -762,7 +819,8 @@ namespace KillerShot
                 if (Services.CommandLinePath.WithoutEntry(value, targetDir) != value)
                     throw new IOException("The installed command path remains registered.");
             }
-            if (!machine) RemoveUserUninstallIntegration();
+            if (machine) CameraSetup.Remove();
+            else RemoveUserUninstallIntegration();
         }
 
         private static void RemoveUserUninstallIntegration()

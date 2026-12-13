@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Vis endringslogg etter oppdateringer</sys:String>
     <sys:String x:Key="Str_Scenes">Scener</sys:String>
     <sys:String x:Key="Str_KS_Scene">Bytt til scene 1 til 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Ta opp scenen</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Start eller stopp kameraet</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Start kamera</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Stopp kamera</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">På kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Starter kameraet</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera på, 1080p med 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kameraet startet ikke.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot-kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom og andre apper kan vise scenen som et webkamera med navnet KillerShot. Du trenger administratortillatelse én gang for å legge det til.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Legg til kamera</sys:String>
     <sys:String x:Key="Str_Scene_New">Ny scene</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Velg en layout. Alt i den kan flyttes eller endres etterpå.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Skjerm og webkamera</sys:String>

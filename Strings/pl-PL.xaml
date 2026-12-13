@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Pokazuj listę zmian po aktualizacji</sys:String>
     <sys:String x:Key="Str_Scenes">Sceny</sys:String>
     <sys:String x:Key="Str_KS_Scene">Przełącz na scenę od 1 do 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Nagraj scenę</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Włącz lub wyłącz kamerę</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Włącz kamerę</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Wyłącz kamerę</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Na kamerze</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Włączanie kamery</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera włączona, 1080p, 30 kl./s</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kamera się nie włączyła.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom i inne aplikacje mogą pokazywać scenę jako kamerę internetową o nazwie KillerShot. Dodanie jej wymaga jednorazowej zgody administratora.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Dodaj kamerę</sys:String>
     <sys:String x:Key="Str_Scene_New">Nowa scena</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Wybierz układ. Wszystko w nim można później przenosić i zmieniać.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Ekran i kamera internetowa</sys:String>

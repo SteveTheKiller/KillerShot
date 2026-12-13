@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">نمایش فهرست تغییرات پس از به‌روزرسانی</sys:String>
     <sys:String x:Key="Str_Scenes">صحنه‌ها</sys:String>
     <sys:String x:Key="Str_KS_Scene">رفتن به صحنه 1 تا 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">ضبط صحنه</sys:String>
+    <sys:String x:Key="Str_KS_Camera">روشن یا خاموش کردن دوربین</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">روشن کردن دوربین</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">خاموش کردن دوربین</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">روی دوربین</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">دوربین در حال روشن شدن است</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">دوربین روشن است، 1080p با 30 فریم در ثانیه</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">دوربین روشن نشد.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">دوربین KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams، Zoom و برنامه‌های دیگر می‌توانند صحنه شما را به‌صورت وب‌کمی به نام KillerShot نشان دهند. افزودن آن یک بار به اجازه مدیر نیاز دارد.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">افزودن دوربین</sys:String>
     <sys:String x:Key="Str_Scene_New">صحنه جدید</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">یک چیدمان انتخاب کنید. همه چیز در آن را بعداً می‌توان جابه‌جا یا تغییر داد.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">صفحه‌نمایش و وب‌کم</sys:String>

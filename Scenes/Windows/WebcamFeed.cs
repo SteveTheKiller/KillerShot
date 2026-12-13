@@ -71,7 +71,7 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
         name == OwnCameraName || name.StartsWith(OwnCameraName + " (", StringComparison.Ordinal);
 
     /// <summary>Goes through the webcams until <paramref name="stop"/> says so.</summary>
-    private static void Enumerate(Func<IntPtr, Webcam, bool> stop)
+    private static void Enumerate(Func<IntPtr, Webcam, bool> stop, bool own = false)
     {
         Check(MFCreateAttributes(out IntPtr wanted, 1));
         IntPtr* devices = null;
@@ -83,7 +83,7 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
             for (uint i = 0; i < count; i++)
             {
                 string name = GetString(devices[i], FriendlyName), link = GetString(devices[i], SymbolicLink);
-                if (link.Length > 0 && !IsOwn(name) && stop(devices[i], new(name, link))) break;
+                if (link.Length > 0 && IsOwn(name) == own && stop(devices[i], new(name, link))) break;
             }
         }
         finally
@@ -99,15 +99,17 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
         Check(MFStartup(0x00020070, 0));
         _started = true;
         IntPtr source = IntPtr.Zero;
+        // Only a self-test asks for KillerShot's own camera.
+        bool own = target == OwnCameraName;
         Enumerate((device, webcam) =>
         {
-            if (target.Length > 0 && !string.Equals(webcam.Target, target, StringComparison.OrdinalIgnoreCase)) return false;
+            if (!own && target.Length > 0 && !string.Equals(webcam.Target, target, StringComparison.OrdinalIgnoreCase)) return false;
             Guid iid = MediaSource;
             IntPtr made;
             Check(((delegate* unmanaged[Stdcall]<IntPtr, Guid*, IntPtr*, int>)WinRt.Slot(device, 33))(device, &iid, &made));
             source = made;
             return true;
-        });
+        }, own);
         if (source == IntPtr.Zero) throw new SceneFeedException(FeedProblem.Missing);
         lock (_sourceGate) _source = source;
 

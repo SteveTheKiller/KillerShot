@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">إظهار سجل التغييرات بعد التحديثات</sys:String>
     <sys:String x:Key="Str_Scenes">المشاهد</sys:String>
     <sys:String x:Key="Str_KS_Scene">التبديل إلى المشهد 1 إلى 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">تسجيل المشهد</sys:String>
+    <sys:String x:Key="Str_KS_Camera">تشغيل الكاميرا أو إيقافها</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">تشغيل الكاميرا</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">إيقاف الكاميرا</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">على الكاميرا</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">جارٍ تشغيل الكاميرا</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">الكاميرا تعمل، 1080p بمعدل 30 إطارًا في الثانية</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">لم تعمل الكاميرا.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">كاميرا KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">يمكن لـ Teams وZoom وتطبيقات أخرى عرض مشهدك ككاميرا ويب باسم KillerShot. تتطلب إضافتها إذن المسؤول مرة واحدة.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">إضافة الكاميرا</sys:String>
     <sys:String x:Key="Str_Scene_New">مشهد جديد</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">اختر تخطيطًا. يمكن نقل كل ما فيه أو تغييره لاحقًا.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">الشاشة وكاميرا الويب</sys:String>

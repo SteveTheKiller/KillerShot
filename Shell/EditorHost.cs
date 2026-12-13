@@ -135,7 +135,17 @@ namespace KillerShot.Shell
 
         private void RefreshFooter()
         {
-            if (_doc == null || _scenesShown) { ImageInfoText.Text = ""; return; }
+            if (_scenesShown)
+            {
+                ImageInfoText.Text = Camera.State switch
+                {
+                    Scenes.CameraState.Starting => Loc("Str_Scene_CameraStarting"),
+                    Scenes.CameraState.On => Loc("Str_Scene_CameraOn"),
+                    _ => "",
+                };
+                return;
+            }
+            if (_doc == null) { ImageInfoText.Text = ""; return; }
             // The zoom shows on the footer's zoom button (FooterView.cs).
             string zoom = Math.Round(Editor.Zoom * 100).ToString(CultureInfo.CurrentCulture) + "%";
             if (!Equals(ZoomLevelBtn.Content, zoom)) ZoomLevelBtn.Content = zoom;

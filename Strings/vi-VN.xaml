@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Hiện nhật ký thay đổi sau khi cập nhật</sys:String>
     <sys:String x:Key="Str_Scenes">Cảnh</sys:String>
     <sys:String x:Key="Str_KS_Scene">Chuyển sang cảnh 1 đến 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Quay cảnh</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Bật hoặc tắt camera</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Bật camera</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Tắt camera</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Trên camera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Đang bật camera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Camera đang bật, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Camera không bật được.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Camera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom và các ứng dụng khác có thể hiển thị cảnh của bạn như một webcam tên là KillerShot. Việc thêm camera cần quyền quản trị một lần.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Thêm camera</sys:String>
     <sys:String x:Key="Str_Scene_New">Cảnh mới</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Chọn một bố cục. Mọi thứ trong đó đều có thể di chuyển hoặc đổi sau.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Màn hình và webcam</sys:String>

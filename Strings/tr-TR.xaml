@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Güncellemelerden sonra değişiklikleri göster</sys:String>
     <sys:String x:Key="Str_Scenes">Sahneler</sys:String>
     <sys:String x:Key="Str_KS_Scene">1 ile 9 arasındaki sahneye geç</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Sahneyi kaydet</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Kamerayı başlat veya durdur</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Kamerayı başlat</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Kamerayı durdur</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Kamerada</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Kamera başlatılıyor</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera açık, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kamera başlamadı.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot kamerası</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ve diğer uygulamalar sahnenizi KillerShot adlı bir web kamerası olarak gösterebilir. Eklemek için bir kez yönetici izni gerekir.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Kamera ekle</sys:String>
     <sys:String x:Key="Str_Scene_New">Yeni sahne</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Bir düzen seçin. İçindeki her şey sonradan taşınabilir veya değiştirilebilir.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Ekran ve web kamerası</sys:String>

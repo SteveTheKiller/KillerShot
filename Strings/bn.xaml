@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">আপডেটের পরে পরিবর্তনের তালিকা দেখান</sys:String>
     <sys:String x:Key="Str_Scenes">দৃশ্য</sys:String>
     <sys:String x:Key="Str_KS_Scene">দৃশ্য 1 থেকে 9-এ যান</sys:String>
+    <sys:String x:Key="Str_Scene_Record">দৃশ্য রেকর্ড করুন</sys:String>
+    <sys:String x:Key="Str_KS_Camera">ক্যামেরা চালু বা বন্ধ করুন</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">ক্যামেরা চালু করুন</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">ক্যামেরা বন্ধ করুন</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">ক্যামেরায়</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">ক্যামেরা চালু হচ্ছে</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">ক্যামেরা চালু, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">ক্যামেরা চালু হয়নি।</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot ক্যামেরা</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ও অন্যান্য অ্যাপ আপনার দৃশ্যকে KillerShot নামের একটি ওয়েবক্যাম হিসেবে দেখাতে পারে। এটি যোগ করতে একবার অ্যাডমিনিস্ট্রেটরের অনুমতি লাগে।</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">ক্যামেরা যোগ করুন</sys:String>
     <sys:String x:Key="Str_Scene_New">নতুন দৃশ্য</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">একটি লেআউট বেছে নিন। এর সবকিছু পরে সরানো বা বদলানো যাবে।</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">স্ক্রিন ও ওয়েবক্যাম</sys:String>

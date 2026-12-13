@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Változások mutatása frissítés után</sys:String>
     <sys:String x:Key="Str_Scenes">Jelenetek</sys:String>
     <sys:String x:Key="Str_KS_Scene">Váltás az 1 és 9 közötti számú jelenetre</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Jelenet felvétele</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Kamera indítása vagy leállítása</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Kamera indítása</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Kamera leállítása</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Kamerán</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">A kamera indul</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">A kamera működik, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">A kamera nem indult el.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot-kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">A Teams, a Zoom és más alkalmazások a jelenetet KillerShot nevű webkameraként jeleníthetik meg. A hozzáadásához egyszer rendszergazdai engedély szükséges.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Kamera hozzáadása</sys:String>
     <sys:String x:Key="Str_Scene_New">Új jelenet</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Válasszon elrendezést. Minden elem utólag áthelyezhető vagy módosítható.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Képernyő és webkamera</sys:String>

@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後に変更履歴を表示する</sys:String>
     <sys:String x:Key="Str_Scenes">シーン</sys:String>
     <sys:String x:Key="Str_KS_Scene">シーン 1～9 に切り替え</sys:String>
+    <sys:String x:Key="Str_Scene_Record">シーンを録画</sys:String>
+    <sys:String x:Key="Str_KS_Camera">カメラを開始または停止</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">カメラを開始</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">カメラを停止</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">カメラに表示中</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">カメラを開始しています</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">カメラ オン、1080p、30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">カメラを開始できませんでした。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot カメラ</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams や Zoom などのアプリで、シーンを KillerShot という名前の Web カメラとして表示できます。追加するには、一度だけ管理者の許可が必要です。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">カメラを追加</sys:String>
     <sys:String x:Key="Str_Scene_New">新しいシーン</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">レイアウトを選んでください。中の要素はあとから移動や変更ができます。</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">画面と Web カメラ</sys:String>

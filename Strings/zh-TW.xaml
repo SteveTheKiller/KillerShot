@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後顯示更新記錄</sys:String>
     <sys:String x:Key="Str_Scenes">場景</sys:String>
     <sys:String x:Key="Str_KS_Scene">切換到場景 1 至 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">錄製場景</sys:String>
+    <sys:String x:Key="Str_KS_Camera">開啟或關閉攝影機</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">開啟攝影機</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">關閉攝影機</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">正在輸出</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">正在開啟攝影機</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">攝影機已開啟，1080p，30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">攝影機未能開啟。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot 攝影機</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams、Zoom 和其他應用程式可以將您的場景顯示為名為 KillerShot 的網路攝影機。新增時需要一次系統管理員權限。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">新增攝影機</sys:String>
     <sys:String x:Key="Str_Scene_New">新增場景</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">選擇一種版面配置。其中的所有內容之後都可以移動或變更。</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">螢幕和網路攝影機</sys:String>

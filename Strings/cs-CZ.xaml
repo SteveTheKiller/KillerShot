@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Po aktualizaci zobrazit seznam změn</sys:String>
     <sys:String x:Key="Str_Scenes">Scény</sys:String>
     <sys:String x:Key="Str_KS_Scene">Přepnout na scénu 1 až 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Nahrát scénu</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Zapnout nebo vypnout kameru</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Zapnout kameru</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Vypnout kameru</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Na kameře</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Kamera se zapíná</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera zapnuta, 1080p, 30 snímků/s</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kamera se nezapnula.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom a další aplikace mohou zobrazit vaši scénu jako webkameru s názvem KillerShot. Přidání vyžaduje jednou oprávnění správce.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Přidat kameru</sys:String>
     <sys:String x:Key="Str_Scene_New">Nová scéna</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Vyberte rozvržení. Vše v něm lze později přesunout nebo změnit.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Obrazovka a webkamera</sys:String>

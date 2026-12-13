@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">업데이트 후 변경 내용 표시</sys:String>
     <sys:String x:Key="Str_Scenes">장면</sys:String>
     <sys:String x:Key="Str_KS_Scene">장면 1~9로 전환</sys:String>
+    <sys:String x:Key="Str_Scene_Record">장면 녹화</sys:String>
+    <sys:String x:Key="Str_KS_Camera">카메라 시작 또는 중지</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">카메라 시작</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">카메라 중지</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">카메라에 표시 중</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">카메라를 시작하는 중</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">카메라 켜짐, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">카메라가 시작되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot 카메라</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom 등 다른 앱에서 장면을 KillerShot이라는 웹캠으로 표시할 수 있습니다. 추가하려면 관리자 권한이 한 번 필요합니다.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">카메라 추가</sys:String>
     <sys:String x:Key="Str_Scene_New">새 장면</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">레이아웃을 선택하세요. 나중에 모든 요소를 옮기거나 바꿀 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">화면 및 웹캠</sys:String>

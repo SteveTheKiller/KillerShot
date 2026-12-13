@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">اپ ڈیٹس کے بعد تبدیلیوں کی فہرست دکھائیں</sys:String>
     <sys:String x:Key="Str_Scenes">مناظر</sys:String>
     <sys:String x:Key="Str_KS_Scene">منظر 1 سے 9 پر جائیں</sys:String>
+    <sys:String x:Key="Str_Scene_Record">منظر ریکارڈ کریں</sys:String>
+    <sys:String x:Key="Str_KS_Camera">کیمرہ شروع یا بند کریں</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">کیمرہ شروع کریں</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">کیمرہ بند کریں</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">کیمرے پر</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">کیمرہ شروع ہو رہا ہے</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">کیمرہ چل رہا ہے، 1080p، 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">کیمرہ شروع نہیں ہوا۔</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot کیمرہ</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams، Zoom اور دوسری ایپس آپ کا منظر KillerShot نامی ویب کیم کے طور پر دکھا سکتی ہیں۔ اسے شامل کرنے کے لیے ایک بار ایڈمنسٹریٹر کی اجازت درکار ہے۔</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">کیمرہ شامل کریں</sys:String>
     <sys:String x:Key="Str_Scene_New">نیا منظر</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">ایک ترتیب چنیں۔ اس کی ہر چیز بعد میں ہلائی یا بدلی جا سکتی ہے۔</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">اسکرین اور ویب کیم</sys:String>

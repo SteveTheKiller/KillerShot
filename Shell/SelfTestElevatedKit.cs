@@ -49,6 +49,7 @@ internal static class SelfTestElevatedKit
             bool wired = App.EntersElevatedMode("/remove-machine-conflict", elevated: false)
                 && App.EntersElevatedMode("/install-printscreen-helper", elevated: false)
                 && App.EntersElevatedMode("/remove-printscreen-helper", elevated: false)
+                && App.EntersElevatedMode("/install-camera", elevated: false)
                 && App.EntersElevatedMode("/silent", elevated: true) && !App.EntersElevatedMode("/silent", elevated: false)
                 && App.EntersElevatedMode("/uninstall", elevated: true) && App.EntersElevatedMode("/uninstall-silent", elevated: true)
                 && !App.EntersElevatedMode("/uninstall", elevated: false) && !App.EntersElevatedMode("--selftest-x", elevated: true);

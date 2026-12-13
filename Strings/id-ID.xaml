@@ -834,6 +834,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Tampilkan catatan perubahan setelah pembaruan</sys:String>
     <sys:String x:Key="Str_Scenes">Adegan</sys:String>
     <sys:String x:Key="Str_KS_Scene">Beralih ke adegan 1 sampai 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Rekam adegan</sys:String>
+    <sys:String x:Key="Str_KS_Camera">Nyalakan atau matikan kamera</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">Nyalakan kamera</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">Matikan kamera</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">Di kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">Menyalakan kamera</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">Kamera menyala, 1080p pada 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">Kamera tidak menyala.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom, dan aplikasi lain dapat menampilkan adegan Anda sebagai webcam bernama KillerShot. Menambahkannya memerlukan izin administrator satu kali.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">Tambahkan kamera</sys:String>
     <sys:String x:Key="Str_Scene_New">Adegan baru</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Pilih tata letak. Semua yang ada di dalamnya bisa dipindahkan atau diubah nanti.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Layar dan webcam</sys:String>

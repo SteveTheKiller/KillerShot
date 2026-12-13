@@ -831,6 +831,17 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新后显示更新日志</sys:String>
     <sys:String x:Key="Str_Scenes">场景</sys:String>
     <sys:String x:Key="Str_KS_Scene">切换到场景 1 至 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">录制场景</sys:String>
+    <sys:String x:Key="Str_KS_Camera">开启或关闭摄像头</sys:String>
+    <sys:String x:Key="Str_Scene_StartCamera">开启摄像头</sys:String>
+    <sys:String x:Key="Str_Scene_StopCamera">关闭摄像头</sys:String>
+    <sys:String x:Key="Str_Scene_OnCamera">正在输出</sys:String>
+    <sys:String x:Key="Str_Scene_CameraStarting">正在开启摄像头</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOn">摄像头已开启，1080p，30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraFailed">摄像头未能开启。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraName">KillerShot 摄像头</sys:String>
+    <sys:String x:Key="Str_Scene_CameraOffer">Teams、Zoom 和其他应用可以将您的场景显示为名为 KillerShot 的摄像头。添加时需要一次管理员权限。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraInstall">添加摄像头</sys:String>
     <sys:String x:Key="Str_Scene_New">新建场景</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">选择一种布局。其中的所有内容之后都可以移动或更改。</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">屏幕和摄像头</sys:String>
