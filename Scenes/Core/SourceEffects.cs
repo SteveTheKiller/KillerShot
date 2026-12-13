@@ -24,7 +24,8 @@ internal static class SourceEffects
     ];
 
     /// <summary>The source's picture with its effects. Without any it is the same picture, not a copy.</summary>
-    internal static SceneFrame Apply(SceneSource source, SceneFrame frame)
+    /// <param name="reuse">A picture to write the result into when it has the right size.</param>
+    internal static SceneFrame Apply(SceneSource source, SceneFrame frame, SceneFrame? reuse = null)
     {
         SceneFrame? changed = null;
         foreach (var effect in All)
@@ -34,7 +35,7 @@ internal static class SourceEffects
             if (amount == 0) continue;
             if (changed == null)
             {
-                changed = new SceneFrame(frame.Width, frame.Height);
+                changed = reuse?.Width == frame.Width && reuse.Height == frame.Height ? reuse : new SceneFrame(frame.Width, frame.Height);
                 Buffer.BlockCopy(frame.Pixels, 0, changed.Pixels, 0, frame.Pixels.Length);
             }
             effect.Apply(changed, amount);
