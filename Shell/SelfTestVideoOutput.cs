@@ -33,6 +33,7 @@ internal static class SelfTestVideoOutput
             else if (scenario == "save") await SaveAsync(folder, evidence);
             else if (scenario == "open") await OpenAsync(folder, evidence);
             else if (scenario == "cleanup-warning") await CleanupWarningAsync(evidence);
+            else if (scenario == "scene") await SceneAsync(folder, evidence);
             else throw new ArgumentException("Unknown video output scenario.");
             File.WriteAllLines(Path.Combine(folder, "video-output-report.txt"), new[] { "PASS: " + scenario }.Concat(evidence));
             code = 0;
@@ -239,6 +240,75 @@ internal static class SelfTestVideoOutput
             await controller.StopAsync(true);
             if (controller.LastVideoPath is { } path && File.Exists(path)) File.SetAttributes(path, FileAttributes.Normal);
         }
+    }
+
+    /// <summary>Records the showing scene, switches scenes on the way, and looks at what was encoded.</summary>
+    private static async Task SceneAsync(string folder, List<string> evidence)
+    {
+        VideoSettings.Countdown = VideoSettings.CopyFile = VideoSettings.Notify = false;
+        // A scene is always a video, whatever the recordings of the desktop are.
+        VideoSettings.Format = "gif";
+        VideoSettings.Sound = Video.SoundSource.None;
+        RecordingStorage.Choice = RecordingStorage.Folder;
+
+        Scenes.Scene Plain(string name, System.Windows.Media.Color color)
+        {
+            string file = Path.Combine(folder, name + ".png");
+            var pixel = new[] { color.B, color.G, color.R, color.A };
+            var picture = System.Windows.Media.Imaging.BitmapSource.Create(1, 1, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pixel, 4);
+            var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(picture));
+            using (var stream = File.Create(file)) encoder.Save(stream);
+            return new() { Name = name, Sources = [new() { Kind = Scenes.SourceKind.Picture, Target = file }] };
+        }
+        using var studio = new Scenes.SceneStudio(Path.Combine(folder, "scenes.json"));
+        studio.Set.Transition = Scenes.SceneTransition.Cut;
+        var red = Plain("red", System.Windows.Media.Colors.Red);
+        var blue = Plain("blue", System.Windows.Media.Colors.Blue);
+        studio.Set.Add(blue);
+        studio.Set.Add(red);
+
+        using var tray = new TrayHost();
+        var warnings = new List<string>();
+        ColorSink? sink = null;
+        var controller = new VideoController(tray, sinkFactory: path => sink = new ColorSink(path), showWarning: (_, message) => warnings.Add(message));
+        await controller.StartSceneAsync(studio, new Native.Win32.RECT(100, 100, 900, 700));
+        async Task Until(string color)
+        {
+            var limit = System.Diagnostics.Stopwatch.StartNew();
+            while (sink?.Last != color)
+            {
+                if (limit.Elapsed > TimeSpan.FromSeconds(10)) throw new InvalidOperationException($"The recording never showed {color}; last {sink?.Last}; {string.Join("; ", warnings)}");
+                await Task.Delay(20);
+            }
+        }
+        await Until("0000FF");
+        studio.SwitchTo(blue.Id);
+        await Until("FF0000");
+        if (!studio.Running) throw new InvalidOperationException("The scene stopped while it was being recorded.");
+        await controller.StopAsync(false).WaitAsync(TimeSpan.FromSeconds(10));
+        evidence.Add($"size={sink!.Size}; file={Path.GetFileName(controller.LastVideoPath)}; warnings={warnings.Count}");
+        if (sink.Size != "1920x1080") throw new InvalidOperationException("The scene was recorded at another size.");
+        if (Path.GetExtension(controller.LastVideoPath) != ".mp4") throw new InvalidOperationException("The scene was not recorded as a video.");
+        if (warnings.Count != 0) throw new InvalidOperationException(string.Join("; ", warnings));
+        if (studio.Running) throw new InvalidOperationException("The scene's sources stayed open after the recording.");
+    }
+
+    /// <summary>Keeps the color in the middle of the last frame, as blue, green and red.</summary>
+    private sealed class ColorSink(string path) : Video.IVideoSink
+    {
+        private int _middle;
+        internal string Size { get; private set; } = "";
+        internal string? Last { get; private set; }
+        public Task StartAsync(int width, int height, int fps)
+        {
+            Size = $"{width}x{height}";
+            _middle = (height / 2 * width + width / 2) * 4;
+            return Task.CompletedTask;
+        }
+        public void AddFrame(byte[] bgra, TimeSpan timestamp) => Last = Convert.ToHexString(bgra, _middle, 3);
+        public Task FinishAsync(TimeSpan duration) => File.WriteAllTextAsync(path, "scene");
+        public void Dispose() { }
     }
 
     private sealed class PaddedGifSink(string path, bool large = true, bool readOnly = false) : Video.IVideoSink

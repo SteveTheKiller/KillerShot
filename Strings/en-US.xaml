@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Show changelog after updates</sys:String>
     <sys:String x:Key="Str_Scenes">Scenes</sys:String>
     <sys:String x:Key="Str_KS_Scene">Switch to scene 1 to 9</sys:String>
+    <sys:String x:Key="Str_Scene_Record">Record scene</sys:String>
     <sys:String x:Key="Str_Scene_New">New scene</sys:String>
     <sys:String x:Key="Str_Scene_NewDetail">Pick a layout. Everything in it can be moved or changed afterward.</sys:String>
     <sys:String x:Key="Str_Scene_LayoutBoth">Screen and webcam</sys:String>

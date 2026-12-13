@@ -225,6 +225,7 @@ namespace KillerShot.Shell
                     case Key.D when shift:
                         if (!e.IsRepeat && App.Instance.Video is { IsRecording: true } recording) _ = recording.StopAsync(true);
                         break;
+                    case Key.R when _scenesShown: if (!e.IsRepeat) RecordScene(); break;
                     case Key.R: if (!e.IsRepeat) App.Instance.Video?.Toggle(); break;
                     // The Image menu's commands act on the open picture, never over the album.
                     case Key.O when shift && !TypingInField(): if (!RunImageCommand(InsertImageFile)) handled = false; break;

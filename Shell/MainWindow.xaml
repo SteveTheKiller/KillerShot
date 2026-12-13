@@ -432,6 +432,8 @@
                     <!-- The Scenes page's own buttons, in place of the editor's (SceneHost). -->
                     <StackPanel x:Name="SceneBar" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Left"
                                 VerticalAlignment="Center" Visibility="Collapsed"/>
+                    <StackPanel x:Name="SceneActions" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right"
+                                VerticalAlignment="Center" Visibility="{Binding Visibility, ElementName=SceneBar}"/>
                     <!-- The More menu: buttons the user put there, and those the window is too narrow
                          for. Shown only when it has something in it. -->
                     <Button x:Name="MoreBtn" Grid.Column="3" Style="{StaticResource ToolbarButton}" Visibility="Collapsed"

@@ -34,7 +34,7 @@ internal sealed class SceneStudio : IDisposable
     private readonly SceneFrame _latest = new(Width, Height);
     private readonly object _latestGate = new();
     private Thread? _thread;
-    private volatile bool _stop, _thumbOwed;
+    private volatile bool _stop, _thumbOwed, _ready;
     private int _showing;
     private TimeSpan _thumbDue;
     private string _shownId = "";
@@ -65,7 +65,7 @@ internal sealed class SceneStudio : IDisposable
         if (on ? !_watchers.Add(who) : !_watchers.Remove(who)) return;
         if (_watchers.Count > 0 && _thread == null)
         {
-            _stop = false;
+            _stop = _ready = false;
             _thread = new Thread(Draw) { IsBackground = true, Name = "KillerShot scenes" };
             Show();
             _thread.Start();
@@ -164,6 +164,7 @@ internal sealed class SceneStudio : IDisposable
                 lock (_latestGate) Buffer.BlockCopy(frame.Pixels, 0, _latest.Pixels, 0, frame.Pixels.Length);
                 _thumbOwed = true;
             }
+            _ready = true;
             // A busy window skips pictures instead of falling behind. A still scene only has its
             // thumbnail to catch up with, and then nothing happens until something moves.
             if ((_mixer.Changed || (_thumbOwed && _clock.Elapsed >= _thumbDue)) && Interlocked.Exchange(ref _showing, 1) == 0)
@@ -173,6 +174,14 @@ internal sealed class SceneStudio : IDisposable
             if (wait > TimeSpan.Zero) Thread.Sleep(wait);
             else next = _clock.Elapsed;
         }
+    }
+
+    /// <summary>Copies the picture as it is now. For any thread. False until the first one is drawn.</summary>
+    internal bool CopyTo(byte[] bgra)
+    {
+        if (!_ready) return false;
+        lock (_latestGate) Buffer.BlockCopy(_latest.Pixels, 0, bgra, 0, _latest.Pixels.Length);
+        return true;
     }
 
     private void ShowPicture()

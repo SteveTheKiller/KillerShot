@@ -62,7 +62,17 @@ internal sealed class VideoController
         else if (App.Instance.Capture is { } capture) _ = capture.StartVideo(fromShortcut);
     }
 
-    public async Task StartAsync(Win32.RECT rect, Action? restoreEditor = null)
+    /// <summary>Records the live scene instead of a part of the desktop, always as MP4. The
+    /// controls appear beside <paramref name="window"/>, which is not what is recorded.</summary>
+    public async Task StartSceneAsync(Scenes.SceneStudio studio, Win32.RECT window)
+    {
+        if (IsRecording) return;
+        // The scene stays live until the file is closed, even with the Scenes page closed.
+        studio.Watch(this, true);
+        await StartAsync(window, () => studio.Watch(this, false), studio);
+    }
+
+    public async Task StartAsync(Win32.RECT rect, Action? restoreEditor = null, Scenes.SceneStudio? scene = null)
     {
         if (IsRecording) { restoreEditor?.Invoke(); return; }
         _restoreEditor = restoreEditor;
@@ -79,18 +89,21 @@ internal sealed class VideoController
         bool recorderStarted = false;
         try
         {
-            bool gif = VideoSettings.Format == "gif";
-            if (!gif)
+            bool gif = scene == null && VideoSettings.Format == "gif";
+            var beside = rect;
+            if (scene != null) rect = new Win32.RECT(0, 0, Scenes.SceneStudio.Width, Scenes.SceneStudio.Height);
+            else if (!gif)
             {
                 var (w, h) = Mp4Encoder.EvenSize(rect.Width, rect.Height);
-                rect = new Win32.RECT(rect.Left, rect.Top, rect.Left + w, rect.Top + h);
+                beside = rect = new Win32.RECT(rect.Left, rect.Top, rect.Left + w, rect.Top + h);
             }
             int fps = gif ? VideoSettings.GifFps : VideoSettings.Mp4Fps;
+            if (scene != null) fps = Math.Min(fps, Scenes.SceneStudio.Rate);
             string ext = gif ? "gif" : "mp4";
             string name = OutputFiles.FileName(VideoSettings.FileNamePattern, DateTime.Now, CaptureMode.Region, rect.Width, rect.Height, ext);
             string outputFolder = VideoSettings.OutputFolder;
 
-            _chrome = new RecordingChrome(rect);
+            _chrome = new RecordingChrome(beside, frame: scene == null);
             _chrome.PauseClicked += TogglePause;
             _chrome.StopClicked += () => _ = StopAsync(discard: false);
             _chrome.DiscardClicked += () => _ = StopAsync(discard: true);
@@ -119,7 +132,7 @@ internal sealed class VideoController
                 ? new GifEncoder(_path, VideoSettings.GifColors >= 256 ? 255 : VideoSettings.GifColors, VideoSettings.GifSize / 100.0, VideoSettings.GifLoop)
                 : new Mp4Encoder(_path, VideoSettings.Mp4BitsPerPixel, VideoSettings.Sound == SoundSource.None ? 0 : VideoSettings.AudioKbps * 1000));
             _recorder = new Recorder(rect, sink, fps, VideoSettings.IncludeCursor, gif ? SoundSource.None : VideoSettings.Sound,
-                gif ? null : _audioSources, _grabberFactory);
+                gif ? null : _audioSources, scene != null ? () => new Scenes.SceneGrabber(scene) : _grabberFactory);
             await _recorder.StartAsync();
             recorderStarted = true;
             if (_stopRequested) return;

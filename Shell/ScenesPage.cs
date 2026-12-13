@@ -19,7 +19,7 @@ namespace KillerShot.Shell;
 /// beside it. The scenes themselves belong to the SceneStudio, which outlives the page.</summary>
 internal sealed class ScenesPage : Grid
 {
-    private const double PanelWidth = 262, FieldWidth = 142;
+    private const double PanelWidth = 278, FieldWidth = 134;
 
     private readonly SceneStudio _studio;
     private readonly Style _sliderStyle;

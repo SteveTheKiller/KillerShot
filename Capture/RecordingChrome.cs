@@ -15,7 +15,7 @@ namespace KillerShot.Video;
 /// </summary>
 internal sealed class RecordingChrome
 {
-    private readonly Window _frame;
+    private readonly Window? _frame;
     private readonly Window _bar;
     private readonly TextBlock _time;
     private readonly Ellipse _dot;
@@ -28,9 +28,10 @@ internal sealed class RecordingChrome
 
     private static string Loc(string key) => LocaleManager.Loc(key);
 
-    public RecordingChrome(Win32.RECT rect)
+    /// <param name="frame">Outline the rectangle. Off for a scene, which is no part of the screen.</param>
+    public RecordingChrome(Win32.RECT rect, bool frame = true)
     {
-        _frame = CaptureChromeWindows.Frame(rect);
+        if (frame) _frame = CaptureChromeWindows.Frame(rect);
 
         _dot = new Ellipse { Width = 10, Height = 10, Fill = new SolidColorBrush(Color.FromRgb(0xE5, 0x39, 0x35)), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
         _time = new TextBlock { Text = "0:00", FontSize = 14, MinWidth = 64, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
@@ -57,13 +58,13 @@ internal sealed class RecordingChrome
 
     public void Show()
     {
-        _frame.Show();
+        _frame?.Show();
         _bar.Show();
     }
 
     public void Close()
     {
-        try { _frame.Close(); } catch { }
+        try { _frame?.Close(); } catch { }
         try { _bar.Close(); } catch { }
     }
 
@@ -93,7 +94,7 @@ internal sealed class RecordingChrome
         _time.Text = Loc("Str_Rec_Saving");
         AnnounceState();
         _pause.IsEnabled = _stop.IsEnabled = _discard.IsEnabled = false;
-        _frame.Hide();
+        _frame?.Hide();
     }
 
     private static string Format(TimeSpan t) => t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss") : t.ToString(@"m\:ss");

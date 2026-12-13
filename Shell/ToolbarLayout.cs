@@ -291,7 +291,9 @@ namespace KillerShot.Shell
         private double AvailableToolbarWidth()
         {
             if (PresentationSource.FromVisual(ToolbarGrid) == null) return ToolbarGrid.ActualWidth;
-            double edge = TranslatePoint(new Point(ActualWidth - RootGrid.Margin.Right, 0), ToolbarGrid).X;
+            // The bar ends at the window's left edge in a right-to-left language.
+            double edge = Math.Max(TranslatePoint(new Point(ActualWidth - RootGrid.Margin.Right, 0), ToolbarGrid).X,
+                TranslatePoint(new Point(RootGrid.Margin.Left, 0), ToolbarGrid).X);
             return Math.Min(ToolbarGrid.ActualWidth, edge - ToolbarGrid.Margin.Right);
         }
 

@@ -78,7 +78,8 @@ internal sealed class SceneSidebar : Border
                 for (int i = 0; i < _studio.Set.Scenes.Count; i++) _list.Items.Add(Row(_studio.Set.Scenes[i], i));
             }
             _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == _studio.Set.Current?.Id);
-            if (_list.SelectedItem is ListBoxItem row) row.BringIntoView();
+            // A row that was just added has no place in the list until the next layout.
+            if (_list.SelectedItem is ListBoxItem row) Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(row.BringIntoView));
         }
         finally { _syncing = false; }
         RefreshPictures();

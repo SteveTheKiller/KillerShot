@@ -10,6 +10,7 @@ using KillerFamily.Layout;
 using KillerFamily.Theming;
 using KillerShot.Capture;
 using KillerShot.Controls;
+using KillerShot.Native;
 using KillerShot.Scenes;
 using KillerShot.Services;
 
@@ -24,6 +25,7 @@ public partial class MainWindow
     private SceneSidebar? _sceneSidebar;
     private RadioButton? _scenesRadio;
     private Popup? _newScene;
+    private Button? _recordScene;
     private readonly List<(Button Button, int Glyph, string Label, string? Keys, SourceKind? Adds)> _sceneButtons = [];
 
     private SceneStudio Studio => App.Instance.Studio;
@@ -147,7 +149,45 @@ public partial class MainWindow
             Button? button = null;
             button = Item(SceneArt.GlyphOf(kind), label, null, kind, (_, _) => AddSource(kind, SceneAnchor(button!)));
         }
+        _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4) };
+        _recordScene.SetResourceReference(StyleProperty, "OutlineButton");
+        _recordScene.Click += (_, _) => RecordScene();
+        SceneActions.Children.Add(_recordScene);
+        void Sync() { if (_scenesShown) ApplySceneBar(); }
+        void VideoChanged() => Dispatcher.BeginInvoke(Sync);
+        Studio.Changed += Sync;
+        if (App.Instance.Video is { } video)
+        {
+            video.StateChanged += VideoChanged;
+            Closed += (_, _) => video.StateChanged -= VideoChanged;
+        }
+        Closed += (_, _) => Studio.Changed -= Sync;
         ApplySceneBar();
+    }
+
+    // ---- recording the scene ----
+
+    private static bool Recording => App.Instance.Video?.IsRecording == true;
+
+    /// <summary>Starts a video of the scene, or stops whatever is being recorded.</summary>
+    private void RecordScene()
+    {
+        if (App.Instance.Video is not { } video) return;
+        if (video.IsRecording) { video.Toggle(); return; }
+        if (Studio.Set.Current == null) return;
+        Win32.GetWindowRect(new System.Windows.Interop.WindowInteropHelper(this).Handle, out var window);
+        _ = video.StartSceneAsync(Studio, window);
+    }
+
+    /// <summary>What the record button says, and whether there is anything to record.</summary>
+    private void SyncRecordScene(bool text = true)
+    {
+        if (_recordScene == null) return;
+        string name = Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record");
+        _recordScene.Content = BuildToolbarContent(IconSize.Small,text ? LabelMode.Beside : LabelMode.None, Recording ? 0xE71A : 0xE7C8, name);
+        _recordScene.ToolTip = ShortcutHints.WithHint(name, "Ctrl+R");
+        AutomationProperties.SetName(_recordScene, name);
+        _recordScene.IsEnabled = Recording || Studio.Set.Current != null;
     }
 
     /// <summary>The user's icon size and text choice. With no text chosen the sources still get
@@ -169,8 +209,18 @@ public partial class MainWindow
         Lay(_labelMode == LabelMode.None ? LabelMode.Beside : _labelMode);
         double room = AvailableToolbarWidth();
         if (room <= 0) return;
-        SceneBar.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        if (SceneBar.DesiredSize.Width > room) Lay(LabelMode.None);
+        // The grid can be wider than the window at a larger app scale, so the right end is measured.
+        SceneActions.Margin = new Thickness(8, 0, Math.Max(0, ToolbarGrid.ActualWidth - room), 0);
+        bool Fits()
+        {
+            var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
+            SceneBar.Measure(any);
+            SceneActions.Measure(any);
+            return SceneBar.DesiredSize.Width + SceneActions.DesiredSize.Width - SceneActions.Margin.Right <= room;
+        }
+        SyncRecordScene();
+        if (!Fits()) SyncRecordScene(text: false);
+        if (!Fits()) Lay(LabelMode.None);
     }
 
     private FrameworkElement SceneAnchor(Button button) => button.IsVisible ? button : ToolbarOverflowButton;
@@ -181,6 +231,8 @@ public partial class MainWindow
         foreach (var (button, glyph, label, keys, _) in _sceneButtons)
             yield return new CardTile(ToolbarGlyph(glyph), Loc(label), keys, () => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input,
                 new Action(() => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button)))));
+        if (Recording || Studio.Set.Current != null)
+            yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene);
     }
 
     // ---- adding and changing sources ----
@@ -349,7 +401,7 @@ public partial class MainWindow
             tile.Click += (_, _) =>
             {
                 _newScene!.IsOpen = false;
-                var scene = CreateScene(layout, Studio.Set.NameFor(Loc(name)));
+                var scene = CreateScene(layout, Studio.Set.NameFor(Loc(layout == SceneLayout.Empty ? "Str_Scene_New" : name)));
                 Studio.Set.Add(scene);
                 Studio.Edited();
                 _scenesPage!.Select(scene.Sources.LastOrDefault()?.Id);
