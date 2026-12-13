@@ -2451,13 +2451,13 @@ Object.assign(I18N["hu"], {"hk_sidebar": "Oldalsáv", "hk_scenes": "Jelenetek", 
 Object.assign(I18N["it"], {"hk_sidebar": "Barra laterale", "hk_scenes": "Scene", "hk_scene": "Passa alla scena da 1 a 9"});
 Object.assign(I18N["ja"], {"hk_sidebar": "サイドバー", "hk_scenes": "シーン", "hk_scene": "シーン 1～9 に切り替え"});
 Object.assign(I18N["kk"], {"hk_sidebar": "Бүйірлік тақта", "hk_scenes": "Көріністер", "hk_scene": "1-ден 9-ға дейінгі көрініске ауысу"});
-Object.assign(I18N["ko"], {"hk_sidebar": "사이드바", "hk_scenes": "장면", "hk_scene": "장면 1~9로 전환"});
+Object.assign(I18N["ko"] || (I18N["ko"] = {}), {"hk_sidebar": "사이드바", "hk_scenes": "장면", "hk_scene": "장면 1~9로 전환"});
 Object.assign(I18N["nb"], {"hk_sidebar": "Sidepanel", "hk_scenes": "Scener", "hk_scene": "Bytt til scene 1 til 9"});
 Object.assign(I18N["pl"], {"hk_sidebar": "Pasek boczny", "hk_scenes": "Sceny", "hk_scene": "Przełącz na scenę od 1 do 9"});
 Object.assign(I18N["pt"], {"hk_sidebar": "Barra lateral", "hk_scenes": "Cenas", "hk_scene": "Alternar para a cena de 1 a 9"});
 Object.assign(I18N["ru"], {"hk_sidebar": "Боковая панель", "hk_scenes": "Сцены", "hk_scene": "Переключиться на сцену с 1 по 9"});
 Object.assign(I18N["sl"], {"hk_sidebar": "Stranska vrstica", "hk_scenes": "Prizori", "hk_scene": "Preklopi na prizor od 1 do 9"});
-Object.assign(I18N["sv"], {"hk_sidebar": "Sidofält", "hk_scenes": "Scener", "hk_scene": "Växla till scen 1 till 9"});
+Object.assign(I18N["sv"] || (I18N["sv"] = {}), {"hk_sidebar": "Sidofält", "hk_scenes": "Scener", "hk_scene": "Växla till scen 1 till 9"});
 Object.assign(I18N["tr"], {"hk_sidebar": "Kenar çubuğu", "hk_scenes": "Sahneler", "hk_scene": "1 ile 9 arasındaki sahneye geç"});
 Object.assign(I18N["uk"], {"hk_sidebar": "Бічна панель", "hk_scenes": "Сцени", "hk_scene": "Перемкнутися на сцену з 1 по 9"});
 Object.assign(I18N["vi"], {"hk_sidebar": "Thanh bên", "hk_scenes": "Cảnh", "hk_scene": "Chuyển sang cảnh 1 đến 9"});
