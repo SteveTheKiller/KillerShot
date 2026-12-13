@@ -26,6 +26,8 @@ internal abstract class SceneFeed : IDisposable
     internal FeedState State { get; private set; }
     /// <summary>Why it failed. None unless State is Failed.</summary>
     internal FeedProblem Problem { get; private set; }
+    /// <summary>The error behind the last failure. It stays after the feed is live again.</summary>
+    internal Exception? LastError { get; private set; }
     /// <summary>Goes up when Latest hands out a new picture.</summary>
     internal long Version { get; private set; }
     internal TimeSpan RetryAfter { get; set; } = TimeSpan.FromSeconds(1);
@@ -43,8 +45,8 @@ internal abstract class SceneFeed : IDisposable
     protected abstract bool Read();
     /// <summary>Lets go of everything Open took. Runs on the feed's thread.</summary>
     protected abstract void Close();
-    /// <summary>Makes a Read that is waiting on the device return. Runs on the disposing thread.</summary>
-    protected virtual void Interrupt() { }
+    /// <summary>Lets go of a device whose Read has hung. Runs on the disposing thread, and only then.</summary>
+    protected virtual void ForceClose() { }
     protected void Wait(int milliseconds) => _stop.Wait(milliseconds);
 
     /// <summary>A picture of this size to fill. Its old content is whatever was there.</summary>
@@ -101,6 +103,7 @@ internal abstract class SceneFeed : IDisposable
                 lock (_gate)
                 {
                     State = FeedState.Failed;
+                    LastError = error;
                     Problem = error is SceneFeedException known ? known.Problem : FeedProblem.Other;
                     // A frozen last picture would pass for a live one.
                     _hasPicture = _waiting = false;
@@ -114,9 +117,8 @@ internal abstract class SceneFeed : IDisposable
     public void Dispose()
     {
         _stop.Set();
-        Interrupt();
         // A driver that hangs keeps its own background thread. It must not take the app with it.
-        _thread?.Join(2000);
+        if (_thread?.Join(2000) == false) ForceClose();
         lock (_gate) _hasPicture = _waiting = false;
     }
 }

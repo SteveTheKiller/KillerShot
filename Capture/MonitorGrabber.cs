@@ -65,6 +65,7 @@ internal sealed unsafe class MonitorGrabber : IFrameGrabber
     private readonly List<Part> _parts = new();
     private GraphicsCapture.Device? _device;
     private IntPtr _d3dDevice, _context;
+    private bool _changed;
     private Func<IntPtr, GraphicsCapture.SizeInt32> _contentSize = GraphicsCapture.FrameContentSize;
 
     public int Width { get; }
@@ -149,10 +150,23 @@ internal sealed unsafe class MonitorGrabber : IFrameGrabber
         return false;
     }
 
+    /// <summary>Like Grab, but false when the screen has not changed since the last one.</summary>
+    internal bool GrabNew(byte[] bgra)
+    {
+        Pump();
+        return _changed && Copy(bgra);
+    }
+
     public bool Grab(byte[] bgra)
     {
         Pump();
+        return Copy(bgra);
+    }
+
+    private bool Copy(byte[] bgra)
+    {
         if (!_parts.TrueForAll(p => p.HasFrame)) return false;
+        _changed = false;
         fixed (byte* dst = bgra)
         {
             foreach (var part in _parts)
@@ -210,7 +224,7 @@ internal sealed unsafe class MonitorGrabber : IFrameGrabber
         {
             var box = new D3D11_BOX { Left = (uint)part.SrcX, Top = (uint)part.SrcY, Front = 0, Right = (uint)right, Bottom = (uint)bottom, Back = 1 };
             ((delegate* unmanaged[Stdcall]<IntPtr, IntPtr, uint, uint, uint, uint, IntPtr, uint, D3D11_BOX*, void>)Slot(_context, Slot_CopySubresourceRegion))(_context, part.Staging, 0, 0, 0, 0, tex, 0, &box);
-            part.HasFrame = true;
+            part.HasFrame = _changed = true;
         }
         finally { Marshal.Release(tex); }
     }
