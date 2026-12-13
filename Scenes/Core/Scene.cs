@@ -1,0 +1,60 @@
+namespace KillerShot.Scenes;
+
+// Scenes for the virtual camera and scene recordings. Everything under Scenes/Core is plain .NET:
+// no WPF and no Windows types, so the Linux version can use it unchanged.
+
+/// <summary>What a source shows.</summary>
+internal enum SourceKind { Screen, Window, Region, Webcam, Picture, Text }
+
+/// <summary>How a source meets its place: fill it and lose the edges, or show all of it.</summary>
+internal enum SourceFit { Fill, Whole }
+
+/// <summary>The outline a source is cut to. A circle takes the short side of its place.</summary>
+internal enum SourceShape { Rectangle, Rounded, Circle }
+
+/// <summary>A place in the picture, as fractions of its width and height, so a scene looks the
+/// same at any output size.</summary>
+internal readonly record struct SceneRect(double X, double Y, double Width, double Height)
+{
+    internal static readonly SceneRect Full = new(0, 0, 1, 1);
+}
+
+/// <summary>One thing in a scene: a monitor, a webcam, a line of text and so on.</summary>
+internal sealed class SceneSource
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public SourceKind Kind { get; set; }
+    /// <summary>Which monitor, window, region, webcam or picture file. Empty means the usual one.</summary>
+    public string Target { get; set; } = "";
+    /// <summary>What a text source says.</summary>
+    public string Text { get; set; } = "";
+    /// <summary>A line of text along the foot of the source, such as a name under a webcam.</summary>
+    public string Caption { get; set; } = "";
+    public SceneRect Place { get; set; } = SceneRect.Full;
+    public bool Visible { get; set; } = true;
+    public SourceFit Fit { get; set; }
+    public SourceShape Shape { get; set; }
+    public bool Border { get; set; }
+    /// <summary>Swaps left and right.</summary>
+    public bool Mirror { get; set; }
+    /// <summary>The effects in use and how strong each is, by the name in SourceEffects.All.</summary>
+    public Dictionary<string, double> Effects { get; set; } = [];
+
+    /// <summary>A copy with the same Id, so one thread can draw it while another edits this one.</summary>
+    internal SceneSource Copy()
+    {
+        var copy = (SceneSource)MemberwiseClone();
+        copy.Effects = new(Effects);
+        return copy;
+    }
+}
+
+/// <summary>A named arrangement of sources, from the back of the picture to the front.</summary>
+internal sealed class Scene
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Name { get; set; } = "";
+    public List<SceneSource> Sources { get; set; } = [];
+
+    internal Scene Copy() => new() { Id = Id, Name = Name, Sources = [.. Sources.Select(s => s.Copy())] };
+}
