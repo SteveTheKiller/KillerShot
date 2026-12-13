@@ -137,8 +137,19 @@ internal static class WindowCapture
         if (pid == (uint)Environment.ProcessId) lock (OwnCapturable) if (!OwnCapturable.Contains(hwnd)) return IntPtr.Zero;
         string cls = Win32.ClassName(hwnd);
         if (cls is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd") return IntPtr.Zero;
+        uint style = unchecked((uint)Win32.GetWindowLong(hwnd, Win32.GWL_EXSTYLE));
+        if (IsKillerShellDesktopPart(cls, Win32.WindowTitle(hwnd), style, Win32.GetProp(hwnd, "NonRudeHWND") != IntPtr.Zero)) return IntPtr.Zero;
         return hwnd;
     }
+
+    /// <summary>Whether a window is KillerShell's own taskbar or desktop, which stand in for the
+    /// Windows ones. Its taskbar is a tool window that never takes the focus, and its desktop is
+    /// one marked as no full-screen app (<paramref name="nonRude"/>). Its main window and launcher
+    /// have the same class and title and can still be captured.</summary>
+    internal static bool IsKillerShellDesktopPart(string cls, string title, uint exStyle, bool nonRude) =>
+        title == "KillerShell" && cls.StartsWith("HwndWrapper[", StringComparison.Ordinal)
+        && (exStyle & Win32.WS_EX_TOOLWINDOW) != 0
+        && (nonRude || (exStyle & Win32.WS_EX_NOACTIVATE) != 0);
 
     /// <summary>Captures the window with the dialogs it has open over it and returns a 96-DPI
     /// bitmap cut to their outlines, transparent outside them. Falls back to cropping the frozen

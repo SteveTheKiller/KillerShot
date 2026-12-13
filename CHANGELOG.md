@@ -6,6 +6,7 @@
 - The library's carousel cards sit on the theme's menu color, so a picture's card and its details no longer blend into the pane behind them in 98SE and other themes.
 - In the right-to-left languages, the arrows on submenus, menu tiles, the sidebar, album previews and the toolbar's Back button point the way they go, Alt+Shift+Left and Right move the sidebar to the side you press, and the file dialog resizes from the edge under the pointer.
 - Changing the language renames the albums in the sidebar right away, instead of at the next start.
+- Window capture skips KillerShell's taskbar and desktop, as it does Windows' own, instead of offering them as windows.
 - Under a Windows contrast theme, the delete button in a confirm dialog keeps the contrast theme's colors.
 
 ### Changed

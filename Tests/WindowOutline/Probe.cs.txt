@@ -39,9 +39,29 @@ internal static class WindowOutline
         OnlyCornersTransparent(capture);
         TransparentPixelsKeepDesktopColor(capture);
         HungDialogsShareOneTimeout(capture);
+        KillerShellTaskbarAndDesktop(capture);
 
         Console.WriteLine(failures == 0 ? "PASS: window outline" : $"FAIL: {failures} window outline checks");
         return failures == 0 ? 0 : 1;
+    }
+
+    // Class, title and extended style as KillerShell 1.8.0's windows report them.
+    static void KillerShellTaskbarAndDesktop(Type capture)
+    {
+        const string wpf = "HwndWrapper[KillerShell.exe;;7d0c]";
+        bool exists = capture.GetMethod("IsKillerShellDesktopPart", Any) is not null;
+        Check("KillerShell's taskbar and desktop are told apart from its windows", exists, "IsKillerShellDesktopPart is missing");
+        if (!exists) return;
+        void Is(bool part, string what, string cls, string title, uint style, bool marked) =>
+            Check(what, (bool)Call(capture, "IsKillerShellDesktopPart", cls, title, style, marked)! == part);
+        Is(true, "KillerShell's taskbar is not a window to capture", wpf, "KillerShell", 0x08000088, false);
+        Is(true, "KillerShell's taskbar is known under another file name", "HwndWrapper[KS.exe;;7d0c]", "KillerShell", 0x08000088, false);
+        Is(true, "KillerShell's desktop is not a window to capture", wpf, "KillerShell", 0x00000080, true);
+        Is(false, "KillerShell's main window can be captured", wpf, "KillerShell", 0x00040100, false);
+        Is(false, "KillerShell's launcher can be captured", wpf, "KillerShell", 0x00000088, false);
+        Is(false, "KillerShell's menus and tooltips can be captured", wpf, "", 0x080800A8, false);
+        Is(false, "Another app's floating tool window can be captured", "HwndWrapper[Other.exe;;7d0c]", "Tools", 0x08000088, false);
+        Is(false, "A window that only has the same title can be captured", "Notepad", "KillerShell", 0x08000088, true);
     }
 
     // Windows Graphics Capture hands back the whole window rectangle, invisible resize borders
