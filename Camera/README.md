@@ -16,7 +16,8 @@ installs it. It uses only Windows' own APIs and the C++ runtime is linked in.
 | | |
 | --- | --- |
 | Unsigned sha256 | `478228c917c6aa7c23b2d66f151aacc6d5c73cbd263e5013ca4ba66927d38c34` |
-| Signature | Not signed yet. |
+| Signed sha256 | `6f9339e1fa6a39990ab4ae84ea5935fffcceb32be4812e6a2e92b41cb2379ec8` |
+| Signature | Signed and timestamped 2026-12-13 with the Open Source Developer Stephen Riley certificate. |
 
 The build is repeatable: the same source, compiler and SDK give the same bytes.
 
