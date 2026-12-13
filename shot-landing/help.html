@@ -222,8 +222,8 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <p data-i18n="h_tabs_1">Files opens folders in tabs. <b>Ctrl+T</b> opens a new tab, <b>Ctrl+W</b> closes one, and <b>Ctrl+Tab</b> and <b>Ctrl+Shift+Tab</b> move between them. Right-click a linked folder in the sidebar to browse it in a new Files tab. The tab strip shows once a second tab is open, and KillerShot reopens your tabs where you left them.</p>
 <p data-i18n="h_tabs_2">Right-click menus are cards: the common actions sit in a strip of buttons at the top, with the rest listed below with their shortcuts.</p>
 </div></div></div>
-<div class="acc-item" id="files"><button class="acc-head"><span data-i18n="hk_files">Files</span><span class="kbd">F9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="f_files_d">Press F9 to browse folders in list, icons or details view. Rename, copy, move and recycle files, or open images in the editor. Files stay in their original folders.</p>
+<div class="acc-item" id="files"><button class="acc-head"><span data-i18n="hk_files">Files</span><span class="kbd">F6</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_files_d">Press F6 to browse folders in list, icons or details view. Rename, copy, move and recycle files, or open images in the editor. Files stay in their original folders.</p>
 </div></div></div>
 <h2 class="help-cat" id="editor" data-i18n="h_editor">Editor</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_tools_t">Editor tools</span><span class="kbd">V P H A R E T X C</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
@@ -335,7 +335,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 // The Print Screen keys are the default global shortcuts, which Capture settings can change.
 var KBL = {
 base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['help','Keyboard shortcuts'], F12:['help','About KillerShot'],
-  F5:['view','Shelves'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Files'],
+  F5:['view','Shelves'], F6:['view','Files'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Sidebar'], F10:['view','Scenes'],
   V:['nav','Select and move'], P:['nav','Pen'], H:['nav','Highlighter'], A:['nav','Arrow'], R:['nav','Rectangle'],
   E:['nav','Ellipse'], T:['nav','Text'], X:['nav','Redact'], C:['nav','Crop'],
   Del:['appt','Delete the selected mark'], Back:['appt','Delete the selected mark'], Enter:['appt','Finish the text you are typing'],
@@ -418,8 +418,10 @@ window.addEventListener('keydown', sync);
 window.addEventListener('keyup', sync);
 window.addEventListener('blur', function(){ layer = 'base'; paint(); });
 document.addEventListener('kshot-languagechange', function(){
-  var label = document.querySelector('[data-i18n="hk_files"]');
-  if (label) KBL.base.F9[1] = label.textContent;
+  [['F6','hk_files'],['F9','hk_sidebar'],['F10','hk_scenes']].forEach(function(pair){
+    var label = document.querySelector('[data-i18n="' + pair[1] + '"]');
+    if (label) KBL.base[pair[0]][1] = label.textContent;
+  });
   [['T','hk_newtab'],['W','hk_closetab'],['Tab','hk_nexttab']].forEach(function(pair){
     var row = document.querySelector('[data-files-key="' + pair[1] + '"]');
     if (row) KBL.ctrl[pair[0]][1] = row.textContent;
@@ -494,7 +496,10 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + 1</span><span class="d" data-i18n="hk_100">Actual size (100%)</span></div>
 <div class="kbd-row"><span class="k">Ctrl + plus / minus</span><span class="d" data-i18n="hk_zoom">Zoom in and out</span></div>
 <div class="kbd-row"><span class="k">F5 / F7 / F8</span><span class="d" data-i18n="hk_views">Library as shelves, a grid or a timeline</span></div>
-<div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_files">Files</span></div>
+<div class="kbd-row"><span class="k">F6</span><span class="d" data-i18n="hk_files">Files</span></div>
+<div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
+<div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_scenes">Scenes</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Alt + 1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
 <div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-files-key="hk_newtab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_newtab">New tab</span></span></div>
 <div class="kbd-row"><span class="k">Ctrl + W</span><span class="d" data-files-key="hk_closetab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_closetab">Close tab</span></span></div>
 <div class="kbd-row"><span class="k">Ctrl + Tab / Ctrl + Shift + Tab</span><span class="d" data-files-key="hk_nexttab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_nexttab">next tab (Shift: previous)</span></span></div>
