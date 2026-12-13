@@ -12,6 +12,11 @@ internal enum SourceFit { Fill, Whole }
 /// <summary>The outline a source is cut to. A circle takes the short side of its place.</summary>
 internal enum SourceShape { Rectangle, Rounded, Circle }
 
+/// <summary>The lettering of a text source: the hand-drawn headline face or the plain one.</summary>
+internal enum TextFace { Headline, Plain }
+
+internal enum TextAlign { Center, Left, Right }
+
 /// <summary>A place in the picture, as fractions of its width and height, so a scene looks the
 /// same at any output size.</summary>
 internal readonly record struct SceneRect(double X, double Y, double Width, double Height)
@@ -26,8 +31,14 @@ internal sealed class SceneSource
     public SourceKind Kind { get; set; }
     /// <summary>Which monitor, window, region, webcam or picture file. Empty means the usual one.</summary>
     public string Target { get; set; } = "";
-    /// <summary>What a text source says.</summary>
+    /// <summary>What a text source says. It is drawn as large as fits its place.</summary>
     public string Text { get; set; } = "";
+    public TextFace Face { get; set; }
+    public TextAlign Align { get; set; }
+    /// <summary>The text's color, as #RRGGBB.</summary>
+    public string Color { get; set; } = "#FFFFFF";
+    /// <summary>A dark plate behind the text, so it reads over any picture.</summary>
+    public bool Plate { get; set; }
     /// <summary>A line of text along the foot of the source, such as a name under a webcam.</summary>
     public string Caption { get; set; } = "";
     public SceneRect Place { get; set; } = SceneRect.Full;

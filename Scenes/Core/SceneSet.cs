@@ -15,6 +15,40 @@ internal sealed class SceneSet
 
     [JsonIgnore] internal Scene? Current => Scenes.Find(s => s.Id == CurrentId) ?? Scenes.FirstOrDefault();
 
+    /// <summary>Adds a scene at the end and shows it.</summary>
+    internal void Add(Scene scene)
+    {
+        Scenes.Add(scene);
+        CurrentId = scene.Id;
+    }
+
+    /// <summary>Deletes a scene. If it was showing, the one that takes its place shows instead.</summary>
+    internal void Remove(string id)
+    {
+        int at = Scenes.FindIndex(s => s.Id == id);
+        if (at < 0) return;
+        bool showing = Current?.Id == id;
+        Scenes.RemoveAt(at);
+        if (showing) CurrentId = Scenes.Count == 0 ? "" : Scenes[Math.Min(at, Scenes.Count - 1)].Id;
+    }
+
+    internal void Move(string id, int to)
+    {
+        int at = Scenes.FindIndex(s => s.Id == id);
+        if (at < 0) return;
+        var scene = Scenes[at];
+        Scenes.RemoveAt(at);
+        Scenes.Insert(Math.Clamp(to, 0, Scenes.Count), scene);
+    }
+
+    /// <summary>The wanted name, with a number after it when a scene already has it.</summary>
+    internal string NameFor(string wanted)
+    {
+        string name = wanted;
+        for (int n = 2; Scenes.Any(s => s.Name == name); n++) name = wanted + " " + n;
+        return name;
+    }
+
     /// <summary>Reads the file. No file means no scenes. A damaged one is copied aside first, so the
     /// next save does not destroy what could still be rescued from it.</summary>
     internal static SceneSet Load(string file)
