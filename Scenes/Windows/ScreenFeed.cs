@@ -15,6 +15,7 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
     private MonitorGrabber? _grabber;
     private Win32.RECT _place;
     private long _placeChecked, _published;
+    private bool _held;
 
     /// <summary>The target of a monitor: its Windows name, which stays the same when others are
     /// plugged in or out. Empty is the main one.</summary>
@@ -67,15 +68,32 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
         if (now - _published < LeastBetween) return false;
 
         var frame = Begin(_grabber!.Width, _grabber.Height);
-        if (!_grabber.GrabNew(frame.Pixels)) return false;
-        FeedPixels.MakeOpaque(frame.Pixels);
-        Publish();
+        if (_grabber.GrabNew(frame.Pixels)) FeedPixels.MakeOpaque(frame.Pixels);
+        else if (!_held) return false;
         _published = now;
-        return true;
+        // One that was held back is still in the frame, so it goes out when its turn comes.
+        _held = !Publish(OwnWindows());
+        return !_held;
+    }
+
+    /// <summary>Where KillerShot's windows are in the picture, menus and dialogs included.</summary>
+    private SceneArea[] OwnWindows()
+    {
+        var list = new List<SceneArea>();
+        Win32.EnumWindows((window, _) =>
+        {
+            Win32.GetWindowThreadProcessId(window, out uint process);
+            if (process == (uint)Environment.ProcessId && Win32.IsWindowVisible(window) && !Win32.IsIconic(window)
+                && Win32.GetWindowRect(window, out var at) && !Win32.RECT.Intersect(at, _place).IsEmpty)
+                list.Add(new(at.Left - _place.Left, at.Top - _place.Top, at.Right - _place.Left, at.Bottom - _place.Top));
+            return true;
+        }, IntPtr.Zero);
+        return [.. list];
     }
 
     protected override void Close()
     {
+        _held = false;
         _grabber?.Dispose();
         _grabber = null;
     }

@@ -292,12 +292,6 @@
                 <Button x:Name="ToolbarOverflowButton" Style="{StaticResource ChromeButton}" Content="&#xE712;"
                         Visibility="Collapsed" ToolTip="{DynamicResource Str_CustomizeToolbar_More}"
                         Click="TitleToolbarOverflow_Click"/>
-                <!-- The Scenes page's name, where the library's name is on the other pages. -->
-                <TextBlock x:Name="TitlePageLabel" Visibility="Collapsed" IsHitTestVisible="False" Text="{DynamicResource Str_Scenes}"
-                           Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
-                           FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
-                           TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
-                           RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <!-- The library icon and the open library's name are one button (the kit's TitleNameButton), as in
                      Killendar and KillerNotes. The name draws exactly like the file name, on the "Killer"
                      baseline. CaptionSearchMargin parts the button from minimize on 98SE and is 0 elsewhere. -->

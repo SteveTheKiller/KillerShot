@@ -21,6 +21,11 @@ foreach ($name in $labels) {
     $label = $xaml.Descendants() | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $name }
     if (-not $label) { $failures.Add("$name not found"); continue }
     foreach ($key in $expected.Keys) {
+        # The library's name is inside the kit's TitleNameButton and takes its color, hover included.
+        if ($name -eq 'TitleLibraryLabel' -and $key -eq 'Foreground') {
+            if ($label.Attribute($key)) { $failures.Add("$name sets its own Foreground instead of the button's") }
+            continue
+        }
         $value = $label.Attribute($key)
         if (-not $value -or $value.Value -ne $expected[$key]) { $failures.Add("$name $key is not $($expected[$key])") }
     }

@@ -22,7 +22,6 @@ public partial class MainWindow
 {
     private bool _scenesShown;
     private ScenesPage? _scenesPage;
-    private HiddenFromCapture? _hidden;
     private SceneSidebar? _sceneSidebar;
     private RadioButton? _scenesRadio;
     private Popup? _newScene;
@@ -90,7 +89,6 @@ public partial class MainWindow
         LocaleManager.LocaleChanged += RefreshScenes;
         Closed += (_, _) =>
         {
-            _hidden?.Dispose();
             ThemeManager.ThemeChanged -= RefreshScenes;
             LocaleManager.LocaleChanged -= RefreshScenes;
             Studio.Changed -= _scenesPage.Rebuild;
@@ -109,25 +107,14 @@ public partial class MainWindow
         _sceneSidebar.RefreshPictures();
     }
 
-    /// <summary>While the page is open, no capture sees KillerShot, its own included, so a scene of
-    /// the screen does not film itself. The window picker then offers what is behind it.</summary>
-    private void HideFromCapture(bool hide)
-    {
-        if (hide == (_hidden != null)) return;
-        WindowCapture.AllowOwnWindow(new System.Windows.Interop.WindowInteropHelper(this).Handle, !hide);
-        _hidden?.Dispose();
-        _hidden = hide ? new HiddenFromCapture() : null;
-    }
-
     /// <summary>Everything in the window's frame that is different on the Scenes page. Part of
     /// SyncLibraryVisibility, so it runs whenever the view changes.</summary>
     private void SyncSceneChrome()
     {
-        HideFromCapture(_scenesShown);
         var page = _scenesShown ? Visibility.Visible : Visibility.Collapsed;
         var rest = _scenesShown ? Visibility.Collapsed : Visibility.Visible;
-        ScenesHost.Visibility = TitlePageLabel.Visibility = SceneBar.Visibility = page;
-        TitleLibraryLabel.Visibility = CollectionCountText.Visibility = rest;
+        ScenesHost.Visibility = SceneBar.Visibility = page;
+        CollectionCountText.Visibility = rest;
         LeftBar.Visibility = RightBar.Visibility = ToolbarCollectionHost.Visibility = rest;
         if (_scenesShown) MoreBtn.Visibility = Visibility.Collapsed;
         SyncTitleFile();

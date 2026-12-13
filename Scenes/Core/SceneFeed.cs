@@ -10,6 +10,9 @@ internal sealed class SceneFeedException(FeedProblem problem) : Exception(proble
     internal FeedProblem Problem => problem;
 }
 
+/// <summary>Part of a picture, in its pixels. It may reach past the picture's edges.</summary>
+internal readonly record struct SceneArea(int Left, int Top, int Right, int Bottom);
+
 /// <summary>
 /// A source of live pictures, such as a webcam or a monitor, read on a thread of its own so a slow
 /// one never holds up the scene. If it fails it closes, says why, and tries again until disposed.
@@ -21,6 +24,8 @@ internal abstract class SceneFeed : IDisposable
     private readonly ManualResetEventSlim _stop = new();
     private SceneFrame? _filling, _finished, _drawing;
     private bool _waiting, _hasPicture;
+    private SceneArea[] _own = [];
+    private long _published;
     private Thread? _thread;
 
     internal FeedState State { get; private set; }
@@ -59,15 +64,29 @@ internal abstract class SceneFeed : IDisposable
         }
     }
 
+    /// <summary>How often a change that is only in KillerShot's own windows is passed on.</summary>
+    internal TimeSpan OwnChangesEvery { get; set; } = TimeSpan.FromSeconds(1);
+
     /// <summary>Hands over the picture from Begin, unless it is the same as the last one. Windows
-    /// sends a screen again whenever anything on it is redrawn, even a window that is kept out of
-    /// capture. Passing that on would redraw the scene, which redraws the screen, without end.</summary>
-    protected void Publish()
+    /// sends a screen again whenever anything on it is redrawn, even when it looks the same.</summary>
+    /// <param name="own">Where KillerShot's own windows are in the picture. A scene of the screen
+    /// they are on shows itself: each new picture redraws the preview, which changes the screen
+    /// again, without end. So a change that is only in them waits its turn.</param>
+    /// <returns>False when the picture has to wait. Publish it again later, or fill a newer one.</returns>
+    protected bool Publish(SceneArea[]? own = null)
     {
         SceneFrame? last;
         lock (_gate) last = !_hasPicture ? null : _waiting ? _finished : _drawing;
+        long now = Environment.TickCount64;
         // Only this thread fills a picture, so the last one cannot change while it is compared.
-        if (last != null && last.Width == _filling!.Width && last.Height == _filling.Height && last.Pixels.AsSpan().SequenceEqual(_filling.Pixels)) return;
+        if (last != null && last.Width == _filling!.Width && last.Height == _filling.Height)
+        {
+            if (last.Pixels.AsSpan().SequenceEqual(_filling.Pixels)) return true;
+            if (own is { Length: > 0 } && now - _published < OwnChangesEvery.TotalMilliseconds
+                && _own.AsSpan().SequenceEqual(own) && SameOutside(last, _filling, own)) return false;
+        }
+        _own = own ?? [];
+        _published = now;
         lock (_gate)
         {
             (_filling, _finished) = (_finished, _filling);
@@ -75,6 +94,32 @@ internal abstract class SceneFeed : IDisposable
             State = FeedState.Live;
             Problem = FeedProblem.None;
         }
+        return true;
+    }
+
+    private static bool SameOutside(SceneFrame a, SceneFrame b, SceneArea[] areas)
+    {
+        for (int y = 0; y < a.Height; y++)
+        {
+            int x = 0;
+            while (x < a.Width)
+            {
+                // The next stretch of this row that no area covers.
+                int end = a.Width;
+                bool covered = false;
+                foreach (var area in areas)
+                {
+                    if (y < area.Top || y >= area.Bottom || area.Right <= x) continue;
+                    if (area.Left <= x) { x = area.Right; covered = true; break; }
+                    end = Math.Min(end, area.Left);
+                }
+                if (covered) continue;
+                int from = (y * a.Width + x) * 4, length = (end - x) * 4;
+                if (!a.Pixels.AsSpan(from, length).SequenceEqual(b.Pixels.AsSpan(from, length))) return false;
+                x = end;
+            }
+        }
+        return true;
     }
 
     /// <summary>The newest picture, or null while there is none. Only the drawing thread calls this,
