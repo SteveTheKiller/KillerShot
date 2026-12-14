@@ -2487,7 +2487,7 @@ I18N["zh"].f_files_d = "按 F6 以清單、圖示或詳細資料檢視瀏覽資�
 // Tab actions use the same translations as the desktop shortcut list.
 Object.assign(I18N["bn"] || (I18N["bn"] = {}), {"hk_newtab":"নতুন ট্যাব","hk_closetab":"ট্যাব বন্ধ করুন","hk_nexttab":"পরের ট্যাব (Shift: আগেরটি)"});
 Object.assign(I18N["cs"] || (I18N["cs"] = {}), {"hk_newtab":"Nová karta","hk_closetab":"Zavřít kartu","hk_nexttab":"další karta (Shift: předchozí)"});
-Object.assign(I18N["de"] || (I18N["de"] = {}), {"hk_newtab":"Neuer Tab  (Strg+T)","hk_closetab":"Tab schließen  (Strg+W)","hk_nexttab":"nächster Tab (Shift: voriger)"});
+Object.assign(I18N["de"] || (I18N["de"] = {}), {"hk_newtab":"Neuer Tab","hk_closetab":"Tab schließen","hk_nexttab":"nächster Tab (Shift: voriger)"});
 Object.assign(I18N["en"] || (I18N["en"] = {}), {"hk_newtab":"New tab","hk_closetab":"Close tab","hk_nexttab":"next tab (Shift: previous)"});
 Object.assign(I18N["es"] || (I18N["es"] = {}), {"hk_newtab":"Nueva pestaña","hk_closetab":"Cerrar pestaña","hk_nexttab":"pestaña siguiente (Shift: anterior)"});
 Object.assign(I18N["fr"] || (I18N["fr"] = {}), {"hk_newtab":"Nouvel onglet","hk_closetab":"Fermer l'onglet","hk_nexttab":"onglet suivant (Shift : précédent)"});

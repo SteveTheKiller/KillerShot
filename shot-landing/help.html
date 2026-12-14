@@ -63,7 +63,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 .kbmap-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .kbmap-layers button.on { color: var(--accent); border-color: var(--accent); }
 .kbmap-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-.kbmap-scroll { overflow: hidden; padding-top: 6px; }
+.kbmap-scroll { overflow: hidden; padding-top: 6px; direction: ltr; }
 .kbmap-board { display: inline-block; transform-origin: 0 0; }
 .kbmap-row { display: flex; margin-bottom: 4px; }
 .kb-key { flex: none; margin-right: 4px; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-family: Consolas, monospace; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px 3px; transition: transform .09s ease; }
@@ -78,7 +78,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 .kb-key.bound .bar { visibility: visible; background: var(--kc); }
 .kb-key.bound:hover { transform: translateY(-3px); }
 .kb-key.mod-on { border-color: var(--accent); color: var(--accent); }
-.kbmap-detail { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); height: 20px; margin-top: 10px; }
+.kbmap-detail { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); min-height: 20px; margin-top: 10px; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=9">
 </head>
@@ -318,13 +318,13 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <h2 class="help-cat" id="shortcuts" data-i18n="h_keys">Keyboard shortcuts</h2>
 <div class="kbmap">
 <div class="kbmap-layers">
-<button type="button" data-kblayer="base" class="on">BASE</button>
+<button type="button" data-kblayer="base" class="on" data-i18n="kbm_base">BASE</button>
 <button type="button" data-kblayer="ctrl">CTRL</button>
 <button type="button" data-kblayer="alt">ALT</button>
 <button type="button" data-kblayer="shift">SHIFT</button>
 <button type="button" data-kblayer="ctrlshift">CTRL+SHIFT</button>
 <button type="button" data-kblayer="altshift">ALT+SHIFT</button>
-<span class="kbmap-hint">Hold Ctrl, Alt or Shift to preview that layer. Hover a lit key for its action.</span>
+<span class="kbmap-hint" data-i18n="kbm_hint">Hold Ctrl, Alt or Shift to preview that layer. Hover a lit key for its action.</span>
 </div>
 <div class="kbmap-scroll"><div class="kbmap-board" id="kbmapBoard"></div></div>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
@@ -356,6 +356,31 @@ ctrlshift: { D1:['view','Small icons'], D2:['view','Large icons'], D3:['view','N
 altshift: { G:['view','Film Grain'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
   Up:['view','Carousel at the top'], Down:['view','Carousel at the bottom'] } };
 var CATNAME = { file:'FILE', view:'VIEW', nav:'TOOLS', appt:'EDIT', help:'HELP' };
+
+// Captions follow the page language: the wording of the list below where it matches, kst-i18n-keys.js
+// otherwise. English stays the fallback.
+var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keyboard shortcuts':'kbm_list', 'About KillerShot':'hk_f12',
+  'Shelves':'kbm_shelves', 'Grid':'kbm_grid', 'Timeline':'kbm_timeline',
+  'Select and move':'hk_v', 'Pen':'hk_p', 'Highlighter':'hk_h', 'Arrow':'hk_a', 'Rectangle':'hk_r', 'Ellipse':'hk_e', 'Text':'hk_t', 'Redact':'hk_x', 'Crop':'hk_c',
+  'Delete the selected mark':'hk_del', 'Finish the text you are typing':'hk_enter', 'Start a new line of text':'hk_newline',
+  'Move the selected mark':'hk_nudge', 'Move the selected mark 10 px':'hk_nudge',
+  'Capture a region':'hk_last', 'Capture the active window':'hk_win', 'Capture the monitor under the mouse':'hk_mon', 'Capture all monitors':'hk_all', 'Start or stop a video recording':'hk_rec',
+  'Fit to the window':'hk_fit', 'Actual size (100%)':'hk_100', 'Zoom in':'kbm_zoomin', 'Zoom out':'kbm_zoomout',
+  'Undo':'hk_undo', 'Redo':'hk_redo', 'Copy the finished picture':'hk_copy',
+  'Show or hide the capture library':'hk_library', 'Search the library':'hk_libsearch', 'Open an image':'hk_open', 'Save':'hk_save', 'Save as':'hk_saveas', 'Print':'hk_print',
+  'Hide or show the toolbar':'hk_tbhide', 'Small icons':'kbm_small', 'Large icons':'kbm_large', 'No text':'kbm_notext',
+  'Text beside the icons':'kbm_beside', 'Text under the icons':'kbm_under', 'Text only':'kbm_only', 'Film Grain':'kbm_grain',
+  'Sidebar on the left':'kbm_sideleft', 'Sidebar on the right':'kbm_sideright', 'Carousel at the top':'kbm_cartop', 'Carousel at the bottom':'kbm_carbottom',
+  FILE:'hk_file', VIEW:'hk_view', TOOLS:'hk_tools', EDIT:'hk_edit', HELP:'hk_help' };
+function kbText(text){
+  var lang = document.documentElement.getAttribute('lang') || 'en';
+  lang = lang === 'zh-Hant' ? 'zh' : lang === 'zh-Hans' ? 'zh-cn' : lang;
+  var dict = lang !== 'en' && window.I18N && window.I18N[lang], translated = dict && dict[KBK[text]];
+  if (!translated) return text;
+  var holder = document.createElement('span'); holder.innerHTML = translated;
+  return holder.textContent.trim();
+}
+function kbCategory(category){ return kbText(CATNAME[category]).toLocaleUpperCase(document.documentElement.getAttribute('lang') || 'en'); }
 var KBROWS = [
 [['Esc','Esc',1],['',0.8],['F1','F1',1],['F2','F2',1],['F3','F3',1],['F4','F4',1],['',0.6],['F5','F5',1],['F6','F6',1],['F7','F7',1],['F8','F8',1],['',0.6],['F9','F9',1],['F10','F10',1],['F11','F11',1],['F12','F12',1],['',0.6],['PrtSc','PrtSc',1]],
 [['Grave','`',1],['D1','1',1],['D2','2',1],['D3','3',1],['D4','4',1],['D5','5',1],['D6','6',1],['D7','7',1],['D8','8',1],['D9','9',1],['D0','0',1],['Minus','-',1],['Equals','=',1],['Back','&#8592;',2],['',0.6],['Ins','Ins',1],['Home','Home',1],['PgUp','PgUp',1]],
@@ -372,7 +397,7 @@ function startMarquee(h){   // a cut-off caption scrolls, marquee-style
   h.act.classList.add('scrolling');
   var d = h.m.offsetWidth - h.act.clientWidth + 4;
   if (d > 2) {
-    h.k._anim = h.m.animate([{transform:'translateX(0)'},{transform:'translateX(' + (-d) + 'px)'}],
+    h.k._anim = h.m.animate([{transform:'translateX(0)'},{transform:'translateX(' + (getComputedStyle(h.act).direction === 'rtl' ? d : -d) + 'px)'}],
       {duration: Math.max(600, d * 40), direction: 'alternate', iterations: Infinity, easing: 'linear', delay: 350});
   } else { h.act.classList.remove('scrolling'); }
 }
@@ -380,13 +405,13 @@ function stopMarquee(h){
   if (h.k._anim) { h.k._anim.cancel(); h.k._anim = null; }
   h.act.classList.remove('scrolling');
 }
-function describe(b){ return b ? (CATNAME[b[0]] + ' :: ' + b[1]) : ' '; }
+function describe(b){ return b ? (kbCategory(b[0]) + ' :: ' + kbText(b[1])) : ' '; }
 KBROWS.forEach(function(row){
   var r = document.createElement('div'); r.className = 'kbmap-row';
   row.forEach(function(c){
     if (!c[0]) { var g = document.createElement('div'); g.style.cssText = 'flex:none;width:' + (U * c[1]) + 'px'; r.appendChild(g); return; }
     var k = document.createElement('div'); k.className = 'kb-key'; k.style.width = (U * c[2] - 4) + 'px';
-    k.innerHTML = '<span class="cap"></span><span class="act"><span></span></span><span class="bar"></span>';
+    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span><span class="bar"></span>';
     k.firstChild.innerHTML = c[1];
     var id = c[0], act = k.querySelector('.act'), m = act.firstChild;
     k._h = { k: k, act: act, m: m, id: id };
@@ -400,7 +425,7 @@ function paint(){
   Object.keys(keys).forEach(function(id){
     var k = keys[id], b = KBL[layer][id];
     k.classList.toggle('bound', !!b);
-    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = b[1]; }
+    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = kbText(b[1]); }
     k.classList.toggle('mod-on', MODS[layer].indexOf(id) >= 0);
   });
   document.querySelectorAll('.kbmap-layers button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kblayer') === layer); });
@@ -454,8 +479,8 @@ window.addEventListener('resize', fit);
 <div class="kbd-group"><h4 data-i18n="hk_file">File</h4>
 <div class="kbd-row"><span class="k">Ctrl + N</span><span class="d" data-i18n="hk_new">Capture a region</span></div>
 <div class="kbd-row"><span class="k">Ctrl + R</span><span class="d" data-i18n="hk_record">Start or stop a video recording</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Shift + R</span><span class="d">Pause or resume a recording</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Shift + D</span><span class="d">Discard a recording</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + R</span><span class="d" data-i18n="hk_recpause">Pause or resume a recording</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + D</span><span class="d" data-i18n="hk_recdiscard">Discard a recording</span></div>
 <div class="kbd-row"><span class="k">Ctrl + L</span><span class="d" data-i18n="hk_library">Show or hide the capture library</span></div>
 <div class="kbd-row"><span class="k">Ctrl + F</span><span class="d" data-i18n="hk_libsearch">Search the library</span></div>
 <div class="kbd-row"><span class="k">Alt + Shift + arrows</span><span class="d" data-i18n="hk_strip">Move the sidebar (Left, Right) or the carousel (Up, Down) to that side, or hide it on its own side</span></div>
@@ -523,8 +548,8 @@ window.addEventListener('resize', fit);
 </footer>
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-tabs.js?v=6"></script>
-<script src="kst-i18n.js?v=16"></script>
-<script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script>
+<script src="kst-i18n.js?v=17"></script>
+<script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script><script src="kst-i18n-keys.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script>
