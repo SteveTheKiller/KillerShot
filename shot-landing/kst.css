@@ -1007,3 +1007,8 @@ html[dir="rtl"] .killermcp-wordmark, html[dir="rtl"] code, html[dir="rtl"] pre, 
 html[dir="rtl"] .codeblock, html[dir="rtl"] .lang-code, html[dir="rtl"] .b-facts .v,
 html[dir="rtl"] .hero-info .v { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .codeblock { text-align: left; }
+/* The corner dots stay at the right, where the left-hand text now starts. */
+@media (min-width: 761px) {
+  html[dir="rtl"] .statusbar .left { padding-right: 10px; }
+  html[dir="rtl"] .statusbar .right { padding-right: 0; text-align: left; }
+}
