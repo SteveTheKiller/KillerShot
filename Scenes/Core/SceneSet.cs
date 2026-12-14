@@ -22,6 +22,19 @@ internal sealed class SceneSet
         CurrentId = scene.Id;
     }
 
+    /// <summary>Puts a picture on top of the scene that is showing, or in a scene of its own.</summary>
+    internal SceneSource AddPicture(string file, bool newScene)
+    {
+        if (newScene || Current == null) Add(new Scene { Name = NameFor(Path.GetFileNameWithoutExtension(file)) });
+        var scene = Current!;
+        var place = SceneLayouts.PlaceFor(SourceKind.Picture, scene);
+        // Several at once lie like a fanned stack, so each one can be seen and picked up.
+        while (place.X < 0.36 && scene.Sources.Any(s => s.Place == place)) place = place with { X = place.X + 0.04, Y = place.Y + 0.04 };
+        var source = new SceneSource { Kind = SourceKind.Picture, Target = file, Place = place };
+        scene.Sources.Add(source);
+        return source;
+    }
+
     /// <summary>Deletes a scene. If it was showing, the one that takes its place shows instead.</summary>
     internal void Remove(string id)
     {

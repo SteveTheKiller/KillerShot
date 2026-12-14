@@ -413,6 +413,7 @@ namespace KillerShot.Shell
             SyncToolbarMenuChecks();
             if (announce) StatusText.Text = Loc(hidden ? "Str_St_ToolbarHidden" : "Str_St_ToolbarShown");
             if (!hidden) QueueToolbarReflow();
+            else if (_scenesShown) ApplySceneBar();
         }
 
         // The toolbar row glides shut and open the way KillerPDF's toolbar and sidebar do: 280 ms on

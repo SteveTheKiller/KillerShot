@@ -30,6 +30,11 @@ internal sealed class ScenesPage : Grid
     private readonly Button _emptyNew;
     private readonly ListBox _rows = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0) };
     private readonly StackPanel _settings = new();
+    private readonly Border _side = new() { BorderThickness = new Thickness(1, 0, 0, 0) };
+    private readonly Border _list = new();
+    // Never hit by the mouse, so showing it does not change what a drag is over.
+    private readonly Grid _drop = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed, Margin = new Thickness(18) };
+    private readonly Border _dropAdd, _dropNew;
     private readonly DispatcherTimer _poll;
     private readonly List<(SceneSource Source, TextBlock Name, TextBlock Detail)> _lines = [];
     private static IReadOnlyList<Webcam> _webcams = [];
@@ -41,7 +46,10 @@ internal sealed class ScenesPage : Grid
     internal event Action? NewRequested;
     /// <summary>The user wants this source to show another monitor, window, webcam or picture.</summary>
     internal event Action<SceneSource, Button>? ChangeRequested;
-    internal event Action<SceneSource>? ColorRequested;
+    /// <summary>The user wants another color: the one it is now, and what to do with each one tried.</summary>
+    internal event Action<string, Action<string>>? ColorRequested;
+    /// <summary>Under the picture. The window puts the record and camera buttons here while its toolbar is hidden.</summary>
+    internal StackPanel Actions { get; } = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
     internal Action<SceneSource, ContextMenu>? SourceMenu { get; set; }
 
     internal ScenesPage(SceneStudio studio, Style sliderStyle)
@@ -73,7 +81,20 @@ internal sealed class ScenesPage : Grid
         _emptyText.Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xCC, 0xD0));
         _empty.Children.Add(_emptyText);
         _empty.Children.Add(_emptyNew);
-        Children.Add(new StageFrame { Margin = new Thickness(18), Child = new Grid { Children = { shadow, picture, _stage, _empty } } });
+        var left = new DockPanel { Margin = new Thickness(18) };
+        DockPanel.SetDock(Actions, Dock.Bottom);
+        left.Children.Add(Actions);
+        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty } } });
+        Children.Add(left);
+        _dropAdd = DropTile(0xE81E);
+        _dropNew = DropTile(0xE710);
+        SetColumn(_dropNew, 1);
+        _drop.ColumnDefinitions.Add(new ColumnDefinition());
+        _drop.ColumnDefinitions.Add(new ColumnDefinition());
+        _drop.Children.Add(_dropAdd);
+        _drop.Children.Add(_dropNew);
+        Panel.SetZIndex(_drop, 1);
+        Children.Add(_drop);
 
         // ---- the panel ----
         var heading = new TextBlock { FontSize = 14, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 8) };
@@ -86,15 +107,30 @@ internal sealed class ScenesPage : Grid
         ScrollViewer.SetHorizontalScrollBarVisibility(_rows, ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(_rows, ScrollBarVisibility.Disabled);
         _rows.SelectionChanged += (_, _) => { if (!_syncing && _rows.SelectedItem is ListBoxItem { Tag: string id }) Select(id); };
-        var panel = new StackPanel { Children = { heading, _rows, _settings } };
+        // A sunken box on the themes that have them, and nothing to see on the rest.
+        _list.Child = _rows;
+        var list = new Grid { Children = { _list } };
+        foreach (var (brush, thickness, inner) in new[]
+        {
+            ("PaneBevelDarkBrush", "BevelLightThickness", false), ("PaneBevelLightBrush", "BevelDarkThickness", false),
+            ("PaneBevelDark2Brush", "PaneBevel2LightThickness", true), ("PaneBevelLight2Brush", "PaneBevel2DarkThickness", true),
+        })
+        {
+            var bevel = new Border { IsHitTestVisible = false };
+            bevel.SetResourceReference(Border.BorderBrushProperty, brush);
+            bevel.SetResourceReference(Border.BorderThicknessProperty, thickness);
+            if (inner) bevel.SetResourceReference(MarginProperty, "PaneBevelInnerMargin");
+            list.Children.Add(bevel);
+        }
+        var panel = new StackPanel { Children = { heading, list, _settings } };
         panel.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
         panel.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
         var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(14, 14, 14, 14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
         scroll.SetResourceReference(StyleProperty, "OverlayScrollViewer");
-        var side = new Border { BorderThickness = new Thickness(1, 0, 0, 0), Child = scroll };
-        side.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
-        SetColumn(side, 1);
-        Children.Add(side);
+        _side.Child = scroll;
+        _side.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
+        SetColumn(_side, 1);
+        Children.Add(_side);
 
         _poll = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(400) };
         _poll.Tick += (_, _) => RefreshStates();
@@ -113,7 +149,62 @@ internal sealed class ScenesPage : Grid
         bool sunken = Application.Current?.TryFindResource("CheckBoxSunkenDarkThickness") is Thickness { Left: > 0 };
         if (!sunken && Application.Current?.TryFindResource("DimTextBrush") is Brush ring) _settings.Resources["CheckBoxBorderBrush"] = ring;
         else _settings.Resources.Remove("CheckBoxBorderBrush");
+        // Win98: the settings lie on button gray, and the list is a white box in it.
+        bool classic = Application.Current?.TryFindResource("UseDialogCaption") is true;
+        _list.Padding = new Thickness(classic ? 3 : 0);
+        _list.MinHeight = classic ? 60 : 0;
+        if (classic)
+        {
+            _side.SetResourceReference(Border.BackgroundProperty, "PaneBrush");
+            _list.SetResourceReference(Border.BackgroundProperty, "ListPaneBrush");
+        }
+        else
+        {
+            _side.ClearValue(Border.BackgroundProperty);
+            _list.ClearValue(Border.BackgroundProperty);
+        }
     }
+
+    // ---- pictures dragged in ----
+
+    private static Border DropTile(int glyph)
+    {
+        var icon = new TextBlock { Text = ((char)glyph).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 28, HorizontalAlignment = HorizontalAlignment.Center };
+        icon.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+        var text = new TextBlock { TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 14, Margin = new Thickness(0, 10, 0, 0) };
+        text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+        text.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
+        var tile = new Border
+        {
+            Child = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { icon, text } }, Tag = text,
+            Height = 150, MaxWidth = 280, Margin = new Thickness(6), Padding = new Thickness(12), BorderThickness = new Thickness(2),
+        };
+        tile.SetResourceReference(Border.BackgroundProperty, "MenuBackgroundBrush");
+        tile.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
+        return tile;
+    }
+
+    /// <summary>Shows where a dragged picture would go, and says whether that is a scene of its own.</summary>
+    /// <param name="at">The pointer on this page, or null when it is over the list of scenes.</param>
+    internal bool ShowDrop(Point? at)
+    {
+        double wide = ColumnDefinitions[0].ActualWidth;
+        bool fresh = Scene == null || at is not { } p || (p.X > wide / 2 && p.X <= wide);
+        ((TextBlock)_dropAdd.Tag).Text = string.Format(Loc("Str_Scene_Add"), Loc("Str_Scene_Picture"));
+        ((TextBlock)_dropNew.Tag).Text = Loc("Str_Scene_New");
+        _dropAdd.Visibility = Scene == null ? Visibility.Collapsed : Visibility.Visible;
+        SetColumn(_dropNew, Scene == null ? 0 : 1);
+        SetColumnSpan(_dropNew, Scene == null ? 2 : 1);
+        _dropAdd.SetResourceReference(Border.BorderBrushProperty, fresh ? "CardBorderBrush" : "PrimaryBrush");
+        _dropNew.SetResourceReference(Border.BorderBrushProperty, fresh ? "PrimaryBrush" : "CardBorderBrush");
+        // The tile itself stays solid: the live picture would show through it.
+        _dropAdd.Child.Opacity = fresh ? .6 : 1;
+        _dropNew.Child.Opacity = fresh ? 1 : .6;
+        _drop.Visibility = Visibility.Visible;
+        return fresh;
+    }
+
+    internal void HideDrop() => _drop.Visibility = Visibility.Collapsed;
 
     /// <summary>The stage or the list of sources has the keyboard.</summary>
     internal bool OwnsKeys => _stage.IsKeyboardFocused || _rows.IsKeyboardFocusWithin;
@@ -316,12 +407,7 @@ internal sealed class ScenesPage : Grid
         });
         Choice("Str_Scene_Lettering", [(TextFace.Headline, "Str_Scene_Headline"), (TextFace.Plain, "Str_Scene_Plain")], source.Face, face => { source.Face = face; _studio.Moved(); });
         Choice("Str_Scene_Align", [(Scenes.TextAlign.Left, "Str_Dock_Left"), (Scenes.TextAlign.Center, "Str_Scene_Center"), (Scenes.TextAlign.Right, "Str_Dock_Right")], source.Align, align => { source.Align = align; _studio.Moved(); });
-        var swatch = new Border { Height = 12, Width = 110, Background = new SolidColorBrush(SceneArt.ColorOf(source.Color)) };
-        var color = new Button { Content = swatch, Width = FieldWidth, Padding = new Thickness(8, 6, 8, 6) };
-        color.SetResourceReference(StyleProperty, "OutlineButton");
-        color.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_Color");
-        color.Click += (_, _) => ColorRequested?.Invoke(source);
-        Line("Str_Btn_Color", color);
+        Swatch(() => source.Color, color => source.Color = color);
         Check("Str_Scene_Plate", source.Plate, on => { source.Plate = on; _studio.Moved(); });
     }
 
@@ -336,7 +422,15 @@ internal sealed class ScenesPage : Grid
         Choice("Str_Scene_Shape", [(SourceShape.Rectangle, "Str_Tool_Rectangle"), (SourceShape.Rounded, "Str_Scene_Rounded"), (SourceShape.Circle, "Str_Scene_Circle")], source.Shape, shape => { source.Shape = shape; _studio.Moved(); });
         Check("Str_Scene_Whole", source.Fit == SourceFit.Whole, on => { source.Fit = on ? SourceFit.Whole : SourceFit.Fill; _studio.Moved(); });
         Check("Str_Scene_Mirror", source.Mirror, on => { source.Mirror = on; _studio.Moved(); });
-        Check("Str_Scene_Border", source.Border, on => { source.Border = on; _studio.Moved(); });
+        FrameworkElement[] border = [];
+        void ShowBorder() { foreach (var line in border) line.Visibility = source.Border ? Visibility.Visible : Visibility.Collapsed; }
+        Check("Str_Scene_Border", source.Border, on => { source.Border = on; ShowBorder(); _studio.Moved(); });
+        var width = new Slider { Style = _sliderStyle, Minimum = 1, Maximum = SceneSource.WidestBorder, Value = source.BorderWidth, Width = FieldWidth };
+        width.SetResourceReference(AutomationProperties.NameProperty, "Str_Menu_StrokeWidth");
+        width.ValueChanged += (_, e) => { source.BorderWidth = e.NewValue; _studio.Moved(); };
+        width.MouseDoubleClick += (_, _) => width.Value = SceneSource.UsualBorder;
+        border = [Swatch(() => source.BorderColor, color => source.BorderColor = color), Line("Str_Menu_StrokeWidth", width)];
+        ShowBorder();
         Field("Str_Scene_Caption", source.Caption, lines: false, text => { source.Caption = text; _studio.Moved(); });
 
         // The built-in wallpaper is drawn here, so there is nothing for an effect to change.
@@ -375,7 +469,17 @@ internal sealed class ScenesPage : Grid
         return label;
     }
 
-    private void Line(string key, FrameworkElement field)
+    private DockPanel Swatch(Func<string> now, Action<string> set)
+    {
+        var swatch = new Border { Height = 12, Width = 110, Background = new SolidColorBrush(SceneArt.ColorOf(now())) };
+        var button = new Button { Content = swatch, Width = FieldWidth, Padding = new Thickness(8, 6, 8, 6) };
+        button.SetResourceReference(StyleProperty, "OutlineButton");
+        button.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_Color");
+        button.Click += (_, _) => ColorRequested?.Invoke(now(), set);
+        return Line("Str_Btn_Color", button);
+    }
+
+    private DockPanel Line(string key, FrameworkElement field)
     {
         var dock = new DockPanel { MinHeight = 26, Margin = new Thickness(0, 2, 0, 2) };
         DockPanel.SetDock(field, Dock.Right);
@@ -383,6 +487,7 @@ internal sealed class ScenesPage : Grid
         dock.Children.Add(field);
         dock.Children.Add(Label(key));
         _settings.Children.Add(dock);
+        return dock;
     }
 
     private void Choice<T>(string key, (T Value, string Key)[] choices, T now, Action<T> pick) where T : struct, Enum

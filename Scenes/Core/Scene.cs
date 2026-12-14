@@ -46,6 +46,11 @@ internal sealed class SceneSource
     public SourceFit Fit { get; set; }
     public SourceShape Shape { get; set; }
     public bool Border { get; set; }
+    /// <summary>The border's color, as #RRGGBB.</summary>
+    public string BorderColor { get; set; } = "#FFFFFF";
+    /// <summary>How wide the border is, in lines of a 1080 line picture.</summary>
+    public double BorderWidth { get; set; } = UsualBorder;
+    internal const double UsualBorder = 4, WidestBorder = 40;
     /// <summary>Swaps left and right.</summary>
     public bool Mirror { get; set; }
     /// <summary>The effects in use and how strong each is, by the name in SourceEffects.All.</summary>

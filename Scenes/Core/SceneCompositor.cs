@@ -5,8 +5,6 @@ namespace KillerShot.Scenes;
 /// <summary>Draws a scene's sources into one picture, back to front, over black.</summary>
 internal static unsafe class SceneCompositor
 {
-    private const uint BorderColor = 0xFFFFFFFF;
-
     /// <param name="frameOf">The newest picture of a source, or null while it has none.</param>
     internal static void Draw(Scene scene, Func<SceneSource, SceneFrame?> frameOf, SceneFrame target)
     {
@@ -40,8 +38,9 @@ internal static unsafe class SceneCompositor
             SourceShape.Circle => Math.Min(w, h) / 2,
             _ => 0,
         };
-        double border = source.Border ? Math.Max(1, target.Height / 270.0) : 0;
-        var outline = new Outline(middleX, middleY, w / 2, h / 2, radius, border);
+        double wide = double.IsFinite(source.BorderWidth) ? Math.Clamp(source.BorderWidth, 1, SceneSource.WidestBorder) : SceneSource.UsualBorder;
+        double border = source.Border ? Math.Max(1, wide * target.Height / 1080) : 0;
+        var outline = new Outline(middleX, middleY, w / 2, h / 2, radius, border, InkOf(source.BorderColor));
 
         int left = (int)Math.Clamp(Math.Round(middleX - w / 2), 0, target.Width), right = (int)Math.Clamp(Math.Round(middleX + w / 2), 0, target.Width);
         int top = (int)Math.Clamp(Math.Round(middleY - h / 2), 0, target.Height), bottom = (int)Math.Clamp(Math.Round(middleY + h / 2), 0, target.Height);
@@ -98,7 +97,7 @@ internal static unsafe class SceneCompositor
                 {
                     double inside = outline.DepthAt(x + 0.5, row + 0.5);
                     if (outline.Border > 0 && inside < outline.Border + 0.5)
-                        color = Mix(color, BorderColor, (uint)(Math.Clamp(outline.Border + 0.5 - inside, 0, 1) * 256));
+                        color = Mix(color, outline.Ink, (uint)(Math.Clamp(outline.Border + 0.5 - inside, 0, 1) * 256));
                     if (inside < 0.5) color = Mix(0, color, (uint)(Math.Clamp(inside + 0.5, 0, 1) * 256));
                 }
                 *(uint*)to = Over(color, *(uint*)to);
@@ -106,8 +105,12 @@ internal static unsafe class SceneCompositor
         }
     }
 
+    /// <summary>A #RRGGBB color as a solid pixel, or white when the text is not one.</summary>
+    private static uint InkOf(string? color) => color is { Length: 7 } && color[0] == '#'
+        && uint.TryParse(color.AsSpan(1), System.Globalization.NumberStyles.AllowHexSpecifier, null, out uint ink) ? 0xFF000000 | ink : 0xFFFFFFFF;
+
     /// <summary>A rectangle with rounded corners, around its middle.</summary>
-    private readonly record struct Outline(double MiddleX, double MiddleY, double HalfWidth, double HalfHeight, double Radius, double Border)
+    private readonly record struct Outline(double MiddleX, double MiddleY, double HalfWidth, double HalfHeight, double Radius, double Border, uint Ink)
     {
         /// <summary>How far inside the edge a point is, in pixels. Below zero is outside.</summary>
         internal double DepthAt(double x, double y)

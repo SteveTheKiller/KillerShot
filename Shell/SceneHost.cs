@@ -77,7 +77,7 @@ public partial class MainWindow
             source.Target = target;
             Studio.Edited();
         });
-        _scenesPage.ColorRequested += PickTextColor;
+        _scenesPage.ColorRequested += PickSceneColor;
         ScenesHost.Child = _scenesPage;
         _sceneSidebar = new SceneSidebar(Studio) { RowMenu = FillSceneMenu, ContextMenu = ShotCards.Menu() };
         _sceneSidebar.ContextMenuOpening += (_, _) => FillScenesSidebarMenu(_sceneSidebar.ContextMenu);
@@ -232,6 +232,16 @@ public partial class MainWindow
     private void ApplySceneBar()
     {
         if (_sceneButtons.Count == 0) return;
+        // A hidden toolbar leaves these two under the picture, where they can still be seen.
+        var place = _toolbarHidden ? _scenesPage!.Actions : SceneActions;
+        if (_recordScene!.Parent is Panel from && from != place)
+        {
+            from.Children.Clear();
+            place.Children.Add(_recordScene);
+            place.Children.Add(_cameraButton!);
+            _scenesPage!.Actions.Margin = new Thickness(0, _toolbarHidden ? 14 : 0, 0, 0);
+        }
+        if (_toolbarHidden) { SyncSceneActions(); return; }
         void Lay(LabelMode adds)
         {
             foreach (var (button, glyph, label, keys, kind) in _sceneButtons)
@@ -302,19 +312,19 @@ public partial class MainWindow
                 case SourceKind.Screen:
                     var monitors = FrozenDesktop.EnumerateMonitors();
                     if (monitors.Count == 1 && !ask) { picked(""); break; }
-                    OpenTargets(anchor, monitors.Select((m, i) => ($"{Loc("Str_Scene_Screen")} {i + 1}", ScenesPage.SizeText(m.Bounds.Width, m.Bounds.Height), ScreenFeed.NameOf(m))), picked);
+                    OpenTargets(kind, anchor, monitors.Select((m, i) => ($"{Loc("Str_Scene_Screen")} {i + 1}", ScenesPage.SizeText(m.Bounds.Width, m.Bounds.Height), ScreenFeed.NameOf(m))), picked);
                     break;
                 case SourceKind.Window:
                     // KillerShot's own window would show this very picture inside itself.
                     var windows = WindowFeed.OpenWindows().Where(w => w.ProcessId != Environment.ProcessId && w.Title.Length > 0).ToList();
                     if (windows.Count == 0) { StatusText.Text = Loc("Str_Scene_NoWindows"); break; }
-                    OpenTargets(anchor, windows.Select(w => (w.Title, w.Process, w.ToString())), picked);
+                    OpenTargets(kind, anchor, windows.Select(w => (w.Title, w.Process, w.ToString())), picked);
                     break;
                 case SourceKind.Webcam:
                     var webcams = await Task.Run(WebcamFeed.Available);
                     if (webcams.Count == 0) { StatusText.Text = Loc("Str_Scene_NoWebcam"); break; }
                     if (webcams.Count == 1 && !ask) { picked(""); break; }
-                    OpenTargets(anchor, webcams.Select(w => (w.Name, "", w.Target)), picked);
+                    OpenTargets(kind, anchor, webcams.Select(w => (w.Name, "", w.Target)), picked);
                     break;
                 case SourceKind.Region:
                     if (App.Instance.Capture is { } capture && await capture.PickRegionAsync() is { } region) picked(ScreenFeed.RegionTarget(region));
@@ -332,47 +342,72 @@ public partial class MainWindow
         catch (Exception error) { StatusText.Text = error.Message; }
     }
 
-    private static void OpenTargets(FrameworkElement anchor, IEnumerable<(string Name, string Detail, string Target)> targets, Action<string> picked)
+    private static void OpenTargets(SourceKind kind, FrameworkElement anchor, IEnumerable<(string Name, string Detail, string Target)> targets, Action<string> picked)
     {
-        var menu = new ContextMenu();
-        foreach (var (name, detail, target) in targets)
-        {
-            // A text block, because an underscore in a window's title is not an access key.
-            var lines = new StackPanel { Children = { new TextBlock { Text = name, MaxWidth = 380, TextTrimming = TextTrimming.CharacterEllipsis } } };
-            if (detail.Length > 0) lines.Children.Add(new TextBlock { Text = detail, FontSize = 11, Opacity = .75 });
-            var item = new MenuItem { Header = lines };
-            AutomationProperties.SetName(item, detail.Length > 0 ? name + ", " + detail : name);
-            item.Click += (_, _) => picked(target);
-            menu.Items.Add(item);
-        }
+        var menu = TargetMenu(kind, targets, picked);
         menu.PlacementTarget = anchor;
         menu.Placement = PlacementMode.Bottom;
         menu.IsOpen = true;
         Anim.FadeIn(menu);
     }
 
-    private void PickTextColor(SceneSource source)
+    internal static ContextMenu TargetMenu(SourceKind kind, IEnumerable<(string Name, string Detail, string Target)> targets, Action<string> picked)
     {
-        string was = source.Color;
+        var menu = new ContextMenu();
+        foreach (var (name, detail, target) in targets)
+        {
+            // A text block, because an underscore in a window's title is not an access key.
+            var lines = new StackPanel { Margin = new Thickness(10, 2, 0, 2), Children = { new TextBlock { Text = name, MaxWidth = 380, TextTrimming = TextTrimming.CharacterEllipsis } } };
+            if (detail.Length > 0) lines.Children.Add(new TextBlock { Text = detail, FontSize = 11, Opacity = .75 });
+            var item = new MenuItem { Header = lines, Icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(kind)).ToString(), FontSize = 16 } };
+            AutomationProperties.SetName(item, detail.Length > 0 ? name + ", " + detail : name);
+            item.Click += (_, _) => picked(target);
+            menu.Items.Add(item);
+        }
+        return menu;
+    }
+
+    private void PickSceneColor(string was, Action<string> set)
+    {
         static string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
         var picker = new ColorPickerDialog(this, SceneArt.ColorOf(was));
-        picker.ColorChanged += color => { source.Color = Hex(color); Studio.Moved(); };
+        picker.ColorChanged += color => { set(Hex(color)); Studio.Moved(); };
         picker.ShowDialog();
-        source.Color = picker.Accepted ? Hex(picker.SelectedColor) : was;
+        set(picker.Accepted ? Hex(picker.SelectedColor) : was);
         Studio.Edited();
     }
 
-    /// <summary>Pictures dropped on the page become sources of the scene.</summary>
+    private bool _dropNewScene;
+
+    /// <summary>Shows where a picture dragged over the window would go. Over the list of scenes, and
+    /// over the page's New scene half, it gets a scene of its own.</summary>
+    private void ShowSceneDrop(DragEventArgs e)
+    {
+        if (!_scenesShown || _scenesPage == null || _sceneSidebar == null) return;
+        if (e.Effects == DragDropEffects.None) { _scenesPage.HideDrop(); return; }
+        var side = e.GetPosition(_sceneSidebar);
+        bool overList = _sceneSidebar.IsVisible && new Rect(_sceneSidebar.RenderSize).Contains(side);
+        _dropNewScene = _scenesPage.ShowDrop(overList ? null : e.GetPosition(_scenesPage));
+    }
+
+    /// <summary>Pictures dropped on the page go on top of the scene, or each get a new one.</summary>
     private bool DropOnScene(IEnumerable<string> files)
     {
-        foreach (string file in files)
-        {
-            if (Studio.Set.Current == null) Studio.Set.Add(new Scene { Name = Studio.Set.NameFor(Loc("Str_Scene_Picture")) });
-            var scene = Studio.Set.Current!;
-            scene.Sources.Add(new SceneSource { Kind = SourceKind.Picture, Target = file, Place = SceneLayouts.PlaceFor(SourceKind.Picture, scene) });
-        }
+        SceneSource? last = null;
+        foreach (string file in files) last = Studio.Set.AddPicture(file, _dropNewScene);
         Studio.Edited();
+        if (last != null) _scenesPage!.Select(last.Id);
         return true;
+    }
+
+    /// <summary>A picture dragged out of a browser has no file, and a scene needs one that stays.</summary>
+    private bool DropOnScene(System.Windows.Media.Imaging.BitmapSource picture)
+    {
+        string folder = System.IO.Path.Combine(KillerShot.Settings.Folder, "Scene pictures");
+        System.IO.Directory.CreateDirectory(folder);
+        string file = System.IO.Path.Combine(folder, $"{Loc("Str_Scene_Picture")} {DateTime.Now:yyyy-MM-dd HH.mm.ss.fff}.png");
+        ImageOutput.SavePng(picture, file);
+        return DropOnScene([file]);
     }
 
     // ---- the New scene card ----

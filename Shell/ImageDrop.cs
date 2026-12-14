@@ -18,8 +18,8 @@ public partial class MainWindow
         PreviewDragEnter += (_, e) =>
         {
             if (Library.IsVisible && Library.FilesActive) { EndDropImage(); return; }
-            UpdateDropEffect(e);
             EndDropImage();
+            UpdateDropEffect(e);
             if ((object)e.Data is System.Runtime.InteropServices.ComTypes.IDataObject data)
             {
                 _dropImage = new DropTargetHelper();
@@ -63,6 +63,7 @@ public partial class MainWindow
         FrameworkElement? target = null;
         if (accept && ImageDrag.DraggedCapture != null) CollectionDropTarget(e.OriginalSource as DependencyObject, out target);
         ShowDropHighlight(target);
+        ShowSceneDrop(e);
     }
 
     /// <summary>A capture dragged out of the album and dropped on a collection row in the sidebar
@@ -174,6 +175,7 @@ public partial class MainWindow
         }
         else if (data.GetData(DataFormats.Bitmap) is BitmapSource bitmap)
         {
+            if (_scenesShown) return DropOnScene(bitmap);
             if (Library.IsVisible) AddDroppedImage(bitmap, DateTime.Now, "");
             else return App.Instance.SetDocument(new Editor.EditorDocument(bitmap));
         }
@@ -193,6 +195,7 @@ public partial class MainWindow
     private void EndDropImage()
     {
         ShowDropHighlight(null);
+        _scenesPage?.HideDrop();
         _dropImage?.Leave();
         _dropImage?.Dispose();
         _dropImage = null;
