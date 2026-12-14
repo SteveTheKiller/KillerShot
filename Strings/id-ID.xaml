@@ -667,7 +667,7 @@
     <sys:String x:Key="Str_Lib_PendingFullTitle">Album tidak menyimpan</sys:String>
     <sys:String x:Key="Str_Lib_PendingFull">{0} tangkapan menunggu album, jumlah maksimum yang dapat ditampung. Tangkapan ini tidak ditambahkan ke album. Buka kunci album atau perbaiki masalah penyimpanan untuk menyimpan tangkapan yang menunggu.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Coba lagi</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBUM</sys:String>
+    <sys:String x:Key="Str_Album_Title">Album</sys:String>
     <sys:String x:Key="Str_Album_New">Album baru...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Buka file...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Beri nama album baru</sys:String>

@@ -1632,9 +1632,9 @@
                              pane with its shadow on a childless sibling, the crossed sunken bevel, grain under the
                              rows, and rows selected with DatabaseSelectionBrush (Services/DatabaseRowPalette.cs). -->
                         <Grid Margin="0,0,0,4">
-                            <Border IsHitTestVisible="False" Background="{DynamicResource PaneBrush}"
+                            <Border IsHitTestVisible="False" Background="{DynamicResource ListPaneBrush}"
                                     CornerRadius="{DynamicResource ControlCornerRadius}" Effect="{DynamicResource PaneShadowEffect}"/>
-                            <Border Background="{DynamicResource PaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                            <Border Background="{DynamicResource ListPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                     CornerRadius="{DynamicResource ControlCornerRadius}">
                                 <Grid>
                                 <!-- Grain lies under the rows so it never covers an album's name or details. -->
@@ -1679,6 +1679,8 @@
                             </Border>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                            <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
+                            <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
                         </Grid>
                         <!-- Album actions as card tiles, glyph over caption, the way the right-click cards show them. -->
                         <UniformGrid x:Name="AlbumTiles" Columns="4" Margin="0,0,0,6">
@@ -1696,15 +1698,20 @@
                         <TextBlock x:Name="ActiveAlbumHeading" theme:HeadingAccent.Enabled="True" FontFamily="{DynamicResource HeadingFont}"
                                    FontSize="13" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,10"/>
                         <!-- The choices are short, so the list is sized to them instead of the card's width. -->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*" MaxWidth="150"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
                             <TextBlock x:Name="LibraryKeepLabel" Text="{DynamicResource Str_CS_Keep}" FontSize="12"
-                                       VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <ComboBox x:Name="LibraryKeepCombo" Width="150" SelectionChanged="LibraryKeepCombo_Changed"
+                                       TextWrapping="Wrap" MaxWidth="100" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <ComboBox x:Name="LibraryKeepCombo" Grid.Column="1" SelectionChanged="LibraryKeepCombo_Changed"
                                       AutomationProperties.LabeledBy="{Binding ElementName=LibraryKeepLabel}"/>
-                            <Button x:Name="LibraryKeepSaveBtn" Content="{DynamicResource Str_Lib_Save}"
+                            <Button x:Name="LibraryKeepSaveBtn" Grid.Column="2" Content="{DynamicResource Str_Lib_Save}"
                                     Style="{StaticResource OutlineButton}" Padding="10,3" Margin="6,0,0,0"
-                                    IsEnabled="False" Click="LibraryKeepSave_Click"/>
-                        </StackPanel>
+                                    VerticalAlignment="Center" IsEnabled="False" Click="LibraryKeepSave_Click"/>
+                        </Grid>
                         <CheckBox x:Name="LibraryFolderToggle" FontSize="11" Margin="0,0,0,8"
                                   Checked="LibraryFolderToggle_Changed" Unchecked="LibraryFolderToggle_Changed"/>
                         <TextBlock x:Name="LibraryStatusText" Foreground="{DynamicResource DimTextBrush}" FontSize="11"

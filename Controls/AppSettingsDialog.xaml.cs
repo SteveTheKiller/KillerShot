@@ -2,7 +2,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using KillerShot.Services;
 
 namespace KillerShot.Controls;
@@ -23,9 +22,6 @@ public partial class AppSettingsDialog : Window
         // accepts an owner that has a window handle.
         if (PresentationSource.FromVisual(owner) != null) Owner = owner;
         TaskbarIdentity.Track(this);
-        var titleFrames = BitmapDecoder.Create(new Uri("pack://application:,,,/Resources/kst-icon.ico"),
-            BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames;
-        TitleIcon.Source = titleFrames[0];
         Relocalize();
         Loaded += (_, _) => Anim.FadeIn(RootBorder);
         Loaded += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: true);
@@ -61,6 +57,4 @@ public partial class AppSettingsDialog : Window
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
-
-    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
 }

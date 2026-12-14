@@ -664,7 +664,7 @@
     <sys:String x:Key="Str_Lib_PendingFullTitle">Albumet sparar inte</sys:String>
     <sys:String x:Key="Str_Lib_PendingFull">{0} skärmbilder väntar på albumet, vilket är det mesta det kan rymma. Den här lades inte till i albumet. Lås upp albumet eller åtgärda lagringsproblemet för att spara de väntande skärmbilderna.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Försök igen</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBUM</sys:String>
+    <sys:String x:Key="Str_Album_Title">Album</sys:String>
     <sys:String x:Key="Str_Album_New">Nytt album...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Öppna fil...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Namnge det nya albumet</sys:String>

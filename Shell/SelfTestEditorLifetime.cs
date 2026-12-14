@@ -80,8 +80,13 @@ internal static class SelfTestEditorLifetime
             resources["BackgroundBrush"] = replaced;
             try
             {
-                var root = (System.Windows.Controls.Border)dialog.FindName("RootBorder");
-                if (!ReferenceEquals(root.Background, replaced))
+                bool Wears(DependencyObject node)
+                {
+                    if (node is System.Windows.Controls.Border border && ReferenceEquals(border.Background, replaced)) return true;
+                    for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++) if (Wears(VisualTreeHelper.GetChild(node, i))) return true;
+                    return false;
+                }
+                if (!Wears((DependencyObject)dialog.FindName("RootBorder")))
                     throw new InvalidOperationException("The album manager kept the old surface after the theme brushes changed.");
             }
             finally { resources["BackgroundBrush"] = original; }

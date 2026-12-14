@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Input;
-using System.Windows.Media.Imaging;
 
 namespace KillerShot.Controls
 {
@@ -24,10 +23,6 @@ namespace KillerShot.Controls
         {
             InitializeComponent();
             _kind = kind;
-            var titleFrames = BitmapDecoder.Create(new Uri("pack://application:,,,/Resources/kst-icon.ico"),
-                BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames;
-            TitleIcon.Source = titleFrames[0];
-
             HeadingText.Text = heading;
             DetailText.Text = detail;
             DetailText.Visibility = string.IsNullOrEmpty(detail) ? Visibility.Collapsed : Visibility.Visible;
@@ -82,7 +77,5 @@ namespace KillerShot.Controls
             e.Handled = true;
             OK_Click(sender, e);
         }
-
-        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
     }
 }

@@ -658,7 +658,7 @@
     <sys:String x:Key="Str_Lib_PendingFullTitle">Album ne shranjuje</sys:String>
     <sys:String x:Key="Str_Lib_PendingFull">Na album čaka {0} posnetkov, kar je največ. Ta ni bil dodan v album. Odklenite album ali odpravite težavo s shrambo, da se čakajoči posnetki shranijo.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Poskusi znova</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBUMI</sys:String>
+    <sys:String x:Key="Str_Album_Title">Albumi</sys:String>
     <sys:String x:Key="Str_Album_New">Nov album...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Odpri datoteko...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Poimenuj nov album</sys:String>

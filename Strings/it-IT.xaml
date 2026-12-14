@@ -664,7 +664,7 @@
     <sys:String x:Key="Str_Lib_PendingFull">{0} catture attendono l'album, il massimo che può contenere. Questa non è stata aggiunta all'album. Sblocca l'album o risolvi il problema di archiviazione per salvare le catture in attesa.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Riprova</sys:String>
     <sys:String x:Key="Str_Tray_WindowFallback">La superficie della finestra non era disponibile. Questa cattura mostra solo ciò che era visibile sul desktop.</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBUM</sys:String>
+    <sys:String x:Key="Str_Album_Title">Album</sys:String>
     <sys:String x:Key="Str_Album_New">Nuovo album...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Apri file...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Nome del nuovo album</sys:String>

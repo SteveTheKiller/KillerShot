@@ -6,7 +6,6 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
-using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using KillerShot.Shell;
 
@@ -44,9 +43,6 @@ namespace KillerShot.Controls
             MainWindow.ToolbarLayout defaults, Func<string, FrameworkElement> icon, Func<string, string> loc)
         {
             InitializeComponent();
-            var titleFrames = BitmapDecoder.Create(new Uri("pack://application:,,,/Resources/kst-icon.ico"),
-                BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames;
-            TitleIcon.Source = titleFrames[0];
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
 
             _units = units.ToDictionary(unit => unit.Id);
@@ -55,7 +51,7 @@ namespace KillerShot.Controls
             _loc = loc;
             _active = _bar;
             Title = "KillerShot - " + loc("Str_CustomizeToolbar_Title");
-            SubtitleText.Text = loc("Str_CustomizeToolbar_Title");
+            TitleBar.Subtitle = loc("Str_CustomizeToolbar_Title");
             ResetButton.Content = loc("Str_CustomizeToolbar_Reset");
             CancelButton.Content = loc("Str_Btn_Cancel");
             OkButton.Content = loc("Str_Btn_OK");
@@ -431,7 +427,5 @@ namespace KillerShot.Controls
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
-
-        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
     }
 }

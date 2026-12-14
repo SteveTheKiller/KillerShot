@@ -664,7 +664,7 @@
     <sys:String x:Key="Str_Lib_PendingFull">Na album czeka {0} zrzutów, czyli maksimum. Ten nie został dodany do albumu. Odblokuj album lub rozwiąż problem z magazynem, aby zapisać oczekujące zrzuty.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Ponów próbę</sys:String>
     <sys:String x:Key="Str_Tray_WindowFallback">Powierzchnia okna była niedostępna. Ten zrzut pokazuje tylko to, co było widoczne na pulpicie.</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBUMY</sys:String>
+    <sys:String x:Key="Str_Album_Title">Albumy</sys:String>
     <sys:String x:Key="Str_Album_New">Nowy album...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Otwórz plik...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Nadaj nazwę nowemu albumowi</sys:String>

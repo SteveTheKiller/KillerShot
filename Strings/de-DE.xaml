@@ -664,7 +664,7 @@
     <sys:String x:Key="Str_Lib_PendingFull">{0} Aufnahmen warten auf das Album, mehr kann es nicht halten. Diese wurde nicht zum Album hinzugefügt. Entsperren Sie das Album oder beheben Sie das Speicherproblem, um die wartenden Aufnahmen zu speichern.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Erneut versuchen</sys:String>
     <sys:String x:Key="Str_Tray_WindowFallback">Die Fensteroberfläche war nicht verfügbar. Diese Aufnahme zeigt nur, was auf dem Desktop sichtbar war.</sys:String>
-    <sys:String x:Key="Str_Album_Title">ALBEN</sys:String>
+    <sys:String x:Key="Str_Album_Title">Alben</sys:String>
     <sys:String x:Key="Str_Album_New">Neues Album...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Datei öffnen...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Neues Album benennen</sys:String>

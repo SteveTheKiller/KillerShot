@@ -664,7 +664,7 @@
     <sys:String x:Key="Str_Lib_PendingFull">{0} capturas estão aguardando o álbum, o máximo que ele comporta. Esta não foi adicionada ao álbum. Desbloqueie o álbum ou corrija o problema de armazenamento para salvar as capturas em espera.</sys:String>
     <sys:String x:Key="Str_Lib_Retry">Tentar novamente</sys:String>
     <sys:String x:Key="Str_Tray_WindowFallback">A superfície da janela não estava disponível. Esta captura mostra apenas o que estava visível na área de trabalho.</sys:String>
-    <sys:String x:Key="Str_Album_Title">ÁLBUNS</sys:String>
+    <sys:String x:Key="Str_Album_Title">Álbuns</sys:String>
     <sys:String x:Key="Str_Album_New">Novo álbum...</sys:String>
     <sys:String x:Key="Str_Album_OpenFile">Abrir arquivo...</sys:String>
     <sys:String x:Key="Str_Album_NewTitle">Nome do novo álbum</sys:String>
