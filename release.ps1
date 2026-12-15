@@ -126,8 +126,8 @@ function Edit-SiteFact {
     return ($Text -replace $Pattern, $Replacement)
 }
 
-# The release facts on shot-landing: index.html's hero block (version, released date, size,
-# sha256) and the verEgg footer version on every page. -CheckOnly runs every edit in memory and
+# The release facts on shot-landing: index.html's hero block (version, released date), its
+# checksums dialog and the verEgg footer version on every page. -CheckOnly runs every edit in memory and
 # writes nothing, so a dry run finds changed markup before a real release does. Returns the
 # pages whose text changed. ReadAllText/WriteAllText keep the files BOM-less UTF-8.
 function Update-LandingFacts {
@@ -135,20 +135,34 @@ function Update-LandingFacts {
         [Parameter(Mandatory)][string]$Version,
         [Parameter(Mandatory)][string]$ReleaseDate,
         [Parameter(Mandatory)][string]$ExePath,
+        [Parameter(Mandatory)][string]$StoreExePath,
+        [Parameter(Mandatory)][string]$SourceZipPath,
         [switch]$CheckOnly,
         [string]$SiteDir = ''
     )
     $siteDir = if ($SiteDir) { $SiteDir } else { Join-Path $PSScriptRoot 'shot-landing' }
-    $exeHash = (Get-FileHash -LiteralPath $ExePath -Algorithm SHA256).Hash.ToLowerInvariant()
-    $exeSize = [string]::Format([Globalization.CultureInfo]::InvariantCulture, '{0:N2} MB exe', (Get-Item -LiteralPath $ExePath).Length / 1MB)
+    # The checksums dialog lists every download. The block between its two markers is rewritten
+    # whole, so a file added or dropped here never leaves a stale row behind. Hashes are lowercase.
+    $sumRow = {
+        param([string]$Path, [string]$Label)
+        $h  = (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+        $mb = [string]::Format([Globalization.CultureInfo]::InvariantCulture, '{0:N2} MB', (Get-Item -LiteralPath $Path).Length / 1MB)
+        '<div class="sum"><span class="sum-file">' + [IO.Path]::GetFileName($Path) + '</span><span class="sum-meta">' + $Label + ', ' + $mb +
+            '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
+    }
+    $sumRows = @(
+        (& $sumRow $ExePath 'Windows 10/11 x64'),
+        (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer'),
+        (& $sumRow $SourceZipPath 'Source code')
+    ) -join "`n"
     $changed = New-Object System.Collections.Generic.List[string]
 
     $indexPath = Join-Path $siteDir 'index.html'
     $indexRaw  = [IO.File]::ReadAllText($indexPath)
     $indexNew  = Edit-SiteFact $indexRaw '(data-i18n="ui_version">version</span>&nbsp;<span class="v">)KillerShot v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerShot v$Version") 'the hero version'
     $indexNew  = Edit-SiteFact $indexNew '(data-i18n="ui_released">released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}' ('${1}' + $ReleaseDate) 'the hero released date'
-    $indexNew  = Edit-SiteFact $indexNew '(data-i18n="ui_size">size</span>&nbsp;<span class="v">)[^<]*' ('${1}' + $exeSize) 'the hero size'
-    $indexNew  = Edit-SiteFact $indexNew '<span class="v hash">[0-9a-f]{32}<br>[0-9a-f]{32}</span>' ('<span class="v hash">' + $exeHash.Substring(0, 32) + '<br>' + $exeHash.Substring(32, 32) + '</span>') 'the hero sha256'
+    $indexNew  = Edit-SiteFact $indexNew '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)' ('${1}' + $sumRows.Replace('$', '$$') + '${2}') 'the checksums list'
+    $indexNew  = Edit-SiteFact $indexNew '(<p class="sums-ver">)KillerShot v[0-9]+\.[0-9]+\.[0-9]+' ('${1}' + "KillerShot v$Version") 'the checksums version'
     if ($indexNew -ne $indexRaw) {
         if (-not $CheckOnly) { [IO.File]::WriteAllText($indexPath, $indexNew) }
         $changed.Add('index.html')
@@ -162,7 +176,7 @@ function Update-LandingFacts {
             if (-not $changed.Contains($page)) { $changed.Add($page) }
         }
     }
-    Write-Host "    shot-landing: KillerShot v$Version, released $ReleaseDate, $exeSize, sha256 $exeHash"
+    Write-Host "    shot-landing: KillerShot v$Version, released $ReleaseDate, checksums for $(Split-Path $ExePath -Leaf), $(Split-Path $StoreExePath -Leaf), $(Split-Path $SourceZipPath -Leaf)"
     return ,$changed
 }
 
@@ -402,7 +416,7 @@ if ($DryRun) {
     # The landing facts are written only on a real release, after the GitHub release exists. A dry
     # run checks that every one of them can still be found, so changed markup turns up here.
     Write-Host "`n==> Checking the landing page release facts..." -ForegroundColor Cyan
-    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -CheckOnly
+    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -CheckOnly
     Write-Host "`n==> DryRun: stopping before tag and release. Notes: $notesFile" -ForegroundColor Yellow
     exit 0
 }
@@ -429,7 +443,7 @@ try {
     # After the release exists, so the site never announces a version whose download is not up
     # yet. Only shot-landing changes; it is committed and pushed on its own.
     Write-Host "`n==> Updating the landing page release facts..." -ForegroundColor Cyan
-    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe
+    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip
     if ($pages.Count) {
         $siteCommitFiles = @($pages | ForEach-Object { Join-Path (Join-Path $PSScriptRoot 'shot-landing') $_ })
         git add -- @siteCommitFiles
