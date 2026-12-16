@@ -5,7 +5,8 @@ sys.dont_write_bytecode=True
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'Kit'))
 import wpf2ava as w
 w.configure(namespaces='xmlns:editor="using:KillerShot.Editor" xmlns:files="using:KillerShot.Files" xmlns:shellns="using:KillerShot.Files" '
-    'xmlns:models="using:KillerShot.Files" xmlns:kc="using:KillerShot.Controls" xmlns:kui="using:KillerShot.Controls" xmlns:sys="using:System"')
+    'xmlns:models="using:KillerShot.Files" xmlns:kc="using:KillerShot.Controls" xmlns:kui="using:KillerShot.Controls" xmlns:sys="using:System"',
+    rows={'TabStrip':'files:FilesTab'},late_bound=('BigFlowSlider',))   # CoverFlow.MaximumIndex is untyped here
 def controls_local(f):
     """The header says local: is KillerShot.Shell, as MainWindow and LibraryView mean it; in the files whose local: is
     KillerShot.Controls the prefix becomes controls: as each one is written."""
@@ -64,11 +65,40 @@ def app_styles():
     finally: w.load=load
 w.run('App.xaml',app_styles)
 w.run('FilesStyles.xaml',lambda:w.dictionary('Controls/FilesStyles.xaml'))
-w.run('MainWindow.xaml',lambda:w.window('Shell/MainWindow'))
-def page(p,ns):
+def main_window():
+    load=w.load
+    def named(p):
+        e=load(p)
+        # The ink is drawn by a Border here, so a grid that carries it gets one behind its content, as in Killendar.
+        for g in list(e.getElementsByTagName('Grid')):
+            if not g.getAttribute('icons:ThemeMotif.Part'): continue
+            face=e.ownerDocument.createElement('Border'); face.setAttribute('IsHitTestVisible','False')
+            for side in('Row','Column'): face.setAttribute('Grid.%sSpan'%side,'99')
+            for k in('Background','icons:ThemeMotif.Part','icons:ThemeMotif.BaseBrush'):
+                if g.hasAttribute(k): face.setAttribute(k,g.getAttribute(k)); g.removeAttribute(k)
+            if face.hasAttribute('Background'): g.setAttribute('Background','Transparent')
+            g.insertBefore(face,next(k for k in w.kids(g) if not k.tagName.startswith('Grid.'))); w.hand['ink behind a grid']+=1
+        # The settings pages scroll with the kit's own viewer, so the window's overlay viewer and the scroll bar
+        # styles that only it uses stay behind, with each page's local override of them.
+        for r in w.kids(e):
+            if r.tagName=='Window.Resources': e.removeChild(r)
+        for s in e.getElementsByTagName('ScrollViewer'):
+            if s.getAttribute('Style')!='{StaticResource OverlayScrollViewer}': continue
+            s.setAttribute('Style','{StaticResource ShadowScrollViewer}')
+            for r in w.kids(s):
+                if r.tagName=='ScrollViewer.Resources': s.removeChild(r)
+        return e
+    w.load=named
+    try: w.window('Shell/MainWindow')
+    finally: w.load=load
+w.run('MainWindow.xaml',main_window)
+def page(p,ns,*pairs):
     """A WPF UserControl, under the compat layer's, with its events hooked when it loads."""
-    w.write(p+'.axaml',w.control(w.begin(p))); w.hooks(p,ns,os.path.basename(p),True)
-w.run('pages',controls_local(lambda:[page(p,ns) for p,ns in(('Files/FilesView','KillerShot.Files'),('Files/FilesWorkspace','KillerShot.Files'),
+    def go(): w.write(p+'.axaml',w.control(w.begin(p))); w.hooks(p,ns,os.path.basename(p),True)
+    (but(go,*pairs) if pairs else go)()
+# The Files templates read the view's sizes through each list's Tag, which has no type to compile against.
+LATE=('x:Class="KillerShot.Files.FilesView"','x:Class="KillerShot.Files.FilesView" x:CompileBindings="False"')
+w.run('pages',controls_local(lambda:[page(*a) for a in(('Files/FilesView','KillerShot.Files',LATE),('Files/FilesWorkspace','KillerShot.Files'),
     ('Shell/LibraryView','KillerShot.Shell'),('Controls/DialogTitleBar','KillerShot.Controls'))]))
 w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','AppSettingsDialog','ConfirmDialog','CustomizeToolbarDialog',
     'FileDialog','PromptDialog','RecordingStorageDialog','RedactDialog')]))

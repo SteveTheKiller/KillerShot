@@ -82,6 +82,8 @@ public static class ShellExtensions
         public EventHook<MouseButtonEventArgs> MouseRightButtonUp { get => Button(e, "rup", false, MouseButton.Right, RoutingStrategies.Bubble); set { } }
         public EventHook<MouseButtonEventArgs> PreviewMouseDown { get => Button(e, "pdown", true, null, RoutingStrategies.Tunnel); set { } }
         public EventHook<MouseButtonEventArgs> PreviewMouseUp { get => Button(e, "pup", false, null, RoutingStrategies.Tunnel); set { } }
+        public EventHook<MouseButtonEventArgs> MouseDown { get => Button(e, "mdown", true, null, RoutingStrategies.Bubble); set { } }
+        public EventHook<MouseButtonEventArgs> MouseUp { get => Button(e, "mup", false, null, RoutingStrategies.Bubble); set { } }
         public EventHook<MouseWheelEventArgs> PreviewMouseWheel
         {
             get => new(e, "pwheel", handler =>
