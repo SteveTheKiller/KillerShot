@@ -80,7 +80,7 @@ public partial class FilesView
         NavBackBtn.IsEnabled = Navigation.CanGoBack;
         NavForwardBtn.IsEnabled = Navigation.CanGoForward;
         NavUpBtn.IsEnabled = Browser.ParentOf(Navigation.CurrentFolder) != null;
-        ToolTip = Navigation.Error?.Message;
+        this.ToolTip = Navigation.Error?.Message;
         _syncingPlace = true;
         try
         {

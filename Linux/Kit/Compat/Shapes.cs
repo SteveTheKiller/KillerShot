@@ -128,6 +128,7 @@ namespace KillerFamily.Compat
         extension(Rect)
         {
             public static Rect Union(Rect a, Rect b) => a.Union(b);
+            public static Rect Inflate(Rect rect, double x, double y) { rect.Inflate(x, y); return rect; }
             /// <summary>Where two rects overlap, or an empty rect when they do not.</summary>
             public static Rect Intersect(Rect a, Rect b) => a.Intersect(b);
         }

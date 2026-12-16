@@ -32,7 +32,7 @@ public partial class MainWindow
         if (busy)
         {
             _videoPreviousStatus = StatusText.Text;
-            _videoPreviousCursor = ScaleHost.Cursor;
+            _videoPreviousCursor = (Cursor?)ScaleHost.Cursor;
             StatusText.Text = Loc("Str_Album_Working");
             ScaleHost.Cursor = Cursors.Wait;
         }

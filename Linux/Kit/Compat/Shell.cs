@@ -232,6 +232,31 @@ public static class ShellExtensions
         void On(object? s, RoutedEventArgs a) { if (box.IsChecked == on) handler(s!, a); }
         box.IsCheckedChanged += On; return () => box.IsCheckedChanged -= On;
     });
+    /// <summary>A checkable menu item turns its check on and off itself; WPF reports each turn as an event.</summary>
+    extension(Avalonia.Controls.MenuItem item)
+    {
+        public EventHook<RoutedEventArgs> Checked { get => Turned(item, "checked", true); set { } }
+        public EventHook<RoutedEventArgs> Unchecked { get => Turned(item, "unchecked", false); set { } }
+    }
+    private static EventHook<RoutedEventArgs> Turned(Avalonia.Controls.MenuItem item, string name, bool on) => new(item, name, handler =>
+    {
+        void On(object? s, AvaloniaPropertyChangedEventArgs a) { if (a.Property == Avalonia.Controls.MenuItem.IsCheckedProperty && item.IsChecked == on) handler(item, new RoutedEventArgs()); }
+        item.PropertyChanged += On; return () => item.PropertyChanged -= On;
+    });
+    /// <summary>WPF raises a UI-thread failure on the application; Avalonia raises it on the UI thread's dispatcher.</summary>
+    extension(Avalonia.Application app)
+    {
+        public EventHook<Avalonia.Threading.DispatcherUnhandledExceptionEventArgs> DispatcherUnhandledException
+        {
+            get => new(app, "unhandled", handler =>
+            {
+                void On(object? s, Avalonia.Threading.DispatcherUnhandledExceptionEventArgs a) => handler(app, a);
+                Avalonia.Threading.Dispatcher.UIThread.UnhandledException += On;
+                return () => Avalonia.Threading.Dispatcher.UIThread.UnhandledException -= On;
+            });
+            set { }
+        }
+    }
     extension(GeometryGroup group) { public int Count => group.Children.Count; }
     extension(Geometry geometry)
     {
@@ -579,4 +604,4 @@ public static class ToolTipService
 }
 public sealed class RoutedPropertyChangedEventArgs<T>(T old, T now) : RoutedEventArgs { public T OldValue => old; public T NewValue => now; }
 public sealed class ContextMenuEventArgs(ContextRequestedEventArgs e) { /// <summary>Minus one when the keyboard asked, as in WPF.</summary>
-    public double CursorLeft => e.TryGetPosition(null, out var at) ? at.X : -1; public object? OriginalSource => e.Source; public object? Source => (e.Source as Visual)?.FindAncestorOfType<DataGrid>(true) ?? e.Source; public bool Handled { get => e.Handled; set => e.Handled = value; } }
+    public double CursorLeft => e.TryGetPosition(null, out var at) ? at.X : -1; public double CursorTop => e.TryGetPosition(null, out var at) ? at.Y : -1; public object? OriginalSource => e.Source; public object? Source => (e.Source as Visual)?.FindAncestorOfType<DataGrid>(true) ?? e.Source; public bool Handled { get => e.Handled; set => e.Handled = value; } }

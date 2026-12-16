@@ -115,8 +115,13 @@ public partial class FilesView
         var container = ResultsList.ContainerFromItem(entry);
 #endif
         if (container is not ListBoxItem row) return false;
+#if WINDOWS
         var label = Descendants<TextBlock>(row).FirstOrDefault(text =>
             BindingOperations.GetBinding(text, TextBlock.TextProperty)?.Path.Path == "NameLabel");
+#else
+        // Avalonia keeps a binding's path to itself, so the name is found by what it shows.
+        var label = Descendants<TextBlock>(row).FirstOrDefault(text => text.Text == entry.NameLabel);
+#endif
         if (label == null) return false;
         var position = label.TranslatePoint(new Point(), InteractionLayer);
         _renaming = entry;

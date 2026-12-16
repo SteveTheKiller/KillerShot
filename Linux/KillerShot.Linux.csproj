@@ -30,6 +30,8 @@
     <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs;..\Controls\VirtualizingWrapPanel.cs;..\Controls\ThemeTransition.cs;..\Shell\CollectionBrowser.Windows.cs" />
     <WindowsOnly Include="..\Controls\HighContrastResources.cs;..\Controls\WorkAreaFit.cs;..\Controls\CursorTooltipPlacement.cs;..\Controls\AltDrag.cs;..\Controls\UnclippedGrid.cs" />
     <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />
+    <!-- The UI Access Print Screen helper, WPF's render mode switch and the Explorer context menu; Linux/Platform has the Linux sides. -->
+    <WindowsOnly Include="..\Services\PrintScreenHelper.cs;..\Services\RenderModeService.cs;..\Files\ShellContextMenu.cs" />
     <!-- The Windows install and update chain: self-install, signed update helpers, deferred uninstall. A Linux package does that. -->
     <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>

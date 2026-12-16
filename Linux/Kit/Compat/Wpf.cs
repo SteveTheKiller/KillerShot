@@ -265,9 +265,14 @@ public sealed class GeometryDrawing(IBrush? fill, Pen? line, Geometry? outline)
 public static class ColorConverter { public static object ConvertFromString(string text) => Color.Parse(text); }
 
 // ---- Collection views: one shared view per collection, as WPF's default view is ----
-public sealed class ListCollectionView(IEnumerable source) : IEnumerable
+public sealed class ListCollectionView(IEnumerable source) : IEnumerable, System.Collections.Specialized.INotifyCollectionChanged
 {
     internal DataGridCollectionView View { get; } = new(source);
+    public event System.Collections.Specialized.NotifyCollectionChangedEventHandler? CollectionChanged
+    {
+        add => ((System.Collections.Specialized.INotifyCollectionChanged)View).CollectionChanged += value;
+        remove => ((System.Collections.Specialized.INotifyCollectionChanged)View).CollectionChanged -= value;
+    }
     public Func<object, bool>? Filter { get => View.Filter; set => View.Filter = value; }
     public void Refresh() => View.Refresh();
     public IEnumerator GetEnumerator() => ((IEnumerable)View).GetEnumerator();

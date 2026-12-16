@@ -1,10 +1,9 @@
 using System.IO;
-using System.Media;
 
 namespace KillerShot.Services;
 
 /// <summary>A short camera shutter click, synthesized at startup so no sound file ships.</summary>
-internal static class ShutterSound
+internal static partial class ShutterSound
 {
     private static byte[]? _wav;
 
@@ -13,8 +12,12 @@ internal static class ShutterSound
         try
         {
             _wav ??= Build();
-            var player = new SoundPlayer(new MemoryStream(_wav));
+#if NET48 || WINDOWS
+            var player = new System.Media.SoundPlayer(new MemoryStream(_wav));
             player.Play();
+#else
+            PlayThroughDesktop(_wav);   // Linux/Platform/ShutterSound.Linux.cs
+#endif
         }
         catch { /* no audio device: capture still works */ }
     }

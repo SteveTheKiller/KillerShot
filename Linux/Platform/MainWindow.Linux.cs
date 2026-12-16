@@ -15,6 +15,12 @@ namespace KillerShot.Shell;
 /// </summary>
 public partial class MainWindow
 {
+    /// <summary>The XAML translator drops the names of grid rows and columns, so the toolbar's row is found through its grid.</summary>
+    private RowDefinition ToolbarRowDef => ((Grid)ToolbarGrid.Parent!).RowDefinitions[0];
+
+    /// <summary>A Linux copy comes from its package, never from a portable run, so the badge stays collapsed.</summary>
+    private void RefreshPortableBadge() { }
+
     private static readonly string[] GrainBrushNames =
         { "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush" };
 

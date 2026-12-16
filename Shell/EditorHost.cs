@@ -563,7 +563,7 @@ namespace KillerShot.Shell
                 foreach (UIElement child in paneGrid.Children)
                     if (child == ContentPaneGrain || Panel.GetZIndex(child) >= 99)
                         child.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-            if (on) ContentPaneGrain.SetResourceReference(VisibilityProperty, "FilmGrainVisibility");
+            if (on) ContentPaneGrain.SetResourceReference(UIElement.VisibilityProperty, "FilmGrainVisibility");
         }
 
         /// <summary>Window mode from inside the editor captures the window that was in front before

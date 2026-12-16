@@ -67,8 +67,8 @@ namespace KillerShot.Shell
             Bind(dialog.WhatsNewBox, AboutWhatsNewCheck);
             Bind(dialog.CloseToTrayBox, CloseToTrayCheck);
             Bind(dialog.PrintScreenKeyBox, PrintScreenKeyToggle);
-            BindingOperations.SetBinding(dialog.RenderModeBox, Selector.SelectedIndexProperty,
-                new Binding(nameof(Selector.SelectedIndex)) { Source = RenderModeCombo, Mode = BindingMode.TwoWay });
+            BindingOperations.SetBinding(dialog.RenderModeBox, ComboBox.SelectedIndexProperty,
+                new Binding(nameof(ComboBox.SelectedIndex)) { Source = RenderModeCombo, Mode = BindingMode.TwoWay });
 
             // Each click goes to the handler the About card's box used.
             dialog.StartWithWindowsBox.Click += AboutStartWithWindows_Click;

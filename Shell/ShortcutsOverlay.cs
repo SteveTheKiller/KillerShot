@@ -467,8 +467,8 @@ namespace KillerShot.Shell
             var bar = new Rectangle
             {
                 Height = 3, VerticalAlignment = VerticalAlignment.Bottom,
-                RadiusX = ThemeManager.Current == Theme.SE98 ? 0 : 1.5,
-                RadiusY = ThemeManager.Current == Theme.SE98 ? 0 : 1.5,
+                RadiusX = ThemeManager.Current == Services.Theme.SE98 ? 0 : 1.5,
+                RadiusY = ThemeManager.Current == Services.Theme.SE98 ? 0 : 1.5,
                 Margin = new Thickness(3, 0, 3, 0), Visibility = Visibility.Collapsed,
             };
 

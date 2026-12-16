@@ -32,7 +32,7 @@ namespace KillerShot.Shell
             _titleSearchAutoHide = Settings.Get(TitleSearchSetting) != "0";
             SetTitleSearchExpanded(!_titleSearchAutoHide, animate: false);
             Library.ExpandSearch = () => SetTitleSearchExpanded(true);
-            AddHandler(Mouse.PreviewMouseDownEvent, new MouseButtonEventHandler((_, e) =>
+            this.AddHandler(UIElement.PreviewMouseDownEvent, new MouseButtonEventHandler((_, e) =>
             {
                 if (!IsTitleSearchTarget(e.OriginalSource as DependencyObject)) CollapseEmptyTitleSearch();
             }), handledEventsToo: true);
@@ -150,7 +150,9 @@ namespace KillerShot.Shell
             return card;
         }
 
-        private void TitleSearchIcon_ContextMenuOpening(object sender, ContextMenuEventArgs e) =>
-            FillSearchIconCard(TitleSearchIcon.ContextMenu);
+        private void TitleSearchIcon_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            if (TitleSearchIcon.ContextMenu is ContextMenu card) FillSearchIconCard(card);
+        }
     }
 }

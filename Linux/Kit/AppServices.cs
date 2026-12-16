@@ -3,7 +3,8 @@
 namespace KillerShot.Services
 {
     internal sealed class UpdateVerificationException(string message) : Exception(message);
-    internal static class UpdateService
+    /// <summary>Partial so an app can add the members its own About extras read.</summary>
+    internal static partial class UpdateService
     {
         internal static string ReleasesUrl => $"https://github.com/{AppInfo.GitHubRepo}/releases/latest";
         internal static string ReleaseUrl(string version) => $"https://github.com/{AppInfo.GitHubRepo}/releases/tag/v{version}";
@@ -41,7 +42,7 @@ namespace KillerFamily.Deployment
             try { return !File.ReadLines(Entry(appName)).Any(line => line.Trim() is "Hidden=true" or "X-GNOME-Autostart-enabled=false"); }
             catch { return false; }
         }
-        internal static bool Set(string appName, bool enabled)
+        internal static bool Set(string appName, bool enabled, string arguments = MinimizedArgument)
         {
             try
             {
@@ -50,7 +51,7 @@ namespace KillerFamily.Deployment
                 // Inside the quotes of an Exec line these four are escaped, and the file format takes each backslash twice; % starts a field.
                 string exe = string.Concat(Environment.ProcessPath!.Select(c => c switch { '\\' => @"\\\\", '"' or '`' or '$' => @"\\" + c, '%' => "%%", _ => c.ToString() }));
                 Directory.CreateDirectory(Path.GetDirectoryName(entry)!);
-                File.WriteAllText(entry, $"[Desktop Entry]\nType=Application\nName={appName}\nExec=\"{exe}\" {MinimizedArgument}\nIcon={appName.ToLowerInvariant()}\nTerminal=false\n");
+                File.WriteAllText(entry, $"[Desktop Entry]\nType=Application\nName={appName}\nExec=\"{exe}\" {arguments}\nIcon={appName.ToLowerInvariant()}\nTerminal=false\n");
                 return true;
             }
             catch { return false; }

@@ -91,6 +91,8 @@ public partial class FilesView
             string[] paths = SelectedPaths.ToArray();
             groups.Add(
             [
+#if NET48 || WINDOWS
+                // Linux has no shell menu to show; its file manager still opens Properties below.
                 Tile("shell", "\uE712", "Str_Menu_ShellMenu", () => AfterMenu(() =>
                 {
                     var owner = Window.GetWindow(this);
@@ -99,6 +101,7 @@ public partial class FilesView
                             ?? "The shell menu works on items from one folder at a time.");
                     else if (owner == null || !ShellContextMenu.Show(owner, paths)) SetCommandError(Loc("Str_Status_ShellFailed"));
                 }), "Shift+F10"),
+#endif
                 Tile("properties", "\uE946", "Str_Menu_Properties", () => AfterMenu(() =>
                 {
                     if (paths.FirstOrDefault() is { } path && !ShellContextMenu.ShowProperties(path)) SetCommandError(Loc("Str_Status_ShellFailed"));

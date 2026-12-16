@@ -147,7 +147,7 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel
         _keep = index;
         InvalidateMeasure();
         UpdateLayout();
-        BringIntoView(Slot(index));
+        this.BringIntoView(Slot(index));
         UpdateLayout();
         return ContainerFromIndex(index);
     }

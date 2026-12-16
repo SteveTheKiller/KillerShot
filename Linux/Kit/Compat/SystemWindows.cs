@@ -107,6 +107,11 @@ namespace System.Windows.Controls.Primitives {
             Relative = Avalonia.Controls.PlacementMode.AnchorAndGravity, RelativePoint = Avalonia.Controls.PlacementMode.AnchorAndGravity;
     }
     public class UniformGrid : Avalonia.Controls.Primitives.UniformGrid { } }
+namespace System.IO
+{
+    /// <summary>WPF's decoders throw this for a broken image. Avalonia's never do, so the shared catch clauses that name it simply never match it here.</summary>
+    public sealed class FileFormatException(string? message = null) : FormatException(message);
+}
 namespace System.Windows.Data
 {
     /// <summary>The code-side bindings the shared files make: a property following the same one of another element.</summary>
@@ -156,6 +161,8 @@ namespace System.Windows.Input
         internal static bool Repeating { get; set; }
         internal static TopLevel? Root { get; set; }
         public static Avalonia.Input.IInputElement? FocusedElement => Root?.FocusManager?.GetFocusedElement();
+        /// <summary>Avalonia has no empty focus, so the window itself takes it, which holds nothing to type into.</summary>
+        public static void ClearFocus() => Root?.Focus();
     }
     public enum MouseDevice { Primary }
     public enum CaptureMode { None, Element, SubTree }
@@ -244,6 +251,7 @@ namespace System.Windows.Automation
     public static class AutomationProperties
     {
         public static readonly AvaloniaProperty NameProperty = Avalonia.Automation.AutomationProperties.NameProperty;
+        public static readonly AvaloniaProperty ItemStatusProperty = Avalonia.Automation.AutomationProperties.ItemStatusProperty;
         public static void SetAutomationId(StyledElement e, string id) => Avalonia.Automation.AutomationProperties.SetAutomationId(e, id);
         public static void SetHelpText(StyledElement e, string? text) => Avalonia.Automation.AutomationProperties.SetHelpText(e, text);
         public static void SetName(StyledElement e, string? name) => Avalonia.Automation.AutomationProperties.SetName(e, name);

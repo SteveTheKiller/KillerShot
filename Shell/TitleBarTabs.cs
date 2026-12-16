@@ -118,7 +118,7 @@ namespace KillerShot.Shell
             if (card == null || !card.IsVisible || card.ActualWidth <= 0 || !card.IsDescendantOf(RootGrid)) return TitleTabRow.Own;
 
             // A showing toolbar keeps the tabs in their own row under it, and a 98SE caption never takes them.
-            if (ToolbarGrid.IsVisible || ThemeManager.Current == Theme.SE98) return TitleTabRow.Own;
+            if (ToolbarGrid.IsVisible || ThemeManager.Current == Services.Theme.SE98) return TitleTabRow.Own;
 
             var radius = TryFindResource("PanelCornerRadius") is CornerRadius r ? r : new CornerRadius(0);
             double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), RootGrid).X;
@@ -215,7 +215,7 @@ namespace KillerShot.Shell
         /// </summary>
         private KillerFamily.Controls.CardTile TabsInTitleTile()
         {
-            bool enabled = ThemeManager.Current != Theme.SE98;
+            bool enabled = ThemeManager.Current != Services.Theme.SE98;
             return new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE737), Loc("Str_Sys_TabsInTitle"), null,
                 () => SetTabsInTitleBar(!_tabsInTitleSetting), false, enabled)
             { Checked = _tabsInTitleSetting, Id = "TabsInTitle" };

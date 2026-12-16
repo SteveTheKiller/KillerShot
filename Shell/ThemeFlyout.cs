@@ -40,8 +40,8 @@ namespace KillerShot.Shell
         /// </summary>
         private bool HandleFilmGrainKey(KeyEventArgs e)
         {
-            var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
-            if (key != System.Windows.Input.Key.G ||
+            var key = e.Key == Key.System ? e.SystemKey : e.Key;
+            if (key != Key.G ||
                 System.Windows.Input.Keyboard.Modifiers !=
                 (System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift)) return false;
             if (!e.IsRepeat) _themePicker.ToggleFilmGrain();   // Controls/ThemePicker.cs

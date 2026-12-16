@@ -60,10 +60,12 @@ static class Program
             },
         }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
+        // About's rendering choice: software unless Hardware was picked, which tries OpenGL first.
+        bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
         if (OperatingSystem.IsLinux())
             app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
-                ? app.With(new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true }).UseWayland()
-                : app.With(new X11PlatformOptions { RenderingMode = [X11RenderingMode.Software] });
+                ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true } : new WaylandPlatformOptions { ForceDrawnDecorations = true }).UseWayland()
+                : app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });
         app.StartWithClassicDesktopLifetime(args);
     }
 }

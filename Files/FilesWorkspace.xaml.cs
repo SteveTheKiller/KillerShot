@@ -49,7 +49,7 @@ public sealed class FilesTab : INotifyPropertyChanged
     /// own sides, so this one drops its right divider (KillerPDF's BeforeActive).</summary>
     public bool BeforeActive { get; internal set; }
     /// <summary>The Files page border the active tab's foot curves land on (TabSurfaceBorder.FootEdge).</summary>
-    public Border? FootEdge => View?.PaneFrame;
+    public KillerShot.Controls.PickerBorder? FootEdge => View?.PaneFrame;
     public bool IsStripVisible { get; internal set; } = true;
     public bool UseRetroTabChrome => Services.ThemeManager.Current == Services.Theme.SE98;
     internal FilesTabState? Pending;

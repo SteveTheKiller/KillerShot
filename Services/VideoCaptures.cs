@@ -118,6 +118,10 @@ internal static class VideoCaptures
             }
             catch { return null; }
         }
+#if !(NET48 || WINDOWS)
+        // The desktop's own thumbnailers keep video posters in the shared freedesktop cache.
+        return DesktopThumbnails.Load(path, longSide);   // Linux/Platform/DesktopThumbnails.Linux.cs
+#else
         IShellItemImageFactory? factory = null;
         IntPtr bitmap = IntPtr.Zero;
         try
@@ -139,6 +143,7 @@ internal static class VideoCaptures
             if (bitmap != IntPtr.Zero) DeleteObject(bitmap);
             if (factory != null) Marshal.ReleaseComObject(factory);
         }
+#endif
     }
 
     /// <summary>Plays a recording in the viewer's default player. A folder clip plays as the file

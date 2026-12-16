@@ -17,10 +17,12 @@ namespace KillerShot.Services
         /// <summary>Name shown in prompts.</summary>
         internal const string DisplayName = "KillerShot";
 
+#if NET48 || WINDOWS
         /// <summary>The signed Print Screen companion refreshed after self-update.</summary>
         internal static string UpdateCompanionPath => PrintScreenHelper.InstalledPath;
         internal static string UpdateCompanionArguments => "/install-printscreen-helper";
         internal static string UpdateCompanionName => "Print Screen helper";
+#endif
 
         /// <summary>Certificate subject fragment that unlocks the alias line on the About card. The
         /// subject is a legal name, so the card ties it back to the publicly known alias. A build

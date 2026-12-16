@@ -143,7 +143,7 @@ internal static class ListingHtml
         {
             try
             {
-                var d = (ResourceDictionary)Application.LoadComponent(new Uri($"/KillerShot;component/Themes/{file}.xaml", UriKind.Relative));
+                var d = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Themes/{file}.xaml") };
                 string H(string name) => Hex(d[name], "#808080");
                 result.Add(new Palette(key, label, H("BackgroundBrush"), H("SurfaceBrush"), H("PaneBrush"), H("PrimaryBrush"),
                     H("TextBrush"), H("MutedTextBrush"), H("PaneBorderBrush"), H("RowHoverBrush")));

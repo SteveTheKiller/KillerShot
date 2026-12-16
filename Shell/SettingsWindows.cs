@@ -121,7 +121,7 @@ namespace KillerShot.Shell
         private void SettingsDrag_Down(object sender, MouseButtonEventArgs e)
         {
             if (e.OriginalSource is DependencyObject source && FindAncestor<ButtonBase>(source) != null) return;
-            if (Window.GetWindow((DependencyObject)sender) is not SettingsCardWindow window) return;
+            if (Window.GetWindow((FrameworkElement)sender) is not SettingsCardWindow window) return;
             e.Handled = true;
             window.DragFrom(e);
         }

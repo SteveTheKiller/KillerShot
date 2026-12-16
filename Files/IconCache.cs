@@ -721,6 +721,7 @@ namespace KillerShot.Files
 
         private static BitmapSource? FromHIcon(IntPtr hIcon, bool crop)
         {
+#if NET48 || WINDOWS
             try
             {
                 var src = Imaging.CreateBitmapSourceFromHIcon(hIcon, Int32Rect.Empty,
@@ -730,6 +731,9 @@ namespace KillerShot.Files
                 return src;
             }
             catch { return null; }
+#else
+            return null;   // only the Windows shell hands out icon handles
+#endif
         }
 
         // Windows does not have a 256px icon for most file types. Ask the jumbo list for one and

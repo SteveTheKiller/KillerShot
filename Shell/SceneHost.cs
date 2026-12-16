@@ -134,7 +134,7 @@ public partial class MainWindow
         {
             var button = new Button();
             button.SetResourceReference(StyleProperty, "ToolbarButton");
-            button.Click += click;
+            button.Click += (s, e) => click(s!, e);
             SceneBar.Children.Add(button);
             _sceneButtons.Add((button, glyph, label, keys, adds));
             return button;
