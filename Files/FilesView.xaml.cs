@@ -1,4 +1,5 @@
 using System.Windows.Controls;
+using System.Windows;
 
 namespace KillerShot.Files;
 
@@ -47,7 +48,7 @@ public partial class FilesView : UserControl, IDisposable
         Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= RefreshArt;
         ResultsList.MouseDoubleClick += async (_, e) =>
         {
-            if (e.OriginalSource is System.Windows.DependencyObject source)
+            if (e.OriginalSource is DependencyObject source)
             {
                 var item = ItemsControl.ContainerFromElement(ResultsList, source) as ListBoxItem;
                 if (item?.DataContext is FileEntry entry) { e.Handled = true; await Browser.ActivateEntry(entry); }
@@ -73,7 +74,7 @@ public partial class FilesView : UserControl, IDisposable
         ScrollViewer.SetVerticalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto);
     }
     private void RefreshArt() => RefreshArt(ResultsList);
-    private static void RefreshArt(System.Windows.DependencyObject root)
+    private static void RefreshArt(DependencyObject root)
     {
         if (root is Image image && TileArt.GetPath(image) != null) TileArt.Refresh(image);
         for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)

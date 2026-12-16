@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerShot.Services;
+using System.Windows.Media.Imaging;
 
 namespace KillerShot.Editor;
 
@@ -194,7 +195,7 @@ public sealed partial class EditorCanvas
 
     /// <summary>Places a picture on the capture as an object: centered in the visible area, scaled
     /// down to fit it, selected so it can be moved and resized straight away.</summary>
-    public bool InsertImage(System.Windows.Media.Imaging.BitmapSource image)
+    public bool InsertImage(BitmapSource image)
     {
         if (_doc == null) return false;
         CommitText();

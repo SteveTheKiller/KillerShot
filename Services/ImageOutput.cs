@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media.Imaging;
+using System.Windows.Media;
 
 namespace KillerShot.Services;
 
@@ -238,7 +239,7 @@ internal static class ImageOutput
     }
 
     /// <summary>The turn and mirror an EXIF orientation tag asks for, or null when upright.</summary>
-    private static System.Windows.Media.Transform? Orientation(BitmapFrame frame)
+    private static Transform? Orientation(BitmapFrame frame)
     {
         int tag = 1;
         if (frame.Metadata is BitmapMetadata meta)
@@ -250,7 +251,7 @@ internal static class ImageOutput
                 }
                 catch (Exception) { }
             }
-        static System.Windows.Media.Transform Turn(double angle, double sx = 1, double sy = 1)
+        static Transform Turn(double angle, double sx = 1, double sy = 1)
         {
             var group = new System.Windows.Media.TransformGroup();
             group.Children.Add(new System.Windows.Media.RotateTransform(angle));

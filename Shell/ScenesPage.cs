@@ -12,6 +12,7 @@ using KillerFamily.Theming;
 using KillerShot.Capture;
 using KillerShot.Scenes;
 using KillerShot.Services;
+using System.Windows.Media.Effects;
 
 namespace KillerShot.Shell;
 
@@ -24,7 +25,7 @@ internal sealed class ScenesPage : Grid
     private readonly SceneStudio _studio;
     private readonly Style _sliderStyle;
     private readonly SceneStage _stage = new();
-    private readonly System.Windows.Media.Effects.DropShadowEffect _shadow = new() { Color = Colors.Black, BlurRadius = 12, ShadowDepth = 0 };
+    private readonly DropShadowEffect _shadow = new() { Color = Colors.Black, BlurRadius = 12, ShadowDepth = 0 };
     private readonly StackPanel _empty = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _emptyText = new() { TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, MaxWidth = 360 };
     private readonly Button _emptyNew;

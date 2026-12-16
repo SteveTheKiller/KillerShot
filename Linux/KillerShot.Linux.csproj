@@ -22,7 +22,7 @@
     <WindowsOnly Include="..\Controls\ThemeMotif.cs;..\Controls\AppIcon.cs;..\Services\ShellIcons.cs" />
     <WindowsOnly Include="..\Controls\CarouselAutomation.cs;..\Controls\PrintPreviewWindow.cs;..\Controls\TaskbarIdentity.cs;..\Controls\DwmChrome.cs;..\Controls\SnapLayouts.cs" />
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService*.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
-    <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs;..\Capture\RecordingChrome.cs" />
+    <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs;..\Capture\RecordingChrome.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -31,7 +31,7 @@
     <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />
     <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\SqlCipherBootstrap.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" />
     <Compile Include="..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\TrashPolkaMotif.cs;..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\WheelScroll.cs;..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\TooltipTextConverter.cs" />
-    <Compile Include="..\Qr\*.cs;..\Editor\*.cs;..\Files\*.cs;..\Features\**\*.cs;..\Controls\*.cs;..\Services\*.cs;..\Shell\*.cs;..\Capture\*.cs;..\Scenes\Core\*.cs" Exclude="@(Compile);..\Shell\SelfTest*.cs;@(WindowsOnly)" />
+    <Compile Include="..\Qr\*.cs;..\Editor\*.cs;..\Files\*.cs;..\Features\**\*.cs;..\Controls\*.cs;..\Services\*.cs;..\Shell\*.cs;..\Capture\*.cs;..\Scenes\Core\*.cs;..\Native\Win32.cs" Exclude="@(Compile);..\Shell\SelfTest*.cs;@(WindowsOnly)" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />

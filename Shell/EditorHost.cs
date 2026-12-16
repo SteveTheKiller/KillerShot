@@ -14,6 +14,7 @@ using Shortcut = KillerShot.Services.Shortcut;
 using KillerShot.Controls;
 using KillerShot.Editor;
 using KillerShot.Services;
+using System.Windows.Media.Effects;
 
 // The editor half of MainWindow: the document, the toolbar actions, the tools, color and width,
 // zoom, recent captures and the footer readout.
@@ -490,7 +491,7 @@ namespace KillerShot.Shell
 
         /// <summary>The title-bar search filters the album or the Files page, so it brings the library back
         /// over an open picture as the rail's search button did.</summary>
-        private void SearchBox_GotKeyboardFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
+        private void SearchBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
             if (!_scenesShown && (_doc == null || _libraryShown)) return;
             ToggleLibrary();
@@ -525,7 +526,7 @@ namespace KillerShot.Shell
             SyncFooterView();
         }
 
-        private System.Windows.Media.Effects.Effect? _paneShadow;
+        private Effect? _paneShadow;
 
         /// <summary>The editor and every album view keep the same lifted content pane.</summary>
         private void SyncContentPane()

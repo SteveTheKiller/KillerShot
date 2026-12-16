@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 
 namespace KillerShot.Shell
 {
@@ -37,7 +38,7 @@ namespace KillerShot.Shell
         /// real key in SystemKey. A text field never claims an Alt chord, so this works while typing.
         /// The F1 table lists it on the Alt+Shift layer (Shell/ShortcutsOverlay.cs, KsLayer.AltShift).
         /// </summary>
-        private bool HandleFilmGrainKey(System.Windows.Input.KeyEventArgs e)
+        private bool HandleFilmGrainKey(KeyEventArgs e)
         {
             var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
             if (key != System.Windows.Input.Key.G ||

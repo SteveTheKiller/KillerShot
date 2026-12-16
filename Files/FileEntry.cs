@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Globalization;
+using System.Windows.Media;
 
 namespace KillerShot.Files;
 
@@ -24,10 +25,10 @@ public sealed class FileEntry : INotifyPropertyChanged
     public int ModifiedGroup => DateGroups.KeyFor(Modified);
     public int CreatedGroup => DateGroups.KeyFor(Created);
     public string FolderWrapped => Folder.Replace("\\", "\\" + (char)0x200B);
-    private System.Windows.Media.ImageSource? _icon;
+    private ImageSource? _icon;
     private bool _iconRequested;
     private int _iconRevision;
-    public System.Windows.Media.ImageSource? Icon
+    public ImageSource? Icon
     {
         get
         {

@@ -1,6 +1,7 @@
 using System.Windows;
 using KillerShot.Features.About;
 using KillerShot.Services;
+using System.Windows.Controls;
 
 namespace KillerShot.Shell
 {
@@ -168,7 +169,7 @@ namespace KillerShot.Shell
             _syncingRenderMode = false;
         }
 
-        private void RenderMode_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void RenderMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_syncingRenderMode || RenderModeCombo.SelectedItem is not System.Windows.Controls.ComboBoxItem { Tag: string tag }) return;
             if (System.Enum.TryParse<Services.RenderChoice>(tag, out var choice))

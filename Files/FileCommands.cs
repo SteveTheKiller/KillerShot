@@ -2,6 +2,7 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Windows;
 using KillerShot.Controls;
+using System.Windows.Input;
 
 namespace KillerShot.Files;
 
@@ -171,7 +172,7 @@ public partial class FilesView
         finally { _committingRename = false; EndMutation(lease); }
     }
 
-    private void RenameBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    private void RenameBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; CancelRename(); ResultsList.Focus(); }
         else if (e.Key == System.Windows.Input.Key.Enter) { e.Handled = true; StartCommand(CommitRename()); }
@@ -180,7 +181,7 @@ public partial class FilesView
     // Leaving the box commits the typed name the way Explorer does, whether the click went
     // elsewhere in the list or the window lost activation (Alt+Tab, a click into another app).
     // Only Escape throws the edit away.
-    private void RenameBox_LostKeyboardFocus(object sender, System.Windows.Input.KeyboardFocusChangedEventArgs e)
+    private void RenameBox_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
         => CommitRenameOnLeave();
 
     internal void CommitRenameOnLeave()

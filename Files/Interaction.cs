@@ -38,7 +38,7 @@ public partial class FilesView
         public DragDropEffects AllowedEffects { get; } = effects;
         private Action? _release = release;
         private IDisposable? _image;
-        internal void AttachImage(System.Windows.Media.ImageSource? image) => _image = Services.DragImage.Attach(Data, image);
+        internal void AttachImage(ImageSource? image) => _image = Services.DragImage.Attach(Data, image);
         public void Dispose()
         {
             Interlocked.Exchange(ref _image, null)?.Dispose();

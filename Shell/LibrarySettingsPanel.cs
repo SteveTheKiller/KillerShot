@@ -413,9 +413,9 @@ namespace KillerShot.Shell
         /// <summary>Shows the wait cursor while the library file is rewritten.</summary>
         private sealed class WaitCursorScope : IDisposable
         {
-            private readonly System.Windows.Input.Cursor? _old = System.Windows.Input.Mouse.OverrideCursor;
-            public WaitCursorScope() => System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
-            public void Dispose() => System.Windows.Input.Mouse.OverrideCursor = _old;
+            private readonly Cursor? _old = Mouse.OverrideCursor;
+            public WaitCursorScope() => Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+            public void Dispose() => Mouse.OverrideCursor = _old;
         }
     }
 }

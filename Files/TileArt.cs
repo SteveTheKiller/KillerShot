@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace KillerShot.Files;
 
@@ -36,7 +37,7 @@ public static class TileArt
 
     // Only a real picture casts the shadow; a type icon (a video with no thumbnail handler, or one
     // still decoding) sits flat like every other file's.
-    private static void Show(Image image, System.Windows.Media.ImageSource? art, bool picture)
+    private static void Show(Image image, ImageSource? art, bool picture)
     {
         image.Source = art;
         if (picture) image.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");

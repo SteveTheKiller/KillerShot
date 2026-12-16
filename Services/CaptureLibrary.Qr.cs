@@ -1,6 +1,7 @@
 using System.Text.Json;
 using KillerTools.Qr;
 using Microsoft.Data.Sqlite;
+using System.Windows.Media.Imaging;
 
 namespace KillerShot.Services;
 
@@ -9,7 +10,7 @@ internal static partial class CaptureLibrary
     private static readonly SemaphoreSlim QrWorker = new(1, 1);
     private static readonly Dictionary<string, bool> PendingQrChoices = new(StringComparer.OrdinalIgnoreCase);
     private static int _qrScheduled;
-    internal static Func<System.Windows.Media.Imaging.BitmapSource, IReadOnlyList<QrResult>> QrRecognizer { get; set; } = QrImages.Read;
+    internal static Func<BitmapSource, IReadOnlyList<QrResult>> QrRecognizer { get; set; } = QrImages.Read;
 
     public static bool QrReadingEnabled
     {

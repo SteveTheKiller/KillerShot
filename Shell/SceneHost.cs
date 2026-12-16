@@ -13,6 +13,7 @@ using KillerShot.Controls;
 using KillerShot.Native;
 using KillerShot.Scenes;
 using KillerShot.Services;
+using System.Windows.Media.Imaging;
 
 // The Scenes page in the window: the view itself, its toolbar, its sidebar, its cards and its keys.
 // The page is the third thing the content pane can show, beside the library and the open picture.
@@ -401,7 +402,7 @@ public partial class MainWindow
     }
 
     /// <summary>A picture dragged out of a browser has no file, and a scene needs one that stays.</summary>
-    private bool DropOnScene(System.Windows.Media.Imaging.BitmapSource picture)
+    private bool DropOnScene(BitmapSource picture)
     {
         string folder = System.IO.Path.Combine(KillerShot.Settings.Folder, "Scene pictures");
         System.IO.Directory.CreateDirectory(folder);
