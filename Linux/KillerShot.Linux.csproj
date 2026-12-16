@@ -36,6 +36,8 @@
     <WindowsOnly Include="..\Services\PrintOutput.cs;..\Shell\ScrollCaptureSession.cs" />
     <!-- The embedded e_sqlcipher.dll and its kernel32 loader; the package puts libe_sqlcipher.so beside the app. -->
     <WindowsOnly Include="..\Services\SqlCipherBootstrap.cs" />
+    <!-- The album change signal is a named event, which .NET has only on Windows; Linux/Platform uses sockets. -->
+    <WindowsOnly Include="..\Services\CaptureLibrary.ExternalChanges.cs" />
     <!-- The Windows install and update chain: self-install, signed update helpers, deferred uninstall. A Linux package does that. -->
     <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>
@@ -43,7 +45,7 @@
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />
     <!-- Shared with the Windows app, same file on disk. -->
     <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />
-    <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" />
+    <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" Exclude="@(WindowsOnly)" />
     <Compile Include="..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\WheelScroll.cs;..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\TooltipTextConverter.cs" />
     <Compile Include="..\App.Documents.cs;..\Qr\*.cs;..\Editor\*.cs;..\Files\*.cs;..\Features\**\*.cs;..\Controls\*.cs;..\Services\*.cs;..\Shell\*.cs;..\Capture\*.cs;..\Scenes\Core\*.cs;..\Native\Win32.cs;..\Scenes\Windows\FeedPixels.cs;..\Scenes\Windows\PictureFeed.cs;..\Scenes\Windows\SceneArt.cs;..\Scenes\Windows\SceneGrabber.cs;..\Scenes\Windows\SceneStudio.cs;..\Scenes\Windows\WindowsFeeds.cs" Exclude="@(Compile);..\Shell\SelfTest*.cs;@(WindowsOnly)" />
   </ItemGroup>

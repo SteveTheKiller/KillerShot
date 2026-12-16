@@ -89,7 +89,8 @@ internal sealed partial class CoverFlow
 
     private Card CreateCard(int index)
     {
-        var (face, w, h) = CardFace(_items[index]);
+        var (shared, w, h) = CardFace(_items[index]);
+        var face = (DrawingGroup)Direct(shared);
         // The reflection: the picture upside down beneath the floor line, fading out as it goes
         // down and gone halfway, so the edge of the view never cuts it off.
         var reflection = new DrawingGroup
@@ -108,6 +109,45 @@ internal sealed partial class CoverFlow
         reflection.Children.Add(face);
         Redraw();
         return new Card { Face = face, Reflection = reflection, Width = w, Height = h };
+    }
+
+    /// <summary>
+    /// The card drawing with its pictures drawn directly. A card is built in model units, about 1.6 by
+    /// 1, and Skia renders a tile brush into a surface the size of the shape it fills, so an image or
+    /// drawing brush over the card would be painted at two pixels by one and stretched back up: every
+    /// picture would come out as its average color. A rectangle a stretched image brush fills becomes
+    /// that image over the rectangle, and a rectangle a stretched drawing brush fills becomes the
+    /// drawing moved onto it, so the pictures go through the perspective at full size.
+    /// </summary>
+    private static Avalonia.Media.Drawing Direct(Avalonia.Media.Drawing drawing)
+    {
+        switch (drawing)
+        {
+            case Avalonia.Media.DrawingGroup group:
+            {
+                var copy = new DrawingGroup
+                {
+                    Transform = group.Transform, Opacity = group.Opacity, OpacityMask = group.OpacityMask, ClipGeometry = group.ClipGeometry,
+                };
+                foreach (var child in group.Children) copy.Children.Add(Direct(child));
+                return copy;
+            }
+            case Avalonia.Media.GeometryDrawing { Pen: null, Geometry: Avalonia.Media.RectangleGeometry { RadiusX: 0, RadiusY: 0, Transform: null } shape } fill
+                when shape.Rect is { Width: > 0, Height: > 0 } area:
+                if (fill.Brush is Avalonia.Media.ImageBrush { Stretch: Avalonia.Media.Stretch.Fill, TileMode: Avalonia.Media.TileMode.None, Opacity: 1, Transform: null, Source: Avalonia.Media.IImage image })
+                    return new Avalonia.Media.ImageDrawing { ImageSource = image, Rect = area };
+                if (fill.Brush is Avalonia.Media.DrawingBrush { Stretch: Avalonia.Media.Stretch.Fill, TileMode: Avalonia.Media.TileMode.None, Opacity: 1, Transform: null, Drawing: { } inner }
+                    && inner.GetBounds() is { Width: > 0, Height: > 0 } bounds)
+                    return new DrawingGroup
+                    {
+                        Transform = new Avalonia.Media.MatrixTransform(AvMatrix.CreateTranslation(-bounds.X, -bounds.Y)
+                            * AvMatrix.CreateScale(area.Width / bounds.Width, area.Height / bounds.Height) * AvMatrix.CreateTranslation(area.X, area.Y)),
+                        Children = { Direct(inner) },
+                    };
+                return drawing;
+            default:
+                return drawing;
+        }
     }
 
     private void PlaceCard(Card card, double angle, double x, double z)

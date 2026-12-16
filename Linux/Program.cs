@@ -40,6 +40,12 @@ public partial class App : Application
         // copies a session that did not close cleanly left behind, as in App.xaml.cs.
         if (demo) Shell.DemoMode.BeginSeed();
         else CaptureLibrary.BeginOpenAfter(VideoCaptures.WipePlayback);
+        // Windows' Screenshots and Screen Recordings folders are there already; a fresh Linux desktop makes them on
+        // its first capture. Making them here keeps a first run from showing the default folders as unavailable.
+        if (!demo)
+            foreach (string folder in new[] { OutputFiles.DefaultFolder, VideoSettings.DefaultFolder })
+                try { Directory.CreateDirectory(folder); }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = new Shell.MainWindow();
         base.OnFrameworkInitializationCompleted();
     }
