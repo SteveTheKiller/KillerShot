@@ -56,6 +56,11 @@ public static class ShellExtensions
         if (down) { e.AddHandler(InputElement.PointerPressedEvent, Pressed, route); return () => e.RemoveHandler(InputElement.PointerPressedEvent, Pressed); }
         e.AddHandler(InputElement.PointerReleasedEvent, Released, route); return () => e.RemoveHandler(InputElement.PointerReleasedEvent, Released);
     });
+    private static EventHook<Avalonia.Input.DragEventArgs> Drag(Interactive e, string name, RoutedEvent<Avalonia.Input.DragEventArgs> routed, bool handledToo) => new(e, name, handler =>
+    {
+        void On(object? s, Avalonia.Input.DragEventArgs a) => handler(s!, a);
+        e.AddHandler(routed, On, RoutingStrategies.Bubble, handledToo); return () => e.RemoveHandler(routed, On);
+    });
     private static EventHook<MouseEventArgs> Move<T>(Interactive e, string name, RoutedEvent<T> routed, RoutingStrategies route) where T : PointerEventArgs => new(e, name, handler =>
     {
         void On(object? s, T a) => handler(s!, new(a));
@@ -153,6 +158,16 @@ public static class ShellExtensions
         }
         /// <summary>Whether things can be dropped here: Avalonia keeps it as DragDrop's attached property.</summary>
         public bool AllowDrop { get => DragDrop.GetAllowDrop(e); set => DragDrop.SetAllowDrop(e, value); }
+        // Avalonia's drag events only bubble. The Preview ones hear the same bubble with handled
+        // events included, so a child that takes the drop still lets the outer element see it.
+        public EventHook<Avalonia.Input.DragEventArgs> DragEnter { get => Drag(e, "dragenter", DragDrop.DragEnterEvent, false); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> DragOver { get => Drag(e, "dragover", DragDrop.DragOverEvent, false); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> DragLeave { get => Drag(e, "dragleave", DragDrop.DragLeaveEvent, false); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> Drop { get => Drag(e, "drop", DragDrop.DropEvent, false); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> PreviewDragEnter { get => Drag(e, "pdragenter", DragDrop.DragEnterEvent, true); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> PreviewDragOver { get => Drag(e, "pdragover", DragDrop.DragOverEvent, true); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> PreviewDragLeave { get => Drag(e, "pdragleave", DragDrop.DragLeaveEvent, true); set { } }
+        public EventHook<Avalonia.Input.DragEventArgs> PreviewDrop { get => Drag(e, "pdrop", DragDrop.DropEvent, true); set { } }
         public bool IsMouseCaptured => PointerCapture.Last?.Pointer.Captured == e;
         public bool CaptureMouse() { PointerCapture.Last?.Pointer.Capture(e); return true; }
         public void ReleaseMouseCapture() { if (PointerCapture.Last?.Pointer is { } p && p.Captured == e) p.Capture(null); }
@@ -492,7 +507,18 @@ public static class RoutedEventExtensions
 public static class PointerCapture
 {
     internal static PointerEventArgs? Last { get; private set; }
-    internal static PointerEventArgs Remember(PointerEventArgs e) => Last = e;
+    /// <summary>The last press. Moves replace <see cref="Last"/>, and a drag starts after a few of them.</summary>
+    internal static PointerPressedEventArgs? LastPress { get; private set; }
+    internal static PointerEventArgs Remember(PointerEventArgs e)
+    {
+        if (e is PointerPressedEventArgs press) LastPress = press;
+        return Last = e;
+    }
+
+    /// <summary>WPF's DragDrop.DoDragDrop starts from an element; Avalonia's starts from the press
+    /// that began the gesture, so the drag runs from the last one. Null when nothing was pressed.</summary>
+    public static Task<DragDropEffects>? DragFromLastPress(IDataTransfer data, DragDropEffects allowed)
+        => LastPress is { } press ? DragDrop.DoDragDropAsync(press, data, allowed) : null;
 }
 public sealed record CompositionTarget(Matrix TransformToDevice)
 {

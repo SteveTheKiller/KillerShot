@@ -132,17 +132,36 @@ public partial class FilesView
         return null;
     }
 
+#if WINDOWS
     private FileEntry? DataFor(ListBoxItem row)
         => ResultsList.ItemContainerGenerator.ItemFromContainer(row) as FileEntry ?? row.DataContext as FileEntry;
+#else
+    private FileEntry? DataFor(ListBoxItem row) => ResultsList.ItemFromContainer(row) as FileEntry ?? row.DataContext as FileEntry;
+#endif
 
     private async Task StartFileDrag()
     {
         if (Mouse.LeftButton != MouseButtonState.Pressed) return;
+#if !WINDOWS
+        // Linux drags the paths through Avalonia; the shell's COM data object and drag image are
+        // Windows only. Moves stay allowed only when every row can be moved, as on Windows.
+        _dragSeed ??= _dragSeedItem == null ? null : DataFor(_dragSeedItem);
+        var rows = _dragSeed != null && _dragSelection.Contains(_dragSeed) ? _dragSelection
+            : _dragSeed != null ? [_dragSeed] : ResultsList.SelectedItems.OfType<FileEntry>().ToList();
+        string[] paths = rows.Select(entry => entry.FilePath).Where(path => System.IO.File.Exists(path)
+            || System.IO.Directory.Exists(path)).ToArray();
+        if (paths.Length == 0) return;
+        var data = new DataObject();
+        data.SetFileDropList([.. paths]);
+        DragDrop.DoDragDrop(ResultsList, data, rows.All(MutableEntry) ? DragDropEffects.Copy | DragDropEffects.Move : DragDropEffects.Copy);
+        await Task.CompletedTask;
+#else
         using var transfer = CreateDragData();
         if (transfer == null) return;
         transfer.AttachImage(await IconCache.ForAsync(transfer.FirstPath, 48));
         if (Mouse.LeftButton != MouseButtonState.Pressed) return;
         NativeDragDrop.DoDragDrop(transfer.Data, new SimpleDropSource(), (int)transfer.AllowedEffects, out _);
+#endif
     }
 
     private void InitInteraction()
@@ -205,6 +224,8 @@ public partial class FilesView
     private void Files_DragEnter(object sender, DragEventArgs e)
     {
         _dragOverView = true;
+#if WINDOWS
+        // The shell's drag image only exists for a COM drag, which is Windows only.
         if (_dropImage != null || e.Data is not System.Runtime.InteropServices.ComTypes.IDataObject native) return;
         var owner = Window.GetWindow(this);
         if (owner == null) return;
@@ -212,6 +233,7 @@ public partial class FilesView
         if (helper.Enter(new System.Windows.Interop.WindowInteropHelper(owner).Handle, native,
             this.PointToScreen(e.GetPosition(this)), (int)e.AllowedEffects)) _dropImage = helper;
         else helper.Dispose();
+#endif
     }
 
     private void Files_DragLeave(object sender, DragEventArgs e)
@@ -338,7 +360,11 @@ public partial class FilesView
     }
 
     private static DependencyObject? InteractionParent(DependencyObject node)
+#if WINDOWS
         => node is Visual or System.Windows.Media.Media3D.Visual3D
+#else
+        => node is Avalonia.Visual
+#endif
             ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
 
     private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject

@@ -45,8 +45,12 @@ namespace System.Windows
         private readonly Dictionary<string, object> _formats = new(StringComparer.OrdinalIgnoreCase);
         private readonly IDataTransfer? _transfer;
 
+        // In-process objects, by their format's type name, so a drag inside the app carries them.
+        private readonly HashSet<string> _typed = new(StringComparer.Ordinal);
+
         public DataObject() { }
         public DataObject(object data) => SetData(data);
+        public DataObject(Type format, object data) { _formats[format.FullName!] = data; _typed.Add(format.FullName!); }
         internal DataObject(IDataTransfer transfer) => _transfer = transfer;
 
         public object? GetData(string format)
@@ -85,7 +89,7 @@ namespace System.Windows
         public bool GetDataPresent(Type format) => GetData(format) != null;
         public void SetData(string format, object data) => _formats[format] = data;
         public void SetData(string format, object data, bool autoConvert) => _formats[format] = data;
-        public void SetData(object data) => _formats[data.GetType().FullName!] = data;
+        public void SetData(object data) { _formats[data.GetType().FullName!] = data; _typed.Add(data.GetType().FullName!); }
         public void SetImage(Avalonia.Media.Imaging.Bitmap image) => _formats[DataFormats.Bitmap] = image;
         public void SetText(string text) => _formats[DataFormats.UnicodeText] = text;
         public void SetFileDropList(StringCollection paths) => _formats[DataFormats.FileDrop] = paths.Cast<string>().ToArray();
@@ -118,6 +122,12 @@ namespace System.Windows
                 item.SetText(text);
                 any = true;
             }
+            foreach (string name in _typed)
+                if (_formats.TryGetValue(name, out var value))
+                {
+                    item.Set(DataFormat.CreateInProcessFormat<object>(name), value);
+                    any = true;
+                }
             if (any) transfer.Add(item);
             if (_formats.GetValueOrDefault(DataFormats.FileDrop) is string[] paths && storage != null)
                 foreach (string path in paths)
@@ -183,6 +193,20 @@ namespace KillerShot
                 var data = new DataObject();
                 data.SetFileDropList(paths);
                 SetDataObject(data, true);
+            }
+        }
+
+        extension(DragDrop)
+        {
+            /// <summary>Starts a drag of <paramref name="data"/> from the press that began the gesture.
+            /// WPF waits for the drop and returns its effect; Avalonia's drag runs on, so this returns
+            /// None at once, and the drop target does the work. Neither caller reads the result.</summary>
+            public static DragDropEffects DoDragDrop(DependencyObject source, object data, DragDropEffects allowed)
+            {
+                var held = data as DataObject ?? new DataObject(data);
+                var storage = TopLevel.GetTopLevel(source as Avalonia.Visual)?.StorageProvider;
+                _ = KillerFamily.Compat.PointerCapture.DragFromLastPress(held.ToTransfer(storage), allowed);
+                return DragDropEffects.None;
             }
         }
 

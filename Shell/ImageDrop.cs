@@ -17,30 +17,33 @@ public partial class MainWindow
     private void InitImageDrop()
     {
         this.AllowDrop = true;
-        PreviewDragEnter +=(_, e) =>
+        this.PreviewDragEnter += (_, e) =>
         {
             if (Library.IsVisible && Library.FilesActive) { EndDropImage(); return; }
             EndDropImage();
             UpdateDropEffect(e);
+#if WINDOWS
+            // The shell's drag image only exists for a COM drag, which is Windows only.
             if ((object)e.Data is System.Runtime.InteropServices.ComTypes.IDataObject data)
             {
                 _dropImage = new DropTargetHelper();
                 _dropImage.Enter(new WindowInteropHelper(this).Handle, data, PointToScreen(e.GetPosition(this)), (int)e.Effects);
             }
+#endif
         };
-        PreviewDragOver += (_, e) =>
+        this.PreviewDragOver += (_, e) =>
         {
             if (Library.IsVisible && Library.FilesActive) return;
             UpdateDropEffect(e);
-            _dropImage?.Over(PointToScreen(e.GetPosition(this)), (int)e.Effects);
+            _dropImage?.Over(this.PointToScreen(e.GetPosition(this)), (int)e.Effects);
         };
-        PreviewDragLeave += (_, _) => EndDropImage();
-        PreviewDrop += (_, e) =>
+        this.PreviewDragLeave += (_, _) => EndDropImage();
+        this.PreviewDrop += (_, e) =>
         {
             if (Library.IsVisible && Library.FilesActive) { EndDropImage(); return; }
             UpdateDropEffect(e);
             if ((object)e.Data is System.Runtime.InteropServices.ComTypes.IDataObject data)
-                _dropImage?.Drop(data, PointToScreen(e.GetPosition(this)), (int)e.Effects);
+                _dropImage?.Drop(data, this.PointToScreen(e.GetPosition(this)), (int)e.Effects);
             EndDropImage();
             if (e.Effects == DragDropEffects.None) return;
             if (ImageDrag.DraggedCapture is { } dragged)

@@ -46,7 +46,11 @@ namespace KillerShot.Shell
 
         private static T? FindAncestor<T>(DependencyObject? node) where T : DependencyObject
         {
+#if WINDOWS
             while (node != null && node is not T) node = node is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
+#else
+            while (node != null && node is not T) node = node is Avalonia.Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
+#endif
             return node as T;
         }
 

@@ -578,7 +578,12 @@ public partial class FilesWorkspace : UserControl, IDisposable
         page.RetroTabPageInner.Visibility = Visibility.Collapsed;
         if (!tab.IsActive || !TabsShown || Services.ThemeManager.Current != Services.Theme.SE98) return;
         TabStrip.UpdateLayout();
-        if (TabStrip.ItemContainerGenerator.ContainerFromItem(tab) is not FrameworkElement activeTab ||
+#if WINDOWS
+        var container = TabStrip.ItemContainerGenerator.ContainerFromItem(tab);
+#else
+        var container = TabStrip.ContainerFromItem(tab);
+#endif
+        if (container is not FrameworkElement activeTab ||
             activeTab.ActualWidth <= 0 || page.RetroTabInnerJoin.ActualWidth <= 0) return;
         // Measure the tab's own face, not its container: the selected tab overhangs its cell on 98SE.
         if (VisualTreeHelper.GetChildrenCount(activeTab) > 0 &&

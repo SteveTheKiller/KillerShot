@@ -1236,7 +1236,11 @@ namespace KillerShot.Shell
         /// <summary>The visual parent, or the logical one for a content element such as a focused Hyperlink,
         /// which VisualTreeHelper refuses.</summary>
         internal static DependencyObject? UiParent(DependencyObject d) =>
+#if WINDOWS
             d is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetParent(d) ?? LogicalTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d);
+#else
+            d is Avalonia.Visual ? VisualTreeHelper.GetParent(d) ?? LogicalTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d);
+#endif
 
         /// <summary>Ctrl+C over the album: copies the focused capture, or reports there is none.</summary>
         internal void CopyFocused()

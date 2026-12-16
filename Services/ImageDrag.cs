@@ -8,7 +8,9 @@ using ComDataObject = System.Runtime.InteropServices.ComTypes.IDataObject;
 
 namespace KillerShot.Services;
 
-internal static class ImageDrag
+// The drags themselves run through OLE on Windows. Linux/Platform/ImageDrag.Linux.cs carries Start
+// and StartFile on Avalonia's drag, and everything else here is shared.
+internal static partial class ImageDrag
 {
     private static string ExportRoot = Path.Combine(Path.GetTempPath(), "KillerShot-Drag");
     private static string ExportFolder = Path.Combine(ExportRoot, Guid.NewGuid().ToString("N"));
@@ -98,6 +100,7 @@ internal static class ImageDrag
         DeleteSession(ExportFolder, DateTime.MaxValue);
     }
 
+#if WINDOWS
     internal static void Start(BitmapSource image)
     {
         if (Active) return;
@@ -119,6 +122,7 @@ internal static class ImageDrag
             Active = false;
         }
     }
+#endif
 
     /// <summary>A PNG copy for handing to another program, in this session's export folder, so it
     /// is cleaned up with the drag exports when it expires.</summary>
@@ -135,6 +139,7 @@ internal static class ImageDrag
         return path;
     }
 
+#if WINDOWS
     internal static ImageTransfer CreateTransfer(BitmapSource image)
     {
         Directory.CreateDirectory(ExportRoot);
@@ -175,6 +180,7 @@ internal static class ImageDrag
             if (!Completed) try { File.Delete(_path); } catch (IOException) { }
         }
     }
+#endif
 
     /// <summary>The file a drag of this capture hands over, or null for a picture. A recording
     /// drags as its video: a folder clip as the file itself, a stored clip as a decrypted copy in
@@ -225,6 +231,7 @@ internal static class ImageDrag
         }
     }
 
+#if WINDOWS
     /// <summary>Drags an existing file, with its preview under the pointer.</summary>
     internal static void StartFile(string path, BitmapSource? preview)
     {
@@ -247,6 +254,7 @@ internal static class ImageDrag
             Marshal.FinalReleaseComObject(data);
         }
     }
+#endif
 
     internal static void Attach(FrameworkElement owner, Func<Point, Func<BitmapSource?>?> picture, bool? verticalNavigation = null, bool capturePointer = false) =>
         AttachCore(owner, point => picture(point) is { } load ? () => { if (load() is { } image) Start(image); } : null, verticalNavigation, capturePointer);
@@ -283,6 +291,7 @@ internal static class ImageDrag
         };
     }
 
+#if WINDOWS
     [DllImport("ole32.dll", EntryPoint = "DoDragDrop")]
     private static extern int NativeDoDragDrop(ComDataObject data, IDropSource source, int effects, out int effect);
 
@@ -303,4 +312,5 @@ internal static class ImageDrag
             return 0;
         }
     }
+#endif
 }

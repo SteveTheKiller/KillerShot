@@ -109,7 +109,12 @@ public partial class FilesView
         if (!CanRename || ResultsList.SelectedItem is not FileEntry entry) return false;
         ResultsList.ScrollIntoView(entry);
         ResultsList.UpdateLayout();
-        if (ResultsList.ItemContainerGenerator.ContainerFromItem(entry) is not ListBoxItem row) return false;
+#if WINDOWS
+        var container = ResultsList.ItemContainerGenerator.ContainerFromItem(entry);
+#else
+        var container = ResultsList.ContainerFromItem(entry);
+#endif
+        if (container is not ListBoxItem row) return false;
         var label = Descendants<TextBlock>(row).FirstOrDefault(text =>
             BindingOperations.GetBinding(text, TextBlock.TextProperty)?.Path.Path == "NameLabel");
         if (label == null) return false;
