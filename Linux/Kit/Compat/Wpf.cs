@@ -258,6 +258,26 @@ public sealed class ListCollectionView(IEnumerable source) : IEnumerable
     public List<string> LiveSortingProperties { get; } = [];
     public int Count => View.Count;
     public Sorts SortDescriptions => new(View);
+    public IDisposable DeferRefresh() => View.DeferRefresh();
+    public System.Globalization.CultureInfo Culture { get => View.Culture; set => View.Culture = value; }
+    /// <summary>One comparer for the whole row, as WPF's CustomSort; setting it replaces the sort descriptions.</summary>
+    public IComparer? CustomSort
+    {
+        get => _customSort;
+        set
+        {
+            _customSort = value;
+            View.SortDescriptions.Clear();
+            if (value != null) View.SortDescriptions.Add(DataGridSortDescription.FromComparer(Comparer<object>.Create(value.Compare)));
+        }
+    }
+    private IComparer? _customSort;
+    public Groups GroupDescriptions => new(View);
+    public sealed class Groups(DataGridCollectionView view)
+    {
+        public void Clear() => view.GroupDescriptions.Clear();
+        public void Add(PropertyGroupDescription group) => view.GroupDescriptions.Add(new DataGridPathGroupDescription(group.PropertyName));
+    }
     public sealed class Sorts(DataGridCollectionView view) : IEnumerable<SortDescription>
     {
         public IEnumerator<SortDescription> GetEnumerator() => view.SortDescriptions.Select(s => new SortDescription(s.PropertyPath ?? "", s.Direction)).ToList().GetEnumerator();
@@ -266,6 +286,8 @@ public sealed class ListCollectionView(IEnumerable source) : IEnumerable
         public void Add(SortDescription sort) => view.SortDescriptions.Add(DataGridSortDescription.FromPath(sort.PropertyName, sort.Direction));
     }
 }
+/// <summary>Groups rows by the value of one property.</summary>
+public sealed class PropertyGroupDescription(string propertyName) { public string PropertyName { get; } = propertyName; }
 public static class CollectionViewSource
 {
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, ListCollectionView> Views = new();
@@ -330,6 +352,7 @@ public sealed class Pen(IBrush brush, double thickness)
     private readonly Avalonia.Media.Pen _pen = new(brush, thickness);
     public static implicit operator Avalonia.Media.Pen?(Pen? pen) => pen?._pen;
     public PenLineJoin LineJoin { set => _pen.LineJoin = value; }
+    public IDashStyle? DashStyle { set => _pen.DashStyle = value; }
     // Avalonia has one cap for both ends and no triangle; a tapered end draws flat.
     public PenLineCap StartLineCap { set { if (value == PenLineCap.Round) _pen.LineCap = Avalonia.Media.PenLineCap.Round; } }
     public PenLineCap EndLineCap { set { if (value == PenLineCap.Round) _pen.LineCap = Avalonia.Media.PenLineCap.Round; } }
@@ -351,6 +374,13 @@ public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposab
         dc.PushOpacityMask(new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Avalonia.Media.Colors.Black, opacity), new Rect(-20000, -20000, 60000, 60000));
     public void DrawGlyphRun(IBrush brush, GlyphRun run) => dc.DrawGlyphRun(brush, run.Run);
     public void DrawText(Avalonia.Media.FormattedText text, Point at) => dc.DrawText(text, at);
+    public void DrawImage(IImage image, Rect area) => dc.DrawImage(image, area);
+    public void DrawDrawing(Avalonia.Media.Drawing drawing) => drawing.Draw(dc);
+    /// <summary>WPF sets scaling on a drawing group; Avalonia pushes it for what is drawn next, until Pop.</summary>
+    public void PushBitmapScaling(BitmapScalingMode mode) => _pushed.Push(dc.PushRenderOptions(new Avalonia.Media.RenderOptions
+    {
+        BitmapInterpolationMode = mode == BitmapScalingMode.NearestNeighbor ? Avalonia.Media.Imaging.BitmapInterpolationMode.None : Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality,
+    }));
     public void PushClip(Geometry clip) => _pushed.Push(dc.PushGeometryClip(clip));
     public void PushTransform(Transform transform) => _pushed.Push(dc.PushTransform(transform.Value));
     /// <summary>WPF maps the mask to whatever is drawn under it; Avalonia asks for the area.</summary>

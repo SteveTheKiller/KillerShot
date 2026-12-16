@@ -220,17 +220,17 @@ public sealed partial class EditorCanvas
         DependencyObject? d = this;
         while (d != null && d is not ScrollViewer) d = VisualTreeHelper.GetParent(d);
         if (d is ScrollViewer sv && sv.ViewportWidth > 0 && sv.IsAncestorOf(this))
-            view.Intersect(sv.TransformToDescendant(this).TransformBounds(new Rect(0, 0, sv.ViewportWidth, sv.ViewportHeight)));
+            view = Rect.Intersect(view, sv.TransformToDescendant(this).TransformBounds(new Rect(0, 0, sv.ViewportWidth, sv.ViewportHeight)));
         if (view.IsEmpty) return all;
-        var image = new Rect(ToImage(view.TopLeft), ToImage(view.BottomRight));
-        image.Intersect(all);
+        // The static form, because Avalonia's instance Intersect returns its answer instead of changing the rect.
+        var image = Rect.Intersect(new Rect(ToImage(view.TopLeft), ToImage(view.BottomRight)), all);
         return image.IsEmpty ? all : image;
     }
 
     internal Rect ViewBounds(Annotation mark) => new(ToView(mark.Bounds.TopLeft), ToView(mark.Bounds.BottomRight));
 
     /// <summary>A screen point as an image point, for automation, which works in screen pixels.</summary>
-    internal Point ScreenToImage(Point screen) => ToImage(PointFromScreen(screen));
+    internal Point ScreenToImage(Point screen) => ToImage(this.PointFromScreen(screen));
 
     /// <summary>Screen pixels one image pixel covers at the current zoom and display scaling.</summary>
     internal double ScreenPixelsPerImagePixel => (this.PointToScreen(ToView(new Point(1, 0))) - this.PointToScreen(ToView(new Point(0, 0)))).X;

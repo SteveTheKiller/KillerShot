@@ -223,7 +223,15 @@ public static class ShellExtensions
         box.IsCheckedChanged += On; return () => box.IsCheckedChanged -= On;
     });
     extension(GeometryGroup group) { public int Count => group.Children.Count; }
-    extension(Geometry geometry) { public Geometry Clone() => geometry; }
+    extension(Geometry geometry)
+    {
+        public Geometry Clone() => geometry;
+        // The compat Pen converts to Avalonia's Pen but not to the IPen these take.
+        public bool StrokeContains(Pen pen, Point point) => geometry.StrokeContains((Avalonia.Media.Pen)pen!, point);
+        public Rect GetRenderBounds(Pen pen) => geometry.GetRenderBounds((Avalonia.Media.Pen)pen!);
+    }
+    extension(IBrush brush) { /// <summary>Avalonia brushes have no freezing step, so none can be frozen.</summary>
+        public bool CanFreeze => false; }
     /// <summary>WPF's composite-font tables; a family is only its name here.</summary>
     extension(FontFamily family) { public Uri? BaseUri => null; public IReadOnlyList<FontFamilyMap> FamilyMaps => []; }
     extension(RenderOptions) { public static void SetBitmapScalingMode(Visual e, BitmapScalingMode mode) => RenderOptions.SetBitmapInterpolationMode(e, mode == BitmapScalingMode.NearestNeighbor ? Avalonia.Media.Imaging.BitmapInterpolationMode.None : Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality); }
@@ -233,6 +241,8 @@ public static class ShellExtensions
     extension(SelectionMode) { /// <summary>Plain click replaces, Ctrl adds, Shift ranges: what Avalonia calls Multiple.</summary>
         public static SelectionMode Extended => SelectionMode.Multiple; }
     extension(KeyEventArgs e) { public KeyboardDevice KeyboardDevice => KeyboardDevice.With(e.KeyModifiers); }
+    // Where the global ModifierKeys alias wins over System.Windows.Input's class: the Windows key is Super here.
+    extension(KeyModifiers) { public static KeyModifiers Windows => KeyModifiers.Meta; }
     [System.Runtime.CompilerServices.UnsafeAccessor(System.Runtime.CompilerServices.UnsafeAccessorKind.Field, Name = "_owner")]
     private static extern ref ItemsControl Owner(Avalonia.Controls.Generators.ItemContainerGenerator generator);
     public static Avalonia.Controls.Control? ContainerFromIndex(this Avalonia.Controls.Generators.ItemContainerGenerator generator, int index) => Owner(generator).ContainerFromIndex(index);

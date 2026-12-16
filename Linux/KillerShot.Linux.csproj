@@ -27,6 +27,8 @@
     <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs;..\Controls\VirtualizingWrapPanel.cs;..\Controls\ThemeTransition.cs;..\Shell\CollectionBrowser.Windows.cs" />
     <WindowsOnly Include="..\Controls\HighContrastResources.cs;..\Controls\WorkAreaFit.cs;..\Controls\CursorTooltipPlacement.cs;..\Controls\UnclippedGrid.cs" />
     <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />
+    <!-- The Windows install and update chain: self-install, signed update helpers, deferred uninstall. A Linux package does that. -->
+    <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />

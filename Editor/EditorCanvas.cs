@@ -601,7 +601,7 @@ public sealed partial class EditorCanvas :
     /// <summary>Image pixel under the mouse, for the footer readout.</summary>
     public Point? PixelUnderMouse()
     {
-        if (_doc == null || !IsMouseOver) return null;
+        if (_doc == null || !this.IsMouseOver) return null;
         var p = ToImage(Mouse.GetPosition(this));
         if (p.X < 0 || p.Y < 0 || p.X >= _doc.PixelWidth || p.Y >= _doc.PixelHeight) return null;
         return new Point(Math.Floor(p.X), Math.Floor(p.Y));

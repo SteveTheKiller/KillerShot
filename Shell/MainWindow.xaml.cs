@@ -77,7 +77,10 @@ namespace KillerShot.Shell
             VersionLabel.Text = "v" + Services.AppInfo.Version;
             // In code, not XAML: the markup compiler drops kfc:FooterLink.Click on a static class.
             KillerFamily.Controls.FooterLink.AddClickHandler(VersionLabel, VersionLabel_Click);
+#if WINDOWS
+            // Installing a portable copy is Windows only; a Linux package installs KillerShot.
             KillerFamily.Controls.FooterLink.AddClickHandler(PortableBadge, Install_Click);
+#endif
         }
     }
 }

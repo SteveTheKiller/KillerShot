@@ -441,10 +441,16 @@ public sealed record ImageAnnotation(BitmapSource Image, Rect Box) : Annotation(
     public override void Render(DrawingContext dc)
     {
         // Smooth scaling in exports as on screen; the capture's own pixels stay nearest neighbour.
+#if WINDOWS
         var group = new DrawingGroup();
         RenderOptions.SetBitmapScalingMode(group, BitmapScalingMode.HighQuality);
         using (var inner = group.Open()) inner.DrawImage(Image, Box);
         dc.DrawDrawing(group);
+#else
+        dc.PushBitmapScaling(BitmapScalingMode.HighQuality);
+        dc.DrawImage(Image, Box);
+        dc.Pop();
+#endif
     }
 
     public override Rect Bounds => Box;

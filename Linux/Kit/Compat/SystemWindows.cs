@@ -168,7 +168,7 @@ namespace System.Windows.Input
     public sealed record TraversalRequest(FocusNavigationDirection Direction);
     public static class ModifierKeys
     {
-        public const KeyModifiers None = KeyModifiers.None, Control = KeyModifiers.Control, Alt = KeyModifiers.Alt, Shift = KeyModifiers.Shift;
+        public const KeyModifiers None = KeyModifiers.None, Control = KeyModifiers.Control, Alt = KeyModifiers.Alt, Shift = KeyModifiers.Shift, Windows = KeyModifiers.Meta;
     }
     public static class Key { public const Avalonia.Input.Key Delete = Avalonia.Input.Key.Delete, F2 = Avalonia.Input.Key.F2, Escape = Avalonia.Input.Key.Escape; }
 }
@@ -181,6 +181,8 @@ namespace System.Windows.Media
         public static implicit operator Avalonia.Media.Typeface(Typeface t) => t._value;
         public bool TryGetGlyphTypeface(out GlyphTypeface face) { bool found = FontManager.Current.TryGetGlyphTypeface(_value, out var got) && got.FamilyName == _value.FontFamily.Name; face = got!; return found; }
         private readonly Avalonia.Media.Typeface _value = new(family, style, weight, stretch);
+        public FontFamily FontFamily => _value.FontFamily;
+        public FontWeight Weight => _value.Weight;
     }
     public class FormattedText(string text, Globalization.CultureInfo culture, Avalonia.Media.FlowDirection flow, Typeface face, double size, IBrush brush, double pixelsPerDip)
         : Avalonia.Media.FormattedText(text, culture, flow, face, size, brush)
