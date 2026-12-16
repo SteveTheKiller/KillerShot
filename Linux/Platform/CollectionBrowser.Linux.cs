@@ -16,6 +16,10 @@ namespace KillerShot.Shell;
 // same rows, hover, grain, selection and drop fill are built here in code.
 internal sealed partial class CollectionBrowser
 {
+    /// <summary>Avalonia finds a control's template by its own type, so without this the list has no
+    /// template, makes no rows and the sidebar stays empty. It is a ListBox in every way that shows.</summary>
+    protected override Type StyleKeyOverride => typeof(Avalonia.Controls.ListBox);
+
     private void ApplyLook()
     {
         // The gutters: pile photos reach a few pixels past their card and stay whole, as on Windows.

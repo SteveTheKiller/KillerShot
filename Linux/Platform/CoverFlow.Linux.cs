@@ -41,6 +41,10 @@ internal sealed partial class CoverFlow
         _aim = _viewCenterY;
         _scene = new Scene(this) { IsHitTestVisible = false };
         VisualChildren.Add(_scene);
+        // The flow hears ThumbnailReady only once it is loaded, and Avalonia loads it later than WPF does,
+        // so a picture that finished first would keep its gray card. Once the shared Loaded handler has
+        // subscribed, the cards are built again from what the cache already holds.
+        Loaded += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(RefreshCards, Avalonia.Threading.DispatcherPriority.Background);
     }
 
     private void Redraw() => _scene?.InvalidateVisual();
