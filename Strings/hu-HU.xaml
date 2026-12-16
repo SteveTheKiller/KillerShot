@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} napig</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">A rögzítései egy titkosított könyvtárban vannak, amelyet a Windows-fiókja nyit meg.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">A rögzítései egy jelszóval zárolt, titkosított könyvtárban vannak.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">A rögzítései egy titkosított könyvtárban vannak, amely az asztali kulcstartóval nyílik meg.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">A rögzítései nincsenek titkosítva, mert nem fut asztali kulcstartó. A titkosításukhoz állítson be jelszót.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">A könyvtár ismét kérdés nélkül, az asztali kulcstartóval nyílik meg. Ha nem fut kulcstartó, nem lesz titkosítva.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">A könyvtár kulcsa az asztali kulcstartóban van, amelyet nem sikerült megnyitni. Indítsa el a kulcstartót, például a GNOME Keyringet vagy a KWalletet, majd nyissa meg újra a KillerShotot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">A könyvtár zárolva van. A jelszó módosításához oldja fel a könyvtár képernyőjén.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Jelszó beállítása...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Jelszó módosítása...</sys:String>

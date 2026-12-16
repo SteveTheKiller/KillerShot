@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} Tage lang</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Ihre Aufnahmen liegen in einer verschlüsselten Bibliothek, die sich mit Ihrem Windows-Konto öffnet.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Ihre Aufnahmen liegen in einer verschlüsselten, kennwortgeschützten Bibliothek.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Ihre Aufnahmen liegen in einer verschlüsselten Bibliothek, die sich mit Ihrem Desktop-Schlüsselbund öffnet.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Ihre Aufnahmen sind nicht verschlüsselt, weil kein Desktop-Schlüsselbund läuft. Legen Sie ein Kennwort fest, um sie zu verschlüsseln.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Die Bibliothek öffnet sich wieder ohne Nachfrage mit Ihrem Desktop-Schlüsselbund. Läuft kein Schlüsselbund, ist sie nicht verschlüsselt.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Der Schlüssel dieser Bibliothek liegt in Ihrem Desktop-Schlüsselbund, der sich nicht öffnen ließ. Starten Sie Ihren Schlüsselbund, etwa GNOME Keyring oder KWallet, und öffnen Sie KillerShot erneut.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Die Bibliothek ist gesperrt. Entsperren Sie sie in der Bibliotheksansicht, um das Kennwort zu ändern.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Kennwort festlegen...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Kennwort ändern...</sys:String>

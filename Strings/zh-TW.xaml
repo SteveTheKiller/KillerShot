@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} 天</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">擷取儲存在加密的擷取庫中，以您的 Windows 帳戶開啟。</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">擷取儲存在以密碼鎖定的加密擷取庫中。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">擷取儲存在加密擷取庫中，使用桌面金鑰圈開啟。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">擷取未加密，因為沒有正在執行的桌面金鑰圈。設定密碼即可加密。</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">擷取庫將再次透過桌面金鑰圈直接開啟，不再詢問。如果沒有正在執行的金鑰圈，擷取庫將不會加密。</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">此擷取庫的金鑰儲存在桌面金鑰圈中，但無法開啟金鑰圈。請啟動金鑰圈（例如 GNOME Keyring 或 KWallet），然後重新開啟 KillerShot。</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">擷取庫已鎖定。請在擷取庫畫面解除鎖定後再變更密碼。</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">設定密碼...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">變更密碼...</sys:String>

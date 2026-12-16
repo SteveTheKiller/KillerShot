@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Przez {0} dni</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Twoje zrzuty są przechowywane w zaszyfrowanej bibliotece, którą otwiera Twoje konto Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Twoje zrzuty są przechowywane w zaszyfrowanej bibliotece chronionej hasłem.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Twoje zrzuty są przechowywane w zaszyfrowanej bibliotece otwieranej przez pęk kluczy pulpitu.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Twoje zrzuty nie są zaszyfrowane, ponieważ nie działa żaden pęk kluczy pulpitu. Ustaw hasło, aby je zaszyfrować.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Biblioteka znów będzie się otwierać przez pęk kluczy pulpitu, bez pytania. Jeśli nie działa żaden pęk kluczy, nie będzie zaszyfrowana.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Klucz tej biblioteki jest przechowywany w pęku kluczy pulpitu, którego nie udało się otworzyć. Uruchom pęk kluczy, na przykład GNOME Keyring lub KWallet, i otwórz KillerShot ponownie.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Biblioteka jest zablokowana. Odblokuj ją na ekranie biblioteki, aby zmienić hasło.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Ustaw hasło...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Zmień hasło...</sys:String>

@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Pendant {0} jours</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Vos captures sont conservées dans une bibliothèque chiffrée qui s'ouvre avec votre compte Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Vos captures sont conservées dans une bibliothèque chiffrée protégée par un mot de passe.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Vos captures sont conservées dans une bibliothèque chiffrée qui s'ouvre avec le trousseau de votre bureau.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Vos captures ne sont pas chiffrées, car aucun trousseau de bureau n'est en cours d'exécution. Définissez un mot de passe pour les chiffrer.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">La bibliothèque s'ouvrira de nouveau avec le trousseau de votre bureau, sans rien demander. Sans trousseau en cours d'exécution, elle ne sera pas chiffrée.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">La clé de cette bibliothèque est conservée dans le trousseau de votre bureau, qui n'a pas pu être ouvert. Lancez votre trousseau, par exemple GNOME Keyring ou KWallet, puis rouvrez KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">La bibliothèque est verrouillée. Déverrouillez-la depuis l'écran de la bibliothèque pour changer le mot de passe.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Définir un mot de passe...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Changer le mot de passe...</sys:String>

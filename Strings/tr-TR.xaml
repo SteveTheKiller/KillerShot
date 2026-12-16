@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} gün boyunca</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Yakalamalarınız, Windows hesabınızla açılan şifreli bir kitaplıkta saklanır.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Yakalamalarınız, parolayla kilitli şifreli bir kitaplıkta saklanır.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Yakalamalarınız, masaüstü anahtarlığınızla açılan şifreli bir kitaplıkta saklanır.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Çalışan bir masaüstü anahtarlığı olmadığı için yakalamalarınız şifreli değil. Şifrelemek için bir parola belirleyin.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Kitaplık yeniden sormadan masaüstü anahtarlığınızla açılır. Çalışan bir anahtarlık yoksa şifrelenmez.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Bu kitaplığın anahtarı masaüstü anahtarlığınızda saklanıyor ve anahtarlık açılamadı. GNOME Keyring veya KWallet gibi anahtarlığınızı başlatıp KillerShot'ı yeniden açın.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Kitaplık kilitli. Parolayı değiştirmek için kitaplık ekranında kilidini açın.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Parola belirle...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Parolayı değiştir...</sys:String>

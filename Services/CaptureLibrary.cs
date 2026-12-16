@@ -57,7 +57,7 @@ internal static partial class CaptureLibrary
     private static bool _keyedByPassword;
 
     public static string DefaultFolder => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot");
 
     public static string FilePath
     {
@@ -355,7 +355,7 @@ internal static partial class CaptureLibrary
                 throw new FileNotFoundException(Loc("Str_Album_Missing"), FilePath);
             if (File.Exists(KeyPath) || File.Exists(KeyPath + ".next") || File.Exists(FilePath + ".rekey"))
                 throw new IOException(Loc("Str_Album_Missing"));
-            string key = File.Exists(creatingKey) ? ReadSealedKey(creatingKey) : NewRawKey();
+            string key = File.Exists(creatingKey) ? ReadSealedKey(creatingKey) : NewAccountKey();
             if (!File.Exists(creatingKey)) WriteSealedKey(key, creatingKey);
             OpenWith(key, byPassword: false, create: true);
             File.Move(creatingKey, KeyPath, true);
@@ -555,6 +555,22 @@ internal static partial class CaptureLibrary
     /// <summary>A random 256-bit key in SQLCipher's raw-key form, which skips the passphrase
     /// key derivation because the key is already full strength.</summary>
     private static string NewRawKey() => "x'" + Convert.ToHexString(RandomNumberGenerator.GetBytes(32)) + "'";
+
+#if NET48 || WINDOWS
+    /// <summary>The key a new or password-free library gets. On Linux it is empty, an unencrypted
+    /// library, when no desktop keyring is running (Linux/Platform/CaptureLibrary.Linux.cs).</summary>
+    private static string NewAccountKey() => NewRawKey();
+#endif
+
+    /// <summary>False only for an open Linux library that no keyring or password protects.</summary>
+    public static bool IsEncrypted
+    {
+        get
+        {
+            lock (_gate)
+                return _db == null || new SqliteConnectionStringBuilder(_db.ConnectionString).Password.Length > 0;
+        }
+    }
 
     private static void WriteSealedKey(string key, string? path = null)
     {

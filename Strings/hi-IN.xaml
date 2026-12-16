@@ -548,6 +548,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} दिन के लिए</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">आपके कैप्चर एक एन्क्रिप्टेड लाइब्रेरी में रखे जाते हैं जो आपके Windows खाते से खुलती है।</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">आपके कैप्चर एक एन्क्रिप्टेड लाइब्रेरी में रखे जाते हैं जो पासवर्ड से लॉक है।</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">आपके कैप्चर एक एन्क्रिप्टेड लाइब्रेरी में रखे जाते हैं जो आपके डेस्कटॉप कीरिंग से खुलती है।</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">आपके कैप्चर एन्क्रिप्टेड नहीं हैं, क्योंकि कोई डेस्कटॉप कीरिंग नहीं चल रहा है। उन्हें एन्क्रिप्ट करने के लिए पासवर्ड सेट करें।</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">लाइब्रेरी फिर से बिना पूछे आपके डेस्कटॉप कीरिंग से खुलेगी। कोई कीरिंग न चलने पर वह एन्क्रिप्टेड नहीं होगी।</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">इस लाइब्रेरी की कुंजी आपके डेस्कटॉप कीरिंग में रखी है, जिसे खोला नहीं जा सका। अपना कीरिंग, जैसे GNOME Keyring या KWallet, शुरू करें और KillerShot फिर से खोलें।</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">लाइब्रेरी लॉक है। पासवर्ड बदलने के लिए उसे लाइब्रेरी स्क्रीन पर अनलॉक करें।</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">पासवर्ड सेट करें...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">पासवर्ड बदलें...</sys:String>

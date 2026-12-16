@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Por {0} dias</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Suas capturas ficam em uma biblioteca criptografada que abre com sua conta do Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Suas capturas ficam em uma biblioteca criptografada protegida por senha.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Suas capturas ficam em uma biblioteca criptografada que abre com o chaveiro da área de trabalho.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Suas capturas não estão criptografadas porque nenhum chaveiro da área de trabalho está em execução. Defina uma senha para criptografá-las.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">A biblioteca voltará a abrir com o chaveiro da área de trabalho, sem perguntar. Sem um chaveiro em execução, ela não será criptografada.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">A chave desta biblioteca fica no chaveiro da área de trabalho, que não pôde ser aberto. Inicie seu chaveiro, como o GNOME Keyring ou o KWallet, e abra o KillerShot novamente.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">A biblioteca está bloqueada. Desbloqueie-a na tela da biblioteca para alterar a senha.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Definir uma senha...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Alterar a senha...</sys:String>

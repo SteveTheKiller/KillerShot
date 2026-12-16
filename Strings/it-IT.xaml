@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Per {0} giorni</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Le tue catture sono conservate in una libreria crittografata che si apre con il tuo account Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Le tue catture sono conservate in una libreria crittografata protetta da password.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Le tue catture sono conservate in una libreria crittografata che si apre con il portachiavi del desktop.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Le tue catture non sono crittografate, perché non è attivo alcun portachiavi del desktop. Imposta una password per crittografarle.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">La libreria si aprirà di nuovo con il portachiavi del desktop, senza chiedere nulla. Se nessun portachiavi è attivo, non sarà crittografata.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">La chiave di questa libreria è conservata nel portachiavi del desktop, che non è stato possibile aprire. Avvia il portachiavi, ad esempio GNOME Keyring o KWallet, e apri di nuovo KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">La libreria è bloccata. Sbloccala dalla schermata della libreria per cambiare la password.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Imposta una password...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Cambia la password...</sys:String>

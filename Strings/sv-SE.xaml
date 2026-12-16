@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">I {0} dagar</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Dina skärmbilder sparas i ett krypterat bibliotek som öppnas med ditt Windows-konto.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Dina skärmbilder sparas i ett krypterat bibliotek som är låst med ett lösenord.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Dina skärmbilder sparas i ett krypterat bibliotek som öppnas med skrivbordets nyckelring.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Dina skärmbilder är inte krypterade, eftersom ingen nyckelring för skrivbordet körs. Ange ett lösenord för att kryptera dem.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Biblioteket öppnas med skrivbordets nyckelring igen, utan att fråga. Om ingen nyckelring körs blir det inte krypterat.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Nyckeln till det här biblioteket finns i skrivbordets nyckelring, som inte kunde öppnas. Starta nyckelringen, till exempel GNOME Keyring eller KWallet, och öppna KillerShot igen.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Biblioteket är låst. Lås upp det på bibliotekets skärm för att ändra lösenordet.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Ange ett lösenord...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Ändra lösenordet...</sys:String>

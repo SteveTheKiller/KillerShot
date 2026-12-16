@@ -539,6 +539,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} dni</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Tvoji posnetki so shranjeni v šifrirani knjižnici, ki se odpre s tvojim računom Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Tvoji posnetki so shranjeni v šifrirani knjižnici, zaklenjeni z geslom.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Tvoji posnetki so shranjeni v šifrirani knjižnici, ki se odpre s pomočjo obeska za ključe namizja.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Tvoji posnetki niso šifrirani, ker ne teče noben obesek za ključe namizja. Nastavi geslo, da jih šifriraš.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Knjižnica se bo spet odprla z obeskom za ključe namizja, brez vprašanja. Če ne teče noben obesek za ključe, ne bo šifrirana.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Ključ te knjižnice je shranjen v obesku za ključe namizja, ki ga ni bilo mogoče odpreti. Zaženi obesek za ključe, na primer GNOME Keyring ali KWallet, in znova odpri KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Knjižnica je zaklenjena. Za spremembo gesla jo odkleni v pogledu knjižnice.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Nastavi geslo...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Spremeni geslo...</sys:String>

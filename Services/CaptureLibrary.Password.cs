@@ -52,7 +52,7 @@ internal static partial class CaptureLibrary
             string oldKey = _db.ConnectionString;   // reopen fallback, key included
             string oldPassword = new SqliteConnectionStringBuilder(oldKey).Password;
             bool oldByPassword = _keyedByPassword;
-            string newKey = newPassword ?? NewRawKey();
+            string newKey = newPassword ?? NewAccountKey();
             string path = FilePath;
             string tmp = path + ".rekey";
             if (File.Exists(tmp)) File.Delete(tmp);

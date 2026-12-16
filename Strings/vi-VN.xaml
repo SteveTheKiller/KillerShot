@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Trong {0} ngày</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Ảnh chụp của bạn nằm trong một thư viện được mã hóa, mở bằng tài khoản Windows của bạn.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Ảnh chụp của bạn nằm trong một thư viện được mã hóa và khóa bằng mật khẩu.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Ảnh chụp của bạn nằm trong một thư viện được mã hóa, mở bằng chùm khóa của màn hình nền.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Ảnh chụp của bạn chưa được mã hóa vì không có chùm khóa màn hình nền nào đang chạy. Hãy đặt mật khẩu để mã hóa chúng.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Thư viện sẽ lại mở bằng chùm khóa của màn hình nền mà không hỏi. Nếu không có chùm khóa nào đang chạy, thư viện sẽ không được mã hóa.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Khóa của thư viện này được giữ trong chùm khóa màn hình nền, nhưng không mở được chùm khóa đó. Hãy khởi động chùm khóa, chẳng hạn GNOME Keyring hoặc KWallet, rồi mở lại KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Thư viện đang bị khóa. Hãy mở khóa trên màn hình thư viện để đổi mật khẩu.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Đặt mật khẩu...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Đổi mật khẩu...</sys:String>

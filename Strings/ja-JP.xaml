@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} 日間</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">キャプチャは暗号化されたライブラリに保存され、Windows アカウントで開きます。</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">キャプチャはパスワードでロックされた暗号化ライブラリに保存されています。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">キャプチャは、デスクトップのキーリングで開く暗号化ライブラリに保存されています。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">デスクトップのキーリングが動作していないため、キャプチャは暗号化されていません。暗号化するにはパスワードを設定してください。</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">ライブラリは再び確認なしでデスクトップのキーリングで開くようになります。キーリングが動作していない場合は暗号化されません。</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">このライブラリのキーはデスクトップのキーリングに保存されていますが、キーリングを開けませんでした。GNOME Keyring や KWallet などのキーリングを起動してから、KillerShot をもう一度開いてください。</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">ライブラリはロックされています。パスワードを変更するには、ライブラリ画面でロックを解除してください。</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">パスワードを設定...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">パスワードを変更...</sys:String>

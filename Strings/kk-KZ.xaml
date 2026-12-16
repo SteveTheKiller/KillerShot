@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} күн</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Түсірілімдеріңіз Windows тіркелгіңізбен ашылатын шифрланған кітапханада сақталады.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Түсірілімдеріңіз құпиясөзбен құлыпталған шифрланған кітапханада сақталады.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Түсірілімдеріңіз жұмыс үстелінің кілттер қоймасымен ашылатын шифрланған кітапханада сақталады.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Түсірілімдеріңіз шифрланбаған, себебі жұмыс үстелінің кілттер қоймасы іске қосылмаған. Оларды шифрлау үшін құпиясөз орнатыңыз.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Кітапхана қайтадан сұрамай, жұмыс үстелінің кілттер қоймасымен ашылады. Кілттер қоймасы іске қосылмаса, ол шифрланбайды.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Бұл кітапхананың кілті жұмыс үстелінің кілттер қоймасында сақталған, бірақ оны ашу мүмкін болмады. GNOME Keyring немесе KWallet сияқты кілттер қоймасын іске қосып, KillerShot бағдарламасын қайта ашыңыз.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Кітапхана құлыпталған. Құпиясөзді өзгерту үшін оны кітапхана экранында ашыңыз.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Құпиясөз орнату...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Құпиясөзді өзгерту...</sys:String>

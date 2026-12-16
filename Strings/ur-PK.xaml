@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} دن کے لیے</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">آپ کے کیپچرز ایک خفیہ کردہ لائبریری میں رکھے جاتے ہیں جو آپ کے Windows اکاؤنٹ سے کھلتی ہے۔</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">آپ کے کیپچرز ایک خفیہ کردہ لائبریری میں رکھے جاتے ہیں جو پاس ورڈ سے مقفل ہے۔</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">آپ کے کیپچرز ایک خفیہ کردہ لائبریری میں رکھے جاتے ہیں جو آپ کے ڈیسک ٹاپ کی رنگ سے کھلتی ہے۔</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">آپ کے کیپچرز خفیہ کردہ نہیں ہیں، کیونکہ کوئی ڈیسک ٹاپ کی رنگ نہیں چل رہا۔ انہیں خفیہ کرنے کے لیے پاس ورڈ سیٹ کریں۔</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">لائبریری پھر سے بغیر پوچھے آپ کے ڈیسک ٹاپ کی رنگ سے کھلے گی۔ اگر کوئی کی رنگ نہیں چل رہا تو یہ خفیہ کردہ نہیں ہوگی۔</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">اس لائبریری کی کلید آپ کے ڈیسک ٹاپ کی رنگ میں رکھی ہے، جسے کھولا نہیں جا سکا۔ اپنا کی رنگ، جیسے GNOME Keyring یا KWallet، شروع کریں اور KillerShot دوبارہ کھولیں۔</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">لائبریری مقفل ہے۔ پاس ورڈ بدلنے کے لیے اسے لائبریری کی اسکرین پر غیر مقفل کریں۔</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">پاس ورڈ سیٹ کریں...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">پاس ورڈ بدلیں...</sys:String>

@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} dní</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Vaše snímky jsou v šifrované knihovně, která se otevírá vaším účtem Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Vaše snímky jsou v šifrované knihovně zamčené heslem.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Vaše snímky jsou v šifrované knihovně, která se otevírá pomocí klíčenky vašeho prostředí.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Vaše snímky nejsou šifrované, protože neběží žádná klíčenka prostředí. Nastavte heslo, aby se zašifrovaly.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Knihovna se znovu otevře pomocí klíčenky vašeho prostředí, bez ptaní. Pokud žádná klíčenka neběží, nebude šifrovaná.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Klíč této knihovny je uložen v klíčence vašeho prostředí, kterou se nepodařilo otevřít. Spusťte klíčenku, například GNOME Keyring nebo KWallet, a otevřete KillerShot znovu.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Knihovna je zamčená. Odemkněte ji na obrazovce knihovny, abyste mohli změnit heslo.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Nastavit heslo...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Změnit heslo...</sys:String>

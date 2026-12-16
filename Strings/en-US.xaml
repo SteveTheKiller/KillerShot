@@ -548,6 +548,10 @@
     <sys:String x:Key="Str_CS_KeepDays">For {0} days</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Your captures are kept in an encrypted library that opens with your Windows account.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Your captures are kept in an encrypted library locked with a password.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Your captures are kept in an encrypted library that opens with your desktop keyring.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Your captures are not encrypted, because no desktop keyring is running. Set a password to encrypt them.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">The library will open with your desktop keyring again, without asking. With no keyring running, it will not be encrypted.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">This library's key is kept in your desktop keyring, which did not respond. Start your keyring, such as GNOME Keyring or KWallet, and open KillerShot again.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">The library is locked. Unlock it on the library screen to change the password.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Set a password...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Change the password...</sys:String>

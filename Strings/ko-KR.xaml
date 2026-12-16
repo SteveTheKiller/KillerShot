@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0}일 동안</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">캡처는 Windows 계정으로 열리는 암호화된 라이브러리에 보관됩니다.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">캡처는 암호로 잠긴 암호화된 라이브러리에 보관됩니다.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">캡처는 데스크톱 키링으로 열리는 암호화된 라이브러리에 보관됩니다.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">실행 중인 데스크톱 키링이 없어 캡처가 암호화되지 않았습니다. 암호화하려면 암호를 설정하세요.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">라이브러리가 다시 묻지 않고 데스크톱 키링으로 열립니다. 실행 중인 키링이 없으면 암호화되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">이 라이브러리의 키는 데스크톱 키링에 보관되어 있는데, 키링을 열 수 없었습니다. GNOME Keyring이나 KWallet 같은 키링을 실행한 다음 KillerShot을 다시 여세요.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">라이브러리가 잠겨 있습니다. 암호를 바꾸려면 라이브러리 화면에서 잠금을 해제하세요.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">암호 설정...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">암호 변경...</sys:String>

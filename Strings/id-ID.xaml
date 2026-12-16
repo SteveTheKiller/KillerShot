@@ -548,6 +548,10 @@
     <sys:String x:Key="Str_CS_KeepDays">Selama {0} hari</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Tangkapan Anda disimpan di pustaka terenkripsi yang terbuka dengan akun Windows Anda.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Tangkapan Anda disimpan di pustaka terenkripsi yang dikunci dengan kata sandi.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Tangkapan Anda disimpan di pustaka terenkripsi yang terbuka dengan keyring desktop Anda.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Tangkapan Anda tidak terenkripsi karena tidak ada keyring desktop yang berjalan. Atur kata sandi untuk mengenkripsinya.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Pustaka akan kembali terbuka dengan keyring desktop Anda, tanpa bertanya. Jika tidak ada keyring yang berjalan, pustaka tidak akan terenkripsi.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Kunci pustaka ini disimpan di keyring desktop Anda, yang tidak dapat dibuka. Jalankan keyring Anda, seperti GNOME Keyring atau KWallet, lalu buka KillerShot lagi.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Pustaka terkunci. Buka kuncinya di layar pustaka untuk mengubah kata sandi.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Setel kata sandi...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Ubah kata sandi...</sys:String>

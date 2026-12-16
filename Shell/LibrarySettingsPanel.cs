@@ -329,7 +329,9 @@ namespace KillerShot.Shell
             LibraryStatusText.Text = error
                 ?? (!open && CaptureLibrary.NeedsPassword ? Loc("Str_CS_LibraryLocked")
                 : !open ? Loc("Str_Lib_NotOpen")
-                : pw ? Loc("Str_CS_LibraryPassword") : Loc("Str_CS_LibraryAccount"));
+                : pw ? Loc("Str_CS_LibraryPassword")
+                : OperatingSystem.IsWindows() ? Loc("Str_CS_LibraryAccount")
+                : CaptureLibrary.IsEncrypted ? Loc("Str_CS_LibraryKeyring") : Loc("Str_CS_LibraryPlain"));
             LibraryPasswordBtn.Tag = Loc(pw ? "Str_CS_ChangePassword" : "Str_CS_SetPassword");
             LibraryPasswordBtn.IsEnabled = open;
             LibraryRemovePasswordBtn.Visibility = pw ? Visibility.Visible : Visibility.Collapsed;
@@ -381,7 +383,7 @@ namespace KillerShot.Shell
         private void LibraryRemovePassword_Click(object sender, RoutedEventArgs e)
         {
             if (!ConfirmCurrentLibraryPassword()) return;
-            var dlg = new ConfirmDialog(Loc("Str_CS_RemovePasswordTitle"), Loc("Str_CS_RemovePasswordDetail"),
+            var dlg = new ConfirmDialog(Loc("Str_CS_RemovePasswordTitle"), Loc(OperatingSystem.IsWindows() ? "Str_CS_RemovePasswordDetail" : "Str_CS_RemovePasswordDetailLinux"),
                 Loc("Str_CS_RemovePassword"), Loc("Str_Btn_Cancel")) { Owner = AlbumOwner };
             ShowAlbumDialog(dlg);
             if (dlg.Confirmed) ApplyLibraryPassword(null);

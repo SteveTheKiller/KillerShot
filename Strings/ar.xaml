@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">لمدة {0} يومًا</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">تُحفظ لقطاتك في مكتبة مشفّرة تُفتح بحساب Windows الخاص بك.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">تُحفظ لقطاتك في مكتبة مشفّرة مقفلة بكلمة مرور.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">تُحفظ لقطاتك في مكتبة مشفّرة تُفتح بسلسلة مفاتيح سطح المكتب.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">لقطاتك غير مشفّرة لأنه لا توجد سلسلة مفاتيح لسطح المكتب قيد التشغيل. عيّن كلمة مرور لتشفيرها.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">ستُفتح المكتبة بسلسلة مفاتيح سطح المكتب مرة أخرى دون أن تسأل. إذا لم تكن هناك سلسلة مفاتيح قيد التشغيل، فلن تكون مشفّرة.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">مفتاح هذه المكتبة محفوظ في سلسلة مفاتيح سطح المكتب، وتعذّر فتحها. شغّل سلسلة المفاتيح، مثل GNOME Keyring أو KWallet، ثم افتح KillerShot مرة أخرى.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">المكتبة مقفلة. افتحها من شاشة المكتبة لتغيير كلمة المرور.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">تعيين كلمة مرور...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">تغيير كلمة المرور...</sys:String>

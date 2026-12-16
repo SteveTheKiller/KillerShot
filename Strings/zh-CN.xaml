@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} 天</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">截图保存在加密的截图库中，使用您的 Windows 帐户打开。</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">截图保存在使用密码锁定的加密截图库中。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">截图保存在加密截图库中，使用桌面密钥环打开。</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">截图未加密，因为没有正在运行的桌面密钥环。设置密码即可加密。</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">截图库将再次通过桌面密钥环直接打开，不再询问。如果没有正在运行的密钥环，截图库将不加密。</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">此截图库的密钥保存在桌面密钥环中，但无法打开密钥环。请启动密钥环（例如 GNOME Keyring 或 KWallet），然后重新打开 KillerShot。</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">截图库已锁定。请在截图库界面解锁后再更改密码。</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">设置密码...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">更改密码...</sys:String>

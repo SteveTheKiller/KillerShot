@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">به مدت {0} روز</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">عکس‌های شما در یک کتابخانه رمزگذاری‌شده نگهداری می‌شوند که با حساب Windows شما باز می‌شود.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">عکس‌های شما در یک کتابخانه رمزگذاری‌شده نگهداری می‌شوند که با گذرواژه قفل شده است.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">عکس‌های شما در یک کتابخانه رمزگذاری‌شده نگهداری می‌شوند که با جاکلیدی دسکتاپ شما باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">عکس‌های شما رمزگذاری نشده‌اند، چون هیچ جاکلیدی دسکتاپی در حال اجرا نیست. برای رمزگذاری آن‌ها یک گذرواژه تعیین کنید.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">کتابخانه دوباره بدون پرسش با جاکلیدی دسکتاپ شما باز می‌شود. اگر هیچ جاکلیدی در حال اجرا نباشد، رمزگذاری نخواهد شد.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">کلید این کتابخانه در جاکلیدی دسکتاپ شما نگهداری می‌شود که باز نشد. جاکلیدی خود، مانند GNOME Keyring یا KWallet، را اجرا کنید و KillerShot را دوباره باز کنید.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">کتابخانه قفل است. برای تغییر گذرواژه، قفل آن را در صفحه کتابخانه باز کنید.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">تعیین گذرواژه...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">تغییر گذرواژه...</sys:String>

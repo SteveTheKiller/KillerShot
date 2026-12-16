@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} দিন</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">আপনার ক্যাপচার একটি এনক্রিপ্ট করা লাইব্রেরিতে থাকে, যা আপনার Windows অ্যাকাউন্ট দিয়ে খোলে।</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">আপনার ক্যাপচার পাসওয়ার্ড দিয়ে লক করা একটি এনক্রিপ্ট করা লাইব্রেরিতে থাকে।</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">আপনার ক্যাপচার একটি এনক্রিপ্ট করা লাইব্রেরিতে থাকে, যা আপনার ডেস্কটপ কীরিং দিয়ে খোলে।</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">আপনার ক্যাপচার এনক্রিপ্ট করা নেই, কারণ কোনো ডেস্কটপ কীরিং চালু নেই। এগুলো এনক্রিপ্ট করতে একটি পাসওয়ার্ড সেট করুন।</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">লাইব্রেরি আবার জিজ্ঞাসা ছাড়াই আপনার ডেস্কটপ কীরিং দিয়ে খুলবে। কোনো কীরিং চালু না থাকলে এটি এনক্রিপ্ট করা থাকবে না।</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">এই লাইব্রেরির কী আপনার ডেস্কটপ কীরিংয়ে রাখা আছে, যা খোলা যায়নি। GNOME Keyring বা KWallet-এর মতো আপনার কীরিং চালু করুন এবং আবার KillerShot খুলুন।</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">লাইব্রেরি লক করা আছে। পাসওয়ার্ড বদলাতে লাইব্রেরি স্ক্রিনে এটি আনলক করুন।</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">পাসওয়ার্ড সেট করুন...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">পাসওয়ার্ড বদলান...</sys:String>

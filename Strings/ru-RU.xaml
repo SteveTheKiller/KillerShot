@@ -544,6 +544,10 @@
     <sys:String x:Key="Str_CS_KeepDays">{0} дн.</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">Ваши снимки хранятся в зашифрованной библиотеке, которая открывается вашей учётной записью Windows.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">Ваши снимки хранятся в зашифрованной библиотеке под паролем.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">Ваши снимки хранятся в зашифрованной библиотеке, которая открывается через связку ключей рабочего стола.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">Ваши снимки не зашифрованы, потому что связка ключей рабочего стола не запущена. Задайте пароль, чтобы зашифровать их.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">Библиотека снова будет открываться через связку ключей рабочего стола, без вопросов. Если связка ключей не запущена, библиотека не будет зашифрована.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">Ключ этой библиотеки хранится в связке ключей рабочего стола, которую не удалось открыть. Запустите связку ключей, например GNOME Keyring или KWallet, и снова откройте KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">Библиотека заблокирована. Разблокируйте её на экране библиотеки, чтобы сменить пароль.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">Задать пароль...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">Сменить пароль...</sys:String>

@@ -545,6 +545,10 @@
     <sys:String x:Key="Str_CS_KeepDays">למשך {0} ימים</sys:String>
     <sys:String x:Key="Str_CS_LibraryAccount">הצילומים שלך נשמרים בספרייה מוצפנת שנפתחת עם חשבון Windows שלך.</sys:String>
     <sys:String x:Key="Str_CS_LibraryPassword">הצילומים שלך נשמרים בספרייה מוצפנת הנעולה בסיסמה.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryKeyring">הצילומים שלך נשמרים בספרייה מוצפנת שנפתחת באמצעות מחזיק המפתחות של שולחן העבודה.</sys:String>
+    <sys:String x:Key="Str_CS_LibraryPlain">הצילומים שלך אינם מוצפנים, כי אין מחזיק מפתחות של שולחן העבודה שפועל. יש להגדיר סיסמה כדי להצפין אותם.</sys:String>
+    <sys:String x:Key="Str_CS_RemovePasswordDetailLinux">הספרייה תיפתח שוב באמצעות מחזיק המפתחות של שולחן העבודה, בלי לשאול. אם אין מחזיק מפתחות שפועל, היא לא תהיה מוצפנת.</sys:String>
+    <sys:String x:Key="Str_Lib_KeyringUnavailable">המפתח של הספרייה הזו שמור במחזיק המפתחות של שולחן העבודה, ולא ניתן היה לפתוח אותו. יש להפעיל את מחזיק המפתחות, למשל GNOME Keyring או KWallet, ולפתוח שוב את KillerShot.</sys:String>
     <sys:String x:Key="Str_CS_LibraryLocked">הספרייה נעולה. יש לבטל את הנעילה במסך הספרייה כדי לשנות את הסיסמה.</sys:String>
     <sys:String x:Key="Str_CS_SetPassword">הגדרת סיסמה...</sys:String>
     <sys:String x:Key="Str_CS_ChangePassword">שינוי הסיסמה...</sys:String>
