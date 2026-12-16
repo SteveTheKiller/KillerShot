@@ -68,7 +68,20 @@ namespace System.Windows
             => _formats.TryGetValue(format.FullName!, out var held) ? held
                 : _transfer?.TryGetValue(InProcess(format)) is { } value && format.IsInstanceOfType(value) ? value : null;
 
-        public bool GetDataPresent(string format) => GetData(format) != null;
+        /// <summary>Asks the transfer what it holds without reading it. A drop target asks this on
+        /// every mouse move, and reading a picture to answer would decode it each time.</summary>
+        public bool GetDataPresent(string format)
+        {
+            if (_formats.ContainsKey(format)) return true;
+            if (_transfer is not { } transfer) return false;
+            return format switch
+            {
+                DataFormats.FileDrop => transfer.Contains(DataFormat.File),
+                DataFormats.Bitmap => transfer.Contains(DataFormat.Bitmap),
+                DataFormats.Text or DataFormats.UnicodeText => transfer.Contains(DataFormat.Text),
+                _ => false,
+            };
+        }
         public bool GetDataPresent(Type format) => GetData(format) != null;
         public void SetData(string format, object data) => _formats[format] = data;
         public void SetData(string format, object data, bool autoConvert) => _formats[format] = data;
@@ -108,7 +121,7 @@ namespace System.Windows
             if (any) transfer.Add(item);
             if (_formats.GetValueOrDefault(DataFormats.FileDrop) is string[] paths && storage != null)
                 foreach (string path in paths)
-                    if (Transfers.Wait(storage.TryGetFileFromPathAsync(path)) is { } file)
+                    if (global::KillerShot.Transfers.Wait(storage.TryGetFileFromPathAsync(path)) is { } file)
                         transfer.Add(DataTransferItem.CreateFile(file));
             return transfer;
         }
