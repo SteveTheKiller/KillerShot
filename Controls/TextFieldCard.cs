@@ -27,6 +27,20 @@ internal static class TextFieldCard
     {
         if (_registered) return;
         _registered = true;
+#if !(NET48 || WINDOWS)
+        // PasswordBox is a TextBox here. Tunneling handlers attach the card before Avalonia routes the
+        // context request, which then opens it; the request itself fills it.
+        Avalonia.Input.InputElement.PointerPressedEvent.AddClassHandler<TextBox>((box, e) =>
+        {
+            if (e.GetCurrentPoint(box).Properties.IsRightButtonPressed) Assign(box);
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+        Avalonia.Input.InputElement.KeyDownEvent.AddClassHandler<TextBox>((box, e) =>
+        {
+            if (e.Key == Key.Apps || e.Key == Key.F10 && e.KeyModifiers == Avalonia.Input.KeyModifiers.Shift) Assign(box);
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+        Avalonia.Controls.Control.ContextRequestedEvent.AddClassHandler<TextBox>((box, _) => Fill(box),
+            Avalonia.Interactivity.RoutingStrategies.Tunnel, handledEventsToo: true);
+#else
         foreach (var type in new[] { typeof(TextBox), typeof(PasswordBox) })
         {
             // Before the stock editor menu: a pointer or keyboard request assigns the card first.
@@ -40,6 +54,7 @@ internal static class TextFieldCard
             EventManager.RegisterClassHandler(type, FrameworkElement.ContextMenuOpeningEvent,
                 new ContextMenuEventHandler((sender, _) => Fill(sender)), handledEventsToo: true);
         }
+#endif
     }
 
     /// <summary>The Apps key or Shift+F10. WPF reports F10 as Key.System with the F10 in SystemKey.</summary>
@@ -48,31 +63,53 @@ internal static class TextFieldCard
 
     private static void Assign(object sender)
     {
-        if (sender is Control box && box.ContextMenu == null) box.ContextMenu = new ContextMenu { Tag = Tag };
+        if (sender is Control box && box.ContextMenu == null)
+        {
+            box.ContextMenu = new ContextMenu { Tag = Tag };
+#if !(NET48 || WINDOWS)
+            box.ContextFlyout = null;   // the theme's stock Cut, Copy, Paste flyout would open too
+#endif
+        }
     }
 
     private static void Fill(object sender)
     {
-        if (sender is Control { ContextMenu: { Tag: Tag } menu } box) Fill(menu, box);
+        if (sender is Control { ContextMenu: ContextMenu { Tag: Tag } menu } box) Fill(menu, box);
     }
 
     /// <summary>Fills a text box's card for the box as it is now, for the opening card and the self-tests.</summary>
     internal static ContextMenu Fill(ContextMenu menu, Control box)
     {
-        CardTile Act(string id, string glyph, string caption, string keys, RoutedUICommand command) =>
-            new(glyph, LocaleManager.Loc(caption), keys, () => { box.Focus(); command.Execute(null, box); },
-                Enabled: command.CanExecute(null, box)) { Id = id };
+#if NET48 || WINDOWS
+        var commands = new System.Collections.Generic.Dictionary<string, (Action Run, bool Can)>();
+        foreach (var (id, command) in new[] { ("cut", ApplicationCommands.Cut), ("copy", ApplicationCommands.Copy),
+            ("paste", ApplicationCommands.Paste), ("undo", ApplicationCommands.Undo), ("redo", ApplicationCommands.Redo),
+            ("selectall", ApplicationCommands.SelectAll) })
+            commands[id] = (() => command.Execute(null, box), command.CanExecute(null, box));
+#else
+        // Avalonia's box does the edits itself and says which can run.
+        var text = (TextBox)box;
+        var commands = new System.Collections.Generic.Dictionary<string, (Action Run, bool Can)>
+        {
+            ["cut"] = (text.Cut, text.CanCut), ["copy"] = (text.Copy, text.CanCopy), ["paste"] = (text.Paste, text.CanPaste),
+            ["undo"] = (text.Undo, text.CanUndo), ["redo"] = (text.Redo, text.CanRedo),
+            ["selectall"] = (text.SelectAll, !string.IsNullOrEmpty(text.Text)),
+        };
+#endif
+        CardTile Act(string id, string glyph, string caption, string keys) =>
+            new(glyph, LocaleManager.Loc(caption), keys, () => { box.Focus(); commands[id].Run(); },
+                Enabled: commands[id].Can) { Id = id };
         ShotCards.Prepare(menu).Tag = Tag;
         // Only the commands that can run show: with nothing selected the card is Paste and Select all, never
         // two dimmed tiles. Undo and Redo show once the box has an edit to take back or redo.
         menu.Items.Add(ShotCards.Grid(menu, new[]
         {
-            Act("cut", "", "Str_Ctx_Cut", "Ctrl+X", ApplicationCommands.Cut),
-            Act("copy", "", "Str_Ctx_Copy", "Ctrl+C", ApplicationCommands.Copy),
-            Act("paste", "", "Str_Ctx_Paste", "Ctrl+V", ApplicationCommands.Paste),
-            Act("undo", "", "Str_Btn_Undo", "Ctrl+Z", ApplicationCommands.Undo),
-            Act("redo", "", "Str_Btn_Redo", "Ctrl+Y", ApplicationCommands.Redo),
-            Act("selectall", "", "Str_Ctx_SelectAll", "Ctrl+A", ApplicationCommands.SelectAll),
+            Act("cut", "", "Str_Ctx_Cut", "Ctrl+X"),
+            Act("copy", "", "Str_Ctx_Copy", "Ctrl+C"),
+            Act("paste", "", "Str_Ctx_Paste", "Ctrl+V"),
+            Act("undo", "", "Str_Btn_Undo", "Ctrl+Z"),
+            Act("redo", "", "Str_Btn_Redo", "Ctrl+Y"),
+            Act("selectall", "", "Str_Ctx_SelectAll", "Ctrl+A"),
         }.Where(t => t.Enabled)));
         return menu;
     }
