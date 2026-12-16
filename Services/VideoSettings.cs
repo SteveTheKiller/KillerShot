@@ -78,7 +78,8 @@ internal static class VideoSettings
     {
         get
         {
-            string videos = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+            // DoNotVerify, as in OutputFiles: a missing Videos folder must not turn into a relative path.
+            string videos = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos, Environment.SpecialFolderOption.DoNotVerify);
             try
             {
                 if (SHGetKnownFolderPath(VideosFolderId, 0, IntPtr.Zero, out IntPtr p) == 0)

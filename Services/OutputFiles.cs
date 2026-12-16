@@ -29,7 +29,9 @@ internal static class OutputFiles
                 }
             }
             catch { }
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Screenshots");
+            // DoNotVerify: on Linux a Pictures folder that does not exist yet would come back empty,
+            // and the Screenshots folder would land wherever the app was started from.
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures, Environment.SpecialFolderOption.DoNotVerify), "Screenshots");
         }
     }
 
