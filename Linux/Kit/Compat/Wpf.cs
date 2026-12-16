@@ -355,20 +355,6 @@ public sealed class FigureContext(Avalonia.Media.StreamGeometryContext ctx) : ID
 
 public enum BitmapScalingMode { NearestNeighbor, HighQuality }
 public readonly record struct Int32Rect(int X, int Y, int Width, int Height);
-public enum PixelFormats { Bgra32, Pbgra32 }
-public sealed class WriteableBitmap(int width, int height, double dpiX, double dpiY, PixelFormats format, object? palette)
-{
-    private readonly Avalonia.Media.Imaging.WriteableBitmap _bitmap = new(new PixelSize(width, height), new Avalonia.Vector(dpiX, dpiY),
-        Avalonia.Platform.PixelFormats.Bgra8888, Avalonia.Platform.AlphaFormat.Unpremul);
-    public static implicit operator BitmapSource(WriteableBitmap b) => b._bitmap;
-    public void Freeze() { }
-    public void WritePixels(Int32Rect area, byte[] pixels, int stride, int offset)
-    {
-        using var buffer = _bitmap.Lock();
-        for (int y = 0; y < area.Height; y++)
-            System.Runtime.InteropServices.Marshal.Copy(pixels, offset + y * stride, buffer.Address + (area.Y + y) * buffer.RowBytes + area.X * 4, area.Width * 4);
-    }
-}
 public abstract record PathSegment { internal abstract void Draw(Avalonia.Media.StreamGeometryContext ctx); }
 public sealed record BezierSegment(Point First, Point Second, Point To, bool Stroked) : PathSegment
 { internal override void Draw(Avalonia.Media.StreamGeometryContext ctx) => ctx.CubicBezierTo(First, Second, To, Stroked); }

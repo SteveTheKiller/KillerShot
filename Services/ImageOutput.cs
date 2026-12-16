@@ -222,6 +222,8 @@ internal static class ImageOutput
     private static BitmapSource ToSrgb(BitmapFrame frame)
     {
         var bgra = System.Windows.Media.PixelFormats.Bgra32;
+#if WINDOWS
+        // Linux has no color-managed decoder here: the stored values are used as they are.
         System.Windows.Media.ColorContext? profile = null;
         try { profile = frame.ColorContexts is { Count: > 0 } contexts ? contexts[0] : null; }
         catch (Exception) { }
@@ -235,6 +237,7 @@ internal static class ImageOutput
             }
             catch (Exception) { }
         }
+#endif
         return frame.Format == bgra ? frame : new FormatConvertedBitmap(frame, bgra, null, 0);
     }
 

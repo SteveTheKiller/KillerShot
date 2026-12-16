@@ -96,10 +96,11 @@ public sealed partial class EditorDocument
         var cropped = new CroppedBitmap(img, new Int32Rect(x, y, w, h));
         // Copy the pixels out so the crop does not keep a live link to the full capture.
         var px = new byte[w * h * 4];
-        var bgra = cropped.Format == PixelFormats.Bgra32 || cropped.Format == PixelFormats.Bgr32 || cropped.Format == PixelFormats.Pbgra32
-            ? (BitmapSource)cropped : new FormatConvertedBitmap(cropped, PixelFormats.Bgra32, null, 0);
+        bool fourBytes = cropped.Format == PixelFormats.Bgra32 || cropped.Format == PixelFormats.Bgr32 || cropped.Format == PixelFormats.Pbgra32;
+        var bgra = fourBytes ? (BitmapSource)cropped : new FormatConvertedBitmap(cropped, PixelFormats.Bgra32, null, 0);
+        var format = fourBytes ? cropped.Format : PixelFormats.Bgra32;
         bgra.CopyPixels(px, w * 4, 0);
-        var copy = BitmapSource.Create(w, h, 96, 96, bgra.Format, null, px, w * 4);
+        var copy = BitmapSource.Create(w, h, 96, 96, format, null, px, w * 4);
         copy.Freeze();
         var shift = new Vector(-x, -y);
         Apply(new EditorState(copy, State.Items.Select(a => a.Offset(shift)).ToImmutableList()));

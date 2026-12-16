@@ -17,35 +17,41 @@ namespace System.Windows.Media.Imaging
     {
         public object[] Frames { get; private init; } = [];
         public static BitmapDecoder Create(Uri file, BitmapCreateOptions create, BitmapCacheOption cache) => new() { Frames = [file] };
+        /// <summary>A stream holds a picture to read, so its frames are real pictures (Pictures.cs).</summary>
+        public static PictureDecoder Create(Stream stream, BitmapCreateOptions create, BitmapCacheOption cache) => PictureDecoder.For(BitmapFrame.ReadAll(stream), cache);
     }
     public enum PngInterlaceOption { Off }
-    public enum BitmapCreateOptions { None, IgnoreImageCache }
-    public enum BitmapCacheOption { OnLoad }
-    /// <summary>A picture read from a file, no wider than asked.</summary>
+    [Flags] public enum BitmapCreateOptions { None = 0, IgnoreImageCache = 1, PreservePixelFormat = 2, DelayCreation = 4, IgnoreColorProfile = 8 }
+    public enum BitmapCacheOption { OnLoad, None, Default, OnDemand }
+    /// <summary>A picture read from a file or a stream, no wider or taller than asked.</summary>
     public sealed class BitmapImage : IImage
     {
         private Avalonia.Media.Imaging.Bitmap? _bitmap;
         public BitmapCacheOption CacheOption { get; set; }
         public BitmapCreateOptions CreateOptions { get; set; }
         public int DecodePixelWidth { get; set; }
+        public int DecodePixelHeight { get; set; }
         public Uri? UriSource { get; set; }
+        public Stream? StreamSource { get; set; }
         public void BeginInit() { }
         public void EndInit()
         {
-            using var file = File.OpenRead(UriSource!.LocalPath);
+            // The whole file is read before EndInit returns, as WPF's OnLoad does, so the caller may close its stream.
+            var file = new MemoryStream(StreamSource is { } stream ? BitmapFrame.ReadAll(stream) : File.ReadAllBytes(UriSource!.LocalPath));
             _bitmap = new(file);
-            if (DecodePixelWidth <= 0 || _bitmap.PixelSize.Width <= DecodePixelWidth) return;
-            file.Position = 0; _bitmap.Dispose(); _bitmap = Avalonia.Media.Imaging.Bitmap.DecodeToWidth(file, DecodePixelWidth);
+            int width = _bitmap.PixelSize.Width, height = _bitmap.PixelSize.Height;
+            if (DecodePixelWidth > 0 && width > DecodePixelWidth)
+            { file.Position = 0; _bitmap.Dispose(); _bitmap = Avalonia.Media.Imaging.Bitmap.DecodeToWidth(file, DecodePixelWidth); }
+            else if (DecodePixelWidth <= 0 && DecodePixelHeight > 0 && height > DecodePixelHeight)
+            { file.Position = 0; _bitmap.Dispose(); _bitmap = Avalonia.Media.Imaging.Bitmap.DecodeToHeight(file, DecodePixelHeight); }
         }
         public void Freeze() { }
+        public bool IsFrozen => true;
+        public int PixelWidth => _bitmap!.PixelSize.Width;
+        public int PixelHeight => _bitmap!.PixelSize.Height;
         public Size Size => _bitmap!.Size;
         public void Draw(Avalonia.Media.DrawingContext context, Rect source, Rect target) => ((IImage)_bitmap!).Draw(context, source, target);
-    }
-    public sealed class BitmapFrame
-    {
-        internal Avalonia.Media.Imaging.Bitmap Picture { get; private init; } = null!;
-        public static BitmapFrame Create(Avalonia.Media.Imaging.Bitmap picture) => new() { Picture = picture };
-        public static implicit operator Avalonia.Media.Imaging.Bitmap(BitmapFrame frame) => frame.Picture;
+        public static implicit operator Avalonia.Media.Imaging.Bitmap(BitmapImage image) => image._bitmap!;
     }
     public abstract class BitmapEncoder
     {
@@ -62,19 +68,23 @@ namespace System.Windows.Media.Imaging
         public int QualityLevel { get; set; } = 75;
         public override void Save(Stream to) => Frames[0].Picture.Save(to, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = QualityLevel });
     }
-    public sealed class RenderTargetBitmap(int width, int height, double dpiX, double dpiY, KillerFamily.Compat.PixelFormats format)
+    public sealed class RenderTargetBitmap(int width, int height, double dpiX, double dpiY, PixelFormats format)
     {
         private readonly Avalonia.Media.Imaging.RenderTargetBitmap _bitmap = new(new PixelSize(width, height), new Avalonia.Vector(dpiX, dpiY));
-        public KillerFamily.Compat.PixelFormats Format => format;
+        public PixelFormats Format => format;
+        public int PixelWidth => width;
+        public int PixelHeight => height;
         public static implicit operator Avalonia.Media.Imaging.Bitmap(RenderTargetBitmap b) => b._bitmap;
         public void Render(DrawingVisual visual) { using var dc = _bitmap.CreateDrawingContext(false); visual.Drawing.Draw(dc); }
         public void Render(Visual visual) => _bitmap.Render(visual);
         public void Freeze() { }
         public void Clear() { using var dc = _bitmap.CreateDrawingContext(true); }
-        public void CopyPixels(byte[] to, int stride, int offset)
+        public void CopyPixels(byte[] to, int stride, int offset) => CopyPixels(new Int32Rect(0, 0, width, height), to, stride, offset);
+        /// <summary>The drawn pixels, premultiplied BGRA, as Pbgra32 hands them out in WPF.</summary>
+        public void CopyPixels(Int32Rect area, byte[] to, int stride, int offset)
         {
             var pin = System.Runtime.InteropServices.GCHandle.Alloc(to, System.Runtime.InteropServices.GCHandleType.Pinned);
-            try { _bitmap.CopyPixels(new PixelRect(0, 0, width, height), pin.AddrOfPinnedObject() + offset, to.Length - offset, stride); }
+            try { _bitmap.CopyPixels(new PixelRect(area.X, area.Y, area.Width, area.Height), pin.AddrOfPinnedObject() + offset, to.Length - offset, stride); }
             finally { pin.Free(); }
         }
     }
@@ -94,9 +104,10 @@ namespace KillerFamily.Compat
     {
         extension(Avalonia.Media.Imaging.Bitmap)
         {
-            public static Avalonia.Media.Imaging.Bitmap Create(int width, int height, double dpiX, double dpiY, PixelFormats format, object? palette, byte[] pixels, int stride)
+            public static Avalonia.Media.Imaging.Bitmap Create(int width, int height, double dpiX, double dpiY, System.Windows.Media.PixelFormats format, object? palette, byte[] pixels, int stride)
             {
-                var made = new WriteableBitmap(width, height, dpiX, dpiY, format, palette);
+                // The picture keeps the format it was given, so premultiplied pixels stay premultiplied.
+                var made = new System.Windows.Media.Imaging.WriteableBitmap(width, height, dpiX, dpiY, format, palette);
                 made.WritePixels(new Int32Rect(0, 0, width, height), pixels, stride, 0);
                 return made;
             }
