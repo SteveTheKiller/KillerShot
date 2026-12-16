@@ -558,7 +558,11 @@ internal static partial class CaptureLibrary
 
     private static void WriteSealedKey(string key, string? path = null)
     {
+#if NET48 || WINDOWS
         byte[] sealedKey = ProtectedData.Protect(System.Text.Encoding.UTF8.GetBytes(key), KeyEntropy, DataProtectionScope.CurrentUser);
+#else
+        byte[] sealedKey = SealWithKeyring(System.Text.Encoding.UTF8.GetBytes(key), KeyEntropy);
+#endif
         path ??= KeyPath;
         string tmp = path + ".tmp";
         // Flush through the disk cache before the rename, so a power cut cannot publish a key
@@ -572,7 +576,11 @@ internal static partial class CaptureLibrary
     }
 
     private static string ReadSealedKey(string? path = null) =>
+#if NET48 || WINDOWS
         System.Text.Encoding.UTF8.GetString(ProtectedData.Unprotect(File.ReadAllBytes(path ?? KeyPath), KeyEntropy, DataProtectionScope.CurrentUser));
+#else
+        System.Text.Encoding.UTF8.GetString(UnsealWithKeyring(File.ReadAllBytes(path ?? KeyPath), KeyEntropy));
+#endif
 
     // ============================================================
     // Schema

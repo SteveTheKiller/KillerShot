@@ -76,8 +76,22 @@ internal static partial class FolderCaptures
             data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
         if (MountOf(data, mounts)?.Point == mount.Point) return new Trash(Path.Combine(data, "Trash"), null);
 
-        // Another local mount: its own .Trash-uid at the top, made on first use.
-        string root = Path.Combine(mount.Point, $".Trash-{GetUid()}");
+        // Another local mount. An administrator's shared .Trash comes first, but only as the spec
+        // trusts it: a real folder, not a link, with the sticky bit set. Then its own .Trash-uid at
+        // the top, made on first use.
+        uint uid = GetUid();
+        string shared = Path.Combine(mount.Point, ".Trash");
+        var sharedInfo = new DirectoryInfo(shared);
+        if (sharedInfo.Exists && sharedInfo.LinkTarget == null && (sharedInfo.UnixFileMode & UnixFileMode.StickyBit) != 0)
+        {
+            string own = Path.Combine(shared, uid.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            if (Directory.Exists(own) ? Access(own, WriteOk | ExecuteOk) == 0 : Access(shared, WriteOk | ExecuteOk) == 0)
+            {
+                if (create) Directory.CreateDirectory(own, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+                return new Trash(own, mount.Point);
+            }
+        }
+        string root = Path.Combine(mount.Point, $".Trash-{uid}");
         if (Directory.Exists(root)) return Access(root, WriteOk | ExecuteOk) == 0 ? new Trash(root, mount.Point) : null;
         if (Access(mount.Point, WriteOk | ExecuteOk) != 0) return null;
         if (create) Directory.CreateDirectory(root, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
