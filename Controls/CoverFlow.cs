@@ -1,11 +1,9 @@
 using System.Windows;
 using System.Windows.Automation;
-using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Media.Media3D;
 using KillerShot.Services;
 
 namespace KillerShot.Controls;
@@ -13,18 +11,26 @@ namespace KillerShot.Controls;
 /// <summary>
 /// A cover flow of captures, in the style of the old iTunes album browser: the current capture
 /// faces the viewer, the rest stand angled to either side, and every picture stands on a glossy
-/// floor with its reflection beneath it. Drawn with real perspective in a Viewport3D.
+/// floor with its reflection beneath it. Drawn with real perspective: in a Viewport3D on Windows
+/// (CoverFlow.Windows.cs), and as projected drawings on Linux (Linux/Platform/CoverFlow.Linux.cs).
+/// This file holds what both share: the items, selection, motion, framing, card faces and input.
 ///
 /// Position is a double that eases toward SelectedIndex, so a jump of any distance slides
-/// through the pictures in between. Only the pictures near the position exist as 3D models; they
-/// are created and dropped as the position moves, and each model's transform is recomputed every
-/// frame while it eases.
+/// through the pictures in between. Only the pictures near the position exist as cards; they
+/// are created and dropped as the position moves, and each card's turn and place is recomputed
+/// every frame while it eases.
 ///
 /// Mouse: click a side picture to bring it to the front, click the front picture to open it,
 /// wheel to step, right-click for the item menu. Keyboard: Left, Right, Home, End, Page Up and
 /// Page Down move; Enter opens; the context menu key or Shift+F10 opens the item menu.
 /// </summary>
-internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
+internal sealed partial class CoverFlow :
+#if WINDOWS
+    FrameworkElement,
+#else
+    KillerShot.Linux.DrawnSurface,
+#endif
+    ICaptureCarousel
 {
     private const int MinWindow = 9;         // models kept on each side of the position, at least
     private const double SideAngle = 62;     // degrees a side picture is turned
@@ -69,25 +75,13 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
     private double _perspectiveZoom;
     private const double MinViewWidth = 4.6;      // model units always visible across at the front picture
 
-    private readonly Viewport3D _viewport = new();
-    private readonly ModelVisual3D _root = new();
-    private readonly Model3DGroup _scene = new();
     private readonly Dictionary<int, Card> _cards = [];
-    private readonly Dictionary<GeometryModel3D, int> _hits = [];
     private IReadOnlyList<CaptureItem> _items = [];
     private readonly HashSet<CaptureItem> _itemMembership = [];
     private readonly CarouselMotion _motion;
     private double _position => _motion.Position;
     private int _orderBucket = int.MinValue;
     public bool IsMoving => _motion.IsMoving;
-
-    private sealed class Card
-    {
-        public required Model3DGroup Group { get; init; }
-        public required GeometryModel3D Face { get; init; }
-        public required AxisAngleRotation3D Rotation { get; init; }
-        public required TranslateTransform3D Translation { get; init; }
-    }
 
     /// <summary>Gives a capture's thumbnail; null draws a blank card.</summary>
     public Func<CaptureItem, BitmapSource?>? ThumbnailSource { get; set; }
@@ -167,18 +161,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         Focusable = true;
         FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(this);
         ClipToBounds = true;
-        _viewport.Camera = new PerspectiveCamera
-        {
-            Position = new Point3D(0, _viewCenterY, CameraDistance),
-            LookDirection = new Vector3D(0, 0, -1),
-            UpDirection = new Vector3D(0, 1, 0),
-            FieldOfView = 60,
-        };
-        // Unlit-looking pictures: a full white ambient light draws each texture at its own colors.
-        _scene.Children.Add(new AmbientLight(Colors.White));
-        _root.Content = _scene;
-        _viewport.Children.Add(_root);
-        AddVisualChild(_viewport);
+        InitScene();
         IsVisibleChanged += (_, _) => { Rebuild(); QueueSelectedPreview(); };
         Loaded += (_, _) =>
         {
@@ -209,9 +192,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         if (!IsLoaded || !IsVisible || !_itemMembership.Contains(item)) return;
         foreach (int index in _cards.Keys.Where(index => _items[index] == item).ToArray())
         {
-            var card = _cards[index];
-            _scene.Children.Remove(card.Group);
-            _hits.Remove(card.Face);
+            RemoveCard(_cards[index]);
             _cards[index] = CreateCard(index);
         }
         _orderBucket = int.MinValue;
@@ -249,37 +230,6 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
 
     // ---- layout ----
 
-    protected override int VisualChildrenCount => 1;
-    protected override Visual GetVisualChild(int index) => _viewport;
-
-    private void RefreshPhotoShadow()
-    {
-        double strength = TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0;
-        _viewport.Effect = _items.Count == 0 || SystemParameters.HighContrast || strength <= 0 ? null
-            : new System.Windows.Media.Effects.DropShadowEffect
-            {
-                Color = Colors.Black, BlurRadius = 14, ShadowDepth = 3, Direction = 270,
-                Opacity = Math.Clamp(strength * .55, 0, .45),
-            };
-    }
-
-    protected override Size MeasureOverride(Size availableSize)
-    {
-        _viewport.Measure(availableSize);
-        return new Size(double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width,
-                        double.IsInfinity(availableSize.Height) ? 220 : availableSize.Height);
-    }
-
-    protected override Size ArrangeOverride(Size finalSize)
-    {
-        _viewport.Arrange(new Rect(finalSize));
-        int before = Window;
-        UpdateCamera(finalSize);
-        // A wider carousel (a maximized window) needs more pictures on each side to reach its ends.
-        if (Window > before) Dispatcher.BeginInvoke(new Action(Rebuild), System.Windows.Threading.DispatcherPriority.Render);
-        return finalSize;
-    }
-
     /// <summary>How many pictures are kept on each side of the front one: enough to reach both
     /// ends of the carousel at the depth the side pictures stand, so a wide carousel is filled
     /// edge to edge instead of leaving a column in the middle.</summary>
@@ -292,17 +242,18 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         }
     }
 
+    /// <summary>Works out where the camera looks and how wide it sees, and hands both to the
+    /// platform's scene. The field of view is horizontal, as WPF's is, so it is worked out from
+    /// the shape of the control.</summary>
     private void UpdateCamera(Size size)
     {
-        // WPF's field of view is horizontal, so it is worked out from the shape of the control:
-        // in a wide, short control the front picture and its reflection fill the height and the
+        // In a wide, short control the front picture and its reflection fill the height and the
         // extra width shows more pictures to the sides; in a taller one the view widens until
         // the front picture and two side pictures each way fit across.
-        if (_viewport.Camera is not PerspectiveCamera camera) return;
         var (width, pictureHeight) = PictureSize(SelectedItem);
         double center = MainView ? pictureHeight * .43 : _viewCenterY;
         double aim = center + ((MainView ? pictureHeight * .5 : .5) - center) * Math.Clamp(_perspectiveZoom / 1.5, 0, 1);
-        camera.Position = new Point3D(0, aim, CameraDistance);
+        double? fieldOfView = null;
         if (size.Width > 0 && size.Height > 0)
         {
             double aspect = size.Width / size.Height;
@@ -313,7 +264,6 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
                 // from the tallest a picture can be, not the front one, so a taller neighbour is
                 // never cut off and the view does not jump while scrolling.
                 aim = MaxPictureHeight + height * .03 - height / 2;
-                camera.Position = new Point3D(0, aim, CameraDistance);
             }
             if (!MainView)
             {
@@ -331,7 +281,6 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
                     aim = Math.Max(aim, Math.Max(MaxPictureHeight - height * .47 / Scale(sideNear), pictureHeight - height * .47 / Scale(frontNear)));
                 else
                     height = Math.Max(height, Math.Max((MaxPictureHeight - aim) * Scale(sideNear), (pictureHeight - aim) * Scale(frontNear)) * 2 / .94);
-                camera.Position = new Point3D(0, aim, CameraDistance);
             }
             if (MainView)
             {
@@ -341,11 +290,12 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
             }
             _visibleWidth = height * aspect;
             double halfV = height / 2 / CameraDistance;
-            camera.FieldOfView = Math.Min(150, 2 * Math.Atan(aspect * halfV) * 180 / Math.PI);
+            fieldOfView = Math.Min(150, 2 * Math.Atan(aspect * halfV) * 180 / Math.PI);
         }
+        ApplyCamera(aim, fieldOfView);
     }
 
-    // ---- models ----
+    // ---- cards ----
 
     private void RefreshCards()
     {
@@ -392,12 +342,11 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
     private void ClearCards()
     {
         _orderBucket = int.MinValue;
-        foreach (var card in _cards.Values) _scene.Children.Remove(card.Group);
+        foreach (var card in _cards.Values) RemoveCard(card);
         _cards.Clear();
-        _hits.Clear();
     }
 
-    /// <summary>Creates the models near the position, drops the rest, and places them all.</summary>
+    /// <summary>Creates the cards near the position, drops the rest, and places them all.</summary>
     private void Rebuild()
     {
         if (DeferHiddenLoading && !IsVisible) return;
@@ -407,8 +356,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         foreach (int stale in _cards.Keys.Where(k => k < first || k > last).ToList())
         {
             _orderBucket = int.MinValue;
-            _scene.Children.Remove(_cards[stale].Group);
-            _hits.Remove(_cards[stale].Face);
+            RemoveCard(_cards[stale]);
             _cards.Remove(stale);
         }
         for (int i = first; i <= last; i++)
@@ -416,9 +364,11 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         Place();
     }
 
-    private Card CreateCard(int index)
+    /// <summary>A card's face, Width by Height model units with its top left at the origin: the
+    /// picture with its QR and video marks, and with info cards on, the card stock, caption and
+    /// collection frame around it. The platform's scene stands it up and gives it a reflection.</summary>
+    private (DrawingGroup Drawing, double Width, double Height) CardFace(CaptureItem item)
     {
-        var item = _items[index];
         BitmapSource? thumb = _previewItem == item && _previewBitmap != null ? _previewBitmap : ThumbnailSource?.Invoke(item);
         double aspect = item.Height > 0 ? (double)item.Width / item.Height : 1.6;
         double w = Math.Min(MaxPictureWidth, MaxPictureHeight * aspect);
@@ -457,53 +407,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
             }
             cardDrawing = drawing;
         }
-        faceBrush = Cached(new DrawingBrush(cardDrawing) { Stretch = Stretch.Fill });
-        var face = new GeometryModel3D(Quad(w, 0, h, flipV: false), new DiffuseMaterial(faceBrush))
-        {
-            BackMaterial = new DiffuseMaterial(faceBrush),
-        };
-
-        // The reflection: the picture upside down beneath the floor line, fading out as it goes
-        // down and gone halfway, so the edge of the view never cuts it off. The fade is an opacity
-        // mask on a drawing, so it shows the theme's own background.
-        var reflectionDrawing = new DrawingGroup
-        {
-            OpacityMask = new LinearGradientBrush(
-                [new GradientStop(Color.FromArgb(0, 0, 0, 0), 0.5), new GradientStop(Color.FromArgb(110, 0, 0, 0), 1)],
-                new Point(0, 0), new Point(0, 1)),
-        };
-        reflectionDrawing.Children.Add(cardDrawing);
-        var reflectionBrush = Cached(new DrawingBrush(reflectionDrawing) { Stretch = Stretch.Fill });
-        var reflection = new GeometryModel3D(Quad(w, -h, 0, flipV: true), new DiffuseMaterial(reflectionBrush))
-        {
-            BackMaterial = new DiffuseMaterial(reflectionBrush),
-        };
-
-        var rotation = new AxisAngleRotation3D(new Vector3D(0, 1, 0), 0);
-        var translation = new TranslateTransform3D();
-        var transforms = new Transform3DGroup();
-        transforms.Children.Add(new RotateTransform3D(rotation));
-        transforms.Children.Add(translation);
-        var group = new Model3DGroup { Transform = transforms };
-        group.Children.Add(face);
-        group.Children.Add(reflection);
-        _scene.Children.Add(group);
-        _hits[face] = index;
-        return new Card { Group = group, Face = face, Rotation = rotation, Translation = translation };
-    }
-
-    /// <summary>A card's face or reflection brush, frozen, with its rendered texture kept between
-    /// frames. Without the hint the render thread draws every card's picture, marks, caption and
-    /// fade into a new texture on every frame, which on a GPU kept a full core busy and stalled the
-    /// UI thread for seconds. The texture is redrawn when the card grows a quarter past the size it
-    /// was drawn at, so a card sliding to the front stays sharp, or shrinks below half of it.</summary>
-    private static DrawingBrush Cached(DrawingBrush brush)
-    {
-        RenderOptions.SetCachingHint(brush, CachingHint.Cache);
-        RenderOptions.SetCacheInvalidationThresholdMinimum(brush, 0.5);
-        RenderOptions.SetCacheInvalidationThresholdMaximum(brush, 1.25);
-        brush.Freeze();
-        return brush;
+        return (cardDrawing, w, h);
     }
 
     private (double Width, double Height) PictureSize(CaptureItem? item)
@@ -514,23 +418,7 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
         return ShowInfoCards ? (Math.Max(.5, width), Math.Min(MaxPictureHeight, height + .29)) : (width, height);
     }
 
-    /// <summary>A quad from y0 to y1, centered on x. The reflection's texture runs upward from
-    /// the floor so it mirrors the picture above it.</summary>
-    private static MeshGeometry3D Quad(double w, double y0, double y1, bool flipV)
-    {
-        var mesh = new MeshGeometry3D
-        {
-            Positions = [new Point3D(-w / 2, y0, 0), new Point3D(w / 2, y0, 0), new Point3D(w / 2, y1, 0), new Point3D(-w / 2, y1, 0)],
-            TextureCoordinates = flipV
-                ? [new Point(0, 0), new Point(1, 0), new Point(1, 1), new Point(0, 1)]
-                : [new Point(0, 1), new Point(1, 1), new Point(1, 0), new Point(0, 0)],
-            TriangleIndices = [0, 1, 2, 0, 2, 3],
-        };
-        mesh.Freeze();
-        return mesh;
-    }
-
-    /// <summary>Sets every model's turn and place from its distance to the position. Within one
+    /// <summary>Sets every card's turn and place from its distance to the position. Within one
     /// step of the front the values blend, so a picture swings smoothly into and out of it.</summary>
     private void Place()
     {
@@ -544,46 +432,20 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
             // Widen the lens while bringing the front forward and sending the sides back.
             // The blend follows motion between cards and is exactly the original depth at zero.
             z += _perspectiveZoom * (.9 * (1 - t) - 1.2 * t);
-            card.Rotation.Angle = -sign * t * SideAngle;
-            card.Translation.OffsetX = x;
-            card.Translation.OffsetZ = z;
+            PlaceCard(card, -sign * t * SideAngle, x, z);
         }
         // Draw back to front, so nearer pictures cover farther ones.
         // Relative depths only swap when the position crosses a half-card boundary.
         int bucket = (int)Math.Floor(_position * 2);
         if (_orderBucket == bucket) return;
         _orderBucket = bucket;
-        var order = _cards.OrderByDescending(kv => Math.Abs(kv.Key - _position)).Select(kv => kv.Value.Group).ToList();
-        for (int i = 0; i < order.Count; i++)
-        {
-            int at = _scene.Children.IndexOf(order[i]);
-            if (at != i + 1)
-            {
-                _scene.Children.Remove(order[i]);
-                _scene.Children.Insert(i + 1, order[i]);
-            }
-        }
+        OrderCards();
     }
 
     // ---- input ----
 
     /// <summary>Self-test hook: which picture a point lands on.</summary>
     internal int? TestIndexAt(Point p) => IndexAt(p);
-
-    private int? IndexAt(Point p)
-    {
-        int? found = null;
-        VisualTreeHelper.HitTest(_viewport, null, r =>
-        {
-            if (r is RayMeshGeometry3DHitTestResult mesh && mesh.ModelHit is GeometryModel3D model && _hits.TryGetValue(model, out int i))
-            {
-                found = i;
-                return HitTestResultBehavior.Stop;
-            }
-            return HitTestResultBehavior.Continue;
-        }, new PointHitTestParameters(p));
-        return found;
-    }
 
     protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e) { base.OnMouseLeftButtonDown(e); _motion.Press(e); }
     protected override void OnMouseMove(MouseEventArgs e) { base.OnMouseMove(e); _motion.Drag(e); UpdateHover(e.GetPosition(this)); }
@@ -683,16 +545,8 @@ internal sealed class CoverFlow : FrameworkElement, ICaptureCarousel
             ? Describe(item) + ", " + (SelectedIndex + 1) + " / " + _items.Count
             : "";
         AutomationProperties.SetName(this, name);
-        if (IsKeyboardFocused && UIElementAutomationPeer.FromElement(this) is { } peer)
-            peer.RaisePropertyChangedEvent(AutomationElementIdentifiers.NameProperty, "", name);
-        if (UIElementAutomationPeer.FromElement(this) is CarouselAutomationPeer list)
-        {
-            list.ResetChildrenCache();
-            list.RaiseSelected();
-        }
+        TellReadersName(name);
     }
-
-    protected override AutomationPeer OnCreateAutomationPeer() => new CarouselAutomationPeer(this, nameof(CoverFlow));
 
     void ICaptureCarousel.Activate(CaptureItem item) => ItemActivated?.Invoke(item);
 }
