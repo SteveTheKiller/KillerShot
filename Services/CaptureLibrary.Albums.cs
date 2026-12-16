@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace KillerShot.Services;
@@ -31,7 +32,7 @@ internal static partial class CaptureLibrary
         AccountKeySidecars.Any(ext => File.Exists(Path.ChangeExtension(album, ext)))
         || (File.Exists(Path.ChangeExtension(album, ".key.retire")) && !File.Exists(album + ".bak"));
 
-    private sealed record RenameJournal(string OldName, string NewName, bool Active, string[] Sidecars, bool Committed = false);
+    internal sealed record RenameJournal(string OldName, string NewName, bool Active, string[] Sidecars, bool Committed = false);
     // .kshot-wal and .kshot-shm: SQLite's write-ahead log beside an album. Closing checkpoints and
     // removes them, but after a crash the log can hold committed captures, so it travels with the album.
     private static readonly string[] AlbumSidecars = [".key", ".key.next", ".key.retire", ".kshot.bak", ".kshot-wal", ".kshot-shm"];
@@ -42,7 +43,7 @@ internal static partial class CaptureLibrary
         foreach (string journal in Directory.EnumerateFiles(_folder, ".album-rename-*.json"))
         {
             if (TornJournal(journal)) continue;   // recovery removes it; it names nothing
-            var entry = System.Text.Json.JsonSerializer.Deserialize<RenameJournal>(File.ReadAllText(journal));
+            var entry = JsonSerializer.Deserialize<RenameJournal>(File.ReadAllText(journal));
             if (entry == null || string.Equals(Path.GetFileName(path), entry.OldName, StringComparison.OrdinalIgnoreCase)
                 || string.Equals(Path.GetFileName(path), entry.NewName, StringComparison.OrdinalIgnoreCase)) return true;
         }
@@ -100,7 +101,7 @@ internal static partial class CaptureLibrary
                 string pendingJournal = journal + ".tmp";
                 using (var record = new FileStream(pendingJournal, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
-                    System.Text.Json.JsonSerializer.Serialize(record, entry);
+                    JsonSerializer.Serialize(record, entry);
                     record.Flush(true);
                 }
                 File.Move(pendingJournal, journal);
@@ -157,7 +158,7 @@ internal static partial class CaptureLibrary
                     {
                         using (var record = new FileStream(completed, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                         {
-                            System.Text.Json.JsonSerializer.Serialize(record, entry with { Committed = true });
+                            JsonSerializer.Serialize(record, entry with { Committed = true });
                             record.Flush(true);
                         }
                         File.Move(completed, journal, true);
@@ -180,7 +181,7 @@ internal static partial class CaptureLibrary
         {
             // A torn journal is from a crash while it was first written, before anything moved.
             if (TornJournal(journal)) { TryDeleteFile(journal); continue; }
-            var entry = System.Text.Json.JsonSerializer.Deserialize<RenameJournal>(File.ReadAllText(journal))
+            var entry = JsonSerializer.Deserialize<RenameJournal>(File.ReadAllText(journal))
                 ?? throw new InvalidDataException(Loc("Str_Album_RecoveryIncomplete"));
             string oldPath = AlbumPath(entry.OldName), newPath = AlbumPath(entry.NewName);
             if (entry.Sidecars == null || entry.Sidecars.Any(ext => !AlbumSidecars.Contains(ext))

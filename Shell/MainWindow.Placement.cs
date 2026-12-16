@@ -10,6 +10,18 @@ public partial class MainWindow
 {
     private const double OpeningHeight = 620;
 
+#if !WINDOWS
+    partial void BeforeWorkAreaFit()
+    {
+        if (WindowState != WindowState.Normal || Height <= OpeningHeight) return;
+        if (Screens.ScreenFromWindow(this) is not { } screen) return;
+        double scale = screen.Scaling;
+        double areaTop = screen.WorkingArea.Y / scale, areaHeight = screen.WorkingArea.Height / scale;
+        if (Height < areaHeight * 0.85) return;
+        Height = OpeningHeight;
+        Top = areaTop + (areaHeight - OpeningHeight) / 2;
+    }
+#else
     partial void BeforeWorkAreaFit()
     {
         if (WindowState != WindowState.Normal || Height <= OpeningHeight) return;
@@ -23,4 +35,5 @@ public partial class MainWindow
         Height = OpeningHeight;
         Top = areaTop + (areaHeight - OpeningHeight) / 2;
     }
+#endif
 }

@@ -1,15 +1,168 @@
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Navigation;
+using KillerShot.Controls;
+
 namespace KillerShot.Shell;
 
 /// <summary>
 /// The Linux side of the window chrome. Shell/Chrome.cs and Chrome.Extras.cs drive WPF's
 /// WindowChrome and the Win32 caption, so the Linux build leaves them out, as Killendar's does, and
-/// this file declares the hooks the shared window files fill in.
+/// this file gives the shared window files the same hooks: placement, grain, the fade-in, the
+/// caption buttons, the toolbar drag, the resize grip and the system menu's commands.
 /// </summary>
 public partial class MainWindow
 {
+    private static readonly string[] GrainBrushNames =
+        { "GrainBrush", "TitleGrainBrush", "ToolbarGrainBrush", "StatusGrainBrush", "FlyoutGrainBrush" };
+
+    /// <summary>Call from the constructor after InitializeComponent. The Windows half also hooks the
+    /// Win32 system menu, the DWM frame and the snap edges, which Linux window managers own.</summary>
+    private void InitChromeExtras()
+    {
+        Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
+        PropertyChanged += (_, e) => { if (e.Property == WindowStateProperty) UpdateCaptionGlyphs(); };
+        Opened += (_, _) => UpdateCaptionGlyphs();
+        // A shortcut recorder suspends every global shortcut while it listens, so leaving the
+        // window ends the recording instead of leaving Print Screen dead until the user returns.
+        Deactivated += (_, _) => OnDeactivated(EventArgs.Empty);
+        Closed += (_, _) =>
+        {
+            Services.ThemeManager.ThemeChanged -= UpdateCaptionGlyphs;
+            StopRecording(apply: null);
+            DetachDocument();
+            _strip?.Dispose();
+            _navigationStrip?.Dispose();
+        };
+    }
+
+    /// <summary>What leaving the window does. Named like WPF's override so the self-test reaches it.</summary>
+    private void OnDeactivated(EventArgs e) => StopRecording(apply: null);
+
+    /// <summary>98SE shows Win98's drawn minimize, maximize and restore glyphs; every other theme
+    /// keeps the font glyphs.</summary>
+    private void UpdateCaptionGlyphs()
+    {
+        if (ClassicMinimizeGlyph == null) return;
+        bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
+        bool restored = WindowState == WindowState.Maximized;
+        // The maximize glyph turns into the restore glyph while the window fills the screen.
+        MaximizeGlyph.Text = restored ? "" : "";
+        MinimizeGlyph.IsVisible = MaximizeGlyph.IsVisible = !classic;
+        ClassicMinimizeGlyph.IsVisible = classic;
+        ClassicMaximizeGlyph.IsVisible = classic && !restored;
+        ClassicRestoreGlyph.IsVisible = classic && restored;
+    }
+
+    /// <summary>App hook: set <paramref name="save"/> to false to keep the saved bounds as they are.</summary>
+    partial void AdjustSaveWindowPlacement(ref bool save);
+
+    protected override void OnClosed(EventArgs e)
+    {
+        bool savePlacement = true;
+        AdjustSaveWindowPlacement(ref savePlacement);
+        if (savePlacement) WindowPlacement.Save(this, Services.ThemeManager.SetSetting);
+        base.OnClosed(e);
+    }
+
+    private bool _hidingToTray;
+    private int _hideGeneration;
+
+    /// <summary>Fades the window out and hides it, keeping everything in it, and saves where it sat
+    /// as a real close would. It fades back in when shown again.</summary>
+    private void HideToTray()
+    {
+        if (_hidingToTray) return;
+        StopRecording(apply: null);
+        _hidingToTray = true;
+        CommitPendingText();
+        bool savePlacement = true;
+        AdjustSaveWindowPlacement(ref savePlacement);
+        if (savePlacement) WindowPlacement.Save(this, Services.ThemeManager.SetSetting);
+        int generation = ++_hideGeneration;
+        Anim.FadeOut(RootGrid, () =>
+        {
+            // Asked to show again during the fade, or the app is going: leave the window be.
+            if (generation != _hideGeneration || App.Instance.IsExiting) return;
+            Hide();
+            _hidingToTray = false;
+        });
+    }
+
+    /// <summary>Show was asked for while the window was still fading out: the hide is called off
+    /// and the window fades back in.</summary>
+    internal void CancelHideToTray()
+    {
+        if (!_hidingToTray) return;
+        _hidingToTray = false;
+        _hideGeneration++;
+        FadeInContent();
+    }
+
+    /// <summary>The XAML translator leaves out MouseLeftButtonDown, so the drags are wired here.</summary>
     partial void BeforeWorkAreaFit();
 
-    /// <summary>On Windows the window fades out on its way to the tray and a Show during the fade
-    /// calls the hide off. The Linux window hides at once, so there is never a fade to call off.</summary>
-    internal void CancelHideToTray() { }
+    private void MainWindow_SourceInitialized(object? sender, EventArgs e)
+    {
+        BeforeWorkAreaFit();
+        ToolbarGrid.MouseLeftButtonDown += Toolbar_MouseDown;
+        foreach (var grip in new[] { ResizeGripDots, ResizeGripLines })
+        {
+            grip.MouseLeftButtonDown += ResizeGrip_MouseDown;
+            grip.Cursor = Services.LayoutDirection.GripCursor(grip.FlowDirection);
+        }
+    }
+
+    private void ApplyGrainTexture() => GrainTexture.Apply(this, GrainBrushNames);
+
+    /// <summary>Content fade-in on open; RootGrid starts at Opacity="0" in XAML.</summary>
+    private void FadeInContent() => Anim.FadeIn(RootGrid);
+
+    private void RestoreWindowPlacement() => WindowPlacement.Restore(this, Services.ThemeManager.GetSetting);
+
+    /// <summary>The grip's corner follows the layout: bottom-left in a right-to-left window.</summary>
+    private void ResizeGrip_MouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (WindowState != WindowState.Normal) return;
+        e.Handled = true;
+        var grip = sender as FrameworkElement ?? this;
+        DragEdge(grip.FlowDirection == FlowDirection.RightToLeft ? Avalonia.Controls.WindowEdge.SouthWest : Avalonia.Controls.WindowEdge.SouthEast);
+    }
+
+    /// <summary>The toolbar's empty space drags the window like the title bar.</summary>
+    private void Toolbar_MouseDown(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+        DragMove();
+    }
+
+    private void MinimizeBtn_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void MaximizeBtn_Click(object sender, RoutedEventArgs e)
+        => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void CloseBtn_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+    {
+        // No handler for the link or a failed launch must not take the window down.
+        try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
+        catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+        e.Handled = true;
+    }
+
+    /// <summary>The system menu's commands. Move and Size start Windows' keyboard loops, which Linux
+    /// window managers keep for themselves (Alt+F7 and Alt+F8), so those two do nothing here.</summary>
+    private void SendSysCommand(int cmd)
+    {
+        switch (cmd)
+        {
+            case SC_RESTORE: WindowState = WindowState.Normal; break;
+            case SC_MINIMIZE: WindowState = WindowState.Minimized; break;
+            case SC_MAXIMIZE: WindowState = WindowState.Maximized; break;
+            case SC_CLOSE: Close(); break;
+        }
+    }
 }

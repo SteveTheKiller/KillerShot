@@ -90,7 +90,7 @@ public sealed class FilesTabState
 
 public partial class FilesWorkspace : UserControl, IDisposable
 {
-    private sealed class Session
+    internal sealed class Session
     {
         public int Active { get; set; }
         public FilesTabState[] Tabs { get; set; } = [];
