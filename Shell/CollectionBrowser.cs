@@ -20,7 +20,7 @@ internal sealed record CollectionChoice(string Source, string StoredName, IReadO
     public string AccessibleName => Name + ", " + Detail;
 }
 
-internal sealed class CollectionBrowser : ListBox
+internal sealed partial class CollectionBrowser : ListBox
 {
     /// <summary>Fills a row's own card. Returns false for rows that have no card of their own
     /// (All captures, Unfiled), which keep the sidebar's menu.</summary>
@@ -72,7 +72,7 @@ internal sealed class CollectionBrowser : ListBox
     // The card is rebuilt each time it opens, so names, counts and KillerPDF are current.
     private void Row_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        if (sender is not ListBoxItem { DataContext: CollectionChoice choice, ContextMenu: { } menu } row || RowMenu is not { } fill) return;
+        if (sender is not ListBoxItem { DataContext: CollectionChoice choice, ContextMenu: ContextMenu menu } row || RowMenu is not { } fill) return;
         if (_pendingCard != null || menu.IsOpen) { e.Handled = true; return; }
         fill(choice, menu);
         HoldToolTips(row, menu);
@@ -112,7 +112,12 @@ internal sealed class CollectionBrowser : ListBox
         _pendingCard = null;
         if (RowMenu is not { } fill) return;
         var item = Items.OfType<CollectionChoice>().FirstOrDefault(c => c.Source == key.Source && c.StoredName == key.StoredName);
-        if (item == null || ItemContainerGenerator.ContainerFromItem(item) is not ListBoxItem { ContextMenu: { } card } row || card.IsOpen) return;
+#if WINDOWS
+        var container = ItemContainerGenerator.ContainerFromItem(item);
+#else
+        var container = item == null ? null : ContainerFromItem(item);
+#endif
+        if (item == null || container is not ListBoxItem { ContextMenu: ContextMenu card } row || card.IsOpen) return;
         fill(item, card);
         HoldToolTips(row, card);
         card.PlacementTarget = row;
@@ -120,127 +125,22 @@ internal sealed class CollectionBrowser : ListBox
         card.IsOpen = true;
     }
 
-    /// <summary>The pointer stays on the tile while its card is open, so the tile's tooltip would
-    /// open again on top of the card's header. Tooltips under the row stay off until the card closes.</summary>
-    private static void HoldToolTips(ListBoxItem row, ContextMenu menu)
-    {
-        var held = new List<DependencyObject>();
-        void Walk(DependencyObject node)
-        {
-            if (node is FrameworkElement { ToolTip: not null } tipped && ToolTipService.GetIsEnabled(tipped))
-            {
-                ToolTipService.SetIsEnabled(tipped, false);
-                held.Add(tipped);
-            }
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++) Walk(VisualTreeHelper.GetChild(node, i));
-        }
-        Walk(row);
-        if (held.Count == 0) return;
-        // A tooltip that opened while the pointer rested on the tile stays up behind a card opened in code, since
-        // only a real right-click tells the tooltip service to close it.
-        foreach (var source in PresentationSource.CurrentSources.OfType<System.Windows.Interop.HwndSource>().ToList())
-        {
-            var root = source.RootVisual;
-            var tip = root as ToolTip ?? (root != null && VisualTreeHelper.GetChildrenCount(root) > 0 ? VisualTreeHelper.GetChild(root, 0) as ToolTip : null);
-            if (tip is { IsOpen: true, PlacementTarget: { } target } && held.Contains(target)) tip.IsOpen = false;
-        }
-        // A tooltip whose hover delay was already running when the card opened in code still shows on top of
-        // it, since turning the tooltip off does not stop a pending one. Its opening is refused instead.
-        static void Refuse(object sender, ToolTipEventArgs e) => e.Handled = true;
-        foreach (var element in held.OfType<FrameworkElement>()) element.ToolTipOpening += Refuse;
-        void Release(object? sender, RoutedEventArgs e)
-        {
-            menu.Closed -= Release;
-            foreach (var element in held)
-            {
-                element.ClearValue(ToolTipService.IsEnabledProperty);
-                if (element is FrameworkElement framework) framework.ToolTipOpening -= Refuse;
-            }
-        }
-        menu.Closed += Release;
-    }
-
     public CollectionBrowser()
     {
         Background = Brushes.Transparent;
         BorderThickness = new Thickness(0);
         Padding = new Thickness(0);
-        HorizontalContentAlignment = HorizontalAlignment.Stretch;
         Controls.SidebarEdgeFade.Attach(this);
 #if !WINDOWS
         AddHandler(PointerPressedEvent, RightPressPreview, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 #endif
-        Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("""
-            <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ListBox">
-                <Border Background="{TemplateBinding Background}" ClipToBounds="False">
-                    <ScrollViewer x:Name="PART_ScrollViewer" Focusable="False" ClipToBounds="False" CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                        <ScrollViewer.Template><ControlTemplate TargetType="ScrollViewer">
-                            <Grid ClipToBounds="False">
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.Column="0"
-                                    Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" CanContentScroll="{TemplateBinding CanContentScroll}"/>
-                                <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Panel.ZIndex="10" Orientation="Vertical" Cursor="Arrow"
-                                    Minimum="0" Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
-                                    Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
-                                    Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
-                            </Grid>
-                        </ControlTemplate></ScrollViewer.Template>
-                        <!-- The gutters sit inside the viewport, which clips: pile photos reach a few
-                             pixels past their card and stay whole there, at the top as at the sides.
-                             The top is 5: with the row's 2px margin and 5px padding that is the 12px a
-                             pile photo can reach above its preview, and no more, so the first card starts
-                             close to the Files tabs. -->
-                        <ItemsPresenter Margin="8,5,8,0"/>
-                    </ScrollViewer>
-                </Border>
-            </ControlTemplate>
-            """);
-        ScrollViewer.SetHorizontalScrollBarVisibility(this, ScrollBarVisibility.Disabled);
-        VirtualizingPanel.SetIsVirtualizing(this, true);
-        VirtualizingPanel.SetVirtualizationMode(this, VirtualizationMode.Recycling);
-        // Pixel scrolling, as in the capture grid and KillerShell's folder tree. Item scrolling counts
-        // whole cards, so the bar ran on past the last card into empty sidebar.
-        VirtualizingPanel.SetScrollUnit(this, ScrollUnit.Pixel);
         AutomationProperties.SetName(this, LocaleManager.Loc("Str_Strip_Collection"));
-        ItemTemplate = (DataTemplate)System.Windows.Markup.XamlReader.Parse("""
-            <DataTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                          xmlns:s="clr-namespace:KillerShot.Shell;assembly=KillerShot">
-                <s:CollectionPreview/>
-            </DataTemplate>
-            """);
-        ItemContainerStyle = RowStyle();
+        ApplyLook();
     }
-
-    /// <summary>The sidebar's rows: hover, grain and the selection fill. The scenes use it too.</summary>
-    internal static Style RowStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
-            <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                   xmlns:c="clr-namespace:KillerShot.Controls;assembly=KillerShot" TargetType="ListBoxItem">
-                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                <Setter Property="Padding" Value="5"/>
-                <Setter Property="Margin" Value="0,2"/>
-                <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
-                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
-                    <Grid>
-                        <Border x:Name="row" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                        <!-- Grain over the hover fill, under the row's content, as on menu rows and card tiles. -->
-                        <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        <ContentPresenter x:Name="content" Margin="{TemplateBinding Padding}"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/><Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/></Trigger>
-                        <Trigger Property="c:DropHighlight.IsActive" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/></Trigger>
-                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate></Setter.Value></Setter>
-            </Style>
-            """);
 }
 
 /// <summary>A small photo preview for a virtualized collection row.</summary>
-public sealed class CollectionPreview : StackPanel
+public sealed partial class CollectionPreview : StackPanel
 {
     private readonly Grid _photos = new() { Height = 78, ClipToBounds = true };
     private readonly Canvas _pile = new() { ClipToBounds = false };
@@ -274,31 +174,10 @@ public sealed class CollectionPreview : StackPanel
         _captions.Children.Add(_count);
         var labelContent = new Grid();
         var selectionWash = new Border();
-        selectionWash.Style = (Style)System.Windows.Markup.XamlReader.Parse("""
-            <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Border">
-                <Style.Triggers>
-                    <MultiDataTrigger><MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding Style}" Value="pile"/>
-                        <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"/>
-                    </MultiDataTrigger.Conditions><Setter Property="Background" Value="{DynamicResource SelectionBg}"/></MultiDataTrigger>
-                </Style.Triggers>
-            </Style>
-            """);
         labelContent.Children.Add(selectionWash);
         labelContent.Children.Add(_captions);
         _label.Child = labelContent;
-        _label.Style = (Style)System.Windows.Markup.XamlReader.Parse("""
-            <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Border">
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Style}" Value="pile">
-                        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
-                        <!-- A 1px ring of the background around the selection wash; the text keeps its
-                             room inside the wash (Refresh pads the captions). -->
-                        <Setter Property="Padding" Value="1"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-            """);
+        StyleLabel(selectionWash);
         Children.Add(_label);
         _photos.SizeChanged += (_, _) => PlaceScatteredPhotos();
         DataContextChanged += (_, _) => Refresh();
@@ -307,17 +186,17 @@ public sealed class CollectionPreview : StackPanel
     }
 
     /// <summary>The family's bar shadow weight: present on the modern themes, zero on flat ones like 98SE.</summary>
-    private double PileShadowOpacity() => TryFindResource("BarShadowOpacity") is double opacity ? opacity : 0;
+    private double PileShadowOpacity() => this.TryFindResource("BarShadowOpacity") is double opacity ? opacity : 0;
 
     internal void Relocalize()
     {
         if (DataContext is not CollectionChoice choice) return;
         _name.Text = choice.Name;
         _count.Text = choice.Detail;
-        ToolTip = choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName;
+        SetTip(choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName);
         DependencyObject? parent = this;
         while (parent != null && parent is not ListBoxItem) parent = VisualTreeHelper.GetParent(parent);
-        if (parent is ListBoxItem row) row.GetBindingExpression(AutomationProperties.NameProperty)?.UpdateTarget();
+        if (parent is ListBoxItem row) RenameRow(row, choice);
     }
 
     private async void Refresh()
@@ -348,7 +227,7 @@ public sealed class CollectionPreview : StackPanel
         _label.Effect = choice.Style == "pile"
             ? new DropShadowEffect { Color = Colors.Black, BlurRadius = 8, ShadowDepth = 2, Opacity = PileShadowOpacity() }
             : null;
-        ToolTip = choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName;
+        SetTip(choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName);
         if (!IsLoaded) return;
         var preview = choice.Preview.Take(choice.Style == "pile" ? 12 : 4).Reverse().ToArray();
         var bitmaps = new BitmapSource?[preview.Length];
@@ -435,7 +314,7 @@ public sealed class CollectionPreview : StackPanel
                 };
                 Controls.SideArrow.SetGlyph(button, next ? "" : "");
                 string name = next ? "Str_PreviewNext" : "Str_PreviewPrevious";
-                button.SetResourceReference(ToolTipProperty, name);
+                TipFromResource(button, name);
                 button.SetResourceReference(AutomationProperties.NameProperty, name);
                 button.Click += (_, e) => { current =(current + (next ? 1 : bitmaps.Length - 1)) % bitmaps.Length; Show(); e.Handled = true; };
                 _photos.Children.Add(button);
@@ -474,8 +353,7 @@ public sealed class CollectionPreview : StackPanel
             frame.Height = height;
             Canvas.SetLeft(frame, x - width / 2);
             Canvas.SetTop(frame, y - height / 2);
-            frame.RenderTransformOrigin = new Point(.5, .5);
-            frame.RenderTransform = new RotateTransform(angle);
+            TurnAboutCenter(frame, angle);
         }
     }
 }

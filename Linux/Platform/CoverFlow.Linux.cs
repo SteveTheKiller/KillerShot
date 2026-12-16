@@ -1,3 +1,5 @@
+using System.Windows;
+using AvDrawingContext = Avalonia.Media.DrawingContext;
 using AvMatrix = Avalonia.Matrix;
 using AvPoint = Avalonia.Point;
 
@@ -24,7 +26,24 @@ internal sealed partial class CoverFlow
         public double Angle, X, Z;
     }
 
-    private void InitScene() => _aim = _viewCenterY;
+    /// <summary>The layer the cards are drawn on. The kit's drawn base hands OnRender its WPF-shaped
+    /// context, which cannot draw a drawing through a perspective matrix, so the scene is one child
+    /// visual that takes Avalonia's own context. It covers the control and lets the pointer through.</summary>
+    private sealed class Scene(CoverFlow owner) : Avalonia.Controls.Control
+    {
+        public override void Render(AvDrawingContext context) => owner.DrawScene(context);
+    }
+
+    private Scene? _scene;
+
+    private void InitScene()
+    {
+        _aim = _viewCenterY;
+        _scene = new Scene(this) { IsHitTestVisible = false };
+        VisualChildren.Add(_scene);
+    }
+
+    private void Redraw() => _scene?.InvalidateVisual();
 
     // ---- layout ----
 
@@ -39,14 +58,19 @@ internal sealed partial class CoverFlow
             };
     }
 
-    protected override Size MeasureOverride(Size availableSize) =>
-        new(double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width,
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var size = new Size(double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width,
             double.IsInfinity(availableSize.Height) ? 220 : availableSize.Height);
+        _scene?.Measure(size);
+        return size;
+    }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
         int before = Window;
         UpdateCamera(finalSize);
+        _scene?.Arrange(new Rect(finalSize));
         // A wider carousel (a maximized window) needs more pictures on each side to reach its ends.
         if (Window > before) Avalonia.Threading.Dispatcher.UIThread.Post(Rebuild, Avalonia.Threading.DispatcherPriority.Render);
         return finalSize;
@@ -56,12 +80,12 @@ internal sealed partial class CoverFlow
     {
         _aim = aim;
         if (fieldOfView is double fov) _fieldOfView = fov;
-        InvalidateVisual();
+        Redraw();
     }
 
     // ---- cards ----
 
-    private void RemoveCard(Card card) => InvalidateVisual();
+    private void RemoveCard(Card card) => Redraw();
 
     private Card CreateCard(int index)
     {
@@ -82,7 +106,7 @@ internal sealed partial class CoverFlow
             },
         };
         reflection.Children.Add(face);
-        InvalidateVisual();
+        Redraw();
         return new Card { Face = face, Reflection = reflection, Width = w, Height = h };
     }
 
@@ -91,13 +115,13 @@ internal sealed partial class CoverFlow
         card.Angle = angle;
         card.X = x;
         card.Z = z;
-        InvalidateVisual();
+        Redraw();
     }
 
     /// <summary>Drawing sorts the cards itself, every frame.</summary>
     private static void OrderCards() { }
 
-    protected override void OnRender(DrawingContext dc)
+    private void DrawScene(AvDrawingContext dc)
     {
         if (Bounds.Width <= 0 || Bounds.Height <= 0) return;
         foreach (var (_, card) in _cards.OrderByDescending(kv => Math.Abs(kv.Key - _position)))
@@ -123,7 +147,7 @@ internal sealed partial class CoverFlow
 
     /// <summary>Draws a w by h drawing so its corners land on the four points given, top left first
     /// and clockwise.</summary>
-    private static void Draw(DrawingContext dc, DrawingGroup drawing, double w, double h, AvPoint topLeft, AvPoint topRight, AvPoint bottomRight, AvPoint bottomLeft)
+    private static void Draw(AvDrawingContext dc, DrawingGroup drawing, double w, double h, AvPoint topLeft, AvPoint topRight, AvPoint bottomRight, AvPoint bottomLeft)
     {
         if (w <= 0 || h <= 0) return;
         var map = AvMatrix.CreateScale(1 / w, 1 / h) * SquareToQuad(topLeft, topRight, bottomRight, bottomLeft);

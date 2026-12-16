@@ -102,7 +102,7 @@ internal sealed class ScenesPage : Grid
         heading.SetResourceReference(TextBlock.TextProperty, "Str_Scene_Sources");
         heading.SetResourceReference(TextBlock.FontFamilyProperty, "HeadingFont");
         HeadingAccent.SetEnabled(heading, true);
-        _rows.ItemContainerStyle = CollectionBrowser.RowStyle();
+        CollectionBrowser.UseRowStyle(_rows);
         _rows.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _rows.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_Sources");
         ScrollViewer.SetHorizontalScrollBarVisibility(_rows, ScrollBarVisibility.Disabled);

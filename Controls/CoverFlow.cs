@@ -104,9 +104,21 @@ internal sealed partial class CoverFlow :
     /// <summary>The front picture changed.</summary>
     public event Action? SelectionChanged;
 
+#if WINDOWS
     public static readonly DependencyProperty SelectedIndexProperty = DependencyProperty.Register(
         nameof(SelectedIndex), typeof(int), typeof(CoverFlow),
         new FrameworkPropertyMetadata(0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnSelectedIndexChanged, CoerceSelectedIndex));
+#else
+    // Avalonia's own typed property coerces and binds both ways; the kit's WPF-shaped registration does neither.
+    public static readonly Avalonia.StyledProperty<int> SelectedIndexProperty = Watched(Avalonia.AvaloniaProperty.Register<CoverFlow, int>(
+        nameof(SelectedIndex), 0, defaultBindingMode: Avalonia.Data.BindingMode.TwoWay, coerce: (d, value) => (int)CoerceSelectedIndex(d, value)));
+
+    private static Avalonia.StyledProperty<int> Watched(Avalonia.StyledProperty<int> property)
+    {
+        property.Changed.AddClassHandler<CoverFlow>((d, e) => OnSelectedIndexChanged(d, new(e.Property, e.OldValue, e.NewValue)));
+        return property;
+    }
+#endif
 
     public int SelectedIndex
     {
@@ -162,7 +174,7 @@ internal sealed partial class CoverFlow :
         FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(this);
         ClipToBounds = true;
         InitScene();
-        IsVisibleChanged += (_, _) => { Rebuild(); QueueSelectedPreview(); };
+        this.IsVisibleChanged += (_, _) => { Rebuild(); QueueSelectedPreview(); };
         Loaded += (_, _) =>
         {
             ThemeManager.ThemeChanged += RefreshCards;
@@ -385,7 +397,7 @@ internal sealed partial class CoverFlow :
             h = Math.Min(MaxPictureHeight, h + captionBand + inset * 2);
             var stock = CardColors.StripCard();
             var drawing = new DrawingGroup();
-            double corner = ThemeManager.Current == Theme.SE98 ? 0 : .03;
+            double corner = ThemeManager.Current == Services.Theme.SE98 ? 0 : .03;
             drawing.Children.Add(new GeometryDrawing(new SolidColorBrush(stock), null,
                 new RectangleGeometry(new Rect(0, 0, w, h), corner, corner)));
             double pictureWidth = Math.Min(w - inset * 2, (h - captionBand - inset) * aspect);

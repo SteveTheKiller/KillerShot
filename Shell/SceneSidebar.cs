@@ -34,7 +34,7 @@ internal sealed class SceneSidebar : Border
         Background = Brushes.Transparent;
         Padding = new Thickness(8, 2, 8, 6);
         ClipToBounds = true;
-        _list.ItemContainerStyle = CollectionBrowser.RowStyle();
+        CollectionBrowser.UseRowStyle(_list);
         _list.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _list.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
