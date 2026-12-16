@@ -26,6 +26,7 @@ public partial class App : Application
         }
         KillerFamily.Compat.TreeExtensions.TrackInput();
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/Controls/Controls.xaml")));
+        Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/Controls/FilesStyles.xaml")));
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/AppStyles.xaml")));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         LocaleManager.Initialize();

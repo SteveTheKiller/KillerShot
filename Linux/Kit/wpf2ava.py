@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape, quoteattr
 KIT=os.path.dirname(os.path.abspath(__file__)); SRC=os.path.dirname(os.path.dirname(KIT)); OUT=os.path.join(SRC,'Linux','gen')
 auto=collections.Counter(); dropped=collections.Counter(); hand=collections.Counter()
 HEAD='xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:KillerFamily.Compat" xmlns:s="using:System.Windows" xmlns:controls="using:KillerShot.Controls" xmlns:svc="using:KillerShot.Services" xmlns:local="using:KillerShot.Shell" xmlns:kfc="using:KillerFamily.Controls" xmlns:icons="using:KillerShot.Controls" xmlns:theme="using:KillerFamily.Theming" xmlns:kl="using:KillerFamily.Layout" xmlns:a11y="using:KillerFamily.Accessibility"'
-TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decimal','TimeSpan','Uri','Object')},'sys:Double':'x:Double','sys:Boolean':'x:Boolean','sys:String':'x:String','Visibility':'s:Visibility','x:Null':'c:NullResource',
+TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decimal','TimeSpan','Uri','Object')},'sys:Double':'x:Double','sys:Boolean':'x:Boolean','sys:String':'x:String','Visibility':'s:Visibility','BooleanToVisibilityConverter':'c:BooleanToVisibilityConverter','x:Null':'c:NullResource',
  'DropShadowEffect':'DropShadowDirectionEffect','a11y:Glyph':'TextBlock','ContextMenu':'c:ContextMenu','MenuItem':'c:MenuItem','Popup':'c:Popup','Control':'TemplatedControl','Grid':'c:Grid','kl:UnclippedGrid':'c:Grid','controls:PickerBorder':'controls:PickerBorder','icons:AppIcon':'controls:AppIcon'}
 DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptions.EdgeMode','RecognizesAccessKey','po:Freeze','ColorInterpolationMode','SnapsToDevicePixels','AlternationCount','VirtualizingPanel.ScrollUnit','TextOptions.TextFormattingMode','TextOptions.TextRenderingMode',
  'ToolTipService.ShowDuration','SelectionOpacity','CanContentScroll','ScrollViewer.CanContentScroll','KeyboardNavigation.DirectionalNavigation','FocusVisualStyle',
@@ -16,10 +16,11 @@ DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptio
 EVENTS={'MouseWheel','MouseLeftButtonDown','MouseLeftButtonUp','ToolTipOpening','MouseDoubleClick','PreviewKeyDown','DragDelta','DragCompleted','ContextMenuOpening','PreviewMouseRightButtonDown','PreviewMouseLeftButtonDown','PreviewMouseWheel','MouseRightButtonDown','Checked','Unchecked','MouseMove','PreviewMouseMove','PreviewMouseLeftButtonUp','LostMouseCapture','PreviewMouseDown','MouseRightButtonUp'}
 events=[]; ROW='x:Object'; rowtype=[ROW]; LATE_BOUND=set(); OWN_HINTS=set()   # configure() fills these in
 REN={'Panel.ZIndex':'ZIndex','ToolTip':'ToolTip.Tip','SelectionTextBrush':'SelectionForegroundBrush','Viewport':'DestinationRect','ToolTipService.InitialShowDelay':'ToolTip.ShowDelay',
- 'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','ButtonBase.Click':'Button.Click'}
+ 'ColumnHeaderStyle':'ColumnHeaderTheme','RowStyle':'RowTheme','CellStyle':'CellTheme','Style':'Theme','ItemContainerStyle':'ItemContainerTheme','ContentTemplate':'ContentTemplate','Viewbox':'SourceRect','MappingMode':None,'WindowChrome.IsHitTestVisibleInChrome':'c:Wpf.InChrome','StrokeLineJoin':'StrokeJoin','StrokeStartLineCap':'StrokeLineCap','StrokeEndLineCap':None,'ButtonBase.Click':'Button.Click'}
 PSEUDO={('IsMouseOver','True'):':pointerover',('IsPressed','True'):':pressed',('IsEnabled','False'):':disabled',('IsSelected','True'):':selected',('IsKeyboardFocusWithin','True'):':focus-within',
  ('AlternationIndex','1'):':nth-child(even)',('SortDirection','{x:Static cm:ListSortDirection.Ascending}'):':sortascending',('SortDirection','{x:Static cm:ListSortDirection.Descending}'):':sortdescending',
- ('SortDirection','Ascending'):':sortascending',('SortDirection','Descending'):':sortdescending',('IsFocused','True'):':focus',('IsKeyboardFocused','True'):':focus',('DisplayIndex','0'):':nth-child(1)',('IsDragging','True'):':pressed',('IsChecked','True'):':checked',('IsHighlighted','True'):':selected',('IsDropDownOpen','True'):':dropdownopen'}
+ ('SortDirection','Ascending'):':sortascending',('SortDirection','Descending'):':sortdescending',('IsFocused','True'):':focus',('IsKeyboardFocused','True'):':focus',('DisplayIndex','0'):':nth-child(1)',('IsDragging','True'):':pressed',('IsChecked','True'):':checked',('IsHighlighted','True'):':selected',('IsDropDownOpen','True'):':dropdownopen',
+ ('HasItems','False'):':empty',('HasItems','True'):':not(:empty)'}
 COMPACT='{Binding Tag, ElementName=RootBorder}'
 # What a keyed style's data triggers watch, bound on the element that uses the style.
 WATCH={'PickerName':{'c:Wpf.On':'{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}','c:Wpf.Switch':'{Binding IsFolder}'},'PickerMeta':{'c:Wpf.On':'{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}'}}
@@ -49,6 +50,8 @@ def attr(tag,k,v):
     """One WPF attribute -> (name, value) or None when dropped."""
     if k.startswith('xmlns'): return None
     if k.startswith(('kl:','snap:','theme:Bevel')) or k in DROP_ATTR or f'{k}@{tag}' in DROP_ATTR: dropped[k]+=1; return None
+    # WPF's routed editing commands: the text field card fills its own tiles as it opens.
+    if k=='Command' and v.startswith('ApplicationCommands.'): dropped['routed editing command']+=1; return None
     auto['attributes']+=1
     v=val(v)
     if k=='x:Name' and (tag.startswith('DataGrid') and tag.endswith('Column') or tag.endswith(('Transform','Definition'))): return None
@@ -316,7 +319,8 @@ def load(p):
     return minidom.parseString(raw.encode('utf-8')).documentElement
 def write(p,s):
     p=os.path.join(OUT,p); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s)
-def dictionary(p,keys=None,dest=None):
+def dictionary(p,keys=None,dest=None,parts=()):
+    """parts names hand-written themes in Kit, such as Slider, for the controls whose WPF template Avalonia cannot take."""
     ch=[]
     root=load(p)
     # No combo here is typed into, so the dark one's edit field and the trigger that shows it stay behind.
@@ -330,7 +334,8 @@ def dictionary(p,keys=None,dest=None):
         ch.append(conv(k))
     extra=''
     if p=='Controls/Controls.xaml': extra=''.join(open(os.path.join(KIT,f+'.axaml.txt')).read() for f in('ScrollBar','Menus')); hand['lines in ScrollBar and Menus']+=extra.count('\n')
-    tail=open(os.path.join(KIT,'Scrolling.axaml.txt')).read() if extra else ''; hand['lines in Scrolling']+=tail.count('\n')
+    for f in parts: own=open(os.path.join(KIT,f+'.axaml.txt')).read(); extra+=own; hand['lines in '+f]+=own.count('\n')
+    tail=open(os.path.join(KIT,'Scrolling.axaml.txt')).read() if p=='Controls/Controls.xaml' else ''; hand['lines in Scrolling']+=tail.count('\n')
     write(dest or p.replace('.xaml','.axaml'),f'<ResourceDictionary {HEAD}>\n'+extra+''.join(c if isinstance(c,str) else c.out(1) for c in ch)+tail+'</ResourceDictionary>\n')
     return len(ch)
 # ---- What an app's translate.py calls ----------------------------------------------------------

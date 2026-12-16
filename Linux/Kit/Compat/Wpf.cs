@@ -264,6 +264,19 @@ public sealed class GeometryDrawing(IBrush? fill, Pen? line, Geometry? outline)
 }
 public static class ColorConverter { public static object ConvertFromString(string text) => Color.Parse(text); }
 
+/// <summary>WPF's BooleanToVisibilityConverter. A translated Visibility binding lands on IsVisible, which takes the bool as it is.</summary>
+public sealed class BooleanToVisibilityConverter : Avalonia.Data.Converters.IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        bool shown = value is true;
+        return targetType == typeof(Visibility) ? (shown ? Visibility.Visible : Visibility.Collapsed) : shown;
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is true || value is Visibility.Visible;
+}
+
 // ---- Collection views: one shared view per collection, as WPF's default view is ----
 public sealed class ListCollectionView(IEnumerable source) : IEnumerable, System.Collections.Specialized.INotifyCollectionChanged
 {
