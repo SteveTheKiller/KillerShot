@@ -616,27 +616,7 @@ namespace KillerShot.Controls
             return face;
         });
 
-        private static LinearGradientBrush Fade(Color from, Color to, bool down) => new()
-        {
-            StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
-            EndPoint = new Avalonia.RelativePoint(down ? 0 : 1, down ? 1 : 0, Avalonia.RelativeUnit.Relative),
-            GradientStops = { new GradientStop(from, 0), new GradientStop(to, 1) },
-        };
-
-        private static LinearGradientBrush HueStripBrush()
-        {
-            var g = new LinearGradientBrush
-            {
-                StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
-                EndPoint = new Avalonia.RelativePoint(0, 1, Avalonia.RelativeUnit.Relative),
-            };
-            for (int i = 0; i <= 6; i++) g.GradientStops.Add(new GradientStop(HsvToRgb(i * 60, 1, 1), i / 6.0));
-            return g;
-        }
 #else
-        /// <summary>A two-stop fade across (left to right) or down (top to bottom).</summary>
-        private static LinearGradientBrush Fade(Color from, Color to, bool down) => new(from, to, down ? 90 : 0);
-
         private static ControlTemplate MakeChoiceTemplate(Type targetType)
         {
             var border = new FrameworkElementFactory(typeof(Border)) { Name = "face" };
@@ -688,13 +668,21 @@ namespace KillerShot.Controls
             return t;
         }
 
+#endif
+
+        /// <summary>A two-stop fade across (left to right) or down (top to bottom).</summary>
+        private static LinearGradientBrush Fade(Color from, Color to, bool down) => new()
+        {
+            StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(down ? 0 : 1, down ? 1 : 0),
+            GradientStops = { new GradientStop(from, 0), new GradientStop(to, 1) },
+        };
+
         private static LinearGradientBrush HueStripBrush()
         {
-            var g = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+            var g = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
             for (int i = 0; i <= 6; i++) g.GradientStops.Add(new GradientStop(HsvToRgb(i * 60, 1, 1), i / 6.0));
             return g;
         }
-#endif
 
         // ---- Color math / parsing ----
 

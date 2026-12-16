@@ -107,6 +107,8 @@ public partial class MainWindow
     private void MainWindow_SourceInitialized(object? sender, EventArgs e)
     {
         BeforeWorkAreaFit();
+        // A default or saved size larger than this monitor's work area is shrunk and moved onto it.
+        KillerFamily.Windowing.WorkAreaFit.Fit(this);
         ToolbarGrid.MouseLeftButtonDown += Toolbar_MouseDown;
         foreach (var grip in new[] { ResizeGripDots, ResizeGripLines })
         {
