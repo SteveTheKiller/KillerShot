@@ -26,9 +26,34 @@ internal sealed class CollectionBrowser : ListBox
     /// (All captures, Unfiled), which keep the sidebar's menu.</summary>
     internal Func<CollectionChoice, ContextMenu, bool>? RowMenu { get; set; }
 
+#if WINDOWS
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
         base.PrepareContainerForItemOverride(element, item);
+        PrepareRow(element, item);
+    }
+
+    protected override void ClearContainerForItemOverride(DependencyObject element, object item)
+    {
+        ClearRow(element);
+        base.ClearContainerForItemOverride(element, item);
+    }
+#else
+    protected override void PrepareContainerForItemOverride(Avalonia.Controls.Control container, object? item, int index)
+    {
+        base.PrepareContainerForItemOverride(container, item, index);
+        PrepareRow(container, item);
+    }
+
+    protected override void ClearContainerForItemOverride(Avalonia.Controls.Control container)
+    {
+        ClearRow(container);
+        base.ClearContainerForItemOverride(container);
+    }
+#endif
+
+    private void PrepareRow(object element, object? item)
+    {
         if (element is not ListBoxItem row) return;
         row.ContextMenuOpening -= Row_ContextMenuOpening;
         row.ContextMenu = null;
@@ -39,10 +64,9 @@ internal sealed class CollectionBrowser : ListBox
         row.ContextMenuOpening += Row_ContextMenuOpening;
     }
 
-    protected override void ClearContainerForItemOverride(DependencyObject element, object item)
+    private void ClearRow(object element)
     {
         if (element is ListBoxItem row) { row.ContextMenuOpening -= Row_ContextMenuOpening; row.ContextMenu = null; }
-        base.ClearContainerForItemOverride(element, item);
     }
 
     // The card is rebuilt each time it opens, so names, counts and KillerPDF are current.
@@ -60,10 +84,24 @@ internal sealed class CollectionBrowser : ListBox
     // once the reload has settled, at the pointer, the way a right-click card does.
     private (string Source, string StoredName)? _pendingCard;
 
+#if WINDOWS
     protected override void OnPreviewMouseRightButtonDown(System.Windows.Input.MouseButtonEventArgs e)
     {
         base.OnPreviewMouseRightButtonDown(e);
-        if (ContainerFromElement(this, e.OriginalSource as DependencyObject) is not ListBoxItem { IsSelected: false, DataContext: CollectionChoice choice, ContextMenu: not null }) return;
+        NoteRightPress(ContainerFromElement(this, e.OriginalSource as DependencyObject));
+    }
+#else
+    /// <summary>Avalonia has no preview right-button call, so the constructor tunnels the press here.</summary>
+    private void RightPressPreview(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsRightButtonPressed || e.Source is not Avalonia.Visual source) return;
+        NoteRightPress(Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ListBoxItem>(source, includeSelf: true));
+    }
+#endif
+
+    private void NoteRightPress(object? container)
+    {
+        if (container is not ListBoxItem { IsSelected: false, DataContext: CollectionChoice choice, ContextMenu: not null }) return;
         _pendingCard = (choice.Source, choice.StoredName);
         Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, OpenPendingCard);
     }
@@ -129,6 +167,9 @@ internal sealed class CollectionBrowser : ListBox
         Padding = new Thickness(0);
         HorizontalContentAlignment = HorizontalAlignment.Stretch;
         Controls.SidebarEdgeFade.Attach(this);
+#if !WINDOWS
+        AddHandler(PointerPressedEvent, RightPressPreview, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+#endif
         Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("""
             <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="ListBox">
                 <Border Background="{TemplateBinding Background}" ClipToBounds="False">

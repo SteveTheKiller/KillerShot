@@ -24,7 +24,7 @@
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService*.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
-    <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs" />
+    <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs;..\Controls\VirtualizingWrapPanel.cs;..\Controls\ThemeTransition.cs" />
     <WindowsOnly Include="..\Controls\HighContrastResources.cs;..\Controls\WorkAreaFit.cs;..\Controls\CursorTooltipPlacement.cs;..\Controls\UnclippedGrid.cs" />
     <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />
   </ItemGroup>

@@ -1,0 +1,197 @@
+using System.Collections.Specialized;
+using System.Runtime.CompilerServices;
+using System.Windows;
+using Avalonia.Input;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+
+namespace System.Windows
+{
+    /// <summary>WPF's data object, as far as KillerShot reads and writes one: files, a picture,
+    /// text, the shell's drop effect hints, and in-process objects keyed by type.</summary>
+    public interface IDataObject
+    {
+        object? GetData(string format);
+        object? GetData(Type format);
+        bool GetDataPresent(string format);
+        bool GetDataPresent(Type format);
+        void SetData(string format, object data);
+        void SetData(string format, object data, bool autoConvert);
+        void SetData(object data);
+    }
+
+    public static class DataFormats
+    {
+        public const string FileDrop = "FileDrop";
+        public const string Bitmap = "Bitmap";
+        public const string Text = "Text";
+        public const string UnicodeText = "UnicodeText";
+    }
+
+    [Flags]
+    public enum DragDropKeyStates
+    {
+        None = 0, LeftMouseButton = 1, RightMouseButton = 2, ShiftKey = 4, ControlKey = 8, MiddleMouseButton = 16, AltKey = 32,
+    }
+
+    /// <summary>
+    /// A data object that holds its formats in memory. On Linux the clipboard and drag and drop
+    /// speak Avalonia's IDataTransfer, so this one is filled from a transfer when something arrives
+    /// and turned into one when KillerShot hands something over. Only files, a bitmap, text and
+    /// in-process objects cross; Windows-only hints such as "Preferred DropEffect" stay in memory.
+    /// </summary>
+    public class DataObject : IDataObject
+    {
+        private readonly Dictionary<string, object> _formats = new(StringComparer.OrdinalIgnoreCase);
+        private readonly IDataTransfer? _transfer;
+
+        public DataObject() { }
+        public DataObject(object data) => SetData(data);
+        internal DataObject(IDataTransfer transfer) => _transfer = transfer;
+
+        public object? GetData(string format)
+        {
+            if (_formats.TryGetValue(format, out var held)) return held;
+            if (_transfer is not { } transfer) return null;
+            object? read = format switch
+            {
+                DataFormats.FileDrop => Paths(transfer.TryGetFiles()),
+                DataFormats.Bitmap => transfer.TryGetBitmap(),
+                DataFormats.Text or DataFormats.UnicodeText => transfer.TryGetText(),
+                _ => null,
+            };
+            if (read != null) _formats[format] = read;
+            return read;
+        }
+
+        public object? GetData(Type format)
+            => _formats.TryGetValue(format.FullName!, out var held) ? held
+                : _transfer?.TryGetValue(InProcess(format)) is { } value && format.IsInstanceOfType(value) ? value : null;
+
+        public bool GetDataPresent(string format) => GetData(format) != null;
+        public bool GetDataPresent(Type format) => GetData(format) != null;
+        public void SetData(string format, object data) => _formats[format] = data;
+        public void SetData(string format, object data, bool autoConvert) => _formats[format] = data;
+        public void SetData(object data) => _formats[data.GetType().FullName!] = data;
+        public void SetImage(Avalonia.Media.Imaging.Bitmap image) => _formats[DataFormats.Bitmap] = image;
+        public void SetText(string text) => _formats[DataFormats.UnicodeText] = text;
+        public void SetFileDropList(StringCollection paths) => _formats[DataFormats.FileDrop] = paths.Cast<string>().ToArray();
+
+        internal static DataFormat<object> InProcess(Type type) => DataFormat.CreateInProcessFormat<object>(type.FullName!);
+
+        private static string[]? Paths(IStorageItem[]? items)
+        {
+            var paths = items?.Select(item => item.TryGetLocalPath()).OfType<string>().ToArray();
+            return paths is { Length: > 0 } ? paths : null;
+        }
+
+        /// <summary>What this object holds, as a transfer for the clipboard. Files become storage
+        /// items through the window's storage provider; a PNG stream becomes the bitmap when no
+        /// bitmap was set.</summary>
+        internal DataTransfer ToTransfer(IStorageProvider? storage)
+        {
+            var transfer = new DataTransfer();
+            var item = new DataTransferItem();
+            bool any = false;
+            var image = _formats.GetValueOrDefault(DataFormats.Bitmap) as Avalonia.Media.Imaging.Bitmap;
+            if (image == null && _formats.GetValueOrDefault("PNG") is Stream png)
+            {
+                png.Position = 0;
+                image = new Avalonia.Media.Imaging.Bitmap(png);
+            }
+            if (image != null) { item.SetBitmap(image); any = true; }
+            if ((_formats.GetValueOrDefault(DataFormats.UnicodeText) ?? _formats.GetValueOrDefault(DataFormats.Text)) is string text)
+            {
+                item.SetText(text);
+                any = true;
+            }
+            if (any) transfer.Add(item);
+            if (_formats.GetValueOrDefault(DataFormats.FileDrop) is string[] paths && storage != null)
+                foreach (string path in paths)
+                    if (Transfers.Wait(storage.TryGetFileFromPathAsync(path)) is { } file)
+                        transfer.Add(DataTransferItem.CreateFile(file));
+            return transfer;
+        }
+    }
+}
+
+namespace KillerShot
+{
+    /// <summary>The pieces of WPF's clipboard and drag events the shared files use, on Avalonia's.</summary>
+    internal static class Transfers
+    {
+        private static readonly ConditionalWeakTable<DragEventArgs, StrongBox<DragDropEffects>> Allowed = [];
+        private static readonly ConditionalWeakTable<DragEventArgs, DataObject> Wrapped = [];
+
+        /// <summary>Waits for the platform with the window still running, two seconds at most, the
+        /// way the kit's Clipboard.GetText does. Another program can take its time to answer.</summary>
+        internal static T? Wait<T>(Task<T> task)
+        {
+            if (!task.IsCompleted)
+            {
+                var frame = new DispatcherFrame();
+                _ = Task.WhenAny(task, Task.Delay(2000)).ContinueWith(_ => frame.Continue = false);
+                Dispatcher.UIThread.PushFrame(frame);
+            }
+            return task.IsCompletedSuccessfully ? task.Result : default;
+        }
+
+        private static TopLevel? Top => Avalonia.Application.Current?.ApplicationLifetime
+            is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: { } window } ? window : null;
+
+        extension(KillerFamily.Compat.Clipboard)
+        {
+            public static void SetDataObject(IDataObject data, bool copy)
+            {
+                if (Top is not { Clipboard: { } board } top || data is not DataObject held) return;
+                Wait(board.SetDataAsync(held.ToTransfer(top.StorageProvider)).ContinueWith(_ => true));
+                if (copy) Wait(board.FlushAsync().ContinueWith(_ => true));
+            }
+
+            /// <summary>What is on the clipboard now: files, a picture and text are read at once,
+            /// because the platform's transfer is only good while it is being read.</summary>
+            public static IDataObject? GetDataObject()
+            {
+                if (Top is not { Clipboard: { } board }) return null;
+                if (Wait(board.TryGetDataAsync()) is not { } transfer) return null;
+                using (transfer)
+                {
+                    var data = new DataObject();
+                    var files = Wait(transfer.TryGetFilesAsync())?.Select(item => item.TryGetLocalPath()).OfType<string>().ToArray();
+                    if (files is { Length: > 0 }) data.SetData(DataFormats.FileDrop, files);
+                    if (Wait(transfer.TryGetBitmapAsync()) is { } bitmap) data.SetImage(bitmap);
+                    if (Wait(transfer.TryGetTextAsync()) is { } text) data.SetText(text);
+                    return data;
+                }
+            }
+
+            public static void SetFileDropList(StringCollection paths)
+            {
+                var data = new DataObject();
+                data.SetFileDropList(paths);
+                SetDataObject(data, true);
+            }
+        }
+
+        extension(DragEventArgs e)
+        {
+            /// <summary>The drag's data, wrapped once per event so a SetData on it sticks.</summary>
+            public IDataObject Data => Wrapped.GetValue(e, args => new DataObject(args.DataTransfer));
+
+            /// <summary>What the source allows. Avalonia hands that over in DragEffects and then
+            /// takes the answer back in the same property, so the first value read is kept.</summary>
+            public DragDropEffects AllowedEffects => Allowed.GetValue(e, args => new StrongBox<DragDropEffects>(args.DragEffects)).Value!;
+
+            public DragDropEffects Effects
+            {
+                get => e.DragEffects;
+                set { _ = e.AllowedEffects; e.DragEffects = value; }
+            }
+
+            public DragDropKeyStates KeyStates =>
+                ((e.KeyModifiers & KeyModifiers.Control) != 0 ? DragDropKeyStates.ControlKey : 0)
+                | ((e.KeyModifiers & KeyModifiers.Shift) != 0 ? DragDropKeyStates.ShiftKey : 0)
+                | ((e.KeyModifiers & KeyModifiers.Alt) != 0 ? DragDropKeyStates.AltKey : 0);
+        }
+    }
+}
