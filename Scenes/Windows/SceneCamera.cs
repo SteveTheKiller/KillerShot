@@ -8,8 +8,6 @@ using KillerShot.Services;
 
 namespace KillerShot.Scenes;
 
-internal enum CameraState { Off, Starting, On, Stopping }
-
 /// <summary>
 /// The showing scene as a camera that Teams, Zoom and other apps can pick. Windows 11 makes the
 /// camera, and it lasts as long as this does: it is gone when KillerShot stops it, exits or crashes.

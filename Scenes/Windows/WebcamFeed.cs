@@ -3,9 +3,6 @@ using KillerShot.Native;
 
 namespace KillerShot.Scenes;
 
-/// <param name="Target">What a source keeps to find this webcam again.</param>
-internal sealed record Webcam(string Name, string Target);
-
 /// <summary>
 /// A webcam through the Media Foundation source reader, which also decodes whatever the webcam
 /// sends. Windows shares webcams, so it can be in use in another app at the same time.
