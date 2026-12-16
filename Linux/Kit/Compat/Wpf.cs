@@ -66,7 +66,14 @@ public static class WpfExtensions
         public Window? MainWindow => (app.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?.MainWindow as Window;
         public object FindResource(object key) => app.TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());
     }
-    public static object? FindName(this Avalonia.Controls.Control scope, string name) => Avalonia.Controls.NameScopeExtensions.Find<object>(scope, name);
+    public static object? FindName(this Avalonia.Controls.Control scope, string name) =>
+        Registered.TryGetValue(scope, out var own) && own.TryGetValue(name, out var found) ? found : Avalonia.Controls.NameScopeExtensions.Find<object>(scope, name);
+
+    // Avalonia closes a window's name scope once its XAML has loaded, so a name given later in code
+    // is kept here, beside the element it was registered on, and FindName looks here first.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Control, Dictionary<string, object>> Registered = new();
+    public static void RegisterName(this Avalonia.Controls.Control scope, string name, object element) => Registered.GetOrCreateValue(scope)[name] = element;
+    public static void UnregisterName(this Avalonia.Controls.Control scope, string name) { if (Registered.TryGetValue(scope, out var own)) own.Remove(name); }
 
     public static object? TryFindResource(this IResourceHost host, object key) =>
         // WPF falls back to the application's resources even before the element is in a window.

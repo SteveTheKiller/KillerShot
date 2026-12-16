@@ -6,12 +6,21 @@ using System.Windows.Media;
 using KillerShot.Controls;
 using KillerShot.Services;
 using KillerTools.Qr;
+#if WINDOWS
+using QrCard = System.Windows.Controls.ToolTip;
+using TextClipboard = System.Windows.Clipboard;
+#else
+// Avalonia's tooltip only opens on hover, so the card is a popup that carries the tooltip's face.
+using QrCard = KillerFamily.Compat.Popup;
+// Inside a window, a bare Clipboard is Avalonia's own TopLevel.Clipboard property.
+using TextClipboard = KillerFamily.Compat.Clipboard;
+#endif
 
 namespace KillerShot.Shell;
 
 public partial class MainWindow
 {
-    private ToolTip? _qrResultCard;
+    private QrCard? _qrResultCard;
 
     private void ShowQrCard(QrResult result, Button anchor)
         => ShowPayloadCard(result.Text, anchor, "QR");
@@ -73,13 +82,13 @@ public partial class MainWindow
         }
         var copy = Action("Str_Btn_Copy", "QrCopy", () =>
         {
-            try { Clipboard.SetText(payload); }
+            try { TextClipboard.SetText(payload); }
             catch (Exception error) { StatusText.Text = error.Message; }
         });
         if (QrPayload.WifiPassword(payload) is { Length: > 0 } password)
             Action("Str_Qr_CopyPassword", "QrCopyPassword", () =>
             {
-                try { Clipboard.SetText(password); }
+                try { TextClipboard.SetText(password); }
                 catch (Exception error) { StatusText.Text = error.Message; }
             });
         if (link.Disposition is QrLinkDisposition.Allowed or QrLinkDisposition.Warning)
@@ -99,14 +108,26 @@ public partial class MainWindow
                 WebLink.Open(checkedLink.Url.AbsoluteUri);
             });
         content.Children.Add(actions);
+#if WINDOWS
         var tooltip = new ToolTip
         {
             Content = content, PlacementTarget = anchor, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
             StaysOpen = true, Focusable = true, Style = (Style)FindResource(typeof(ToolTip))
         };
+#else
+        // Below the anchor, left edges lined up, as WPF's Bottom placement puts it.
+        var tooltip = new QrCard
+        {
+            Child = new ToolTip { Content = content, Focusable = true }, PlacementTarget = anchor,
+            Placement = Avalonia.Controls.PlacementMode.Bottom,
+            PlacementAnchor = Avalonia.Controls.Primitives.PopupPositioning.PopupAnchor.BottomLeft,
+            PlacementGravity = Avalonia.Controls.Primitives.PopupPositioning.PopupGravity.BottomRight,
+            StaysOpen = true,
+        };
+#endif
         _qrResultCard = tooltip;
-        if (FindName("QrResultCard") != null) UnregisterName("QrResultCard");
-        RegisterName("QrResultCard", tooltip);
+        if (this.FindName("QrResultCard") != null) this.UnregisterName("QrResultCard");
+        this.RegisterName("QrResultCard", tooltip);
         content.PreviewKeyDown += (_, e) =>
         {
             if (e.Key != Key.Escape) return;
