@@ -22,7 +22,7 @@ namespace KillerShot.Shell
             InitChromeExtras();
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, WhatsNewOverlay);
-            IsVisibleChanged += FollowOwnerVisibility;
+            this.IsVisibleChanged += FollowOwnerVisibility;
             var titleFrames = System.Windows.Media.Imaging.BitmapDecoder.Create(
                 new System.Uri("pack://application:,,,/Resources/kst-icon.ico"),
                 System.Windows.Media.Imaging.BitmapCreateOptions.None,
@@ -50,7 +50,7 @@ namespace KillerShot.Shell
 
             Controls.FlyoutPlacement.UsePane(FlyoutCorner);
             // Back from the tray: the same window, faded in as on first open.
-            IsVisibleChanged += (_, e) => { if (e.NewValue is true && IsLoaded) FadeInContent(); };
+            this.IsVisibleChanged += (_, e) => { if (e.NewValue is true && IsLoaded) FadeInContent(); };
             // The editor can be picked in Window mode like any other app's window.
             SourceInitialized += (_, _) => Capture.WindowCapture.AllowOwnWindow(new System.Windows.Interop.WindowInteropHelper(this).Handle, true);
             Closed += (_, _) => Capture.WindowCapture.AllowOwnWindow(new System.Windows.Interop.WindowInteropHelper(this).Handle, false);

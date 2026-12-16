@@ -41,7 +41,7 @@ internal sealed class CaptureBar : Window
         UseLayoutRounding = true;
         WindowStartupLocation = WindowStartupLocation.Manual;
         Left = -20000; Top = -20000;
-        SetResourceReference(ForegroundProperty, "TextBrush");
+        this.SetResourceReference(ForegroundProperty, "TextBrush");
         // The bar is title-bar height, like the mode dropdown in it: every control is the same
         // height, two pixels inside the card and its 1px border. 98SE's 22px bar would leave 16px,
         // which cuts the bottom off the dropdown's text, so the controls never go below 20px there.
@@ -183,7 +183,7 @@ internal sealed class CaptureBar : Window
 
     private void RememberPosition()
     {
-        var position = PointToScreen(new Point());
+        var position = this.PointToScreen(new Point());
         Settings.Set("CaptureBar.X", ((int)position.X).ToString(CultureInfo.InvariantCulture));
         Settings.Set("CaptureBar.Y", ((int)position.Y).ToString(CultureInfo.InvariantCulture));
     }

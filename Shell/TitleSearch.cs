@@ -36,8 +36,13 @@ namespace KillerShot.Shell
             {
                 if (!IsTitleSearchTarget(e.OriginalSource as DependencyObject)) CollapseEmptyTitleSearch();
             }), handledEventsToo: true);
+#if WINDOWS
             AddHandler(Keyboard.LostKeyboardFocusEvent,
                 new KeyboardFocusChangedEventHandler((_, _) => QueueTitleSearchAutoHide()), handledEventsToo: true);
+#else
+            AddHandler(Avalonia.Input.InputElement.LostFocusEvent, (_, _) => QueueTitleSearchAutoHide(),
+                Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
+#endif
             SearchBox.TextChanged += (_, _) => QueueTitleSearchAutoHide();
             Deactivated += (_, _) => CollapseEmptyTitleSearch();
         }

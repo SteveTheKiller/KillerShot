@@ -16,8 +16,8 @@ public partial class MainWindow
 
     private void InitImageDrop()
     {
-        AllowDrop = true;
-        PreviewDragEnter += (_, e) =>
+        this.AllowDrop = true;
+        PreviewDragEnter +=(_, e) =>
         {
             if (Library.IsVisible && Library.FilesActive) { EndDropImage(); return; }
             EndDropImage();

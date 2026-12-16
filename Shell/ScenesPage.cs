@@ -76,7 +76,7 @@ internal sealed class ScenesPage : Grid
             if (Current is { } source) SourceMenu?.Invoke(source, _stage.ContextMenu); else e.Handled = true;
         };
         _emptyNew = new Button { Content = SceneSidebar.PlusAnd("Str_Scene_New"), Margin = new Thickness(0, 14, 0, 0), HorizontalAlignment = HorizontalAlignment.Center };
-        _emptyNew.SetResourceReference(StyleProperty, "PrimaryButton");
+        _emptyNew.SetResourceReference(Control.StyleProperty,"PrimaryButton");
         _emptyNew.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_New");
         _emptyNew.Click += (_, _) => NewRequested?.Invoke();
         _emptyText.Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xCC, 0xD0));
@@ -127,7 +127,7 @@ internal sealed class ScenesPage : Grid
         panel.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
         panel.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
         var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(14, 14, 14, 14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
-        scroll.SetResourceReference(StyleProperty, "OverlayScrollViewer");
+        scroll.SetResourceReference(Control.StyleProperty,"OverlayScrollViewer");
         _side.Child = scroll;
         _side.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
         SetColumn(_side, 1);
@@ -136,7 +136,7 @@ internal sealed class ScenesPage : Grid
         _poll = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(400) };
         _poll.Tick += (_, _) => RefreshStates();
         studio.Changed += Rebuild;
-        IsVisibleChanged += (_, _) => Watch();
+        this.IsVisibleChanged += (_, _) => Watch();
         SyncTheme();
         Rebuild();
     }
@@ -279,7 +279,7 @@ internal sealed class ScenesPage : Grid
         _lines.Add((source, name, detail));
         var icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(source.Kind)).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0) };
         var eye = new Button { Content = source.Visible ? "" : "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Width = 28, Height = 26, Padding = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
-        eye.SetResourceReference(StyleProperty, "ToolbarButton");
+        eye.SetResourceReference(Control.StyleProperty,"ToolbarButton");
 #if WINDOWS
         eye.SetBinding(Control.ForegroundProperty,new System.Windows.Data.Binding("Foreground") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(ListBoxItem), 1) });
 #else
@@ -422,7 +422,7 @@ internal sealed class ScenesPage : Grid
         var change = new Button { Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(0, 2, 0, 6), HorizontalAlignment = HorizontalAlignment.Stretch };
         change.SetResourceReference(ContentControl.ContentProperty, "Str_Scene_Change");
         change.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_Change");
-        change.SetResourceReference(StyleProperty, "OutlineButton");
+        change.SetResourceReference(Control.StyleProperty,"OutlineButton");
         change.Click += (_, _) => ChangeRequested?.Invoke(source, change);
         _settings.Children.Add(change);
         Choice("Str_Scene_Shape", [(SourceShape.Rectangle, "Str_Tool_Rectangle"), (SourceShape.Rounded, "Str_Scene_Rounded"), (SourceShape.Circle, "Str_Scene_Circle")], source.Shape, shape => { source.Shape = shape; _studio.Moved(); });
@@ -479,7 +479,7 @@ internal sealed class ScenesPage : Grid
     {
         var swatch = new Border { Height = 12, Width = 110, Background = new SolidColorBrush(SceneArt.ColorOf(now())) };
         var button = new Button { Content = swatch, Width = FieldWidth, Padding = new Thickness(8, 6, 8, 6) };
-        button.SetResourceReference(StyleProperty, "OutlineButton");
+        button.SetResourceReference(Control.StyleProperty,"OutlineButton");
         button.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_Color");
         button.Click += (_, _) => ColorRequested?.Invoke(now(), set);
         return Line("Str_Btn_Color", button);
@@ -524,7 +524,7 @@ internal sealed class ScenesPage : Grid
             Text = now, AcceptsReturn = lines, TextWrapping = lines ? TextWrapping.Wrap : TextWrapping.NoWrap, MinHeight = lines ? 52 : 0,
             ContextMenu = Application.Current?.TryFindResource("TextInputContextMenu") as ContextMenu,
         };
-        box.SetResourceReference(StyleProperty, "DarkTextBox");
+        box.SetResourceReference(Control.StyleProperty,"DarkTextBox");
         box.SetResourceReference(Control.FontFamilyProperty, "UiFont");
         box.SetResourceReference(AutomationProperties.NameProperty, key);
         box.TextChanged += (_, _) => typed(box.Text);

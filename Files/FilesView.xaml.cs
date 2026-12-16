@@ -69,8 +69,8 @@ public partial class FilesView : UserControl, IDisposable
         ViewIconsBtn.Tag = mode == 1 ? "on" : null;
         ViewDetailsBtn.Tag = mode == 2 ? "on" : null;
         Settings.Set("Files.Mode", mode.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        ResultsList.ItemTemplate = (DataTemplate)FindResource(mode switch { 1 => "TileTemplate", 2 => "DetailsRowTemplate", _ => "CompactListRowTemplate" });
-        ResultsList.ItemsPanel = (ItemsPanelTemplate)FindResource(mode switch { 1 => "PanelWrap", 2 => "PanelStack", _ => "PanelWrapVertical" });
+        ResultsList.ItemTemplate = (DataTemplate)this.FindResource(mode switch { 1 => "TileTemplate", 2 => "DetailsRowTemplate", _ => "CompactListRowTemplate" });
+        ResultsList.ItemsPanel = (ItemsPanelTemplate)this.FindResource(mode switch { 1 => "PanelWrap", 2 => "PanelStack", _ => "PanelWrapVertical" });
         ScrollViewer.SetHorizontalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto);
     }

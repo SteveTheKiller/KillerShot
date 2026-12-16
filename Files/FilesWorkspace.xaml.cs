@@ -455,7 +455,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // As in KillerShell, the strip shows once a second tab opens, and only over a Files page.
         bool show = TabsShown;
         TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : ActualWidth) - TabButtonRoom);
+        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : this.ActualWidth) - TabButtonRoom);
         bool overflow = available / _tabMin < _tabs.Count;
         int count = overflow ? Math.Max(1, (int)((available - TabButtonRoom) / _tabMin)) : _tabs.Count;
         count = Math.Min(count, _tabs.Count);
@@ -469,7 +469,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         else if (active >= _tabWindow + count) _tabWindow = active - count + 1;
         // In the title bar the strip stands clear of the page's rounded corners, so no tab squares one.
         bool fills = !TabsInTitle && !overflow && TabStripHost.Width >= available - 0.5;
-        var radius = (CornerRadius)FindResource("PanelCornerRadius");
+        var radius = (CornerRadius)this.FindResource("PanelCornerRadius");
         bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
         for (int i = 0; i < _tabs.Count; i++)
         {

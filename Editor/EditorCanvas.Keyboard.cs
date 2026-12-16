@@ -233,7 +233,7 @@ public sealed partial class EditorCanvas
     internal Point ScreenToImage(Point screen) => ToImage(PointFromScreen(screen));
 
     /// <summary>Screen pixels one image pixel covers at the current zoom and display scaling.</summary>
-    internal double ScreenPixelsPerImagePixel => (PointToScreen(ToView(new Point(1, 0))) - PointToScreen(ToView(new Point(0, 0)))).X;
+    internal double ScreenPixelsPerImagePixel => (this.PointToScreen(ToView(new Point(1, 0))) - this.PointToScreen(ToView(new Point(0, 0)))).X;
 
     /// <summary>Replaces a mark with a changed copy and returns what is now on the picture.</summary>
     internal Annotation ChangeMark(Annotation mark, Func<Annotation, Annotation> change)

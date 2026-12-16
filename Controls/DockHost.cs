@@ -136,7 +136,7 @@ namespace KillerFamily.Layout
         public DockHost()
         {
             _splitter = new GridSplitter { Background = Brushes.Transparent, Focusable = true, ResizeBehavior = GridResizeBehavior.PreviousAndNext };
-            SetZIndex(_splitter, 2);
+            Panel.SetZIndex(_splitter, 2);
 #if !WINDOWS
             _splitter.Template = SplitterLook();
 #else
@@ -172,7 +172,7 @@ namespace KillerFamily.Layout
 
             // The collapse chevron, styled like the rail's other buttons, at the rail's start.
             _toggle = new Button { FontSize = 16 };
-            _toggle.SetResourceReference(StyleProperty, "RailButton");
+            _toggle.SetResourceReference(Control.StyleProperty, "RailButton");
             _toggle.Click += (_, _) => Toggle();
         }
 
@@ -344,7 +344,7 @@ namespace KillerFamily.Layout
                 FinishSlide(to);
                 done();
             };
-            BeginAnimation(ExtentProperty, animation);
+            this.BeginAnimation(ExtentProperty, animation);
         }
 
         /// <summary>Ends a slide early, leaving the track where the layout puts it.</summary>
@@ -358,7 +358,7 @@ namespace KillerFamily.Layout
         {
             if (extent is double size) ApplyExtent(size);
             _sliding = false;
-            BeginAnimation(ExtentProperty, null);
+            this.BeginAnimation(ExtentProperty, null);
             SetTrackMinimum(MinPaneSize);
         }
 
@@ -449,7 +449,7 @@ namespace KillerFamily.Layout
                 else { SetColumn(element, i); SetRow(element, 0); }
                 if (!Children.Contains(element)) Children.Add(element);
             }
-            SetZIndex(_inner, 1);
+            Panel.SetZIndex(_inner, 1);
 
             _splitter.ResizeDirection = horizontal ? GridResizeDirection.Rows : GridResizeDirection.Columns;
             // The resize target occupies the pane's last pixels, leaving the rail unobstructed.

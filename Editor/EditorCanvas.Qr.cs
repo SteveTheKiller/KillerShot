@@ -20,11 +20,11 @@ public sealed partial class EditorCanvas
         foreach (var badge in _qrBadges) Children.Remove(badge);
         _qrBadges.Clear();
         _qrResults = results;
-        SetResourceReference(QrOutlineBrushProperty, "PrimaryBrush");
+        this.SetResourceReference(QrOutlineBrushProperty, "PrimaryBrush");
         foreach (var result in results)
         {
             var badge = new Button { Content = "\uED14", Tag = "on", ToolTip = result.Text, Width = 20, Height = 20 };
-            badge.SetResourceReference(StyleProperty, "RailButton");
+            badge.SetResourceReference(Control.StyleProperty, "RailButton");
             AutomationProperties.SetAutomationId(badge, "QrBadge-" + _qrBadges.Count);
             AutomationProperties.SetName(badge, "QR " + (_qrBadges.Count + 1));
             badge.Click += (_, e) => { e.Handled = true; QrClicked?.Invoke(result, badge); };

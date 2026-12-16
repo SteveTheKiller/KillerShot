@@ -227,7 +227,7 @@ namespace KillerShot.Shell
                 FolderCaptures.Changed -= OnLibraryChanged;
                 CardColors.Changed -= OnLibraryChanged;
             };
-            IsVisibleChanged += (_, _) => { if (IsVisible && _dirty) Reload(); };
+            this.IsVisibleChanged += (_, _) => { if (IsVisible && _dirty) Reload(); };
             SizeChanged += (_, _) =>
             {
                 if (_view is "grid" or "timeline" && TilesPerRow() != _tilesPerRow) BuildRows();
@@ -481,7 +481,7 @@ namespace KillerShot.Shell
         private int TilesPerRow()
         {
             double tile = (_view == "timeline" ? TimelineTileWidth : GridTileWidth) + 14 + TileGap;
-            double room = ActualWidth - 16 - 8 - 18 - (_view == "timeline" ? TimelineGutter : 0);
+            double room = this.ActualWidth - 16 - 8 - 18 - (_view == "timeline" ? TimelineGutter : 0);
             return Math.Max(1, (int)(room / tile));
         }
 
@@ -653,7 +653,7 @@ namespace KillerShot.Shell
 
             var slider = new Slider
             {
-                Style = (Style)FindResource("LibSlider"), MaxWidth = 560, Minimum = 0, Margin = new Thickness(0, -8, 0, 0),
+                Style = (Style)this.FindResource("LibSlider"), MaxWidth = 560, Minimum = 0, Margin = new Thickness(0, -8, 0, 0),
                 Focusable = false, IsTabStop = false,
                 Visibility = row.Items.Count > 1 ? Visibility.Visible : Visibility.Collapsed,
             };
@@ -690,7 +690,7 @@ namespace KillerShot.Shell
                 content.Children.Add(VideoMark.Wrap(QrMark.Wrap(image, item.HasQr), VideoCaptures.IsVideo(item)));
                 content.Children.Add(caption);
                 content.Children.Add(detail);
-                var tile = new Button { Style = (Style)FindResource("LibTile"), Content = content, Tag = item };
+                var tile = new Button { Style = (Style)this.FindResource("LibTile"), Content = content, Tag = item };
                 // No card box unless the user picked a card color: the capture, title and date sit on the pane.
                 if (picked) tile.SetResourceReference(BackgroundProperty, "CaptureCardBrush");
                 else tile.Background = Brushes.Transparent;

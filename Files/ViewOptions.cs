@@ -152,7 +152,7 @@ public partial class FilesView
             FileDensityBtn.ToolTip = TryFindResource(densityKeys[ViewState.Density]);
             string[] arrowNames = ["ColNameArrow", "ColFolderArrow", "ColSizeArrow", "ColModifiedArrow", "ColTypeArrow", "ColCreatedArrow"];
             for (int i = 0; i < arrowNames.Length; i++)
-                if (FindName(arrowNames[i]) is TextBlock arrow) arrow.Text = Navigation.SortIndex == i + 1 ? Navigation.SortAsc ? "\uE70E" : "\uE70D" : "";
+                if (this.FindName(arrowNames[i]) is TextBlock arrow) arrow.Text = Navigation.SortIndex == i + 1 ? Navigation.SortAsc ? "\uE70E" : "\uE70D" : "";
         }
         finally { _syncingOptions = false; }
     }

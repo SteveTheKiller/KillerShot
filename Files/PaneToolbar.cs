@@ -115,7 +115,7 @@ public partial class FilesView
                 {
                     Content = "x", Width = 26, Height = 26, FontSize = 14,
                     Padding = new Thickness(0), Margin = new Thickness(10, 0, 0, 0),
-                    Style = (Style)FindResource("DangerButton"),
+                    Style = (Style)this.FindResource("DangerButton"),
                     VerticalAlignment = VerticalAlignment.Center,
                 };
                 remove.Click += (_, re) =>
@@ -195,14 +195,14 @@ public partial class FilesView
             foreach (string name in ShedOrder)
             {
                 if (remaining + (shed.Count > 0 ? chevron : 0) <= avail) break;
-                if (FindName(name) is not FrameworkElement el || el.Visibility != Visibility.Visible) continue;
+                if (this.FindName(name) is not FrameworkElement el || el.Visibility != Visibility.Visible) continue;
                 shed.Add(name);
                 remaining -= MeasuredWidth(el);
             }
             // Move only what changed, so focus and open flyout anchors are left alone.
             foreach (string name in ShedOrder.Reverse())
             {
-                if (FindName(name) is not FrameworkElement el) continue;
+                if (this.FindName(name) is not FrameworkElement el) continue;
                 bool inOverflow = OverflowPanel.Children.Contains(el);
                 if (shed.Contains(name) == inOverflow) continue;
                 OverflowPopup.IsOpen = false;

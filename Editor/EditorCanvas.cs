@@ -49,7 +49,7 @@ public sealed partial class EditorCanvas :
         Focusable = true;
         Background = Brushes.Transparent;
         Cursor = Cursors.Cross;
-        SnapsToDevicePixels = true;
+        this.SnapsToDevicePixels = true;
         Services.ImageDrag.Attach(this, point =>
         {
             if (Tool != ToolKind.Select || _doc == null || HitTest(ToImage(point)) != null) return null;
@@ -184,7 +184,7 @@ public sealed partial class EditorCanvas :
         dc.Pop();
 
         // Chrome drawn in view units so it stays one pixel wide at any zoom.
-        var accent = TryFindResource("PrimaryBrush") as Brush ?? Brushes.Teal;
+        var accent = this.TryFindResource("PrimaryBrush") as Brush ?? Brushes.Teal;
         DrawQrOutlines(dc);
         var dash = new Pen(accent, 1) { DashStyle = new DashStyle([4, 3], 0) };
         foreach (var mark in SelectedMarks)
@@ -227,7 +227,7 @@ public sealed partial class EditorCanvas :
         {
             _dragging = false;
             _stroke = null;
-            ReleaseMouseCapture();
+            this.ReleaseMouseCapture();
         }
         _box = null;
         SetTool(Tool);   // restores the tool's cursor
@@ -296,7 +296,7 @@ public sealed partial class EditorCanvas :
             _box = new Rect(_start, _start);
             _stroke = null;
             _dragging = true;
-            CaptureMouse();
+            this.CaptureMouse();
             e.Handled = true;
             InvalidateVisual();
             return;
@@ -322,7 +322,7 @@ public sealed partial class EditorCanvas :
             if (GripRect() is { } grip && grip.Contains(e.GetPosition(this)))
             {
                 _resizing = _dragging = true;
-                CaptureMouse();
+                this.CaptureMouse();
                 e.Handled = true;
                 return;
             }
@@ -343,7 +343,7 @@ public sealed partial class EditorCanvas :
                 return;
             }
             _dragging = _selected != null;
-            if (_dragging) CaptureMouse();
+            if (_dragging) this.CaptureMouse();
             InvalidateVisual();
             e.Handled = true;
             return;
@@ -353,7 +353,7 @@ public sealed partial class EditorCanvas :
         _stroke = Tool is ToolKind.Pen or ToolKind.Highlighter ? [p] : null;
         _box = _stroke == null ? new Rect(_start, _start) : null;
         _arrowEnd = p;
-        CaptureMouse();
+        this.CaptureMouse();
         e.Handled = true;
         InvalidateVisual();
     }
@@ -397,7 +397,7 @@ public sealed partial class EditorCanvas :
         base.OnMouseLeftButtonUp(e);
         if (!_dragging || _doc == null) return;
         _dragging = false;
-        ReleaseMouseCapture();
+        this.ReleaseMouseCapture();
         e.Handled = true;
 
         if (_regionPick is { } pick)
@@ -504,7 +504,7 @@ public sealed partial class EditorCanvas :
             Foreground = new SolidColorBrush(Color),
             Background = new SolidColorBrush(Color.FromArgb(0x30, 0, 0, 0)),
             BorderThickness = new Thickness(1),
-            BorderBrush = TryFindResource("PrimaryBrush") as Brush ?? Brushes.Teal,
+            BorderBrush = this.TryFindResource("PrimaryBrush") as Brush ?? Brushes.Teal,
             Padding = new Thickness(0),
             CaretBrush = new SolidColorBrush(Color),
             Text = initial,
@@ -590,7 +590,7 @@ public sealed partial class EditorCanvas :
             _box = null;
             _moveBy = _resizeBy = default;
             _resizing = false;
-            ReleaseMouseCapture();
+            this.ReleaseMouseCapture();
             InvalidateVisual();
             return true;
         }

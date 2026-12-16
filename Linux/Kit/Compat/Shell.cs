@@ -142,6 +142,17 @@ public static class ShellExtensions
             });
             set { }
         }
+        public EventHook<KeyboardFocusChangedEventArgs> LostKeyboardFocus
+        {
+            get => new(e, "lostfocus", handler =>
+            {
+                void On(object? s, RoutedEventArgs a) => handler(s!, new(null));
+                e.LostFocus += On; return () => e.LostFocus -= On;
+            });
+            set { }
+        }
+        /// <summary>Whether things can be dropped here: Avalonia keeps it as DragDrop's attached property.</summary>
+        public bool AllowDrop { get => DragDrop.GetAllowDrop(e); set => DragDrop.SetAllowDrop(e, value); }
         public bool IsMouseCaptured => PointerCapture.Last?.Pointer.Captured == e;
         public bool CaptureMouse() { PointerCapture.Last?.Pointer.Capture(e); return true; }
         public void ReleaseMouseCapture() { if (PointerCapture.Last?.Pointer is { } p && p.Captured == e) p.Capture(null); }
@@ -361,6 +372,8 @@ public class Window : Avalonia.Controls.Window
     public object FindResource(object key) => TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());
     public event EventHandler? SourceInitialized { add => Opened += value; remove => Opened -= value; }
     public event EventHandler? DpiChanged { add => ScalingChanged += value; remove => ScalingChanged -= value; }
+    /// <summary>WPF's event. Avalonia's window has a method of this name, which would hide the element's hook.</summary>
+    public new EventHook<DependencyPropertyChangedEventArgs> IsVisibleChanged { get => ((Avalonia.Controls.Control)this).IsVisibleChanged; set { } }
     public double ActualWidth => Bounds.Width;
     public double ActualHeight => Bounds.Height;
     public double Left { get => Position.X; set => Position = new((int)value, Position.Y); }

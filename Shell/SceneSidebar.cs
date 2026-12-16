@@ -45,7 +45,7 @@ internal sealed class SceneSidebar : Border
         };
 
         NewButton = new Button { Margin = new Thickness(5, 10, 5, 4), Padding = new Thickness(10, 6, 10, 6), Content = PlusAnd("Str_Scene_New") };
-        NewButton.SetResourceReference(StyleProperty, "OutlineButton");
+        NewButton.SetResourceReference(Control.StyleProperty, "OutlineButton");
         NewButton.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_New");
         NewButton.Click += (_, _) => NewRequested?.Invoke();
 

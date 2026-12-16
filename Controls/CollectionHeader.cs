@@ -22,7 +22,7 @@ internal sealed class CollectionHeader :
     {
         base.OnRender(drawing);
         if (IsKeyboardFocusWithin && ContextMenu != null && ActualWidth > 1 && ActualHeight > 1)
-            drawing.DrawRectangle(null, new Pen(TryFindResource("SelectionAccent") as Brush ?? SystemColors.HighlightBrush, 1),
+            drawing.DrawRectangle(null, new Pen(this.TryFindResource("SelectionAccent") as Brush ?? SystemColors.HighlightBrush, 1),
                 new Rect(0.5, 0.5, ActualWidth - 1, ActualHeight - 1));
     }
 

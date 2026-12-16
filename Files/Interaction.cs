@@ -196,7 +196,7 @@ public partial class FilesView
                 e.Effects = DropEffect(paths, DropTarget(e.OriginalSource as DependencyObject), e.AllowedEffects, DropModifiers(e.KeyStates));
         }
         catch (Exception error) { SetCommandError(error.Message); }
-        _dropImage?.Over(PointToScreen(e.GetPosition(this)), (int)e.Effects);
+        _dropImage?.Over(this.PointToScreen(e.GetPosition(this)), (int)e.Effects);
     }
 
     private Services.DropTargetHelper? _dropImage;
@@ -210,7 +210,7 @@ public partial class FilesView
         if (owner == null) return;
         var helper = new Services.DropTargetHelper();
         if (helper.Enter(new System.Windows.Interop.WindowInteropHelper(owner).Handle, native,
-            PointToScreen(e.GetPosition(this)), (int)e.AllowedEffects)) _dropImage = helper;
+            this.PointToScreen(e.GetPosition(this)), (int)e.AllowedEffects)) _dropImage = helper;
         else helper.Dispose();
     }
 
@@ -270,7 +270,7 @@ public partial class FilesView
         try
         {
             if (e.Data is System.Runtime.InteropServices.ComTypes.IDataObject native)
-                _dropImage?.Drop(native, PointToScreen(e.GetPosition(this)), (int)e.Effects);
+                _dropImage?.Drop(native, this.PointToScreen(e.GetPosition(this)), (int)e.Effects);
         }
         finally { _dropImage?.Dispose(); _dropImage = null; }
         if (effect != DragDropEffects.None)

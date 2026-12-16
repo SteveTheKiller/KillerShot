@@ -106,7 +106,7 @@ namespace KillerShot.Shell
             _host.Turned += RefreshDockText;
             CaptureLibrary.Changed += OnLibraryChanged;
             FolderCaptures.Changed += OnFolderChanged;
-            IsVisibleChanged += OnIsVisibleChanged;
+            this.IsVisibleChanged += OnIsVisibleChanged;
             Relayout();
             Relocalize();
         }
@@ -120,7 +120,7 @@ namespace KillerShot.Shell
             _host.SideChanged -= Relayout;
             CaptureLibrary.Changed -= OnLibraryChanged;
             FolderCaptures.Changed -= OnFolderChanged;
-            IsVisibleChanged -= OnIsVisibleChanged;
+            this.IsVisibleChanged -= OnIsVisibleChanged;
             OpenRequested = null;
             ItemMenuRequested = null;
             SourceChanged = null;
