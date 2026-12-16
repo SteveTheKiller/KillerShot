@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">بارگیری‌ها</sys:String>
     <sys:String x:Key="Str_QA_Home">خانه</sys:String>
     <sys:String x:Key="Str_QA_Pictures">تصاویر</sys:String>
+    <sys:String x:Key="Str_QA_Music">موسیقی</sys:String>
+    <sys:String x:Key="Str_QA_Videos">ویدیوها</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">دیسک محلی</sys:String>
     <sys:String x:Key="Str_Status_Ready">آماده</sys:String>
     <sys:String x:Key="Str_St_AppSize">اندازه برنامه {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} ذخیره شد</sys:String>

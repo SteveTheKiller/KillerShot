@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">Nedlastinger</sys:String>
     <sys:String x:Key="Str_QA_Home">Hjem</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musikk</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videoer</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokal disk</sys:String>
     <sys:String x:Key="Str_Status_Ready">Klar</sys:String>
     <sys:String x:Key="Str_St_AppSize">Appstørrelse {0} %</sys:String>
     <sys:String x:Key="Str_Status_Saved">Lagret {0}</sys:String>

@@ -61,6 +61,9 @@
     <sys:String x:Key="Str_QA_Downloads">Letöltések</sys:String>
     <sys:String x:Key="Str_QA_Home">Kezdőmappa</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Képek</sys:String>
+    <sys:String x:Key="Str_QA_Music">Zene</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videók</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Helyi lemez</sys:String>
     <sys:String x:Key="Str_Status_Ready">Kész</sys:String>
     <sys:String x:Key="Str_St_AppSize">Alkalmazás mérete {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">Mentve: {0}</sys:String>

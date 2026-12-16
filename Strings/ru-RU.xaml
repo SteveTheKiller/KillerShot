@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">Загрузки</sys:String>
     <sys:String x:Key="Str_QA_Home">Домашняя папка</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Изображения</sys:String>
+    <sys:String x:Key="Str_QA_Music">Музыка</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Видео</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Локальный диск</sys:String>
     <sys:String x:Key="Str_Status_Ready">Готово</sys:String>
     <sys:String x:Key="Str_St_AppSize">Размер приложения {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">Сохранено {0}</sys:String>

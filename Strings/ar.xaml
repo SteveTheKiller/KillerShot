@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">التنزيلات</sys:String>
     <sys:String x:Key="Str_QA_Home">الرئيسي</sys:String>
     <sys:String x:Key="Str_QA_Pictures">الصور</sys:String>
+    <sys:String x:Key="Str_QA_Music">الموسيقى</sys:String>
+    <sys:String x:Key="Str_QA_Videos">مقاطع الفيديو</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">القرص المحلي</sys:String>
     <sys:String x:Key="Str_Status_Ready">جاهز</sys:String>
     <sys:String x:Key="Str_St_AppSize">حجم التطبيق {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">تم حفظ {0}</sys:String>

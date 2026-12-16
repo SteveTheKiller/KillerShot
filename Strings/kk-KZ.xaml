@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">Жүктеулер</sys:String>
     <sys:String x:Key="Str_QA_Home">Үй қалтасы</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Суреттер</sys:String>
+    <sys:String x:Key="Str_QA_Music">Музыка</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Бейнелер</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Жергілікті диск</sys:String>
     <sys:String x:Key="Str_Status_Ready">Дайын</sys:String>
     <sys:String x:Key="Str_St_AppSize">Қолданба өлшемі {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} сақталды</sys:String>

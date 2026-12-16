@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">Downloads</sys:String>
     <sys:String x:Key="Str_QA_Home">Start</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videos</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokaler Datenträger</sys:String>
     <sys:String x:Key="Str_Status_Ready">Bereit</sys:String>
     <sys:String x:Key="Str_St_AppSize">App-Größe {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} gespeichert</sys:String>

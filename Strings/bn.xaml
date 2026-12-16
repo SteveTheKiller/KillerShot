@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">ডাউনলোড</sys:String>
     <sys:String x:Key="Str_QA_Home">হোম</sys:String>
     <sys:String x:Key="Str_QA_Pictures">ছবি</sys:String>
+    <sys:String x:Key="Str_QA_Music">সঙ্গীত</sys:String>
+    <sys:String x:Key="Str_QA_Videos">ভিডিও</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">স্থানীয় ডিস্ক</sys:String>
     <sys:String x:Key="Str_Status_Ready">প্রস্তুত</sys:String>
     <sys:String x:Key="Str_St_AppSize">অ্যাপের আকার {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} সংরক্ষণ করা হয়েছে</sys:String>

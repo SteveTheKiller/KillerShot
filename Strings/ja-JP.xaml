@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">ダウンロード</sys:String>
     <sys:String x:Key="Str_QA_Home">ホーム</sys:String>
     <sys:String x:Key="Str_QA_Pictures">ピクチャ</sys:String>
+    <sys:String x:Key="Str_QA_Music">ミュージック</sys:String>
+    <sys:String x:Key="Str_QA_Videos">ビデオ</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">ローカル ディスク</sys:String>
     <sys:String x:Key="Str_Status_Ready">準備完了</sys:String>
     <sys:String x:Key="Str_St_AppSize">アプリのサイズ {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} を保存しました</sys:String>

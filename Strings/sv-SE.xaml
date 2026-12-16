@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">Hämtade filer</sys:String>
     <sys:String x:Key="Str_QA_Home">Hem</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Bilder</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videor</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokal disk</sys:String>
     <sys:String x:Key="Str_Status_Ready">Klar</sys:String>
     <sys:String x:Key="Str_St_AppSize">Appstorlek {0} %</sys:String>
     <sys:String x:Key="Str_Status_Saved">Sparade {0}</sys:String>

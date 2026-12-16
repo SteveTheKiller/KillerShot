@@ -146,7 +146,7 @@ namespace KillerShot.Controls
                 IsHitTestVisible = false,
                 OpacityMask = new LinearGradientBrush
                 {
-                    StartPoint = new Point(0, 0), EndPoint = new Point(1, 0),
+                    StartPoint = KillerShot.Services.GradientPoint.At(0, 0), EndPoint = KillerShot.Services.GradientPoint.At(1, 0),
                     GradientStops =
                     {
                         new GradientStop(Colors.Transparent, 0),
@@ -263,7 +263,7 @@ namespace KillerShot.Controls
                     Height = double.NaN,
                     VerticalAlignment = VerticalAlignment.Stretch,
                     Background = AccentStripBrush(family, accent, hex),
-                    RenderTransformOrigin = new Point(0.5, 0.5),
+                    RenderTransformOrigin = KillerShot.Services.GradientPoint.At(0.5, 0.5),
                     RenderTransform = new ScaleTransform(),
                 };
                 if (ThemeManager.AccentChoiceFor(family) == accent)

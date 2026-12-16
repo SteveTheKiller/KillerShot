@@ -60,6 +60,9 @@
     <sys:String x:Key="Str_QA_Downloads">Prenosi</sys:String>
     <sys:String x:Key="Str_QA_Home">Domov</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Slike</sys:String>
+    <sys:String x:Key="Str_QA_Music">Glasba</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videoposnetki</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Lokalni disk</sys:String>
     <sys:String x:Key="Str_Status_Ready">Pripravljeno</sys:String>
     <sys:String x:Key="Str_St_AppSize">Velikost aplikacije {0}%</sys:String>
     <sys:String x:Key="Str_Status_Saved">Shranjeno: {0}</sys:String>

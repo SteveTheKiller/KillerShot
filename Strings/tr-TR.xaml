@@ -62,6 +62,9 @@
     <sys:String x:Key="Str_QA_Downloads">İndirilenler</sys:String>
     <sys:String x:Key="Str_QA_Home">Ana klasör</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Resimler</sys:String>
+    <sys:String x:Key="Str_QA_Music">Müzik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videolar</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Yerel Disk</sys:String>
     <sys:String x:Key="Str_Status_Ready">Hazır</sys:String>
     <sys:String x:Key="Str_St_AppSize">Uygulama boyutu %{0}</sys:String>
     <sys:String x:Key="Str_Status_Saved">{0} kaydedildi</sys:String>
