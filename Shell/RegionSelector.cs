@@ -410,10 +410,10 @@ internal sealed class RegionOverlay : Window
         SizeChanged += (_, _) => Redraw(_owner.CurrentSelection);
         Closed += (_, _) => _owner.Cancel();
 
-        MouseLeftButtonDown += (_, _) => { CaptureMouse(); _owner.Begin(); };
-        MouseMove += (_, _) => _owner.Move();
-        MouseLeftButtonUp += (_, _) => { ReleaseMouseCapture(); _owner.End(); };
-        MouseRightButtonUp += (_, _) => _owner.Cancel();
+        this.MouseLeftButtonDown += (_, _) => { this.CaptureMouse(); _owner.Begin(); };
+        this.MouseMove += (_, _) => _owner.Move();
+        this.MouseLeftButtonUp += (_, _) => { this.ReleaseMouseCapture(); _owner.End(); };
+        this.MouseRightButtonUp += (_, _) => _owner.Cancel();
         PreviewKeyDown += (_, e) => e.Handled = _owner.HandleKey(e.Key, Keyboard.Modifiers, Monitor);
     }
 

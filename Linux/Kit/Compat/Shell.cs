@@ -243,6 +243,20 @@ public static class ShellExtensions
         void On(object? s, AvaloniaPropertyChangedEventArgs a) { if (a.Property == Avalonia.Controls.MenuItem.IsCheckedProperty && item.IsChecked == on) handler(item, new RoutedEventArgs()); }
         item.PropertyChanged += On; return () => item.PropertyChanged -= On;
     });
+    /// <summary>WPF's first-render event: Avalonia opens the window, then the render pass after it has drawn the content.</summary>
+    extension(Avalonia.Controls.Window window)
+    {
+        public EventHook<EventArgs> ContentRendered
+        {
+            get => new(window, "rendered", handler =>
+            {
+                void On(object? s, EventArgs a) => Avalonia.Threading.Dispatcher.UIThread.Post(() => handler(window, a), Avalonia.Threading.DispatcherPriority.Background);
+                window.Opened += On;
+                return () => window.Opened -= On;
+            });
+            set { }
+        }
+    }
     /// <summary>WPF raises a UI-thread failure on the application; Avalonia raises it on the UI thread's dispatcher.</summary>
     extension(Avalonia.Application app)
     {

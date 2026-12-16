@@ -30,9 +30,19 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
     }
 }
 
-/// <summary>Linux's webcams: the video4linux capture devices, by the names their drivers give.</summary>
-internal static class WebcamFeed
+/// <summary>Linux's webcams: the video4linux capture devices, by the names their drivers give. Reading
+/// their pictures comes with the capture slice; until then a scene shows the webcam as unavailable.</summary>
+internal sealed class WebcamFeed(string target) : SceneFeed
 {
+    protected override void Open()
+    {
+        _ = target;
+        throw new SceneFeedException(FeedProblem.Other);
+    }
+
+    protected override bool Read() => false;
+    protected override void Close() { }
+
     internal static IReadOnlyList<Webcam> Available()
     {
         var list = new List<Webcam>();
