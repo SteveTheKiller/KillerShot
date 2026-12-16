@@ -153,8 +153,10 @@ public partial class FilesView
         if (paths.Length == 0) return;
         var data = new DataObject();
         data.SetFileDropList([.. paths]);
+        // Waits for the drop, so CurrentCommand stays busy until the drag is over, as on Windows.
+        await Task.Yield();
+        if (Mouse.LeftButton != MouseButtonState.Pressed) return;
         DragDrop.DoDragDrop(ResultsList, data, rows.All(MutableEntry) ? DragDropEffects.Copy | DragDropEffects.Move : DragDropEffects.Copy);
-        await Task.CompletedTask;
 #else
         using var transfer = CreateDragData();
         if (transfer == null) return;

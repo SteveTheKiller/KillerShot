@@ -59,6 +59,20 @@ public partial class MainWindow
     /// <summary>App hook: set <paramref name="save"/> to false to keep the saved bounds as they are.</summary>
     partial void AdjustSaveWindowPlacement(ref bool save);
 
+    /// <summary>Linux has no tray icon yet, so a close is an exit whatever Close to system tray says:
+    /// it goes through RequestExit, which asks about unsaved edits and flushes the marks first, and
+    /// the window closes for real once the app is on its way out.</summary>
+    protected override void OnClosing(Avalonia.Controls.WindowClosingEventArgs e)
+    {
+        if (!App.Instance.IsExiting)
+        {
+            e.Cancel = true;
+            Dispatcher.BeginInvoke(new Action(App.Instance.RequestExit));
+            return;
+        }
+        base.OnClosing(e);
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         bool savePlacement = true;

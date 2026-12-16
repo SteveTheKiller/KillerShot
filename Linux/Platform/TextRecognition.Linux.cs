@@ -3,8 +3,8 @@ namespace KillerShot.Services;
 /// <summary>
 /// Text recognition on Linux. Windows reads text with its own OCR engine, which Linux does not
 /// have, and no engine is chosen for Linux yet. Until one is, this answers the way Windows does
-/// when no recognition language is installed: no languages, no recognizer, and no text, which the
-/// text panel, auto redact and the capture flow already show as "text recognition unavailable".
+/// when no recognition language is installed: no languages, no recognizer, and no text. The text
+/// panel shows its "unavailable" line for that (Shell/TextPanel.cs).
 /// </summary>
 internal static class TextRecognition
 {

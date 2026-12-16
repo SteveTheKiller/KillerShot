@@ -145,6 +145,7 @@ namespace KillerShot
     {
         private static readonly ConditionalWeakTable<DragEventArgs, StrongBox<DragDropEffects>> Allowed = [];
         private static readonly ConditionalWeakTable<DragEventArgs, DataObject> Wrapped = [];
+        private static bool _dragging;
 
         /// <summary>Waits for the platform with the window still running, two seconds at most, the
         /// way the kit's Clipboard.GetText does. Another program can take its time to answer.</summary>
@@ -198,15 +199,30 @@ namespace KillerShot
 
         extension(DragDrop)
         {
-            /// <summary>Starts a drag of <paramref name="data"/> from the press that began the gesture.
-            /// WPF waits for the drop and returns its effect; Avalonia's drag runs on, so this returns
-            /// None at once, and the drop target does the work. Neither caller reads the result.</summary>
+            /// <summary>Drags <paramref name="data"/> from the press that began the gesture and returns
+            /// the drop's effect, as WPF does. Avalonia's drag is asynchronous, so the wait runs in a
+            /// nested frame, the way OLE's own loop does on Windows: the window keeps drawing, and the
+            /// caller only goes on once the drop has landed or the drag was called off.</summary>
             public static DragDropEffects DoDragDrop(DependencyObject source, object data, DragDropEffects allowed)
             {
+                // Moves still arrive while the frame waits; WPF keeps them from starting a second drag.
+                if (_dragging) return DragDropEffects.None;
                 var held = data as DataObject ?? new DataObject(data);
-                var storage = TopLevel.GetTopLevel(source as Avalonia.Visual)?.StorageProvider;
-                _ = KillerFamily.Compat.PointerCapture.DragFromLastPress(held.ToTransfer(storage), allowed);
-                return DragDropEffects.None;
+                var storage = (TopLevel.GetTopLevel(source as Avalonia.Visual) ?? Top)?.StorageProvider;
+                var drag = KillerFamily.Compat.PointerCapture.DragFromLastPress(held.ToTransfer(storage), allowed);
+                if (drag == null) return DragDropEffects.None;
+                _dragging = true;
+                try
+                {
+                    if (!drag.IsCompleted)
+                    {
+                        var frame = new DispatcherFrame();
+                        drag.ContinueWith(_ => frame.Continue = false, TaskScheduler.Default);
+                        Dispatcher.UIThread.PushFrame(frame);
+                    }
+                }
+                finally { _dragging = false; }
+                return drag.IsCompletedSuccessfully ? drag.Result : DragDropEffects.None;
             }
         }
 

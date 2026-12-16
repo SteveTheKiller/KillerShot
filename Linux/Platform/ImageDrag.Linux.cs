@@ -2,7 +2,7 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
-using Avalonia.Threading;
+using Avalonia.Input;
 using KillerShot.Controls;
 
 namespace KillerShot.Services;
@@ -10,7 +10,7 @@ namespace KillerShot.Services;
 /// <summary>
 /// The Linux half of ImageDrag: pictures and files leave the app through Avalonia's drag instead of
 /// OLE. A picture goes as its exported PNG file and as a bitmap, so a file manager and an image
-/// editor both take it. The drag waits in a nested frame, the way OLE's own loop does on Windows,
+/// editor both take it. DragDrop.DoDragDrop waits for the drop (Linux/Platform/DataObject.Linux.cs),
 /// so the callers still see a finished drag and can keep or delete the export.
 /// </summary>
 internal static partial class ImageDrag
@@ -60,19 +60,13 @@ internal static partial class ImageDrag
         }
     }
 
-    /// <summary>Runs the drag from the press that began it and waits for the drop.</summary>
+    /// <summary>Lets go of the pointer, as Mouse.Capture(null) does on Windows, so an owner that took
+    /// it for the press does not hold it through the drag, then drags and waits for the drop.</summary>
     private static DragDropEffects Drag(DataObject data)
     {
+        if (KillerFamily.Compat.PointerCapture.Last?.Pointer is { Captured: not null } pointer) pointer.Capture(null);
         var top = Avalonia.Application.Current?.ApplicationLifetime
             is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: { } window } ? window : null;
-        var drag = KillerFamily.Compat.PointerCapture.DragFromLastPress(data.ToTransfer(top?.StorageProvider), DragDropEffects.Copy);
-        if (drag == null) return DragDropEffects.None;
-        if (!drag.IsCompleted)
-        {
-            var frame = new DispatcherFrame();
-            drag.ContinueWith(_ => frame.Continue = false, TaskScheduler.Default);
-            Dispatcher.UIThread.PushFrame(frame);
-        }
-        return drag.IsCompletedSuccessfully ? drag.Result : DragDropEffects.None;
+        return DragDrop.DoDragDrop(top!, data, DragDropEffects.Copy);
     }
 }
