@@ -69,6 +69,9 @@ def main_window():
     load=w.load
     def named(p):
         e=load(p)
+        # WindowChrome made the title bar drag the window on Windows; MainWindow.Linux.cs hooks it by name, as in Killendar.
+        for g in e.getElementsByTagName('Grid'):
+            if g.getAttribute('Background')=='{DynamicResource TitleBarBrush}' and g.getAttribute('Grid.Row')=='0': g.setAttribute('x:Name','TitleBarGrid'); break
         # The ink is drawn by a Border here, so a grid that carries it gets one behind its content, as in Killendar.
         for g in list(e.getElementsByTagName('Grid')):
             if not g.getAttribute('icons:ThemeMotif.Part'): continue

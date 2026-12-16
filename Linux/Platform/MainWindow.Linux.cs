@@ -28,6 +28,15 @@ public partial class MainWindow
     /// Win32 system menu, the DWM frame and the snap edges, which Linux window managers own.</summary>
     private void InitChromeExtras()
     {
+        // The family chrome is the frame, so the window manager draws none of its own, as in Killendar.
+        WindowDecorations = Avalonia.Controls.WindowDecorations.None;
+        TitleBarGrid.Background = Avalonia.Media.Brushes.Transparent;   // so its empty parts take the pointer
+        TitleBarGrid.PointerPressed += (_, e) =>
+        {
+            if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || InChrome(e.Source as Avalonia.Visual)) return;
+            if (e.ClickCount == 2) MaximizeBtn_Click(this, new RoutedEventArgs());
+            else BeginMoveDrag(e);
+        };
         Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
         PropertyChanged += (_, e) => { if (e.Property == WindowStateProperty) UpdateCaptionGlyphs(); };
         Opened += (_, _) => UpdateCaptionGlyphs();
@@ -46,6 +55,14 @@ public partial class MainWindow
 
     /// <summary>What leaving the window does. Named like WPF's override so the self-test reaches it.</summary>
     private void OnDeactivated(EventArgs e) => StopRecording(apply: null);
+
+    /// <summary>A press on a caption button, the search box or another chrome control is not a drag.</summary>
+    private static bool InChrome(Avalonia.Visual? at)
+    {
+        for (; at != null; at = Avalonia.VisualTree.VisualExtensions.GetVisualParent(at))
+            if (at is Avalonia.StyledElement e && KillerFamily.Compat.Wpf.GetInChrome(e)) return true;
+        return false;
+    }
 
     /// <summary>98SE shows Win98's drawn minimize, maximize and restore glyphs; every other theme
     /// keeps the font glyphs.</summary>

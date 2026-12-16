@@ -15,6 +15,9 @@ public partial class App : Application
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
     public override void OnFrameworkInitializationCompleted()
     {
+        // --demo: a scratch library of real app screenshots (DemoMode.cs). It points settings at the demo
+        // copy, so it comes before the theme reads them, as in App.xaml.cs.
+        bool demo = Shell.DemoMode.TryEnter(Args);
         AppTheme.Configure();
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
@@ -33,6 +36,10 @@ public partial class App : Application
         LayoutDirection.Install();
         FilmGrain.Initialize();
         GrainTexture.Publish();
+        // The library opens off this thread so the window paints first, after the wipe of decrypted
+        // copies a session that did not close cleanly left behind, as in App.xaml.cs.
+        if (demo) Shell.DemoMode.BeginSeed();
+        else CaptureLibrary.BeginOpenAfter(VideoCaptures.WipePlayback);
         ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = new Shell.MainWindow();
         base.OnFrameworkInitializationCompleted();
     }
