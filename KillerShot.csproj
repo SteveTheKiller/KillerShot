@@ -55,6 +55,11 @@
     <None Remove="PrintScreenHelper\**\*" />
     <EmbeddedResource Remove="PrintScreenHelper\**\*" />
     <Page Remove="PrintScreenHelper\**\*" />
+    <!-- The Linux app (Linux/) is its own Avalonia project and never part of the Windows build. -->
+    <Compile Remove="Linux\**" />
+    <None Remove="Linux\**" />
+    <EmbeddedResource Remove="Linux\**" />
+    <Page Remove="Linux\**" />
   </ItemGroup>
 
   <!-- KillerShot.PrintScreen.exe rides inside KillerShot.exe as a resource and is put in Program

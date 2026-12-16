@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KillerShot</AssemblyName><RootNamespace>KillerShot</RootNamespace>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Version>2.0.0</Version><AssemblyVersion>2.0.0.0</AssemblyVersion><FileVersion>2.0.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD;CS0067;CS0169;CS0414;CS0649</NoWarn>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" /><PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.X11" Version="12.2.1" /><PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />
+    <!-- Shared with the Windows app, same file on disk. -->
+    <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />
+    <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\SqlCipherBootstrap.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" />
+    <Compile Include="..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\TrashPolkaMotif.cs;..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\WheelScroll.cs;..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\TooltipTextConverter.cs" />
+    <Compile Include="..\Shell\MainWindow.xaml.cs;..\Shell\LibraryView.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
+  </ItemGroup>
+  <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
+       Kit is KillerUI's Linux/Kit, copied: change it there first. -->
+  <ItemGroup>
+    <AvaloniaXaml Include="App.axaml" />
+    <AvaloniaXaml Include="gen\**\*.axaml" Link="%(RecursiveDir)%(Filename).xaml" />
+    <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="Kit\KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
+    <AvaloniaResource Include="..\Resources\kst-icon.ico;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
+    <!-- Steve copies the Linux SQLCipher build in; the gate keeps binaries out of agent commits. -->
+    <None Include="..\third_party\sqlcipher\libe_sqlcipher.so" Link="libe_sqlcipher.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\third_party\sqlcipher\libe_sqlcipher.so')" />
+  </ItemGroup>
+</Project>
