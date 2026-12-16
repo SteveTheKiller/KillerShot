@@ -20,9 +20,9 @@
   <!-- Windows-only files. Kit/ has the Linux versions of the kit's; Linux/ the rest. -->
   <ItemGroup>
     <WindowsOnly Include="..\Controls\ThemeMotif.cs;..\Controls\AppIcon.cs;..\Services\ShellIcons.cs" />
-    <!-- The Windows motif's brush builder and the UI Automation audit; the kit's Linux ThemeMotif and
-         Accessible.cs stand in for both. -->
-    <WindowsOnly Include="..\Controls\TrashPolkaMotif.cs;..\Controls\AccessibilityAudit.cs" />
+    <!-- The Windows motif's brush builder and rasterizer and the UI Automation audit; the kit's Linux
+         ThemeMotif and Accessible.cs stand in for them. -->
+    <WindowsOnly Include="..\Controls\TrashPolkaMotif.cs;..\Controls\TrashPolkaRaster.cs;..\Controls\AccessibilityAudit.cs" />
     <WindowsOnly Include="..\Controls\CarouselAutomation.cs;..\Controls\PrintPreviewWindow.cs;..\Controls\TaskbarIdentity.cs;..\Controls\DwmChrome.cs;..\Controls\SnapLayouts.cs" />
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService*.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />

@@ -296,8 +296,9 @@ internal sealed class ScenesPage : Grid
         dock.Children.Add(icon);
         dock.Children.Add(eye);
         dock.Children.Add(lines);
-        var row = new ListBoxItem { Tag = source.Id, Content = dock, Margin = new Thickness(0, 1, 0, 1), ContextMenu = ShotCards.Menu() };
-        row.ContextMenuOpening += (_, _) => SourceMenu?.Invoke(source, row.ContextMenu);
+        var menu = ShotCards.Menu();
+        var row = new ListBoxItem { Tag = source.Id, Content = dock, Margin = new Thickness(0, 1, 0, 1), ContextMenu = menu };
+        row.ContextMenuOpening += (_, _) => SourceMenu?.Invoke(source, menu);
         return row;
     }
 

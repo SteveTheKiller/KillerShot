@@ -1,0 +1,133 @@
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace KillerShot.Services;
+
+/// <summary>
+/// Linux's Recycle Bin is the desktop's trash, in the freedesktop.org Trash layout every file
+/// manager reads: the home trash for files on the home filesystem, and a .Trash-uid folder at the
+/// top of any other local mount. A network mount gets no trash, as a share gets no Recycle Bin on
+/// Windows, so the library asks before deleting there for good.
+/// </summary>
+internal static partial class FolderCaptures
+{
+    private static readonly HashSet<string> NetworkFileSystems = new(StringComparer.Ordinal)
+    {
+        "nfs", "nfs4", "cifs", "smb3", "smbfs", "sshfs", "fuse.sshfs", "9p", "afs", "ceph", "glusterfs", "davfs", "fuse.rclone",
+    };
+
+    private sealed record Trash(string Root, string? TopDir)
+    {
+        public string Files => Path.Combine(Root, "files");
+        public string Info => Path.Combine(Root, "info");
+    }
+
+    private sealed record Mount(string Point, string Type);
+
+    /// <summary>Whether a delete in this folder can go to the trash.</summary>
+    public static bool CanRecycle(string path)
+    {
+        try { return TrashFor(path, create: false) is not null; }
+        catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
+    }
+
+    /// <summary>Moves a folder picture to the trash, so a mistaken delete can be undone from the
+    /// file manager, and rescans the collections that showed it. The owner window has no use here.</summary>
+    public static void Recycle(long id, IntPtr owner = default)
+    {
+        string path = Path.GetFullPath(PathOf(id) ?? throw new InvalidOperationException(LocaleManager.Loc("Str_Lib_Missing")));
+        var trash = TrashFor(path, create: true) ?? throw new IOException(new UnauthorizedAccessException().Message);
+        const UnixFileMode Private = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+        Directory.CreateDirectory(trash.Files, Private);
+        Directory.CreateDirectory(trash.Info, Private);
+
+        string name = Path.GetFileName(path), stem = Path.GetFileNameWithoutExtension(name), extension = Path.GetExtension(name);
+        string recorded = trash.TopDir is { } top ? Path.GetRelativePath(top, path) : path;
+        for (int n = 1; ; n++)
+        {
+            // The info file is made first and only if it is new, which claims the name; the picture
+            // follows it, and a failed move takes the claim back.
+            string candidate = n == 1 ? name : $"{stem}.{n}{extension}";
+            string info = Path.Combine(trash.Info, candidate + ".trashinfo"), target = Path.Combine(trash.Files, candidate);
+            try
+            {
+                using var stream = new FileStream(info, FileMode.CreateNew, FileAccess.Write);
+                byte[] text = Encoding.UTF8.GetBytes($"[Trash Info]\nPath={Escape(recorded)}\nDeletionDate={DateTime.Now:yyyy-MM-ddTHH:mm:ss}\n");
+                stream.Write(text);
+            }
+            catch (IOException) when (File.Exists(info)) { continue; }
+            if (File.Exists(target) || Directory.Exists(target)) { File.Delete(info); continue; }
+            try { File.Move(path, target); }
+            catch { File.Delete(info); throw; }
+            break;
+        }
+        Forget(path);
+    }
+
+    /// <summary>The trash a file on this path goes to, or null when it has none.</summary>
+    private static Trash? TrashFor(string path, bool create)
+    {
+        var mounts = Mounts();
+        string full = Path.GetFullPath(path);
+        if (MountOf(full, mounts) is not { } mount || NetworkFileSystems.Contains(mount.Type)) return null;
+
+        string? data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+        if (string.IsNullOrEmpty(data) || !Path.IsPathRooted(data))
+            data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
+        if (MountOf(data, mounts)?.Point == mount.Point) return new Trash(Path.Combine(data, "Trash"), null);
+
+        // Another local mount: its own .Trash-uid at the top, made on first use.
+        string root = Path.Combine(mount.Point, $".Trash-{GetUid()}");
+        if (Directory.Exists(root)) return Access(root, WriteOk | ExecuteOk) == 0 ? new Trash(root, mount.Point) : null;
+        if (Access(mount.Point, WriteOk | ExecuteOk) != 0) return null;
+        if (create) Directory.CreateDirectory(root, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        return new Trash(root, mount.Point);
+    }
+
+    /// <summary>The deepest mount holding the path.</summary>
+    private static Mount? MountOf(string path, List<Mount> mounts) =>
+        mounts.Where(m => m.Point == "/" || path == m.Point || path.StartsWith(m.Point + "/", StringComparison.Ordinal))
+            .MaxBy(m => m.Point.Length);
+
+    /// <summary>The mounts this process sees, from /proc/self/mountinfo: the fifth field is the
+    /// mount point, with spaces and the like written in octal, and the type follows the lone dash.</summary>
+    private static List<Mount> Mounts()
+    {
+        var mounts = new List<Mount>();
+        foreach (string line in File.ReadLines("/proc/self/mountinfo"))
+        {
+            string[] fields = line.Split(' ');
+            int dash = Array.IndexOf(fields, "-");
+            if (fields.Length < 5 || dash < 0 || dash + 1 >= fields.Length) continue;
+            mounts.Add(new Mount(Unescape(fields[4]), fields[dash + 1]));
+        }
+        return mounts;
+    }
+
+    private static string Unescape(string field)
+    {
+        var text = new StringBuilder(field.Length);
+        for (int i = 0; i < field.Length; i++)
+        {
+            if (field[i] == '\\' && i + 3 < field.Length
+                && field.Substring(i + 1, 3) is var octal && octal.All(c => c is >= '0' and <= '7'))
+            {
+                text.Append((char)Convert.ToInt32(octal, 8));
+                i += 3;
+            }
+            else text.Append(field[i]);
+        }
+        return text.ToString();
+    }
+
+    /// <summary>The Path key is a URL path: each part escaped, the slashes kept.</summary>
+    private static string Escape(string path) => string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
+
+    private const int WriteOk = 2, ExecuteOk = 1;
+
+    [LibraryImport("libc", EntryPoint = "getuid")]
+    private static partial uint GetUid();
+
+    [LibraryImport("libc", EntryPoint = "access", StringMarshalling = StringMarshalling.Utf8)]
+    private static partial int Access(string path, int mode);
+}

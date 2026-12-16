@@ -90,7 +90,13 @@ namespace System.ComponentModel
 }
 namespace System.Windows.Controls { }
 namespace System.Windows.Interop { /// <summary>No window has one here, so "is not HwndSource" takes the portable path.</summary>
-    public sealed class HwndSource() : KillerFamily.Compat.PresentationSource(null!, null!) { public IntPtr Handle => IntPtr.Zero; } }
+    public sealed class HwndSource() : KillerFamily.Compat.PresentationSource(null!, null!) { public IntPtr Handle => IntPtr.Zero; }
+    /// <summary>The window's own handle from the platform: the X window id on X11, zero where there is none yet.</summary>
+    public sealed class WindowInteropHelper(Avalonia.Controls.Window window)
+    {
+        public IntPtr Handle => window.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+        public IntPtr EnsureHandle() => Handle;
+    } }
 namespace System.Windows.Controls.Primitives {
     /// <summary>WPF lines a dropped or side menu up with its target's near edge; Avalonia's plain Bottom and Right center it.</summary>
     public static class PlacementMode
@@ -153,6 +159,7 @@ namespace System.Windows.Input
     {
         public static MouseDevice PrimaryDevice => MouseDevice.Primary;
         public static MouseButtonState LeftButton => KillerFamily.Compat.PointerCapture.Last is { } last && last.GetCurrentPoint(null).Properties.IsLeftButtonPressed ? MouseButtonState.Pressed : MouseButtonState.Released;
+        public static MouseButtonState RightButton => KillerFamily.Compat.PointerCapture.Last is { } last && last.GetCurrentPoint(null).Properties.IsRightButtonPressed ? MouseButtonState.Pressed : MouseButtonState.Released;
         public static object? DirectlyOver => KillerFamily.Compat.PointerCapture.Last?.Source;
         public static object? Captured => KillerFamily.Compat.PointerCapture.Last?.Pointer.Captured;
         public static bool Capture(Avalonia.Controls.Control? e, CaptureMode mode) { if (e is KillerFamily.Compat.ContextMenu card) card.Held = true; return true; }

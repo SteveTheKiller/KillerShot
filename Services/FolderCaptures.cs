@@ -322,6 +322,7 @@ internal static partial class FolderCaptures
             : ImageOutput.EncodePng(ImageOutput.Load(path));
     }
 
+#if NET48 || WINDOWS
     /// <summary>Whether a delete in this folder can go to the Recycle Bin. A network share or a
     /// removable drive has none, and Windows would delete the file for good without a word, so
     /// only a local fixed drive whose Recycle Bin answers counts (audit BF-001, 2026-10-27).</summary>
@@ -357,6 +358,7 @@ internal static partial class FolderCaptures
             throw new IOException(new System.ComponentModel.Win32Exception(result == 0 ? 5 : result).Message);
         Forget(path);
     }
+#endif
 
     /// <summary>Deletes a folder picture for good, for a folder with no Recycle Bin, after the
     /// user has confirmed exactly that. Off the interface thread, so a slow share cannot freeze it.</summary>
@@ -374,11 +376,12 @@ internal static partial class FolderCaptures
         Touched(path);
         _ = RefreshScreenshotsAsync();
         string[] sources;
-        lock (LinkedGate) sources = Linked.Values.Where(folder => path.StartsWith(folder.Path.TrimEnd('\\') + "\\",
+        lock (LinkedGate) sources = Linked.Values.Where(folder => path.StartsWith(Path.TrimEndingDirectorySeparator(folder.Path) + Path.DirectorySeparatorChar,
             StringComparison.OrdinalIgnoreCase)).Select(folder => folder.Source).ToArray();
         foreach (string source in sources) _ = RefreshFolderAsync(source);
     }
 
+#if NET48 || WINDOWS
     private const uint FoDelete = 3;
     private const ushort FofSilent = 0x4, FofNoConfirmation = 0x10, FofAllowUndo = 0x40, FofNoErrorUi = 0x400, FofWantNukeWarning = 0x4000;
 
@@ -408,6 +411,7 @@ internal static partial class FolderCaptures
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern int SHFileOperationW(ref ShFileOperation operation);
+#endif
 
     /// <summary>Watches the folder so the collection follows new and removed files.</summary>
     private static void Watch(string folder)

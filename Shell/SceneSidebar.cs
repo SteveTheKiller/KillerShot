@@ -132,12 +132,13 @@ internal sealed class SceneSidebar : Border
             Margin = new Thickness(0, 2, 0, 0),
             Children = { mark, new TextBlock { Text = keys, FontSize = 11, Opacity = .75, TextTrimming = TextTrimming.CharacterEllipsis } },
         });
-        var row = new ListBoxItem { Tag = scene.Id, Content = lines, ContextMenu = ShotCards.Menu() };
+        var menu = ShotCards.Menu();
+        var row = new ListBoxItem { Tag = scene.Id, Content = lines, ContextMenu = menu };
         AutomationProperties.SetName(row, scene.Name);
         if (keys.Length > 0) AutomationProperties.SetAcceleratorKey(row, keys);
         // A right-click asks about a scene. It must not put it on the camera.
         row.PreviewMouseRightButtonDown += (_, e) => e.Handled = true;
-        row.ContextMenuOpening += (_, _) => RowMenu?.Invoke(scene, row.ContextMenu);
+        row.ContextMenuOpening += (_, _) => RowMenu?.Invoke(scene, menu);
         return row;
     }
 }

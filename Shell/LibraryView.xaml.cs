@@ -559,8 +559,9 @@ namespace KillerShot.Shell
                 // The linked folder's card: open it as a collection tab or as a folder tab, or in
                 // File Explorer.
                 string folderSource = row.Key;
-                line.ContextMenu = new ContextMenu();
-                FillFolderMenu(line.ContextMenu, folderSource, row.Title);
+                var folderMenu = new ContextMenu();
+                line.ContextMenu = folderMenu;
+                FillFolderMenu(folderMenu, folderSource, row.Title);
                 line.ToolTip = FolderCaptures.PathForSource(row.Key);
                 AutomationProperties.SetName(line, row.Title + ", " + row.Detail);
             }
@@ -575,21 +576,22 @@ namespace KillerShot.Shell
             if (row.IsCollection && row.CollectionId is long id)
             {
                 line.Background = Brushes.Transparent;
-                line.ContextMenu = new ContextMenu();
-                line.ContextMenuOpening += (_, e) => { FillCollectionMenu(line.ContextMenu, id, row.Title, row.Session, row.Detail); };
+                var collectionMenu = new ContextMenu();
+                line.ContextMenu = collectionMenu;
+                line.ContextMenuOpening += (_, e) => { FillCollectionMenu(collectionMenu, id, row.Title, row.Session, row.Detail); };
                 AutomationProperties.SetName(line, row.Title + ", " + row.Detail);
             }
-            if (line.ContextMenu != null)
+            if (line.ContextMenu is ContextMenu rowMenu)
             {
                 line.Focusable = true;
                 KeyboardNavigation.SetIsTabStop(line, true);
                 line.OpenMenu = () =>
                 {
                     if (row.IsCollection && row.CollectionId is long collectionId)
-                        FillCollectionMenu(line.ContextMenu, collectionId, row.Title, row.Session, row.Detail);
-                    line.ContextMenu.PlacementTarget = line;
-                    line.ContextMenu.Placement = PlacementMode.Bottom;
-                    line.ContextMenu.IsOpen = true;
+                        FillCollectionMenu(rowMenu, collectionId, row.Title, row.Session, row.Detail);
+                    rowMenu.PlacementTarget = line;
+                    rowMenu.Placement = PlacementMode.Bottom;
+                    rowMenu.IsOpen = true;
                 };
                 line.KeyDown += (_, e) =>
                 {
@@ -894,7 +896,7 @@ namespace KillerShot.Shell
             {
                 // An empty box hands the keys back to the album or the Files list.
                 if (FilesActive) Files.ResultsList.Focus();
-                else MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+                else this.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
                 e.Handled = true;
             }
         }
@@ -970,7 +972,7 @@ namespace KillerShot.Shell
                 StrokeDashArray = [5.5, 3.5],
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Margin = new Thickness(0, 0, 0, 14),
-                RenderTransformOrigin = new Point(0.5, 0.5),
+                RenderTransformOrigin = KillerShot.Services.GradientPoint.At(0.5, 0.5),
                 Stroke = Brushes.White,
                 RenderTransform = rotation,
             };

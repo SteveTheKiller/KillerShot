@@ -80,8 +80,9 @@ public partial class MainWindow
         });
         _scenesPage.ColorRequested += PickSceneColor;
         ScenesHost.Child = _scenesPage;
-        _sceneSidebar = new SceneSidebar(Studio) { RowMenu = FillSceneMenu, ContextMenu = ShotCards.Menu() };
-        _sceneSidebar.ContextMenuOpening += (_, _) => FillScenesSidebarMenu(_sceneSidebar.ContextMenu);
+        var sidebarMenu = ShotCards.Menu();
+        _sceneSidebar = new SceneSidebar(Studio) { RowMenu = FillSceneMenu, ContextMenu = sidebarMenu };
+        _sceneSidebar.ContextMenuOpening += (_, _) => FillScenesSidebarMenu(sidebarMenu);
         _sceneSidebar.NewRequested += OpenNewScene;
         BuildSceneBar();
 
