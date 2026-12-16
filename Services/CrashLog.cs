@@ -14,7 +14,7 @@ internal static class CrashLog
     private static readonly object Gate = new();
 
     internal static string Folder { get; set; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot");
 
     internal static string LogPath => Path.Combine(Folder, "crash.log");
 

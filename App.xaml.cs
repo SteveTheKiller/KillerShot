@@ -21,7 +21,7 @@ public partial class App : Application
 
     /// <summary>Atomic, individually acknowledged image requests from secondary launches.</summary>
     private static readonly ImageOpenRequests OpenRequests = new(Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot", "OpenRequests"));
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot", "OpenRequests"));
 
     protected override void OnStartup(StartupEventArgs e)
     {

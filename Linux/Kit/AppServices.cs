@@ -35,7 +35,7 @@ namespace KillerFamily.Deployment
     internal static class StartupRegistration
     {
         internal const string MinimizedArgument = "--minimized";
-        private static string Entry(string appName) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "autostart", appName.ToLowerInvariant() + ".desktop");
+        private static string Entry(string appName) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "autostart", appName.ToLowerInvariant() + ".desktop");
         /// <summary>False as well when the desktop's own startup settings switched the entry off.</summary>
         internal static bool IsEnabled(string appName)
         {

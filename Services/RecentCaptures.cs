@@ -7,7 +7,7 @@ namespace KillerShot.Services;
 internal static class RecentCaptures
 {
     public static readonly string Folder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot", "Recent");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot", "Recent");
 
     /// <summary>The capture time encoded in a history file name.</summary>
     public static DateTime? TakenFrom(FileInfo f) =>

@@ -30,7 +30,7 @@ internal static class DemoMode
             return false;
         IsDemo = true;
         string root = Path.IsPathFullyQualified(folder) ? Path.GetFullPath(folder)
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KillerShot", folder);
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot", folder);
         string library = Path.Combine(root, "Library");
         try { if (Directory.Exists(library)) Directory.Delete(library, true); } catch { /* a locked old copy is reused */ }
         Settings.UseFolder(Path.Combine(root, "Settings"));

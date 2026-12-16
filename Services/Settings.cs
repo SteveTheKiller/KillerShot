@@ -13,7 +13,7 @@ namespace KillerShot
     {
         private static readonly object Gate = new();
         private static string Dir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KillerShot");
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot");
         private static string FilePath => Path.Combine(Dir, "settings.json");
 
         /// <summary>The folder the settings are in, for what is kept beside them.</summary>
