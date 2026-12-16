@@ -177,9 +177,9 @@ namespace KillerShot.Controls
             var pickRow = new DockPanel { LastChildFill = true };
             _svHue = new Rectangle { Height = SvH };
             var svWhite = new Rectangle { Height = SvH, IsHitTestVisible = false,
-                Fill = new LinearGradientBrush(Color.FromArgb(255, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), 0) };
+                Fill = Fade(Color.FromArgb(255, 255, 255, 255), Color.FromArgb(0, 255, 255, 255), down: false) };
             var svBlack = new Rectangle { Height = SvH, IsHitTestVisible = false,
-                Fill = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), 90) };
+                Fill = Fade(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), down: true) };
             _svThumb = new Canvas { Height = SvH, IsHitTestVisible = false };
             var svDot = new Ellipse { Width = 12, Height = 12, Stroke = Brushes.White, StrokeThickness = 2, Fill = Brushes.Transparent,
                 Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
@@ -462,18 +462,29 @@ namespace KillerShot.Controls
         }
 
         // NaN stretches the box across its grid cell.
-        private TextBox MakeTextBox(double width) => new()
+        private TextBox MakeTextBox(double width)
         {
-            Width = width, HorizontalAlignment = double.IsNaN(width) ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
-            Height = FieldHeight, VerticalContentAlignment = VerticalAlignment.Center,
-            Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
-            BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
-            CaretBrush = R("TextBrush"), SelectionBrush = R("PrimaryBrush"),
-            Padding = new Thickness(4, 0, 4, 0), Template = MakeTextBoxTemplate(),
-            // The framework's stock Cut/Copy/Paste menu ignores app-level styling, so these
-            // inputs take the app's themed one like every other text box in the family.
-            ContextMenu = Application.Current.TryFindResource("TextInputContextMenu") as ContextMenu
-        };
+            var box = new TextBox
+            {
+                Width = width, HorizontalAlignment = double.IsNaN(width) ? HorizontalAlignment.Stretch : HorizontalAlignment.Left,
+                Height = FieldHeight, VerticalContentAlignment = VerticalAlignment.Center,
+                Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
+                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
+                CaretBrush = R("TextBrush"), SelectionBrush = R("PrimaryBrush"),
+                Padding = new Thickness(4, 0, 4, 0),
+                // The framework's stock Cut/Copy/Paste menu ignores app-level styling, so these
+                // inputs take the app's themed one like every other text box in the family.
+                ContextMenu = Application.Current.TryFindResource("TextInputContextMenu") as ContextMenu
+            };
+#if WINDOWS
+            box.Template = MakeTextBoxTemplate();
+#else
+            // Avalonia's own text box template already draws a plain bordered field; it only needs
+            // the family's small corners.
+            box.SetResourceReference(TextBox.CornerRadiusProperty, "SmallCornerRadius");
+#endif
+            return box;
+        }
 
         /// <summary>
         /// KillerPDF's DarkSliderThumb, drawn here because the kit's slider thumb is inline in
@@ -502,7 +513,7 @@ namespace KillerShot.Controls
                 ring.SetResourceReference(Border.BorderBrushProperty, key);
                 classic.Children.Add(ring);
             }
-            bool se98 = ThemeManager.Current == Theme.SE98;
+            bool se98 = ThemeManager.Current == KillerShot.Services.Theme.SE98;
             modern.Visibility = se98 ? Visibility.Collapsed : Visibility.Visible;
             classic.Visibility = se98 ? Visibility.Visible : Visibility.Collapsed;
             handle.Children.Add(modern);
@@ -519,9 +530,16 @@ namespace KillerShot.Controls
             var ring = new Ellipse { Width = 15, Height = 15, StrokeThickness = 2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 Fill = Brushes.Transparent };
+#if WINDOWS
             foreach (var shape in new Shape[] { vertical, horizontal, ring })
                 shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
                     new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
+#else
+            foreach (var shape in new Avalonia.Controls.Shapes.Shape[] { vertical, horizontal, ring })
+                shape.Bind(shape is Ellipse ? Avalonia.Controls.Shapes.Shape.StrokeProperty : Avalonia.Controls.Shapes.Shape.FillProperty,
+                    new Avalonia.Data.Binding("Foreground")
+                    { RelativeSource = new Avalonia.Data.RelativeSource(Avalonia.Data.RelativeSourceMode.FindAncestor) { AncestorType = typeof(Button) } });
+#endif
             g.Children.Add(vertical);
             g.Children.Add(horizontal);
             g.Children.Add(ring);
@@ -545,6 +563,79 @@ namespace KillerShot.Controls
             b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("PaneBrush"); };
             return b;
         }
+
+#if !WINDOWS
+        /// <summary>The Windows templates in code: a face border that follows the control's own
+        /// background, border and padding with the family's corners, and the content centered in it.</summary>
+        private static Border Face(TemplatedControl control, string corners, bool padding)
+        {
+            var face = new Border { Name = "face" };
+            face.Bind(Border.BackgroundProperty, control.GetObservable(TemplatedControl.BackgroundProperty));
+            face.Bind(Border.BorderBrushProperty, control.GetObservable(TemplatedControl.BorderBrushProperty));
+            face.Bind(Border.BorderThicknessProperty, control.GetObservable(TemplatedControl.BorderThicknessProperty));
+            if (padding) face.Bind(Border.PaddingProperty, control.GetObservable(TemplatedControl.PaddingProperty));
+            face.SetResourceReference(Border.CornerRadiusProperty, corners);
+            var content = new ContentPresenter { Name = "PART_ContentPresenter",
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            content.Bind(ContentPresenter.ContentProperty, control.GetObservable(ContentControl.ContentProperty));
+            face.Child = content;
+            return face;
+        }
+
+        /// <summary>Swatches and chips: the border turns to the text color while focus is inside.</summary>
+        private static Avalonia.Controls.Templates.FuncControlTemplate MakeChoiceTemplate(Type targetType) => new((control, _) =>
+        {
+            var owner = (TemplatedControl)control;
+            var face = Face(owner, "SmallCornerRadius", padding: true);
+            void Sync()
+            {
+                if (owner.IsKeyboardFocusWithin) face.SetResourceReference(Border.BorderBrushProperty, "TextBrush");
+                else face.Bind(Border.BorderBrushProperty, owner.GetObservable(TemplatedControl.BorderBrushProperty));
+            }
+            owner.PropertyChanged += (_, e) => { if (e.Property == InputElement.IsKeyboardFocusWithinProperty) Sync(); };
+            return face;
+        });
+
+        /// <summary>The eyedropper: the crosshair rests in the accent, and the face lights on hover.</summary>
+        private static Avalonia.Controls.Templates.FuncControlTemplate MakeBtnTemplate() => new((control, _) =>
+        {
+            var owner = (Button)control;
+            var face = Face(owner, "ControlCornerRadius", padding: false);
+            void Sync()
+            {
+                if (owner.IsPressed) owner.ClearValue(TemplatedControl.ForegroundProperty);
+                else owner.SetResourceReference(TemplatedControl.ForegroundProperty, "PrimaryBrush");
+                if (owner.IsPointerOver) face.SetResourceReference(Border.BackgroundProperty, "InputBorderBrush");
+                else face.Bind(Border.BackgroundProperty, owner.GetObservable(TemplatedControl.BackgroundProperty));
+            }
+            owner.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == Button.IsPressedProperty || e.Property == InputElement.IsPointerOverProperty) Sync();
+            };
+            Sync();
+            return face;
+        });
+
+        private static LinearGradientBrush Fade(Color from, Color to, bool down) => new()
+        {
+            StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
+            EndPoint = new Avalonia.RelativePoint(down ? 0 : 1, down ? 1 : 0, Avalonia.RelativeUnit.Relative),
+            GradientStops = { new GradientStop(from, 0), new GradientStop(to, 1) },
+        };
+
+        private static LinearGradientBrush HueStripBrush()
+        {
+            var g = new LinearGradientBrush
+            {
+                StartPoint = new Avalonia.RelativePoint(0, 0, Avalonia.RelativeUnit.Relative),
+                EndPoint = new Avalonia.RelativePoint(0, 1, Avalonia.RelativeUnit.Relative),
+            };
+            for (int i = 0; i <= 6; i++) g.GradientStops.Add(new GradientStop(HsvToRgb(i * 60, 1, 1), i / 6.0));
+            return g;
+        }
+#else
+        /// <summary>A two-stop fade across (left to right) or down (top to bottom).</summary>
+        private static LinearGradientBrush Fade(Color from, Color to, bool down) => new(from, to, down ? 90 : 0);
 
         private static ControlTemplate MakeChoiceTemplate(Type targetType)
         {
@@ -603,6 +694,7 @@ namespace KillerShot.Controls
             for (int i = 0; i <= 6; i++) g.GradientStops.Add(new GradientStop(HsvToRgb(i * 60, 1, 1), i / 6.0));
             return g;
         }
+#endif
 
         // ---- Color math / parsing ----
 
