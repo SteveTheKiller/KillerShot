@@ -147,6 +147,15 @@ public static class ShellExtensions
             });
             set { }
         }
+        public EventHook<DependencyPropertyChangedEventArgs> IsKeyboardFocusWithinChanged
+        {
+            get => new(e, "focuswithin", handler =>
+            {
+                void On(object? s, AvaloniaPropertyChangedEventArgs a) { if (a.Property == InputElement.IsKeyboardFocusWithinProperty) handler(s!, new(a.Property, a.OldValue, a.NewValue)); }
+                e.PropertyChanged += On; return () => e.PropertyChanged -= On;
+            });
+            set { }
+        }
         public EventHook<KeyboardFocusChangedEventArgs> LostKeyboardFocus
         {
             get => new(e, "lostfocus", handler =>
@@ -186,7 +195,7 @@ public static class ShellExtensions
     extension(RoutedEventArgs e) { public object? OriginalSource => e.Source; }
     extension(StyledElement e) { public Style? Style { get => e.Theme; set => e.Theme = value as Avalonia.Styling.ControlTheme; } }
     extension(DataGrid grid) { public Avalonia.Styling.IStyle? ColumnHeaderStyle { get => grid.ColumnHeaderTheme; set => grid.ColumnHeaderTheme = value as Avalonia.Styling.ControlTheme; } }
-    extension(TextRenderingMode) { public static TextRenderingMode Grayscale => TextRenderingMode.Antialias; }
+    extension(TextRenderingMode) { public static TextRenderingMode Grayscale => TextRenderingMode.Antialias; public static TextRenderingMode ClearType => TextRenderingMode.SubpixelAntialias; }
     extension(Vector v) { public double LengthSquared => v.SquaredLength; }
     extension(TranslateTransform shift) { public bool IsFrozen => false; }
     extension(ItemsControl)
@@ -532,10 +541,13 @@ public static class PointerCapture
 }
 public sealed record CompositionTarget(Matrix TransformToDevice)
 {
-    private static readonly Avalonia.Threading.DispatcherTimer Frames = new(TimeSpan.FromMilliseconds(16), Avalonia.Threading.DispatcherPriority.Render, (_, _) => _rendering?.Invoke(null, EventArgs.Empty));
+    // WPF hands each frame its time, which animations step by; one clock serves every frame.
+    private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
+    private static readonly Avalonia.Threading.DispatcherTimer Frames = new(TimeSpan.FromMilliseconds(16), Avalonia.Threading.DispatcherPriority.Render, (_, _) => _rendering?.Invoke(null, new RenderingEventArgs(Clock.Elapsed)));
     private static EventHandler? _rendering;
     public static event EventHandler? Rendering { add { _rendering += value; Frames.Start(); } remove { _rendering -= value; if (_rendering == null) Frames.Stop(); } }
 }
+public sealed class RenderingEventArgs(TimeSpan renderingTime) : EventArgs { public TimeSpan RenderingTime => renderingTime; }
 public class PresentationSource(Visual root, CompositionTarget target)
 {
     public Visual RootVisual => root;

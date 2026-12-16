@@ -5,6 +5,8 @@ using Avalonia.VisualTree;
 namespace System.Windows
 {
     public enum Visibility { Visible, Hidden, Collapsed }
+    /// <summary>Linux has no system highlight to read, so this is Windows' own default blue.</summary>
+    public static class SystemColors { public static IBrush HighlightBrush { get; } = new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Color.FromRgb(0x00, 0x78, 0xD7)); }
     public static class Application { public static Avalonia.Application? Current => Avalonia.Application.Current; }
     public static class FlowDirection { public const Avalonia.Media.FlowDirection LeftToRight = Avalonia.Media.FlowDirection.LeftToRight, RightToLeft = Avalonia.Media.FlowDirection.RightToLeft; }
     public static class FontWeights

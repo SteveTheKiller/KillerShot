@@ -48,6 +48,7 @@ namespace System.Windows.Automation.Peers
         protected virtual string GetNameCore() => Avalonia.Automation.AutomationProperties.GetName(owner) ?? "";
         protected virtual bool IsKeyboardFocusableCore() => owner.Focusable;
         public virtual object? GetPattern(PatternInterface pattern) => null;
+        public bool IsEnabled() => owner.IsEnabled;
     }
 }
 namespace KillerFamily.Compat

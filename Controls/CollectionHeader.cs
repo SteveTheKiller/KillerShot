@@ -15,7 +15,7 @@ internal sealed class CollectionHeader :
     KillerShot.Linux.DrawnStackPanel
 #endif
 {
-    public CollectionHeader() => IsKeyboardFocusWithinChanged += (_, _) => InvalidateVisual();
+    public CollectionHeader() => this.IsKeyboardFocusWithinChanged += (_, _) => InvalidateVisual();
     internal Action? OpenMenu { get; set; }
 
     protected override void OnRender(DrawingContext drawing)
