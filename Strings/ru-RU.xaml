@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Проведите по тексту или нажмите Enter, чтобы начать выделение. Стрелки перемещают; Ctrl+стрелки меняют размер (Shift: 10 пикселей). Enter читает; Esc отменяет.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Язык</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Язык Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Язык системы</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Язык распознавания текста не установлен. Установите Tesseract и язык для него через менеджер пакетов.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Чтение текста…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Текст не найден.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">В Windows не установлен язык распознавания текста. Добавьте его в разделе Параметры, Время и язык, Язык и регион.</sys:String>

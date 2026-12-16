@@ -305,6 +305,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Povlecite čez besedilo ali pritisnite Enter za začetek izbire. Puščice premikajo; Ctrl+puščice spreminja velikost (Shift za 10 pik). Enter prebere; Esc prekliče.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Jezik</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Jezik sistema Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Jezik sistema</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Ni nameščenega jezika za prepoznavanje besedila. Namestite Tesseract in jezik zanj z upraviteljem paketov.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Branje besedila…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Ni najdenega besedila.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">V sistemu Windows ni nameščenega jezika za prepoznavanje besedila. Dodajte ga v Nastavitve, Čas in jezik, Jezik in regija.</sys:String>

@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Trascina sul testo o premi Invio per iniziare una selezione. Le frecce la spostano; Ctrl+frecce la ridimensiona (Maiusc per 10 pixel). Invio legge; Esc annulla.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Lingua</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Lingua di Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Lingua del sistema</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Non è installata alcuna lingua di riconoscimento del testo. Installa Tesseract e una lingua per esso con il gestore di pacchetti.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Lettura del testo…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Nessun testo trovato.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows non ha lingue di riconoscimento del testo installate. Aggiungine una in Impostazioni, Data/ora e lingua, Lingua e area geografica.</sys:String>

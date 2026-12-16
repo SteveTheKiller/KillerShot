@@ -312,6 +312,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Seret di atas teks, atau tekan Enter untuk memulai pilihan. Panah menggesernya; Ctrl+panah mengubah ukuran (Shift untuk 10 piksel). Enter membaca; Esc membatalkan.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Bahasa</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Bahasa Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Bahasa sistem</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Tidak ada bahasa pengenalan teks yang terinstal. Instal Tesseract dan bahasa untuknya dengan pengelola paket.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Membaca teks…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Teks tidak ditemukan.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows tidak memiliki bahasa pengenalan teks yang terinstal. Tambahkan di Pengaturan, Waktu dan bahasa, Bahasa dan wilayah.</sys:String>

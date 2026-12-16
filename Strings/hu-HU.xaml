@@ -308,6 +308,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Húzza végig a szövegen, vagy az Enterrel kezdjen kijelölést. A nyilak mozgatnak; a Ctrl+nyilak méreteznek (Shift: 10 képpont). Enter: olvasás; Esc: megszakítás.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Nyelv</sys:String>
     <sys:String x:Key="Str_Ocr_Default">A Windows nyelve</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">A rendszer nyelve</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Nincs telepítve szövegfelismerési nyelv. Telepítse a Tesseractot és hozzá egy nyelvet a csomagkezelővel.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Szöveg olvasása…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Nem található szöveg.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">A Windowsban nincs telepítve szövegfelismerési nyelv. Adjon hozzá egyet: Gépház, Idő és nyelv, Nyelv és régió.</sys:String>

@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">اسحب فوق النص، أو اضغط Enter لبدء تحديد. الأسهم تحركه، وCtrl+arrows تغيّر حجمه (مع Shift لـ 10 بكسل). Enter للقراءة، وEsc للإلغاء.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">اللغة</sys:String>
     <sys:String x:Key="Str_Ocr_Default">لغة Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">لغة النظام</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">لا توجد لغة مثبتة للتعرف على النص. ثبّت Tesseract ولغة له باستخدام مدير الحزم.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">جارٍ قراءة النص…</sys:String>
     <sys:String x:Key="Str_Ocr_None">لم يتم العثور على نص.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">لا توجد لغة للتعرف على النص مثبتة في Windows. أضف واحدة من الإعدادات، الوقت واللغة، اللغة والمنطقة.</sys:String>

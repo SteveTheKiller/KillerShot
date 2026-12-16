@@ -55,7 +55,7 @@ public partial class MainWindow
         catch (Exception error) { if (read == _textRead && IsCurrentRecognition(snapshot)) _textStatus.Text = error.Message; return; }
         if (read != _textRead || !IsCurrentRecognition(snapshot)) return;
         _textSnapshot = snapshot;
-        if (text == null) { _textBox!.Text = ""; _textStatus.Text = Loc("Str_Ocr_Unavailable"); return; }
+        if (text == null) { _textBox!.Text = ""; _textStatus.Text = Loc(TextRecognition.UnavailableKey); return; }
         _textBox!.Text = text;
         if (text.Trim().Length == 0) { _textStatus.Text = Loc("Str_Ocr_None"); return; }
         _textStatus.Text = "";
@@ -173,7 +173,7 @@ public partial class MainWindow
         try
         {
             _textLanguage.Items.Clear();
-            var windows = new ComboBoxItem { Content = Loc("Str_Ocr_Default"), Tag = null };
+            var windows = new ComboBoxItem { Content = Loc(TextRecognition.DefaultKey), Tag = null };
             _textLanguage.Items.Add(windows);
             ComboBoxItem chosen = windows;
             foreach (var (tag, name) in TextRecognition.Languages)

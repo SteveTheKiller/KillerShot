@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">גררו מעל הטקסט, או הקישו Enter כדי להתחיל בחירה. החיצים מזיזים אותה; Ctrl+arrows משנים גודל (Shift ל-10 פיקסלים). Enter קורא; Esc מבטל.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">שפה</sys:String>
     <sys:String x:Key="Str_Ocr_Default">שפת Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">שפת המערכת</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">לא מותקנת שפה לזיהוי טקסט. התקינו את Tesseract ושפה עבורו בעזרת מנהל החבילות.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">קורא טקסט…</sys:String>
     <sys:String x:Key="Str_Ocr_None">לא נמצא טקסט.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">ב-Windows לא מותקנת שפה לזיהוי טקסט. הוסיפו אחת בהגדרות, זמן ושפה, שפה ואזור.</sys:String>

@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">روی متن بکشید یا Enter را برای شروع انتخاب فشار دهید. کلیدهای جهت‌نما آن را جابه‌جا می‌کنند؛ Ctrl+arrows اندازه را تغییر می‌دهد (Shift برای ۱۰ پیکسل). Enter می‌خواند؛ Esc لغو می‌کند.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">زبان</sys:String>
     <sys:String x:Key="Str_Ocr_Default">زبان Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">زبان سیستم</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">هیچ زبان تشخیص متنی نصب نیست. Tesseract و یک زبان برای آن را با مدیر بسته نصب کنید.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">در حال خواندن متن…</sys:String>
     <sys:String x:Key="Str_Ocr_None">متنی پیدا نشد.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">هیچ زبان تشخیص متنی در Windows نصب نیست. یکی را در تنظیمات، زمان و زبان، زبان و منطقه اضافه کنید.</sys:String>

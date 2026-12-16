@@ -405,7 +405,7 @@ namespace KillerShot.Shell
         private void LibraryReindex_Click(object sender, RoutedEventArgs e)
         {
             // Without a recognition language nothing could read the text back, so the stored text stays.
-            if (CaptureLibrary.OcrEngineFactory() == null) { RefreshLibraryStatus(Loc("Str_Ocr_Unavailable")); return; }
+            if (CaptureLibrary.OcrEngineFactory() == null) { RefreshLibraryStatus(Loc(TextRecognition.UnavailableKey)); return; }
             CaptureLibrary.ReindexOcr();
             RefreshLibraryStatus(Loc("Str_Ocr_Reindexing"));
         }

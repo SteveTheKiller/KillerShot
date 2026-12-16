@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">متن پر ڈریگ کریں، یا انتخاب شروع کرنے کے لیے Enter دبائیں۔ تیر والے بٹن اسے حرکت دیتے ہیں؛ Ctrl+arrows سائز بدلتے ہیں (10 پکسل کے لیے Shift)۔ Enter سے پڑھا جاتا ہے؛ Esc سے منسوخ ہوتا ہے۔</sys:String>
     <sys:String x:Key="Str_Ocr_Language">زبان</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows کی زبان</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">سسٹم کی زبان</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">متن پہچاننے کی کوئی زبان انسٹال نہیں ہے۔ پیکیج مینیجر سے Tesseract اور اس کے لیے ایک زبان انسٹال کریں۔</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">متن پڑھا جا رہا ہے…</sys:String>
     <sys:String x:Key="Str_Ocr_None">کوئی متن نہیں ملا۔</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows میں متن پہچاننے کی کوئی زبان انسٹال نہیں ہے۔ سیٹنگز، وقت اور زبان، زبان اور علاقہ میں ایک شامل کریں۔</sys:String>

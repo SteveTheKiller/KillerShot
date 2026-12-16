@@ -312,6 +312,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Drag over text, or press Enter to start a selection. Arrows move it; Ctrl+arrows resize (Shift for 10 pixels). Enter reads; Esc cancels.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Language</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows language</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">System language</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">No text recognition language is installed. Install Tesseract and a language for it with your package manager.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Reading text…</sys:String>
     <sys:String x:Key="Str_Ocr_None">No text found.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows has no text recognition language installed. Add one in Settings, Time and language, Language and region.</sys:String>

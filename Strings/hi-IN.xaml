@@ -312,6 +312,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">टेक्स्ट पर खींचें, या चयन शुरू करने के लिए Enter दबाएँ। तीर कुंजियाँ उसे खिसकाती हैं; Ctrl+तीर आकार बदलते हैं (10 पिक्सेल के लिए Shift)। Enter पढ़ता है; Esc रद्द करता है।</sys:String>
     <sys:String x:Key="Str_Ocr_Language">भाषा</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows की भाषा</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">सिस्टम की भाषा</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">कोई टेक्स्ट पहचान भाषा इंस्टॉल नहीं है। पैकेज मैनेजर से Tesseract और उसके लिए एक भाषा इंस्टॉल करें।</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">टेक्स्ट पढ़ा जा रहा है…</sys:String>
     <sys:String x:Key="Str_Ocr_None">कोई टेक्स्ट नहीं मिला।</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows में कोई टेक्स्ट पहचान भाषा इंस्टॉल नहीं है। सेटिंग, समय और भाषा, भाषा और क्षेत्र में एक जोड़ें।</sys:String>

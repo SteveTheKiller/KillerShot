@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Über den Text ziehen oder mit Enter eine Auswahl beginnen. Pfeiltasten verschieben; Strg+Pfeiltasten ändern die Größe (Umschalt für 10 Pixel). Enter liest; Esc bricht ab.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Sprache</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows-Sprache</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Systemsprache</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Es ist keine Texterkennungssprache installiert. Installieren Sie Tesseract und eine Sprache dafür über die Paketverwaltung.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Text wird gelesen…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Kein Text gefunden.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">In Windows ist keine Texterkennungssprache installiert. Fügen Sie eine unter Einstellungen, Zeit und Sprache, Sprache und Region hinzu.</sys:String>

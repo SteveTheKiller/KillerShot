@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Kéo qua văn bản hoặc nhấn Enter để bắt đầu chọn. Phím mũi tên di chuyển; Ctrl+mũi tên đổi kích thước (Shift để đổi 10 pixel). Enter đọc; Esc hủy.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Ngôn ngữ</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Ngôn ngữ của Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Ngôn ngữ hệ thống</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Chưa cài ngôn ngữ nhận dạng chữ. Hãy cài Tesseract và một ngôn ngữ cho nó bằng trình quản lý gói.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Đang đọc chữ…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Không tìm thấy chữ.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows chưa cài ngôn ngữ nhận dạng chữ. Hãy thêm trong Cài đặt, Thời gian và ngôn ngữ, Ngôn ngữ và khu vực.</sys:String>

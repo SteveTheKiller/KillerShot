@@ -15,6 +15,9 @@ namespace KillerShot.Services;
 /// reaches the engine as a SoftwareBitmap made from a WIC bitmap over pixels WPF decoded.</summary>
 internal static class TextRecognition
 {
+    /// <summary>The strings that name the default language and say none is installed.</summary>
+    internal const string DefaultKey = "Str_Ocr_Default", UnavailableKey = "Str_Ocr_Unavailable";
+
     private static readonly Guid IID_IOcrEngineStatics = new("5BFFA85A-3384-3540-9940-699120D428A8");
     private static readonly Guid IID_ILanguageFactory = new("9B0252AC-0C27-44F8-B792-9793FB66C63E");
     private static readonly Guid IID_ISoftwareBitmapNativeFactory = new("C3C181EC-2914-4791-AF02-02D224A10B43");

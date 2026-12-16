@@ -103,7 +103,7 @@ namespace KillerShot.Controls
             }
             ShowStatus(LocaleManager.Loc(scan.Outcome switch
             {
-                MainWindow.RedactionOutcome.Unavailable => "Str_Ocr_Unavailable",
+                MainWindow.RedactionOutcome.Unavailable => TextRecognition.UnavailableKey,
                 MainWindow.RedactionOutcome.Changed => "Str_Redact_Changed",
                 _ => "Str_Redact_None",
             }));

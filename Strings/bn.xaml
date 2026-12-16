@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">লেখার ওপর টানুন, অথবা নির্বাচন শুরু করতে Enter চাপুন। তীরচিহ্নের কী দিয়ে সরান; Ctrl+তীরচিহ্ন দিয়ে আকার বদলান (Shift চাপলে ১০ পিক্সেল)। Enter পড়ে; Esc বাতিল করে।</sys:String>
     <sys:String x:Key="Str_Ocr_Language">ভাষা</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows ভাষা</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">সিস্টেমের ভাষা</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">কোনো লেখা শনাক্তকরণ ভাষা ইনস্টল নেই। প্যাকেজ ম্যানেজার দিয়ে Tesseract ও এর জন্য একটি ভাষা ইনস্টল করুন।</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">লেখা পড়া হচ্ছে…</sys:String>
     <sys:String x:Key="Str_Ocr_None">কোনো লেখা পাওয়া যায়নি।</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows-এ কোনো লেখা শনাক্তকরণ ভাষা ইনস্টল নেই। সেটিংস, সময় ও ভাষা, ভাষা ও অঞ্চল থেকে একটি যোগ করুন।</sys:String>

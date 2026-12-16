@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">テキスト上をドラッグするか、Enter で選択を開始します。矢印キーで移動し、Ctrl+矢印キーでサイズを変更します（Shift で10ピクセル単位）。Enter で読み取り、Esc でキャンセルします。</sys:String>
     <sys:String x:Key="Str_Ocr_Language">言語</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows の言語</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">システムの言語</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">文字認識の言語がインストールされていません。パッケージマネージャーで Tesseract とその言語をインストールしてください。</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">テキストを読み取っています…</sys:String>
     <sys:String x:Key="Str_Ocr_None">テキストが見つかりません。</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows に文字認識の言語がインストールされていません。設定の「時刻と言語」>「言語と地域」で追加してください。</sys:String>

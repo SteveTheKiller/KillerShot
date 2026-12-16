@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">在文字上拖动，或按 Enter 开始选择。方向键移动选区；Ctrl+方向键调整大小（按住 Shift 以10像素为单位）。Enter 读取；Esc 取消。</sys:String>
     <sys:String x:Key="Str_Ocr_Language">语言</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows 语言</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">系统语言</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">未安装文字识别语言。请用软件包管理器安装 Tesseract 及其语言。</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">正在读取文字…</sys:String>
     <sys:String x:Key="Str_Ocr_None">未找到文字。</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows 未安装文字识别语言。请在“设置 > 时间和语言 > 语言和区域”中添加。</sys:String>

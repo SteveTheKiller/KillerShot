@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Przeciągnij nad tekstem lub naciśnij Enter, aby rozpocząć zaznaczanie. Strzałki przesuwają; Ctrl+strzałki zmieniają rozmiar (Shift: 10 pikseli). Enter odczytuje; Esc anuluje.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Język</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Język systemu Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Język systemu</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Nie zainstalowano języka rozpoznawania tekstu. Zainstaluj Tesseract i język dla niego za pomocą menedżera pakietów.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Odczytywanie tekstu…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Nie znaleziono tekstu.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">W systemie Windows nie zainstalowano języka rozpoznawania tekstu. Dodaj go w Ustawienia, Czas i język, Język i region.</sys:String>

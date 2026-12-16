@@ -59,7 +59,7 @@ internal static class SelfTestTextRecognition
             if (TextRecognition.CreateRecognizer() == null)
             {
                 await window.ReadPictureTextAsync(null, copy: false);
-                if (window.TestTextStatus != LocaleManager.Loc("Str_Ocr_Unavailable")) throw new InvalidOperationException("No recognition language, but no explanation was shown.");
+                if (window.TestTextStatus != LocaleManager.Loc(TextRecognition.UnavailableKey)) throw new InvalidOperationException("No recognition language, but no explanation was shown.");
                 report.Add("no recognition language installed: explained PASS (recognition itself SKIPPED on this machine)");
                 code = 0;
                 return;

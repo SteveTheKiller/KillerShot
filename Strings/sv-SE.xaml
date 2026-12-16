@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Dra över text, eller tryck på Retur för att börja en markering. Piltangenterna flyttar den; Ctrl+piltangenterna ändrar storleken (Shift för 10 pixlar). Retur läser; Esc avbryter.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Språk</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows språk</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Systemspråk</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Inget språk för textigenkänning är installerat. Installera Tesseract och ett språk för det med pakethanteraren.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Läser text…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Ingen text hittades.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows har inget språk för textigenkänning installerat. Lägg till ett i Inställningar, Tid och språk, Språk och region.</sys:String>

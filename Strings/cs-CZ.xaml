@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Táhněte přes text, nebo začněte výběr klávesou Enter. Šipky přesouvají; Ctrl+šipky mění velikost (Shift po 10 pixelech). Enter přečte text; Esc zruší.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Jazyk</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Jazyk Windows</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Jazyk systému</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Není nainstalován žádný jazyk rozpoznávání textu. Nainstalujte Tesseract a jazyk pro něj pomocí správce balíčků.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Čtení textu…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Nebyl nalezen žádný text.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Ve Windows není nainstalován jazyk rozpoznávání textu. Přidejte ho v Nastavení, Čas a jazyk, Jazyk a oblast.</sys:String>

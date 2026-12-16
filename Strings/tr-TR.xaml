@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Metnin üzerinde sürükleyin veya seçime başlamak için Enter'a basın. Oklar taşır; Ctrl+oklar boyutlandırır (10 piksel için Shift). Enter okur; Esc iptal eder.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Dil</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows dili</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Sistem dili</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Yüklü bir metin tanıma dili yok. Paket yöneticisiyle Tesseract'ı ve onun için bir dil yükleyin.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Metin okunuyor…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Metin bulunamadı.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows'ta yüklü bir metin tanıma dili yok. Ayarlar, Saat ve dil, Dil ve bölge bölümünden bir dil ekleyin.</sys:String>

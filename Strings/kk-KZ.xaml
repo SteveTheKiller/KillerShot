@@ -309,6 +309,8 @@
     <sys:String x:Key="Str_Ocr_RegionHint">Мәтіннің үстімен сүйреңіз немесе таңдауды бастау үшін Enter басыңыз. Көрсеткілер жылжытады; Ctrl+көрсеткілер өлшемін өзгертеді (Shift: 10 пиксель). Enter оқиды; Esc бас тартады.</sys:String>
     <sys:String x:Key="Str_Ocr_Language">Тіл</sys:String>
     <sys:String x:Key="Str_Ocr_Default">Windows тілі</sys:String>
+    <sys:String x:Key="Str_Ocr_DefaultLinux">Жүйе тілі</sys:String>
+    <sys:String x:Key="Str_Ocr_UnavailableLinux">Мәтінді тану тілі орнатылмаған. Пакет менеджері арқылы Tesseract пен оған арналған тілді орнатыңыз.</sys:String>
     <sys:String x:Key="Str_Ocr_Reading">Мәтін оқылуда…</sys:String>
     <sys:String x:Key="Str_Ocr_None">Мәтін табылмады.</sys:String>
     <sys:String x:Key="Str_Ocr_Unavailable">Windows жүйесінде мәтінді тану тілі орнатылмаған. Параметрлер, Уақыт және тіл, Тіл және аймақ бөлімінен қосыңыз.</sys:String>
