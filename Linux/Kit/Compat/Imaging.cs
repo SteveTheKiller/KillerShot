@@ -98,7 +98,18 @@ namespace KillerFamily.Compat
         public static implicit operator DrawingContext(DrawingScope scope) => scope._dc;
         public void DrawDrawing(Drawing drawing) => drawing.Draw(dc);
         public void DrawRectangle(IBrush? fill, Pen? pen, Rect area) => _dc.DrawRectangle(fill, pen, area);
-        public void Dispose() => dc.Dispose();
+        public void DrawRoundedRectangle(IBrush? fill, Pen? pen, Rect area, double rx, double ry) => _dc.DrawRoundedRectangle(fill, pen, area, rx, ry);
+        public void DrawEllipse(IBrush? fill, Pen? pen, Point at, double rx, double ry) => _dc.DrawEllipse(fill, pen, at, rx, ry);
+        public void DrawGeometry(IBrush? fill, Pen? pen, Geometry geometry) => _dc.DrawGeometry(fill, pen, geometry);
+        public void DrawLine(Pen pen, Point a, Point b) => _dc.DrawLine(pen, a, b);
+        public void DrawText(Avalonia.Media.FormattedText text, Point at) => _dc.DrawText(text, at);
+        public void DrawImage(IImage image, Rect area) => _dc.DrawImage(image, area);
+        public void PushTransform(Transform transform) => _dc.PushTransform(transform);
+        public void PushOpacity(double opacity) => _dc.PushOpacity(opacity);
+        public void PushClip(Geometry clip) => _dc.PushClip(clip);
+        public void Pop() => _dc.Pop();
+        /// <summary>Like WPF's close, this ends whatever is still pushed before the drawing is done.</summary>
+        public void Dispose() => _dc.Dispose();
     }
     public static class ImagingExtensions
     {

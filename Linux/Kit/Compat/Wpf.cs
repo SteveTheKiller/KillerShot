@@ -359,7 +359,11 @@ public sealed class Pen(IBrush brush, double thickness)
 }
 public sealed class DrawingContext(Avalonia.Media.DrawingContext dc) : IDisposable
 {
-    public void Dispose() => dc.Dispose();
+    public void Dispose()
+    {
+        while (_pushed.Count > 0) _pushed.Pop().Dispose();
+        dc.Dispose();
+    }
     private readonly Stack<Avalonia.Media.DrawingContext.PushedState> _pushed = [];
     public static implicit operator DrawingContext(Avalonia.Media.DrawingContext dc) => new(dc);
     public void DrawEllipse(IBrush? fill, Pen? pen, Point at, double rx, double ry) => dc.DrawEllipse(fill, (Avalonia.Media.Pen?)pen, at, rx, ry);

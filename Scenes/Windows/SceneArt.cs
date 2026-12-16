@@ -47,7 +47,7 @@ internal static class SceneArt
             if (source.Plate)
                 draw.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(0xB8, Ink.R, Ink.G, Ink.B)), null,
                     new Rect(left, 0, plateWidth, height), height * 0.22, height * 0.22);
-            draw.PushTransform(new MatrixTransform(scale, 0, 0, scale, left + padX - ink.Left * scale, (height - tall * scale) / 2 - top * scale));
+            draw.PushTransform(new MatrixTransform(new Matrix(scale, 0, 0, scale, left + padX - ink.Left * scale, (height - tall * scale) / 2 - top * scale)));
             draw.DrawText(text, new Point());
         }
         return Frame(visual, width, height);
@@ -56,7 +56,16 @@ internal static class SceneArt
     /// <summary>What a card shows until a wallpaper is chosen: the accent, dark and lit from the middle.</summary>
     internal static SceneFrame Wallpaper(Color accent)
     {
+#if NET48 || WINDOWS
         var glow = new RadialGradientBrush(Mix(Ink, accent, 0.42), Mix(Ink, accent, 0.10)) { RadiusX = 0.72, RadiusY = 0.82 };
+#else
+        var glow = new RadialGradientBrush
+        {
+            GradientStops = { new GradientStop(Mix(Ink, accent, 0.42), 0), new GradientStop(Mix(Ink, accent, 0.10), 1) },
+            RadiusX = new Avalonia.RelativeScalar(0.72, Avalonia.RelativeUnit.Relative),
+            RadiusY = new Avalonia.RelativeScalar(0.82, Avalonia.RelativeUnit.Relative),
+        };
+#endif
         var visual = new DrawingVisual();
         using (var draw = visual.RenderOpen()) draw.DrawRectangle(glow, null, new Rect(0, 0, 960, 540));
         return Frame(visual, 960, 540);
@@ -67,8 +76,8 @@ internal static class SceneArt
     {
         bool person = kind == SourceKind.Webcam;
         var back = person
-            ? new LinearGradientBrush(Color.FromRgb(0x5B, 0x6B, 0x78), Color.FromRgb(0x2C, 0x35, 0x3D), 60)
-            : new LinearGradientBrush(Color.FromRgb(0x3E, 0x44, 0x4B), Color.FromRgb(0x26, 0x2A, 0x2F), 60);
+            ? Slant(Color.FromRgb(0x5B, 0x6B, 0x78), Color.FromRgb(0x2C, 0x35, 0x3D))
+            : Slant(Color.FromRgb(0x3E, 0x44, 0x4B), Color.FromRgb(0x26, 0x2A, 0x2F));
         var glyph = new FormattedText(((char)(person ? 0xE77B : GlyphOf(kind))).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
             new Typeface("Segoe MDL2 Assets"), 130, new SolidColorBrush(Color.FromArgb(0xC8, 0xE6, 0xEA, 0xEE)), 1);
         var visual = new DrawingVisual();
@@ -96,6 +105,19 @@ internal static class SceneArt
         catch (FormatException) { return Colors.White; }
     }
 
+    /// <summary>A gradient at 60 degrees, as WPF's angle constructor states it: from the top left
+    /// toward (cos 60, sin 60) of the box.</summary>
+#if NET48 || WINDOWS
+    private static LinearGradientBrush Slant(Color from, Color to) => new(from, to, 60);
+#else
+    private static LinearGradientBrush Slant(Color from, Color to) => new()
+    {
+        StartPoint = GradientPoint.At(0, 0),
+        EndPoint = GradientPoint.At(0.5, Math.Sqrt(3) / 2),
+        GradientStops = { new GradientStop(from, 0), new GradientStop(to, 1) },
+    };
+#endif
+
     private static Color Mix(Color a, Color b, double amount) => Color.FromRgb(
         (byte)(a.R + (b.R - a.R) * amount), (byte)(a.G + (b.G - a.G) * amount), (byte)(a.B + (b.B - a.B) * amount));
 
@@ -110,7 +132,7 @@ internal static class SceneArt
         return FlowDirection.LeftToRight;
     }
 
-    private static SceneFrame Frame(Visual visual, int width, int height)
+    private static SceneFrame Frame(DrawingVisual visual, int width, int height)
     {
         var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(visual);
