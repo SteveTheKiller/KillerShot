@@ -195,7 +195,8 @@ public static class ShellExtensions
     extension(RoutedEventArgs e) { public object? OriginalSource => e.Source; }
     extension(StyledElement e) { public Style? Style { get => e.Theme; set => e.Theme = value as Avalonia.Styling.ControlTheme; } }
     extension(DataGrid grid) { public Avalonia.Styling.IStyle? ColumnHeaderStyle { get => grid.ColumnHeaderTheme; set => grid.ColumnHeaderTheme = value as Avalonia.Styling.ControlTheme; } }
-    extension(TextRenderingMode) { public static TextRenderingMode Grayscale => TextRenderingMode.Antialias; public static TextRenderingMode ClearType => TextRenderingMode.SubpixelAntialias; }
+    extension(TextRenderingMode) { public static TextRenderingMode Grayscale => TextRenderingMode.Antialias; /// <summary>Gray smoothing, as the main window and menus have (Menus.cs); subpixel text fringes on anything not opaque.</summary>
+        public static TextRenderingMode ClearType => TextRenderingMode.Antialias; }
     extension(Vector v) { public double LengthSquared => v.SquaredLength; }
     extension(TranslateTransform shift) { public bool IsFrozen => false; }
     extension(ItemsControl)

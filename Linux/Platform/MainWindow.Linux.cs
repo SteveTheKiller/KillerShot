@@ -59,9 +59,12 @@ public partial class MainWindow
     /// <summary>App hook: set <paramref name="save"/> to false to keep the saved bounds as they are.</summary>
     partial void AdjustSaveWindowPlacement(ref bool save);
 
-    /// <summary>Linux has no tray icon yet, so closing the editor is an exit whatever Close to system
-    /// tray says: it goes through RequestExit, which asks about unsaved edits and flushes the marks
-    /// first, and the window closes for real once the app is on its way out. Any other main window
+    /// <summary>Closing the editor is an exit on Linux whatever Close to system tray says. The tray
+    /// icon is there (TrayHost.Linux.cs), but a second launch does not yet hand off to the running
+    /// copy as it does on Windows (App.xaml.cs), and not every desktop shows a tray at all, so a
+    /// hidden copy would leave the next launch opening a second process on the same library. The
+    /// exit goes through RequestExit, which asks about unsaved edits and flushes the marks first,
+    /// and the window closes for real once the app is on its way out. Any other main window
     /// (the self-tests make their own) closes as it does on Windows: for real, unless Close to system
     /// tray is off, which makes every close an exit there too.</summary>
     protected override void OnClosing(Avalonia.Controls.WindowClosingEventArgs e)

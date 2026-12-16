@@ -382,8 +382,9 @@ public sealed record CalloutAnnotation(Point Tip, Point Origin, string Text, Col
         Vector toTip = Tip - c;
         if (!box.Contains(Tip) && toTip.Length > 0.5)
         {
+            // Divided rather than Normalize(), which Avalonia returns instead of applying.
             var n = new Vector(-toTip.Y, toTip.X);
-            n.Normalize();
+            n /= n.Length;
             double half = Math.Min(box.Width, box.Height) * 0.18 + 2;
             var tail = new StreamGeometry();
             using (var ctx = tail.Open())
