@@ -16,6 +16,12 @@ namespace KillerFamily.Shell { internal sealed partial class CloseToTray { inter
 namespace KillerShot.Controls
 {
     internal static class TaskbarIdentity { internal static void Track(Avalonia.Controls.Window _) { } }
+    /// <summary>The window manager draws the frame, its corners and its border, so the theme has none to set.</summary>
+    internal static class DwmChrome
+    {
+        internal static bool SetRoundedCorners(Avalonia.Controls.Window w, bool rounded) => false;
+        internal static void SetThemeBorder(Avalonia.Controls.Window w, Action<IntPtr, int>? writeBorder = null) { }
+    }
     /// <summary>The window manager moves and sizes windows on Alt+drag itself, so nothing is hooked.
     /// The switch is kept so a window that turns it off still reads as off.</summary>
     public static class AltDrag

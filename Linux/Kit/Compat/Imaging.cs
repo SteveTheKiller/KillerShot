@@ -3,10 +3,12 @@ using System.Windows;
 namespace System.Windows.Media
 {
     /// <summary>A drawing made in code, kept until a bitmap renders it.</summary>
-    public sealed class DrawingVisual
+    public sealed class DrawingVisual : Avalonia.AvaloniaObject
     {
         private readonly DrawingGroup _group = new();
         internal DrawingGroup Drawing => _group;
+        /// <summary>Set through RenderOptions.SetBitmapScalingMode; a bitmap rendering this pushes it.</summary>
+        internal BitmapScalingMode? Scaling { get; set; }
         public KillerFamily.Compat.DrawingScope RenderOpen() => new(_group.Open());
     }
 }
@@ -75,7 +77,16 @@ namespace System.Windows.Media.Imaging
         public int PixelWidth => width;
         public int PixelHeight => height;
         public static implicit operator Avalonia.Media.Imaging.Bitmap(RenderTargetBitmap b) => b._bitmap;
-        public void Render(DrawingVisual visual) { using var dc = _bitmap.CreateDrawingContext(false); visual.Drawing.Draw(dc); }
+        public void Render(DrawingVisual visual)
+        {
+            using var dc = _bitmap.CreateDrawingContext(false);
+            if (visual.Scaling is not { } scaling) { visual.Drawing.Draw(dc); return; }
+            using (dc.PushRenderOptions(new Avalonia.Media.RenderOptions
+            {
+                BitmapInterpolationMode = scaling == BitmapScalingMode.NearestNeighbor ? Avalonia.Media.Imaging.BitmapInterpolationMode.None : Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality,
+            }))
+                visual.Drawing.Draw(dc);
+        }
         public void Render(Visual visual) => _bitmap.Render(visual);
         public void Freeze() { }
         public void Clear() { using var dc = _bitmap.CreateDrawingContext(true); }

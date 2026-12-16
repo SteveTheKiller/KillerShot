@@ -217,8 +217,15 @@ public static class BindingOperations
     public static bool IsDataBound(AvaloniaObject target, AvaloniaProperty property) => Bound.TryGetValue(target, out var bound) && bound == property;
     public static void SetBinding(AvaloniaObject target, AvaloniaProperty property, Binding binding)
     {
-        var source = (AvaloniaObject)binding.Source!;
-        if (binding.Path is "ActualWidth" or "ActualHeight")   // here a part of Bounds, not a property of its own
+        var source = binding.RelativeSource != null ? target : (AvaloniaObject)binding.Source!;
+        if (binding.Converter is { } converter)
+        {
+            // One way through the converter, which gets the target's type and the parameter as WPF gives them.
+            var read = AvaloniaPropertyRegistry.Instance.FindRegistered(source, binding.Path) ?? property;
+            target.Bind(property, new Converted(source.GetObservable(read),
+                value => converter.Convert(value!, property.PropertyType, binding.ConverterParameter!, CultureInfo.CurrentCulture)));
+        }
+        else if (binding.Path is "ActualWidth" or "ActualHeight")   // here a part of Bounds, not a property of its own
         {
             bool width = binding.Path == "ActualWidth";
             target.Bind(property, source.GetObservable(Visual.BoundsProperty, at => (object?)(width ? at.Width : at.Height)));
@@ -232,6 +239,17 @@ public static class BindingOperations
                 target.PropertyChanged += (_, e) => { if (e.Property == property) source.SetCurrentValue(from, e.NewValue); };
         }
         Bound.AddOrUpdate(target, property);
+    }
+
+    private sealed class Converted(IObservable<object?> inner, Func<object?, object?> map) : IObservable<object?>
+    {
+        public IDisposable Subscribe(IObserver<object?> observer) => inner.Subscribe(new Relay(observer, map));
+        private sealed class Relay(IObserver<object?> outer, Func<object?, object?> map) : IObserver<object?>
+        {
+            public void OnNext(object? value) => outer.OnNext(map(value));
+            public void OnError(Exception error) => outer.OnError(error);
+            public void OnCompleted() => outer.OnCompleted();
+        }
     }
 }
 

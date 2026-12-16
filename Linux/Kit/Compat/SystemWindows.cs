@@ -116,7 +116,12 @@ namespace System.Windows.Data
         public string Path => path;
         public object? Source { get; set; }
         public BindingMode Mode { get; set; }
+        /// <summary>Only Self is used: the binding reads the element it is set on.</summary>
+        public RelativeSource? RelativeSource { get; set; }
+        public IValueConverter? Converter { get; set; }
+        public object? ConverterParameter { get; set; }
     }
+    public sealed class RelativeSource { public static RelativeSource Self { get; } = new(); }
 }
 namespace System.Windows.Input
 {

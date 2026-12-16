@@ -84,7 +84,7 @@ public partial class MainWindow
             button.Loaded += (_, _) =>
             {
                 if (button.Template?.FindName("Glyph", button) is not TextBlock glyph) return;
-                glyph.RenderTransformOrigin = new Point(0.5, 0.5);
+                glyph.RenderTransformOrigin = KillerShot.Services.GradientPoint.At(0.5, 0.5);
                 glyph.RenderTransform = new ScaleTransform(1, -1);
             };
         return grid;

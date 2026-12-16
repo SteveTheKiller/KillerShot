@@ -244,6 +244,7 @@ public static class ShellExtensions
         public bool CanFreeze => false; }
     /// <summary>WPF's composite-font tables; a family is only its name here.</summary>
     extension(FontFamily family) { public Uri? BaseUri => null; public IReadOnlyList<FontFamilyMap> FamilyMaps => []; }
+    extension(RenderOptions) { public static void SetBitmapScalingMode(System.Windows.Media.DrawingVisual e, BitmapScalingMode mode) => e.Scaling = mode; }
     extension(RenderOptions) { public static void SetBitmapScalingMode(Visual e, BitmapScalingMode mode) => RenderOptions.SetBitmapInterpolationMode(e, mode == BitmapScalingMode.NearestNeighbor ? Avalonia.Media.Imaging.BitmapInterpolationMode.None : Avalonia.Media.Imaging.BitmapInterpolationMode.HighQuality); }
     extension(Avalonia.Media.Fonts.Tables.Cmap.CharacterToGlyphMap map) { public bool ContainsKey(int c) => map.ContainsGlyph(c); }
     public static void SetFocusedElement(this Avalonia.Input.IFocusManager? _, Visual scope, Avalonia.Input.IInputElement element) => element.Focus();
