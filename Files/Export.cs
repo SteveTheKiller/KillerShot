@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Media;
 using KillerShot.Controls;
 using KillerShot.Services;
@@ -40,7 +41,7 @@ public partial class FilesView
 
     // The rows the user can see, in the order they see them, filter included.
     private List<FileEntry> ExportRows() =>
-        System.Windows.Data.CollectionViewSource.GetDefaultView(Navigation.Results).Cast<FileEntry>().ToList();
+        CollectionViewSource.GetDefaultView(Navigation.Results).Cast<FileEntry>().ToList();
 
     public bool ExportCsvTo(string path) => ReportExport(path, () => WriteBytes(path, ListingCsv.Build(ExportRows())));
 

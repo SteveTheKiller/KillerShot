@@ -104,10 +104,42 @@ namespace KillerFamily.Layout
         private bool _railAcross;   // the rail's children are laid out across (a top or bottom rail)
         private string _restoreText = "Show the panel", _collapseText = "Minimize the panel";
 
+#if !WINDOWS
+        /// <summary>The Windows template in code: a 1px line on the pane's side of the splitter, hidden until the
+        /// pointer is over it, and the selection accent while it drags.</summary>
+        private static Avalonia.Controls.Templates.FuncControlTemplate<GridSplitter> SplitterLook() => new((splitter, _) =>
+        {
+            var line = new Avalonia.Controls.Shapes.Rectangle { Opacity = 0, IsHitTestVisible = false };
+            bool dragging = false;
+            void Place()
+            {
+                bool rows = splitter.ResizeDirection == Avalonia.Controls.GridResizeDirection.Rows;
+                string side = splitter.Tag as string ?? "";
+                line.Width = rows ? double.NaN : 1;
+                line.Height = rows ? 1 : double.NaN;
+                line.HorizontalAlignment = rows ? HorizontalAlignment.Stretch : side == "Right" ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+                line.VerticalAlignment = !rows ? VerticalAlignment.Stretch : side == "Bottom" ? VerticalAlignment.Top : VerticalAlignment.Bottom;
+                line.Opacity = dragging || splitter.IsPointerOver ? 1 : 0;
+                line.SetResourceReference(Avalonia.Controls.Shapes.Shape.FillProperty, dragging ? "SelectionAccent" : "PaneBorderBrush");
+            }
+            splitter.PropertyChanged += (_, e) =>
+            {
+                if (e.Property == IsPointerOverProperty || e.Property == GridSplitter.ResizeDirectionProperty || e.Property == TagProperty) Place();
+            };
+            splitter.DragStarted += (_, _) => { dragging = true; Place(); };
+            splitter.DragCompleted += (_, _) => { dragging = false; Place(); };
+            Place();
+            return new Border { Background = Brushes.Transparent, Child = line };
+        });
+
+#endif
         public DockHost()
         {
             _splitter = new GridSplitter { Background = Brushes.Transparent, Focusable = true, ResizeBehavior = GridResizeBehavior.PreviousAndNext };
             SetZIndex(_splitter, 2);
+#if !WINDOWS
+            _splitter.Template = SplitterLook();
+#else
             _splitter.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse("""
                 <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="GridSplitter">
                     <Border Background="Transparent">
@@ -134,6 +166,7 @@ namespace KillerFamily.Layout
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
                 """);
+#endif
             _splitter.DragCompleted += (_, _) => { RememberSize(); LayoutChanged?.Invoke(); };
             _splitter.KeyUp += (_, e) => { if (e.Key is Key.Left or Key.Right or Key.Up or Key.Down) { RememberSize(); LayoutChanged?.Invoke(); } };
 

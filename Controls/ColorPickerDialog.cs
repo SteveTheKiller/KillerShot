@@ -10,6 +10,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using KillerShot.Services;
 
@@ -124,7 +125,7 @@ namespace KillerShot.Controls
             double shadowOpacity = Application.Current.TryFindResource("FlyoutShadowOpacity") is double opacity ? opacity : 0.55;
             if (shadowOpacity > 0)
             {
-                card.Effect = new System.Windows.Media.Effects.DropShadowEffect
+                card.Effect = new DropShadowEffect
                 { Color = Colors.Black, BlurRadius = 18, ShadowDepth = 3, Direction = 270, Opacity = shadowOpacity };
             }
             // Top 4: the square sits as close under the caption band as KillerPDF's does.
@@ -181,7 +182,7 @@ namespace KillerShot.Controls
                 Fill = new LinearGradientBrush(Color.FromArgb(0, 0, 0, 0), Color.FromArgb(255, 0, 0, 0), 90) };
             _svThumb = new Canvas { Height = SvH, IsHitTestVisible = false };
             var svDot = new Ellipse { Width = 12, Height = 12, Stroke = Brushes.White, StrokeThickness = 2, Fill = Brushes.Transparent,
-                Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
+                Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 2, ShadowDepth = 0, Opacity = 0.8 } };
             _svThumb.Children.Add(svDot);
             _svGrid = new Grid { Height = SvH };
             var svGrid = _svGrid;

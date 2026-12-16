@@ -1,6 +1,8 @@
 using System.Collections.Specialized;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using KillerShot.Controls;
 using System.Windows.Input;
 
@@ -97,7 +99,7 @@ public partial class FilesView
         CommandError = error;
         RenameBox.ToolTip = error;
         CommandStatus.Text = error ?? string.Empty;
-        CommandStatus.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty,
+        CommandStatus.SetResourceReference(TextBlock.ForegroundProperty,
             error == null ? "MutedTextBrush" : "DangerRed");
     }
 
@@ -107,17 +109,17 @@ public partial class FilesView
         if (!CanRename || ResultsList.SelectedItem is not FileEntry entry) return false;
         ResultsList.ScrollIntoView(entry);
         ResultsList.UpdateLayout();
-        if (ResultsList.ItemContainerGenerator.ContainerFromItem(entry) is not System.Windows.Controls.ListBoxItem row) return false;
-        var label = Descendants<System.Windows.Controls.TextBlock>(row).FirstOrDefault(text =>
-            System.Windows.Data.BindingOperations.GetBinding(text, System.Windows.Controls.TextBlock.TextProperty)?.Path.Path == "NameLabel");
+        if (ResultsList.ItemContainerGenerator.ContainerFromItem(entry) is not ListBoxItem row) return false;
+        var label = Descendants<TextBlock>(row).FirstOrDefault(text =>
+            BindingOperations.GetBinding(text, TextBlock.TextProperty)?.Path.Path == "NameLabel");
         if (label == null) return false;
         var position = label.TranslatePoint(new Point(), InteractionLayer);
         _renaming = entry;
         RenameBox.Text = entry.FileName;
         RenameBox.Width = Math.Max(80, Math.Min(ResultsList.ActualWidth - position.X - 8, Math.Max(label.ActualWidth, 160)));
         RenameBox.Height = Math.Max(22, label.ActualHeight + 4);
-        System.Windows.Controls.Canvas.SetLeft(RenameBox, position.X);
-        System.Windows.Controls.Canvas.SetTop(RenameBox, position.Y);
+        Canvas.SetLeft(RenameBox, position.X);
+        Canvas.SetTop(RenameBox, position.Y);
         RenameBox.Visibility = Visibility.Visible;
         RenameBox.Focus();
         int extension = entry.IsDirectory ? -1 : entry.FileName.LastIndexOf('.');

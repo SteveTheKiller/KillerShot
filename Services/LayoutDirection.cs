@@ -39,6 +39,6 @@ namespace KillerShot.Services
 
         /// <summary>The diagonal cursor over the resize grip. WPF mirrors the grip but not its cursor.</summary>
         internal static Cursor GripCursor(FlowDirection direction) =>
-            direction == FlowDirection.RightToLeft ? System.Windows.Input.Cursors.SizeNESW : System.Windows.Input.Cursors.SizeNWSE;
+            direction == FlowDirection.RightToLeft ? Cursors.SizeNESW : Cursors.SizeNWSE;
     }
 }

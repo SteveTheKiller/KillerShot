@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using KillerShot.Controls;
 
 namespace KillerShot.Files;
@@ -228,7 +229,7 @@ public partial class FilesView
         int at = panel.Children.Count;
         for (int i = 0; i < panel.Children.Count; i++)
         {
-            if (panel.Children[i] is not FrameworkElement child || child is System.Windows.Controls.Primitives.Popup) continue;
+            if (panel.Children[i] is not FrameworkElement child || child is Popup) continue;
             int index = Array.IndexOf(StripOrder, child.Name);
             if (index > want) { at = i; break; }
         }

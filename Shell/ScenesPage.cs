@@ -280,7 +280,12 @@ internal sealed class ScenesPage : Grid
         var icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(source.Kind)).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0) };
         var eye = new Button { Content = source.Visible ? "" : "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Width = 28, Height = 26, Padding = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
         eye.SetResourceReference(StyleProperty, "ToolbarButton");
+#if WINDOWS
         eye.SetBinding(Control.ForegroundProperty,new System.Windows.Data.Binding("Foreground") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(ListBoxItem), 1) });
+#else
+        eye.Bind(Control.ForegroundProperty, new Avalonia.Data.Binding("Foreground")
+            { RelativeSource = new Avalonia.Data.RelativeSource(Avalonia.Data.RelativeSourceMode.FindAncestor) { AncestorType = typeof(ListBoxItem) } });
+#endif
         eye.ToolTip = Loc(source.Visible ? "Str_Scene_Hide" : "Str_Scene_Show");
         eye.Click += (_, _) => ToggleVisible(source);
         var lines = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { name, detail } };

@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using System.Windows.Threading;
 using KillerFamily.Controls;
 using KillerShot.Editor;
@@ -39,7 +40,7 @@ public partial class MainWindow
         menu.Items.Add(current != null
             ? ShotCards.Header(menu, title, size, Loc("Str_Lib_Delete"), null,
                 () => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Library.Delete(current))),
-                icon: ShotCards.HeaderPicture(() => Task.Run<System.Windows.Media.ImageSource?>(() => Services.CaptureLibrary.IsCurrent(current) ? Services.CaptureLibrary.LoadThumb(current) : null)))
+                icon: ShotCards.HeaderPicture(() => Task.Run<ImageSource?>(() => Services.CaptureLibrary.IsCurrent(current) ? Services.CaptureLibrary.LoadThumb(current) : null)))
             : ShotCards.Header(menu, title, size));
         CardTile ToolbarAction(string id, bool? isChecked = null)
         {

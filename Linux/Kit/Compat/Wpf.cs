@@ -123,6 +123,12 @@ public static class WpfExtensions
         }
     }
 
+    extension(Dispatcher)
+    {
+        /// <summary>WPF's dispatcher for the calling thread. Avalonia has one UI dispatcher, and the shared files only ask from the UI thread.</summary>
+        public static Dispatcher CurrentDispatcher => Dispatcher.UIThread;
+    }
+
     public static void BeginInvoke(this Dispatcher dispatcher, Action action) => dispatcher.Post(action);
     public static void BeginInvoke(this Dispatcher dispatcher, Action action, DispatcherPriority priority) => dispatcher.Post(action, priority);
     public static DispatcherOperation BeginInvoke(this Dispatcher dispatcher, DispatcherPriority priority, Action action) => dispatcher.InvokeAsync(action, priority);

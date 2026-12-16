@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using System.Windows;
+using System.Windows.Data;
 
 namespace KillerShot.Files;
 
@@ -8,7 +9,7 @@ public partial class FilesView : UserControl, IDisposable
     public Browser Browser { get; } = new();
     public ResultsViewState ViewState { get; } = new();
     public event Action? ResultsChanged;
-    public int VisibleCount => System.Windows.Data.CollectionViewSource.GetDefaultView(Navigation.Results).Cast<object>().Count();
+    public int VisibleCount => CollectionViewSource.GetDefaultView(Navigation.Results).Cast<object>().Count();
     public void SetFilter(string text)
     {
         Navigation.FilterText = text;
@@ -26,7 +27,7 @@ public partial class FilesView : UserControl, IDisposable
             update();
             if (selected && !ResultsList.SelectedItems.Contains(entry)) ResultsList.SelectedItems.Add(entry);
         };
-        ((System.Collections.Specialized.INotifyCollectionChanged)System.Windows.Data.CollectionViewSource.GetDefaultView(Navigation.Results))
+        ((System.Collections.Specialized.INotifyCollectionChanged)CollectionViewSource.GetDefaultView(Navigation.Results))
             .CollectionChanged += (_, _) => ResultsChanged?.Invoke();
         ResultsList.Tag = ViewState;
         ViewState.LocationHidden = true;
@@ -68,7 +69,7 @@ public partial class FilesView : UserControl, IDisposable
         ViewIconsBtn.Tag = mode == 1 ? "on" : null;
         ViewDetailsBtn.Tag = mode == 2 ? "on" : null;
         Settings.Set("Files.Mode", mode.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        ResultsList.ItemTemplate = (System.Windows.DataTemplate)FindResource(mode switch { 1 => "TileTemplate", 2 => "DetailsRowTemplate", _ => "CompactListRowTemplate" });
+        ResultsList.ItemTemplate = (DataTemplate)FindResource(mode switch { 1 => "TileTemplate", 2 => "DetailsRowTemplate", _ => "CompactListRowTemplate" });
         ResultsList.ItemsPanel = (ItemsPanelTemplate)FindResource(mode switch { 1 => "PanelWrap", 2 => "PanelStack", _ => "PanelWrapVertical" });
         ScrollViewer.SetHorizontalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto);

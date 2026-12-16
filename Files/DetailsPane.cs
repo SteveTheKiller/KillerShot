@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -117,7 +118,7 @@ public partial class FilesView
         grip.Width = right ? 5 : double.NaN;
         grip.VerticalAlignment = right ? VerticalAlignment.Stretch : VerticalAlignment.Top;
         grip.HorizontalAlignment = right ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
-        grip.Cursor = right ? System.Windows.Input.Cursors.SizeWE : System.Windows.Input.Cursors.SizeNS;
+        grip.Cursor = right ? Cursors.SizeWE : Cursors.SizeNS;
     }
 
     // The strip never shrinks below the rows it is showing and never takes more than half the

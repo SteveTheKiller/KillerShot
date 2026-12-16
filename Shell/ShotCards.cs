@@ -75,7 +75,7 @@ internal static class ShotCards
                 ToolTip = CardBuilder.Tip(deleteName, deleteKeys),
                 VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0),
                 // KillerShot's toolbar style carries no icon font, so the glyph names the font the tiles draw with.
-                FontFamily = new System.Windows.Media.FontFamily("Segoe MDL2 Assets"), FontSize = 14,
+                FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
             };
             button.SetResourceReference(FrameworkElement.StyleProperty, "ToolbarButton");
             AutomationProperties.SetName(button, deleteName);
@@ -113,7 +113,7 @@ internal static class ShotCards
     /// </summary>
     public static FrameworkElement HeaderPicture(Func<Task<ImageSource?>> load)
     {
-        var image = new System.Windows.Controls.Image { Width = 48, Height = 32, Stretch = Stretch.Uniform, IsHitTestVisible = false };
+        var image = new Image { Width = 48, Height = 32, Stretch = Stretch.Uniform, IsHitTestVisible = false };
         RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
         Fill();
         return image;

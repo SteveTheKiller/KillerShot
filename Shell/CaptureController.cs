@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using KillerShot.Capture;
 using KillerShot.Editor;
 using KillerShot.Native;
@@ -58,8 +59,7 @@ internal sealed partial class CaptureController
         _tray.HasLastCapture = () => Last != null;
         _tray.RegionItems = RegionTiles;
         // Once startup settles, so the first Print Screen opens the selector as fast as later ones.
-        System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
-            System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(RegionSelector.Warm));
+        Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(RegionSelector.Warm));
     }
 
     /// <summary>Starts a capture from the editor or the tray menu.</summary>

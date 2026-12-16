@@ -414,7 +414,7 @@ namespace KillerShot.Shell
         private sealed class WaitCursorScope : IDisposable
         {
             private readonly Cursor? _old = Mouse.OverrideCursor;
-            public WaitCursorScope() => Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+            public WaitCursorScope() => Mouse.OverrideCursor = Cursors.Wait;
             public void Dispose() => Mouse.OverrideCursor = _old;
         }
     }

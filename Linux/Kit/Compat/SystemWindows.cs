@@ -284,6 +284,12 @@ namespace System.Windows.Media.Animation
         internal virtual TimeSpan Delay => TimeSpan.Zero;
         internal abstract double Ease(double t);
         internal virtual void Started() { }
+        /// <summary>Forever starts the run over each time it ends, as a spinner does; anything else runs once.</summary>
+        public RepeatBehavior RepeatBehavior { get; set; }
+    }
+    public readonly record struct RepeatBehavior(bool IsForever)
+    {
+        public static RepeatBehavior Forever => new(true);
     }
     public readonly record struct Duration(TimeSpan TimeSpan);
     public enum EasingMode { EaseIn, EaseOut, EaseInOut }

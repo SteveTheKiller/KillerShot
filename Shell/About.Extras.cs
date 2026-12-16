@@ -2,6 +2,7 @@ using System.Windows;
 using KillerShot.Features.About;
 using KillerShot.Services;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace KillerShot.Shell
 {
@@ -59,7 +60,7 @@ namespace KillerShot.Shell
             {
                 double bar = TryFindResource("TitleBarHeight") is double b ? b : 29;
                 double icon = TryFindResource("TitleIconSize") is double s ? s : 27;
-                double shift = TryFindResource("TitleLogoTransform") is System.Windows.Media.TranslateTransform t ? t.Y : 0;
+                double shift = TryFindResource("TitleLogoTransform") is TranslateTransform t ? t.Y : 0;
                 double above = (bar - icon) / 2 + shift;
                 top = System.Math.Max(0, System.Math.Round(above + icon + above - bar));
             }
@@ -79,7 +80,7 @@ namespace KillerShot.Shell
             if (width <= 0 || height <= 0) return;
             double corner = TryFindResource("ControlCornerRadius") is CornerRadius r ? r.TopLeft : 0;
             double radius = System.Math.Max(0, corner - 1);
-            WhatsNewNotesClip.Clip = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
+            WhatsNewNotesClip.Clip = new RectangleGeometry(new Rect(0, 0, width, height), radius, radius);
         }
 
         // Self-tests and the demo leave the card alone, and record nothing, so a real start after
@@ -164,14 +165,14 @@ namespace KillerShot.Shell
         {
             _syncingRenderMode = true;
             string mode = Services.RenderModeService.Choice.ToString();
-            RenderModeCombo.SelectedItem = RenderModeCombo.Items.OfType<System.Windows.Controls.ComboBoxItem>()
+            RenderModeCombo.SelectedItem = RenderModeCombo.Items.OfType<ComboBoxItem>()
                 .FirstOrDefault(item => (string)item.Tag == mode);
             _syncingRenderMode = false;
         }
 
         private void RenderMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_syncingRenderMode || RenderModeCombo.SelectedItem is not System.Windows.Controls.ComboBoxItem { Tag: string tag }) return;
+            if (_syncingRenderMode || RenderModeCombo.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
             if (System.Enum.TryParse<Services.RenderChoice>(tag, out var choice))
                 Services.RenderModeService.Set(choice);
         }

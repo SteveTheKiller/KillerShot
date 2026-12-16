@@ -256,9 +256,9 @@ internal static class ImageOutput
             }
         static Transform Turn(double angle, double sx = 1, double sy = 1)
         {
-            var group = new System.Windows.Media.TransformGroup();
-            group.Children.Add(new System.Windows.Media.RotateTransform(angle));
-            if (sx != 1 || sy != 1) group.Children.Add(new System.Windows.Media.ScaleTransform(sx, sy));
+            var group = new TransformGroup();
+            group.Children.Add(new RotateTransform(angle));
+            if (sx != 1 || sy != 1) group.Children.Add(new ScaleTransform(sx, sy));
             group.Freeze();
             return group;
         }

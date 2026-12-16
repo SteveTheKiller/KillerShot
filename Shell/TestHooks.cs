@@ -1,5 +1,9 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+#if !WINDOWS
+using System.Windows.Media.Imaging;
+#endif
 
 namespace KillerShot.Shell
 {
@@ -43,6 +47,19 @@ namespace KillerShot.Shell
 
         internal void TestShowCaptureSettings() => ShowCaptureSettings();
 
+#if !WINDOWS
+        /// <summary>Self-test shots: the window content. Linux draws the main window only; an open
+        /// settings window is a window of its own there and gets its own shot.</summary>
+        internal BitmapSource TestRenderScene()
+        {
+            UpdateLayout();
+            var root = (Avalonia.Controls.Control)Content!;
+            var bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(
+                Math.Max(1, (int)Math.Ceiling(root.Bounds.Width)), Math.Max(1, (int)Math.Ceiling(root.Bounds.Height))));
+            bitmap.Render(root);
+            return bitmap;
+        }
+#else
         /// <summary>Self-test shots: the window content, with an open settings window drawn over it
         /// where it sits on screen (centered when it has no position yet).</summary>
         internal System.Windows.Media.Imaging.RenderTargetBitmap TestRenderScene()
@@ -72,12 +89,13 @@ namespace KillerShot.Shell
             }
             return Render(scene, root.ActualWidth, root.ActualHeight);
         }
+#endif
 
         /// <summary>Clicks the shortcut recorder for <paramref name="action"/>.</summary>
         internal bool TestStartRecording(Capture.ShortcutAction action)
         {
-            System.Windows.Controls.Button? Find() => ShortcutRows.Children.OfType<System.Windows.Controls.Button>()
-                .Concat(VideoShortcutRows.Children.OfType<System.Windows.Controls.Button>())
+            Button? Find() => ShortcutRows.Children.OfType<Button>()
+                .Concat(VideoShortcutRows.Children.OfType<Button>())
                 .FirstOrDefault(button => button.Tag is Capture.ShortcutAction tagged && tagged == action);
             if (Find() == null) BuildShortcutRows();
             var recorder = Find();

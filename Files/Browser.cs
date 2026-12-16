@@ -1,4 +1,5 @@
 using System.IO;
+using System.Windows.Data;
 using System.Windows.Threading;
 
 namespace KillerShot.Files;
@@ -102,10 +103,10 @@ public sealed partial class Browser : IDisposable
             if (listed.IsFile) return await ActivateEntry(new FileEntry { FilePath = full, FileName = Path.GetFileName(full) }, token);
             if (listed.Error != null && listed.Entries.Count == 0) { State.Error = listed.Error; return false; }
             if (activateFile) StopWatching();
-            var view = System.Windows.Data.CollectionViewSource.GetDefaultView(State.Results);
+            var view = CollectionViewSource.GetDefaultView(State.Results);
             using (view.DeferRefresh())
             {
-                if (view is System.Windows.Data.ListCollectionView list) list.CustomSort = null;
+                if (view is ListCollectionView list) list.CustomSort = null;
                 view.SortDescriptions.Clear();
                 view.GroupDescriptions.Clear();
                 if (view.Filter != null) view.Filter = null;

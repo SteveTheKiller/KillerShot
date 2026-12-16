@@ -1,4 +1,5 @@
 using System.IO;
+using System.Windows.Data;
 using System.Windows.Threading;
 
 namespace KillerShot.Files;
@@ -206,11 +207,16 @@ public sealed partial class Browser
                 var fresh = pair.Value;
                 void Update()
                 {
-                    var editable = System.Windows.Data.CollectionViewSource.GetDefaultView(State.Results) as System.ComponentModel.IEditableCollectionView;
+#if WINDOWS
+                    var editable = CollectionViewSource.GetDefaultView(State.Results) as System.ComponentModel.IEditableCollectionView;
                     bool editing = editable is { IsAddingNew: false, IsEditingItem: false };
                     if (editing) editable!.EditItem(row);
                     row.ApplyMetadata(fresh.SizeBytes, fresh.Modified, fresh.Created);
                     if (editing) editable!.CommitEdit();
+#else
+                    // The Linux list view re-sorts on the row's own change notice; there is no edit transaction.
+                    row.ApplyMetadata(fresh.SizeBytes, fresh.Modified, fresh.Created);
+#endif
                 }
                 if (RepositionEntry is { } reposition) reposition(row, Update);
                 else Update();

@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 using KillerShot.Services;
@@ -99,16 +101,24 @@ public partial class MainWindow
     /// for the collection it shows.</summary>
     private string? CollectionRowSource(DependencyObject? over) => CollectionDropTarget(over, out _);
 
+    /// <summary>The next element up from a drop point: the visual parent where there is one, else the logical one.</summary>
+    private static DependencyObject? DropParent(DependencyObject node) =>
+#if WINDOWS
+        node is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
+#else
+        node is Avalonia.Visual
+#endif
+            ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
+
     private string? CollectionDropTarget(DependencyObject? over, out FrameworkElement? target)
     {
         target = null;
-        for (var node = over; node != null; node = node is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
-            ? System.Windows.Media.VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
+        for (var node = over; node != null; node = DropParent(node))
         {
             switch (node)
             {
-                case System.Windows.Controls.ListBoxItem { DataContext: CollectionChoice choice } row
-                    when System.Windows.Controls.ItemsControl.ItemsControlFromItemContainer(row) is CollectionBrowser:
+                case ListBoxItem { DataContext: CollectionChoice choice } row
+                    when ItemsControl.ItemsControlFromItemContainer(row) is CollectionBrowser:
                     target = row;
                     return choice.Source;
                 case Controls.CollectionHeader { DataContext: LibraryRow header }:
@@ -119,13 +129,13 @@ public partial class MainWindow
                     return LibraryRowSource(shelf);
                 case LibraryRowHost:
                     return null;
-                case System.Windows.Controls.ComboBoxItem { Tag: string tag } entry
-                    when _strip != null && System.Windows.Controls.ItemsControl.ItemsControlFromItemContainer(entry) == _strip.CollectionPicker:
+                case ComboBoxItem { Tag: string tag } entry
+                    when _strip != null && ItemsControl.ItemsControlFromItemContainer(entry) == _strip.CollectionPicker:
                     target = entry;
                     return tag;
-                case System.Windows.Controls.ComboBox picker when _strip != null && picker == _strip.CollectionPicker:
+                case ComboBox picker when _strip != null && picker == _strip.CollectionPicker:
                     target = picker;
-                    return (picker.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag as string;
+                    return (picker.SelectedItem as ComboBoxItem)?.Tag as string;
             }
         }
         return null;

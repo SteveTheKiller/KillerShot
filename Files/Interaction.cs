@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -62,7 +63,7 @@ public partial class FilesView
         _dragSeed = null;
         _dragSelection.Clear();
         for (var node = source; node != null; node = InteractionParent(node))
-            if (node is System.Windows.Controls.Primitives.ScrollBar || InsideTextField(node)) return false;
+            if (node is ScrollBar || InsideTextField(node)) return false;
         ResultsList.Focus();
         if (ItemUnder(source) is { } item)
         {
@@ -332,7 +333,7 @@ public partial class FilesView
     private static bool InsideTextField(DependencyObject? source)
     {
         for (var node = source; node != null; node = InteractionParent(node))
-            if (node is System.Windows.Controls.Primitives.TextBoxBase or PasswordBox) return true;
+            if (node is TextBoxBase or PasswordBox) return true;
         return false;
     }
 
