@@ -8,4 +8,8 @@ namespace KillerShot.Shell;
 public partial class MainWindow
 {
     partial void BeforeWorkAreaFit();
+
+    /// <summary>On Windows the window fades out on its way to the tray and a Show during the fade
+    /// calls the hide off. The Linux window hides at once, so there is never a fade to call off.</summary>
+    internal void CancelHideToTray() { }
 }
