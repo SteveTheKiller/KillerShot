@@ -1,9 +1,6 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Automation.Peers;
-using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -13,7 +10,8 @@ using System.Windows.Media.Imaging;
 namespace KillerShot.Editor;
 
 /// <summary>Everything the mouse does to marks, without the mouse: place a mark with the current
-/// tool, move between marks, resize the selected one, and the UI Automation tree screen readers use.</summary>
+/// tool, move between marks and resize the selected one. What screen readers hear is in the
+/// platform's own file (EditorCanvas.Automation.cs on Windows).</summary>
 public sealed partial class EditorCanvas
 {
     /// <summary>Raised when the selected mark changes, by keyboard, mouse or automation.</summary>
@@ -85,8 +83,7 @@ public sealed partial class EditorCanvas
     {
         InvalidateVisual();
         if (KeyboardRegionName is { } name) Status?.Invoke(name);
-        if (UIElementAutomationPeer.FromElement(this) is { } peer)
-            peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        TellReadersRegion();
     }
 
     private bool ClearKeyboardRegion()
@@ -111,9 +108,7 @@ public sealed partial class EditorCanvas
     private void NotifySelection()
     {
         SelectionChanged?.Invoke();
-        if (_selected != null && AutomationPeer.ListenerExists(AutomationEvents.SelectionItemPatternOnElementSelected)
-            && UIElementAutomationPeer.FromElement(this) is EditorCanvasAutomationPeer peer)
-            peer.RaiseSelected(_selected);
+        if (_selected != null) TellReadersSelected(_selected);
     }
 
     /// <summary>Tab: the next mark, Shift+Tab the previous one. Past either end the selection
@@ -254,8 +249,6 @@ public sealed partial class EditorCanvas
 
     internal double ViewScale => Scale;
 
-    protected override AutomationPeer OnCreateAutomationPeer() => new EditorCanvasAutomationPeer(this);
-
     /// <summary>A spoken description: kind, text if any, size and position in image pixels.</summary>
     internal static string Describe(Annotation mark)
     {
@@ -278,147 +271,11 @@ public sealed partial class EditorCanvas
         return string.Format(CultureInfo.CurrentCulture, LocaleManager.Loc("Str_Mark_Name"), kind,
             Math.Round(b.Width), Math.Round(b.Height), Math.Round(b.X), Math.Round(b.Y));
     }
-}
 
-/// <summary>The picture as a selection container of its marks.</summary>
-internal sealed class EditorCanvasAutomationPeer(EditorCanvas owner) : FrameworkElementAutomationPeer(owner), ISelectionProvider
-{
-    private readonly ConditionalWeakTable<Annotation, AnnotationAutomationPeer> _peers = new();
-
-    private EditorCanvas Canvas => (EditorCanvas)Owner;
-
-    protected override string GetClassNameCore() => nameof(EditorCanvas);
-    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.List;
-    protected override string GetNameCore()
-    {
-        if (Canvas.KeyboardRegionName is { } region) return region;
-        string name = base.GetNameCore();
-        return string.IsNullOrEmpty(name) ? LocaleManager.Loc("Str_Mark_List") : name;
-    }
-
-    protected override string GetHelpTextCore() => Canvas.RegionKeyboardHelp ?? base.GetHelpTextCore();
-    protected override AutomationLiveSetting GetLiveSettingCore() => AutomationLiveSetting.Polite;
-
-    public override object? GetPattern(PatternInterface pattern) =>
-        pattern == PatternInterface.Selection ? this : base.GetPattern(pattern);
-
-    internal AnnotationAutomationPeer PeerFor(Annotation mark) =>
-        _peers.GetValue(mark, m => new AnnotationAutomationPeer(this, m));
-
-    /// <summary>Keys a peer by the mark that replaced its old one, so automation keeps talking to
-    /// the same element after a move or resize instead of a new peer for every change.</summary>
-    internal void Follow(Annotation old, Annotation now, AnnotationAutomationPeer peer)
-    {
-        if (ReferenceEquals(old, now)) return;
-        _peers.Remove(old);
-        _peers.AddOrUpdate(now, peer);
-    }
-
-    protected override List<AutomationPeer> GetChildrenCore()
-    {
-        var children = base.GetChildrenCore() ?? [];
-        if (Canvas.Document is { } doc)
-            foreach (var mark in doc.State.Items) children.Add(PeerFor(mark));
-        return children;
-    }
-
-    internal void RaiseSelected(Annotation mark)
-    {
-        ResetChildrenCache();
-        PeerFor(mark).RaiseAutomationEvent(AutomationEvents.SelectionItemPatternOnElementSelected);
-    }
-
-    internal EditorCanvas Owned => Canvas;
-
-    IRawElementProviderSimple[] ISelectionProvider.GetSelection() =>
-        [.. Canvas.SelectedMarks.Select(s => ProviderFromPeer(PeerFor(s)))];
-    bool ISelectionProvider.CanSelectMultiple => true;
-    bool ISelectionProvider.IsSelectionRequired => false;
-}
-
-/// <summary>One mark: selectable, movable and resizable through automation.</summary>
-internal sealed class AnnotationAutomationPeer(EditorCanvasAutomationPeer parent, Annotation mark)
-    : AutomationPeer, ISelectionItemProvider, ITransformProvider
-{
-    private EditorCanvas Canvas => parent.Owned;
-    // Marks are immutable; after a move or resize this peer follows the replacement.
-    private Annotation _mark = mark;
-    private Annotation Mark => _mark;
-
-    protected override string GetNameCore() => EditorCanvas.Describe(Mark);
-    protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.ListItem;
-    protected override string GetClassNameCore() => nameof(Annotation);
-    protected override string GetAutomationIdCore() => "";
-    protected override string GetAcceleratorKeyCore() => "";
-    protected override string GetAccessKeyCore() => "";
-    protected override string GetHelpTextCore() => "";
-    protected override string GetItemStatusCore() => "";
-    protected override string GetItemTypeCore() => "";
-    protected override AutomationPeer? GetLabeledByCore() => null;
-    protected override AutomationOrientation GetOrientationCore() => AutomationOrientation.None;
-    protected override List<AutomationPeer>? GetChildrenCore() => null;
-    protected override bool HasKeyboardFocusCore() => Canvas.IsKeyboardFocused && ReferenceEquals(Canvas.Selected, Mark);
-    protected override bool IsContentElementCore() => true;
-    protected override bool IsControlElementCore() => true;
-    protected override bool IsEnabledCore() => true;
-    protected override bool IsKeyboardFocusableCore() => true;
-    protected override bool IsOffscreenCore() => !Canvas.IsVisible;
-    protected override bool IsPasswordCore() => false;
-    protected override bool IsRequiredForFormCore() => false;
-    protected override void SetFocusCore() { Canvas.Focus(); Canvas.Select(Mark); }
-    protected override Point GetClickablePointCore()
-    {
-        var r = GetBoundingRectangleCore();
-        return new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
-    }
-    protected override Rect GetBoundingRectangleCore()
-    {
-        if (PresentationSource.FromVisual(Canvas) == null) return Rect.Empty;
-        var v = Canvas.ViewBounds(Mark);
-        return new Rect(Canvas.PointToScreen(v.TopLeft), Canvas.PointToScreen(v.BottomRight));
-    }
-
-    public override object? GetPattern(PatternInterface pattern) =>
-        pattern is PatternInterface.SelectionItem or PatternInterface.Transform ? this : null;
-
-    void ISelectionItemProvider.Select() => Canvas.Select(Mark);
-    void ISelectionItemProvider.AddToSelection() { if (!Canvas.SelectedMarks.Any(m => ReferenceEquals(m, Mark))) Canvas.ToggleSelection(Mark); }
-    void ISelectionItemProvider.RemoveFromSelection() { if (Canvas.SelectedMarks.Any(m => ReferenceEquals(m, Mark))) Canvas.ToggleSelection(Mark); }
-    bool ISelectionItemProvider.IsSelected => Canvas.SelectedMarks.Any(m => ReferenceEquals(m, Mark));
-    IRawElementProviderSimple ISelectionItemProvider.SelectionContainer => ProviderFromPeer(parent);
-
-    bool ITransformProvider.CanMove => true;
-    bool ITransformProvider.CanResize => Mark is not ShapeAnnotation { Kind: ShapeKind.Arrow or ShapeKind.Line };
-    bool ITransformProvider.CanRotate => false;
-
-    /// <summary>Moves the mark so the top left corner of its bounding rectangle is at (x, y) on
-    /// the screen, the coordinates automation uses and this peer reports.</summary>
-    void ITransformProvider.Move(double x, double y)
-    {
-        if (PresentationSource.FromVisual(Canvas) == null) return;
-        var b = Mark.Bounds;
-        var to = Canvas.ScreenToImage(new Point(x, y));
-        Canvas.Select(Mark);
-        Change(m => m.Offset(to - b.TopLeft));
-    }
-
-    private void Change(Func<Annotation, Annotation> change)
-    {
-        var old = Mark;
-        _mark = Canvas.ChangeMark(old, change);
-        parent.Follow(old, _mark, this);
-    }
-
-    /// <summary>Sizes the mark's bounding rectangle to (width, height) screen pixels, as reported.</summary>
-    void ITransformProvider.Resize(double width, double height)
-    {
-        if (PresentationSource.FromVisual(Canvas) == null) return;
-        double perPixel = Canvas.ScreenPixelsPerImagePixel;
-        if (perPixel <= 0) return;
-        var b = Mark.Bounds;
-        Canvas.Select(Mark);
-        Change(m => m.Resize(new Vector(width / perPixel - b.Width, height / perPixel - b.Height)));
-    }
-
-    void ITransformProvider.Rotate(double degrees) => throw new InvalidOperationException();
+    /// <summary>Screen readers hear that the keyboard region moved.</summary>
+    partial void TellReadersRegion();
+    /// <summary>Screen readers hear which mark is now selected.</summary>
+    partial void TellReadersSelected(Annotation mark);
+    /// <summary>Screen readers see marks come and go.</summary>
+    partial void ResetReaderChildren();
 }

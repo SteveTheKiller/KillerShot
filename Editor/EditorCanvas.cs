@@ -66,7 +66,7 @@ public sealed partial class EditorCanvas : Canvas
             SetQrCodes([]);
             _selected = null;
             if (_doc != null) _doc.Changed += OnDocChanged;
-            System.Windows.Automation.Peers.UIElementAutomationPeer.FromElement(this)?.ResetChildrenCache();
+            ResetReaderChildren();
             InvalidateMeasure();
             InvalidateVisual();
         }
@@ -82,7 +82,7 @@ public sealed partial class EditorCanvas : Canvas
         if (_selected != null && !Holds(_selected)) _selected = null;
         _others.RemoveAll(o => !Holds(o));
         // Screen readers see marks come and go.
-        System.Windows.Automation.Peers.UIElementAutomationPeer.FromElement(this)?.ResetChildrenCache();
+        ResetReaderChildren();
         InvalidateMeasure();
         InvalidateVisual();
     }
