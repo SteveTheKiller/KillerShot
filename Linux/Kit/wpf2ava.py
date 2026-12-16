@@ -296,6 +296,9 @@ def conv(e,intemplate=False):
     if tag=='Line': a={'StartPoint':a.pop('X1')+','+a.pop('Y1'),'EndPoint':a.pop('X2')+','+a.pop('Y2'),'StrokeThickness':'1',**a}
     if 'RenderTransform' in a or any(k.tagName.endswith('.RenderTransform') for k in kids(e)): a['RenderTransformOrigin']='0%,0%'
     if tag=='ItemsPresenter': a.setdefault('Name','PART_ItemsPresenter'); a.setdefault('ItemsPanel','{TemplateBinding ItemsPanel}')
+    # WPF's TextBlock.Text starts empty and Avalonia's starts null; code that reads a named one keeps WPF's.
+    if tag=='TextBlock' and e.getAttribute('x:Name') and 'Text' not in a and not ''.join(n.toxml() for n in e.childNodes).strip():
+        a['Text']=''; auto['empty text']+=1
     if tag=='Track' and 'Value' not in a and in_slider(e):   # WPF's Track follows its slider by itself
         a.update({'Minimum':'{TemplateBinding Minimum}','Maximum':'{TemplateBinding Maximum}','Value':'{TemplateBinding Value, Mode=TwoWay}'})
     if hk=='ResizeGripDots': a['Cursor']='BottomRightCorner'

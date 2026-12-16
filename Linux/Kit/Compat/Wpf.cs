@@ -78,6 +78,9 @@ public static class WpfExtensions
     public static object? TryFindResource(this IResourceHost host, object key) =>
         // WPF falls back to the application's resources even before the element is in a window.
         (host.TryFindResource(key, out var value) || Avalonia.Application.Current is { } app && app != host && app.TryFindResource(key, out value)) && value is not NullResource ? value : null;
+    /// <summary>WPF's FindResource on any element. Avalonia's own returns UnsetValue for an element not yet in a window;
+    /// this one is the closer match for a StyledElement, so the shared files get the application's value as in WPF.</summary>
+    public static object FindResource(this StyledElement element, object key) => TryFindResource(element, key) ?? throw new KeyNotFoundException(key.ToString());
 
     /// <summary>Follows a theme resource until the property is set to something else, as WPF does. An Avalonia binding
     /// would live on under the new value and write over it at the next theme change.</summary>
@@ -155,6 +158,7 @@ public class UserControl : Avalonia.Controls.UserControl
     protected static readonly MouseRoute MouseLeftButtonDownEvent = new("down", false, true), MouseLeftButtonUpEvent = new("up", false, true);
     // WPF falls back to the application's resources even before the control is in a window.
     protected object? TryFindResource(object key) => WpfExtensions.TryFindResource(this, key) ?? (Avalonia.Application.Current is { } app ? WpfExtensions.TryFindResource(app, key) : null);
+    public object FindResource(object key) => TryFindResource(key) ?? throw new KeyNotFoundException(key.ToString());
     public Transform? LayoutTransform
     {
         get => _scaled?.LayoutTransform;
