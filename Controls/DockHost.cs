@@ -175,7 +175,11 @@ namespace KillerFamily.Layout
         };
 
         /// <summary>A language switch turned the window, so the chevron turns with it.</summary>
+#if WINDOWS
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+#else
+        protected override void OnPropertyChanged(Avalonia.AvaloniaPropertyChangedEventArgs e)
+#endif
         {
             base.OnPropertyChanged(e);
             if (e.Property != FlowDirectionProperty) return;

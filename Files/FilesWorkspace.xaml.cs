@@ -619,11 +619,13 @@ public partial class FilesWorkspace : UserControl, IDisposable
     /// <summary>Tucks the page again for a new app size. MainWindow calls it once that size is laid out.</summary>
     internal void RefreshTabTuck() => UpdateTabLayout();
 
+#if WINDOWS
     protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
     {
         base.OnDpiChanged(oldDpi, newDpi);
         UpdateTabLayout();
     }
+#endif
     private void TabOverflow_Click(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu { PlacementTarget = TabOverflowButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };

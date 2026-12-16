@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Input;
 
 namespace KillerShot.Shell
 {
@@ -85,7 +86,7 @@ namespace KillerShot.Shell
             return true;
         }
 
-        internal void TestRecorderKey(System.Windows.Input.Key key, System.Windows.Input.ModifierKeys modifiers) => RecorderKey(key, modifiers);
+        internal void TestRecorderKey(Key key, ModifierKeys modifiers) => RecorderKey(key, modifiers);
 
         internal bool TestIsRecording => _recording != null;
 

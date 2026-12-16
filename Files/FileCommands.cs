@@ -174,8 +174,8 @@ public partial class FilesView
 
     private void RenameBox_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; CancelRename(); ResultsList.Focus(); }
-        else if (e.Key == System.Windows.Input.Key.Enter) { e.Handled = true; StartCommand(CommitRename()); }
+        if (e.Key == Key.Escape) { e.Handled = true; CancelRename(); ResultsList.Focus(); }
+        else if (e.Key == Key.Enter) { e.Handled = true; StartCommand(CommitRename()); }
     }
 
     // Leaving the box commits the typed name the way Explorer does, whether the click went
@@ -299,7 +299,7 @@ public partial class FilesView
         finally { EndMutation(lease); }
     }
     public async Task<FileOpResult?> DropFiles(IDataObject data, string target, DragDropEffects allowed,
-        System.Windows.Input.ModifierKeys modifiers, CancellationToken cancellationToken = default)
+        ModifierKeys modifiers, CancellationToken cancellationToken = default)
     {
         Dispatcher.VerifyAccess();
         if (IsFileOperationBusy) return null;
@@ -329,11 +329,11 @@ public partial class FilesView
     }
 
     public static DragDropEffects DropEffect(IReadOnlyList<string> paths, string target, DragDropEffects allowed,
-        System.Windows.Input.ModifierKeys modifiers)
+        ModifierKeys modifiers)
     {
         if (paths.Count == 0 || string.IsNullOrEmpty(target) || Browser.IsThisPc(target)) return DragDropEffects.None;
-        bool ctrl = (modifiers & System.Windows.Input.ModifierKeys.Control) != 0;
-        bool shift = (modifiers & System.Windows.Input.ModifierKeys.Shift) != 0;
+        bool ctrl = (modifiers & ModifierKeys.Control) != 0;
+        bool shift = (modifiers & ModifierKeys.Shift) != 0;
         if (ctrl && shift) return DragDropEffects.None; // Shortcuts are outside this view's file-operation scope.
         var wanted = shift ? DragDropEffects.Move : ctrl ? DragDropEffects.Copy
             : paths.All(path => string.Equals(Path.GetPathRoot(Path.GetFullPath(path)), Path.GetPathRoot(Path.GetFullPath(target)),

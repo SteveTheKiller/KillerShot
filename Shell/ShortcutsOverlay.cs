@@ -541,8 +541,13 @@ namespace KillerShot.Shell
         /// would never reach a screen reader.</summary>
         private sealed class KeyCap : Border
         {
+#if WINDOWS
             protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
                 new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+#else
+            protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() =>
+                new Avalonia.Automation.Peers.ControlAutomationPeer(this);
+#endif
         }
     }
 }

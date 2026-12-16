@@ -36,7 +36,12 @@ internal sealed class StageFrame : Decorator
 /// has to say while it has no picture. Sources are dragged and resized here. What is dragged is the
 /// place a source has, so a whole picture in a wider place can be caught beside the picture too.
 /// </summary>
-internal sealed class SceneStage : FrameworkElement
+internal sealed class SceneStage :
+#if WINDOWS
+    FrameworkElement
+#else
+    KillerShot.Linux.DrawnSurface
+#endif
 {
     private const double HandleSize = 9, HandleReach = 8;
 

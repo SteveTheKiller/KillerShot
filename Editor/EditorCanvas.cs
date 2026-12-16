@@ -8,7 +8,12 @@ namespace KillerShot.Editor;
 
 /// <summary>Draws the document at the current zoom and turns mouse input into marks. Zoom is in
 /// device pixels: at 100% one capture pixel is one screen pixel on any monitor scale.</summary>
-public sealed partial class EditorCanvas : Canvas
+public sealed partial class EditorCanvas :
+#if WINDOWS
+    Canvas
+#else
+    KillerShot.Linux.DrawnCanvas
+#endif
 {
     private EditorDocument? _doc;
     private double _zoom = 1.0;

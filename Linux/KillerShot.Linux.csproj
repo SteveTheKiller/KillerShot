@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><LangVersion>14.0</LangVersion>
-    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>KillerShot</AssemblyName><RootNamespace>KillerShot</RootNamespace>
     <EnableDefaultItems>false</EnableDefaultItems>
     <Version>2.0.0</Version><AssemblyVersion>2.0.0.0</AssemblyVersion><FileVersion>2.0.0.0</FileVersion>
@@ -24,7 +24,9 @@
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService*.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
-    <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs" />
+    <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs" />
+    <WindowsOnly Include="..\Controls\HighContrastResources.cs;..\Controls\WorkAreaFit.cs;..\Controls\CursorTooltipPlacement.cs;..\Controls\UnclippedGrid.cs" />
+    <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />

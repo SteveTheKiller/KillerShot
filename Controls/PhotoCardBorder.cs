@@ -5,7 +5,12 @@ using System.Windows.Media;
 namespace KillerShot.Controls;
 
 /// <summary>A photo frame with an accent outer pixel and a darker inner pixel.</summary>
-public class PhotoCardBorder : Border
+public class PhotoCardBorder :
+#if WINDOWS
+    Border
+#else
+    KillerFamily.Compat.DrawnBorder
+#endif
 {
     protected override void OnRender(DrawingContext drawingContext)
     {

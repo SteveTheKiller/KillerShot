@@ -8,7 +8,12 @@ using System.Windows.Media;
 namespace KillerShot.Controls;
 
 /// <summary>Preserves the header layout while exposing its menu action to automation.</summary>
-internal sealed class CollectionHeader : StackPanel
+internal sealed class CollectionHeader :
+#if WINDOWS
+    StackPanel
+#else
+    KillerShot.Linux.DrawnStackPanel
+#endif
 {
     public CollectionHeader() => IsKeyboardFocusWithinChanged += (_, _) => InvalidateVisual();
     internal Action? OpenMenu { get; set; }
@@ -28,8 +33,10 @@ internal sealed class CollectionHeader : StackPanel
     {
         protected override string GetClassNameCore() => nameof(CollectionHeader);
         protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Button;
+#if WINDOWS
         protected override bool IsControlElementCore() => true;
         protected override bool IsContentElementCore() => true;
+#endif
         public override object? GetPattern(PatternInterface pattern) => pattern == PatternInterface.Invoke ? this : base.GetPattern(pattern);
         public void Invoke()
         {
