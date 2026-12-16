@@ -183,6 +183,8 @@ public class TextBox : Avalonia.Controls.TextBox
     protected override Type StyleKeyOverride => typeof(Avalonia.Controls.TextBox);
     public TextBox() { FocusAdorner = NoAdorner; VerticalScrollBarVisibility = ScrollBarVisibility.Hidden; ScrollViewer.SetHorizontalScrollBarVisibility(this, ScrollBarVisibility.Hidden); }
     public void Select(int start, int length) { CaretIndex = start + length; SelectionStart = start; SelectionEnd = start + length; }
+    /// <summary>How many characters are selected, whichever way the selection was dragged.</summary>
+    public int SelectionLength { get => Math.Abs(SelectionEnd - SelectionStart); set => Select(Math.Min(SelectionStart, SelectionEnd), value); }
     public ScrollBarVisibility VerticalScrollBarVisibility { get => ScrollViewer.GetVerticalScrollBarVisibility(this); set => ScrollViewer.SetVerticalScrollBarVisibility(this, value); }
 }
 

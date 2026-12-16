@@ -170,7 +170,7 @@ namespace System.Windows.Input
     {
         public const KeyModifiers None = KeyModifiers.None, Control = KeyModifiers.Control, Alt = KeyModifiers.Alt, Shift = KeyModifiers.Shift;
     }
-    public static class Key { public const Avalonia.Input.Key Delete = Avalonia.Input.Key.Delete, F2 = Avalonia.Input.Key.F2; }
+    public static class Key { public const Avalonia.Input.Key Delete = Avalonia.Input.Key.Delete, F2 = Avalonia.Input.Key.F2, Escape = Avalonia.Input.Key.Escape; }
 }
 namespace System.Windows.Media
 {
@@ -231,6 +231,7 @@ namespace System.Windows.Automation
         public static void SetAutomationId(StyledElement e, string id) => Avalonia.Automation.AutomationProperties.SetAutomationId(e, id);
         public static void SetHelpText(StyledElement e, string? text) => Avalonia.Automation.AutomationProperties.SetHelpText(e, text);
         public static void SetName(StyledElement e, string? name) => Avalonia.Automation.AutomationProperties.SetName(e, name);
+        public static void SetLabeledBy(StyledElement e, Avalonia.Controls.Control label) => Avalonia.Automation.AutomationProperties.SetLabeledBy(e, label);
         public static string GetName(StyledElement e) => Avalonia.Automation.AutomationProperties.GetName(e) ?? "";
         public static void SetAcceleratorKey(StyledElement e, string? keys) => Avalonia.Automation.AutomationProperties.SetAcceleratorKey(e, keys);
         public static void SetLiveSetting(StyledElement e, AutomationLiveSetting how) => Avalonia.Automation.AutomationProperties.SetLiveSetting(e, (Avalonia.Automation.AutomationLiveSetting)(int)how);

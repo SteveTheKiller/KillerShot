@@ -102,6 +102,17 @@ namespace KillerFamily.Compat
     }
     public static class ImagingExtensions
     {
+        extension(Avalonia.Media.DrawingGroup group)
+        {
+            /// <summary>WPF's Append: draws after what the group already holds. Avalonia's Open starts the
+            /// group over, so the new drawing goes into a group of its own at the end.</summary>
+            public DrawingContext Append()
+            {
+                var added = new Avalonia.Media.DrawingGroup();
+                group.Children.Add(added);
+                return new DrawingContext(added.Open());
+            }
+        }
         extension(Avalonia.Media.Imaging.Bitmap)
         {
             public static Avalonia.Media.Imaging.Bitmap Create(int width, int height, double dpiX, double dpiY, System.Windows.Media.PixelFormats format, object? palette, byte[] pixels, int stride)

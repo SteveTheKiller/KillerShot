@@ -7,6 +7,12 @@ using System.Windows.Documents;
 using System.Windows.Media.Imaging;
 using KillerShot.Controls;
 using KillerShot.Services;
+#if WINDOWS
+using TextClipboard = System.Windows.Clipboard;
+#else
+// Inside a window, a bare Clipboard is Avalonia's own TopLevel.Clipboard property.
+using TextClipboard = KillerFamily.Compat.Clipboard;
+#endif
 
 namespace KillerShot.Shell;
 
@@ -15,7 +21,7 @@ namespace KillerShot.Shell;
 public partial class MainWindow
 {
     internal Func<BitmapSource, Task<string?>> RecognizeTextAsync { get; set; } = TextRecognition.ReadAsync;
-    internal Action<string> CopyTextToClipboard { get; set; } = Clipboard.SetText;
+    internal Action<string> CopyTextToClipboard { get; set; } = TextClipboard.SetText;
     private Popup? _textPopup;
     private TextBox? _textBox;
     private TextBlock? _textStatus;
@@ -123,7 +129,7 @@ public partial class MainWindow
             var button = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 0, 6, 4) };
             button.SetResourceReference(ContentProperty, key);
             button.SetResourceReference(StyleProperty, "OutlineButton");
-            button.Click += click;
+            button.Click += (sender, e) => click(sender!, e);
             buttons.Children.Add(button);
             return button;
         }
