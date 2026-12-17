@@ -4,10 +4,9 @@
 #   .\build\package-linux.ps1 -Version 2.0.0 -OutputDir bin\Release\publish\release
 #
 # It packs the committed tree (git archive HEAD) into a folder in the WSL home and builds there, so nothing is
-# written into this checkout and the package is built from exactly what gets tagged. The one exception is
-# third_party/sqlcipher/libe_sqlcipher.so, the Linux SQLCipher engine Steve copies in by hand: it is taken from
-# this checkout whether or not it is committed, and the build stops without it.
-# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio and cpio.
+# written into this checkout and the package is built from exactly what gets tagged. build-packages.sh builds
+# the Linux SQLCipher library from verified source there too.
+# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio, cpio, curl, tclsh and gcc.
 # The results are KillerShot-linux-amd64.deb, KillerShot-linux-x86_64.rpm and KillerShot-linux-x86_64.tar.gz.
 # The names carry no version, so links to releases/latest/download/<name> never go stale.
 [CmdletBinding()]
@@ -28,7 +27,7 @@ $assets = [ordered]@{
 function Fail([string]$Message) { throw "Linux package: $Message" }
 
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is not installed.' }
-$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
+$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl tclsh gcc make; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
 if ($LASTEXITCODE -ne 0) { Fail 'WSL did not start.' }
 $missing = @($missing | Where-Object { $_ })
 if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them in WSL first." }
@@ -36,8 +35,6 @@ if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them 
 $linuxProject = [System.IO.File]::ReadAllText((Join-Path $repo 'Linux\KillerShot.Linux.csproj'))
 if ($linuxProject -notmatch '<Version>([0-9]+\.[0-9]+\.[0-9]+)</Version>') { Fail 'Linux\KillerShot.Linux.csproj has no <Version>.' }
 if ($Matches[1] -ne $Version) { Fail "Linux\KillerShot.Linux.csproj says $($Matches[1]), but the release is $Version." }
-$sqlcipher = Join-Path $repo 'third_party\sqlcipher\libe_sqlcipher.so'
-if (-not (Test-Path -LiteralPath $sqlcipher -PathType Leaf)) { Fail 'third_party\sqlcipher\libe_sqlcipher.so is missing. Copy the Linux SQLCipher build in first.' }
 
 $archive = Join-Path $env:TEMP "killershot-$Version-linux-src.tar"
 Push-Location $repo
@@ -47,13 +44,11 @@ try {
 } finally { Pop-Location }
 
 $archiveWsl = (wsl -e wslpath -a ($archive -replace '\\', '/')).Trim()
-$sqlcipherWsl = (wsl -e wslpath -a ($sqlcipher -replace '\\', '/')).Trim()
 $work = "~/killershot-release-$Version"
 $script = @"
 set -euo pipefail
 rm -rf $work && mkdir -p $work/src $work/out
 tar -xf '$archiveWsl' -C $work/src
-install -D -m 644 '$sqlcipherWsl' $work/src/third_party/sqlcipher/libe_sqlcipher.so
 bash $work/src/Linux/Package/build-packages.sh $work/out < /dev/null
 bash $work/src/Linux/Package/test-packages.sh $work/out $Version < /dev/null
 "@

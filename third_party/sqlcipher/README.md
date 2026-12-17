@@ -78,6 +78,27 @@ Then run `build-e_sqlcipher.sh` (in this folder). It compiles the amalgamation p
 34 LibTomCrypt files SQLCipher's libtomcrypt provider needs, with the same define set
 SQLitePCL.raw used, and strips the result.
 
+## libe_sqlcipher.so (Linux x64)
+
+The same SQLCipher and LibTomCrypt sources, crypto provider and key settings, built for the
+Linux app. A library written on either system opens on the other.
+
+| | |
+|---|---|
+| SQLCipher | 4.20.0 community (SQLite 3.54.1) |
+| LibTomCrypt | 1.18.2 |
+| Toolchain | gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1) |
+| Needs | glibc 2.34 or later |
+| libe_sqlcipher.so sha256 | `d00b0391c8fba7d15fe282b8e8ce412437e06057eac9f99fb808072f7fa6fbcb` |
+
+The library is not kept in git. `make-libe_sqlcipher.sh` builds it on every Linux package build:
+it downloads the SQLCipher and LibTomCrypt tarballs above, refuses either one whose SHA-256
+differs, checks `PBKDF2_ITER` is still 256000, generates the amalgamation and runs
+`build-libe_sqlcipher.sh`. The sha256 above is what that build gives today, and it matches
+Killendar's. `glibc-compat.h` is included into every file so the library still loads on
+distributions older than the build host. The two Linux scripts and the header are kept identical
+to Killendar's copies.
+
 ## Verification checklist (done for the current binary, repeat on every rebuild)
 
 - PE32+ x64 DLL; imports limited to KERNEL32, ADVAPI32 and ucrt api-sets

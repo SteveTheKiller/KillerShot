@@ -71,7 +71,7 @@
     <AvaloniaResource Include="..\Fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
     <AvaloniaResource Include="Kit\KillerIcons.ttf" Link="Fonts\KillerIcons.ttf" />
     <AvaloniaResource Include="..\Resources\kst-icon.ico;..\Resources\app-icon-master.png;..\Resources\open_hand.cur;..\Resources\closed_hand.cur" Link="Resources\%(Filename)%(Extension)" />
-    <!-- Steve copies the Linux SQLCipher build in; the gate keeps binaries out of agent commits. -->
+    <!-- Linux/Package/build-packages.sh builds this from verified source with third_party/sqlcipher/make-libe_sqlcipher.sh. -->
     <None Include="..\third_party\sqlcipher\libe_sqlcipher.so" Link="libe_sqlcipher.so" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\third_party\sqlcipher\libe_sqlcipher.so')" />
   </ItemGroup>
 </Project>

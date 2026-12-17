@@ -7,14 +7,15 @@
 # Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
 # for the newest glibc version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it
 # at what Ubuntu 22.04 and Debian 12 have, and test-packages.sh refuses a package that needs more.
-# third_party/sqlcipher/libe_sqlcipher.so must be in place first: the encrypted library cannot open without it.
+# The encrypted library needs libe_sqlcipher.so. third_party/sqlcipher/make-libe_sqlcipher.sh builds it from verified
+# source into third_party/sqlcipher first, every time, so no Linux binary is kept in git. That needs curl, tclsh and gcc.
 # Neither package runs scripts on install or removal; dpkg's and rpm's own triggers pick up the menu entry and icon.
 set -euo pipefail
 output=$(realpath -m "${1:?Give the folder for the package.}")
 source=$(realpath "$(dirname "$0")/../..")
 dotnet=$(command -v dotnet || echo "$HOME/.dotnet/dotnet")
 version=$(grep -oP '(?<=<Version>)\d+\.\d+\.\d+(?=</Version>)' "$source/Linux/KillerShot.Linux.csproj")
-[ -f "$source/third_party/sqlcipher/libe_sqlcipher.so" ] || { echo "third_party/sqlcipher/libe_sqlcipher.so is missing." >&2; exit 1; }
+bash "$source/third_party/sqlcipher/make-libe_sqlcipher.sh" "$source/third_party/sqlcipher/libe_sqlcipher.so" > /dev/null
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 umask 022
