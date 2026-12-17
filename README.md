@@ -53,14 +53,14 @@ sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertool
 sudo dnf install killershot
 ```
 
-On openSUSE, with zypper:
+On openSUSE Leap 16 or Tumbleweed, with zypper:
 
 ```bash
 sudo zypper addrepo https://packages.killertools.net/killertools.repo
 sudo zypper install killershot
 ```
 
-You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest) and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) on Ubuntu 22.04, Debian 12 and newer with `sudo apt install ./KillerShot-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) on Fedora and openSUSE with `sudo dnf install ./KillerShot-linux-x86_64.rpm`. On any other distribution, unpack the [.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
+You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest) and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) on Ubuntu 22.04, Debian 12 and newer with `sudo apt install ./KillerShot-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) on Fedora and openSUSE Leap 16 with `sudo dnf install ./KillerShot-linux-x86_64.rpm`. On any other distribution, unpack the [.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
 
 The packages install in `/opt/KillerShot`, add the `killershot` command and a menu entry, and need no .NET install. Remove one with `sudo apt remove killershot`, `sudo dnf remove killershot` or `sudo zypper remove killershot`.
 
