@@ -16,8 +16,8 @@ internal sealed class TrayHost : IDisposable
 {
     private const string Service = "org.freedesktop.Notifications", Root = "/org/freedesktop/Notifications";
 
-#pragma warning disable CS0067   // raised once the tray menu and shortcuts are in
     public event Action<ShortcutAction?, CaptureMode?, IntPtr>? CaptureRequested;
+#pragma warning disable CS0067   // raised once the tray menu is in
     public event Action? SaveLastRequested;
     public event Action? OpenEditorRequested;
     public event Action? PrintLastRequested;
@@ -32,29 +32,81 @@ internal sealed class TrayHost : IDisposable
     public Func<Func<ShortcutAction, string>, IReadOnlyList<IReadOnlyList<KillerFamily.Controls.CardTile>>>? RegionItems { get; set; }
 
     private readonly List<string> _failed = [];
+    private readonly HashSet<ShortcutAction> _failedActions = [];
     public IReadOnlyList<string> FailedShortcuts => _failed;
-    public bool IsFailed(ShortcutAction action) => false;
+    public bool IsFailed(ShortcutAction action) => _failedActions.Contains(action);
     public IntPtr Handle => IntPtr.Zero;
 
     private KeptTrayIcon? _icon;
+    private X11Hotkeys? _hotkeys;
     private bool _suspended, _recording, _listening, _markup;
     private uint _shown;
     private Action? _balloonAction;
 
     public void Start()
     {
+        // Exit goes through the app's own exit, which asks about unsaved edits first.
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
-            () => OpenEditorRequested?.Invoke(), () => Avalonia.Application.Current?.TryGetFeature<Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime>()?.Shutdown());
+            () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit());
         Relocalize();
+        RegisterShortcuts();
+        if (_failed.Count > 0)
+            ShowWarning(Loc("Str_Tray_ShortcutTakenTitle"), string.Format(Loc("Str_Tray_ShortcutTaken"), string.Join(", ", _failed)));
     }
 
-    public void Suspend() => _suspended = true;
+    /// <summary>Releases the shortcuts while a recorder in the settings is listening, so the keys reach it.</summary>
+    public void Suspend()
+    {
+        if (_suspended) return;
+        _suspended = true;
+        _hotkeys?.Dispose();
+        _hotkeys = null;
+    }
+
     internal bool IsSuspended => _suspended;
-    public void Resume() => _suspended = false;
+
+    public void Resume()
+    {
+        if (!_suspended) return;
+        _suspended = false;
+        RegisterShortcuts();
+    }
 
     public void Relocalize() => _icon?.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"));
 
-    public void RegisterShortcuts() { }
+    /// <summary>
+    /// Claims the capture shortcuts. On X11 KillerShot grabs the keys itself. Wayland lets no program
+    /// read keys outside its own windows, so there the desktop's keyboard settings run the command
+    /// Settings shows (killershot --capture) and nothing is claimed here.
+    /// </summary>
+    public void RegisterShortcuts()
+    {
+        _hotkeys?.Dispose();
+        _hotkeys = null;
+        _failed.Clear();
+        _failedActions.Clear();
+        if (_suspended || DesktopSession.IsWayland) return;
+        var wanted = new Dictionary<ShortcutAction, Shortcut>();
+        foreach (ShortcutAction action in Enum.GetValues<ShortcutAction>())
+        {
+            var text = CaptureSettings.ShortcutText(action);
+            if (string.IsNullOrWhiteSpace(text)) continue;   // turned off
+            if (Shortcut.TryParse(text, out var sc)) wanted[action] = sc;
+            else { _failed.Add(text); _failedActions.Add(action); }
+        }
+        if (wanted.Count == 0) return;
+        _hotkeys = new X11Hotkeys(wanted, action =>
+        {
+            // On the shortcut thread: read the window in front now, then capture on the UI thread.
+            var front = X11.ActiveWindow();
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, front));
+        }, out var taken);
+        foreach (var action in taken)
+        {
+            _failed.Add(wanted[action].Short);
+            _failedActions.Add(action);
+        }
+    }
 
     /// <summary>On Windows this opens the system's Print Screen setting. The Linux Settings page shows
     /// the command to bind instead, so there is nothing here to open.</summary>
@@ -134,5 +186,9 @@ internal sealed class TrayHost : IDisposable
     private static string Loc(string key) =>
         Avalonia.Application.Current?.TryFindResource(key, out var value) == true && value is string s ? s : key;
 
-    public void Dispose() => _icon?.Remove();
+    public void Dispose()
+    {
+        _hotkeys?.Dispose();
+        _icon?.Remove();
+    }
 }

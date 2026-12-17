@@ -63,6 +63,20 @@ internal static unsafe class X11
     [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     private static int IgnoreErrors(IntPtr display, IntPtr error) => 0;
 
+    /// <summary>Xlib's error handler is one per process; whoever swaps it in holds this until it is put back.</summary>
+    internal static readonly object HandlerGate = new();
+
+    /// <summary>The window in front, from the window manager's _NET_ACTIVE_WINDOW, or zero.</summary>
+    public static IntPtr ActiveWindow()
+    {
+        try
+        {
+            using var c = new Connection();
+            return Cardinals(c.Display, c.Root, XInternAtom(c.Display, "_NET_ACTIVE_WINDOW", 1), 1) is [var w, ..] ? (IntPtr)w : IntPtr.Zero;
+        }
+        catch (InvalidOperationException) { return IntPtr.Zero; }
+    }
+
     /// <summary>One connection with errors ignored, closed and the previous handler put back on dispose.</summary>
     private readonly ref struct Connection
     {
@@ -74,6 +88,7 @@ internal static unsafe class X11
         {
             Display = XOpenDisplay(IntPtr.Zero);
             if (Display == IntPtr.Zero) throw new InvalidOperationException("KillerShot could not reach the X display" + (Environment.GetEnvironmentVariable("DISPLAY") is { Length: > 0 } name ? " " + name : "") + ".");
+            Monitor.Enter(HandlerGate);
             _previous = XSetErrorHandler((IntPtr)(delegate* unmanaged[Cdecl]<IntPtr, IntPtr, int>)&IgnoreErrors);
             Root = XDefaultRootWindow(Display);
         }
@@ -82,6 +97,7 @@ internal static unsafe class X11
         {
             XCloseDisplay(Display);
             XSetErrorHandler(_previous);
+            Monitor.Exit(HandlerGate);
         }
     }
 
