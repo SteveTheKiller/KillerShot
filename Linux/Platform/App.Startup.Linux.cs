@@ -50,7 +50,7 @@ public partial class App
     /// </summary>
     internal static IReadOnlyList<(KillerShot.Capture.ShortcutAction Action, string Command)> ShortcutCommands()
     {
-        string launch = LaunchCommand();
+        string launch = LaunchCommandLine();
         return
         [
             (KillerShot.Capture.ShortcutAction.LastMode, launch + " --capture"),
@@ -63,7 +63,8 @@ public partial class App
         ];
     }
 
-    private static string LaunchCommand()
+    /// <summary>The command that starts this copy of KillerShot, for Settings and its desktop file.</summary>
+    internal static string LaunchCommandLine()
     {
         foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries))
             if (File.Exists(Path.Combine(folder, "killershot"))) return "killershot";

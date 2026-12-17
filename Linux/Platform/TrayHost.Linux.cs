@@ -39,6 +39,11 @@ internal sealed class TrayHost : IDisposable
 
     private KeptTrayIcon? _icon;
     private X11Hotkeys? _hotkeys;
+    private GlobalShortcutsPortal? _portal;
+    private string? _portalKeys;   // the shortcut set the portal session was bound with
+
+    /// <summary>The keys the desktop bound through the shortcuts portal on Wayland, by action.</summary>
+    internal IReadOnlyDictionary<ShortcutAction, string> PortalBound => _portal?.Bound ?? new Dictionary<ShortcutAction, string>();
     private bool _suspended, _recording, _listening, _markup;
     private uint _shown;
     private Action? _balloonAction;
@@ -81,8 +86,9 @@ internal sealed class TrayHost : IDisposable
 
     /// <summary>
     /// Claims the capture shortcuts. On X11 KillerShot grabs the keys itself. Wayland lets no program
-    /// read keys outside its own windows, so there the desktop's keyboard settings run the command
-    /// Settings shows (killershot --capture) and nothing is claimed here.
+    /// read keys outside its own windows, so there the desktop's shortcuts portal binds them after
+    /// asking the person, and the command Settings shows (killershot --capture) covers a desktop
+    /// without that portal.
     /// </summary>
     public void RegisterShortcuts()
     {
@@ -90,7 +96,8 @@ internal sealed class TrayHost : IDisposable
         _hotkeys = null;
         _failed.Clear();
         _failedActions.Clear();
-        if (_suspended || DesktopSession.IsWayland) return;
+        if (DesktopSession.IsWayland) { RegisterPortalShortcuts(); return; }
+        if (_suspended) return;
         var wanted = new Dictionary<ShortcutAction, Shortcut>();
         foreach (ShortcutAction action in Enum.GetValues<ShortcutAction>())
         {
@@ -111,6 +118,35 @@ internal sealed class TrayHost : IDisposable
             _failed.Add(wanted[action].Short);
             _failedActions.Add(action);
         }
+    }
+
+    /// <summary>
+    /// Binds the shortcuts through the portal once per set of keys. Binding again would ask the person
+    /// again, so a recorder pausing the keys or a settings change that leaves them alone keeps the session.
+    /// </summary>
+    private void RegisterPortalShortcuts()
+    {
+        var wanted = new Dictionary<ShortcutAction, Shortcut>();
+        foreach (ShortcutAction action in Enum.GetValues<ShortcutAction>())
+            if (Shortcut.TryParse(CaptureSettings.ShortcutText(action), out var sc)) wanted[action] = sc;
+        string keys = string.Join(";", wanted.Select(p => p.Key + "=" + GlobalShortcutsPortal.Trigger(p.Value)));
+        if (keys == _portalKeys) return;
+        _portalKeys = keys;
+        _portal?.Dispose();
+        _portal = null;
+        if (wanted.Count == 0) return;
+        _ = Task.Run(async () =>
+        {
+            var portal = await GlobalShortcutsPortal.StartAsync(wanted, action =>
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, IntPtr.Zero)));
+            Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                // A later change or exit may have replaced this request while the desktop was asking.
+                if (portal == null) return;
+                if (_portalKeys != keys || _disposed) { portal.Dispose(); return; }
+                _portal = portal;
+            });
+        });
     }
 
     /// <summary>On Windows this opens the system's Print Screen setting. The Linux Settings page shows
@@ -191,9 +227,14 @@ internal sealed class TrayHost : IDisposable
     private static string Loc(string key) =>
         Avalonia.Application.Current?.TryFindResource(key, out var value) == true && value is string s ? s : key;
 
+    private bool _disposed;
+
     public void Dispose()
     {
+        _disposed = true;
         _hotkeys?.Dispose();
+        _portal?.Dispose();
+        _portal = null;
         _icon?.Remove();
     }
 }

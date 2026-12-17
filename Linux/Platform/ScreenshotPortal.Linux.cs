@@ -12,8 +12,7 @@ namespace KillerShot.Capture;
 /// </summary>
 internal static class ScreenshotPortal
 {
-    private const string Bus = "org.freedesktop.portal.Desktop", Path = "/org/freedesktop/portal/desktop";
-    private const string ScreenshotInterface = "org.freedesktop.portal.Screenshot", RequestInterface = "org.freedesktop.portal.Request";
+    private const string ScreenshotInterface = "org.freedesktop.portal.Screenshot";
 
     /// <summary>The whole desktop as BGRA rows. Throws InvalidOperationException with a sentence the
     /// person can act on when no portal answers or the desktop refuses.</summary>
@@ -47,29 +46,10 @@ internal static class ScreenshotPortal
 
     private static async Task<string> RequestAsync()
     {
-        // A connection of its own: the request path needs this caller's bus name before the call, and
-        // the shared session connection has none until its first call (and refuses ConnectAsync).
-        using var bus = new DBusConnection(DBusAddress.Session ?? throw new InvalidOperationException("No session bus."));
-        await bus.ConnectAsync().ConfigureAwait(false);
-        string token = "killershot" + Guid.NewGuid().ToString("N");
-        // The portal answers on a request object named from the caller and the token, watched before
-        // the call so a fast answer cannot arrive first.
-        string sender = (bus.UniqueName ?? throw new InvalidOperationException("The session bus gave no name.")).TrimStart(':').Replace('.', '_');
-        string request = $"{Path}/request/{sender}/{token}";
-        var done = new TaskCompletionSource<(uint Code, Dictionary<string, VariantValue> Results)>(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var watch = await bus.AddMatchAsync(
-            new MatchRule { Type = MessageType.Signal, Path = request, Interface = RequestInterface, Member = "Response" },
-            static (m, _) => { var r = m.GetBodyReader(); return (r.ReadUInt32(), r.ReadDictionaryOfStringToVariantValue()); },
-            (Exception? lost, (uint Code, Dictionary<string, VariantValue> Results) answer, object? _, object? _) =>
-            {
-                if (lost != null) done.TrySetException(lost);
-                else done.TrySetResult(answer);
-            }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
-        await bus.CallMethodAsync(Call(bus, token)).ConfigureAwait(false);
-        var finished = await Task.WhenAny(done.Task, Task.Delay(TimeSpan.FromSeconds(30))).ConfigureAwait(false);
-        if (finished != done.Task) throw new InvalidOperationException("The desktop did not finish the screenshot.");
-        var (code, results) = await done.Task.ConfigureAwait(false);
-        if (code != 0) throw new InvalidOperationException(code == 1 ? "The screenshot was cancelled." : "The desktop refused the screenshot.");
+        using var bus = await Portal.ConnectAsync().ConfigureAwait(false);
+        string token = Portal.Token();
+        // A first capture can wait on the desktop's own permission prompt.
+        var results = await Portal.RequestAsync(bus, token, Call(bus, token), TimeSpan.FromSeconds(60)).ConfigureAwait(false);
         if (!results.TryGetValue("uri", out var uri) || !Uri.TryCreate(uri.GetString(), UriKind.Absolute, out var address) || !address.IsFile)
             throw new InvalidOperationException("The desktop's screenshot came back without a file.");
         return address.LocalPath;
@@ -80,7 +60,7 @@ internal static class ScreenshotPortal
         var w = bus.GetMessageWriter();
         try
         {
-            w.WriteMethodCallHeader(Bus, Path, ScreenshotInterface, "Screenshot", "sa{sv}", MessageFlags.None);
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, ScreenshotInterface, "Screenshot", "sa{sv}", MessageFlags.None);
             w.WriteString("");
             var start = w.WriteDictionaryStart();
             w.WriteDictionaryEntryStart();

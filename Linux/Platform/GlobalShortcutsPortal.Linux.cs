@@ -1,0 +1,158 @@
+using KillerShot.Services;
+using Tmds.DBus.Protocol;
+
+namespace KillerShot.Capture;
+
+/// <summary>
+/// The capture shortcuts on Wayland through the desktop portal (org.freedesktop.portal.GlobalShortcuts).
+/// KillerShot proposes its keys; the desktop asks the person once, may assign different keys, and
+/// reports each press as an Activated signal. The session lives as long as this object's own bus
+/// connection, so it is kept open for the life of the tray and closed on Dispose.
+/// </summary>
+internal sealed class GlobalShortcutsPortal : IDisposable
+{
+    private const string Interface = "org.freedesktop.portal.GlobalShortcuts";
+    private readonly DBusConnection _bus;
+    private readonly string _session;
+    private IDisposable? _watch;
+
+    /// <summary>The keys the desktop shows for each bound action, in its own words.</summary>
+    public IReadOnlyDictionary<ShortcutAction, string> Bound { get; private set; } = new Dictionary<ShortcutAction, string>();
+
+    private GlobalShortcutsPortal(DBusConnection bus, string session) { _bus = bus; _session = session; }
+
+    /// <summary>Opens a session, binds <paramref name="wanted"/> and calls <paramref name="pressed"/>
+    /// on the bus thread for each press. Returns null when the desktop has no GlobalShortcuts portal or
+    /// the person declines; the Settings commands still work then.</summary>
+    public static async Task<GlobalShortcutsPortal?> StartAsync(IReadOnlyDictionary<ShortcutAction, Shortcut> wanted, Action<ShortcutAction> pressed)
+    {
+        DBusConnection? bus = null;
+        try
+        {
+            bus = await Portal.ConnectAsync().ConfigureAwait(false);
+            string token = Portal.Token();
+            var created = await Portal.RequestAsync(bus, token, CreateSession(bus, token, Portal.Token()), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            string session = created.TryGetValue("session_handle", out var handle) ? Portal.Text(handle) ?? "" : "";
+            if (session.Length == 0) throw new InvalidOperationException("The desktop opened no shortcut session.");
+            var portal = new GlobalShortcutsPortal(bus, session);
+            // Watch for presses before binding, so the first one cannot be missed.
+            portal._watch = await bus.AddMatchAsync(
+                new MatchRule { Type = MessageType.Signal, Path = Portal.Path, Interface = Interface, Member = "Activated" },
+                static (m, _) => { var r = m.GetBodyReader(); return (r.ReadObjectPathAsString(), r.ReadString()); },
+                (Exception? lost, (string Session, string Id) press, object? _, object? _) =>
+                {
+                    if (lost == null && press.Session == session && Enum.TryParse<ShortcutAction>(press.Id, out var action)) pressed(action);
+                }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+            token = Portal.Token();
+            // The desktop's binding dialog waits on the person, so give it time.
+            var bound = await Portal.RequestAsync(bus, token, BindShortcuts(bus, session, token, wanted), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
+            portal.Bound = ReadBound(bound);
+            bus = null;   // the portal owns it now
+            return portal;
+        }
+        catch (Exception error) when (error is InvalidOperationException or DBusErrorReplyException or DBusConnectionException or IOException)
+        {
+            Console.Error.WriteLine("KillerShot: global shortcuts portal unavailable: " + error.Message);
+            return null;
+        }
+        finally { bus?.Dispose(); }
+    }
+
+    private static Dictionary<ShortcutAction, string> ReadBound(Dictionary<string, VariantValue> results)
+    {
+        var bound = new Dictionary<ShortcutAction, string>();
+        if (!results.TryGetValue("shortcuts", out var list) || list.Type != VariantValueType.Array) return bound;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var item = list.GetItem(i);
+            if (item.Type != VariantValueType.Struct || item.Count < 2 || item.GetItem(0).Type != VariantValueType.String) continue;
+            if (!Enum.TryParse<ShortcutAction>(item.GetItem(0).GetString(), out var action)) continue;
+            var props = item.GetItem(1);
+            string shown = "";
+            for (int p = 0; p < props.Count; p++)
+            {
+                var entry = props.GetDictionaryEntry(p);
+                if (entry.Key.GetString() == "trigger_description") shown = Portal.Text(entry.Value) ?? "";
+            }
+            bound[action] = shown;
+        }
+        return bound;
+    }
+
+    private static MessageBuffer CreateSession(DBusConnection bus, string token, string sessionToken)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "CreateSession", "a{sv}", MessageFlags.None);
+            var start = w.WriteDictionaryStart();
+            w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
+            w.WriteDictionaryEntryStart(); w.WriteString("session_handle_token"); w.WriteVariantString(sessionToken);
+            w.WriteDictionaryEnd(start);
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    private static MessageBuffer BindShortcuts(DBusConnection bus, string session, string token, IReadOnlyDictionary<ShortcutAction, Shortcut> wanted)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "BindShortcuts", "oa(sa{sv})sa{sv}", MessageFlags.None);
+            w.WriteObjectPath(session);
+            var list = w.WriteArrayStart(DBusType.Struct);
+            foreach (var (action, shortcut) in wanted)
+            {
+                w.WriteStructureStart();
+                w.WriteString(action.ToString());
+                var props = w.WriteDictionaryStart();
+                w.WriteDictionaryEntryStart(); w.WriteString("description"); w.WriteVariantString(LocaleManager.Loc(LabelKey(action)));
+                w.WriteDictionaryEntryStart(); w.WriteString("preferred_trigger"); w.WriteVariantString(Trigger(shortcut));
+                w.WriteDictionaryEnd(props);
+            }
+            w.WriteArrayEnd(list);
+            w.WriteString("");   // no parent window to name on Wayland without the foreign toplevel export
+            var options = w.WriteDictionaryStart();
+            w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
+            w.WriteDictionaryEnd(options);
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    /// <summary>A shortcut in the freedesktop shortcut syntax, such as CTRL+SHIFT+Print.</summary>
+    internal static string Trigger(Shortcut shortcut)
+    {
+        var parts = new List<string>();
+        if ((shortcut.Modifiers & Native.Win32.MOD_CONTROL) != 0) parts.Add("CTRL");
+        if ((shortcut.Modifiers & Native.Win32.MOD_ALT) != 0) parts.Add("ALT");
+        if ((shortcut.Modifiers & Native.Win32.MOD_SHIFT) != 0) parts.Add("SHIFT");
+        if ((shortcut.Modifiers & Native.Win32.MOD_WIN) != 0) parts.Add("LOGO");
+        uint key = shortcut.Key;
+        parts.Add(key == Native.Win32.VK_SNAPSHOT ? "Print"
+            : key is >= 'A' and <= 'Z' ? ((char)(key + 32)).ToString()
+            : key is >= '0' and <= '9' ? ((char)key).ToString()
+            : key is >= 0x70 and <= 0x87 ? "F" + (key - 0x70 + 1)
+            : "Print");
+        return string.Join("+", parts);
+    }
+
+    private static string LabelKey(ShortcutAction action) => action switch
+    {
+        ShortcutAction.Window => "Str_Mode_Window",
+        ShortcutAction.Monitor => "Str_Mode_Monitor",
+        ShortcutAction.AllMonitors => "Str_Mode_AllMonitors",
+        ShortcutAction.RepeatRegion => "Str_Region_Repeat",
+        ShortcutAction.Interval => "Str_Region_IntervalToggle",
+        ShortcutAction.Video => "Str_VS_ShortcutLabel",
+        _ => "Str_Mode_Region",
+    };
+
+    public void Dispose()
+    {
+        _watch?.Dispose();
+        _watch = null;
+        _bus.Dispose();   // dropping the connection ends the session on the portal's side
+    }
+}
