@@ -187,7 +187,7 @@ public static class ShellExtensions
         {
             get => new(e, "lostfocus", handler =>
             {
-                void On(object? s, RoutedEventArgs a) => handler(s!, new(null));
+                void On(object? s, RoutedEventArgs a) => handler(s!, new(null, a.Source));
                 e.LostFocus += On; return () => e.LostFocus -= On;
             });
             set { }

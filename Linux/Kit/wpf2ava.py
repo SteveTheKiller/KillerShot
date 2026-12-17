@@ -69,7 +69,8 @@ def attr(tag,k,v):
     if k in('Height','Width') and v=='Auto' and not tag.endswith('Definition'): v='NaN'
     if k=='TextDecorations' and v=='None': v='{x:Null}'
     if k=='DisplayMemberPath': return 'DisplayMemberBinding','{Binding %s}'%v
-    if k=='SelectionMode' and v=='Extended': v='Multiple'
+    # A list's Extended is Avalonia's Multiple; a DataGrid keeps Extended, which is its own name for it.
+    if k=='SelectionMode' and v=='Extended' and tag!='DataGrid': v='Multiple'
     if k=='Cursor': v={'SizeWE':'SizeWestEast','SizeNS':'SizeNorthSouth','SizeNWSE':'BottomRightCorner','SizeNESW':'BottomLeftCorner'}.get(v,v)
     if tag=='LinearGradientBrush' and k in('StartPoint','EndPoint') : v=point(v)
     k2=REN.get(k,k)
