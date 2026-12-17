@@ -325,6 +325,10 @@ public partial class MainWindow
                     OpenTargets(kind, anchor, monitors.Select((m, i) => ($"{Loc("Str_Scene_Screen")} {i + 1}", ScenesPage.SizeText(m.Bounds.Width, m.Bounds.Height), ScreenFeed.NameOf(m))), picked);
                     break;
                 case SourceKind.Window:
+#if !WINDOWS
+                    // Wayland shows no other program's windows: the desktop's own dialog picks one when the source starts.
+                    if (WindowFeed.PickedByDesktop) { picked(WindowFeed.PortalTarget()); break; }
+#endif
                     // KillerShot's own window would show this very picture inside itself.
                     var windows = WindowFeed.OpenWindows().Where(w => w.ProcessId != Environment.ProcessId && w.Title.Length > 0).ToList();
                     if (windows.Count == 0) { StatusText.Text = Loc("Str_Scene_NoWindows"); break; }

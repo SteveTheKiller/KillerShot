@@ -115,15 +115,26 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
 /// One window, live, followed as it moves and resizes. X11 keeps no picture of a covered window
 /// without a compositor, so this is the window's place cut from the live screen, the same honest
 /// source window capture uses on Linux: whatever covers it shows. Wayland lists no other program's
-/// windows, so there are none to pick there.
+/// windows, so there the source's target is only a name for its portal permission: the desktop's own
+/// dialog picks the window when the source first starts, and its restore token brings the same window
+/// back after that. A refused dialog or a closed window is not asked about again until the window is
+/// added again, because a feed that fails starts over on its own.
 /// </summary>
 internal sealed class WindowFeed(string target) : SceneFeed
 {
     private const int LeastBetween = 33;
+    private const string PortalPrefix = "portal:";
+    private static readonly HashSet<string> Refused = [], Gone = [];
 
     private IntPtr _window;
     private Win32.RECT _place;
     private long _placeChecked, _published;
+    private ScreenCastStream? _cast;
+
+    /// <summary>Wayland's window choice is the desktop's, so a window source starts with a new name for
+    /// its portal permission and nothing else.</summary>
+    internal static bool PickedByDesktop => DesktopSession.IsWayland;
+    internal static string PortalTarget() => PortalPrefix + Guid.NewGuid().ToString("N");
 
     internal static IReadOnlyList<WindowTarget> OpenWindows()
     {
@@ -151,7 +162,26 @@ internal sealed class WindowFeed(string target) : SceneFeed
 
     protected override void Open()
     {
-        if (DesktopSession.IsWayland || WindowTarget.Parse(target) is not { } wanted) throw new SceneFeedException(FeedProblem.Other);
+        if (DesktopSession.IsWayland)
+        {
+            // A window picked on X11 has no portal permission; it is a different window here.
+            if (!target.StartsWith(PortalPrefix, StringComparison.Ordinal)) throw new SceneFeedException(FeedProblem.Missing);
+            lock (Refused)
+            {
+                if (Refused.Contains(target)) throw new SceneFeedException(FeedProblem.Blocked);
+                if (Gone.Contains(target)) throw new SceneFeedException(FeedProblem.Missing);
+            }
+            // Missing GStreamer parts are not a refusal, and asking again once they are installed is right.
+            Gst.Require("pipewiresrc");
+            try { _cast = ScreenCastStream.OpenWindow("ScreenCastWindow." + target[PortalPrefix.Length..], cursor: false); }
+            catch (InvalidOperationException)
+            {
+                lock (Refused) Refused.Add(target);
+                throw new SceneFeedException(FeedProblem.Blocked);
+            }
+            return;
+        }
+        if (WindowTarget.Parse(target) is not { } wanted) throw new SceneFeedException(FeedProblem.Other);
         _window = wanted.Find(OpenWindows().ToList()) is { } found ? (IntPtr)found.Handle : throw new SceneFeedException(FeedProblem.Missing);
         _place = Place() ?? throw new SceneFeedException(FeedProblem.Missing);
         _placeChecked = Environment.TickCount64;
@@ -169,6 +199,21 @@ internal sealed class WindowFeed(string target) : SceneFeed
     protected override bool Read()
     {
         long now = Environment.TickCount64;
+        if (_cast != null)
+        {
+            if (_cast.Ended)
+            {
+                lock (Refused) Gone.Add(target);
+                throw new SceneFeedException(FeedProblem.Missing);
+            }
+            if (now - _published < LeastBetween) return false;
+            var shared = Begin(_cast.Width, _cast.Height);
+            if (!_cast.Grab(shared.Pixels)) return false;
+            _published = now;
+            FeedPixels.MakeOpaque(shared.Pixels);
+            Publish();
+            return true;
+        }
         if (now - _placeChecked > 500)
         {
             _placeChecked = now;
@@ -184,5 +229,10 @@ internal sealed class WindowFeed(string target) : SceneFeed
         return true;
     }
 
-    protected override void Close() => _window = IntPtr.Zero;
+    protected override void Close()
+    {
+        _window = IntPtr.Zero;
+        _cast?.Dispose();
+        _cast = null;
+    }
 }

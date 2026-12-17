@@ -63,9 +63,17 @@ internal sealed class ScreenCastStream : IDisposable
     /// <summary>Asks the portal for the screen <paramref name="rect"/> is on and starts reading it.
     /// Throws InvalidOperationException with a sentence for the person when sharing is refused or
     /// GStreamer cannot read PipeWire.</summary>
-    public static ScreenCastStream Open(Win32.RECT rect, bool cursor) => OpenAsync(rect, cursor).GetAwaiter().GetResult();
+    public static ScreenCastStream Open(Win32.RECT rect, bool cursor) => OpenAsync(rect, cursor, 1, TokenKey).GetAwaiter().GetResult();
 
-    private static async Task<ScreenCastStream> OpenAsync(Win32.RECT rect, bool cursor)
+    /// <summary>Asks the portal for one window, which the person picks in the desktop's own dialog the
+    /// first time. Its restore token is kept under <paramref name="tokenKey"/>, so the same window comes
+    /// back later without the dialog. The frames are the window's size when sharing started.</summary>
+    public static ScreenCastStream OpenWindow(string tokenKey, bool cursor) => OpenAsync(null, cursor, 2, tokenKey).GetAwaiter().GetResult();
+
+    /// <summary>The desktop stopped sending: the window closed, or sharing was ended from the desktop.</summary>
+    public bool Ended => _closed || _gst.HasExited;
+
+    private static async Task<ScreenCastStream> OpenAsync(Win32.RECT? area, bool cursor, uint types, string tokenKey)
     {
         Gst.Require("pipewiresrc");
         var bus = await Portal.ConnectAsync().ConfigureAwait(false);
@@ -76,16 +84,28 @@ internal sealed class ScreenCastStream : IDisposable
             string session = created.TryGetValue("session_handle", out var h) ? Portal.Text(h) ?? "" : "";
             if (session.Length == 0) throw new InvalidOperationException("The desktop opened no screen sharing session.");
             token = Portal.Token();
-            await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor, types, tokenKey), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             token = Portal.Token();
             // The sharing dialog waits on the person, the first time.
             var started = await Portal.RequestAsync(bus, token, Start(bus, session, token), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
             if (started.TryGetValue("restore_token", out var keep) && Portal.Text(keep) is { Length: > 0 } restore)
-                Settings.Set(TokenKey, restore);
+                Settings.Set(tokenKey, restore);
             var (node, w, hgt, x, y) = FirstStream(started);
             var remote = await bus.CallMethodAsync(OpenRemote(bus, session),
                 static (m, _) => m.GetBodyReader().ReadHandle<SafeFileHandle>()!, null).ConfigureAwait(false);
-            if (w <= 0 || hgt <= 0) (w, hgt) = (Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2));
+            Win32.RECT rect;
+            if (area is { } wanted)
+            {
+                rect = wanted;
+                if (w <= 0 || hgt <= 0) (w, hgt) = (Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2));
+            }
+            else
+            {
+                // A window is the whole stream, wherever it is.
+                if (w <= 0 || hgt <= 0) { remote.Dispose(); throw new InvalidOperationException("The desktop shared a window without its size."); }
+                (x, y) = (0, 0);
+                rect = new Win32.RECT(0, 0, w, hgt);
+            }
             return new ScreenCastStream(bus, remote, node, rect, w, hgt, x, y);
         }
         catch { bus.Dispose(); throw; }
@@ -169,7 +189,7 @@ internal sealed class ScreenCastStream : IDisposable
         finally { w.Dispose(); }
     }
 
-    private static MessageBuffer SelectSources(DBusConnection bus, string session, string token, bool cursor)
+    private static MessageBuffer SelectSources(DBusConnection bus, string session, string token, bool cursor, uint types, string tokenKey)
     {
         var w = bus.GetMessageWriter();
         try
@@ -178,11 +198,11 @@ internal sealed class ScreenCastStream : IDisposable
             w.WriteObjectPath(session);
             var d = w.WriteDictionaryStart();
             w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
-            w.WriteDictionaryEntryStart(); w.WriteString("types"); w.WriteVariantUInt32(1);            // a monitor
+            w.WriteDictionaryEntryStart(); w.WriteString("types"); w.WriteVariantUInt32(types);        // 1 a monitor, 2 a window
             w.WriteDictionaryEntryStart(); w.WriteString("multiple"); w.WriteVariantBool(false);
             w.WriteDictionaryEntryStart(); w.WriteString("cursor_mode"); w.WriteVariantUInt32(cursor ? 2u : 1u);   // drawn into the frames, or hidden
             w.WriteDictionaryEntryStart(); w.WriteString("persist_mode"); w.WriteVariantUInt32(2);     // until revoked
-            if (Settings.Get(TokenKey) is { Length: > 0 } restore)
+            if (Settings.Get(tokenKey) is { Length: > 0 } restore)
             {
                 w.WriteDictionaryEntryStart(); w.WriteString("restore_token"); w.WriteVariantString(restore);
             }
