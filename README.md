@@ -35,25 +35,40 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 
 KillerShot also runs on Linux, 64-bit only, under Wayland and X11. It has the album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes on both, and window capture under X11.
 
-On Ubuntu 22.04, Debian 12 or newer, download [KillerShot-linux-amd64.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) and install it:
+Add the Killer Tools repository once, and KillerShot installs and updates with the rest of your system.
+
+On Ubuntu and Debian, with apt:
 
 ```bash
-sudo apt install ./KillerShot-linux-amd64.deb
+curl -fsSL https://packages.killertools.net/killertools.gpg | sudo tee /usr/share/keyrings/killertools.gpg > /dev/null
+curl -fsSL https://packages.killertools.net/killertools.sources | sudo tee /etc/apt/sources.list.d/killertools.sources > /dev/null
+sudo apt update
+sudo apt install killershot
 ```
 
-On Fedora or openSUSE, download [KillerShot-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) and install it:
+On Fedora, with dnf:
 
 ```bash
-sudo dnf install ./KillerShot-linux-x86_64.rpm
+sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
+sudo dnf install killershot
 ```
 
-Either package installs in `/opt/KillerShot`, adds the `killershot` command and a menu entry, and needs no .NET install. On any other distribution, unpack [KillerShot-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
+On openSUSE, with zypper:
+
+```bash
+sudo zypper addrepo https://packages.killertools.net/killertools.repo
+sudo zypper install killershot
+```
+
+You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest) and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) on Ubuntu 22.04, Debian 12 and newer with `sudo apt install ./KillerShot-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) on Fedora and openSUSE with `sudo dnf install ./KillerShot-linux-x86_64.rpm`. On any other distribution, unpack the [.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
+
+The packages install in `/opt/KillerShot`, add the `killershot` command and a menu entry, and need no .NET install. Remove one with `sudo apt remove killershot`, `sudo dnf remove killershot` or `sudo zypper remove killershot`.
 
 Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures, and KillerShot's capture settings list the command to bind to a key for each one. A scene's camera appears in video calls through v4l2loopback.
 
 The album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.
 
-The Linux build does not check for updates or update itself. Install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killershot` or `sudo dnf remove killershot`.
+Installed from the Killer Tools repository, KillerShot updates with the rest of the system. A .deb or .rpm installed by hand and the .tar.gz are updated by hand: install a newer package over the old one, or unpack a newer .tar.gz over the old folder. The app itself never checks GitHub for updates.
 
 ## Build from source
 
