@@ -19,12 +19,32 @@ public partial class MainWindow
         if (!DesktopSession.IsWayland) return;
 
         var commands = App.ShortcutCommands().ToDictionary(c => c.Action, c => c.Command);
+        // Keys the desktop bound through its shortcuts portal show as keys; the rest show a command.
+        var bound = _shortcutHost?.PortalBound ?? new Dictionary<ShortcutAction, string>();
         foreach (var grid in new[] { ShortcutRows, VideoShortcutRows })
             foreach (var button in grid.Children.OfType<Button>().Where(b => b.Tag is ShortcutAction).ToList())
             {
+                var action = (ShortcutAction)button.Tag!;
+                if (bound.TryGetValue(action, out var keys))
+                {
+                    if (keys.Length == 0) keys = Services.Shortcut.TryParse(Services.CaptureSettings.ShortcutText(action), out var sc) ? sc.Short : "";
+                    var shown = new TextBlock
+                    {
+                        Text = keys,
+                        FontFamily = new Avalonia.Media.FontFamily("Consolas"),
+                        FontSize = 12,
+                        Margin = new Avalonia.Thickness(10, 3, 0, 3),
+                        VerticalAlignment = VerticalAlignment.Center,
+                    };
+                    shown.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+                    Grid.SetRow(shown, Grid.GetRow(button));
+                    Grid.SetColumn(shown, 1);
+                    grid.Children[grid.Children.IndexOf(button)] = shown;
+                    continue;
+                }
                 var box = new TextBox
                 {
-                    Text = commands[(ShortcutAction)button.Tag!],
+                    Text = commands[action],
                     IsReadOnly = true,
                     TextWrapping = Avalonia.Media.TextWrapping.Wrap,
                     Height = double.NaN,   // the family text box style pins one line
@@ -42,6 +62,7 @@ public partial class MainWindow
             }
         // The hint under the rows explains the commands instead of the recorders.
         ShortcutHintText.IsVisible = false;
-        WaylandShortcutsText.IsVisible = true;
+        WaylandShortcutsText.IsVisible = bound.Count == 0;
+        PortalShortcutsText.IsVisible = bound.Count > 0;
     }
 }

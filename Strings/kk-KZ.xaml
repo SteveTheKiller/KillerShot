@@ -185,6 +185,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Print Screen үшін пайдалану</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">KillerShot іске қосылып тұрғанда Print Screen Қиып алу құралының орнына KillerShot ашады. KillerShot жабық болса, Print Screen қайтадан Қиып алу құралын ашады. Windows-тың өз параметрі өзгермейді, ал Win+Shift+S әлі де Қиып алу құралын ашады.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Тіркесімді басып, жаңа пернелерді басыңыз. Backspace оны өшіреді, Esc өзгеріссіз қалдырады.</sys:String>
+    <sys:String x:Key="Str_CS_PortalShortcuts">Бұл тіркесімдер жұмыс үстеліңізде сақталады. Біреуін өзгерту үшін оның пернетақта баптауларын ашып, KillerShot табыңыз. Пәрмен көрсетілген жолда әлі перне жоқ, сондықтан сол жерде оны іске қосатын тіркесім қосыңыз.</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Wayland-та пернетақта жұмыс үстеліңізде қалады, сондықтан KillerShot бұл пернелерді өзі ала алмайды. Жұмыс үстелінің пернетақта баптауларында әр пәрменді іске қосатын тіркесім қосыңыз, мысалы біріншісіне Print Screen.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Басып, жаңа тіркесімді енгізіңіз</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">ЖАЛПЫ ПЕРНЕЛЕР ТІРКЕСІМІ</sys:String>

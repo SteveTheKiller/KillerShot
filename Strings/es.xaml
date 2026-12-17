@@ -185,6 +185,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Usar para Impr Pant</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Mientras KillerShot está en ejecución, Impr Pant abre KillerShot en lugar de Recortes. Cuando KillerShot está cerrado, Impr Pant vuelve a abrir Recortes. La configuración de Windows no se cambia, y Win+Mayús+S sigue abriendo Recortes.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Haz clic en un atajo y pulsa las teclas nuevas. Retroceso lo desactiva y Esc lo conserva.</sys:String>
+    <sys:String x:Key="Str_CS_PortalShortcuts">Tu escritorio guarda estos atajos. Para cambiar uno, abre sus ajustes de teclado y busca KillerShot. Una fila con una orden aún no tiene tecla, así que añade allí un atajo que la ejecute.</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">En Wayland el escritorio se queda con el teclado, así que KillerShot no puede tomar estas teclas por sí mismo. En los ajustes de teclado de tu escritorio, añade un atajo que ejecute cada orden, como Imprimir Pantalla para la primera.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Haz clic y pulsa el nuevo atajo</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">ATAJOS GLOBALES</sys:String>

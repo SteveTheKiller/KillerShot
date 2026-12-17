@@ -876,6 +876,8 @@
                                         <!-- Linux on Wayland shows commands instead of recorders (CaptureSettingsPanel.Linux.cs). -->
                                         <TextBlock x:Name="WaylandShortcutsText" Text="{DynamicResource Str_CS_WaylandShortcuts}" Foreground="{DynamicResource DimTextBrush}"
                                                    FontSize="10" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
+                                        <TextBlock x:Name="PortalShortcutsText" Text="{DynamicResource Str_CS_PortalShortcuts}" Foreground="{DynamicResource DimTextBrush}"
+                                                   FontSize="10" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
                                         <TextBlock x:Name="ShortcutConflictText" Visibility="Collapsed" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"
                                                    Foreground="{DynamicResource TextBrush}"><Run x:Name="ShortcutConflictRun"/><Run Text=" "/><Hyperlink Click="PrintScreenSetting_Click" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="None"><Run Text="{DynamicResource Str_CS_OpenWindowsSetting}"/></Hyperlink></TextBlock>
 

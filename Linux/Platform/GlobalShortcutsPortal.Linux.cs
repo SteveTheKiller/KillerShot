@@ -72,11 +72,32 @@ internal sealed class GlobalShortcutsPortal : IDisposable
             for (int p = 0; p < props.Count; p++)
             {
                 var entry = props.GetDictionaryEntry(p);
-                if (entry.Key.GetString() == "trigger_description") shown = Portal.Text(entry.Value) ?? "";
+                if (entry.Key.GetString() == "trigger_description") shown = Readable(Portal.Text(entry.Value) ?? "");
             }
             bound[action] = shown;
         }
         return bound;
+    }
+
+    /// <summary>
+    /// The desktop's description of a trigger in KillerShot's own words: GNOME says "Press
+    /// &lt;Control&gt;&lt;Alt&gt;Print", Settings shows "Ctrl+Alt+PrtScn". Anything it does not
+    /// recognize is shown as the desktop wrote it.
+    /// </summary>
+    internal static string Readable(string description)
+    {
+        string text = description.Trim();
+        var match = System.Text.RegularExpressions.Regex.Match(text, @"^(?:\S+\s+)?((?:<\w+>)*)([^<>\s]+)$");
+        if (!match.Success) return text;
+        string mods = match.Groups[1].Value.ToLowerInvariant();
+        var parts = new List<string>();
+        if (mods.Contains("<control>") || mods.Contains("<ctrl>") || mods.Contains("<primary>")) parts.Add("Ctrl");
+        if (mods.Contains("<alt>")) parts.Add("Alt");
+        if (mods.Contains("<shift>")) parts.Add("Shift");
+        if (mods.Contains("<super>") || mods.Contains("<meta>")) parts.Add("Super");
+        string key = match.Groups[2].Value;
+        parts.Add(key == "Print" ? "PrtScn" : key.Length == 1 ? key.ToUpperInvariant() : key);
+        return string.Join("+", parts);
     }
 
     private static MessageBuffer CreateSession(DBusConnection bus, string token, string sessionToken)

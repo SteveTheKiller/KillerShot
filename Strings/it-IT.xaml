@@ -185,6 +185,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Usa per il tasto Stamp</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Mentre KillerShot è in esecuzione, il tasto Stamp apre KillerShot al posto dello Strumento di cattura. Quando KillerShot è chiuso, Stamp apre di nuovo lo Strumento di cattura. L'impostazione di Windows non viene modificata e Win+Maiusc+S apre ancora lo Strumento di cattura.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Fai clic su una scorciatoia, poi premi i nuovi tasti. Backspace la disattiva, Esc la mantiene.</sys:String>
+    <sys:String x:Key="Str_CS_PortalShortcuts">Queste scorciatoie le gestisce il desktop. Per cambiarne una, apri le sue impostazioni della tastiera e cerca KillerShot. Una riga con un comando non ha ancora un tasto, quindi aggiungi lì una scorciatoia che lo esegua.</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Su Wayland la tastiera resta al desktop, quindi KillerShot non può prendersi questi tasti da solo. Nelle impostazioni della tastiera del desktop, aggiungi una scorciatoia che esegua ciascun comando, ad esempio Stamp per il primo.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Fai clic, poi premi la nuova scorciatoia</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">SCORCIATOIE GLOBALI</sys:String>

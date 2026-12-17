@@ -188,6 +188,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Pakai untuk Print Screen</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Selama KillerShot berjalan, Print Screen membuka KillerShot, bukan Snipping Tool. Saat KillerShot ditutup, Print Screen kembali membuka Snipping Tool. Pengaturan bawaan Windows tidak diubah, dan Win+Shift+S tetap membuka Snipping Tool.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Klik pintasan, lalu tekan tombol baru. Backspace mematikannya dan Esc mempertahankannya.</sys:String>
+    <sys:String x:Key="Str_CS_PortalShortcuts">Desktop Anda memegang pintasan ini. Untuk mengubahnya, buka pengaturan keyboard desktop dan cari KillerShot. Baris yang menampilkan perintah belum punya tombol, jadi tambahkan di sana pintasan yang menjalankannya.</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Di Wayland, desktop Anda memegang keyboard sendiri, jadi KillerShot tidak bisa mengambil tombol ini sendiri. Di pengaturan keyboard desktop Anda, tambahkan pintasan yang menjalankan setiap perintah, misalnya Print Screen untuk yang pertama.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Klik, lalu tekan pintasan baru</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">PINTASAN GLOBAL</sys:String>

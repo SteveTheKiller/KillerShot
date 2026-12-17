@@ -185,6 +185,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">استفاده برای Print Screen</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">تا وقتی KillerShot در حال اجراست، Print Screen به جای Snipping Tool، KillerShot را باز می‌کند. وقتی KillerShot بسته شود، Print Screen دوباره Snipping Tool را باز می‌کند. تنظیم خود Windows تغییر نمی‌کند و Win+Shift+S همچنان Snipping Tool را باز می‌کند.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">روی یک میان‌بر کلیک کنید و سپس کلیدهای جدید را فشار دهید. Backspace آن را خاموش می‌کند و Esc آن را نگه می‌دارد.</sys:String>
+    <sys:String x:Key="Str_CS_PortalShortcuts">این میان‌برها در اختیار میزکار شماست. برای تغییر هر کدام، تنظیمات صفحه‌کلید میزکار را باز کنید و KillerShot را پیدا کنید. ردیفی که فرمان نشان می‌دهد هنوز کلیدی ندارد، پس آنجا میان‌بری بسازید که آن را اجرا کند.</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">در Wayland صفحه‌کلید در اختیار میزکار است، پس KillerShot نمی‌تواند خودش این کلیدها را بگیرد. در تنظیمات صفحه‌کلید میزکار برای هر فرمان یک میان‌بر بسازید، مثلاً Print Screen برای اولی.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">کلیک کنید و سپس میان‌بر جدید را فشار دهید</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">میان‌برهای سراسری</sys:String>
