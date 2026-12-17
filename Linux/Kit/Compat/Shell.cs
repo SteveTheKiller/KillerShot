@@ -140,12 +140,37 @@ public static class ShellExtensions
             });
             set { }
         }
+        /// <summary>WPF's IsVisible is true only when the element, every parent and its window are shown.
+        /// Avalonia's IsVisible is the element's own setting, so this follows effective visibility and the
+        /// visual tree instead, and reports only real changes, as WPF does.</summary>
         public EventHook<DependencyPropertyChangedEventArgs> IsVisibleChanged
         {
             get => new(e, "visible", handler =>
             {
-                void On(object? s, AvaloniaPropertyChangedEventArgs a) { if (a.Property == Visual.IsVisibleProperty) handler(s!, new(a.Property, a.OldValue, a.NewValue)); }
-                e.PropertyChanged += On; return () => e.PropertyChanged -= On;
+                // Avalonia keeps its own effective-visibility event internal, so this watches IsVisible on the
+                // element and every parent up to the window, and hooks the chain again when the tree changes.
+                var watched = new List<Visual>();
+                bool Shown() => e.IsAttachedToVisualTree() && e.IsEffectivelyVisible;
+                bool last = Shown();
+                void Check()
+                {
+                    bool now = Shown();
+                    if (now == last) return;
+                    last = now;
+                    handler(e, new(Visual.IsVisibleProperty, !now, now));
+                }
+                void OnProperty(object? s, AvaloniaPropertyChangedEventArgs a) { if (a.Property == Visual.IsVisibleProperty) Check(); }
+                void Unhook() { foreach (var v in watched) v.PropertyChanged -= OnProperty; watched.Clear(); }
+                void Hook()
+                {
+                    Unhook();
+                    for (Visual? v = e; v != null; v = v.GetVisualParent()) { v.PropertyChanged += OnProperty; watched.Add(v); }
+                }
+                void OnTree(object? s, VisualTreeAttachmentEventArgs a) { Hook(); Check(); }
+                Hook();
+                e.AttachedToVisualTree += OnTree;
+                e.DetachedFromVisualTree += OnTree;
+                return () => { Unhook(); e.AttachedToVisualTree -= OnTree; e.DetachedFromVisualTree -= OnTree; };
             });
             set { }
         }
