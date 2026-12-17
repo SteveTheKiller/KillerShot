@@ -10,7 +10,9 @@ namespace KillerShot;
 
 /// <summary>
 /// How the Linux app claims its single instance and hears from a second launch, as App.xaml.cs does
-/// on Windows. The claim is the same named mutex. Windows wakes the running copy with a named event,
+/// on Windows. The claim is a locked file beside the request queue rather than Windows' named mutex,
+/// which a native Linux build keeps inside its own process. The system lets go of the lock when the
+/// copy ends, crashed or not. Windows wakes the running copy with a named event,
 /// which Linux does not have, so the running copy listens on a datagram socket in the person's
 /// runtime folder and a second launch leaves its request in the same queue and nudges that socket.
 /// The capture commands (--capture and --record) go the same way, which is what a desktop's own
@@ -20,10 +22,11 @@ public partial class App
 {
     private const string WakeName = "KillerShot-Wake";
     private const string CommandPrefix = "cmd:";
-    private static readonly ImageOpenRequests OpenRequests = new(Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot", "OpenRequests"));
+    private static readonly string LocalFolder = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify), "KillerShot");
+    private static readonly ImageOpenRequests OpenRequests = new(Path.Combine(LocalFolder, "OpenRequests"));
 
-    private Mutex? _instance;
+    private FileStream? _instance;
     private Socket? _wake;
 
     /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval], or --record.</summary>
@@ -89,10 +92,16 @@ public partial class App
     /// goes to it and this copy quits once it confirms.</summary>
     private bool ClaimInstance(string[] args)
     {
-        _instance = new Mutex(true, @"Local\KillerShot-SingleInstance", out bool first);
-        if (first) return true;
-        _instance.Dispose();
-        _instance = null;
+        try
+        {
+            Directory.CreateDirectory(LocalFolder);
+            _instance = new FileStream(Path.Combine(LocalFolder, "running.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            return true;
+        }
+        // Held by the running copy. A folder that cannot be written at all is a problem for the library too, so it
+        // runs and shows that instead of quietly handing over to a copy that is not there.
+        catch (UnauthorizedAccessException) { return true; }
+        catch (IOException) { }
         string request = CommandArgument(args) is { } command ? CommandPrefix + command : OpenArgument(args) ?? "";
         _ = DeliverToRunningAsync(request);
         return false;
@@ -177,7 +186,6 @@ public partial class App
         _wake?.Dispose();
         try { File.Delete(ImageOpenRequests.WakeSocketPath(WakeName)); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-        try { _instance?.ReleaseMutex(); } catch (ApplicationException) { }
         _instance?.Dispose();
     }
 }
