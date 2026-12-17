@@ -180,6 +180,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <p class="tagline" data-i18n="tagline"><b>Encrypted screenshot album and screen capture tool.</b> Capture a region, a window or every monitor with Print Screen, mark it up and redact it, and find it again by the text inside the picture. When a picture is not enough, record the screen to MP4 or GIF.</p>
 <div class="cta-row">
 <a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot.exe" class="download-btn"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg><span data-i18n="download">Download for Windows</span></a>
+<a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb" class="gh-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z"/></svg><span data-i18n="lin_get">Get it for Linux</span></a>
 </div>
 <div class="package-commands">
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
@@ -191,7 +192,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="b-facts">
 <div class="row"><span class="k" data-i18n="ui_version">version</span>&nbsp;<span class="v">KillerShot v1.3.1</span></div>
 <div class="row"><span class="k" data-i18n="ui_released">released</span>&nbsp;<span class="v">2026-12-10</span></div>
-<div class="row"><span class="k" data-i18n="ui_platform">platform</span>&nbsp;<span class="v">Windows 11 x64</span></div>
+<div class="row"><span class="k" data-i18n="ui_platform">platform</span>&nbsp;<span class="v">Windows 11 x64, Linux x86_64</span></div>
 <div class="row"><span class="k" data-i18n="ui_checksums">checksums</span>&nbsp;<span class="v"><button class="sums-open" type="button" aria-haspopup="dialog" aria-controls="sums" data-i18n="sums_open">SHA-256 of every file</button></span></div>
 </div>
 </div>
@@ -223,6 +224,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_edit">Edit &amp; record</button>
 <button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_automate">Print &amp; automate</button>
 <button class="tab" type="button" role="tab" id="grp-tab-4" aria-controls="grp-4" aria-selected="false" data-tab="4" data-i18n="grp_privacy">Privacy &amp; setup</button>
+<button class="tab" type="button" role="tab" id="grp-tab-5" aria-controls="grp-5" aria-selected="false" data-tab="5" data-i18n="grp_linux">Linux</button>
 </div>
 <div class="feature-stage first-on">
 <div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
@@ -272,11 +274,21 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
 </div>
+<div class="tabpanel" data-panel="5" id="grp-5" role="tabpanel" aria-labelledby="grp-tab-5">
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_lin_native_t">Native on Linux</h3><p data-i18n="f_lin_native_d">A native 64-bit build for Ubuntu 22.04, Debian 12, Fedora, openSUSE and newer. Install the <a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb">.deb</a> with <code>sudo apt install ./KillerShot-linux-amd64.deb</code> or the <a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm">.rpm</a> with <code>sudo dnf install ./KillerShot-linux-x86_64.rpm</code>; either goes in /opt/KillerShot, adds the killershot command and a menu entry, and needs no .NET install. On any other distribution, unpack the <a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz">.tar.gz</a> and run KillerShot from its folder.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_same_t">The same app</h3><p data-i18n="f_lin_same_d">The album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes, on Wayland or X11, and window capture under X11.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_keys_t">Print Screen</h3><p data-i18n="f_lin_keys_d">On Linux, Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures: KillerShot's capture settings list the command to bind to a key for each one.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_cam_t">Camera for video calls</h3><p data-i18n="f_lin_cam_d">A scene's camera appears in video calls through v4l2loopback, so Teams, Zoom and browsers can pick it. It needs the v4l2loopback module installed.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_album_t">The album's key</h3><p data-i18n="f_lin_album_d">On Linux the album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.</p></div>
+<div class="feature-card"><h3 data-i18n="f_lin_update_t">Updates</h3><p data-i18n="f_lin_update_d">The Linux build does not check for updates or update itself. Download the newer package and install it over the old one with apt or dnf, or unpack the newer .tar.gz over the old folder. Remove a package with <code>sudo apt remove killershot</code> or <code>sudo dnf remove killershot</code>.</p></div>
+</div>
+</div>
 </div>
 </section>
 
 <section class="getit">
-<p class="note" data-i18n="hero_note">Install or run portable. Free, open source, GPLv3.<br>No account, subscription, or ads.<br>The app sends no usage analytics.</p>
+<p class="note" data-i18n="hero_note">Install it on Windows or Linux, or run it portable on Windows. Free, open source, GPLv3.<br>No account, subscription, or ads.<br>The app sends no usage analytics.</p>
 </section>
 
 </div>
@@ -335,6 +347,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <script src="kst-i18n.js?v=16"></script>
 <script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
+<script src="kst-i18n-linux.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script src="sums.js?v=1"></script>

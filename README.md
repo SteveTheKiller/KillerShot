@@ -31,6 +31,30 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 - Windows 11 (build 22000 or later), x64
 - The `KillerShot.exe` download needs the .NET 10 Desktop Runtime. The Microsoft Store copy carries its own runtime.
 
+## Install on Linux
+
+KillerShot also runs on Linux, 64-bit only, under Wayland and X11. It has the album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes on both, and window capture under X11.
+
+On Ubuntu 22.04, Debian 12 or newer, download [KillerShot-linux-amd64.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) and install it:
+
+```bash
+sudo apt install ./KillerShot-linux-amd64.deb
+```
+
+On Fedora or openSUSE, download [KillerShot-linux-x86_64.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) and install it:
+
+```bash
+sudo dnf install ./KillerShot-linux-x86_64.rpm
+```
+
+Either package installs in `/opt/KillerShot`, adds the `killershot` command and a menu entry, and needs no .NET install. On any other distribution, unpack [KillerShot-linux-x86_64.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
+
+Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures, and KillerShot's capture settings list the command to bind to a key for each one. A scene's camera appears in video calls through v4l2loopback.
+
+The album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.
+
+The Linux build does not check for updates or update itself. Install a newer package the same way, or unpack a newer tarball over the old folder. Remove a package with `sudo apt remove killershot` or `sudo dnf remove killershot`.
+
 ## Build from source
 
 ```powershell
