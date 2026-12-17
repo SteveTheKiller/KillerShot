@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">أثناء تشغيل KillerShot، يفتح Print Screen برنامج KillerShot بدلاً من أداة القصاصة. عند إغلاق KillerShot، يفتح Print Screen أداة القصاصة من جديد. لا يتغير إعداد Windows نفسه، ويظل Win+Shift+S يفتح أداة القصاصة.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">انقر اختصاراً ثم اضغط المفاتيح الجديدة. يعطّله Backspace ويُبقيه Esc.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">يحتفظ سطح المكتب بهذه الاختصارات. لتغيير أحدها، افتح إعدادات لوحة المفاتيح وابحث عن KillerShot. الصف الذي يعرض أمراً ليس له مفتاح بعد، فأضف هناك اختصاراً يشغّله.</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">الاختصارات</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">بعد الالتقاط</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">الإخراج</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">الالتقاط</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">استخدم KillerShot لمفتاح Print Screen</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">أعد مفتاح Print Screen إلى GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">على Wayland يحتفظ سطح المكتب بلوحة المفاتيح، لذا لا يستطيع KillerShot التقاط هذه المفاتيح بنفسه. في إعدادات لوحة المفاتيح لسطح مكتبك، أضف اختصاراً يشغّل كل أمر، مثل Print Screen للأمر الأول.</sys:String>

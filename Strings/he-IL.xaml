@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">כל עוד KillerShot פועל, Print Screen פותח את KillerShot במקום את כלי החיתוך. כש-KillerShot סגור, Print Screen פותח שוב את כלי החיתוך. ההגדרה של Windows עצמה אינה משתנה, ו-Win+Shift+S עדיין פותח את כלי החיתוך.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">לחצו על קיצור דרך ואז הקישו את המקשים החדשים. Backspace מכבה אותו ו-Esc משאיר אותו.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">שולחן העבודה מחזיק בקיצורים האלה. כדי לשנות אחד מהם, פתחו את הגדרות המקלדת שלו וחפשו את KillerShot. לשורה שמציגה פקודה עדיין אין מקש, אז הוסיפו שם קיצור שמריץ אותה.</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">קיצורים</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">אחרי הצילום</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">פלט</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">צילום</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">שימוש ב-KillerShot למקש Print Screen</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">החזרת Print Screen ל-GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">ב-Wayland שולחן העבודה שומר את המקלדת לעצמו, ולכן KillerShot לא יכול לתפוס את המקשים האלה בעצמו. בהגדרות המקלדת של שולחן העבודה, הוסיפו קיצור שמריץ כל פקודה, למשל Print Screen לראשונה.</sys:String>

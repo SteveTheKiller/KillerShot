@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Medan KillerShot körs öppnar Print Screen KillerShot i stället för Skärmklippverktyget. När KillerShot är stängt öppnar Print Screen Skärmklippverktyget igen. Windows egen inställning ändras inte, och Win+Shift+S öppnar fortfarande Skärmklippverktyget.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Klicka på ett kortkommando och tryck sedan på de nya tangenterna. Backsteg stänger av det och Esc behåller det.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Skrivbordet håller de här kortkommandona. För att ändra ett, öppna dess tangentbordsinställningar och leta upp KillerShot. En rad med ett kommando har ingen tangent än, så lägg till ett kortkommando där som kör det.</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">Kortkommandon</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">Efter tagning</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">Utdata</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">Tagning</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">Använd KillerShot för Print Screen</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">Ge tillbaka Print Screen till GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">På Wayland behåller skrivbordet tangentbordet själv, så KillerShot kan inte ta de här tangenterna på egen hand. Lägg till ett kortkommando som kör varje kommando i skrivbordets tangentbordsinställningar, till exempel Print Screen för det första.</sys:String>

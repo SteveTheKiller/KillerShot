@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Поки KillerShot запущено, Print Screen відкриває KillerShot замість «Ножиць». Коли KillerShot закрито, Print Screen знову відкриває «Ножиці». Параметр Windows не змінюється, а Win+Shift+S і далі відкриває «Ножиці».</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Клацніть сполучення, потім натисніть нові клавіші. Backspace вимикає його, Esc залишає без змін.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Цими сполученнями керує робочий стіл. Щоб змінити одне з них, відкрийте його налаштування клавіатури й знайдіть KillerShot. Рядок із командою ще не має клавіші, тож додайте там сполучення, яке її запускає.</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">Сполучення</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">Після знімка</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">Вивід</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">Знімок</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">Використовувати KillerShot для Print Screen</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">Повернути Print Screen у GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">У Wayland клавіатурою керує робочий стіл, тож KillerShot не може сам зайняти ці клавіші. У налаштуваннях клавіатури свого середовища додайте сполучення, яке запускає кожну команду, наприклад Print Screen для першої.</sys:String>

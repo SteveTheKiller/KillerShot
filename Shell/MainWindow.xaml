@@ -861,8 +861,23 @@
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Str_CS_Title}" theme:HeadingAccent.Enabled="True"
                                            FontFamily="{DynamicResource HeadingFont}" FontSize="14" FontWeight="Bold" Margin="0,4,0,12"/>
-                                <WrapPanel x:Name="SettingsColumns" Orientation="Horizontal" MaxWidth="900">
-                                    <StackPanel Width="340" Margin="0,0,24,0">
+                                <!-- Four tabs, the family's segmented toggle. Every page stays laid out in one cell, so
+                                     the card keeps the tallest page's size and never jumps (CaptureSettingsPanel.cs ShowSettingsPage). -->
+                                <Border Background="{DynamicResource MenuHoverBrush}" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                        Padding="2" Margin="0,0,0,12" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="CsPages" Tag="CsPageShortcuts" IsChecked="True" Style="{StaticResource CardSegment}"
+                                                     Content="{DynamicResource Str_CS_TabShortcuts}" Checked="SettingsPage_Checked"/>
+                                        <RadioButton GroupName="CsPages" Tag="CsPageAfter" Style="{StaticResource CardSegment}"
+                                                     Content="{DynamicResource Str_CS_TabAfter}" Checked="SettingsPage_Checked"/>
+                                        <RadioButton GroupName="CsPages" Tag="CsPageOutput" Style="{StaticResource CardSegment}"
+                                                     Content="{DynamicResource Str_CS_TabOutput}" Checked="SettingsPage_Checked"/>
+                                        <RadioButton GroupName="CsPages" Tag="CsPageCapture" Style="{StaticResource CardSegment}"
+                                                     Content="{DynamicResource Str_CS_TabCapture}" Checked="SettingsPage_Checked"/>
+                                    </StackPanel>
+                                </Border>
+                                <Grid x:Name="SettingsColumns" Width="420">
+                                    <StackPanel x:Name="CsPageShortcuts">
                                         <TextBlock Text="{DynamicResource Str_CS_Shortcuts}" Style="{StaticResource CsHeading}"/>
                                         <!-- The labels take only the longest label's width (plus its 12 gap); the keys get the rest. -->
                                         <Grid x:Name="ShortcutRows" Margin="0,0,0,4">
@@ -883,8 +898,10 @@
                                                 HorizontalAlignment="Left" Visibility="Collapsed" Click="PrintScreenOwner_Click"/>
                                         <TextBlock x:Name="ShortcutConflictText" Visibility="Collapsed" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"
                                                    Foreground="{DynamicResource TextBrush}"><Run x:Name="ShortcutConflictRun"/><Run Text=" "/><Hyperlink Click="PrintScreenSetting_Click" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="None"><Run Text="{DynamicResource Str_CS_OpenWindowsSetting}"/></Hyperlink></TextBlock>
+                                    </StackPanel>
 
-                                        <TextBlock Text="{DynamicResource Str_CS_AfterCapture}" Style="{StaticResource CsHeading}" Margin="0,16,0,6"/>
+                                    <StackPanel x:Name="CsPageAfter">
+                                        <TextBlock Text="{DynamicResource Str_CS_AfterCapture}" Style="{StaticResource CsHeading}" Margin="0,0,0,6"/>
                                         <CheckBox x:Name="ReviewFirstToggle" Content="{DynamicResource Str_CS_ReviewFirst}" Style="{StaticResource CsCheck}"/>
                                         <TextBlock Text="{DynamicResource Str_CS_ReviewFirstHint}" Foreground="{DynamicResource DimTextBrush}"
                                                    FontSize="10" TextWrapping="Wrap" Margin="24,0,0,6"/>
@@ -902,7 +919,7 @@
                                         <CheckBox x:Name="NotifyToggle" Content="{DynamicResource Str_CS_Notify}" Style="{StaticResource CsCheck}"/>
                                     </StackPanel>
 
-                                    <StackPanel Width="420">
+                                    <StackPanel x:Name="CsPageOutput">
                                         <TextBlock Text="{DynamicResource Str_CS_Output}" Style="{StaticResource CsHeading}"/>
                                         <TextBlock Text="{DynamicResource Str_CS_Folder}" Style="{StaticResource CsLabel}"/>
                                         <Grid Margin="0,2,0,8">
@@ -936,8 +953,10 @@
                                                 <ComboBox x:Name="QualityCombo" Margin="0,2,0,0" AutomationProperties.Name="{DynamicResource Str_CS_Quality}" SelectionChanged="CaptureCombo_Changed"/>
                                             </StackPanel>
                                         </Grid>
+                                    </StackPanel>
 
-                                        <TextBlock Text="{DynamicResource Str_CS_Capture}" Style="{StaticResource CsHeading}" Margin="0,16,0,6"/>
+                                    <StackPanel x:Name="CsPageCapture">
+                                        <TextBlock Text="{DynamicResource Str_CS_Capture}" Style="{StaticResource CsHeading}" Margin="0,0,0,6"/>
                                         <Grid Margin="0,0,0,8">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="Auto"/>
@@ -951,13 +970,12 @@
                                         <CheckBox x:Name="PickWindowToggle" Content="{DynamicResource Str_CS_PickWindow}" Style="{StaticResource CsCheck}"/>
                                         <CheckBox x:Name="WindowDialogsToggle" Content="{DynamicResource Str_CS_WindowDialogs}" Style="{StaticResource CsCheck}"/>
 
-                                        <!-- Printing sits under Capture so the two columns end near the same height. -->
                                         <TextBlock Text="{DynamicResource Str_CS_Printing}" Style="{StaticResource CsHeading}" Margin="0,16,0,6"/>
                                         <CheckBox x:Name="PrintShrinkToggle" Content="{DynamicResource Str_CS_PrintShrink}" Style="{StaticResource CsCheck}"/>
                                         <CheckBox x:Name="PrintEnlargeToggle" Content="{DynamicResource Str_CS_PrintEnlarge}" Style="{StaticResource CsCheck}"/>
                                         <CheckBox x:Name="PrintRotateToggle" Content="{DynamicResource Str_CS_PrintRotate}" Style="{StaticResource CsCheck}"/>
                                     </StackPanel>
-                                </WrapPanel>
+                                </Grid>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>

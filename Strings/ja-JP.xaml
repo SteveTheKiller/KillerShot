@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">KillerShot の実行中は、PrintScreen キーで Snipping Tool ではなく KillerShot が開きます。KillerShot を閉じると、PrintScreen キーで再び Snipping Tool が開きます。Windows の設定自体は変更されず、Win+Shift+S は引き続き Snipping Tool を開きます。</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">ショートカットをクリックして新しいキーを押します。Backspace でオフ、Esc で変更しません。</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">これらのショートカットはデスクトップが管理しています。変更するには、デスクトップのキーボード設定を開いて KillerShot を探してください。コマンドが表示されている行にはまだキーがないため、そこでそのコマンドを実行するショートカットを追加してください。</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">ショートカット</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">キャプチャ後</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">出力</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">キャプチャ</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">Print Screen を KillerShot で使う</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">Print Screen を GNOME に戻す</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Wayland ではキーボードをデスクトップが管理するため、KillerShot はこれらのキーを自分で受け取れません。デスクトップのキーボード設定で、各コマンドを実行するショートカットを追加してください (最初のものには Print Screen など)。</sys:String>

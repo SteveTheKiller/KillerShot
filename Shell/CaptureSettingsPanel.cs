@@ -41,6 +41,7 @@ namespace KillerShot.Shell
             if (AboutOverlay.Visibility == Visibility.Visible) AboutOverlay.Visibility = Visibility.Collapsed;
             SyncCaptureOptions();
             BuildShortcutRows();
+            ShowSettingsPage();
             OpenSettingsWindow(CaptureCard);   // its own window (SettingsWindows.cs)
         }
 
@@ -247,6 +248,35 @@ namespace KillerShot.Shell
 #if !WINDOWS
             LinuxShortcutRows();   // Linux/Platform/CaptureSettingsPanel.Linux.cs
 #endif
+        }
+
+        private string _settingsPage = "CsPageShortcuts";
+
+        private void SettingsPage_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement { Tag: string page }) _settingsPage = page;
+            ShowSettingsPage();
+        }
+
+        /// <summary>
+        /// Shows the chosen tab's page. The others stay laid out in the same cell, so the card keeps the
+        /// tallest page's size instead of jumping from tab to tab; they are only hidden and out of reach.
+        /// </summary>
+        private void ShowSettingsPage()
+        {
+            foreach (var page in new FrameworkElement?[] { CsPageShortcuts, CsPageAfter, CsPageOutput, CsPageCapture })
+            {
+                if (page == null) continue;   // the first tab's Checked fires before the pages are built
+                bool on = page.Name == _settingsPage;
+#if WINDOWS
+                page.Visibility = on ? Visibility.Visible : Visibility.Hidden;
+#else
+                // Avalonia has no Hidden; an invisible, disabled page still keeps its place.
+                page.Opacity = on ? 1 : 0;
+                page.IsHitTestVisible = on;
+                page.IsEnabled = on;
+#endif
+            }
         }
 
         // Shown only on a GNOME desktop (Linux/Platform/CaptureSettingsPanel.Linux.cs).

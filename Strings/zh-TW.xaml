@@ -186,6 +186,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">KillerShot 執行時，Print Screen 鍵會開啟 KillerShot 而不是剪取工具。KillerShot 關閉後，Print Screen 鍵會再次開啟剪取工具。Windows 本身的設定不會變更，Win+Shift+S 仍會開啟剪取工具。</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">按一下快速鍵，再按下新的按鍵。Backspace 會關閉它，Esc 則保持不變。</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">這些快速鍵由桌面掌管。若要變更其中一個，請開啟桌面的鍵盤設定並找到 KillerShot。顯示命令的列還沒有按鍵，請在那裡新增執行該命令的快速鍵。</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">快速鍵</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">擷取後</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">輸出</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">擷取</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">讓 KillerShot 使用 Print Screen 鍵</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">將 Print Screen 鍵還給 GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">在 Wayland 上鍵盤由桌面掌管，所以 KillerShot 無法自行接管這些按鍵。請在桌面的鍵盤設定中為每個命令新增快速鍵，例如第一個用 Print Screen。</sys:String>

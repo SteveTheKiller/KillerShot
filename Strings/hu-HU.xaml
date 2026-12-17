@@ -185,6 +185,10 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Amíg a KillerShot fut, a Print Screen a Kivágóeszköz helyett a KillerShotot nyitja meg. Ha a KillerShot be van zárva, a Print Screen ismét a Kivágóeszközt nyitja meg. A Windows saját beállítása nem változik, és a Win+Shift+S továbbra is a Kivágóeszközt nyitja meg.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Kattintson egy billentyűparancsra, majd nyomja le az új billentyűket. A Backspace kikapcsolja, az Esc megtartja.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Ezeket a billentyűparancsokat az asztali környezet kezeli. Ha valamelyiket módosítaná, nyissa meg a billentyűzetbeállításait, és keresse meg a KillerShotot. A parancsot mutató sornak még nincs billentyűje, ezért ott adjon hozzá egy billentyűparancsot, amely futtatja.</sys:String>
+    <sys:String x:Key="Str_CS_TabShortcuts">Billentyűparancsok</sys:String>
+    <sys:String x:Key="Str_CS_TabAfter">Rögzítés után</sys:String>
+    <sys:String x:Key="Str_CS_TabOutput">Kimenet</sys:String>
+    <sys:String x:Key="Str_CS_TabCapture">Rögzítés</sys:String>
     <sys:String x:Key="Str_CS_GnomeHandOver">A Print Screen a KillerShoté legyen</sys:String>
     <sys:String x:Key="Str_CS_GnomeGiveBack">A Print Screen visszaadása a GNOME-nak</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Waylanden a billentyűzet az asztali környezetnél marad, így a KillerShot nem tudja maga lefoglalni ezeket a billentyűket. Az asztal billentyűzetbeállításaiban adjon hozzá minden parancshoz egy billentyűparancsot, például az elsőhöz a Print Screen billentyűt.</sys:String>
