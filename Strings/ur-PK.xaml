@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">تصویر کھولیں</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">تصویر محفوظ کریں</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows میں کہیں بھی {0} دبائیں، یا ابھی کوئی علاقہ کیپچر کریں۔ کیپچر سیدھے کلپ بورڈ میں جاتے ہیں۔</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">ڈیسک ٹاپ پر کہیں بھی {0} دبائیں، یا ابھی کوئی علاقہ کیپچر کریں۔ کیپچر سیدھے کلپ بورڈ میں جاتے ہیں۔</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland ڈیسک ٹاپ کیپچر کرنے کے لیے اس کا اسکرین شاٹ پورٹل درکار ہے۔ xdg-desktop-portal اور اپنے ڈیسک ٹاپ کا پورٹل انسٹال کریں، جیسے xdg-desktop-portal-gnome، -kde یا -wlr۔</sys:String>
     <sys:String x:Key="Str_Empty_Title">ابھی کوئی کیپچر نہیں</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">اصل سائز (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">تمام مانیٹر کیپچر کریں</sys:String>

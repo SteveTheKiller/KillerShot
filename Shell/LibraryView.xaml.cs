@@ -415,7 +415,7 @@ namespace KillerShot.Shell
             EmptyTitle.Text = Loc(folderStatus ?? (searching ? "Str_Lib_NoMatches" : "Str_Empty_Title"));
             EmptyHint.Text = folderStatus != null ? (FolderCaptures.IsSource(_source) ? FolderCaptures.PathForSource(_source) : "") : searching
                 ? Loc("Str_Lib_NoMatchesHint")
-                : string.Format(Loc("Str_Empty_Hint"), Shortcut.TryParse(CaptureSettings.ShortcutText(ShortcutAction.LastMode), out var sc) ? sc.Short : "PrtScn");
+                : string.Format(Loc(OperatingSystem.IsWindows() ? "Str_Empty_Hint" : "Str_Empty_HintLinux"), Shortcut.TryParse(CaptureSettings.ShortcutText(ShortcutAction.LastMode), out var sc) ? sc.Short : "PrtScn");
             EmptyCaptureBtn.Visibility = searching || folderStatus != null ? Visibility.Collapsed : Visibility.Visible;
         }
 

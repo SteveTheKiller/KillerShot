@@ -213,6 +213,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">छवि खोलें</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">छवि सहेजें</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows में कहीं भी {0} दबाएँ, या अभी कोई क्षेत्र कैप्चर करें। कैप्चर सीधे क्लिपबोर्ड पर जाते हैं।</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">डेस्कटॉप पर कहीं भी {0} दबाएँ, या अभी कोई क्षेत्र कैप्चर करें। कैप्चर सीधे क्लिपबोर्ड पर जाते हैं।</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland डेस्कटॉप को कैप्चर करने के लिए उसका स्क्रीनशॉट पोर्टल चाहिए। xdg-desktop-portal और अपने डेस्कटॉप का पोर्टल इंस्टॉल करें, जैसे xdg-desktop-portal-gnome, -kde या -wlr।</sys:String>
     <sys:String x:Key="Str_Empty_Title">अभी कोई कैप्चर नहीं</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">वास्तविक आकार (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">सभी मॉनिटर कैप्चर करें</sys:String>

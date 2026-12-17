@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Otwórz obraz</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Zapisz obraz</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Naciśnij {0} w dowolnym miejscu Windows albo przechwyć obszar teraz. Zrzuty trafiają prosto do schowka.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Naciśnij {0} w dowolnym miejscu pulpitu albo przechwyć obszar teraz. Zrzuty trafiają prosto do schowka.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Przechwytywanie pulpitu Wayland wymaga jego portalu zrzutów ekranu. Zainstaluj xdg-desktop-portal oraz portal dla swojego pulpitu, na przykład xdg-desktop-portal-gnome, -kde lub -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Brak zrzutów</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Rzeczywisty rozmiar (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Przechwyć wszystkie monitory</sys:String>

@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Otevřít obrázek</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Uložit obrázek</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Stiskněte {0} kdekoli ve Windows, nebo zachyťte oblast hned teď. Snímky jdou rovnou do schránky.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Stiskněte {0} kdekoli na ploše, nebo zachyťte oblast hned teď. Snímky jdou rovnou do schránky.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Zachytávání plochy Wayland potřebuje její portál pro snímky obrazovky. Nainstalujte xdg-desktop-portal a portál pro své prostředí, například xdg-desktop-portal-gnome, -kde nebo -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Zatím žádný snímek</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Skutečná velikost (100 %)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Zachytit všechny monitory</sys:String>

@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Abrir imagen</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Guardar imagen</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Pulsa {0} en cualquier parte de Windows o captura una región ahora. Las capturas van directas al portapapeles.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Pulsa {0} en cualquier parte del escritorio o captura una región ahora. Las capturas van directas al portapapeles.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Para capturar un escritorio Wayland hace falta su portal de capturas. Instala xdg-desktop-portal y el portal de tu escritorio, como xdg-desktop-portal-gnome, -kde o -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Aún no hay capturas</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Tamaño real (100 %)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Capturar todos los monitores</sys:String>

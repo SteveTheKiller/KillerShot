@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Bild öffnen</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Bild speichern</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Drücken Sie {0} irgendwo in Windows oder nehmen Sie jetzt einen Bereich auf. Aufnahmen landen direkt in der Zwischenablage.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Drücken Sie {0} irgendwo auf dem Desktop oder nehmen Sie jetzt einen Bereich auf. Aufnahmen landen direkt in der Zwischenablage.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Für Aufnahmen auf einem Wayland-Desktop braucht es dessen Screenshot-Portal. Installieren Sie xdg-desktop-portal und das Portal für Ihren Desktop, etwa xdg-desktop-portal-gnome, -kde oder -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Noch keine Aufnahme</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Originalgröße (100 %)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Alle Monitore aufnehmen</sys:String>

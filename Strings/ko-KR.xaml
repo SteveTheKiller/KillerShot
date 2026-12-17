@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">이미지 열기</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">이미지 저장</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows 어디서나 {0}을(를) 누르거나 지금 영역을 캡처하세요. 캡처는 바로 클립보드로 들어갑니다.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">데스크톱 어디서나 {0}을(를) 누르거나 지금 영역을 캡처하세요. 캡처는 바로 클립보드로 들어갑니다.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland 데스크톱을 캡처하려면 해당 스크린샷 포털이 필요합니다. xdg-desktop-portal과 사용하는 데스크톱용 포털(xdg-desktop-portal-gnome, -kde, -wlr 등)을 설치하세요.</sys:String>
     <sys:String x:Key="Str_Empty_Title">아직 캡처가 없습니다</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">실제 크기(100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">모든 모니터 캡처</sys:String>

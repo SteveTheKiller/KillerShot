@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Åpne bilde</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Lagre bilde</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Trykk {0} hvor som helst i Windows, eller ta bilde av et område nå. Skjermbilder går rett til utklippstavlen.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Trykk {0} hvor som helst på skrivebordet, eller ta bilde av et område nå. Skjermbilder går rett til utklippstavlen.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Skjermbilder av et Wayland-skrivebord krever skjermbildeportalen. Installer xdg-desktop-portal og portalen for skrivebordet ditt, for eksempel xdg-desktop-portal-gnome, -kde eller -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Ingen skjermbilder ennå</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Faktisk størrelse (100 %)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Ta bilde av alle skjermer</sys:String>

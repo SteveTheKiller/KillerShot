@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">ছবি খুলুন</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">ছবি সংরক্ষণ</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows-এর যেকোনো জায়গায় {0} চাপুন, বা এখনই একটি অংশ ক্যাপচার করুন। ক্যাপচার সরাসরি ক্লিপবোর্ডে যায়।</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">ডেস্কটপের যেকোনো জায়গায় {0} চাপুন, বা এখনই একটি অংশ ক্যাপচার করুন। ক্যাপচার সরাসরি ক্লিপবোর্ডে যায়।</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland ডেস্কটপ ক্যাপচার করতে তার স্ক্রিনশট পোর্টাল লাগে। xdg-desktop-portal এবং আপনার ডেস্কটপের পোর্টাল ইনস্টল করুন, যেমন xdg-desktop-portal-gnome, -kde বা -wlr।</sys:String>
     <sys:String x:Key="Str_Empty_Title">এখনও কোনো ক্যাপচার নেই</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">আসল আকার (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">সব মনিটর ক্যাপচার</sys:String>

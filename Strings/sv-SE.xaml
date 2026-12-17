@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Öppna bild</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Spara bild</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Tryck på {0} var som helst i Windows, eller ta en skärmbild av ett område nu. Skärmbilder hamnar direkt i urklipp.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Tryck på {0} var som helst på skrivbordet, eller ta en skärmbild av ett område nu. Skärmbilder hamnar direkt i urklipp.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Skärmbilder av ett Wayland-skrivbord kräver dess skärmbildsportal. Installera xdg-desktop-portal och portalen för ditt skrivbord, till exempel xdg-desktop-portal-gnome, -kde eller -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Ingen skärmbild än</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Verklig storlek (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Ta skärmbild av alla skärmar</sys:String>

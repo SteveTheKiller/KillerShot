@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Открыть изображение</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Сохранить изображение</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Нажмите {0} в любом месте Windows или снимите область прямо сейчас. Снимки сразу попадают в буфер обмена.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Нажмите {0} в любом месте рабочего стола или снимите область прямо сейчас. Снимки сразу попадают в буфер обмена.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Для снимков рабочего стола Wayland нужен его портал снимков экрана. Установите xdg-desktop-portal и портал для своего окружения, например xdg-desktop-portal-gnome, -kde или -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Снимков пока нет</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Реальный размер (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Снять все мониторы</sys:String>

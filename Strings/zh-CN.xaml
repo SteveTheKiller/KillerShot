@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">打开图像</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">保存图像</sys:String>
     <sys:String x:Key="Str_Empty_Hint">在 Windows 任意位置按 {0}，或现在截取一个区域。截图会直接进入剪贴板。</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">在桌面任意位置按 {0}，或现在截取一个区域。截图会直接进入剪贴板。</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">截取 Wayland 桌面需要它的截图门户。请安装 xdg-desktop-portal 以及适合你桌面的门户，例如 xdg-desktop-portal-gnome、-kde 或 -wlr。</sys:String>
     <sys:String x:Key="Str_Empty_Title">还没有截图</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">实际大小 (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">截取所有显示器</sys:String>

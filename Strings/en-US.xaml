@@ -213,6 +213,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Open image</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Save image</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Press {0} anywhere in Windows, or capture a region now. Captures go straight to the clipboard.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Press {0} anywhere on your desktop, or capture a region now. Captures go straight to the clipboard.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Capturing a Wayland desktop needs its screenshot portal. Install xdg-desktop-portal and the portal for your desktop, such as xdg-desktop-portal-gnome, -kde or -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">No capture yet</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Actual size (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Capture all monitors</sys:String>

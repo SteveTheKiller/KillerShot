@@ -206,6 +206,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Odpri sliko</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Shrani sliko</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Pritisni {0} kjer koli v sistemu Windows ali takoj zajemi območje. Posnetki se prenesejo neposredno v odložišče.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Pritisni {0} kjer koli na namizju ali takoj zajemi območje. Posnetki se prenesejo neposredno v odložišče.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Za zajem namizja Wayland je potreben njegov portal za posnetke zaslona. Namesti xdg-desktop-portal in portal za svoje namizje, na primer xdg-desktop-portal-gnome, -kde ali -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Posnetkov še ni</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Dejanska velikost (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Zajemi vse zaslone</sys:String>

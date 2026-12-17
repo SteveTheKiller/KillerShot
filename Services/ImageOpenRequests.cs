@@ -72,8 +72,7 @@ internal sealed class ImageOpenRequests(string folder)
                 File.Delete(request + ".ack");
                 return;
             }
-            try { using var wake = EventWaitHandle.OpenExisting(wakeName); wake.Set(); }
-            catch (WaitHandleCannotBeOpenedException) { }
+            Wake(wakeName);
             await Task.Delay(50);
         }
         // Withdraw the request, so a retry is not delivered twice once the app catches up. An app
@@ -83,5 +82,30 @@ internal sealed class ImageOpenRequests(string folder)
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
         if (File.Exists(request + ".ack")) { File.Delete(request + ".ack"); return; }
         throw new TimeoutException("The running KillerShot did not confirm delivery in time, so the request was withdrawn.");
+    }
+
+    /// <summary>Nudges the running app to read its requests. Windows sets a named event; Linux has
+    /// none, so the running app listens on a datagram socket named after the wake instead.</summary>
+    private static void Wake(string wakeName)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            try { using var wake = EventWaitHandle.OpenExisting(wakeName); wake.Set(); }
+            catch (WaitHandleCannotBeOpenedException) { }
+            return;
+        }
+        try
+        {
+            using var socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.Unix, System.Net.Sockets.SocketType.Dgram, System.Net.Sockets.ProtocolType.Unspecified);
+            socket.SendTo([1], new System.Net.Sockets.UnixDomainSocketEndPoint(WakeSocketPath(wakeName)));
+        }
+        catch (System.Net.Sockets.SocketException) { }
+    }
+
+    /// <summary>Linux's wake socket, in the person's own runtime folder.</summary>
+    internal static string WakeSocketPath(string wakeName)
+    {
+        string runtime = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } dir ? dir : Path.GetTempPath();
+        return Path.Combine(runtime, "KillerShot", wakeName.Replace('\\', '-') + ".sock");
     }
 }

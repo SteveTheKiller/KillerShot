@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Mở ảnh</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Lưu ảnh</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Nhấn {0} ở bất kỳ đâu trong Windows, hoặc chụp một vùng ngay bây giờ. Ảnh chụp được đưa thẳng vào bảng nhớ tạm.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Nhấn {0} ở bất kỳ đâu trên màn hình nền, hoặc chụp một vùng ngay bây giờ. Ảnh chụp được đưa thẳng vào bảng nhớ tạm.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Để chụp màn hình nền Wayland cần cổng chụp màn hình của nó. Hãy cài xdg-desktop-portal và cổng dành cho màn hình nền của bạn, như xdg-desktop-portal-gnome, -kde hoặc -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Chưa có ảnh chụp</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Kích thước thật (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Chụp tất cả màn hình</sys:String>

@@ -66,6 +66,13 @@ public partial class App
             case "record-stop": if (video is { IsRecording: true }) _ = video.StopAsync(false); break;
             case "record-cancel": if (video is { IsRecording: true }) _ = video.StopAsync(true); break;
             case "scroll": if (Capture is { } capture) _ = capture.ScrollingCapture(); break;
+            // The capture shortcuts as commands, for a desktop that binds its own keys to them. They
+            // act like the shortcuts: the editor stays in the picture when it is open.
+            case "capture": _ = Capture?.StartFromShortcut(KillerShot.Capture.ShortcutAction.LastMode, IntPtr.Zero); break;
+            case "capture-window": _ = Capture?.StartFromShortcut(KillerShot.Capture.ShortcutAction.Window, IntPtr.Zero); break;
+            case "capture-monitor": _ = Capture?.StartFromShortcut(KillerShot.Capture.ShortcutAction.Monitor, IntPtr.Zero); break;
+            case "capture-all": _ = Capture?.StartFromShortcut(KillerShot.Capture.ShortcutAction.AllMonitors, IntPtr.Zero); break;
+            case "record": video?.Toggle(fromShortcut: true); break;
             case "exit": RequestExit(); break;
             case "paste": ShowEditor(); _editor?.PasteFromCommandLine(); break;
             default:

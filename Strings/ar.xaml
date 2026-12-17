@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">فتح صورة</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">حفظ الصورة</sys:String>
     <sys:String x:Key="Str_Empty_Hint">اضغط {0} في أي مكان في Windows، أو التقط منطقة الآن. تذهب اللقطات مباشرة إلى الحافظة.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">اضغط {0} في أي مكان على سطح المكتب، أو التقط منطقة الآن. تذهب اللقطات مباشرة إلى الحافظة.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">يتطلب التقاط سطح مكتب Wayland بوابة لقطات الشاشة الخاصة به. ثبّت xdg-desktop-portal والبوابة الخاصة بسطح مكتبك، مثل xdg-desktop-portal-gnome أو -kde أو -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">لا توجد لقطة بعد</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">الحجم الفعلي (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">التقاط كل الشاشات</sys:String>

@@ -213,6 +213,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Buka gambar</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Simpan gambar</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Tekan {0} di mana saja di Windows, atau tangkap wilayah sekarang. Tangkapan langsung masuk ke papan klip.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Tekan {0} di mana saja di desktop, atau tangkap wilayah sekarang. Tangkapan langsung masuk ke papan klip.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Menangkap desktop Wayland memerlukan portal tangkapan layarnya. Pasang xdg-desktop-portal dan portal untuk desktop Anda, seperti xdg-desktop-portal-gnome, -kde, atau -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Belum ada tangkapan</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Ukuran sebenarnya (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Tangkap semua monitor</sys:String>

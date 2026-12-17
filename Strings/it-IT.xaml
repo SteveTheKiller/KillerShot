@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Apri immagine</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Salva immagine</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Premi {0} ovunque in Windows oppure cattura subito un'area. Le catture vanno direttamente negli appunti.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Premi {0} ovunque sul desktop oppure cattura subito un'area. Le catture vanno direttamente negli appunti.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Per catturare un desktop Wayland serve il suo portale per gli screenshot. Installa xdg-desktop-portal e il portale del tuo desktop, come xdg-desktop-portal-gnome, -kde o -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Nessuna cattura</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Dimensioni reali (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Cattura tutti i monitor</sys:String>

@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Görüntü aç</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Görüntüyü kaydet</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows'un herhangi bir yerinde {0} tuşuna basın veya şimdi bir bölge yakalayın. Yakalamalar doğrudan panoya gider.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Masaüstünün herhangi bir yerinde {0} tuşuna basın veya şimdi bir bölge yakalayın. Yakalamalar doğrudan panoya gider.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland masaüstünü yakalamak için onun ekran görüntüsü portalı gerekir. xdg-desktop-portal ile masaüstünüzün portalını yükleyin; örneğin xdg-desktop-portal-gnome, -kde veya -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Henüz yakalama yok</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Gerçek boyut (%100)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Tüm monitörleri yakala</sys:String>

@@ -36,6 +36,21 @@ public partial class App : Application
         LayoutDirection.Install();
         FilmGrain.Initialize();
         GrainTexture.Publish();
+        var life = (IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
+        // Quitting is RequestExit's call, as on Windows: a capture overlay closing while the editor is
+        // hidden, or a capture started from the command line with no editor, must not end the app.
+        life.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        // A second launch hands its picture or command to the running copy and quits (App.Startup.Linux.cs).
+        if (!demo && !ClaimInstance(Args))
+        {
+            base.OnFrameworkInitializationCompleted();
+            return;
+        }
+        if (!demo)
+        {
+            ListenForWake();
+            life.Exit += (_, _) => ReleaseInstance();
+        }
         // The library opens off this thread so the window paints first, after the wipe of decrypted
         // copies a session that did not close cleanly left behind, as in App.xaml.cs.
         if (demo) Shell.DemoMode.BeginSeed();
@@ -46,7 +61,17 @@ public partial class App : Application
             foreach (string folder in new[] { OutputFiles.DefaultFolder, VideoSettings.DefaultFolder })
                 try { Directory.CreateDirectory(folder); }
                 catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-        ((IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!).MainWindow = new Shell.MainWindow();
+        StartControllers(demo);
+        // Started for a capture or with --tray: stay out of sight. Otherwise, or asked to open a
+        // picture, show the editor.
+        string? command = CommandArgument(Args), open = OpenArgument(Args);
+        if (open != null) OpenImage(open);
+        if (demo || open != null || command == null && !Args.Contains("--tray"))
+        {
+            ShowEditor();
+            life.MainWindow = EditorWindow;
+        }
+        if (command != null) Avalonia.Threading.Dispatcher.UIThread.Post(() => RunRemoteCommand(command), Avalonia.Threading.DispatcherPriority.Background);
         base.OnFrameworkInitializationCompleted();
     }
 }

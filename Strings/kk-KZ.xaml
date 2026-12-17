@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Суретті ашу</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Суретті сақтау</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows-тың кез келген жерінде {0} басыңыз немесе аймақты қазір түсіріңіз. Түсірілімдер бірден алмасу буферіне түседі.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Жұмыс үстелінің кез келген жерінде {0} басыңыз немесе аймақты қазір түсіріңіз. Түсірілімдер бірден алмасу буферіне түседі.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland жұмыс үстелін түсіру үшін оның скриншот порталы керек. xdg-desktop-portal мен жұмыс үстеліңіздің порталын орнатыңыз, мысалы xdg-desktop-portal-gnome, -kde немесе -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Әзірге түсірілім жоқ</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Нақты өлшем (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Барлық мониторларды түсіру</sys:String>

@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">باز کردن تصویر</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">ذخیره تصویر</sys:String>
     <sys:String x:Key="Str_Empty_Hint">{0} را در هر جای Windows فشار دهید یا همین حالا از یک ناحیه عکس‌برداری کنید. عکس‌ها مستقیم به کلیپ‌بورد می‌روند.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">{0} را در هر جای میزکار فشار دهید یا همین حالا از یک ناحیه عکس‌برداری کنید. عکس‌ها مستقیم به کلیپ‌بورد می‌روند.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">عکس‌برداری از میزکار Wayland به درگاه عکس صفحه آن نیاز دارد. xdg-desktop-portal و درگاه میزکار خود، مانند xdg-desktop-portal-gnome یا -kde یا -wlr را نصب کنید.</sys:String>
     <sys:String x:Key="Str_Empty_Title">هنوز عکسی گرفته نشده</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">اندازه واقعی (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">عکس‌برداری از همه نمایشگرها</sys:String>

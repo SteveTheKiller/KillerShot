@@ -209,6 +209,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Kép megnyitása</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Kép mentése</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Nyomja le a(z) {0} billentyűt bárhol a Windowsban, vagy rögzítsen most egy területet. A képek egyenesen a vágólapra kerülnek.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Nyomja le a(z) {0} billentyűt bárhol az asztalon, vagy rögzítsen most egy területet. A képek egyenesen a vágólapra kerülnek.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">A Wayland asztal rögzítéséhez annak képernyőkép-portálja kell. Telepítse az xdg-desktop-portal csomagot és az asztala portálját, például az xdg-desktop-portal-gnome, -kde vagy -wlr csomagot.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Még nincs rögzítés</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Tényleges méret (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Az összes monitor rögzítése</sys:String>

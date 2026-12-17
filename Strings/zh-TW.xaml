@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">開啟影像</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">儲存影像</sys:String>
     <sys:String x:Key="Str_Empty_Hint">在 Windows 任何地方按 {0}，或現在擷取一個區域。擷取的畫面會直接進入剪貼簿。</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">在桌面任何地方按 {0}，或現在擷取一個區域。擷取的畫面會直接進入剪貼簿。</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">擷取 Wayland 桌面需要它的螢幕擷取入口。請安裝 xdg-desktop-portal 以及適合你桌面的入口，例如 xdg-desktop-portal-gnome、-kde 或 -wlr。</sys:String>
     <sys:String x:Key="Str_Empty_Title">尚無擷取</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">實際大小 (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">擷取所有螢幕</sys:String>

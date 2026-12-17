@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">פתיחת תמונה</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">שמירת תמונה</sys:String>
     <sys:String x:Key="Str_Empty_Hint">הקישו {0} בכל מקום ב-Windows, או צלמו אזור עכשיו. הצילומים עוברים ישר ללוח.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">הקישו {0} בכל מקום בשולחן העבודה, או צלמו אזור עכשיו. הצילומים עוברים ישר ללוח.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">צילום שולחן עבודה של Wayland דורש את פורטל צילומי המסך שלו. התקינו את xdg-desktop-portal ואת הפורטל של שולחן העבודה שלכם, כמו xdg-desktop-portal-gnome, -kde או -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">עדיין אין צילום</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">גודל אמיתי (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">צילום כל המסכים</sys:String>

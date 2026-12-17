@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">Ouvrir une image</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">Enregistrer l'image</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Appuyez sur {0} n'importe où dans Windows, ou capturez une zone maintenant. Les captures vont directement dans le presse-papiers.</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">Appuyez sur {0} n'importe où sur le bureau, ou capturez une zone maintenant. Les captures vont directement dans le presse-papiers.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">La capture d'un bureau Wayland passe par son portail de captures d'écran. Installez xdg-desktop-portal et le portail de votre bureau, comme xdg-desktop-portal-gnome, -kde ou -wlr.</sys:String>
     <sys:String x:Key="Str_Empty_Title">Aucune capture pour l'instant</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">Taille réelle (100 %)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">Capturer tous les écrans</sys:String>

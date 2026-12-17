@@ -210,6 +210,8 @@
     <sys:String x:Key="Str_Dlg_OpenTitle">画像を開く</sys:String>
     <sys:String x:Key="Str_Dlg_SaveTitle">画像を保存</sys:String>
     <sys:String x:Key="Str_Empty_Hint">Windows のどこでも {0} を押すか、今すぐ範囲をキャプチャしてください。キャプチャはそのままクリップボードに入ります。</sys:String>
+    <sys:String x:Key="Str_Empty_HintLinux">デスクトップのどこでも {0} を押すか、今すぐ範囲をキャプチャしてください。キャプチャはそのままクリップボードに入ります。</sys:String>
+    <sys:String x:Key="Str_Cap_PortalMissing">Wayland のデスクトップをキャプチャするには、そのスクリーンショット ポータルが必要です。xdg-desktop-portal と、お使いのデスクトップ用のポータル (xdg-desktop-portal-gnome、-kde、-wlr など) をインストールしてください。</sys:String>
     <sys:String x:Key="Str_Empty_Title">まだキャプチャがありません</sys:String>
     <sys:String x:Key="Str_KS_ActualSize">実際のサイズ (100%)</sys:String>
     <sys:String x:Key="Str_KS_CaptureAll">すべてのモニターをキャプチャ</sys:String>
