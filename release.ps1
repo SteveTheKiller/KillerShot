@@ -155,7 +155,7 @@ function Update-LandingFacts {
         (& $sumRow $ExePath 'Windows 10/11 x64'),
         (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer')
     ) + @(foreach ($p in $LinuxPaths) {
-        $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE x64' } else { 'Any Linux x64' }
+        $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE Leap 16, Tumbleweed x64' } else { 'Any Linux x64' }
         & $sumRow $p $label
     }) + @(
         (& $sumRow $SourceZipPath 'Source code')
