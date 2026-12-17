@@ -19,6 +19,7 @@
 
 ### Added
 - The Scenes page (F10) puts your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, drag and resize anything in it, give it a border in your color, drop pictures in as a layer or a new scene, and switch scenes with Ctrl+Alt+1 to 9 and a fade, slide or cut. Record scene (Ctrl+R) saves it all as an MP4, scene changes included. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot.
+- KillerShot runs on Linux, under Wayland and X11, with the library, the editor, region, window and screen captures, scrolling capture, MP4 and GIF recording, and Scenes. Print Screen and the other capture keys work directly under X11 and through the desktop's own shortcuts under Wayland, and the scene's camera appears in video calls through v4l2loopback. It installs from a .deb on Ubuntu 22.04, Debian 12 and later.
 
 ## [1.3.1] - 2026-12-10
 
