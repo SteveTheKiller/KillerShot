@@ -137,6 +137,7 @@ function Update-LandingFacts {
         [Parameter(Mandatory)][string]$ExePath,
         [Parameter(Mandatory)][string]$StoreExePath,
         [Parameter(Mandatory)][string]$SourceZipPath,
+        [string[]]$LinuxPaths = @(),
         [switch]$CheckOnly,
         [string]$SiteDir = ''
     )
@@ -152,7 +153,11 @@ function Update-LandingFacts {
     }
     $sumRows = @(
         (& $sumRow $ExePath 'Windows 10/11 x64'),
-        (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer'),
+        (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer')
+    ) + @(foreach ($p in $LinuxPaths) {
+        $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE x64' } else { 'Any Linux x64' }
+        & $sumRow $p $label
+    }) + @(
         (& $sumRow $SourceZipPath 'Source code')
     ) -join "`n"
     $changed = New-Object System.Collections.Generic.List[string]
@@ -384,8 +389,17 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "git archive failed." }
 } finally { Pop-Location }
 
+# --- 10b. Linux packages ---
+# Built and checked in WSL from the release commit. The names carry no version, so download links never go stale.
+Write-Host "`n==> Building the Linux packages..." -ForegroundColor Cyan
+& (Join-Path $PSScriptRoot 'build\package-linux.ps1') -Version $Version -OutputDir $releaseDir
+$deb = Join-Path $releaseDir 'KillerShot-linux-amd64.deb'
+$rpm = Join-Path $releaseDir 'KillerShot-linux-x86_64.rpm'
+$tgz = Join-Path $releaseDir 'KillerShot-linux-x86_64.tar.gz'
+foreach ($f in $deb, $rpm, $tgz) { if (-not (Test-Path -LiteralPath $f)) { throw "Linux package not produced: $f" } }
+
 # --- 11. SHA256SUMS.txt ---
-$assets = @($exe, $storeExe, $licenseOut) + $thirdPartyLicenses + @($srcZip)
+$assets = @($exe, $storeExe, $deb, $rpm, $tgz, $licenseOut) + $thirdPartyLicenses + @($srcZip)
 $sumsPath = Join-Path $releaseDir "SHA256SUMS.txt"
 # The standard "hash  name" form, so sha256sum -c can check a download.
 $lines = foreach ($a in $assets) { "$((Get-FileHash -LiteralPath $a -Algorithm SHA256).Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($a))" }
@@ -416,7 +430,7 @@ if ($DryRun) {
     # The landing facts are written only on a real release, after the GitHub release exists. A dry
     # run checks that every one of them can still be found, so changed markup turns up here.
     Write-Host "`n==> Checking the landing page release facts..." -ForegroundColor Cyan
-    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -CheckOnly
+    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz) -CheckOnly
     Write-Host "`n==> DryRun: stopping before tag and release. Notes: $notesFile" -ForegroundColor Yellow
     exit 0
 }
@@ -433,6 +447,16 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
     gh release view $Tag --json url --jq '.url'
 
+    # The shared Killer Tools package repository. The release is already public, so a failure here
+    # is reported with the retry command instead of stopping the Store step.
+    Write-Host "`n==> Publishing the Linux packages to packages.killertools.net..." -ForegroundColor Cyan
+    $packageRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Publish-Release.ps1'
+    try { & $packageRepo -Repo KillerShot -Tag $Tag -Deb $deb -Rpm $rpm }
+    catch {
+        Write-Host "WARNING: packages.killertools.net was not updated: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "Retry only this step with: & '$packageRepo' -Repo KillerShot -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -ForegroundColor Yellow
+    }
+
     Write-Host "`n==> Submitting $Tag to Microsoft Store..." -ForegroundColor Cyan
     try { & $storeScript @storeArgs }
     catch {
@@ -443,7 +467,7 @@ try {
     # After the release exists, so the site never announces a version whose download is not up
     # yet. Only shot-landing changes; it is committed and pushed on its own.
     Write-Host "`n==> Updating the landing page release facts..." -ForegroundColor Cyan
-    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip
+    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz)
     if ($pages.Count) {
         $siteCommitFiles = @($pages | ForEach-Object { Join-Path (Join-Path $PSScriptRoot 'shot-landing') $_ })
         git add -- @siteCommitFiles
