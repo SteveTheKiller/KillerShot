@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">На камере</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Камера включается</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Камера включена, 1080p, 30 кадров/с</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Нужен модуль ядра v4l2loopback. Установите v4l2loopback-dkms из своего дистрибутива и запустите камеру снова.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Для запуска нужен ваш пароль, а окно ввода пароля было закрыто.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Камера не включилась.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Камера KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom и другие приложения могут показывать вашу сцену как веб-камеру с именем KillerShot. Чтобы добавить её, один раз потребуется разрешение администратора.</sys:String>

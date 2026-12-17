@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">روی دوربین</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">دوربین در حال روشن شدن است</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">دوربین روشن است، 1080p با 30 فریم در ثانیه</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">به ماژول هسته v4l2loopback نیاز دارد. v4l2loopback-dkms را از توزیع خود نصب کنید و دوباره دوربین را روشن کنید.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">روشن کردن آن به گذرواژه شما نیاز دارد و پنجره گذرواژه بسته شد.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">دوربین روشن نشد.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">دوربین KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams، Zoom و برنامه‌های دیگر می‌توانند صحنه شما را به‌صورت وب‌کمی به نام KillerShot نشان دهند. افزودن آن یک بار به اجازه مدیر نیاز دارد.</sys:String>

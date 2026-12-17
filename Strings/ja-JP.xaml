@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">カメラに表示中</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">カメラを開始しています</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">カメラ オン、1080p、30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">カーネルモジュール v4l2loopback が必要です。ディストリビューションから v4l2loopback-dkms をインストールし、もう一度カメラを開始してください。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">開始にはパスワードが必要ですが、パスワードの入力画面が閉じられました。</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">カメラを開始できませんでした。</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot カメラ</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams や Zoom などのアプリで、シーンを KillerShot という名前の Web カメラとして表示できます。追加するには、一度だけ管理者の許可が必要です。</sys:String>

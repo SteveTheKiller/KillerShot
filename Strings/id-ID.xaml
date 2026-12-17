@@ -861,6 +861,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Di kamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Menyalakan kamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Kamera menyala, 1080p pada 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Kamera ini butuh modul kernel v4l2loopback. Pasang v4l2loopback-dkms dari distribusi Anda, lalu nyalakan kamera lagi.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Untuk menyalakannya perlu kata sandi Anda, dan jendela kata sandi ditutup.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Kamera tidak menyala.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom, dan aplikasi lain dapat menampilkan adegan Anda sebagai webcam bernama KillerShot. Menambahkannya memerlukan izin administrator satu kali.</sys:String>

@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Na kameře</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Kamera se zapíná</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Kamera zapnuta, 1080p, 30 snímků/s</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Potřebuje modul jádra v4l2loopback. Nainstalujte v4l2loopback-dkms ze své distribuce a spusťte kameru znovu.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Spuštění vyžaduje vaše heslo a okno pro zadání hesla bylo zavřeno.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Kamera se nezapnula.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom a další aplikace mohou zobrazit vaši scénu jako webkameru s názvem KillerShot. Přidání vyžaduje jednou oprávnění správce.</sys:String>

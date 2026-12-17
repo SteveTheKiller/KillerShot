@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">کیمرے پر</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">کیمرہ شروع ہو رہا ہے</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">کیمرہ چل رہا ہے، 1080p، 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">اسے v4l2loopback کرنل ماڈیول چاہیے۔ اپنی ڈسٹری بیوشن سے v4l2loopback-dkms انسٹال کریں اور کیمرا دوبارہ شروع کریں۔</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">اسے شروع کرنے کے لیے آپ کا پاس ورڈ چاہیے، اور پاس ورڈ والی ونڈو بند کر دی گئی۔</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">کیمرہ شروع نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot کیمرہ</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams، Zoom اور دوسری ایپس آپ کا منظر KillerShot نامی ویب کیم کے طور پر دکھا سکتی ہیں۔ اسے شامل کرنے کے لیے ایک بار ایڈمنسٹریٹر کی اجازت درکار ہے۔</sys:String>

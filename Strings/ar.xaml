@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">على الكاميرا</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">جارٍ تشغيل الكاميرا</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">الكاميرا تعمل، 1080p بمعدل 30 إطارًا في الثانية</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">تحتاج إلى وحدة النواة v4l2loopback. ثبّت v4l2loopback-dkms من توزيعتك ثم شغّل الكاميرا مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">تشغيلها يتطلب كلمة المرور، وقد أُغلقت نافذة كلمة المرور.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">لم تعمل الكاميرا.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">كاميرا KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">يمكن لـ Teams وZoom وتطبيقات أخرى عرض مشهدك ككاميرا ويب باسم KillerShot. تتطلب إضافتها إذن المسؤول مرة واحدة.</sys:String>

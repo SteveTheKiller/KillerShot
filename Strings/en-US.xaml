@@ -861,6 +861,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">On camera</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Starting the camera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Camera on, 1080p at 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">It needs the v4l2loopback kernel module. Install v4l2loopback-dkms from your distribution and start the camera again.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Starting it needs your password, and the password prompt was closed.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">The camera didn't start.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot camera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom and other apps can show your scene as a webcam called KillerShot. Adding it needs administrator permission once.</sys:String>

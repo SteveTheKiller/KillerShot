@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Trên camera</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Đang bật camera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Camera đang bật, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Cần mô-đun nhân v4l2loopback. Hãy cài v4l2loopback-dkms từ bản phân phối của bạn rồi bật lại camera.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Để bật cần mật khẩu của bạn, và cửa sổ nhập mật khẩu đã bị đóng.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Camera không bật được.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Camera KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom và các ứng dụng khác có thể hiển thị cảnh của bạn như một webcam tên là KillerShot. Việc thêm camera cần quyền quản trị một lần.</sys:String>

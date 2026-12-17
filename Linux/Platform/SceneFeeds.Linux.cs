@@ -4,17 +4,45 @@ using KillerShot.Native;
 
 namespace KillerShot.Scenes;
 
-// Linux stand-ins for the live screen and window feeds. The capture slice gives them their
-// pictures (X11 directly, Wayland through a ScreenCast portal session); until then a scene shows
-// the source as unavailable.
-
-internal sealed class ScreenFeed : SceneFeed
+/// <summary>
+/// A whole monitor or a fixed part of the desktop, live, mouse pointer included. X11 reads the
+/// screen directly; Wayland reads the ScreenCast portal's stream, the one recordings use, so the
+/// desktop asks once which screen to share and remembers the answer.
+/// </summary>
+/// <param name="find">Where it is now, or null while it is not on any monitor.</param>
+internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
 {
-    internal static ScreenFeed Monitor(string target) => new();
-    internal static ScreenFeed Region(string target) => new();
+    // Thirty pictures a second, the camera's own rate. A grab of a big X screen is not free.
+    private const int LeastBetween = 33;
 
-    /// <summary>The target of a monitor. Empty is the main one; the capture slice names the others by their outputs.</summary>
-    internal static string NameOf(MonitorBounds monitor) => "";
+    private ScreenGrabber? _grabber;
+    private Win32.RECT _place;
+    private long _placeChecked, _published, _ownChecked;
+    private bool _held;
+    private SceneArea[] _own = [];
+
+    /// <summary>The target of a monitor: its RandR name on X11, such as HDMI-1. Empty is the main one.</summary>
+    internal static ScreenFeed Monitor(string target) => Find(() =>
+    {
+        var monitors = FrozenDesktop.EnumerateMonitors();
+        // Wayland has no main monitor, so there the first one stands in for it.
+        if (target.Length == 0) return (monitors.FirstOrDefault(m => m.Primary) ?? monitors.FirstOrDefault())?.Bounds;
+        return monitors.FirstOrDefault(m => NameOf(m) == target)?.Bounds;
+    });
+
+    internal static ScreenFeed Region(string target) => Find(() =>
+        ParseRegion(target) is { } rect && FrozenDesktop.EnumerateMonitors().Any(m => !Win32.RECT.Intersect(m.Bounds, rect).IsEmpty) ? rect : null);
+
+    /// <summary>Wayland's monitors come from Avalonia, which answers only on the interface thread, so
+    /// there the place is looked up now and kept. X11 asks the server again whenever it checks.</summary>
+    private static ScreenFeed Find(Func<Win32.RECT?> find)
+    {
+        if (!DesktopSession.IsWayland) return new(find);
+        var place = find();
+        return new(() => place);
+    }
+
+    internal static string NameOf(MonitorBounds monitor) => DesktopSession.IsWayland ? "" : X11.MonitorName(monitor.Handle);
 
     internal static string RegionTarget(Win32.RECT rect) =>
         string.Create(CultureInfo.InvariantCulture, $"{rect.Left},{rect.Top},{rect.Width},{rect.Height}");
@@ -29,21 +57,132 @@ internal sealed class ScreenFeed : SceneFeed
         return n[2] > 0 && n[3] > 0 ? new Win32.RECT(n[0], n[1], n[0] + n[2], n[1] + n[3]) : null;
     }
 
-    protected override void Open() => throw new SceneFeedException(FeedProblem.Other);
-    protected override bool Read() => false;
-    protected override void Close() { }
+    protected override void Open()
+    {
+        _place = find() ?? throw new SceneFeedException(FeedProblem.Missing);
+        _grabber = new ScreenGrabber(_place, includeCursor: true);
+        _placeChecked = Environment.TickCount64;
+    }
+
+    protected override bool Read()
+    {
+        long now = Environment.TickCount64;
+        // A monitor that is unplugged or moved just goes quiet, so its place is looked up now and then.
+        if (now - _placeChecked > 1000)
+        {
+            _placeChecked = now;
+            if (find() is not { } place) throw new SceneFeedException(FeedProblem.Missing);
+            if (!place.Equals(_place)) throw new SceneFeedException(FeedProblem.Other);
+        }
+        if (now - _published < LeastBetween) return false;
+
+        var frame = Begin(_grabber!.Width, _grabber.Height);
+        if (_grabber.Grab(frame.Pixels)) FeedPixels.MakeOpaque(frame.Pixels);
+        else if (!_held) return false;
+        _published = now;
+        // One that was held back is still in the frame, so it goes out when its turn comes.
+        _held = !Publish(OwnWindows(now));
+        return !_held;
+    }
+
+    /// <summary>Where KillerShot's windows are in the picture, menus and dialogs included. Wayland
+    /// tells a program nothing about where its windows are, so there a scene of its own screen
+    /// simply updates as often as it changes.</summary>
+    private SceneArea[] OwnWindows(long now)
+    {
+        if (DesktopSession.IsWayland || now - _ownChecked < 250) return _own;
+        _ownChecked = now;
+        var list = new List<SceneArea>();
+        try
+        {
+            foreach (var w in X11.TopWindows())
+                if (w.ProcessId == (uint)Environment.ProcessId && !Win32.RECT.Intersect(w.Bounds, _place).IsEmpty)
+                    list.Add(new(w.Bounds.Left - _place.Left, w.Bounds.Top - _place.Top, w.Bounds.Right - _place.Left, w.Bounds.Bottom - _place.Top));
+        }
+        catch (InvalidOperationException) { }
+        return _own = [.. list];
+    }
+
+    protected override void Close()
+    {
+        _held = false;
+        _grabber?.Dispose();
+        _grabber = null;
+    }
 }
 
+/// <summary>
+/// One window, live, followed as it moves and resizes. X11 keeps no picture of a covered window
+/// without a compositor, so this is the window's place cut from the live screen, the same honest
+/// source window capture uses on Linux: whatever covers it shows. Wayland lists no other program's
+/// windows, so there are none to pick there.
+/// </summary>
 internal sealed class WindowFeed(string target) : SceneFeed
 {
-    internal static IReadOnlyList<WindowTarget> OpenWindows() => [];
+    private const int LeastBetween = 33;
+
+    private IntPtr _window;
+    private Win32.RECT _place;
+    private long _placeChecked, _published;
+
+    internal static IReadOnlyList<WindowTarget> OpenWindows()
+    {
+        if (DesktopSession.IsWayland) return [];
+        var list = new List<WindowTarget>();
+        try
+        {
+            foreach (var w in X11.TopWindows())
+                if (!w.Popup && WindowCapture.CapturableRoot(w.Handle) == w.Handle && Describe(w.Handle, w.ProcessId) is { } found && found.Title.Length > 0)
+                    list.Add(found);
+        }
+        catch (InvalidOperationException) { }
+        return list;
+    }
+
+    private static WindowTarget? Describe(IntPtr window, uint process)
+    {
+        if (process == 0) return null;
+        string name;
+        try { name = File.ReadAllText($"/proc/{process}/comm").Trim(); }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
+        return new(name, X11.ClassName(window), X11.Title(window), (long)window, (int)process);
+    }
 
     protected override void Open()
     {
-        _ = target;
-        throw new SceneFeedException(FeedProblem.Other);
+        if (DesktopSession.IsWayland || WindowTarget.Parse(target) is not { } wanted) throw new SceneFeedException(FeedProblem.Other);
+        _window = wanted.Find(OpenWindows().ToList()) is { } found ? (IntPtr)found.Handle : throw new SceneFeedException(FeedProblem.Missing);
+        _place = Place() ?? throw new SceneFeedException(FeedProblem.Missing);
+        _placeChecked = Environment.TickCount64;
     }
 
-    protected override bool Read() => false;
-    protected override void Close() { }
+    /// <summary>The window's frame, kept to the screen: X refuses a grab that reaches past its edge.</summary>
+    private Win32.RECT? Place()
+    {
+        if (X11.FrameOf(_window) is not { } frame) return null;
+        var screen = X11.Monitors().Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
+        var inside = Win32.RECT.Intersect(frame, screen);
+        return inside.IsEmpty ? null : inside;
+    }
+
+    protected override bool Read()
+    {
+        long now = Environment.TickCount64;
+        if (now - _placeChecked > 500)
+        {
+            _placeChecked = now;
+            // A closed or minimized window is no longer on the screen, and the scene says so.
+            _place = Place() ?? throw new SceneFeedException(FeedProblem.Missing);
+        }
+        if (now - _published < LeastBetween) return false;
+        _published = now;
+        var frame = Begin(_place.Width, _place.Height);
+        if (!X11.GrabInto(_place, includeCursor: false, frame.Pixels)) return false;
+        FeedPixels.MakeOpaque(frame.Pixels);
+        Publish();
+        return true;
+    }
+
+    protected override void Close() => _window = IntPtr.Zero;
 }

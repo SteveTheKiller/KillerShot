@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">正在输出</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">正在开启摄像头</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">摄像头已开启，1080p，30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">需要 v4l2loopback 内核模块。请从发行版安装 v4l2loopback-dkms，然后再次启动摄像头。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">启动需要你的密码，但密码窗口已关闭。</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">摄像头未能开启。</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot 摄像头</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams、Zoom 和其他应用可以将您的场景显示为名为 KillerShot 的摄像头。添加时需要一次管理员权限。</sys:String>

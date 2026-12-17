@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">In onda</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Avvio della videocamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Videocamera attiva, 1080p a 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Serve il modulo del kernel v4l2loopback. Installa v4l2loopback-dkms dalla tua distribuzione e avvia di nuovo la fotocamera.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Per avviarla serve la tua password, e la finestra della password è stata chiusa.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">La videocamera non si è avviata.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Videocamera KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom e altre app possono mostrare la scena come una webcam chiamata KillerShot. Per aggiungerla serve una sola volta l'autorizzazione di amministratore.</sys:String>

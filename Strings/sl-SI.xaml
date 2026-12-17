@@ -851,6 +851,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Na kameri</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Vklapljanje kamere</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Kamera je vklopljena, 1080p, 30 sličic/s</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Potrebuje modul jedra v4l2loopback. Namestite v4l2loopback-dkms iz svoje distribucije in znova zaženite kamero.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Za zagon je potrebno vaše geslo, okno za geslo pa je bilo zaprto.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Kamera se ni vklopila.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Kamera KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom in druge aplikacije lahko prikažejo prizor kot spletno kamero z imenom KillerShot. Za dodajanje je enkrat potrebno skrbniško dovoljenje.</sys:String>

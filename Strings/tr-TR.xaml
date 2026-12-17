@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Kamerada</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Kamera başlatılıyor</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Kamera açık, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">v4l2loopback çekirdek modülü gerekiyor. Dağıtımınızdan v4l2loopback-dkms paketini kurun ve kamerayı yeniden başlatın.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Başlatmak için parolanız gerekiyor ve parola penceresi kapatıldı.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Kamera başlamadı.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot kamerası</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ve diğer uygulamalar sahnenizi KillerShot adlı bir web kamerası olarak gösterebilir. Eklemek için bir kez yönetici izni gerekir.</sys:String>

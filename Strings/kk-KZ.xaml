@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Камерада</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Камера қосылуда</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Камера қосулы, 1080p, 30 кадр/с</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Оған v4l2loopback ядро модулі керек. Дистрибутивіңізден v4l2loopback-dkms орнатып, камераны қайта қосыңыз.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Қосу үшін құпиясөзіңіз керек, ал құпиясөз терезесі жабылды.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Камера қосылмады.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot камерасы</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom және басқа қолданбалар көріністі KillerShot атты веб-камера ретінде көрсете алады. Оны қосу үшін бір рет әкімші рұқсаты қажет.</sys:String>

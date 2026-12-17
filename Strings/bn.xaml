@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">ক্যামেরায়</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">ক্যামেরা চালু হচ্ছে</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">ক্যামেরা চালু, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">এর জন্য v4l2loopback কার্নেল মডিউল দরকার। আপনার ডিস্ট্রিবিউশন থেকে v4l2loopback-dkms ইনস্টল করে আবার ক্যামেরা চালু করুন।</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">চালু করতে আপনার পাসওয়ার্ড লাগে, কিন্তু পাসওয়ার্ডের উইন্ডো বন্ধ করা হয়েছে।</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">ক্যামেরা চালু হয়নি।</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot ক্যামেরা</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ও অন্যান্য অ্যাপ আপনার দৃশ্যকে KillerShot নামের একটি ওয়েবক্যাম হিসেবে দেখাতে পারে। এটি যোগ করতে একবার অ্যাডমিনিস্ট্রেটরের অনুমতি লাগে।</sys:String>

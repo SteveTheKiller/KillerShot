@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">На камері</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Камера вмикається</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Камеру ввімкнено, 1080p, 30 кадрів/с</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Потрібен модуль ядра v4l2loopback. Установіть v4l2loopback-dkms зі свого дистрибутива й запустіть камеру знову.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Для запуску потрібен ваш пароль, а вікно введення пароля закрили.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Камера не ввімкнулася.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">Камера KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom та інші програми можуть показувати вашу сцену як веб-камеру з назвою KillerShot. Щоб додати її, один раз потрібен дозвіл адміністратора.</sys:String>

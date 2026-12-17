@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">במצלמה</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">המצלמה מופעלת</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">המצלמה פועלת, 1080p ב-30 פריימים לשנייה</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">היא צריכה את מודול הליבה v4l2loopback. יש להתקין את v4l2loopback-dkms מההפצה ולהפעיל את המצלמה שוב.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">ההפעלה דורשת את הסיסמה שלך, וחלון הסיסמה נסגר.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">המצלמה לא הופעלה.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">מצלמת KillerShot</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom ותוכנות אחרות יכולות להציג את הסצנה כמצלמת רשת בשם KillerShot. כדי להוסיף אותה נדרשת הרשאת מנהל מערכת פעם אחת.</sys:String>

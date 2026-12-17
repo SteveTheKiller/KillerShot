@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">Kamerán</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">A kamera indul</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">A kamera működik, 1080p, 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Szüksége van a v4l2loopback kernelmodulra. Telepítse a v4l2loopback-dkms csomagot a disztribúciójából, majd indítsa újra a kamerát.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Az indításhoz meg kell adnia a jelszavát, de a jelszókérő ablakot bezárták.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">A kamera nem indult el.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot-kamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">A Teams, a Zoom és más alkalmazások a jelenetet KillerShot nevű webkameraként jeleníthetik meg. A hozzáadásához egyszer rendszergazdai engedély szükséges.</sys:String>

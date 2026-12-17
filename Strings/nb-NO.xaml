@@ -858,6 +858,8 @@
     <sys:String x:Key="Str_Scene_OnCamera">På kamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraStarting">Starter kameraet</sys:String>
     <sys:String x:Key="Str_Scene_CameraOn">Kamera på, 1080p med 30 fps</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsLoopback">Det trengs kjernemodulen v4l2loopback. Installer v4l2loopback-dkms fra distribusjonen din og start kameraet igjen.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraDeclined">Å starte det krever passordet ditt, og passordvinduet ble lukket.</sys:String>
     <sys:String x:Key="Str_Scene_CameraFailed">Kameraet startet ikke.</sys:String>
     <sys:String x:Key="Str_Scene_CameraName">KillerShot-kamera</sys:String>
     <sys:String x:Key="Str_Scene_CameraOffer">Teams, Zoom og andre apper kan vise scenen som et webkamera med navnet KillerShot. Du trenger administratortillatelse én gang for å legge det til.</sys:String>

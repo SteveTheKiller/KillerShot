@@ -42,6 +42,7 @@ internal static unsafe class X11
     [DllImport(Lib)] private static extern IntPtr XSetErrorHandler(IntPtr handler);
     [DllImport(Randr)] private static extern IntPtr XRRGetMonitors(IntPtr d, nuint w, int active, out int count);
     [DllImport(Randr)] private static extern void XRRFreeMonitors(IntPtr monitors);
+    [DllImport(Lib)] private static extern IntPtr XGetAtomName(IntPtr d, nuint atom);
     [DllImport(Fixes)] private static extern IntPtr XFixesGetCursorImage(IntPtr d);
 
     [StructLayout(LayoutKind.Sequential)]
@@ -246,6 +247,44 @@ internal static unsafe class X11
             list.Add(new MonitorBounds((IntPtr)1, new Win32.RECT(0, 0, root.Width, root.Height), true));
         if (list.Count > 0 && !list.Any(m => m.Primary)) list[0] = list[0] with { Primary = true };
         return list;
+    }
+
+    /// <summary>The RandR name of a monitor from <see cref="Monitors"/>, such as HDMI-1, which stays the
+    /// same when others are plugged in or out. Empty when the server has none.</summary>
+    public static string MonitorName(IntPtr handle)
+    {
+        try
+        {
+            using var c = new Connection();
+            IntPtr monitors = XRRGetMonitors(c.Display, c.Root, 1, out int count);
+            if (monitors == IntPtr.Zero) return "";
+            try
+            {
+                int i = (int)handle - 1;
+                if (i < 0 || i >= count) return "";
+                nuint atom = *(nuint*)((byte*)monitors + i * 56);
+                IntPtr name = atom == 0 ? IntPtr.Zero : XGetAtomName(c.Display, atom);
+                if (name == IntPtr.Zero) return "";
+                try { return Marshal.PtrToStringUTF8(name) ?? ""; }
+                finally { XFree(name); }
+            }
+            finally { XRRFreeMonitors(monitors); }
+        }
+        catch (DllNotFoundException) { return ""; }
+        catch (InvalidOperationException) { return ""; }
+    }
+
+    /// <summary>The program's class from WM_CLASS, such as firefox, or empty.</summary>
+    public static string ClassName(IntPtr window)
+    {
+        try
+        {
+            using var c = new Connection();
+            // WM_CLASS is the instance and the class, each ending in a zero byte.
+            string? both = Text(c.Display, (nuint)window, XInternAtom(c.Display, "WM_CLASS", 1));
+            return both?.Split('\0', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
+        }
+        catch (InvalidOperationException) { return ""; }
     }
 
     public static Win32.POINT? Pointer()
