@@ -238,7 +238,9 @@ internal static class SelfTestFilesTabs
                     Check(retro || activeFace.CornerRadius.TopLeft >= 8, $"{theme} active tab has 8px rounded corners");
                     Check(Math.Abs(first.View.ActualWidth - frame!.ActualWidth) < 1,
                         $"{theme} page reaches both pane edges");
-                    double inner = frame.ActualWidth - frame.BorderThickness.Left - frame.BorderThickness.Right;
+                    // A tabbed 98SE page holds its content in 2px of padding inside the raised edge (UpdateRetroPage).
+                    double inner = frame.ActualWidth - frame.BorderThickness.Left - frame.BorderThickness.Right
+                        - frame.Padding.Left - frame.Padding.Right;
                     Check(Math.Abs(top!.ActualWidth - inner) < 1, $"{theme} top menu band spans the full page width");
                     Check(bottom!.Visibility == Visibility.Collapsed, $"{theme} idle page has no bottom status strip");
                     var bitmap = new RenderTargetBitmap((int)workspace.ActualWidth, (int)workspace.ActualHeight, 96, 96, PixelFormats.Pbgra32);

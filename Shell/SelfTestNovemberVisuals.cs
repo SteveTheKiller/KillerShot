@@ -68,6 +68,10 @@ internal static class SelfTestNovemberVisuals
                             list.SelectedItem = picture;
                             list.ScrollIntoView(picture);
                             _ = picture.IconLarge;
+                            // The thumbnail decodes off the UI thread, so wait for its answer before sampling.
+                            var decode = System.Diagnostics.Stopwatch.StartNew();
+                            while (mode == "Icons" && !Services.ShellIcons.HasThumbnailEntry(picture.FullPath, 32) && decode.Elapsed < TimeSpan.FromSeconds(5))
+                                await Task.Delay(25);
                             await Task.Delay(200);
                             dialog.UpdateLayout();
                             var content = (FrameworkElement)dialog.Content;
@@ -80,7 +84,8 @@ internal static class SelfTestNovemberVisuals
                                 dialog.UpdateLayout();
                                 int absent = TargetPixels(Render(content));
                                 list.Visibility = Visibility.Visible;
-                                if (present < 100 || absent >= 20) throw new InvalidOperationException("Thumbnail presence/absence controls failed in " + theme + ": " + present + "/" + absent);
+                                if (present < 100 || absent >= 20) throw new InvalidOperationException("Thumbnail presence/absence controls failed in " + theme + ": " + present + "/" + absent
+                                    + ", decoded=" + (Services.ShellIcons.Thumbnail(picture.FullPath, 32) != null) + ", bound=" + (picture.IconLarge is BitmapSource { PixelWidth: var w } ? w : -1));
                                 report.Add(theme + " thumbnail target present=" + present + ", absent=" + absent + " PASS");
                             }
                             report.Add(theme + " " + mode + " rendered selected picture PASS");

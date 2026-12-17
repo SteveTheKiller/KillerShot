@@ -10,6 +10,7 @@
 - Under a Windows contrast theme, the delete button in a confirm dialog keeps the contrast theme's colors.
 - In the keyboard shortcuts, the Edit heading and the editing keys have their color again instead of black.
 - In 98SE, the album manager, App Settings, the toolbar dialog and the name and password prompts have a proper window frame, title and close button, and the list of albums is white.
+- The file dialog's icon view shows pictures as thumbnails again, instead of a plain picture icon for every image.
 
 ### Changed
 - The open library's name and its icon in the title bar are one outlined button that opens the album manager, which is now narrower.
