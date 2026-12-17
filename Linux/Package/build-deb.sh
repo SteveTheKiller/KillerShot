@@ -53,6 +53,7 @@ glibc=$(objdump -T "$app"/KillerShot "$app"/*.so | grep -oP 'GLIBC_\K[0-9.]+' | 
 # nothing in the files lists them. Recording and Scenes run gst-launch-1.0; the base and good plugins have the
 # converters, the MP4 muxer, the webcam and the virtual camera. PipeWire's plugin records under Wayland, the ugly
 # or bad plugins have an H.264 encoder, libav has the AAC encoder for sound, and v4l2loopback is the virtual camera.
+# Text recognition opens the distribution's libtesseract.so.5 and reads its language files, English at least.
 cat > "$root/DEBIAN/control" <<EOF
 Package: killershot
 Version: $version
@@ -63,7 +64,7 @@ Priority: optional
 Homepage: https://killershot.net
 Installed-Size: $(du -sk "$root/opt" "$root/usr" | awk '{ total += $1 } END { print total }')
 Depends: libc6 (>= $glibc), libgcc-s1, libstdc++6, ca-certificates, libfontconfig1, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libssl3t64 | libssl3, libx11-6, libice6, libsm6, libxcursor1, libxext6, libxfixes3, libxi6, libxrandr2, libxkbcommon0, libwayland-client0, libwayland-cursor0, gstreamer1.0-tools, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good
-Recommends: gstreamer1.0-pipewire, gstreamer1.0-plugins-ugly | gstreamer1.0-plugins-bad, gstreamer1.0-libav, xdg-desktop-portal, fonts-liberation, xdg-utils
+Recommends: gstreamer1.0-pipewire, gstreamer1.0-plugins-ugly | gstreamer1.0-plugins-bad, gstreamer1.0-libav, xdg-desktop-portal, libtesseract5, tesseract-ocr-eng, fonts-liberation, xdg-utils
 Suggests: v4l2loopback-dkms, v4l2loopback-utils
 Description: Screenshots, screen recording and an image editor
  KillerShot captures a region, a window or the whole screen, records the
