@@ -103,7 +103,8 @@ static class Program
         bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
         if (OperatingSystem.IsLinux())
             app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
-                ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true } : new WaylandPlatformOptions { ForceDrawnDecorations = true }).UseWayland()
+                // The app id names the menu entry, so the dock groups the window under KillerShot's icon.
+                ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId } : new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });
         app.StartWithClassicDesktopLifetime(args);
     }
