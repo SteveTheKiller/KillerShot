@@ -37,7 +37,8 @@ internal sealed class GlobalShortcutsPortal : IDisposable
             var portal = new GlobalShortcutsPortal(bus, session);
             // Watch for presses before binding, so the first one cannot be missed.
             portal._watch = await bus.AddMatchAsync(
-                new MatchRule { Type = MessageType.Signal, Path = Portal.Path, Interface = Interface, Member = "Activated" },
+                // Only the portal's own presses: without Sender any program on the session bus could fake one.
+                new MatchRule { Type = MessageType.Signal, Sender = Portal.Bus, Path = Portal.Path, Interface = Interface, Member = "Activated" },
                 static (m, _) => { var r = m.GetBodyReader(); return (r.ReadObjectPathAsString(), r.ReadString()); },
                 (Exception? lost, (string Session, string Id) press, object? _, object? _) =>
                 {
