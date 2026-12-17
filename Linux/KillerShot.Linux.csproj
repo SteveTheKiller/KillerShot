@@ -12,7 +12,7 @@
     <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <StripSymbols>true</StripSymbols>
-    <!-- The package's native build, from Linux/Package/build-deb.sh. -->
+    <!-- The package's native build, from Linux/Package/build-packages.sh. -->
     <PublishAot Condition="'$(KstNative)' == 'true'">true</PublishAot>
     <DefineConstants Condition="'$(KstNative)' == 'true'">$(DefineConstants);KSTNATIVE</DefineConstants>
   </PropertyGroup>

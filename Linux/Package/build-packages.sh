@@ -1,11 +1,14 @@
 #!/bin/bash
-# Build KillerShot natively and pack it as killershot_<version>_amd64.deb, which installs it in /opt/KillerShot.
-#   Linux/Package/build-deb.sh <output folder>
-# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils and python3. The package asks for the newest glibc
-# version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it at what Ubuntu 22.04
-# and Debian 12 have, and test-deb.sh refuses a package that needs more.
+# Build KillerShot natively and pack the same files three ways:
+#   killershot_<version>_amd64.deb      for Debian and Ubuntu, installs in /opt/KillerShot
+#   killershot-<version>-1.x86_64.rpm   for Fedora and openSUSE, installs in /opt/KillerShot
+#   killershot-<version>-linux-x86_64.tar.gz   a KillerShot folder that runs where it is unpacked
+#   Linux/Package/build-packages.sh <output folder>
+# Run it on 64-bit Linux with the .NET 10 SDK, clang, binutils, python3, dpkg-deb and rpmbuild. The packages ask
+# for the newest glibc version the app uses. Building on a newer system can raise that; Linux/OlderGlibc.c keeps it
+# at what Ubuntu 22.04 and Debian 12 have, and test-packages.sh refuses a package that needs more.
 # third_party/sqlcipher/libe_sqlcipher.so must be in place first: the encrypted library cannot open without it.
-# It runs no scripts on install or removal; dpkg's own triggers pick up the menu entry and icon.
+# Neither package runs scripts on install or removal; dpkg's and rpm's own triggers pick up the menu entry and icon.
 set -euo pipefail
 output=$(realpath -m "${1:?Give the folder for the package.}")
 source=$(realpath "$(dirname "$0")/../..")
@@ -81,3 +84,76 @@ package=killershot_${version}_amd64.deb
 dpkg-deb --root-owner-group -Zxz --build "$root" "$work/$package" > /dev/null
 cp --no-preserve=all "$work/$package" "$output/$package"
 echo "$output/$package"
+
+# The RPM carries the same files. Its libraries are named by soname, which Fedora and openSUSE both provide, and
+# rpmbuild adds the glibc and libstdc++ versions it reads from the files themselves. The GStreamer programs and
+# plugins have different package names on the two families, so those are written as either name.
+rpmtop=$work/rpm
+mkdir -p "$rpmtop/SPECS" "$rpmtop/RPMS"
+icu=$(for n in 78 77 76 75 74 73 72 71 70; do printf 'libicuuc.so.%s()(64bit) or ' "$n"; done)
+cat > "$rpmtop/SPECS/killershot.spec" <<EOF
+Name: killershot
+Version: $version
+Release: 1
+Summary: Screenshots, screen recording and an image editor
+License: GPL-3.0-only
+URL: https://killershot.net
+ExclusiveArch: x86_64
+AutoReqProv: yes
+%global __provides_exclude_from ^/opt/KillerShot/.*\$
+%global __requires_exclude ^lib(SkiaSharp|HarfBuzzSharp|e_sqlcipher)\\\\.so.*\$
+%global debug_package %{nil}
+%global __strip /bin/true
+%global __brp_strip /bin/true
+%global __os_install_post %{nil}
+Requires: ca-certificates
+Requires: (${icu% or })
+Requires: libssl.so.3()(64bit), libfontconfig.so.1()(64bit), libX11.so.6()(64bit), libICE.so.6()(64bit), libSM.so.6()(64bit)
+Requires: libXcursor.so.1()(64bit), libXext.so.6()(64bit), libXfixes.so.3()(64bit), libXi.so.6()(64bit), libXrandr.so.2()(64bit)
+Requires: libxkbcommon.so.0()(64bit), libwayland-client.so.0()(64bit), libwayland-cursor.so.0()(64bit)
+Requires: /usr/bin/gst-launch-1.0
+Requires: (gstreamer1-plugins-base or gstreamer-plugins-base)
+Requires: (gstreamer1-plugins-good or gstreamer-plugins-good)
+Recommends: (pipewire-gstreamer or gstreamer-plugins-pipewire)
+Recommends: (gstreamer1-plugins-ugly or gstreamer-plugins-ugly or gstreamer1-plugins-bad-free or gstreamer-plugins-bad)
+Recommends: (gstreamer1-libav or gstreamer-plugins-libav)
+Recommends: xdg-desktop-portal, (tesseract-libs or libtesseract5), (tesseract-langpack-eng or tesseract-ocr-traineddata-english)
+Recommends: liberation-fonts, xdg-utils
+Suggests: v4l2loopback, polkit
+
+%description
+KillerShot captures a region, a window or the whole screen, records the
+screen to MP4 or GIF, stitches scrolling captures and annotates pictures in
+its editor. Captures go in an encrypted library with collections and search.
+
+Scenes put screens, windows, webcams, pictures and text together, and the
+scene can be a virtual camera for video calls through v4l2loopback.
+
+%install
+cp -a "$root/opt" "$root/usr" %{buildroot}/
+
+%files
+%defattr(-,root,root,-)
+/opt/KillerShot
+/usr/bin/killershot
+/usr/share/applications/net.thekiller.KillerShot.desktop
+/usr/share/icons/hicolor/256x256/apps/killershot.png
+%doc /usr/share/doc/killershot
+EOF
+rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killershot.spec" > "$work/rpm.log" 2>&1 \
+    || { cat "$work/rpm.log" >&2; exit 1; }
+rpm=killershot-${version}-1.x86_64.rpm
+cp --no-preserve=all "$rpmtop/RPMS/x86_64/$rpm" "$output/$rpm"
+echo "$output/$rpm"
+
+# The tarball is one KillerShot folder: the app, its libraries, the menu entry, the icon and the notices.
+# It needs no installing; ./KillerShot starts it where it was unpacked.
+tree=$work/tar/KillerShot
+mkdir -p "$tree"
+cp -a "$app/." "$tree/"
+cp -a "$root/usr/share/applications/net.thekiller.KillerShot.desktop" "$root/usr/share/icons/hicolor/256x256/apps/killershot.png" "$tree/"
+cp -a "$doc" "$tree/doc"
+tarball=killershot-${version}-linux-x86_64.tar.gz
+tar --owner=0 --group=0 --numeric-owner --sort=name -C "$work/tar" -czf "$work/$tarball" KillerShot
+cp --no-preserve=all "$work/$tarball" "$output/$tarball"
+echo "$output/$tarball"
