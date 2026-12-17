@@ -44,12 +44,18 @@ namespace KillerShot.Services
         // system default face.
         internal static FontFamily KillerSansTitleStack { get; private set; } = TitleStack(UiLanguage);
 
-        private static FontFamily UiStack(string language) =>
-            new(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
-        private static FontFamily TitleStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.Title(language));
-        private static FontFamily HeadingStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.Heading(language));
+#if WINDOWS
+        private static Uri UiFontBase => new($"pack://application:,,,/{AssemblyName};component/");
+        private static Uri FontBase => new("pack://application:,,,/");
+#else
+        // Avalonia reads the app's fonts from avares: addresses; a pack: base leaves every stack on the
+        // default face, so the title's Killer Sans and the headings' Lacquer never loaded.
+        private static Uri UiFontBase => new($"avares://{AssemblyName}/");
+        private static Uri FontBase => UiFontBase;
+#endif
+        private static FontFamily UiStack(string language) => new(UiFontBase, UiFontStack.For(language));
+        private static FontFamily TitleStack(string language) => new(FontBase, UiFontStack.Title(language));
+        private static FontFamily HeadingStack(string language) => new(FontBase, UiFontStack.Heading(language));
 
         /// <summary>
         /// Builds the font stacks for an interface language and republishes the theme when they
