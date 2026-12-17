@@ -43,9 +43,16 @@ internal sealed class AudioCapture : IDisposable
         _clock = clock;
         _paused = paused;
         _output = output;
-        if (source is SoundSource.System or SoundSource.Both) _sources.Add(new WasapiSource(loopback: true));
-        if (source is SoundSource.Microphone or SoundSource.Both) _sources.Add(new WasapiSource(loopback: false));
+        if (source is SoundSource.System or SoundSource.Both) _sources.Add(Device(loopback: true));
+        if (source is SoundSource.Microphone or SoundSource.Both) _sources.Add(Device(loopback: false));
     }
+
+    /// <summary>The default playback device's sound (loopback) or the default microphone.</summary>
+#if WINDOWS
+    private static IAudioCaptureSource Device(bool loopback) => new WasapiSource(loopback);
+#else
+    private static IAudioCaptureSource Device(bool loopback) => new PulseSource(loopback);
+#endif
 
     internal AudioCapture(IEnumerable<IAudioCaptureSource> sources, Func<TimeSpan> clock,
         Func<bool> paused, Action<byte[], TimeSpan> output) : this(SoundSource.None, clock, paused, output)

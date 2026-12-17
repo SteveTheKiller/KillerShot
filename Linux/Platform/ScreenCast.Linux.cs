@@ -1,0 +1,273 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using KillerShot.Native;
+using KillerShot.Services;
+using Microsoft.Win32.SafeHandles;
+using Tmds.DBus.Protocol;
+
+namespace KillerShot.Capture;
+
+/// <summary>
+/// A recording's frames on Wayland, which lets no program read the screen itself. The ScreenCast portal
+/// (org.freedesktop.portal.ScreenCast) asks the person to share a screen, the first time only: its
+/// restore token is kept, so later recordings start without the dialog. The portal hands back a
+/// PipeWire stream, and GStreamer's pipewiresrc reads it in a child process that writes BGRA frames of
+/// the recorded rectangle to a pipe. A reader thread keeps the newest one, because the desktop only
+/// sends a frame when something on the screen changes; Grab copies it for each tick of the recording.
+/// </summary>
+internal sealed class ScreenCastStream : IDisposable
+{
+    private const string Interface = "org.freedesktop.portal.ScreenCast";
+    private const string TokenKey = "ScreenCastRestoreToken";
+    private readonly DBusConnection _bus;
+    private readonly SafeFileHandle _remote;
+    private readonly Process _gst;
+    private readonly Thread _reader;
+    private readonly object _gate = new();
+    private readonly byte[] _latest;
+    private bool _have;
+    private volatile bool _closed;
+
+    public int Width { get; }
+    public int Height { get; }
+
+    private ScreenCastStream(DBusConnection bus, SafeFileHandle remote, uint node, Win32.RECT crop, int streamW, int streamH, int x0, int y0)
+    {
+        _bus = bus;
+        _remote = remote;
+        // The encoder was sized from the same rectangle, so the frames match it exactly.
+        Width = crop.Width;
+        Height = crop.Height;
+        _latest = new byte[Width * Height * 4];
+        int left = Math.Clamp(crop.Left - x0, 0, streamW), top = Math.Clamp(crop.Top - y0, 0, streamH);
+        int right = Math.Clamp(streamW - left - Width, 0, streamW), bottom = Math.Clamp(streamH - top - Height, 0, streamH);
+        int fd = (int)remote.DangerousGetHandle();
+        Inheritable(fd);
+        var start = new ProcessStartInfo("gst-launch-1.0")
+        {
+            RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = false, UseShellExecute = false,
+        };
+        foreach (var arg in new[]
+        {
+            "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "!", "videoconvert", "!",
+            "videocrop", $"left={left}", $"top={top}", $"right={right}", $"bottom={bottom}", "!",
+            "videoscale", "!", "videoconvert", "!", $"video/x-raw,format=BGRA,width={Width},height={Height}", "!", "fdsink", "fd=1", "sync=false",
+        }) start.ArgumentList.Add(arg);
+        _gst = Process.Start(start) ?? throw new InvalidOperationException(Gst.Missing);
+        _gst.ErrorDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data)) Console.Error.WriteLine("KillerShot: pipewiresrc: " + e.Data); };
+        _gst.BeginErrorReadLine();
+        _reader = new Thread(ReadFrames) { IsBackground = true, Name = "KillerShot screencast" };
+        _reader.Start();
+    }
+
+    /// <summary>Asks the portal for the screen <paramref name="rect"/> is on and starts reading it.
+    /// Throws InvalidOperationException with a sentence for the person when sharing is refused or
+    /// GStreamer cannot read PipeWire.</summary>
+    public static ScreenCastStream Open(Win32.RECT rect, bool cursor) => OpenAsync(rect, cursor).GetAwaiter().GetResult();
+
+    private static async Task<ScreenCastStream> OpenAsync(Win32.RECT rect, bool cursor)
+    {
+        Gst.Require("pipewiresrc");
+        var bus = await Portal.ConnectAsync().ConfigureAwait(false);
+        try
+        {
+            string token = Portal.Token();
+            var created = await Portal.RequestAsync(bus, token, CreateSession(bus, token), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            string session = created.TryGetValue("session_handle", out var h) ? Portal.Text(h) ?? "" : "";
+            if (session.Length == 0) throw new InvalidOperationException("The desktop opened no screen sharing session.");
+            token = Portal.Token();
+            await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            token = Portal.Token();
+            // The sharing dialog waits on the person, the first time.
+            var started = await Portal.RequestAsync(bus, token, Start(bus, session, token), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
+            if (started.TryGetValue("restore_token", out var keep) && Portal.Text(keep) is { Length: > 0 } restore)
+                Settings.Set(TokenKey, restore);
+            var (node, w, hgt, x, y) = FirstStream(started);
+            var remote = await bus.CallMethodAsync(OpenRemote(bus, session),
+                static (m, _) => m.GetBodyReader().ReadHandle<SafeFileHandle>()!, null).ConfigureAwait(false);
+            if (w <= 0 || hgt <= 0) (w, hgt) = (Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2));
+            return new ScreenCastStream(bus, remote, node, rect, w, hgt, x, y);
+        }
+        catch { bus.Dispose(); throw; }
+    }
+
+    private static (uint Node, int W, int H, int X, int Y) FirstStream(Dictionary<string, VariantValue> results)
+    {
+        if (!results.TryGetValue("streams", out var streams) || streams.Type != VariantValueType.Array || streams.Count == 0)
+            throw new InvalidOperationException("The desktop shared no screen.");
+        var first = streams.GetItem(0);
+        uint node = first.GetItem(0).GetUInt32();
+        int w = 0, h = 0, x = 0, y = 0;
+        var props = first.GetItem(1);
+        for (int i = 0; i < props.Count; i++)
+        {
+            var entry = props.GetDictionaryEntry(i);
+            var v = entry.Value;
+            if (v.Type != VariantValueType.Struct || v.Count < 2) continue;
+            switch (entry.Key.GetString())
+            {
+                case "size": w = v.GetItem(0).GetInt32(); h = v.GetItem(1).GetInt32(); break;
+                case "position": x = v.GetItem(0).GetInt32(); y = v.GetItem(1).GetInt32(); break;
+            }
+        }
+        return (node, w, h, x, y);
+    }
+
+    private void ReadFrames()
+    {
+        var stream = _gst.StandardOutput.BaseStream;
+        var frame = new byte[_latest.Length];
+        try
+        {
+            while (!_closed)
+            {
+                int got = 0;
+                while (got < frame.Length)
+                {
+                    int n = stream.Read(frame, got, frame.Length - got);
+                    if (n <= 0) return;
+                    got += n;
+                }
+                lock (_gate) { Buffer.BlockCopy(frame, 0, _latest, 0, frame.Length); _have = true; }
+            }
+        }
+        catch (Exception error) when (error is IOException or ObjectDisposedException) { }
+    }
+
+    /// <summary>Copies the newest frame; false until the desktop has sent one.</summary>
+    public bool Grab(byte[] bgra)
+    {
+        lock (_gate)
+        {
+            if (!_have) return false;
+            if (bgra.Length == _latest.Length) Buffer.BlockCopy(_latest, 0, bgra, 0, _latest.Length);
+            return true;
+        }
+    }
+
+    public void Dispose()
+    {
+        _closed = true;
+        try { if (!_gst.HasExited) _gst.Kill(); } catch (InvalidOperationException) { }
+        _gst.Dispose();
+        _remote.Dispose();
+        _bus.Dispose();   // closing the connection closes the portal session
+    }
+
+    private static MessageBuffer CreateSession(DBusConnection bus, string token)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "CreateSession", "a{sv}", MessageFlags.None);
+            var d = w.WriteDictionaryStart();
+            w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
+            w.WriteDictionaryEntryStart(); w.WriteString("session_handle_token"); w.WriteVariantString(Portal.Token());
+            w.WriteDictionaryEnd(d);
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    private static MessageBuffer SelectSources(DBusConnection bus, string session, string token, bool cursor)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "SelectSources", "oa{sv}", MessageFlags.None);
+            w.WriteObjectPath(session);
+            var d = w.WriteDictionaryStart();
+            w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
+            w.WriteDictionaryEntryStart(); w.WriteString("types"); w.WriteVariantUInt32(1);            // a monitor
+            w.WriteDictionaryEntryStart(); w.WriteString("multiple"); w.WriteVariantBool(false);
+            w.WriteDictionaryEntryStart(); w.WriteString("cursor_mode"); w.WriteVariantUInt32(cursor ? 2u : 1u);   // drawn into the frames, or hidden
+            w.WriteDictionaryEntryStart(); w.WriteString("persist_mode"); w.WriteVariantUInt32(2);     // until revoked
+            if (Settings.Get(TokenKey) is { Length: > 0 } restore)
+            {
+                w.WriteDictionaryEntryStart(); w.WriteString("restore_token"); w.WriteVariantString(restore);
+            }
+            w.WriteDictionaryEnd(d);
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    private static MessageBuffer Start(DBusConnection bus, string session, string token)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "Start", "osa{sv}", MessageFlags.None);
+            w.WriteObjectPath(session);
+            w.WriteString("");
+            var d = w.WriteDictionaryStart();
+            w.WriteDictionaryEntryStart(); w.WriteString("handle_token"); w.WriteVariantString(token);
+            w.WriteDictionaryEnd(d);
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    private static MessageBuffer OpenRemote(DBusConnection bus, string session)
+    {
+        var w = bus.GetMessageWriter();
+        try
+        {
+            w.WriteMethodCallHeader(Portal.Bus, Portal.Path, Interface, "OpenPipeWireRemote", "oa{sv}", MessageFlags.None);
+            w.WriteObjectPath(session);
+            w.WriteDictionaryEnd(w.WriteDictionaryStart());
+            return w.CreateMessage();
+        }
+        finally { w.Dispose(); }
+    }
+
+    // The portal's PipeWire socket arrives close-on-exec; the GStreamer child needs it open.
+    [DllImport("libc", SetLastError = true)] private static extern int fcntl(int fd, int cmd, int arg);
+    private static void Inheritable(int fd)
+    {
+        const int F_GETFD = 1, F_SETFD = 2, FD_CLOEXEC = 1;
+        int flags = fcntl(fd, F_GETFD, 0);
+        if (flags >= 0) fcntl(fd, F_SETFD, flags & ~FD_CLOEXEC);
+    }
+}
+
+/// <summary>Finds GStreamer's command and elements, and names the package when one is missing.</summary>
+internal static class Gst
+{
+    public const string Missing = "Recording on Linux needs GStreamer. Install gstreamer1.0-tools and gstreamer1.0-plugins-good.";
+    private static readonly Dictionary<string, bool> Known = new();
+
+    public static bool Has(string element)
+    {
+        lock (Known)
+        {
+            if (Known.TryGetValue(element, out bool have)) return have;
+            try
+            {
+                using var p = Process.Start(new ProcessStartInfo("gst-inspect-1.0", element) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false });
+                p!.StandardOutput.ReadToEnd();
+                p.WaitForExit(10_000);
+                have = p.ExitCode == 0;
+            }
+            catch (System.ComponentModel.Win32Exception) { have = false; }
+            return Known[element] = have;
+        }
+    }
+
+    public static void Require(string element)
+    {
+        if (!Has(element)) throw new InvalidOperationException(element == "pipewiresrc"
+            ? "Recording on Wayland needs GStreamer's PipeWire plugin. Install gstreamer1.0-pipewire."
+            : Missing);
+    }
+
+    /// <summary>The first H.264 encoder this system has, with its settings for a target bitrate in kbit/s.</summary>
+    public static string[] H264(int kbps)
+    {
+        if (Has("x264enc")) return ["x264enc", $"bitrate={kbps}", "speed-preset=veryfast", "key-int-max=120"];
+        if (Has("openh264enc")) return ["openh264enc", $"bitrate={kbps * 1000}", "complexity=low"];
+        if (Has("vah264enc")) return ["vah264enc", $"bitrate={kbps}"];
+        if (Has("vaapih264enc")) return ["vaapih264enc", $"bitrate={kbps}"];
+        throw new InvalidOperationException("Recording an MP4 on Linux needs an H.264 encoder for GStreamer. Install gstreamer1.0-plugins-ugly, which has x264.");
+    }
+}

@@ -17,18 +17,19 @@ internal sealed class ScreenGrabber : IFrameGrabber
 {
     private readonly Win32.RECT _rect;
     private readonly bool _cursor;
+    private readonly ScreenCastStream? _stream;   // Wayland: the portal's screen stream
 
     public ScreenGrabber(Win32.RECT rect, bool includeCursor)
     {
-        if (DesktopSession.IsWayland) throw new PlatformNotSupportedException(CaptureBackends.NotYet);
         _rect = rect;
         _cursor = includeCursor;
+        if (DesktopSession.IsWayland) _stream = ScreenCastStream.Open(rect, includeCursor);
     }
 
-    public int Width => _rect.Width;
-    public int Height => _rect.Height;
-    public bool Grab(byte[] bgra) => X11.GrabInto(_rect, _cursor, bgra);
-    public void Dispose() { }
+    public int Width => _stream?.Width ?? _rect.Width;
+    public int Height => _stream?.Height ?? _rect.Height;
+    public bool Grab(byte[] bgra) => _stream?.Grab(bgra) ?? X11.GrabInto(_rect, _cursor, bgra);
+    public void Dispose() => _stream?.Dispose();
 }
 
 /// <summary>Windows' per-monitor duplication path; X11 has one screen to read, so recording always uses ScreenGrabber.</summary>
