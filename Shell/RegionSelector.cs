@@ -410,8 +410,15 @@ internal sealed class RegionOverlay : Window
         SizeChanged += (_, _) => Redraw(_owner.CurrentSelection);
         Closed += (_, _) => _owner.Cancel();
 
+#if WINDOWS
         this.MouseLeftButtonDown += (_, _) => { this.CaptureMouse(); _owner.Begin(); };
         this.MouseMove += (_, _) => _owner.Move();
+#else
+        // Linux takes the pointer from the overlay's own events: Wayland gives no program the pointer's
+        // place on the desktop, only over its own windows.
+        this.MouseLeftButtonDown += (_, e) => { this.CaptureMouse(); _owner.BeginAt(DesktopPoint(e)); };
+        this.MouseMove += (_, e) => _owner.MoveAt(DesktopPoint(e));
+#endif
         this.MouseLeftButtonUp += (_, _) => { this.ReleaseMouseCapture(); _owner.End(); };
         this.MouseRightButtonUp += (_, _) => _owner.Cancel();
         PreviewKeyDown += (_, e) => e.Handled = _owner.HandleKey(e.Key, Keyboard.Modifiers, Monitor);
@@ -419,8 +426,27 @@ internal sealed class RegionOverlay : Window
 
     private static Brush Freeze(Brush b) { b.Freeze(); return b; }
 
+#if !WINDOWS
+    /// <summary>The desktop pixel under a pointer event: this monitor's corner plus the event's place in
+    /// the window, scaled from layout units to the monitor's pixels.</summary>
+    private Win32.POINT DesktopPoint(MouseEventArgs e)
+    {
+        var at = e.GetPosition(this);
+        double sx = ActualWidth > 0 ? Monitor.Width / ActualWidth : 1, sy = ActualHeight > 0 ? Monitor.Height / ActualHeight : 1;
+        return new Win32.POINT
+        {
+            X = Monitor.Left + (int)Math.Clamp(Math.Floor(at.X * sx), 0, Monitor.Width - 1),
+            Y = Monitor.Top + (int)Math.Clamp(Math.Floor(at.Y * sy), 0, Monitor.Height - 1),
+        };
+    }
+#endif
+
     private void PlaceOnMonitor()
     {
+#if !WINDOWS
+        // Wayland lets no program place its windows; the overlay asks for the whole output instead.
+        if (Capture.DesktopSession.IsWayland) { WindowState = WindowState.FullScreen; return; }
+#endif
         var hwnd = new WindowInteropHelper(this).Handle;
         if (hwnd == IntPtr.Zero) return;
         Win32.SetWindowPos(hwnd, Win32.HWND_TOPMOST, Monitor.Left, Monitor.Top, Monitor.Width, Monitor.Height, Win32.SWP_NOACTIVATE);
