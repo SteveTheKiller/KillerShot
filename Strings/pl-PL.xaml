@@ -185,6 +185,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Używaj dla Print Screen</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Gdy KillerShot działa, Print Screen otwiera KillerShot zamiast Narzędzia Wycinanie. Gdy KillerShot jest zamknięty, Print Screen znowu otwiera Narzędzie Wycinanie. Ustawienie systemu Windows się nie zmienia, a Win+Shift+S nadal otwiera Narzędzie Wycinanie.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Kliknij skrót i naciśnij nowe klawisze. Backspace go wyłącza, a Esc pozostawia bez zmian.</sys:String>
+    <sys:String x:Key="Str_CS_WaylandShortcuts">W Wayland klawiaturą zarządza pulpit, więc KillerShot nie może sam przejąć tych klawiszy. W ustawieniach klawiatury pulpitu dodaj skrót uruchamiający każde polecenie, na przykład Print Screen dla pierwszego.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Kliknij i naciśnij nowy skrót</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">SKRÓTY GLOBALNE</sys:String>
     <sys:String x:Key="Str_CS_Title">Ustawienia przechwytywania</sys:String>

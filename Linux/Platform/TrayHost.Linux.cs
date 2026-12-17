@@ -54,6 +54,11 @@ internal sealed class TrayHost : IDisposable
             ShowWarning(Loc("Str_Tray_ShortcutTakenTitle"), string.Format(Loc("Str_Tray_ShortcutTaken"), string.Join(", ", _failed)));
     }
 
+    /// <summary>Runs a shortcut's action as if its keys were pressed, for the command line a Wayland
+    /// desktop's own keyboard settings run.</summary>
+    internal void RequestShortcut(ShortcutAction action) =>
+        CaptureRequested?.Invoke(action, null, DesktopSession.IsWayland ? IntPtr.Zero : X11.ActiveWindow());
+
     /// <summary>Releases the shortcuts while a recorder in the settings is listening, so the keys reach it.</summary>
     public void Suspend()
     {

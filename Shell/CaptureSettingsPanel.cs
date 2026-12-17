@@ -244,6 +244,9 @@ namespace KillerShot.Shell
             BuildRecorderRows(ShortcutRows, ShortcutActions);
             BuildRecorderRows(VideoShortcutRows, [(ShortcutAction.Video, "Str_VS_ShortcutLabel")]);
             RefreshConflictText();
+#if !WINDOWS
+            LinuxShortcutRows();   // Linux/Platform/CaptureSettingsPanel.Linux.cs
+#endif
         }
 
         /// <summary>One label and recorder button per action, in a two-column grid.</summary>

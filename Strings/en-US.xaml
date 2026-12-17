@@ -188,6 +188,7 @@
     <sys:String x:Key="Str_Tray_PrintScreenKey">Use for Print Screen</sys:String>
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">While KillerShot is running, Print Screen opens KillerShot instead of Snipping Tool. When KillerShot is closed, Print Screen opens Snipping Tool again. Windows' own setting is not changed, and Win+Shift+S still opens Snipping Tool.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Click a shortcut, then press the new keys. Backspace turns it off and Esc keeps it.</sys:String>
+    <sys:String x:Key="Str_CS_WaylandShortcuts">On Wayland your desktop keeps the keyboard, so KillerShot cannot take these keys itself. In your desktop's keyboard settings, add a shortcut that runs each command, such as Print Screen for the first one.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Click, then press the new shortcut</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">GLOBAL SHORTCUTS</sys:String>
     <sys:String x:Key="Str_CS_Title">Capture settings</sys:String>

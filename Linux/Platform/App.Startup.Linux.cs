@@ -26,7 +26,7 @@ public partial class App
     private Mutex? _instance;
     private Socket? _wake;
 
-    /// <summary>The remote command a launch asks for: --capture [window|monitor|all], or --record.</summary>
+    /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval], or --record.</summary>
     internal static string? CommandArgument(string[] args)
     {
         if (args.Contains("--record")) return "record";
@@ -37,8 +37,42 @@ public partial class App
             "window" => "capture-window",
             "monitor" => "capture-monitor",
             "all" => "capture-all",
+            "repeat" => "capture-repeat",
+            "interval" => "capture-interval",
             _ => "capture",
         };
+    }
+
+    /// <summary>
+    /// The commands a desktop's keyboard settings run for each shortcut, shown in Settings on Wayland:
+    /// the installed killershot command when the package put one on the path, otherwise this copy as
+    /// it was started.
+    /// </summary>
+    internal static IReadOnlyList<(KillerShot.Capture.ShortcutAction Action, string Command)> ShortcutCommands()
+    {
+        string launch = LaunchCommand();
+        return
+        [
+            (KillerShot.Capture.ShortcutAction.LastMode, launch + " --capture"),
+            (KillerShot.Capture.ShortcutAction.Window, launch + " --capture window"),
+            (KillerShot.Capture.ShortcutAction.Monitor, launch + " --capture monitor"),
+            (KillerShot.Capture.ShortcutAction.AllMonitors, launch + " --capture all"),
+            (KillerShot.Capture.ShortcutAction.RepeatRegion, launch + " --capture repeat"),
+            (KillerShot.Capture.ShortcutAction.Interval, launch + " --capture interval"),
+            (KillerShot.Capture.ShortcutAction.Video, launch + " --record"),
+        ];
+    }
+
+    private static string LaunchCommand()
+    {
+        foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries))
+            if (File.Exists(Path.Combine(folder, "killershot"))) return "killershot";
+        static string Quote(string path) => path.Contains(' ') ? "\"" + path + "\"" : path;
+        string process = Environment.ProcessPath ?? "dotnet";
+        // Run through the shared runtime, the command is the runtime and this app's own file.
+        return Path.GetFileNameWithoutExtension(process) == "dotnet"
+            ? Quote(process) + " " + Quote(typeof(App).Assembly.Location)
+            : Quote(process);
     }
 
     /// <summary>The picture after --open, as a full path or a library reference, or null.</summary>

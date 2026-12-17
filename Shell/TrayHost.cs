@@ -235,6 +235,9 @@ internal sealed class TrayHost : IDisposable
     /// <summary>Print Screen presses the helper delivered, for its self-test.</summary>
     internal int HelperPresses { get; private set; }
 
+    /// <summary>Runs a shortcut's action as if its keys were pressed, for the command line.</summary>
+    internal void RequestShortcut(ShortcutAction action) => CaptureRequested?.Invoke(action, null, Win32.GetForegroundWindow());
+
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         if (msg == Win32.WM_HOTKEY && _hotkeyIds.TryGetValue(wParam.ToInt32(), out var action))
