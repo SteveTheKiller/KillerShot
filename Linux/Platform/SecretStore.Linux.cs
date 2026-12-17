@@ -67,12 +67,8 @@ internal static class SecretStore
     {
         try
         {
-            return Task.Run(async () =>
-            {
-                var bus = DBusConnection.Session;
-                await bus.ConnectAsync().ConfigureAwait(false);
-                return await work(bus).ConfigureAwait(false);
-            }).GetAwaiter().GetResult();
+            // The shared session connection connects on its first call; ConnectAsync on it throws.
+            return Task.Run(() => work(DBusConnection.Session)).GetAwaiter().GetResult();
         }
         catch (CryptographicException) { throw; }
         catch (Exception error) { throw new CryptographicException("The desktop keyring could not be reached: " + error.Message, error); }

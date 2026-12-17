@@ -47,7 +47,9 @@ internal static class ScreenshotPortal
 
     private static async Task<string> RequestAsync()
     {
-        var bus = DBusConnection.Session;
+        // A connection of its own: the request path needs this caller's bus name before the call, and
+        // the shared session connection has none until its first call (and refuses ConnectAsync).
+        using var bus = new DBusConnection(DBusAddress.Session ?? throw new InvalidOperationException("No session bus."));
         await bus.ConnectAsync().ConfigureAwait(false);
         string token = "killershot" + Guid.NewGuid().ToString("N");
         // The portal answers on a request object named from the caller and the token, watched before
