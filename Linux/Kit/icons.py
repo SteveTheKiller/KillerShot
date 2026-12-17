@@ -254,6 +254,18 @@ G.update({0xE722:camera,0xE728:savedlist,0xE740:corners,0xE765:keyboard,0xE768:p
  0xE792:lambda p:(G[0xE74E](p),stroke(p,(1300,300),(1900,900),150)),0xE7A8:crop,0xE8AB:flip,0xE8B9:G[0xE91B],0xE8DE:moveto,0xE8E3:labelunder,0xE8E4:labelbeside,
  0xE8ED:G[0xE72C],0xEA90:pdf,0xEB42:fill,0xEBC6:monitors2,0xEC87:wrench,0xECC8:G[0xE71E],0xECC9:zoomout,0xECE7:scroll,0xED14:qr,0xED61:G[0xE74D],0xEDA8:widths,
  0xF12B:tick,0xF146:step,0xF3B1:G[0xE7E8],0xF407:region,0xF413:G[0xE8C8],0xF570:halfdot,0xF7ED:G[0xE90E]})
+# KillerShot's editor tools, view and scene icons.
+def starfull(p): poly(p,[(1024+(960 if i%2==0 else 390)*math.cos(math.radians(90+36*i)),960+(960 if i%2==0 else 390)*math.sin(math.radians(90+36*i))) for i in range(10)])
+def redo(p): line(p,(1628,1850),(1628,1150),(928,1150)); stroke(p,(1608,1170),(1288,1500)); arc(p,898,1110,600,50,225); stroke(p,(518,730),(1148,130))
+def flow(p): box(p,640,320,1408,1728,110); poly(p,[(128,512),(512,640),(512,1408),(128,1536)]); poly(p,[(1920,512),(1536,640),(1536,1408),(1920,1536)])
+def pointer(p): poly(p,[(512,1920),(512,384),(860,720),(1100,200),(1340,320),(1100,830),(1560,830)])
+def marker(p): poly(p,[(1200,1900),(1800,1300),(1000,500),(400,1100)]); poly(p,[(1050,1700),(1600,1150),(1000,650),(450,1100)],True); poly(p,[(400,1100),(1000,500),(700,300),(300,300),(200,900)]); rect(p,128,64,1920,192)
+def letters(p): line(p,(200,256),(700,1792),(1200,256)); stroke(p,(400,860),(1000,860)); rect(p,1320,256,1900,370); rect(p,1320,700,1900,814); rect(p,1320,1144,1900,1258)
+def callout(p): poly(p,[(128,1856),(1920,1856),(1920,640),(900,640),(500,192),(560,640),(128,640)]); poly(p,[(256,1728),(1792,1728),(1792,768),(860,768),(660,520),(690,768),(256,768)],True)
+def webcam(p): ring(p,1024,1200,700,130); ring(p,1024,1200,260,110); line(p,(640,560),(500,128),(1548,128),(1408,560))
+G.update({0xE71F:G[0xECC9],0xE8A3:G[0xE71E],0xE72D:G[0xEDE1],0xE735:starfull,0xE739:lambda p:box(p,256,256,1792,1792),0xE73B:G[0xEB42],
+ 0xE777:G[0xF570],0xE7A6:redo,0xE7C5:flow,0xE7C8:G[0xEA3B],0xE7C9:pointer,0xE7E6:marker,0xE8C1:letters,0xE90A:callout,0xE975:G[0xEBC6],
+ 0xEA3A:lambda p:ring(p,1024,1024,860,128),0xE960:webcam,0xEF20:G[0xF407]})
 fb=FontBuilder(U,isTTF=True); order=['.notdef']+['u%X'%c for c in G]; fb.setupGlyphOrder(order); fb.setupCharacterMap({c:'u%X'%c for c in G})
 gl={'.notdef':TTGlyphPen(None).glyph()}
 for c,f in G.items(): p=TTGlyphPen(None); f(p); gl['u%X'%c]=p.glyph()
