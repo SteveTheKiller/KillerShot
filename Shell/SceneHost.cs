@@ -87,6 +87,10 @@ public partial class MainWindow
         BuildSceneBar();
 
         StateChanged += (_, _) => _scenesPage.Watch();
+#if !WINDOWS
+        // A window hidden to the tray: WPF reports it through the page, Avalonia only through the window.
+        this.IsVisibleChanged += (_, _) => _scenesPage.Watch();
+#endif
         ThemeManager.ThemeChanged += RefreshScenes;
         LocaleManager.LocaleChanged += RefreshScenes;
         Closed += (_, _) =>
@@ -116,6 +120,10 @@ public partial class MainWindow
         var page = _scenesShown ? Visibility.Visible : Visibility.Collapsed;
         var rest = _scenesShown ? Visibility.Collapsed : Visibility.Visible;
         ScenesHost.Visibility = SceneBar.Visibility = page;
+#if !WINDOWS
+        // WPF tells the page when its host shows or hides it; Avalonia tells only the host.
+        _scenesPage?.Watch();
+#endif
         CollectionCountText.Visibility = rest;
         LeftBar.Visibility = RightBar.Visibility = ToolbarCollectionHost.Visibility = rest;
         if (_scenesShown) MoreBtn.Visibility = Visibility.Collapsed;

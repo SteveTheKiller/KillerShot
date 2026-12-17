@@ -44,6 +44,8 @@ internal sealed class SceneStudio : IDisposable
     internal WriteableBitmap Picture { get; } = new(Width, Height, 96, 96, PixelFormats.Pbgra32, null);
     /// <summary>A scene was added, deleted, renamed, moved or switched to, or a source changed.</summary>
     internal event Action? Changed;
+    /// <summary>Picture has a new frame. WPF redraws a written bitmap by itself; Avalonia waits to be told.</summary>
+    internal event Action? PictureShown;
 
     internal SceneStudio(string file)
     {
@@ -189,6 +191,7 @@ internal sealed class SceneStudio : IDisposable
         Interlocked.Exchange(ref _showing, 0);
         if (_thread == null) return;
         lock (_latestGate) Picture.WritePixels(new Int32Rect(0, 0, Width, Height), _latest.Pixels, Width * 4, 0);
+        PictureShown?.Invoke();
         if (_clock.Elapsed < _thumbDue || Set.Current is not { } scene) return;
         _thumbDue = _clock.Elapsed + TimeSpan.FromSeconds(1);
         var waiting = scene.Sources.Where(s => s.Visible && !IsDrawn(s) && _feeds.FeedOf(s)?.State != FeedState.Live).ToList();

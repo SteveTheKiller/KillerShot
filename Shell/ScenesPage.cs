@@ -65,6 +65,12 @@ internal sealed class ScenesPage : Grid
         var shadow = new Border { Background = Brushes.Black, Effect = _shadow };
         var picture = new Image { Source = studio.Picture, Stretch = Stretch.Fill, FlowDirection = FlowDirection.LeftToRight };
         RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
+#if !WINDOWS
+        // Avalonia draws a written bitmap again only when its image is invalidated.
+        Action redraw = picture.InvalidateVisual;
+        picture.Loaded += (_, _) => studio.PictureShown += redraw;
+        picture.Unloaded += (_, _) => studio.PictureShown -= redraw;
+#endif
         _stage.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_Stage");
         _stage.MessageOf = MessageOf;
         _stage.Selected += Select;
@@ -213,7 +219,13 @@ internal sealed class ScenesPage : Grid
     /// <summary>The live picture runs only while the page can be seen.</summary>
     internal void Watch()
     {
+#if WINDOWS
         bool on = IsVisible && Window.GetWindow(this)?.WindowState != WindowState.Minimized;
+#else
+        // Avalonia's IsVisible is this page's own setting; WPF's also counts the page's parents and its window.
+        var window = Window.GetWindow(this);
+        bool on = IsEffectivelyVisible && window is { IsVisible: true } && window.WindowState != WindowState.Minimized;
+#endif
         _studio.Watch(this, on);
         _poll.IsEnabled = on;
         if (!on) return;
