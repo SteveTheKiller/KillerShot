@@ -77,6 +77,16 @@ internal static class CaptureChromeWindows
             SizeToContent = SizeToContent.WidthAndHeight, Content = card, Title = "KillerShot",
         };
         bar.SetResourceReference(Window.FontFamilyProperty, "UiFont");
+        // An X server with no compositor draws no transparency, so rounded corners would show the
+        // window's own corners behind them; the card goes square there.
+        bar.Opened += (_, _) =>
+        {
+            if (bar.ActualTransparencyLevel == Avalonia.Controls.WindowTransparencyLevel.None)
+            {
+                card.CornerRadius = new CornerRadius(0);
+                bar.SetResourceReference(Window.BackgroundProperty, "OverlayWindowBrush");
+            }
+        };
         if (!DesktopSession.IsWayland) bar.Loaded += (_, _) => Place(bar, rect);
         return bar;
     }
