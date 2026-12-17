@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=KillerShot
+GenericName=Screenshot Tool
+Comment=Screenshots, screen recording and an image editor
+Exec=/opt/KillerShot/KillerShot --open %f
+Icon=killershot
+Terminal=false
+Categories=Graphics;
+Keywords=screenshot;capture;screen;record;recording;gif;annotate;editor;
+MimeType=image/png;image/jpeg;image/bmp;image/gif;image/tiff;
+StartupWMClass=KillerShot
