@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">לכידת המסך הפסיקה לספק פריימים.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">רזולוציית המסך השתנתה. יש להתחיל הקלטה חדשה.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter או Esc בשימוש באפליקציה אחרת. יש ללחוץ על סיום או על ביטול, או למקד את הסרגל הזה כדי להשתמש במקשים שלו.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">יש ללחוץ על הסרגל הזה כדי להשתמש ב־Enter וב־Esc, או ללחוץ על סיום או על ביטול.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">גלילה למעלה</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">החודש הקודם</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">החודש הבא</sys:String>

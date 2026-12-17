@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">ثبت صفحه دیگر فریمی ارائه نمی‌دهد.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">وضوح نمایشگر تغییر کرد. ضبط جدیدی را شروع کنید.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter یا Esc در حال استفاده برنامه دیگری است. روی تأیید یا لغو کلیک کنید، یا برای استفاده از کلیدهای این نوار، روی آن تمرکز کنید.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">برای استفاده از Enter و Esc روی این نوار کلیک کنید، یا روی تأیید یا لغو کلیک کنید.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">پیمایش به بالا</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">ماه قبل</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">ماه بعد</sys:String>

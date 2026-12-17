@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Захоплення екрана перестало надавати кадри.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Роздільність монітора змінилася. Почніть новий запис.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter або Esc використовує інша програма. Натисніть Готово чи Скасувати або переведіть фокус на цю панель, щоб використовувати клавіші.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Клацніть цю панель, щоб використовувати Enter і Esc, або натисніть Готово чи Скасувати.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Прокрутити вгору</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Попередній місяць</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Наступний місяць</sys:String>

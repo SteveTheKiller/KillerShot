@@ -48,6 +48,7 @@ public sealed partial class EditorCanvas :
         ClipToBounds = true;
         Focusable = true;
         Background = Brushes.Transparent;
+        UpdateScaling();
         Cursor = Cursors.Cross;
         this.SnapsToDevicePixels = true;
         Services.ImageDrag.Attach(this, point =>
@@ -101,11 +102,17 @@ public sealed partial class EditorCanvas :
             if (Math.Abs(z - _zoom) < 0.0001) return;
             CommitText();
             _zoom = z;
+            UpdateScaling();
             InvalidateMeasure();
             InvalidateVisual();
             ViewChanged?.Invoke();
         }
     }
+
+    /// <summary>Sharp pixels from 100% up, smooth scaling below. Set when the zoom changes, never
+    /// while drawing: Avalonia refuses a render option changed during its render pass.</summary>
+    private void UpdateScaling() =>
+        RenderOptions.SetBitmapScalingMode(this, _zoom >= 1 ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality);
 
     private double DpiScale => VisualTreeHelper.GetDpi(this).DpiScaleX;
 
@@ -163,7 +170,6 @@ public sealed partial class EditorCanvas :
         if (_doc == null) return;
         var st = _doc.State;
         double s = Scale;
-        RenderOptions.SetBitmapScalingMode(this, _zoom >= 1 ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality);
 
         dc.PushTransform(new ScaleTransform(s, s));
         var bounds = new Rect(0, 0, st.Image.PixelWidth, st.Image.PixelHeight);

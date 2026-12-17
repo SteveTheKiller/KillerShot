@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Экранды түсіру кадрларды беруді тоқтатты.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Монитор ажыратымдылығы өзгерді. Жаңа жазбаны бастаңыз.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter немесе Esc пернесін басқа қолданба пайдаланып жатыр. Дайын не Болдырмау түймесін басыңыз немесе пернелерді пайдалану үшін осы жолаққа фокус беріңіз.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Enter мен Esc пернелерін пайдалану үшін осы жолақты басыңыз немесе Дайын не Болдырмау түймесін басыңыз.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Жоғары айналдыру</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Алдыңғы ай</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Келесі ай</sys:String>

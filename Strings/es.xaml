@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">La captura de pantalla dejó de proporcionar fotogramas.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">La resolución del monitor cambió. Inicia una nueva grabación.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Otra aplicación usa Enter o Esc. Haz clic en Listo o Cancelar, o enfoca esta barra para usar sus teclas.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Haz clic en esta barra para usar Enter y Esc, o haz clic en Listo o Cancelar.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Desplazar hacia arriba</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Mes anterior</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Mes siguiente</sys:String>

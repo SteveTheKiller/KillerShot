@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Захват экрана перестал предоставлять кадры.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Разрешение монитора изменилось. Начните новую запись.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter или Esc используется другим приложением. Нажмите Готово или Отмена либо переведите фокус на эту панель для использования клавиш.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Щёлкните эту панель, чтобы использовать Enter и Esc, или нажмите Готово или Отмена.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Прокрутить вверх</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Предыдущий месяц</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Следующий месяц</sys:String>

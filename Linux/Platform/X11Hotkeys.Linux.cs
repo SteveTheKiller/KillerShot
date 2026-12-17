@@ -43,23 +43,28 @@ internal sealed unsafe class X11Hotkeys : IDisposable
 
     private readonly Thread _thread;
     private volatile bool _stop;
-    private readonly TaskCompletionSource<IReadOnlyList<ShortcutAction>> _taken = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<IReadOnlyList<int>> _taken = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>Grabs every shortcut and returns once the server has answered, with the ones it refused.</summary>
     public X11Hotkeys(IReadOnlyDictionary<ShortcutAction, Shortcut> shortcuts, Action<ShortcutAction> pressed, out IReadOnlyList<ShortcutAction> taken)
+        : this(shortcuts.ToDictionary(s => (int)s.Key, s => s.Value), id => pressed((ShortcutAction)id), out var refused)
+        => taken = [.. refused.Select(id => (ShortcutAction)id)];
+
+    /// <summary>Keys of the caller's own, by number: a scrolling capture's Enter and Esc.</summary>
+    public X11Hotkeys(IReadOnlyDictionary<int, Shortcut> keys, Action<int> pressed, out IReadOnlyList<int> taken)
     {
-        _thread = new Thread(() => Run(shortcuts, pressed)) { IsBackground = true, Name = "X11 shortcuts" };
+        _thread = new Thread(() => Run(keys, pressed)) { IsBackground = true, Name = "X11 shortcuts" };
         _thread.Start();
-        taken = _taken.Task.Wait(TimeSpan.FromSeconds(5)) ? _taken.Task.Result : [.. shortcuts.Keys];
+        taken = _taken.Task.Wait(TimeSpan.FromSeconds(5)) ? _taken.Task.Result : [.. keys.Keys];
     }
 
-    private void Run(IReadOnlyDictionary<ShortcutAction, Shortcut> shortcuts, Action<ShortcutAction> pressed)
+    private void Run(IReadOnlyDictionary<int, Shortcut> shortcuts, Action<int> pressed)
     {
         IntPtr d = XOpenDisplay(IntPtr.Zero);
         if (d == IntPtr.Zero) { _taken.TrySetResult([.. shortcuts.Keys]); return; }
         nuint root = XDefaultRootWindow(d);
-        var grabbed = new Dictionary<(int Code, uint Mods), ShortcutAction>();
-        var taken = new List<ShortcutAction>();
+        var grabbed = new Dictionary<(int Code, uint Mods), int>();
+        var taken = new List<int>();
         // Num Lock and Caps Lock are modifiers to X, so each shortcut is grabbed with them on and off.
         uint[] locks = [0, LockMask, Mod2Mask, LockMask | Mod2Mask];
         lock (X11.HandlerGate)
@@ -108,10 +113,12 @@ internal sealed unsafe class X11Hotkeys : IDisposable
         XCloseDisplay(d);
     }
 
-    /// <summary>The X keysym for a Windows virtual key Shortcut understands: Print Screen, A to Z, 0 to 9, F1 to F24.</summary>
+    /// <summary>The X keysym for a Windows virtual key Shortcut understands: Print Screen, Enter, Esc, A to Z, 0 to 9, F1 to F24.</summary>
     private static nuint Keysym(uint vk) => vk switch
     {
         0x2C => 0xFF61,                              // XK_Print
+        0x0D => 0xFF0D,                              // XK_Return
+        0x1B => 0xFF1B,                              // XK_Escape
         >= 'A' and <= 'Z' => vk + ('a' - 'A'),       // XK_a..XK_z
         >= '0' and <= '9' => vk,                     // XK_0..XK_9
         >= 0x70 and <= 0x87 => 0xFFBE + (vk - 0x70), // XK_F1..XK_F24

@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Snímání obrazovky přestalo poskytovat snímky.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Rozlišení monitoru se změnilo. Spusťte nové nahrávání.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter nebo Esc používá jiná aplikace. Klikněte na Hotovo nebo Zrušit, nebo zaměřte tento panel a použijte jeho klávesy.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Klikněte na tento panel a použijte Enter a Esc, nebo klikněte na Hotovo nebo Zrušit.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Posunout nahoru</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Předchozí měsíc</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Další měsíc</sys:String>

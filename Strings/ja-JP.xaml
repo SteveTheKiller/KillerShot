@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">画面キャプチャからフレームを取得できなくなりました。</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">モニターの解像度が変更されました。新しい録画を開始してください。</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">別のアプリが Enter または Esc を使用しています。完了またはキャンセルをクリックするか、このバーにフォーカスしてキーを使用してください。</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Enter と Esc を使うにはこのバーをクリックするか、完了またはキャンセルをクリックしてください。</sys:String>
     <sys:String x:Key="Str_Scroll_Up">上へスクロール</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">前の月</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">次の月</sys:String>

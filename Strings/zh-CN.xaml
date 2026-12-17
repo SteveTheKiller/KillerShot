@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">屏幕捕获已停止提供画面帧。</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">显示器分辨率已更改。请开始新的录制。</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">其他应用正在使用 Enter 或 Esc。请单击完成或取消，或将焦点移至此工具栏以使用这些按键。</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">单击此工具栏即可使用 Enter 和 Esc，也可以单击完成或取消。</sys:String>
     <sys:String x:Key="Str_Scroll_Up">向上滚动</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">上个月</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">下个月</sys:String>

@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Skjermopptaket sluttet å levere bilder.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Skjermoppløsningen ble endret. Start et nytt opptak.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">En annen app bruker Enter eller Esc. Klikk Ferdig eller Avbryt, eller fokuser denne linjen for å bruke tastene.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Klikk denne linjen for å bruke Enter og Esc, eller klikk Ferdig eller Avbryt.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rull opp</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Forrige måned</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Neste måned</sys:String>

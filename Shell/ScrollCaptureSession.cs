@@ -29,7 +29,12 @@ internal sealed class ScrollCaptureSession
     private DispatcherTimer? _timer;
     private Window? _frame, _bar;
     private TextBlock? _status;
+#if WINDOWS
     private HwndSource? _keys;
+#else
+    private X11Hotkeys? _x11Keys;
+    private bool _keysOnCard;   // Wayland: the keys work from the card, and nothing else has them
+#endif
     private bool _doneRegistered, _cancelRegistered, _keysUnavailable;
     // Stitching runs on a worker, one frame at a time, so a large region never stalls the
     // interface; a finish asked for meanwhile waits for that frame.
@@ -62,8 +67,12 @@ internal sealed class ScrollCaptureSession
             _checkpoint?.Invoke(Checkpoint.ChromeShown);
             RegisterKeys();
             _checkpoint?.Invoke(Checkpoint.KeysRegistered);
+#if WINDOWS
             Tick();   // the first picture before anything moves
             if (_finished) return _result.Task;
+#endif
+            // X11 cannot leave KillerShot's own windows out of a grab, so the first picture waits
+            // for the timer: by then the frame strips are mapped and moved outside the region.
             _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(110), DispatcherPriority.Normal, (_, _) => Tick(), Dispatcher.CurrentDispatcher);
             _timer.Start();
         }
@@ -102,7 +111,11 @@ internal sealed class ScrollCaptureSession
 
     private void SetStatus(string text)
     {
+#if WINDOWS
         if (_keysUnavailable) text += "\n" + Loc("Str_Scroll_KeysUnavailable");
+#else
+        if (_keysUnavailable) text += "\n" + Loc(_keysOnCard ? "Str_Scroll_KeysOnCard" : "Str_Scroll_KeysUnavailable");
+#endif
         if (_status == null || _status.Text == text) return;
         _status.Text = text;
     }
@@ -129,6 +142,33 @@ internal sealed class ScrollCaptureSession
     /// <summary>Enter and Esc work while another program has the keyboard, only for this session.</summary>
     private void RegisterKeys()
     {
+#if !WINDOWS
+        // X11 hands Enter and Esc to KillerShot for the session, as RegisterHotKey does on Windows.
+        // Wayland lets no program hold a key without a portal dialog, so there, and when another
+        // program has the keys, they work once the card has the keyboard.
+        if (!DesktopSession.IsWayland)
+        {
+            var keys = new Dictionary<int, Shortcut> { [HotkeyDone] = new(0, 0x0D, "Enter"), [HotkeyCancel] = new(0, 0x1B, "Esc") };
+            var ui = Dispatcher.CurrentDispatcher;
+            _x11Keys = new X11Hotkeys(keys, id => ui.BeginInvoke(() => Finish(keep: id == HotkeyDone)), out var refused);
+            if (refused.Count == 0) return;
+            _x11Keys.Dispose();
+            _x11Keys = null;
+        }
+        else _keysOnCard = true;
+        _keysUnavailable = true;
+        SetStatus(Loc("Str_Scroll_Start"));
+        if (_bar == null) return;
+        _bar.Focusable = true;
+        _bar.PreviewMouseDown += (_, _) => { _bar?.Activate(); _bar?.Focus(); };
+        _bar.AddHandler(Avalonia.Input.InputElement.KeyDownEvent, (object? _, Avalonia.Input.KeyEventArgs e) =>
+        {
+            if (e.Key is not (Avalonia.Input.Key.Enter or Avalonia.Input.Key.Escape)) return;
+            e.Handled = true;
+            Finish(keep: e.Key == Avalonia.Input.Key.Enter);
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+    }
+#else
         _keys = new HwndSource(new HwndSourceParameters("KillerShot scrolling capture") { ParentWindow = new IntPtr(-3), Width = 0, Height = 0 });
         _keys.AddHook((IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
         {
@@ -159,6 +199,7 @@ internal sealed class ScrollCaptureSession
 
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern int GetWindowLong(IntPtr handle, int index);
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern int SetWindowLong(IntPtr handle, int index, int value);
+#endif
 
     /// <summary>For the self-test: Done or Cancel without the keyboard.</summary>
     internal void TestFinish(bool keep) => Finish(keep);
@@ -186,6 +227,7 @@ internal sealed class ScrollCaptureSession
             try { action(); }
             catch (Exception ex) { _failure ??= ex; }
         }
+#if WINDOWS
         if (_keys != null)
         {
             if (_doneRegistered) Release(() => Win32.UnregisterHotKey(_keys.Handle, HotkeyDone));
@@ -193,6 +235,9 @@ internal sealed class ScrollCaptureSession
             Release(_keys.Dispose);
             _keys = null;
         }
+#else
+        if (_x11Keys != null) { Release(_x11Keys.Dispose); _x11Keys = null; }
+#endif
         Release(() => _frame?.Close());
         Release(() => _bar?.Close());
         Release(() => _grabber?.Dispose());

@@ -724,6 +724,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Zajem zaslona je prenehal pošiljati sličice.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Ločljivost monitorja se je spremenila. Začnite novo snemanje.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter ali Esc uporablja drug program. Kliknite Končano ali Prekliči ali pa usmerite fokus na to vrstico za uporabo tipk.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Kliknite to vrstico za uporabo tipk Enter in Esc ali pa kliknite Končano ali Prekliči.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Pomakni navzgor</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Prejšnji mesec</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Naslednji mesec</sys:String>

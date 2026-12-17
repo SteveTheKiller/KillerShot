@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">اسکرین کیپچر نے فریم فراہم کرنا بند کر دیا۔</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">مانیٹر کا ریزولوشن بدل گیا۔ نئی ریکارڈنگ شروع کریں۔</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter یا Esc کسی اور ایپ کے استعمال میں ہے۔ مکمل یا منسوخ پر کلک کریں، یا اس کی کیز استعمال کرنے کے لیے اس بار پر فوکس کریں۔</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Enter اور Esc استعمال کرنے کے لیے اس بار پر کلک کریں، یا مکمل یا منسوخ پر کلک کریں۔</sys:String>
     <sys:String x:Key="Str_Scroll_Up">اوپر اسکرول کریں</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">پچھلا مہینہ</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">اگلا مہینہ</sys:String>

@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">Skärmupptagningen slutade leverera bildrutor.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Skärmens upplösning har ändrats. Starta en ny inspelning.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Retur eller Esc används av en annan app. Klicka på Klar eller Avbryt, eller ge det här fältet fokus för att använda dess tangenter.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Klicka på det här fältet för att använda Retur och Esc, eller klicka på Klar eller Avbryt.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rulla uppåt</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Föregående månad</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Nästa månad</sys:String>

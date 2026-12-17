@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Record_NoFrames">La capture d'écran ne fournit plus d'images.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">La résolution du moniteur a changé. Lancez un nouvel enregistrement.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Une autre application utilise Entrée ou Échap. Cliquez sur Terminé ou Annuler, ou placez le focus sur cette barre pour utiliser ses touches.</sys:String>
+    <sys:String x:Key="Str_Scroll_KeysOnCard">Cliquez sur cette barre pour utiliser Entrée et Échap, ou cliquez sur Terminé ou Annuler.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Défiler vers le haut</sys:String>
     <sys:String x:Key="Str_Cal_PrevMonth">Mois précédent</sys:String>
     <sys:String x:Key="Str_Cal_NextMonth">Mois suivant</sys:String>
