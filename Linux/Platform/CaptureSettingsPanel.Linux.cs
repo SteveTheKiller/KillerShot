@@ -16,6 +16,7 @@ public partial class MainWindow
     {
         ShortcutConflictText.Inlines?.Clear();
         ShortcutConflictText.Inlines?.Add(ShortcutConflictRun);
+        UpdatePrintScreenOwner();
         if (!DesktopSession.IsWayland) return;
 
         var commands = App.ShortcutCommands().ToDictionary(c => c.Action, c => c.Command);
@@ -64,5 +65,22 @@ public partial class MainWindow
         ShortcutHintText.IsVisible = false;
         WaylandShortcutsText.IsVisible = bound.Count == 0;
         PortalShortcutsText.IsVisible = bound.Count > 0;
+    }
+
+    /// <summary>On GNOME, one button hands Print Screen to KillerShot or gives it back to the shell.</summary>
+    private void UpdatePrintScreenOwner()
+    {
+        bool gnome = Services.GnomeScreenshotKeys.Available;
+        PrintScreenOwnerButton.IsVisible = gnome;
+        if (gnome)
+            PrintScreenOwnerButton.SetResourceReference(ContentControl.ContentProperty,
+                Services.GnomeScreenshotKeys.HandedOver ? "Str_CS_GnomeGiveBack" : "Str_CS_GnomeHandOver");
+    }
+
+    private void TogglePrintScreenOwner()
+    {
+        if (Services.GnomeScreenshotKeys.HandedOver) Services.GnomeScreenshotKeys.GiveBack();
+        else Services.GnomeScreenshotKeys.HandOver();
+        UpdatePrintScreenOwner();
     }
 }

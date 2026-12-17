@@ -186,6 +186,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">جب تک KillerShot چل رہا ہو، Print Screen سے Snipping Tool کے بجائے KillerShot کھلتا ہے۔ KillerShot بند ہونے پر Print Screen دوبارہ Snipping Tool کھولتا ہے۔ Windows کی اپنی سیٹنگ تبدیل نہیں ہوتی، اور Win+Shift+S اب بھی Snipping Tool کھولتا ہے۔</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">کسی شارٹ کٹ پر کلک کریں، پھر نئی کیز دبائیں۔ Backspace اسے بند کر دیتا ہے اور Esc اسے برقرار رکھتا ہے۔</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">یہ شارٹ کٹ آپ کے ڈیسک ٹاپ کے پاس ہیں۔ کسی کو بدلنے کے لیے اس کی کی بورڈ سیٹنگز کھولیں اور KillerShot تلاش کریں۔ جس قطار میں کمانڈ دکھائی دے رہی ہے اس کی ابھی کوئی کی نہیں، اس لیے وہاں اسے چلانے والا شارٹ کٹ شامل کریں۔</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Print Screen کے لیے KillerShot استعمال کریں</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Print Screen واپس GNOME کو دیں</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Wayland پر کی بورڈ آپ کے ڈیسک ٹاپ کے پاس رہتا ہے، اس لیے KillerShot یہ کیز خود نہیں لے سکتا۔ اپنے ڈیسک ٹاپ کی کی بورڈ سیٹنگز میں ہر کمانڈ چلانے والا شارٹ کٹ شامل کریں، جیسے پہلی کے لیے Print Screen۔</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">کلک کریں، پھر نیا شارٹ کٹ دبائیں</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">عالمی شارٹ کٹس</sys:String>

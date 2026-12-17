@@ -249,6 +249,14 @@ namespace KillerShot.Shell
 #endif
         }
 
+        // Shown only on a GNOME desktop (Linux/Platform/CaptureSettingsPanel.Linux.cs).
+        private void PrintScreenOwner_Click(object sender, RoutedEventArgs e)
+        {
+#if !WINDOWS
+            TogglePrintScreenOwner();
+#endif
+        }
+
         /// <summary>One label and recorder button per action, in a two-column grid.</summary>
         private void BuildRecorderRows(Grid grid, (ShortcutAction Action, string LabelKey)[] actions)
         {

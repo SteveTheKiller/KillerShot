@@ -182,6 +182,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Ko KillerShot teče, tipka Print Screen odpre KillerShot namesto Orodja za izrezovanje. Ko je KillerShot zaprt, Print Screen spet odpre Orodje za izrezovanje. Nastavitev sistema Windows se ne spremeni, Win+Shift+S pa še vedno odpre Orodje za izrezovanje.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Klikni bližnjico in pritisni nove tipke. Backspace jo izklopi, Esc pa ohrani.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Te bližnjice upravlja namizje. Če želiš katero spremeniti, odpri njegove nastavitve tipkovnice in poišči KillerShot. Vrstica z ukazom še nima tipke, zato tam dodaj bližnjico, ki ga zažene.</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Uporabi KillerShot za Print Screen</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Vrni Print Screen okolju GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Na Waylandu tipkovnico upravlja namizje, zato KillerShot teh tipk ne more prevzeti sam. V nastavitvah tipkovnice namizja dodaj bližnjico, ki zažene vsak ukaz, na primer Print Screen za prvega.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Klikni in pritisni novo bližnjico</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">GLOBALNE BLIŽNJICE</sys:String>

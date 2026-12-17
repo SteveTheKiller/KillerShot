@@ -186,6 +186,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Mens KillerShot kjører, åpner Print Screen KillerShot i stedet for Utklippsverktøy. Når KillerShot er lukket, åpner Print Screen Utklippsverktøy igjen. Windows' egen innstilling endres ikke, og Win+Shift+S åpner fortsatt Utklippsverktøy.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Klikk en hurtigtast, og trykk de nye tastene. Tilbaketast slår den av, og Esc beholder den.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Skrivebordet ditt holder disse hurtigtastene. For å endre en, åpne tastaturinnstillingene og finn KillerShot. En rad med en kommando har ingen tast ennå, så legg til en hurtigtast der som kjører den.</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Bruk KillerShot for Print Screen</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Gi Print Screen tilbake til GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">På Wayland holder skrivebordet tastaturet for seg selv, så KillerShot kan ikke ta disse tastene selv. Legg til en hurtigtast som kjører hver kommando i skrivebordets tastaturinnstillinger, for eksempel Print Screen for den første.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Klikk, og trykk den nye hurtigtasten</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">GLOBALE HURTIGTASTER</sys:String>

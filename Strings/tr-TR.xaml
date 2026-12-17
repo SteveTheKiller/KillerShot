@@ -186,6 +186,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">KillerShot çalışırken Print Screen, Ekran Alıntısı Aracı yerine KillerShot'ı açar. KillerShot kapalıyken Print Screen yeniden Ekran Alıntısı Aracı'nı açar. Windows'un kendi ayarı değişmez ve Win+Shift+S hâlâ Ekran Alıntısı Aracı'nı açar.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Bir kısayola tıklayın, ardından yeni tuşlara basın. Geri tuşu kapatır, Esc olduğu gibi bırakır.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Bu kısayolları masaüstünüz tutar. Birini değiştirmek için masaüstünün klavye ayarlarını açıp KillerShot'ı bulun. Komut gösteren satırın henüz bir tuşu yok, bu yüzden orada onu çalıştıran bir kısayol ekleyin.</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Print Screen için KillerShot'ı kullan</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Print Screen'i GNOME'a geri ver</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Wayland'de klavye masaüstünüzde kalır, bu yüzden KillerShot bu tuşları kendisi alamaz. Masaüstünüzün klavye ayarlarında her komutu çalıştıran bir kısayol ekleyin; örneğin ilki için Print Screen.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Tıklayın, ardından yeni kısayola basın</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">GENEL KISAYOLLAR</sys:String>

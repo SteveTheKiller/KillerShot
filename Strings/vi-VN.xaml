@@ -186,6 +186,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">Khi KillerShot đang chạy, Print Screen mở KillerShot thay vì Công cụ Cắt. Khi KillerShot đã đóng, Print Screen lại mở Công cụ Cắt. Cài đặt của Windows không bị thay đổi, và Win+Shift+S vẫn mở Công cụ Cắt.</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">Bấm vào một phím tắt rồi nhấn phím mới. Backspace sẽ tắt nó, Esc giữ nguyên.</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">Màn hình nền của bạn giữ các phím tắt này. Để đổi một phím, hãy mở cài đặt bàn phím của nó và tìm KillerShot. Hàng hiện một lệnh thì chưa có phím, nên hãy thêm ở đó một phím tắt chạy lệnh ấy.</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Dùng KillerShot cho phím Print Screen</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Trả phím Print Screen lại cho GNOME</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Trên Wayland, bàn phím do màn hình nền giữ, nên KillerShot không thể tự nhận các phím này. Trong cài đặt bàn phím của màn hình nền, hãy thêm một phím tắt chạy từng lệnh, chẳng hạn Print Screen cho lệnh đầu tiên.</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">Bấm rồi nhấn phím tắt mới</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">PHÍM TẮT TOÀN CỤC</sys:String>

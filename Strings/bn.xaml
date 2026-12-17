@@ -186,6 +186,8 @@
     <sys:String x:Key="Str_CS_PrintScreenKeyHint">KillerShot চালু থাকলে প্রিন্ট স্ক্রিন স্নিপিং টুলের বদলে KillerShot খোলে। KillerShot বন্ধ থাকলে প্রিন্ট স্ক্রিন আবার স্নিপিং টুল খোলে। Windows-এর নিজস্ব সেটিং বদলায় না, এবং Win+Shift+S এখনও স্নিপিং টুল খোলে।</sys:String>
     <sys:String x:Key="Str_CS_RecordHint">একটি শর্টকাটে ক্লিক করে নতুন কী চাপুন। Backspace এটি বন্ধ করে, Esc আগের মতো রাখে।</sys:String>
     <sys:String x:Key="Str_CS_PortalShortcuts">এই শর্টকাটগুলো আপনার ডেস্কটপের কাছে থাকে। কোনোটি বদলাতে ডেস্কটপের কীবোর্ড সেটিংস খুলে KillerShot খুঁজুন। যে সারিতে কমান্ড দেখাচ্ছে তার এখনও কোনো কী নেই, তাই সেখানে সেটি চালানোর একটি শর্টকাট যোগ করুন।</sys:String>
+    <sys:String x:Key="Str_CS_GnomeHandOver">Print Screen-এর জন্য KillerShot ব্যবহার করুন</sys:String>
+    <sys:String x:Key="Str_CS_GnomeGiveBack">Print Screen আবার GNOME-কে ফিরিয়ে দিন</sys:String>
     <sys:String x:Key="Str_CS_WaylandShortcuts">Wayland-এ কীবোর্ড আপনার ডেস্কটপের হাতে থাকে, তাই KillerShot নিজে এই কীগুলো নিতে পারে না। ডেস্কটপের কীবোর্ড সেটিংসে প্রতিটি কমান্ড চালানোর জন্য একটি শর্টকাট যোগ করুন, যেমন প্রথমটির জন্য Print Screen।</sys:String>
     <sys:String x:Key="Str_CS_RecordTip">ক্লিক করে নতুন শর্টকাট চাপুন</sys:String>
     <sys:String x:Key="Str_CS_Shortcuts">গ্লোবাল শর্টকাট</sys:String>

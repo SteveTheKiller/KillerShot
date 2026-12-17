@@ -878,6 +878,9 @@
                                                    FontSize="10" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
                                         <TextBlock x:Name="PortalShortcutsText" Text="{DynamicResource Str_CS_PortalShortcuts}" Foreground="{DynamicResource DimTextBrush}"
                                                    FontSize="10" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
+                                        <!-- GNOME keeps Print Screen for its own screenshot tool; this hands the keys to KillerShot and back. -->
+                                        <Button x:Name="PrintScreenOwnerButton" Style="{StaticResource OutlineButton}" Padding="10,3" Margin="0,6,0,0"
+                                                HorizontalAlignment="Left" Visibility="Collapsed" Click="PrintScreenOwner_Click"/>
                                         <TextBlock x:Name="ShortcutConflictText" Visibility="Collapsed" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"
                                                    Foreground="{DynamicResource TextBrush}"><Run x:Name="ShortcutConflictRun"/><Run Text=" "/><Hyperlink Click="PrintScreenSetting_Click" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="None"><Run Text="{DynamicResource Str_CS_OpenWindowsSetting}"/></Hyperlink></TextBlock>
 
