@@ -1,6 +1,6 @@
 # KillerShot Changelog
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-18
 
 ### Fixed
 - The library's carousel cards sit on the theme's menu color, so a picture's card and its details no longer blend into the pane behind them in 98SE and other themes.
