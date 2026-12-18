@@ -92,7 +92,9 @@ internal static class SelfTestNovemberUi
                 dialog.UpdateLayout();
                 try
                 {
-                    var title = Descendants(dialog).OfType<Border>().Single(border => Panel.GetZIndex(border) == 1);
+                    // The caption is the shared DialogTitleBar (1.4.0); its Border carries the drag handler.
+                    var bar = Descendants(dialog).OfType<Controls.DialogTitleBar>().Single();
+                    var title = (Border)bar.Content;
                     title.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left)
                     { RoutedEvent = UIElement.MouseLeftButtonDownEvent });
                 }

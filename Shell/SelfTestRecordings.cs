@@ -197,9 +197,12 @@ internal static class SelfTestRecordings
             library.SetView("shelves");
             await library.ListingTask.WaitAsync(TimeSpan.FromSeconds(5));
             window.UpdateLayout();
-            var flow = (CoverFlow)library.FindName("BigFlow");
-            if (navigation.Source != FolderCaptures.RecordingsSource || flow.Items.Count != 3 || !flow.Items.All(VideoCaptures.IsVideo))
-                throw new InvalidOperationException($"The Recordings collection showed {flow.Items.Count} items.");
+            // Shelves draws each collection as its own carousel row in RowsList (the single Carousel view is gone).
+            await Task.Delay(300);
+            window.UpdateLayout();
+            var shown = Shelves((DependencyObject)library.FindName("RowsList")).SelectMany(row => row.Items).ToList();
+            if (navigation.Source != FolderCaptures.RecordingsSource || shown.Count != 3 || !shown.All(VideoCaptures.IsVideo))
+                throw new InvalidOperationException($"The Recordings collection showed {shown.Count} items.");
             await Task.Delay(800);
             window.UpdateLayout();
             var flowContent = (FrameworkElement)window.Content;
@@ -239,6 +242,16 @@ internal static class SelfTestRecordings
             CaptureLibrary.Close();
             File.WriteAllLines(Path.Combine(folder, "recordings-report.txt"), report);
             App.Instance.Shutdown(code);
+        }
+    }
+
+    private static IEnumerable<CoverFlow> Shelves(DependencyObject root)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is CoverFlow { IsVisible: true } flow) yield return flow;
+            else foreach (var nested in Shelves(child)) yield return nested;
         }
     }
 

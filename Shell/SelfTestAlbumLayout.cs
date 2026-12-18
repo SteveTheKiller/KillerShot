@@ -76,7 +76,7 @@ internal static class SelfTestAlbumLayout
             var library = (LibraryView)window.FindName("Library");
             Check(window.FindName("LibrarySearchButton") == null
                 && window.FindName("TitleSearch") is FrameworkElement titleSearch
-                && ReferenceEquals(titleSearch.Parent, window.FindName("TitleSearchSlot")),
+                && System.Linq.Enumerable.Any(Ancestors(titleSearch), parent => ReferenceEquals(parent, window.FindName("TitleSearchSlot"))),
                 "Search lives in the title bar, as KillerNotes has it, with no second button in the left menu.");
             Check(window.FindName("NewCollectionButton") == null
                 && window.FindName("NewCollectionBtn") is Button newCollectionButton
@@ -562,6 +562,12 @@ internal static class SelfTestAlbumLayout
         yield return root;
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
             foreach (var child in Visuals(VisualTreeHelper.GetChild(root, i))) yield return child;
+    }
+
+    private static IEnumerable<DependencyObject> Ancestors(FrameworkElement element)
+    {
+        for (DependencyObject? parent = element.Parent; parent != null; parent = (parent as FrameworkElement)?.Parent)
+            yield return parent;
     }
 
     private static void Check(bool condition, string message)

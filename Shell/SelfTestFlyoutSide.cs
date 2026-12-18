@@ -121,8 +121,9 @@ internal static class SelfTestFlyoutSide
                     german.IsChecked = true;
                     await Task.Delay(300);
                     if (LocaleManager.Current != Locale.De) throw new InvalidOperationException("Picking Deutsch did not change the language.");
-                    if (menu.IsOpen) throw new InvalidOperationException("The language menu stayed open after a pick.");
-                    report.Add("carousel below LangMenu: Deutsch applied PASS");
+                    // Since 1.3.1 the menu stays open after a pick, so another language is one click away.
+                    if (!menu.IsOpen) throw new InvalidOperationException("The language menu closed after a pick.");
+                    report.Add("carousel below LangMenu: Deutsch applied, menu still open PASS");
                     LocaleManager.Apply(Locale.EnUS);
                 }
                 menu.IsOpen = false;

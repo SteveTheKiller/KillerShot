@@ -331,8 +331,10 @@ internal static class SelfTestFilesSafety
                 async Task<(double Ms, bool Null)> Request()
                 {
                     var clock = System.Diagnostics.Stopwatch.StartNew();
-                    var image = await observer.Capture(() => IconCache.ForAsync(blockedPath, 256));
-                    return (clock.Elapsed.TotalMilliseconds, image == null);
+                    // A held file times out to the type icon (never a blank tile), so a timeout is a tile
+                    // without its thumbnail rather than a null picture.
+                    var tile = await observer.Capture(() => IconCache.ForTileAsync(blockedPath, 256));
+                    return (clock.Elapsed.TotalMilliseconds, !tile.IsThumbnail);
                 }
                 var pending = Enumerable.Range(0, 16).Select(_ => Request()).ToArray();
                 if (wave == 0)
@@ -387,7 +389,7 @@ internal static class SelfTestFilesSafety
             Available = provider != null;
             if (provider != null) EnableEvents(provider, EventLevel.Informational, (EventKeywords)0x43);
         }
-        public Task<ImageSource?> Capture(Func<Task<ImageSource?>> request)
+        public Task<T> Capture<T>(Func<Task<T>> request)
         {
             Volatile.Write(ref _captureThread, Environment.CurrentManagedThreadId);
             try { return request(); }

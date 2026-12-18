@@ -80,6 +80,15 @@ internal static class SelfTestFlyoutScroll
                     string prefix = theme + "-" + kind;
                     Rect barBounds = Bounds(bar, card), closeBounds = Bounds(close, card);
                     report.Add($"{prefix} card={card.ActualWidth:F1}x{card.ActualHeight:F1} bar={barBounds} close={closeBounds} extent={scroll.ScrollableHeight:F1}");
+                    if (kind == "Capture")
+                    {
+                        // Capture settings are split into tabs (2.0), so each tab fits a short window whole.
+                        Check(scroll.ScrollableHeight == 0, prefix + " tabbed card must fit without scrolling", failures);
+                        CheckCues(scroll, false, false, theme, prefix + " top", failures);
+                        Render(card, Path.Combine(folder, prefix + "-top.png"));
+                        window.TestCloseOverlays();
+                        continue;
+                    }
                     Check(scroll.ScrollableHeight > 0, prefix + " short card must overflow", failures);
                     Check(Math.Abs(card.ActualWidth - barBounds.Right) <= 1, prefix + " scrollbar must touch the card's inner right edge", failures);
                     Check(!PositiveIntersection(barBounds, closeBounds), prefix + " scrollbar and Close hit areas must not overlap", failures);
@@ -93,14 +102,6 @@ internal static class SelfTestFlyoutScroll
                     await SettleOn(layoutRoot, 1024, 460);
                     CheckCues(scroll, true, false, theme, prefix + " bottom", failures);
                     Render(card, Path.Combine(folder, prefix + "-bottom.png"));
-                    if (kind == "Capture")
-                    {
-                        var print = (CheckBox)window.FindName("PrintShrinkToggle");
-                        var after = (CheckBox)window.FindName("NotifyToggle");
-                        // Printing sits in the right column so the two columns end at about the same height.
-                        Check(Bounds(print, card).Left > Bounds(after, card).Right,
-                            prefix + " Printing must sit in the right column, beside After capture", failures);
-                    }
                     window.TestCloseOverlays();
                 }
                 window.SettingsWindowLimit = new Size(1024, 820);
@@ -127,9 +128,11 @@ internal static class SelfTestFlyoutScroll
                 var narrowCard = (FrameworkElement)VisualTreeHelper.GetParent(normalScroll);
                 var narrowBar = (ScrollBar)normalScroll.Template.FindName("PART_VerticalScrollBar", normalScroll);
                 Check(narrowCard.ActualWidth <= 592, theme + " narrow settings must fit inside the window", failures);
-                Check(Math.Abs(narrowCard.ActualWidth - Bounds(narrowBar, narrowCard).Right) <= 1,
+                // A tab that still overflows the narrow window keeps its scrollbar at the card's edge.
+                bool narrowOverflows = normalScroll.ScrollableHeight > 0;
+                Check(!narrowOverflows || Math.Abs(narrowCard.ActualWidth - Bounds(narrowBar, narrowCard).Right) <= 1,
                     theme + " narrow scrollbar must remain at the card edge", failures);
-                CheckCues(normalScroll, false, true, theme, theme + " narrow", failures);
+                CheckCues(normalScroll, false, narrowOverflows, theme, theme + " narrow", failures);
                 Render(narrowCard, Path.Combine(folder, theme + "-Capture-narrow.png"));
                 window.TestCloseOverlays();
                 window.Close();
