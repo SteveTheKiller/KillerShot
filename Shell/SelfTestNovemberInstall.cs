@@ -27,7 +27,7 @@ internal static class SelfTestNovemberInstall
             PerUserHelperUninstall(folder);
             report.Add("per-user uninstall removes the Print Screen helper before the worker, silent mode reports it as a leftover, and a helper relaunch is never rejected PASS");
             CameraInstall(folder);
-            report.Add("the camera installs, replaces an older one that Windows still has open, refuses an unsigned one and leaves nothing registered after removal PASS");
+            report.Add("the camera installs, replaces an older one that Windows still has open, refuses an unsigned one, leaves nothing registered after removal, keeps a newer build and stays while another copy uses it PASS");
             CompanionConfigurationRequired(folder);
             report.Add("configured companion requires complete launch arguments before publication is prepared PASS");
             ConfiguredCompanionLaunch(folder, fail: false);
@@ -171,6 +171,26 @@ internal static class SelfTestNovemberInstall
             Check(CameraSetup.IsInstalled(target, classes), "The older camera was not replaced.");
             CameraSetup.Remove(target, classes);
             Check(!File.Exists(target), "The camera stayed after removal.");
+
+            // Another copy put a newer camera build here: this copy leaves it alone.
+            File.WriteAllText(target, "a newer camera");
+            CameraSetup.MarkBuild(classes, CameraSetup.Build + 1);
+            CameraSetup.Install(target, classes, requireSignature: false);
+            Check(File.ReadAllText(target) == "a newer camera", "An older copy replaced a newer camera.");
+            CameraSetup.Remove(target, classes);
+
+            // Copies that use the camera: removing one keeps it for the others, and a copy whose file
+            // is gone no longer counts.
+            using (var users = classes.CreateSubKey("CameraUsers"))
+            {
+                string first = Path.Combine(folder, "user-a", "KillerShot.exe"), second = Path.Combine(folder, "user-b", "KillerShot.exe");
+                foreach (string exe in new[] { first, second }) { Directory.CreateDirectory(Path.GetDirectoryName(exe)!); File.WriteAllText(exe, "copy"); }
+                CameraSetup.AddUser(first, users);
+                CameraSetup.AddUser(second, users);
+                Check(!CameraSetup.RemoveUser(first, users), "Removing one copy dropped the camera for the other.");
+                File.Delete(second);
+                Check(CameraSetup.RemoveUser(first, users), "A copy that is gone still kept the camera.");
+            }
         }
         finally
         {

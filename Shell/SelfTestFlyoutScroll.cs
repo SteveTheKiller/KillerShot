@@ -57,10 +57,12 @@ internal static class SelfTestFlyoutScroll
                     settings.UpdateLayout();
                 }
                 // Measure the real window content without creating an HWND or moving focus.
-                foreach (string kind in new[] { "Capture", "Video", "Help" })
+                // Capture settings are tabbed (2.0): a tab fits a 460 px window whole, and a 260 px window
+                // still makes it scroll, so the overflow checks run on that short window.
+                foreach (var (kind, height) in new[] { ("Capture", 460.0), ("Capture", 260.0), ("Video", 460.0), ("Help", 460.0) })
                 {
-                    Layout(root, 1024, 460);
-                    window.SettingsWindowLimit = new Size(1024, 460);
+                    Layout(root, 1024, height);
+                    window.SettingsWindowLimit = new Size(1024, height);
                     if (kind == "Capture") window.TestShowCaptureSettings();
                     else if (kind == "Video") window.TestShowVideoSettings();
                     else window.TestShowShortcuts(false);
@@ -71,18 +73,17 @@ internal static class SelfTestFlyoutScroll
                     var scroll = (ScrollViewer)window.FindName(kind == "Help" ? "KsListHostScroll" : kind + "SettingsScroll");
                     overlay.BeginAnimation(UIElement.OpacityProperty, null);
                     overlay.Opacity = 1;
-                    await SettleOn(layoutRoot, 1024, 460);
+                    await SettleOn(layoutRoot, 1024, height);
                     var card = (FrameworkElement)VisualTreeHelper.GetParent(scroll);
                     if (kind == "Help") card = (FrameworkElement)VisualTreeHelper.GetParent(card);
                     var close = Descendants<Button>(card).First(b => b.Visibility == Visibility.Visible
                         && b.ToolTip?.ToString() == LocaleManager.Loc("Str_Sys_Close"));
                     var bar = (ScrollBar)scroll.Template.FindName("PART_VerticalScrollBar", scroll);
-                    string prefix = theme + "-" + kind;
+                    string prefix = theme + "-" + kind + (height < 460 ? "-short" : "");
                     Rect barBounds = Bounds(bar, card), closeBounds = Bounds(close, card);
                     report.Add($"{prefix} card={card.ActualWidth:F1}x{card.ActualHeight:F1} bar={barBounds} close={closeBounds} extent={scroll.ScrollableHeight:F1}");
-                    if (kind == "Capture")
+                    if (kind == "Capture" && height >= 460)
                     {
-                        // Capture settings are split into tabs (2.0), so each tab fits a short window whole.
                         Check(scroll.ScrollableHeight == 0, prefix + " tabbed card must fit without scrolling", failures);
                         CheckCues(scroll, false, false, theme, prefix + " top", failures);
                         Render(card, Path.Combine(folder, prefix + "-top.png"));
@@ -95,11 +96,11 @@ internal static class SelfTestFlyoutScroll
                     Render(card, Path.Combine(folder, prefix + "-top.png"));
                     CheckCues(scroll, false, true, theme, prefix + " top", failures);
                     scroll.ScrollToVerticalOffset(scroll.ScrollableHeight / 2);
-                    await SettleOn(layoutRoot, 1024, 460);
+                    await SettleOn(layoutRoot, 1024, height);
                     CheckCues(scroll, true, true, theme, prefix + " middle", failures);
                     Render(card, Path.Combine(folder, prefix + "-middle.png"));
                     scroll.ScrollToBottom();
-                    await SettleOn(layoutRoot, 1024, 460);
+                    await SettleOn(layoutRoot, 1024, height);
                     CheckCues(scroll, true, false, theme, prefix + " bottom", failures);
                     Render(card, Path.Combine(folder, prefix + "-bottom.png"));
                     window.TestCloseOverlays();

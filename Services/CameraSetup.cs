@@ -110,22 +110,34 @@ namespace KillerShot.Services
         internal static void AddUser(string exe)
         {
             using var users = Registry.LocalMachine.CreateSubKey(UsersKey);
-            users.SetValue(exe, 1, RegistryValueKind.DWord);
+            AddUser(exe, users);
         }
+
+        internal static void AddUser(string exe, RegistryKey users) => users.SetValue(exe, 1, RegistryValueKind.DWord);
 
         /// <summary>Takes this KillerShot.exe off the camera's users, and any user whose file is gone, then
         /// removes the camera when no copy is left that uses it.</summary>
         internal static void RemoveUser(string exe)
         {
-            int left;
+            bool last;
             using (var users = Registry.LocalMachine.OpenSubKey(UsersKey, writable: true))
-            {
-                if (users != null)
-                    foreach (string user in users.GetValueNames())
-                        if (string.Equals(user, exe, StringComparison.OrdinalIgnoreCase) || !File.Exists(user)) users.DeleteValue(user, false);
-                left = users?.ValueCount ?? 0;
-            }
-            if (left == 0) Remove();
+                last = RemoveUser(exe, users);
+            if (last) Remove();
+        }
+
+        /// <summary>True when no copy that still exists uses the camera.</summary>
+        internal static bool RemoveUser(string exe, RegistryKey? users)
+        {
+            if (users == null) return true;
+            foreach (string user in users.GetValueNames())
+                if (string.Equals(user, exe, StringComparison.OrdinalIgnoreCase) || !File.Exists(user)) users.DeleteValue(user, false);
+            return users.ValueCount == 0;
+        }
+
+        internal static void MarkBuild(RegistryKey classes, int build)
+        {
+            using var key = classes.CreateSubKey(ClassId);
+            key.SetValue(BuildValue, build, RegistryValueKind.DWord);
         }
 
         internal static void Remove(string target, RegistryKey? classes)
