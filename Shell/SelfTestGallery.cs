@@ -77,6 +77,12 @@ internal static class SelfTestGallery
                 new("video-settings", false, (win, v) => { v.TestSet("shelves", "collection", ""); win.TestShowVideoSettings(); return Task.CompletedTask; }),
                 new("shortcuts", false, (win, v) => { v.TestSet("grid", "collection", ""); win.TestShowShortcuts(true); return Task.CompletedTask; }),
             };
+            // The Scenes page last, each scene at its own window size, built from the source folder's pictures.
+            var pictures = new DirectoryInfo(source).EnumerateFiles("*.jpg").OrderBy(f => f.Name).Select(f => f.FullName).ToList();
+            string icon = Directory.EnumerateFiles(source, "*icon*.png").FirstOrDefault() ?? "";
+            if (pictures.Count > 0)
+                foreach (var (name, which, width, height) in new[] { ("scenes-walkthrough", 0, 1500, 940), ("scenes-side-by-side", 1, 1360, 860), ("scenes-camera-on", 2, 1440, 900), ("scenes-text", 3, 1280, 820) })
+                    scenes.Add(new(name, true, (win, _) => { win.Width = width; win.Height = height; win.TestSceneShowcase(which, pictures, icon); return Task.CompletedTask; }));
             var themes = Enum.GetValues<Theme>();
             var accents = Enum.GetValues<Accent>();
             string[] previews = ["pile", "stack", "grid", "mini"];

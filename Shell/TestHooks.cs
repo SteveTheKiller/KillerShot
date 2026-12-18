@@ -45,6 +45,58 @@ namespace KillerShot.Shell
             LeaveScenes();
         }
 
+        /// <summary>Landing page scenes made of pictures and text, since a lab machine has no webcam:
+        /// a walkthrough with a picture in the corner, two pictures side by side, a be right back card
+        /// with the camera on, and a title over a blurred picture. Shows scene <paramref name="which"/>.</summary>
+        internal void TestSceneShowcase(int which, IReadOnlyList<string> pictures, string icon)
+        {
+            if (!_scenesShown) ShowScenes();
+            if (Studio.Set.Scenes.Count == 0)
+            {
+                Scenes.SceneSource Picture(int i, Scenes.SceneRect place, Scenes.SourceShape shape = Scenes.SourceShape.Rectangle, bool border = false) =>
+                    new() { Kind = Scenes.SourceKind.Picture, Target = pictures[i % pictures.Count], Place = place, Shape = shape, Border = border };
+                Scenes.SceneSource Line(string text, Scenes.SceneRect place, Scenes.TextFace face, bool plate = false) =>
+                    new() { Kind = Scenes.SourceKind.Text, Text = text, Place = place, Face = face, Plate = plate };
+                var blurred = Picture(2, Scenes.SceneRect.Full);
+                blurred.Effects["Blur"] = 60;
+                blurred.Effects["Brightness"] = -35;
+                var logo = new Scenes.SceneSource { Kind = Scenes.SourceKind.Picture, Target = icon, Place = new(0.43, 0.14, 0.14, 0.25), Shape = Scenes.SourceShape.Circle, Fit = Scenes.SourceFit.Whole };
+                Studio.Set.Add(new Scenes.Scene { Name = "Walkthrough", Sources =
+                [
+                    Picture(0, Scenes.SceneRect.Full),
+                    Picture(1, new(0.70, 0.66, 0.27, 0.29), Scenes.SourceShape.Rounded, border: true),
+                    Line("What's new in 2.0", new(0.03, 0.83, 0.42, 0.1), Scenes.TextFace.Headline, plate: true),
+                ] });
+                Studio.Set.Add(new Scenes.Scene { Name = "Side by side", Sources =
+                [
+                    Picture(3, new(0.02, 0.2, 0.47, 0.62), Scenes.SourceShape.Rounded, border: true),
+                    Picture(4, new(0.51, 0.2, 0.47, 0.62), Scenes.SourceShape.Rounded, border: true),
+                    Line("Before and after", new(0.1, 0.05, 0.8, 0.11), Scenes.TextFace.Headline),
+                ] });
+                Studio.Set.Add(new Scenes.Scene { Name = "Be right back", Sources =
+                [
+                    blurred, logo,
+                    Line("Be right back", new(0.1, 0.44, 0.8, 0.16), Scenes.TextFace.Headline),
+                    Line("Grabbing a coffee, back in five", new(0.1, 0.62, 0.8, 0.07), Scenes.TextFace.Plain),
+                ] });
+                Studio.Set.Add(new Scenes.Scene { Name = "Starting soon", Sources =
+                [
+                    Picture(5, Scenes.SceneRect.Full),
+                    Line("Starting soon", new(0.05, 0.06, 0.5, 0.12), Scenes.TextFace.Headline, plate: true),
+                ] });
+                Studio.Edited();
+            }
+            var scene = Studio.Set.Scenes[which % Studio.Set.Scenes.Count];
+            Studio.SwitchTo(scene.Id);
+            Camera.Pretend(which % 4 == 2 ? Scenes.CameraState.On : Scenes.CameraState.Off);
+            _scenesPage!.Select((which % 4) switch
+            {
+                0 => scene.Sources[1].Id,
+                3 => scene.Sources[^1].Id,
+                _ => null,
+            });
+        }
+
         internal void TestShowCaptureSettings() => ShowCaptureSettings();
 
 #if !WINDOWS
