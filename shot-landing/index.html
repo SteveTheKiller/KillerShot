@@ -146,7 +146,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 }
 @media (max-width: 420px) { .lin-dl { grid-template-columns: minmax(0, 1fr); } }
 </style>
-<link rel="stylesheet" href="landing-tabs.css?v=9">
+<link rel="stylesheet" href="landing-tabs.css?v=10">
 <link rel="stylesheet" href="sums.css?v=4">
 </head>
 <body class="kp-tabbed" data-tabs="home">
@@ -270,11 +270,11 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <h2 class="sec-h" id="features-title" data-i18n="features_h">What it does</h2>
 <div class="tabs" role="tablist">
 <button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_album">Album &amp; search</button>
+<button class="tab" type="button" role="tab" id="grp-tab-5" aria-controls="grp-5" aria-selected="false" data-tab="5" data-i18n="grp_linux">Linux</button>
 <button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_capture">Capture</button>
 <button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_edit">Edit &amp; record</button>
 <button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_automate">Print &amp; automate</button>
 <button class="tab" type="button" role="tab" id="grp-tab-4" aria-controls="grp-4" aria-selected="false" data-tab="4" data-i18n="grp_privacy">Privacy &amp; setup</button>
-<button class="tab" type="button" role="tab" id="grp-tab-5" aria-controls="grp-5" aria-selected="false" data-tab="5" data-i18n="grp_linux">Linux</button>
 </div>
 <div class="feature-stage first-on">
 <div class="tabpanel on" data-panel="0" id="grp-0" role="tabpanel" aria-labelledby="grp-tab-0">
@@ -287,41 +287,6 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="feature-card"><h3 data-i18n="f_strip_t">The collection strip</h3><p data-i18n="f_strip_d">With a picture open, the rest of its collection runs in a photo carousel above or below it, and the collections sit in a sidebar to the left or right. Move either with Alt+Shift and an arrow key, or minimize the sidebar to one line per collection.</p></div>
 <div class="feature-card"><h3 data-i18n="f_folder_t">Your Screenshots folder, live</h3><p data-i18n="f_folder_d">Windows' own Screenshots folder shows up as a collection, read straight from the files, so new pictures appear as they arrive. Add any of them to the encrypted album to keep it there.</p></div>
 <div class="feature-card"><h3><span data-i18n="hk_files">Files</span> (F6)</h3><p data-i18n="f_files_d">Press F6 to browse folders in tabs, in list, icons or details view. Rename, copy, move and recycle files, star the folders you use, export a listing as CSV or HTML, open images in the editor, or turn a folder of pictures into one PDF with Make PDF when KillerPDF is installed. Files stay in their original folders.</p></div>
-</div>
-</div>
-<div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
-<button class="fx-shot" type="button" data-idx="1"><img src="screenshots/09.jpg" alt="" width="1230" height="790" loading="lazy"></button>
-<div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_prtsc_t">Print Screen, taken over</h3><p data-i18n="f_prtsc_d">Plain Print Screen starts a region rectangle. Alt+Print Screen takes the active window, Ctrl+Print Screen the monitor under the pointer, Shift+Print Screen every monitor, and Ctrl+Shift+Print Screen starts or stops a recording. One switch, in App Settings or the tray menu, takes Print Screen back from Snipping Tool. Every shortcut can be changed or turned off.</p></div>
-<div class="feature-card"><h3 data-i18n="f_frozen_t">Frozen desktop</h3><p data-i18n="f_frozen_d">The whole desktop is copied the moment you press the key, so open menus and tooltips stay in the picture and the selection overlay never does. Drag a rectangle across monitors with different scaling; Window mode lets you highlight and click a window. Escape or a right-click cancels with nothing copied.</p></div>
-<div class="feature-card"><h3 data-i18n="f_window_t">Window capture</h3><p data-i18n="f_window_d">Window mode uses Windows Graphics Capture, so a window that is partly covered still comes out whole, and its rounded corners are filled from the desktop behind it. Turn on window picking to click the window you want instead of taking the active one.</p></div>
-<div class="feature-card"><h3 data-i18n="f_clipboard_t">Clipboard first</h3><p data-i18n="f_clipboard_d">Every capture goes straight to the clipboard as PNG for apps that read it and as a standard bitmap for everything else. A clipboard another program is holding is retried, then reported instead of silently skipped.</p></div>
-<div class="feature-card"><h3 data-i18n="f_save_t">Save without asking</h3><p data-i18n="f_save_d">Captures can also save straight into a folder, Windows' own Screenshots folder by default, named from a pattern with the date, time, mode and size. Choose PNG or JPEG with a quality setting, add a delay of up to 30 seconds, or have KillerShot ask where to save each one.</p></div>
-</div>
-</div>
-<div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
-<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/06.jpg" alt="" width="1500" height="890" loading="lazy"></button>
-<div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_editor_t">Editor</h3><p data-i18n="f_editor_d">Pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, plus select and move, 50 steps of undo and redo, Fit and 100% zoom. The finished picture exports at the capture's exact pixel size, and the colors you pick are the colors you get.</p></div>
-<div class="feature-card"><h3 data-i18n="f_redact_t">Redaction that holds</h3><p data-i18n="f_redact_d">Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and covers each one with a box you can remove before saving. The saved file and the clipboard copy carry the flattened pixels, so nothing hidden rides along underneath.</p></div>
-<div class="feature-card"><h3 data-i18n="f_record_t">Screen recording</h3><p data-i18n="f_record_d">Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. A countdown, then a frame and a Pause, Stop and Discard bar that never appear in the video. Recordings show up in the library, as plain video files or inside the encrypted album, your choice.</p></div>
-<div class="feature-card"><h3 data-i18n="f_gif_t">GIFs that stay small</h3><p data-i18n="f_gif_d">The GIF encoder was written for KillerShot. Each frame stores only what changed, with its own palette, and the size, color count, frame rate and looping are yours to set.</p></div>
-</div>
-</div>
-<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
-<button class="fx-shot" type="button" data-idx="2"><img src="screenshots/07.jpg" alt="" width="1340" height="860" loading="lazy"></button>
-<div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_print_t">Print</h3><p data-i18n="f_print_d">Print the capture from the editor with Ctrl+P or straight from the tray, with options to shrink, enlarge and rotate it to fit the page.</p></div>
-<div class="feature-card"><h3 data-i18n="f_cli_t">Command line ready</h3><p data-i18n="f_cli_d">Capture a monitor, window, rectangle or every monitor, record for a set time, and list, search, copy or export library captures from scripts and scheduled tasks, with JSON output and dependable exit codes. <a href="help.html#command-line">See every command.</a></p></div>
-<div class="feature-card"><h3 data-i18n="f_mcp_t">Works with KillerMCP</h3><p data-i18n="f_mcp_d">Agents connected through KillerMCP can list monitors and windows, take screenshots and recordings, and open an image in the editor on your screen. <a href="mcp.html">See the tools.</a></p></div>
-</div>
-</div>
-<div class="tabpanel" data-panel="4" id="grp-4" role="tabpanel" aria-labelledby="grp-tab-4">
-<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/10.jpg" alt="" width="1306" height="860" loading="lazy"></button>
-<div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">No account, no analytics and nothing uploaded. Captures stay on your PC unless you paste, save or share them yourself.</p></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fourteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 28 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
-<div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
 </div>
 <div class="tabpanel" data-panel="5" id="grp-5" role="tabpanel" aria-labelledby="grp-tab-5">
@@ -361,6 +326,41 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="feature-card"><h3 data-i18n="f_lin_keys_t">Print Screen</h3><p data-i18n="f_lin_keys_d">On Linux, Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures: KillerShot's capture settings list the command to bind to a key for each one.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_cam_t">Camera for video calls</h3><p data-i18n="f_lin_cam_d">A scene's camera appears in video calls through v4l2loopback, so Teams, Zoom and browsers can pick it. It needs the v4l2loopback module installed.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_album_t">The album's key</h3><p data-i18n="f_lin_album_d">On Linux the album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
+<button class="fx-shot" type="button" data-idx="1"><img src="screenshots/09.jpg" alt="" width="1230" height="790" loading="lazy"></button>
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_prtsc_t">Print Screen, taken over</h3><p data-i18n="f_prtsc_d">Plain Print Screen starts a region rectangle. Alt+Print Screen takes the active window, Ctrl+Print Screen the monitor under the pointer, Shift+Print Screen every monitor, and Ctrl+Shift+Print Screen starts or stops a recording. One switch, in App Settings or the tray menu, takes Print Screen back from Snipping Tool. Every shortcut can be changed or turned off.</p></div>
+<div class="feature-card"><h3 data-i18n="f_frozen_t">Frozen desktop</h3><p data-i18n="f_frozen_d">The whole desktop is copied the moment you press the key, so open menus and tooltips stay in the picture and the selection overlay never does. Drag a rectangle across monitors with different scaling; Window mode lets you highlight and click a window. Escape or a right-click cancels with nothing copied.</p></div>
+<div class="feature-card"><h3 data-i18n="f_window_t">Window capture</h3><p data-i18n="f_window_d">Window mode uses Windows Graphics Capture, so a window that is partly covered still comes out whole, and its rounded corners are filled from the desktop behind it. Turn on window picking to click the window you want instead of taking the active one.</p></div>
+<div class="feature-card"><h3 data-i18n="f_clipboard_t">Clipboard first</h3><p data-i18n="f_clipboard_d">Every capture goes straight to the clipboard as PNG for apps that read it and as a standard bitmap for everything else. A clipboard another program is holding is retried, then reported instead of silently skipped.</p></div>
+<div class="feature-card"><h3 data-i18n="f_save_t">Save without asking</h3><p data-i18n="f_save_d">Captures can also save straight into a folder, Windows' own Screenshots folder by default, named from a pattern with the date, time, mode and size. Choose PNG or JPEG with a quality setting, add a delay of up to 30 seconds, or have KillerShot ask where to save each one.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
+<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/06.jpg" alt="" width="1500" height="890" loading="lazy"></button>
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_editor_t">Editor</h3><p data-i18n="f_editor_d">Pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, plus select and move, 50 steps of undo and redo, Fit and 100% zoom. The finished picture exports at the capture's exact pixel size, and the colors you pick are the colors you get.</p></div>
+<div class="feature-card"><h3 data-i18n="f_redact_t">Redaction that holds</h3><p data-i18n="f_redact_d">Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and covers each one with a box you can remove before saving. The saved file and the clipboard copy carry the flattened pixels, so nothing hidden rides along underneath.</p></div>
+<div class="feature-card"><h3 data-i18n="f_record_t">Screen recording</h3><p data-i18n="f_record_d">Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. A countdown, then a frame and a Pause, Stop and Discard bar that never appear in the video. Recordings show up in the library, as plain video files or inside the encrypted album, your choice.</p></div>
+<div class="feature-card"><h3 data-i18n="f_gif_t">GIFs that stay small</h3><p data-i18n="f_gif_d">The GIF encoder was written for KillerShot. Each frame stores only what changed, with its own palette, and the size, color count, frame rate and looping are yours to set.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
+<button class="fx-shot" type="button" data-idx="2"><img src="screenshots/07.jpg" alt="" width="1340" height="860" loading="lazy"></button>
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_print_t">Print</h3><p data-i18n="f_print_d">Print the capture from the editor with Ctrl+P or straight from the tray, with options to shrink, enlarge and rotate it to fit the page.</p></div>
+<div class="feature-card"><h3 data-i18n="f_cli_t">Command line ready</h3><p data-i18n="f_cli_d">Capture a monitor, window, rectangle or every monitor, record for a set time, and list, search, copy or export library captures from scripts and scheduled tasks, with JSON output and dependable exit codes. <a href="help.html#command-line">See every command.</a></p></div>
+<div class="feature-card"><h3 data-i18n="f_mcp_t">Works with KillerMCP</h3><p data-i18n="f_mcp_d">Agents connected through KillerMCP can list monitors and windows, take screenshots and recordings, and open an image in the editor on your screen. <a href="mcp.html">See the tools.</a></p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="4" id="grp-4" role="tabpanel" aria-labelledby="grp-tab-4">
+<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/10.jpg" alt="" width="1306" height="860" loading="lazy"></button>
+<div class="fx-list">
+<div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">No account, no analytics and nothing uploaded. Captures stay on your PC unless you paste, save or share them yourself.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fourteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 28 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
+<div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
 </div>
 </div>
