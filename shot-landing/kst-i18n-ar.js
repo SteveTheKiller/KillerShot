@@ -54,7 +54,7 @@ I18N["ar"] = {
  "ui_accent_yellow": "أصفر",
  "ui_accent_magenta": "أرجواني فاتح",
  "page_index_title": "KillerShot: ألبوم لقطات شاشة مشفّر وأداة التقاط الشاشة",
- "page_index_description": "احتفظ بكل لقطات الشاشة في ألبوم مشفّر قابل للبحث على جهازك. يلتقط KillerShot لنظام Windows بمفتاح Print Screen، ويتيح التعليم والحجب، ويسجّل الشاشة بصيغة MP4 أو GIF.",
+ "page_index_description": "احتفظ بكل لقطات الشاشة في ألبوم مشفّر قابل للبحث على جهازك. يلتقط KillerShot لنظامي Windows وLinux بمفتاح Print Screen، ويتيح التعليم والحجب، ويسجّل الشاشة بصيغة MP4 أو GIF، ويحوّل مشاهدك إلى كاميرا ويب.",
  "nav_help": "المساعدة",
  "nav_tech": "التقنية",
  "nav_about": "حول",

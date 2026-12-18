@@ -54,7 +54,7 @@ I18N["id"] = {
  "ui_accent_yellow": "Kuning",
  "ui_accent_magenta": "Magenta",
  "page_index_title": "KillerShot: Album Tangkapan Layar Terenkripsi dan Alat Tangkap Layar",
- "page_index_description": "Simpan setiap tangkapan layar dalam album terenkripsi yang bisa dicari di PC Anda sendiri. KillerShot untuk Windows menangkap dengan Print Screen, memberi tanda dan meredaksi, serta merekam ke MP4 atau GIF.",
+ "page_index_description": "Simpan setiap tangkapan layar dalam album terenkripsi yang bisa dicari di PC Anda sendiri. KillerShot untuk Windows dan Linux menangkap dengan Print Screen, memberi tanda dan meredaksi, merekam ke MP4 atau GIF, serta mengubah adegan Anda menjadi webcam.",
  "nav_help": "Bantuan",
  "nav_tech": "Teknis",
  "nav_about": "Tentang",

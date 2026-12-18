@@ -54,7 +54,7 @@ I18N["hi"] = {
  "ui_accent_yellow": "पीला",
  "ui_accent_magenta": "मैजेंटा",
  "page_index_title": "KillerShot: एन्क्रिप्टेड स्क्रीनशॉट एल्बम और स्क्रीन कैप्चर टूल",
- "page_index_description": "हर स्क्रीनशॉट को अपने ही PC पर एक एन्क्रिप्टेड, खोजने लायक एल्बम में रखें। Windows के लिए KillerShot Print Screen से कैप्चर करता है, मार्कअप और रिडैक्ट करता है, और MP4 या GIF रिकॉर्ड करता है।",
+ "page_index_description": "हर स्क्रीनशॉट को अपने ही PC पर एक एन्क्रिप्टेड, खोजने लायक एल्बम में रखें। Windows और Linux के लिए KillerShot Print Screen से कैप्चर करता है, मार्कअप और रिडैक्ट करता है, MP4 या GIF रिकॉर्ड करता है, और आपके दृश्यों को वेबकैम में बदल देता है।",
  "nav_help": "सहायता",
  "nav_tech": "तकनीकी",
  "nav_about": "परिचय",

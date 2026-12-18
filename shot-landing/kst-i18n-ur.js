@@ -54,7 +54,7 @@ I18N["ur"] = {
  "ui_accent_yellow": "پیلا",
  "ui_accent_magenta": "میجنٹا",
  "page_index_title": "KillerShot: انکرپٹڈ اسکرین شاٹ البم اور اسکرین کیپچر ٹول",
- "page_index_description": "ہر اسکرین شاٹ اپنے ہی PC پر ایک انکرپٹڈ، قابلِ تلاش البم میں رکھیں۔ Windows کے لیے KillerShot، Print Screen سے کیپچر کرتا ہے، نشان لگانے اور سیاہ کاری کی سہولت دیتا ہے، اور MP4 یا GIF میں ریکارڈ کرتا ہے۔",
+ "page_index_description": "ہر اسکرین شاٹ اپنے ہی PC پر ایک انکرپٹڈ، قابلِ تلاش البم میں رکھیں۔ Windows اور Linux کے لیے KillerShot، Print Screen سے کیپچر کرتا ہے، نشان لگانے اور سیاہ کاری کی سہولت دیتا ہے، MP4 یا GIF میں ریکارڈ کرتا ہے، اور آپ کے مناظر کو ویب کیم میں بدل دیتا ہے۔",
  "nav_help": "مدد",
  "nav_tech": "تکنیکی",
  "nav_about": "تعارف",

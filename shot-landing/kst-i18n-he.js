@@ -54,7 +54,7 @@ I18N["he"] = {
  "ui_accent_yellow": "צהוב",
  "ui_accent_magenta": "מגנטה",
  "page_index_title": "KillerShot: אלבום צילומי מסך מוצפן וכלי לצילום מסך",
- "page_index_description": "שמרו כל צילום מסך באלבום מוצפן וניתן לחיפוש במחשב שלכם. KillerShot ל-Windows מצלם באמצעות Print Screen, מסמן ומשחיר, ומקליט ל-MP4 או ל-GIF.",
+ "page_index_description": "שמרו כל צילום מסך באלבום מוצפן וניתן לחיפוש במחשב שלכם. KillerShot ל-Windows ול-Linux מצלם באמצעות Print Screen, מסמן ומשחיר, מקליט ל-MP4 או ל-GIF, והופך את הסצנות שלכם למצלמת רשת.",
  "nav_help": "עזרה",
  "nav_tech": "טכני",
  "nav_about": "אודות",
