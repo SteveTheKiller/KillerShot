@@ -138,6 +138,7 @@ namespace KillerShot
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
                 CameraSetup.Install();
+                if (Environment.ProcessPath is { } exe) CameraSetup.AddUser(exe);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
             }
             catch (Exception error)
@@ -161,7 +162,8 @@ namespace KillerShot
                 if (!Directory.Exists(MachineInstallDir)) return 0;
                 using var pinned = InstallationFiles.PinDirectory(MachineInstallDir, mustExist: true);
                 ExecutableDeployment.RemoveCompanionIfUnowned(MachineInstallExe, PrintScreenHelper.InstalledPath);
-                if (!File.Exists(MachineInstallExe)) CameraSetup.Remove();
+                // Other accounts' copies can still use the camera: it goes with the last of them.
+                if (!File.Exists(MachineInstallExe) && Environment.ProcessPath is { } exe) CameraSetup.RemoveUser(exe);
                 return 0;
             }
             catch (Exception error)

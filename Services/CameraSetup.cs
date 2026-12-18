@@ -19,11 +19,20 @@ namespace KillerShot.Services
         private const string ResourceName = "KillerShot.Camera.dll";
         private const string MachineClasses = @"SOFTWARE\Classes\CLSID";
 
+        /// <summary>The carried camera's build. Raise it with every rebuild of KillerShot.Camera.dll, so
+        /// copies of KillerShot at different versions keep the newest camera instead of swapping it.</summary>
+        internal const int Build = 2;
+        private const string BuildValue = "KillerShotBuild";
+        /// <summary>Every KillerShot.exe that installed the camera, so one account's uninstall does not
+        /// take it from another account still using it.</summary>
+        private const string UsersKey = @"SOFTWARE\KillerShot\CameraUsers";
+
         internal static string InstalledPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "KillerShot", FileName);
 
         /// <summary>Whether Windows can start the camera this KillerShot carries. An older one counts
-        /// as missing, so an update that changes the camera asks to install it again.</summary>
+        /// as missing, so an update that changes the camera asks to install it again; a newer signed one,
+        /// put there by another copy, counts as ready.</summary>
         internal static bool IsReady
         {
             get
@@ -41,7 +50,13 @@ namespace KillerShot.Services
         {
             using var server = classes?.OpenSubKey(ClassId + @"\InprocServer32");
             return string.Equals(server?.GetValue(null) as string, target, StringComparison.OrdinalIgnoreCase)
-                && File.Exists(target) && Same(target);
+                && File.Exists(target) && (Same(target) || InstalledBuild(classes) > Build && CodeSignature.GetOwnImageSigner(target).valid);
+        }
+
+        private static int InstalledBuild(RegistryKey? classes)
+        {
+            using var key = classes?.OpenSubKey(ClassId);
+            return key?.GetValue(BuildValue) is int build ? build : 0;
         }
 
         internal static void Install()
@@ -54,6 +69,8 @@ namespace KillerShot.Services
         /// signature before it takes its place, and only then tells Windows about it.</summary>
         internal static void Install(string target, RegistryKey classes, bool requireSignature)
         {
+            // Another copy already put a newer camera here: keep it.
+            if (File.Exists(target) && InstalledBuild(classes) > Build) return;
             string folder = Path.GetDirectoryName(target)!;
             Directory.CreateDirectory(folder);
             string temp = Path.Combine(folder, "." + Guid.NewGuid().ToString("N") + ".camera");
@@ -76,6 +93,7 @@ namespace KillerShot.Services
             }
             using var key = classes.CreateSubKey(ClassId);
             key.SetValue(null, "KillerShot camera");
+            key.SetValue(BuildValue, Build, RegistryValueKind.DWord);
             using var server = key.CreateSubKey("InprocServer32");
             server.SetValue(null, target);
             server.SetValue("ThreadingModel", "Both");
@@ -85,6 +103,29 @@ namespace KillerShot.Services
         {
             using var classes = Registry.LocalMachine.OpenSubKey(MachineClasses, writable: true);
             Remove(InstalledPath, classes);
+            Registry.LocalMachine.DeleteSubKeyTree(UsersKey, throwOnMissingSubKey: false);
+        }
+
+        /// <summary>Notes the running KillerShot.exe as a user of the installed camera.</summary>
+        internal static void AddUser(string exe)
+        {
+            using var users = Registry.LocalMachine.CreateSubKey(UsersKey);
+            users.SetValue(exe, 1, RegistryValueKind.DWord);
+        }
+
+        /// <summary>Takes this KillerShot.exe off the camera's users, and any user whose file is gone, then
+        /// removes the camera when no copy is left that uses it.</summary>
+        internal static void RemoveUser(string exe)
+        {
+            int left;
+            using (var users = Registry.LocalMachine.OpenSubKey(UsersKey, writable: true))
+            {
+                if (users != null)
+                    foreach (string user in users.GetValueNames())
+                        if (string.Equals(user, exe, StringComparison.OrdinalIgnoreCase) || !File.Exists(user)) users.DeleteValue(user, false);
+                left = users?.ValueCount ?? 0;
+            }
+            if (left == 0) Remove();
         }
 
         internal static void Remove(string target, RegistryKey? classes)

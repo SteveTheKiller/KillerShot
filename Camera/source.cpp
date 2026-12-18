@@ -129,12 +129,17 @@ public:
             LONG before = InterlockedCompareExchange(&_header->sequence[slot], 0, 0);
             if (before & 1) continue;
             memcpy(target, KsSlot(_header, slot), KsFrameBytes);
+            _filled = target;
             MemoryBarrier();
             if (_header->sequence[slot] == before) { InterlockedIncrement(&_header->delivered); return true; }
             InterlockedIncrement(&_header->torn);
         }
-        return true;   // a torn frame still beats no frame
+        // A torn frame, or the last one sent again, still beats no frame; a buffer nothing was ever
+        // copied into holds no picture at all, so that one gets the placeholder.
+        return _filled == target;
     }
+
+    const uint8_t* _filled = nullptr;
 };
 
 static void Placeholder(uint8_t* nv12)
