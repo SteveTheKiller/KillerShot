@@ -39,6 +39,16 @@ dotnet build (Join-Path $PSScriptRoot 'KillerShot.Cli\KillerShot.Cli.csproj') -c
 if ($LASTEXITCODE -ne 0) { Fail 'Release CLI build failed - fix it before releasing' }
 
 try {
+    Step "Checking the camera's signature"
+    # The exe embeds Camera\KillerShot.Camera.dll as it is on disk, and Windows only loads a signed
+    # camera, so an unsigned rebuild would ship a camera that never starts.
+    Check 'Camera signature' {
+        $camera = Get-AuthenticodeSignature (Join-Path $PSScriptRoot 'Camera\KillerShot.Camera.dll')
+        if ($camera.Status -ne 'Valid' -or $camera.SignerCertificate.Subject -notmatch 'CN=Open Source Developer Stephen Riley,') {
+            throw "Camera\KillerShot.Camera.dll is $($camera.Status); sign it, put its hash in Camera\README.md and commit both"
+        }
+    }
+
     Step "Checking the XAML rules and the QR copy"
     Check 'Button shadows' { & (Join-Path $PSScriptRoot 'Tests\Test-ButtonShadows.ps1') }
     Check 'Dialog spacing' { & (Join-Path $PSScriptRoot 'Tests\Test-DialogSpacing.ps1') }
