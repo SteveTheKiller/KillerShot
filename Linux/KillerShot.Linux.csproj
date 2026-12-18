@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>KillerShot</AssemblyName><RootNamespace>KillerShot</RootNamespace>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <Version>2.0.0</Version><AssemblyVersion>2.0.0.0</AssemblyVersion><FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.1</Version><AssemblyVersion>2.0.1.0</AssemblyVersion><FileVersion>2.0.1.0</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD;CS0067;CS0169;CS0414;CS0649</NoWarn>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

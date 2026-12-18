@@ -1,5 +1,7 @@
 # KillerShot Changelog
 
+## [2.0.1] - Unreleased
+
 ## [2.0.0] - 2026-12-18
 
 ### Fixed
