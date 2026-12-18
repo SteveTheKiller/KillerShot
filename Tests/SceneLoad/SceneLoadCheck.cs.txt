@@ -1,0 +1,61 @@
+using System.Collections;
+using System.Reflection;
+
+// Loads scenes.json files a person or another program could leave behind and checks that SceneSet.Load
+// hands the Scenes page something it can draw, instead of nulls that throw on the UI thread.
+internal static class SceneLoad
+{
+    static int failures;
+
+    static void Check(string what, bool ok, string detail = "")
+    {
+        Console.WriteLine((ok ? "PASS: " : "FAIL: ") + what + (detail.Length > 0 ? " " + detail : ""));
+        if (!ok) failures++;
+    }
+
+    static int Main(string[] args)
+    {
+        var asm = Assembly.LoadFrom(args[0]);
+        string work = args[1];
+        var setType = asm.GetType("KillerShot.Scenes.SceneSet", true)!;
+        var load = setType.GetMethod("Load", BindingFlags.NonPublic | BindingFlags.Static)!;
+        object? Load(string file)
+        {
+            try { return load.Invoke(null, [file]); }
+            catch (TargetInvocationException error) { Check("loading " + Path.GetFileName(file) + " does not throw", false, error.InnerException!.GetType().Name + ": " + error.InnerException.Message); return null; }
+        }
+        static object? Get(object o, string name) => o.GetType().GetProperty(name)!.GetValue(o);
+
+        // Explicit nulls in every text member, two sources sharing an id, and a scene with no id.
+        string nulls = Path.Combine(work, "nulls.json");
+        File.WriteAllText(nulls, """
+            {"CurrentId": null, "Scenes": [
+              {"Id": null, "Name": null, "Sources": [
+                {"Id": null, "Kind": "Text", "Target": null, "Text": null, "Color": null, "Caption": null, "BorderColor": null},
+                {"Id": "same", "Kind": "Text", "Text": "a"},
+                {"Id": "same", "Kind": "Text", "Text": "b"}]},
+              {"Id": "x", "Name": "Two", "Sources": null}]}
+            """);
+        if (Load(nulls) is { } set)
+        {
+            Check("CurrentId is text", Get(set, "CurrentId") is string);
+            var scenes = ((IEnumerable)Get(set, "Scenes")!).Cast<object>().ToList();
+            Check("both scenes kept", scenes.Count == 2, "count=" + scenes.Count);
+            Check("every scene has an id and a name", scenes.All(s => Get(s, "Id") is string { Length: > 0 } && Get(s, "Name") is string));
+            var sources = scenes.SelectMany(s => ((IEnumerable)Get(s, "Sources")!).Cast<object>()).ToList();
+            Check("every source has an id", sources.All(s => Get(s, "Id") is string { Length: > 0 }));
+            Check("source ids are unique", sources.Select(s => (string)Get(s, "Id")!).Distinct().Count() == sources.Count);
+            foreach (string member in new[] { "Target", "Text", "Color", "Caption", "BorderColor" })
+                Check("every source's " + member + " is text", sources.All(s => Get(s, member) is string));
+        }
+
+        // A file another program holds open with no sharing, as a sync client or scanner can.
+        string locked = Path.Combine(work, "locked.json");
+        File.WriteAllText(locked, """{"Scenes": []}""");
+        using (new FileStream(locked, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Check("a locked file loads as an empty set", Load(locked) is { } empty && ((IEnumerable)Get(empty, "Scenes")!).Cast<object>().Count() == 0);
+
+        Console.WriteLine(failures == 0 ? "Scene load: PASS" : $"Scene load: {failures} FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+}

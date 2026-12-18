@@ -12,6 +12,7 @@ internal sealed class SceneSet
     public List<Scene> Scenes { get; set; } = [];
     public string CurrentId { get; set; } = "";
     public SceneTransition Transition { get; set; }
+    private bool _unread;
 
     [JsonIgnore] internal Scene? Current => Scenes.Find(s => s.Id == CurrentId) ?? Scenes.FirstOrDefault();
 
@@ -69,6 +70,9 @@ internal sealed class SceneSet
         string text;
         try { text = File.ReadAllText(file); }
         catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException) { return new(); }
+        // Held open by a sync client or scanner, or not ours to read: start empty, and keep the file
+        // from being saved over until a copy of it is set aside (Save).
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return new() { _unread = true }; }
         SceneSet? set = null;
         try { set = JsonSerializer.Deserialize<SceneSet>(text, Json); }
         catch (JsonException) { }
@@ -78,11 +82,29 @@ internal sealed class SceneSet
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
             return new();
         }
+        // An explicit null in the file overrides each default, and the page draws and looks up by these,
+        // so every text gets back its default and every id is present and unique.
+        var defaults = new SceneSource();
+        var ids = new HashSet<string>();
+        string Fresh(string? id) => !string.IsNullOrEmpty(id) && ids.Add(id) ? id : Add(Guid.NewGuid().ToString("N"));
+        string Add(string id) { ids.Add(id); return id; }
+        set.CurrentId ??= "";
         set.Scenes = [.. (set.Scenes ?? []).Where(s => s != null)];
         foreach (var scene in set.Scenes)
         {
+            scene.Id = Fresh(scene.Id);
+            scene.Name ??= "";
             scene.Sources = [.. (scene.Sources ?? []).Where(s => s != null)];
-            foreach (var source in scene.Sources) source.Effects ??= [];
+            foreach (var source in scene.Sources)
+            {
+                source.Id = Fresh(source.Id);
+                source.Target ??= defaults.Target;
+                source.Text ??= defaults.Text;
+                source.Color ??= defaults.Color;
+                source.Caption ??= defaults.Caption;
+                source.BorderColor ??= defaults.BorderColor;
+                source.Effects ??= [];
+            }
         }
         return set;
     }
@@ -91,6 +113,12 @@ internal sealed class SceneSet
     internal void Save(string file)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        // The file could not be read at load: copy it aside first, or let this save fail and try again.
+        if (_unread)
+        {
+            if (File.Exists(file)) File.Copy(file, file + ".unread", overwrite: true);
+            _unread = false;
+        }
         string next = file + ".new";
         File.WriteAllText(next, JsonSerializer.Serialize(this, Json));
         File.Move(next, file, overwrite: true);

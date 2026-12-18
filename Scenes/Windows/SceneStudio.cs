@@ -133,6 +133,13 @@ internal sealed class SceneStudio : IDisposable
                 _drawn.TryRemove(id, out _);
                 _drawnAs.Remove(id);
             }
+        // Thumbnails of deleted scenes go with them.
+        if (_thumbs.Count > Set.Scenes.Count || _seenLive.Count > Set.Scenes.Count)
+        {
+            var kept = Set.Scenes.Select(s => s.Id).ToHashSet();
+            foreach (string id in _thumbs.Keys.Where(id => !kept.Contains(id)).ToList()) _thumbs.Remove(id);
+            _seenLive.IntersectWith(kept);
+        }
     }
 
     /// <summary>KillerShot draws these itself: text, and a picture nobody has chosen yet.</summary>

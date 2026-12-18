@@ -53,6 +53,7 @@ try {
     Check 'Culture writes' { & (Join-Path $PSScriptRoot 'Tests\CultureWrites\Test-CultureWrites.ps1') -WorkDirectory (Join-Path $work 'culture') -AppDll $appDll }
     Check 'Dock spacing' { & (Join-Path $PSScriptRoot 'Tests\DockSpacing\Test-DockSpacing.ps1') -WorkDirectory (Join-Path $work 'dock') }
     Check 'Window outline' { & (Join-Path $PSScriptRoot 'Tests\WindowOutline\Test-WindowOutline.ps1') -WorkDirectory (Join-Path $work 'window-outline') -AppDll $appDll }
+    Check 'Scene load' { & (Join-Path $PSScriptRoot 'Tests\SceneLoad\Test-SceneLoad.ps1') -WorkDirectory (Join-Path $work 'scene-load') -AppDll $appDll }
     Check 'Outline button caption' { & (Join-Path $PSScriptRoot 'Tests\OutlineButtonCaption\Test-OutlineButtonCaption.ps1') -WorkDirectory (Join-Path $work 'outline') -AppDll $appDll }
 
     Step "Checking the window-free command line"
