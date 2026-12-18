@@ -530,6 +530,9 @@
                     <Button x:Name="VideoSettingsButton" Style="{StaticResource RailButton}"
                             Click="VideoSettingsButton_Click" Content="&#xE714;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_VideoSettings}"/>
+                    <!-- Scenes (F10): E7F8, a screen, lit while the Scenes page shows. -->
+                    <Button x:Name="ScenesButton" Style="{StaticResource RailButton}"
+                            Click="ScenesButton_Click" Content="&#xE7F8;" Margin="0,0,0,10"/>
                     <Button x:Name="QrReadingButton" Style="{StaticResource RailButton}"
                             Click="QrReadingButton_Click" Content="&#xED14;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_QrReading}"/>

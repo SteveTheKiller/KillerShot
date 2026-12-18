@@ -10,7 +10,7 @@ using KillerFamily.Layout;
 // The footer's view cell, as KillerPDF has it: icon radio buttons with the accent underline on the
 // one in use. They pick the library's view (F5 to F9) and its grouping, and with a picture open
 // they bring the library up in that view. Strip placement lives on the sidebar's and the carousel's
-// right-click cards.
+// right-click cards. Scenes (F10) is on the rail, not here.
 namespace KillerShot.Shell
 {
     public partial class MainWindow
@@ -41,8 +41,8 @@ namespace KillerShot.Shell
                 _footerViews.Add((button, view));
                 FooterLibraryViews.Children.Add(button);
             }
-            _scenesRadio = FooterRadio("FooterLibraryView", "", "Str_Scenes", "F10", ShowScenes);
-            FooterLibraryViews.Children.Add(_scenesRadio);
+            ScenesButton.ToolTip = RailTip("Str_Scenes", "F10");
+            ScenesButton.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
 
             Library.ViewChanged += SyncFooterView;
             StripDock.LayoutChanged += SyncFooterView;
@@ -78,6 +78,17 @@ namespace KillerShot.Shell
                 ImageInfoText.MaxWidth = informationWidth;
         }
 
+        /// <summary>A tooltip that follows the language, with its shortcut after it.</summary>
+        private static StackPanel RailTip(string labelKey, string? keys)
+        {
+            var label = new TextBlock();
+            label.SetResourceReference(TextBlock.TextProperty, labelKey);
+            var tip = new StackPanel { Orientation = Orientation.Horizontal };
+            tip.Children.Add(label);
+            if (keys != null) tip.Children.Add(new TextBlock { Text = " (" + keys + ")" });
+            return tip;
+        }
+
         /// <summary>One radio button: a glyph, a tooltip that follows the language with its shortcut
         /// after it, and the same name for a screen reader. Click, not Checked, so the one already
         /// in use still brings the library up over a picture.</summary>
@@ -86,12 +97,7 @@ namespace KillerShot.Shell
             var button = new RadioButton { GroupName = group, Content = content };
             button.SetResourceReference(StyleProperty, "FooterModeButton");
             button.SetResourceReference(AutomationProperties.NameProperty, labelKey);
-            var label = new TextBlock();
-            label.SetResourceReference(TextBlock.TextProperty, labelKey);
-            var tip = new StackPanel { Orientation = Orientation.Horizontal };
-            tip.Children.Add(label);
-            if (keys != null) tip.Children.Add(new TextBlock { Text = " (" + keys + ")" });
-            button.ToolTip = tip;
+            button.ToolTip = RailTip(labelKey, keys);
             button.Click += (_, _) => { if (!_footerSyncing) pick(); };
             return button;
         }
@@ -131,7 +137,8 @@ namespace KillerShot.Shell
                 foreach (var (button, view) in _footerStripViews) button.IsChecked = stripView == view;
                 // Over a picture none is underlined: the library is not what is showing.
                 foreach (var (button, view) in _footerViews) button.IsChecked = library && Library.CurrentView == view;
-                if (_scenesRadio != null) _scenesRadio.IsChecked = _scenesShown;
+                // The rail's Scenes button is lit while the Scenes page shows.
+                ScenesButton.Tag = _scenesShown ? "on" : null;
                 // The timeline is a line of days, so it is always by date.
                 bool grouped = Library.CurrentView != "timeline" && !Library.FilesActive;
                 foreach (var (button, group) in _footerGroups)

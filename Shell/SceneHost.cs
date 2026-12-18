@@ -24,12 +24,18 @@ public partial class MainWindow
     private bool _scenesShown;
     private ScenesPage? _scenesPage;
     private SceneSidebar? _sceneSidebar;
-    private RadioButton? _scenesRadio;
     private Popup? _newScene;
     private Button? _recordScene, _cameraButton;
     private readonly List<(Button Button, int Glyph, string Label, string? Keys, SourceKind? Adds)> _sceneButtons = [];
 
     private SceneStudio Studio => App.Instance.Studio;
+
+    // The rail's Scenes button opens the page, or goes back to what was showing when it is open.
+    private void ScenesButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_scenesShown) ToggleLibrary();
+        else ShowScenes();
+    }
 
     internal void ShowScenes()
     {
