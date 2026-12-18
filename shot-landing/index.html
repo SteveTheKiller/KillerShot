@@ -271,6 +271,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="tabs" role="tablist">
 <button class="tab on" type="button" role="tab" id="grp-tab-0" aria-controls="grp-0" aria-selected="true" data-tab="0" data-i18n="grp_album">Album &amp; search</button>
 <button class="tab" type="button" role="tab" id="grp-tab-5" aria-controls="grp-5" aria-selected="false" data-tab="5" data-i18n="grp_linux">Linux</button>
+<button class="tab" type="button" role="tab" id="grp-tab-6" aria-controls="grp-6" aria-selected="false" data-tab="6" data-i18n="grp_scenes">Scenes &amp; camera</button>
 <button class="tab" type="button" role="tab" id="grp-tab-1" aria-controls="grp-1" aria-selected="false" data-tab="1" data-i18n="grp_capture">Capture</button>
 <button class="tab" type="button" role="tab" id="grp-tab-2" aria-controls="grp-2" aria-selected="false" data-tab="2" data-i18n="grp_edit">Edit &amp; record</button>
 <button class="tab" type="button" role="tab" id="grp-tab-3" aria-controls="grp-3" aria-selected="false" data-tab="3" data-i18n="grp_automate">Print &amp; automate</button>
@@ -326,6 +327,18 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="feature-card"><h3 data-i18n="f_lin_keys_t">Print Screen</h3><p data-i18n="f_lin_keys_d">On Linux, Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures: KillerShot's capture settings list the command to bind to a key for each one.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_cam_t">Camera for video calls</h3><p data-i18n="f_lin_cam_d">A scene's camera appears in video calls through v4l2loopback, so Teams, Zoom and browsers can pick it. It needs the v4l2loopback module installed.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_album_t">The album's key</h3><p data-i18n="f_lin_album_d">On Linux the album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.</p></div>
+</div>
+</div>
+<div class="tabpanel" data-panel="6" id="grp-6" role="tabpanel" aria-labelledby="grp-tab-6">
+<button class="fx-shot" type="button" data-idx="11"><img src="screenshots/11.jpg" alt="" width="1296" height="810" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="12"><img src="screenshots/12.jpg" alt="" width="1350" height="846" loading="lazy"></button>
+<div class="fx-list">
+<div class="feature-card"><h3><span data-i18n="hk_scenes">Scenes</span> (F10)</h3><p data-i18n="f_sc_scenes_d">Put your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, then drag and resize anything in it.</p></div>
+<div class="feature-card"><h3 data-i18n="f_sc_camera_t">A camera for video calls</h3><p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p></div>
+<div class="feature-card"><h3 data-i18n="f_sc_record_t">Record a scene</h3><p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p></div>
+<div class="feature-card"><h3 data-i18n="f_sc_switch_t">Switch scenes</h3><p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with Ctrl+Alt+1 to 9, with a fade, a slide or a cut.</p></div>
+<div class="feature-card"><h3 data-i18n="f_sc_sources_t">Shapes, borders and effects</h3><p data-i18n="f_sc_sources_d">Give a picture or your webcam rounded corners or a circle, a border in your color, and its own brightness, contrast and blur, or take out a green screen behind you. Drop a picture in as a layer or as a new scene.</p></div>
+<div class="feature-card"><h3 data-i18n="f_sc_text_t">Text on screen</h3><p data-i18n="f_sc_text_d">Add headlines and smaller lines of text, with a dark background behind them when the picture underneath is busy.</p></div>
 </div>
 </div>
 <div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
@@ -420,6 +433,8 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <span data-i18n="shot_files_details">Blood theme: the Files view in details, with each file's size, date and type.</span>
 <span data-i18n="shot_settings">Dark theme with a magenta accent: capture settings with global shortcuts, what happens after a capture, and the output file.</span>
 <span data-i18n="shot_classic">98SE theme: shelves by date in the classic look, with the sidebar on the right.</span>
+<span data-i18n="shot_scene_camera">Dark theme with a purple accent: a be right back scene with the camera on, and the scene list on the left.</span>
+<span data-i18n="shot_scene_walk">Decay theme: a walkthrough scene with a picture in the corner, its border and effects open on the right.</span>
 </div>
 
 <script src="landing-tabs.js?v=6"></script>
@@ -427,6 +442,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=3"></script>
+<script src="kst-i18n-scenes.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script src="sums.js?v=1"></script>
@@ -437,7 +453,8 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
   // data-idx N on a shown picture names entry N here: a description key and its file in screenshots/.
   var screenshots = [['shot_settings', '09'], ['shot_files_icons', '07'], ['shot_shelves', '01'],
     ['shot_grid_collection', '02'], ['shot_docked', '03'], ['shot_grid', '04'], ['shot_timeline', '05'],
-    ['shot_editor', '06'], ['shot_files_details', '08'], ['shot_classic', '10']];
+    ['shot_editor', '06'], ['shot_files_details', '08'], ['shot_classic', '10'], ['shot_scene_camera', '11'],
+    ['shot_scene_walk', '12']];
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxCaption = document.getElementById('lightboxCaption');
