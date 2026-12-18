@@ -237,6 +237,12 @@ try {
     Write-Host "    $defaultBranch at $releaseCommit matches origin"
 } finally { Pop-Location }
 
+# The package repository is published after the release is public, so its login and signing key are
+# checked here, where -DryRun sees them, instead of failing after the tag.
+Write-Host "`n==> Package repository preflight..." -ForegroundColor Cyan
+try { & (Join-Path (Split-Path $PSScriptRoot -Parent) 'killertools-apt\Test-PublishReady.ps1') }
+catch { throw "packages.killertools.net could not be published: $($_.Exception.Message)" }
+
 # --- 3. SimplySign preflight ---
 if (-not $SkipSign) { & $storeScript @storeArgs -PreflightOnly }
 if (-not $SkipSign -and -not (Get-Process -Name "SimplySignDesktop" -ErrorAction SilentlyContinue)) {
