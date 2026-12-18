@@ -23,3 +23,5 @@ desktop.ini
 *.rej
 # Built from verified source by third_party/sqlcipher/make-libe_sqlcipher.sh during the Linux packaging.
 /third_party/sqlcipher/libe_sqlcipher.so
+# Wrangler's local cache from the landing deploy; it holds the Cloudflare account id.
+.wrangler/
