@@ -21,9 +21,8 @@ internal static partial class CaptureLibrary
     {
         get
         {
-            string runtime = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } dir ? dir : Path.GetTempPath();
             string album = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(FilePath))), 0, 16);
-            return Path.Combine(runtime, "KillerShot", album);
+            return Path.Combine(ImageOpenRequests.RuntimeFolder, album);
         }
     }
 
@@ -66,8 +65,8 @@ internal static partial class CaptureLibrary
 
         internal ExternalAlbumChanges(string folder)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(folder)!, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-            Directory.CreateDirectory(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            ImageOpenRequests.MakePrivateFolder(Path.GetDirectoryName(folder)!);
+            ImageOpenRequests.MakePrivateFolder(folder);
             _path = Path.Combine(folder, $"{Environment.ProcessId}-{Guid.NewGuid():N}"[..20] + ".sock");
             _socket = new Socket(AddressFamily.Unix, SocketType.Dgram, ProtocolType.Unspecified);
             _socket.Bind(new UnixDomainSocketEndPoint(_path));

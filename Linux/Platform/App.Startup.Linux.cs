@@ -125,7 +125,7 @@ public partial class App
         string path = ImageOpenRequests.WakeSocketPath(WakeName);
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            ImageOpenRequests.MakePrivateFolder(Path.GetDirectoryName(path)!);
             // This copy holds the single-instance mutex, so a socket left here belongs to a copy that is gone.
             File.Delete(path);
             _wake = new Socket(AddressFamily.Unix, SocketType.Dgram, ProtocolType.Unspecified);

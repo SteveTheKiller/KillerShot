@@ -59,9 +59,11 @@ internal static class GnomeScreenshotKeys
             foreach (var a in args) start.ArgumentList.Add(a);
             using var process = Process.Start(start);
             if (process == null) return null;
-            string output = process.StandardOutput.ReadToEnd();
-            if (!process.WaitForExit(5000)) { process.Kill(); return null; }
-            return process.ExitCode == 0 ? output : null;
+            // Both pipes drain at once, under the one deadline, so warnings filling stderr cannot stall it.
+            var output = process.StandardOutput.ReadToEndAsync();
+            var errors = process.StandardError.ReadToEndAsync();
+            if (!process.WaitForExit(5000) || !Task.WaitAll([output, errors], 1000)) { process.Kill(); return null; }
+            return process.ExitCode == 0 ? output.Result : null;
         }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { return null; }
     }

@@ -103,9 +103,23 @@ internal sealed class ImageOpenRequests(string folder)
     }
 
     /// <summary>Linux's wake socket, in the person's own runtime folder.</summary>
-    internal static string WakeSocketPath(string wakeName)
+    internal static string WakeSocketPath(string wakeName) => Path.Combine(RuntimeFolder, wakeName.Replace('\\', '-') + ".sock");
+
+    /// <summary>Linux's socket folder: $XDG_RUNTIME_DIR/KillerShot, or without one (su shells, some X11
+    /// sessions, cron) ~/.cache/KillerShot/run, never a name in the shared /tmp that another account could
+    /// make first.</summary>
+    internal static string RuntimeFolder => Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } dir
+        ? Path.Combine(dir, "KillerShot")
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache", "KillerShot", "run");
+
+    /// <summary>Makes a socket folder only this account can use. Setting the mode fails on a folder
+    /// another account owns, and a link in its place is refused, so the sockets are never bound there.</summary>
+    [System.Runtime.Versioning.UnsupportedOSPlatform("windows")]
+    internal static void MakePrivateFolder(string folder)
     {
-        string runtime = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") is { Length: > 0 } dir ? dir : Path.GetTempPath();
-        return Path.Combine(runtime, "KillerShot", wakeName.Replace('\\', '-') + ".sock");
+        const UnixFileMode owner = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+        var made = Directory.CreateDirectory(folder, owner);
+        if (made.LinkTarget != null) throw new UnauthorizedAccessException(folder + " is a link, not a folder.");
+        File.SetUnixFileMode(folder, owner);
     }
 }
