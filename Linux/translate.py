@@ -49,10 +49,7 @@ def but(f,*pairs):
         try: f()
         finally: w.write=real
     return go
-# Avalonia's TreeViewItem is not a content control, so the folder tree's rows keep their own alignment.
-w.run('Controls.xaml',but(lambda:w.dictionary('Controls/Controls.xaml',CONTROLS,parts=('Slider',)),
-    ('    <Setter Property="HorizontalContentAlignment" Value="Left"/>\n    <Setter Property="VerticalContentAlignment" Value="Center"/>\n',''),
-    ('x:Name="PART_Header" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"','x:Name="PART_Header" HorizontalAlignment="Left"')))
+w.run('Controls.xaml',lambda:w.dictionary('Controls/Controls.xaml',CONTROLS,parts=('Slider',)))
 def app_styles():
     """App.xaml's merged dictionaries are the theme, the controls, the Files styles and English; Program.cs loads each one itself."""
     load=w.load
