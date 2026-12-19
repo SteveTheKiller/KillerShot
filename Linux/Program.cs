@@ -64,9 +64,13 @@ public partial class App : Application
             var window = new Avalonia.Controls.Window();
             life.MainWindow = window;
             if (command is [Cli.Program.ClipboardHolder, var folder]) { _ = Cli.Program.HoldClipboardAsync(folder, life); return; }
-            // Wayland tells a new window its screen's scaling a moment later, and nothing at all at 100%.
+            // Wayland lists the screens a moment after the window is made, and tells it their scaling just
+            // after that, or nothing at all at 100%.
             if (KillerShot.Capture.DesktopSession.IsWayland)
-                for (int i = 0; i < 20 && window.RenderScaling == 1; i++) await Task.Delay(10);
+            {
+                for (int i = 0; i < 200 && window.Screens.All.Count == 0; i++) await Task.Delay(10);
+                for (int i = 0; i < 10 && window.RenderScaling == 1; i++) await Task.Delay(10);
+            }
             Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
         });
     }
