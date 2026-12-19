@@ -108,6 +108,9 @@ internal sealed partial class CoverFlow :
     public static readonly DependencyProperty SelectedIndexProperty = DependencyProperty.Register(
         nameof(SelectedIndex), typeof(int), typeof(CoverFlow),
         new FrameworkPropertyMetadata(0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnSelectedIndexChanged, CoerceSelectedIndex));
+
+    public static readonly DependencyProperty MaximumIndexProperty = DependencyProperty.Register(
+        nameof(MaximumIndex), typeof(int), typeof(CoverFlow), new PropertyMetadata(0));
 #else
     // Avalonia's own typed property coerces and binds both ways; the kit's WPF-shaped registration does neither.
     public static readonly Avalonia.StyledProperty<int> SelectedIndexProperty = Watched(Avalonia.AvaloniaProperty.Register<CoverFlow, int>(
@@ -118,6 +121,9 @@ internal sealed partial class CoverFlow :
         property.Changed.AddClassHandler<CoverFlow>((d, e) => OnSelectedIndexChanged(d, new(e.Property, e.OldValue, e.NewValue)));
         return property;
     }
+
+    // Typed too: a binding finds a property by its plain name, which the kit's registration does not keep.
+    public static readonly Avalonia.StyledProperty<int> MaximumIndexProperty = Avalonia.AvaloniaProperty.Register<CoverFlow, int>(nameof(MaximumIndex));
 #endif
 
     public int SelectedIndex
@@ -125,9 +131,6 @@ internal sealed partial class CoverFlow :
         get => (int)GetValue(SelectedIndexProperty);
         set => SetValue(SelectedIndexProperty, value);
     }
-
-    public static readonly DependencyProperty MaximumIndexProperty = DependencyProperty.Register(
-        nameof(MaximumIndex), typeof(int), typeof(CoverFlow), new PropertyMetadata(0));
 
     /// <summary>The last index, for a slider bound to SelectedIndex.</summary>
     public int MaximumIndex
