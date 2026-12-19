@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Input;
 
 namespace KillerShot.Shell
 {
@@ -11,6 +12,16 @@ namespace KillerShot.Shell
         private const double BaseContentMinHeight = 400;
         private const double FixedChromeHeight = 60; // 36 title + 24 footer
         private const double BaseMinWidth = 640;
+
+        /// <summary>The app size a Ctrl+Shift key asks for (Shortcuts.cs), or null for any other key:
+        /// Plus and Minus step it by 5%, 0 puts it back to 100%.</summary>
+        private double? AppSizeFor(Key key) => key switch
+        {
+            Key.OemPlus or Key.Add => _appScale + 0.05,
+            Key.OemMinus or Key.Subtract => _appScale - 0.05,
+            Key.D0 or Key.NumPad0 => 1.0,
+            _ => null,
+        };
 
         partial void ApplyAppScaleTo(double scale, ref bool handled)
         {

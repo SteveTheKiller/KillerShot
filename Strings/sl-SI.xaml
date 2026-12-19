@@ -125,6 +125,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Ponastavi</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Orodna vrstica je skrita. Za ponovni prikaz pritisni Alt+M</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Orodna vrstica je prikazana</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Povečaj celotno aplikacijo (dostopnost)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Videz orodne vrstice</sys:String>
     <sys:String x:Key="Str_Btn_OK">V redu</sys:String>
     <sys:String x:Key="Str_About_DescA" xml:space="preserve">Zajemaj, urejaj in razvrščaj posnetke zaslona v šifriranem albumu za Windows. Z licenco GPLv3 je na voljo v zbirki </sys:String>

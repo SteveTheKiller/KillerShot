@@ -130,6 +130,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Reset</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Toolbar hidden. Press Alt+M to show it again</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Toolbar shown</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zoom the whole app (accessibility)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Toolbar appearance</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

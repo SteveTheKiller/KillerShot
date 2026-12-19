@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">초기화</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">도구 모음을 숨겼습니다. 다시 표시하려면 Alt+M을 누르세요</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">도구 모음을 표시했습니다</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">앱 전체 확대/축소 (접근성)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">도구 모음 모양</sys:String>
     <sys:String x:Key="Str_Btn_OK">확인</sys:String>
 

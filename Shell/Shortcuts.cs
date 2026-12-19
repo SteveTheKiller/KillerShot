@@ -55,6 +55,14 @@ namespace KillerShot.Shell
             // Ctrl+, opens App Settings, as in every family app. Like F1 and F12 it works over an
             // open card and with focus in a text field; App Settings puts the card away.
             if (ctrl && !alt && !shift && e.Key == Key.OemComma) { ShowAppSettings(); e.Handled = true; return; }
+            // Ctrl+Shift+Plus, Minus and 0 size the whole app, like the wheel over the title bar's
+            // name, over an open card and while typing too. Without Shift they zoom the picture.
+            if (ctrl && shift && !alt && AppSizeFor(e.Key) is { } appSize)
+            {
+                ApplyAppScale(appSize, persist: true);
+                e.Handled = true;
+                return;
+            }
             if (AnyOverlayOpen) return;
 
             // Alt+Left leaves the open picture for the library, as the toolbar's Back and the
@@ -304,10 +312,20 @@ namespace KillerShot.Shell
         private bool EditorKeysApply() => _doc != null && !Library.IsVisible && !TypingInField() && !Editor.IsEditingText
             && _strip?.IsKeyboardFocusWithin != true && _navigationStrip?.IsKeyboardFocusWithin != true;
 
-        /// <summary>Windows delivers Print Screen only as a key-up, so the recorder listens here too.</summary>
+        /// <summary>Windows delivers Print Screen only as a key-up, so the recorder listens here too.
+        /// It also keeps Ctrl+Shift+0 for switching the input language and takes its key-down, so the
+        /// app size resets on the key-up.</summary>
         private void Window_PreviewKeyUp(object sender, KeyEventArgs e)
         {
-            if (_recording != null && (e.Key == Key.Snapshot || e.SystemKey == Key.Snapshot)) RecorderKey(e);
+            if (_recording != null)
+            {
+                if (e.Key == Key.Snapshot || e.SystemKey == Key.Snapshot) RecorderKey(e);
+                return;
+            }
+            if (e.Key != Key.D0 || e.KeyboardDevice.Modifiers != (ModifierKeys.Control | ModifierKeys.Shift)) return;
+            if (Services.CaptureLibrary.VideoBusy || _albumSwitchFrozen || WhatsNewOwnsKey(e)) return;
+            ApplyAppScale(1.0, persist: true);
+            e.Handled = true;
         }
     }
 }

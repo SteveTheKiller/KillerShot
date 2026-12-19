@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">بازنشانی</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">نوار ابزار پنهان شد. برای نمایش دوباره، Alt+M را فشار دهید</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">نوار ابزار نمایش داده شد</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">بزرگ‌نمایی کل برنامه (دسترس‌پذیری)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">ظاهر نوار ابزار</sys:String>
     <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
 

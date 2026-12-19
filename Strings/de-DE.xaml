@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Zurücksetzen</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Symbolleiste ausgeblendet - Alt+M zeigt sie wieder an</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Symbolleiste eingeblendet</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Die ganze App zoomen (Barrierefreiheit)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Darstellung der Symbolleiste</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

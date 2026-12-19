@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Obnovit výchozí</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Panel nástrojů skryt - Alt+M jej znovu zobrazí</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Panel nástrojů zobrazen</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Přiblížit celou aplikaci (přístupnost)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Vzhled panelu nástrojů</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

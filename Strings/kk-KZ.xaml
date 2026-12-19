@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Қалпына келтіру</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Құралдар тақтасы жасырылды - Alt+M оны қайта көрсетеді</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Құралдар тақтасы көрсетілді</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Бүкіл қолданбаны үлкейту (қолжетімділік)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Құралдар тақтасының түрі</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

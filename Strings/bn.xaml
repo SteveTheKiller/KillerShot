@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">রিসেট</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">টুলবার লুকানো হয়েছে - Alt+M আবার দেখাবে</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">টুলবার দেখানো হয়েছে</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">পুরো অ্যাপ জুম করুন (অ্যাক্সেসযোগ্যতা)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">টুলবারের চেহারা</sys:String>
     <sys:String x:Key="Str_Btn_OK">ঠিক আছে</sys:String>
 

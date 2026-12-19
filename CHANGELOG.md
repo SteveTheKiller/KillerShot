@@ -8,6 +8,7 @@ KillerShot 2.0.1 brings the command line to Linux and fixes saving marked-up pic
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 
 ### Added
+- Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
 - The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
 
 ## [2.0.0] - 2026-12-18

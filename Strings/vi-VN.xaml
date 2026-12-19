@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Đặt lại</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Đã ẩn thanh công cụ - Nhấn Alt+M để hiện lại</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Đã hiển thị thanh công cụ</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Thu phóng toàn bộ ứng dụng (trợ năng)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Giao diện thanh công cụ</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

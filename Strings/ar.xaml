@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">إعادة تعيين</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">تم إخفاء شريط الأدوات. اضغط Alt+M لإظهاره مرة أخرى</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">تم إظهار شريط الأدوات</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">تكبير التطبيق بالكامل (إمكانية الوصول)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">مظهر شريط الأدوات</sys:String>
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
 

@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">איפוס</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">סרגל הכלים מוסתר. הקש Alt+M כדי להציג אותו שוב</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">סרגל הכלים מוצג</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">הגדלת כל היישום (נגישות)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">מראה סרגל הכלים</sys:String>
     <sys:String x:Key="Str_Btn_OK">אישור</sys:String>
 

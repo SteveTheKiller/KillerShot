@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Resetuj</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Pasek narzędzi ukryty - Alt+M przywraca go</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Pasek narzędzi widoczny</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Powiększ całą aplikację (dostępność)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Wygląd paska narzędzi</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

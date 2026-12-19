@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">重設</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">工具列已隱藏 - Alt+M 可重新顯示</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">已顯示工具列</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">縮放整個應用程式（無障礙）</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">工具列外觀</sys:String>
     <sys:String x:Key="Str_Btn_OK">確定</sys:String>
 

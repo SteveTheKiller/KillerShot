@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Tilbakestill</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Verktøylinjen er skjult. Alt+M viser den igjen</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Verktøylinjen vises</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zoom hele appen (tilgjengelighet)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Verktøylinjeutseende</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

@@ -354,6 +354,7 @@ alt: { M:['view','Hide or show the toolbar'], PrtSc:['file','Capture the active 
 shift: { Enter:['appt','Start a new line of text'], Left:['appt','Move the selected mark 10 px'], Right:['appt','Move the selected mark 10 px'],
   Up:['appt','Move the selected mark 10 px'], Down:['appt','Move the selected mark 10 px'], PrtSc:['file','Capture all monitors'] },
 ctrlshift: { D1:['view','Small icons'], D2:['view','Large icons'], D3:['view','No text'], D4:['view','Text beside the icons'],
+  Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'],
   Tab:['view','Library: previous tab'],
   D5:['view','Text under the icons'], D6:['view','Text only'], Z:['appt','Redo'], S:['file','Save as'], PrtSc:['file','Start or stop a video recording'] },
 altshift: { G:['view','Film Grain'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
@@ -368,7 +369,7 @@ var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keybo
   'Delete the selected mark':'hk_del', 'Finish the text you are typing':'hk_enter', 'Start a new line of text':'hk_newline',
   'Move the selected mark':'hk_nudge', 'Move the selected mark 10 px':'hk_nudge',
   'Capture a region':'hk_last', 'Capture the active window':'hk_win', 'Capture the monitor under the mouse':'hk_mon', 'Capture all monitors':'hk_all', 'Start or stop a video recording':'hk_rec',
-  'Fit to the window':'hk_fit', 'Actual size (100%)':'hk_100', 'Zoom in':'kbm_zoomin', 'Zoom out':'kbm_zoomout',
+  'Fit to the window':'hk_fit', 'Actual size (100%)':'hk_100', 'Zoom in':'kbm_zoomin', 'Zoom out':'kbm_zoomout', 'Zoom the whole app (accessibility)':'hk_appsize',
   'Undo':'hk_undo', 'Redo':'hk_redo', 'Copy the finished picture':'hk_copy',
   'Show or hide the capture library':'hk_library', 'Search the library':'hk_libsearch', 'Open an image':'hk_open', 'Save':'hk_save', 'Save as':'hk_saveas', 'Print':'hk_print',
   'Hide or show the toolbar':'hk_tbhide', 'Small icons':'kbm_small', 'Large icons':'kbm_large', 'No text':'kbm_notext',
@@ -523,6 +524,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + 0</span><span class="d" data-i18n="hk_fit">Fit to the window</span></div>
 <div class="kbd-row"><span class="k">Ctrl + 1</span><span class="d" data-i18n="hk_100">Actual size (100%)</span></div>
 <div class="kbd-row"><span class="k">Ctrl + plus / minus</span><span class="d" data-i18n="hk_zoom">Zoom in and out</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + plus / minus / 0</span><span class="d" data-i18n="hk_appsize">Zoom the whole app (accessibility)</span></div>
 <div class="kbd-row"><span class="k">F5 / F7 / F8</span><span class="d" data-i18n="hk_views">Library as shelves, a grid or a timeline</span></div>
 <div class="kbd-row"><span class="k">F6</span><span class="d" data-i18n="hk_files">Files</span></div>
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
@@ -553,7 +555,7 @@ window.addEventListener('resize', fit);
 <script src="landing-tabs.js?v=6"></script>
 <script src="kst-i18n.js?v=17"></script>
 <script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script>
-<script src="kst-i18n-linux.js?v=3"></script><script src="kst-i18n-keys.js?v=1"></script><script src="kst-i18n-cli.js?v=1"></script>
+<script src="kst-i18n-linux.js?v=3"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script>

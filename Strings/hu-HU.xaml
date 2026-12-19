@@ -126,6 +126,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Alaphelyzet</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Eszköztár elrejtve - az Alt+M újra megjeleníti</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Eszköztár megjelenítve</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Az egész alkalmazás nagyítása (kisegítő lehetőségek)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Eszköztár megjelenése</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

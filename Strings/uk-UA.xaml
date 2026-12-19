@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Скинути</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Панель інструментів схована - Alt+M показує її знову</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Панель інструментів показано</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Масштаб усього застосунку (доступність)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Вигляд панелі інструментів</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

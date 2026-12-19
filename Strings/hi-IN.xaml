@@ -130,6 +130,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">रीसेट करें</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">टूलबार छिपा है। उसे फिर दिखाने के लिए Alt+M दबाएँ</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">टूलबार दिखाया गया</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">पूरे ऐप को ज़ूम करें (सुलभता)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">टूलबार का स्वरूप</sys:String>
     <sys:String x:Key="Str_Btn_OK">ठीक है</sys:String>
 

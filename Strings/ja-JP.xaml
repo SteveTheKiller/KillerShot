@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">リセット</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">ツールバーを非表示にしました - Alt+M で再表示</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">ツールバーを表示しました</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">アプリ全体をズーム (アクセシビリティ)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">ツールバーの外観</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

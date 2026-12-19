@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Réinitialiser</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Barre d'outils masquée - Alt+M la réaffiche</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Barre d'outils affichée</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zoomer toute l'application (accessibilité)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Apparence de la barre d'outils</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

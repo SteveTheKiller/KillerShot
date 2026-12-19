@@ -130,6 +130,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Atur ulang</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Bilah alat disembunyikan. Tekan Alt+M untuk menampilkannya lagi</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Bilah alat ditampilkan</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">Zoom seluruh aplikasi (aksesibilitas)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Tampilan bilah alat</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 

@@ -127,6 +127,7 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">ری سیٹ کریں</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">ٹول بار چھپا دیا گیا۔ اسے دوبارہ دکھانے کے لیے Alt+M دبائیں</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">ٹول بار دکھا دیا گیا</sys:String>
+    <sys:String x:Key="Str_KS_AppSize">پوری ایپ کو زوم کریں (رسائی)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">ٹول بار کی ظاہری شکل</sys:String>
     <sys:String x:Key="Str_Btn_OK">ٹھیک ہے</sys:String>
 

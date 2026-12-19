@@ -317,6 +317,50 @@ internal static class SelfTestEditorKeyboard
                 throw new InvalidOperationException("Changing tools retained a pending OCR region.");
             report.Add("changing tools cancels the pending region PASS");
 
+            // Ctrl+Shift+Plus, Minus and 0 size the whole app and leave the picture's zoom alone;
+            // without Shift the same keys still zoom the picture and leave the app size alone.
+            const ModifierKeys ctrlShift = ModifierKeys.Control | ModifierKeys.Shift;
+            double AppSize() => window.ScaleHost.LayoutTransform.Value.M11;
+            void ExpectSize(double size, string step)
+            {
+                if (Math.Abs(AppSize() - size) > 0.001) throw new InvalidOperationException($"{step} left the app at {AppSize()}, not {size}.");
+                string saved = ThemeManager.GetSetting("AppScale") ?? "nothing";
+                if (saved != size.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))
+                    throw new InvalidOperationException($"{step} saved the app size {saved}, not {size}.");
+            }
+            canvas.Zoom = 1;
+            foreach (var (plus, minus, zero) in new[]
+            {
+                (System.Windows.Input.Key.OemPlus, System.Windows.Input.Key.OemMinus, System.Windows.Input.Key.D0),
+                (System.Windows.Input.Key.Add, System.Windows.Input.Key.Subtract, System.Windows.Input.Key.NumPad0),
+            })
+            {
+                Key(window, canvas, plus, ctrlShift);
+                Key(window, canvas, plus, ctrlShift);
+                ExpectSize(1.1, "Ctrl+Shift+Plus twice");
+                Key(window, canvas, minus, ctrlShift);
+                ExpectSize(1.05, "Ctrl+Shift+Minus");
+                Key(window, canvas, zero, ctrlShift);
+                ExpectSize(1, "Ctrl+Shift+0");
+            }
+            // Windows takes the real Ctrl+Shift+0 key-down for its input language switch.
+            Key(window, canvas, System.Windows.Input.Key.OemPlus, ctrlShift);
+            canvas.RaiseEvent(new KeyEventArgs(new TestKeyboard(ctrlShift), PresentationSource.FromVisual(window)!, 0, System.Windows.Input.Key.D0)
+                { RoutedEvent = Keyboard.PreviewKeyUpEvent });
+            ExpectSize(1, "The key-up of Ctrl+Shift+0");
+            if (canvas.Zoom != 1) throw new InvalidOperationException("The app size keys zoomed the picture.");
+            Key(window, canvas, System.Windows.Input.Key.OemPlus, ModifierKeys.Control);
+            if (canvas.Zoom <= 1 || AppSize() != 1) throw new InvalidOperationException("Ctrl+Plus did not zoom only the picture.");
+            Key(window, canvas, System.Windows.Input.Key.F1);
+            Key(window, canvas, System.Windows.Input.Key.OemPlus, ctrlShift);
+            ExpectSize(1.05, "Ctrl+Shift+Plus over the shortcut list");
+            Key(window, canvas, System.Windows.Input.Key.D0, ctrlShift);
+            Key(window, canvas, System.Windows.Input.Key.Escape);
+            // The list fades out, and it owns the keys until it has.
+            for (int wait = 0; wait < 80 && window.ShortcutsOverlay.Visibility == Visibility.Visible; wait++) await Task.Delay(25);
+            if (window.ShortcutsOverlay.Visibility == Visibility.Visible) throw new InvalidOperationException("Escape did not close the shortcut list.");
+            report.Add("app size keys scale, save and reset the app and never the picture PASS");
+
             // The review chord keeps its meaning even while Crop owns ordinary Enter.
             string reviewOutput = Path.Combine(folder, "review-output");
             Directory.CreateDirectory(reviewOutput);
