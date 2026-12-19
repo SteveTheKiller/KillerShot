@@ -19,6 +19,9 @@ public static partial class Program
     private static string? ClipboardRefusal => null;
     private static string? WindowRefusal => null;
 
+    /// <summary>The person said no in a permission dialog of the desktop's own. Windows has none.</summary>
+    private static bool CancelledOnDesktop(Exception error) => false;
+
     private const string UsagePrograms = """
           killershot <command> [options]
           .\killershot <command> [options]   Portable copy, from its folder.

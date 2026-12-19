@@ -20,7 +20,30 @@ internal sealed partial class FrozenDesktop
     private static List<WindowBounds> Capturable(IReadOnlyList<TopWindow> top) =>
         top.Where(t => !t.Popup && t.ProcessId != (uint)Environment.ProcessId).Select(t => new WindowBounds(t.Handle, t.Bounds)).ToList();
 
-    public static IReadOnlyList<MonitorBounds> EnumerateMonitors() => DesktopSession.IsWayland ? ScreensFromAvalonia() : X11.Monitors();
+    public static IReadOnlyList<MonitorBounds> EnumerateMonitors() => DesktopSession.IsWayland ? WaylandMonitors() : X11.Monitors();
+
+    /// <summary>Wayland lays its screens out in scaled units: a 1920x1080 screen at 200% is 960x540 there.
+    /// Everything in KillerShot counts in the pixels of the desktop's own picture instead, so this keeps
+    /// the layout beside the size of its picture. Taken is false while that size is only worked out.</summary>
+    private sealed record Seen(Win32.RECT Layout, Win32.RECT Picture, bool Taken);
+    private static volatile Seen? _seen;
+
+    private static IReadOnlyList<MonitorBounds> WaylandMonitors()
+    {
+        var screens = ScreensFromAvalonia();
+        if (screens.Count == 0) return screens;
+        var layout = screens.Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
+        if (_seen is not { Taken: true } seen || !seen.Layout.Equals(layout))
+        {
+            // A screen's own scaling is always 1 from Avalonia on Wayland, and a window's is the real one.
+            double scale = OwnWindows.Select(w => w.RenderScaling).DefaultIfEmpty(1).Max();
+            _seen = seen = new(layout, new Win32.RECT(0, 0, (int)Math.Round(layout.Width * scale), (int)Math.Round(layout.Height * scale)), false);
+        }
+        return FitMonitors(screens, seen.Picture);
+    }
+
+    /// <summary>Where a shared screen lies in the desktop's picture, from its place in Wayland's layout.</summary>
+    internal static Win32.RECT InPicture(Win32.RECT place) => _seen is { } seen ? Fit(place, seen.Layout, seen.Picture) : place;
 
     public static FrozenDesktop Capture(bool includeCursor = false)
     {
@@ -29,20 +52,24 @@ internal sealed partial class FrozenDesktop
             // The portal decides whether the pointer is in its picture; it has no option for it.
             var (w, h, pixels) = ScreenshotPortal.Grab();
             var bounds = new Win32.RECT(0, 0, w, h);
-            return new FrozenDesktop(bounds, pixels, FitMonitors(ScreensFromAvalonia(), bounds), []);
+            var screens = ScreensFromAvalonia();
+            if (screens.Count > 0) _seen = new(screens.Select(m => m.Bounds).Aggregate(Win32.RECT.Union), bounds, true);
+            return new FrozenDesktop(bounds, pixels, FitMonitors(screens, bounds), []);
         }
         var top = X11.TopWindows();
         var (screen, bgra) = X11.GrabScreen(includeCursor);
         return new FrozenDesktop(screen, bgra, X11.Monitors(), Capturable(top), top);
     }
 
-    /// <summary>The screens as Avalonia sees them, in physical pixels, from any open KillerShot window.</summary>
+    /// <summary>KillerShot's open windows. A command line capture has only its own, which is never shown.</summary>
+    private static IReadOnlyList<Avalonia.Controls.Window> OwnWindows =>
+        Avalonia.Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime life ? []
+        : life.Windows.Count > 0 ? life.Windows : life.MainWindow is { } main ? [main] : [];
+
+    /// <summary>The screens as Avalonia sees them, in Wayland's layout, from any open KillerShot window.</summary>
     private static IReadOnlyList<MonitorBounds> ScreensFromAvalonia()
     {
-        // A command line capture has only its own window, which is never shown.
-        var life = Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
-        var window = life?.Windows.FirstOrDefault() ?? life?.MainWindow;
-        var screens = window?.Screens.All ?? [];
+        var screens = OwnWindows.FirstOrDefault()?.Screens.All ?? [];
         // Wayland names no primary screen, so the first one stands in, as it does under X11.
         bool named = screens.Any(s => s.IsPrimary);
         return screens.Select((s, i) => new MonitorBounds((IntPtr)(i + 1),
@@ -55,12 +82,14 @@ internal sealed partial class FrozenDesktop
     {
         if (monitors.Count == 0) return [new MonitorBounds((IntPtr)1, picture, true)];
         var layout = monitors.Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
+        return monitors.Select(m => m with { Bounds = Fit(m.Bounds, layout, picture) }).ToList();
+    }
+
+    private static Win32.RECT Fit(Win32.RECT place, Win32.RECT layout, Win32.RECT picture)
+    {
         double sx = (double)picture.Width / layout.Width, sy = (double)picture.Height / layout.Height;
-        return monitors.Select(m => m with
-        {
-            Bounds = new Win32.RECT((int)Math.Round((m.Bounds.Left - layout.Left) * sx), (int)Math.Round((m.Bounds.Top - layout.Top) * sy),
-                (int)Math.Round((m.Bounds.Right - layout.Left) * sx), (int)Math.Round((m.Bounds.Bottom - layout.Top) * sy)),
-        }).ToList();
+        return new Win32.RECT((int)Math.Round((place.Left - layout.Left) * sx), (int)Math.Round((place.Top - layout.Top) * sy),
+            (int)Math.Round((place.Right - layout.Left) * sx), (int)Math.Round((place.Bottom - layout.Top) * sy));
     }
 
     /// <summary>A 96-DPI bitmap of BGRA rows, as the Windows side makes with BitmapSource.Create.</summary>

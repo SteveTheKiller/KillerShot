@@ -21,6 +21,7 @@ internal sealed class ScreenCastStream : IDisposable
     private const string TokenKey = "ScreenCastRestoreToken";
     private readonly DBusConnection _bus;
     private readonly SafeFileHandle _remote;
+    private readonly Task _over;
     private readonly Process _gst;
     private readonly Thread _reader;
     private readonly object _gate = new();
@@ -31,16 +32,20 @@ internal sealed class ScreenCastStream : IDisposable
     public int Width { get; }
     public int Height { get; }
 
-    private ScreenCastStream(DBusConnection bus, SafeFileHandle remote, uint node, Win32.RECT crop, int streamW, int streamH, int x0, int y0)
+    /// <param name="over">Done once the desktop has closed the sharing session.</param>
+    /// <param name="crop">What to record, in the pixels of the desktop's picture.</param>
+    /// <param name="place">Where the shared screen or window lies in that picture.</param>
+    private ScreenCastStream(DBusConnection bus, SafeFileHandle remote, Task over, uint node, Win32.RECT crop, Win32.RECT place)
     {
+        _over = over;
         _bus = bus;
         _remote = remote;
         // The encoder was sized from the same rectangle, so the frames match it exactly.
         Width = crop.Width;
         Height = crop.Height;
         _latest = new byte[Width * Height * 4];
-        int left = Math.Clamp(crop.Left - x0, 0, streamW), top = Math.Clamp(crop.Top - y0, 0, streamH);
-        int right = Math.Clamp(streamW - left - Width, 0, streamW), bottom = Math.Clamp(streamH - top - Height, 0, streamH);
+        int left = Math.Clamp(crop.Left - place.Left, 0, place.Width), top = Math.Clamp(crop.Top - place.Top, 0, place.Height);
+        int right = Math.Clamp(place.Width - left - Width, 0, place.Width), bottom = Math.Clamp(place.Height - top - Height, 0, place.Height);
         int fd = (int)remote.DangerousGetHandle();
         Inheritable(fd);
         var start = new ProcessStartInfo("gst-launch-1.0")
@@ -50,6 +55,9 @@ internal sealed class ScreenCastStream : IDisposable
         foreach (var arg in new[]
         {
             "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "!", "videoconvert", "!",
+            // The portal gives a size in Wayland's layout and the frames come in the screen's own pixels, so
+            // they are brought to the picture's size before the cut. They already have it on most desktops.
+            "videoscale", "add-borders=false", "!", $"video/x-raw,width={place.Width},height={place.Height},pixel-aspect-ratio=1/1", "!",
             "videocrop", $"left={left}", $"top={top}", $"right={right}", $"bottom={bottom}", "!",
             "videoscale", "!", "videoconvert", "!", $"video/x-raw,format=BGRA,width={Width},height={Height}", "!", "fdsink", "fd=1", "sync=false",
         }) start.ArgumentList.Add(arg);
@@ -71,7 +79,7 @@ internal sealed class ScreenCastStream : IDisposable
     public static ScreenCastStream OpenWindow(string tokenKey, bool cursor) => OpenAsync(null, cursor, 2, tokenKey).GetAwaiter().GetResult();
 
     /// <summary>The desktop stopped sending: the window closed, or sharing was ended from the desktop.</summary>
-    public bool Ended => _closed || _gst.HasExited;
+    public bool Ended => _closed || _over.IsCompleted || _gst.HasExited;
 
     private static async Task<ScreenCastStream> OpenAsync(Win32.RECT? area, bool cursor, uint types, string tokenKey)
     {
@@ -83,6 +91,10 @@ internal sealed class ScreenCastStream : IDisposable
             var created = await Portal.RequestAsync(bus, token, CreateSession(bus, token), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             string session = created.TryGetValue("session_handle", out var h) ? Portal.Text(h) ?? "" : "";
             if (session.Length == 0) throw new InvalidOperationException("The desktop opened no screen sharing session.");
+            // Stopping from the desktop's own sharing button closes the session and leaves pipewiresrc running.
+            var over = new TaskCompletionSource();
+            await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Path = session, Interface = "org.freedesktop.portal.Session", Member = "Closed" },
+                static (_, _) => true, (Exception? _, bool _, object? _, object? _) => over.TrySetResult(), null, null, false, ObserverFlags.None).ConfigureAwait(false);
             token = Portal.Token();
             await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor, types, tokenKey), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             token = Portal.Token();
@@ -93,20 +105,14 @@ internal sealed class ScreenCastStream : IDisposable
             var (node, w, hgt, x, y) = FirstStream(started);
             var remote = await bus.CallMethodAsync(OpenRemote(bus, session),
                 static (m, _) => m.GetBodyReader().ReadHandle<SafeFileHandle>()!, null).ConfigureAwait(false);
-            Win32.RECT rect;
-            if (area is { } wanted)
-            {
-                rect = wanted;
-                if (w <= 0 || hgt <= 0) (w, hgt) = (Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2));
-            }
-            else
-            {
-                // A window is the whole stream, wherever it is.
-                if (w <= 0 || hgt <= 0) { remote.Dispose(); throw new InvalidOperationException("The desktop shared a window without its size."); }
-                (x, y) = (0, 0);
-                rect = new Win32.RECT(0, 0, w, hgt);
-            }
-            return new ScreenCastStream(bus, remote, node, rect, w, hgt, x, y);
+            bool sized = w > 0 && hgt > 0;
+            if (area is { } rect)
+                return new ScreenCastStream(bus, remote, over.Task, node, rect, sized ? FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt))
+                    : new Win32.RECT(0, 0, Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2)));
+            // A window is the whole stream, wherever it is.
+            if (!sized) { remote.Dispose(); throw new InvalidOperationException("The desktop shared a window without its size."); }
+            var whole = new Win32.RECT(0, 0, w, hgt);
+            return new ScreenCastStream(bus, remote, over.Task, node, whole, whole);
         }
         catch { bus.Dispose(); throw; }
     }
@@ -154,12 +160,13 @@ internal sealed class ScreenCastStream : IDisposable
         catch (Exception error) when (error is IOException or ObjectDisposedException) { }
     }
 
-    /// <summary>Copies the newest frame; false until the desktop has sent one.</summary>
+    /// <summary>Copies the newest frame; false until the desktop has sent one, and once it has stopped
+    /// sending, so a recording ends there instead of going on with a still picture.</summary>
     public bool Grab(byte[] bgra)
     {
         lock (_gate)
         {
-            if (!_have) return false;
+            if (!_have || Ended) return false;
             if (bgra.Length == _latest.Length) Buffer.BlockCopy(_latest, 0, bgra, 0, _latest.Length);
             return true;
         }

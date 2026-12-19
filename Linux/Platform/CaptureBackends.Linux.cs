@@ -4,8 +4,7 @@ using KillerShot.Native;
 namespace KillerShot.Capture;
 
 // Linux's capture types the shared files name. X11 reads the screen straight from the server
-// (X11.Linux.cs). Recording a Wayland desktop needs a PipeWire stream from the portal, which is not
-// in yet, so a Wayland recording says so instead of returning empty frames.
+// (X11.Linux.cs). A Wayland desktop is recorded from the stream its portal shares (ScreenCast.Linux.cs).
 
 internal static class CaptureBackends
 {

@@ -66,7 +66,7 @@ public static partial class Program
         catch (Exception ex)
         {
             Err.WriteLine(string.IsNullOrWhiteSpace(ex.Message) ? ex.GetType().Name : OneLine(ex.Message));
-            code = ExitFailed;
+            code = CancelledOnDesktop(ex) ? ExitCancelled : ExitFailed;
         }
         try { Out.Flush(); Err.Flush(); } catch { }
         exit(code);
@@ -829,7 +829,12 @@ public static partial class Program
                 : new Mp4Encoder(recordingPath, bitsPerPixel, sound == SoundSource.None ? 0 : VideoSettings.AudioKbps * 1000);
             recorder = new Recorder(area, sink, fps, cursor, sound, audioSources);
             Console.CancelKeyPress += onCancel;
-            await recorder.StartAsync();
+            var starting = recorder.StartAsync();
+            // Ctrl+C stops a recording, and one that is still starting a second later is waiting for the
+            // desktop's permission, so there is nothing to save.
+            if (await Task.WhenAny(starting, stop.Task) != starting && await Task.WhenAny(starting, Task.Delay(1000)) != starting)
+                throw new CliException("Recording cancelled.", ExitCancelled);
+            await starting;
             // A capture, encoder or audio failure ends the wait at once instead of idling out --seconds.
             var deadline = Task.Delay(seconds * 1000);
             while (!deadline.IsCompleted && !stop.Task.IsCompleted && !recorder.HasFailed)

@@ -27,6 +27,9 @@ public static partial class Program
     private static string? WindowRefusal => DesktopSession.IsWayland
         ? "A Wayland desktop does not show one program's windows to another. Use --mode region, monitor or all." : null;
 
+    /// <summary>The person said no in the desktop's own dialog for screenshots or screen sharing.</summary>
+    private static bool CancelledOnDesktop(Exception error) => error is PortalCancelledException;
+
     private const string UsagePrograms = """
           killershot <command> [options]
           ./KillerShot <command> [options]   Unpacked copy, from its folder.

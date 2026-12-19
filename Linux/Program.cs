@@ -57,13 +57,17 @@ public partial class App : Application
         // With no desktop, Cli.Linux.cs runs the command itself.
         if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime life) return;
         life.ShutdownMode = ShutdownMode.OnExplicitShutdown;
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
         {
             // The clipboard and the list of monitors belong to a window. This one is never shown: the
             // lifetime shows only a main window it has before it starts.
-            life.MainWindow = new Avalonia.Controls.Window();
-            if (command is [Cli.Program.ClipboardHolder, var folder]) _ = Cli.Program.HoldClipboardAsync(folder, life);
-            else Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
+            var window = new Avalonia.Controls.Window();
+            life.MainWindow = window;
+            if (command is [Cli.Program.ClipboardHolder, var folder]) { _ = Cli.Program.HoldClipboardAsync(folder, life); return; }
+            // Wayland tells a new window its screen's scaling a moment later, and nothing at all at 100%.
+            if (KillerShot.Capture.DesktopSession.IsWayland)
+                for (int i = 0; i < 20 && window.RenderScaling == 1; i++) await Task.Delay(10);
+            Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
         });
     }
 

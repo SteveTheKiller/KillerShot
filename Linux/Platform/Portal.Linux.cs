@@ -2,6 +2,9 @@ using Tmds.DBus.Protocol;
 
 namespace KillerShot.Capture;
 
+/// <summary>The person said no in the desktop's own dialog.</summary>
+internal sealed class PortalCancelledException() : InvalidOperationException("Cancelled on the desktop.");
+
 /// <summary>
 /// One desktop portal request (org.freedesktop.portal.Request): the portal answers a call through a
 /// Response signal on a request object named from the caller's bus name and a token, so the signal is
@@ -37,7 +40,8 @@ internal static class Portal
         var finished = await Task.WhenAny(done.Task, Task.Delay(wait)).ConfigureAwait(false);
         if (finished != done.Task) throw new InvalidOperationException("The desktop did not answer.");
         var (code, results) = await done.Task.ConfigureAwait(false);
-        if (code != 0) throw new InvalidOperationException(code == 1 ? "Cancelled on the desktop." : "The desktop refused.");
+        if (code == 1) throw new PortalCancelledException();
+        if (code != 0) throw new InvalidOperationException("The desktop refused.");
         return results;
     }
 
