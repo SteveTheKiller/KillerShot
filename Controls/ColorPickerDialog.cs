@@ -82,7 +82,8 @@ namespace KillerShot.Controls
             Colors.White,
         ];
 
-        private static SolidColorBrush R(string key) => (SolidColorBrush)Application.Current.Resources[key];
+        // Not Resources[key]: on Linux that leaves out the merged dictionaries, where the theme lives.
+        private static SolidColorBrush R(string key) => (SolidColorBrush)Application.Current.TryFindResource(key)!;
         private static string L(string key, string fallback) =>
             Application.Current.TryFindResource(key) as string ?? fallback;
 
@@ -238,6 +239,9 @@ namespace KillerShot.Controls
             eyedrop.Click += (_, _) => RunEyedropper();
             Grid.SetColumn(eyedrop, 2);
             topRow.Children.Add(eyedrop);
+#if !WINDOWS
+            OfferEyedropper(eyedrop);
+#endif
             panel.Children.Add(topRow);
 
             var fieldRow = new Grid { Margin = new Thickness(0, 8, 0, 0) };
@@ -338,6 +342,19 @@ namespace KillerShot.Controls
 
         // ---- Eyedropper (desktop-wide) ----
 
+#if !WINDOWS
+        /// <summary>The preview has the whole row until the desktop says that it can pick a color.</summary>
+        private async void OfferEyedropper(Button eyedrop)
+        {
+            eyedrop.Visibility = Visibility.Collapsed;
+            Grid.SetColumnSpan(_newSwatch, 3);
+            if (!await KillerFamily.Compat.ScreenColor.Offered) return;
+            Grid.SetColumnSpan(_newSwatch, 1);
+            eyedrop.Visibility = Visibility.Visible;
+        }
+
+        private async void RunEyedropper() { if (await KillerFamily.Compat.ScreenColor.Pick() is { } picked) SetFromColor(picked); }
+#else
         private void RunEyedropper()
         {
             var capture = new Window
@@ -365,6 +382,7 @@ namespace KillerShot.Controls
             capture.KeyDown += (_, e) => { if (e.Key == Key.Escape) { capture.DialogResult = false; capture.Close(); } };
             capture.ShowDialog();
         }
+#endif
 
         // ---- Saved swatches ----
 
@@ -730,10 +748,12 @@ namespace KillerShot.Controls
             return Color.FromRgb((byte)Math.Round((r + m) * 255), (byte)Math.Round((g + m) * 255), (byte)Math.Round((b + m) * 255));
         }
 
+#if WINDOWS
         [StructLayout(LayoutKind.Sequential)] private struct POINT { public int X; public int Y; }
         [DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT p);
         [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr hwnd);
         [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr hwnd, IntPtr hdc);
         [DllImport("gdi32.dll")] private static extern uint GetPixel(IntPtr hdc, int x, int y);
+#endif
     }
 }
