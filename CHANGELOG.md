@@ -14,6 +14,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland, recording a display scaled to 150% or 200% records the area you picked, at full size. A recording also ends and is saved when you stop sharing from the desktop's own button, instead of going on with a still picture. The bar with Pause, Stop and Discard goes away when recording starts, so it's no longer in the video, and the tray menu has all three.
 - On Linux, the slider under the library's carousel moves through the pictures, and its handle follows.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
+- On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
 
 ### Added
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
