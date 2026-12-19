@@ -6,6 +6,7 @@ KillerShot 2.0.1 brings the command line to Linux and fixes saving marked-up pic
 
 ### Fixed
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
+- On Linux, choosing the 98SE theme no longer crashes KillerShot.
 
 ### Added
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
