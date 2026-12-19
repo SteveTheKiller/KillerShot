@@ -383,6 +383,10 @@ namespace KillerShot.Files
                 // blank tile.
             }
 
+#if !(NET48 || WINDOWS)
+            // Linux has no shell to ask for a type icon, so the file dialog's drawn page and picture stand in.
+            return Services.ShellIcons.Small(filePath, isDirectory);
+#else
             // Keep the document artwork when this app is the registered handler. Real image
             // thumbnails take precedence so assigning an image association never hides its contents.
             if (!isDirectory && HandledByThisApp(ext))
@@ -454,6 +458,7 @@ namespace KillerShot.Files
             }
             else if (img != null) lock (Cache) Cache[key] = img;
             return img;
+#endif
         }
 
         private static readonly object ShellGate = new();

@@ -28,6 +28,8 @@ public partial class MainWindow
     /// Win32 system menu, the DWM frame and the snap edges, which Linux window managers own.</summary>
     private void InitChromeExtras()
     {
+        // The generated page only declares the window's key, mouse and text events. Without this no shortcut works.
+        HookEvents();
         // The family chrome is the frame, so the window manager draws none of its own, as in Killendar.
         WindowDecorations = Avalonia.Controls.WindowDecorations.None;
         TitleBarGrid.Background = Avalonia.Media.Brushes.Transparent;   // so its empty parts take the pointer
@@ -143,7 +145,6 @@ public partial class MainWindow
         FadeInContent();
     }
 
-    /// <summary>The XAML translator leaves out MouseLeftButtonDown, so the drags are wired here.</summary>
     partial void BeforeWorkAreaFit();
 
     private void MainWindow_SourceInitialized(object? sender, EventArgs e)
@@ -151,12 +152,8 @@ public partial class MainWindow
         BeforeWorkAreaFit();
         // A default or saved size larger than this monitor's work area is shrunk and moved onto it.
         KillerFamily.Windowing.WorkAreaFit.Fit(this);
-        ToolbarGrid.MouseLeftButtonDown += Toolbar_MouseDown;
         foreach (var grip in new[] { ResizeGripDots, ResizeGripLines })
-        {
-            grip.MouseLeftButtonDown += ResizeGrip_MouseDown;
             grip.Cursor = Services.LayoutDirection.GripCursor(grip.FlowDirection);
-        }
     }
 
     private void ApplyGrainTexture() => GrainTexture.Apply(this, GrainBrushNames);

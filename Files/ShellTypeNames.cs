@@ -20,6 +20,10 @@ namespace KillerShot.Files
         public static string For(string path, bool isDirectory)
         {
             if (string.IsNullOrEmpty(path)) return string.Empty;
+#if !(NET48 || WINDOWS)
+            // Linux has no shell to name a type, so the column shows the extension.
+            if (!isDirectory) return ExtensionOf(path).TrimStart('.').ToUpperInvariant();
+#endif
 
             // A drive root is the one directory whose type is not "File folder", and the shell
             // only knows which kind of disk it is by looking at it.

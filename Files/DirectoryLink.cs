@@ -39,8 +39,12 @@ namespace KillerShot.Files
         internal static bool IsLink(string path, FileAttributes attributes)
         {
             if ((attributes & FileAttributes.ReparsePoint) == 0) return false;
+#if NET48 || WINDOWS
             uint? tag = ReadTag(path);
             return tag == null || IsNameSurrogate(tag.Value);
+#else
+            return true;   // on Linux only a symbolic link carries the attribute
+#endif
         }
 
         /// <summary>

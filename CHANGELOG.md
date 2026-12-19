@@ -2,9 +2,12 @@
 
 ## [2.0.1] - Unreleased
 
-KillerShot 2.0.1 brings the command line to Linux and fixes saving marked-up pictures there.
+KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets the keyboard shortcuts and the Files view working there, and adds the command line.
 
 ### Fixed
+- On Linux, clicking in the window no longer freezes KillerShot.
+- On Linux, the main window's keyboard shortcuts work, a click outside a card closes it, and the name in the title bar drags the window.
+- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in Explorer work, and Delete uses the desktop's trash.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 - On Linux, choosing the 98SE theme no longer crashes KillerShot.
 

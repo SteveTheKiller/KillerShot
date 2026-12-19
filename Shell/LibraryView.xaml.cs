@@ -1371,10 +1371,15 @@ namespace KillerShot.Shell
         {
             try
             {
+#if NET48 || WINDOWS
                 string args = item != null && FolderCaptures.PathOf(item.Id) is { } path
                     ? "/select,\"" + path + "\""
                     : "\"" + FolderCaptures.PathForSource(source ?? (FolderCaptures.IsSource(_source) ? _source : "folder")) + "\"";
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", args) { UseShellExecute = true });
+#else
+                KillerShot.Files.ShellContextMenu.ShowInFolder((item != null ? FolderCaptures.PathOf(item.Id) : null)
+                    ?? FolderCaptures.PathForSource(source ?? (FolderCaptures.IsSource(_source) ? _source : "folder")));
+#endif
             }
             catch (Exception ex) { StatusMessage?.Invoke(ex.Message); }
         }

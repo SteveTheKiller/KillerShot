@@ -66,7 +66,11 @@ public partial class FilesView
                 Tile("explorer", "\uE838", "Str_Menu_ShowExplorer", () =>
                 {
                     if (SelectedPaths.FirstOrDefault() is { } path)
+#if NET48 || WINDOWS
                         Process.Start(new ProcessStartInfo("explorer.exe") { UseShellExecute = true, Arguments = "/select,\"" + path + "\"" });
+#else
+                        KillerShot.Shell.VideoController.ShowInFolder(path);
+#endif
                 }),
             ]);
             groups.Add(

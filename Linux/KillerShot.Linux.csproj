@@ -53,7 +53,8 @@
     <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />
+    <!-- gen has each page's mouse, key and text events. Its ShippedLanguages.cs is the one file the shared folder already has. -->
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\ShippedLanguages.cs" />
     <!-- Shared with the Windows app, same file on disk. -->
     <Compile Include="..\KillerShot.Cli\Program.cs" Link="Cli\Program.cs" />
     <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />

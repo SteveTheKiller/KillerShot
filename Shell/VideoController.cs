@@ -391,9 +391,13 @@ internal sealed class VideoController
         showWarning(Loc("Str_Tray_ClipboardBusyTitle"), string.Format(Loc("Str_Tray_ClipboardBusy"), error));
     }
 
-    /// <summary>Opens Explorer with the file selected.</summary>
+    /// <summary>Opens Explorer, or the Linux desktop's file manager, with the file selected.</summary>
     public static void ShowInFolder(string path)
     {
+#if NET48 || WINDOWS
         try { System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\""); } catch { }
+#else
+        try { Files.ShellContextMenu.ShowInFolder(path); } catch { }
+#endif
     }
 }

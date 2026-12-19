@@ -36,6 +36,25 @@ internal static partial class FolderCaptures
     public static void Recycle(long id, IntPtr owner = default)
     {
         string path = Path.GetFullPath(PathOf(id) ?? throw new InvalidOperationException(LocaleManager.Loc("Str_Lib_Missing")));
+        MoveToTrash(path);
+        Forget(path);
+    }
+
+    /// <summary>Whether two paths are on one mount, so a rename can carry a file between them.</summary>
+    internal static bool SameMount(string a, string b)
+    {
+        try
+        {
+            var mounts = Mounts();
+            return MountOf(Path.GetFullPath(a), mounts) is { } mount && mount.Point == MountOf(Path.GetFullPath(b), mounts)?.Point;
+        }
+        catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
+    }
+
+    /// <summary>Moves a file or folder to the trash of the disk it is on.</summary>
+    internal static void MoveToTrash(string path)
+    {
+        path = Path.GetFullPath(path).TrimEnd('/');
         var trash = TrashFor(path, create: true) ?? throw new IOException(new UnauthorizedAccessException().Message);
         const UnixFileMode Private = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
         Directory.CreateDirectory(trash.Files, Private);
@@ -57,11 +76,10 @@ internal static partial class FolderCaptures
             }
             catch (IOException) when (File.Exists(info)) { continue; }
             if (File.Exists(target) || Directory.Exists(target)) { File.Delete(info); continue; }
-            try { File.Move(path, target); }
+            try { if (Directory.Exists(path)) Directory.Move(path, target); else File.Move(path, target); }
             catch { File.Delete(info); throw; }
             break;
         }
-        Forget(path);
     }
 
     /// <summary>The trash a file on this path goes to, or null when it has none.</summary>

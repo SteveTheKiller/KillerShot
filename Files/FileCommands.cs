@@ -425,7 +425,9 @@ public partial class FilesView
             result = await Task.Run(() => FileOps.CopyOrMove(paths, target, move,
                 info => Dispatcher.Invoke(() => cancellation.IsCancellationRequested ? ConflictChoice.Cancel
                     : ConflictPrompt?.Invoke(info) ?? AskConflict(info)),
-                progress => Dispatcher.BeginInvoke(() => CommandStatus.Text = progress.CurrentFile), cancellation.Token), cancellation.Token);
+                // A report that arrives after the operation ended would cover its result.
+                progress => Dispatcher.BeginInvoke(() => { if (ReferenceEquals(_fileOperation, cancellation)) CommandStatus.Text = progress.CurrentFile; }),
+                cancellation.Token), cancellation.Token);
         }
         catch (OperationCanceledException) { result.Canceled = true; }
         catch (Exception error) { result.Failed.Add((target, error.Message)); }

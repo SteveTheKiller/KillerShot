@@ -38,7 +38,8 @@ namespace System.Windows
     /// A data object that holds its formats in memory. On Linux the clipboard and drag and drop
     /// speak Avalonia's IDataTransfer, so this one is filled from a transfer when something arrives
     /// and turned into one when KillerShot hands something over. Only files, a bitmap, text and
-    /// in-process objects cross; Windows-only hints such as "Preferred DropEffect" stay in memory.
+    /// in-process objects cross, and "Preferred DropEffect" as the marks Linux file managers use
+    /// to tell a cut from a copy.
     /// </summary>
     public class DataObject : IDataObject
     {
@@ -128,13 +129,36 @@ namespace System.Windows
                     item.Set(DataFormat.CreateInProcessFormat<object>(name), value);
                     any = true;
                 }
+            var paths = _formats.GetValueOrDefault(DataFormats.FileDrop) as string[] ?? [];
+            if (paths.Length > 0 && _formats.GetValueOrDefault(DropEffect) is MemoryStream effect)
+            {
+                bool cut = (BitConverter.ToInt32(effect.ToArray()) & (int)DragDropEffects.Move) != 0;
+                string list = string.Join('\n', paths.Select(path => new Uri(path).AbsoluteUri).Prepend(cut ? "cut" : "copy"));
+                item.Set(GnomeFiles, System.Text.Encoding.UTF8.GetBytes(list));
+                if (cut) item.Set(KdeCut, "1"u8.ToArray());
+                any = true;
+            }
             if (any) transfer.Add(item);
-            if (_formats.GetValueOrDefault(DataFormats.FileDrop) is string[] paths && storage != null)
+            if (storage != null)
                 foreach (string path in paths)
-                    if (global::KillerShot.Transfers.Wait(storage.TryGetFileFromPathAsync(path)) is { } file)
-                        transfer.Add(DataTransferItem.CreateFile(file));
+                {
+                    IStorageItem? found = Directory.Exists(path)
+                        ? global::KillerShot.Transfers.Wait(storage.TryGetFolderFromPathAsync(path))
+                        : global::KillerShot.Transfers.Wait(storage.TryGetFileFromPathAsync(path));
+                    if (found != null) transfer.Add(DataTransferItem.CreateFile(found));
+                }
             return transfer;
         }
+
+        internal const string DropEffect = "Preferred DropEffect";
+        // What GNOME's and KDE's file managers, and the ones that follow them, put beside the files.
+        private static readonly DataFormat<byte[]> GnomeFiles = DataFormat.CreateBytesPlatformFormat("x-special/gnome-copied-files");
+        private static readonly DataFormat<byte[]> KdeCut = DataFormat.CreateBytesPlatformFormat("application/x-kde-cutselection");
+
+        /// <summary>Whether the files on the clipboard were cut, by this program or a file manager.</summary>
+        internal static bool WasCut(IAsyncDataTransfer transfer)
+            => global::KillerShot.Transfers.Wait(transfer.TryGetValueAsync(KdeCut)) is [(byte)'1', ..]
+                || global::KillerShot.Transfers.Wait(transfer.TryGetValueAsync(GnomeFiles)) is { } list && list.AsSpan().StartsWith("cut"u8);
     }
 }
 
@@ -182,7 +206,12 @@ namespace KillerShot
                 {
                     var data = new DataObject();
                     var files = Wait(transfer.TryGetFilesAsync())?.Select(item => item.TryGetLocalPath()).OfType<string>().ToArray();
-                    if (files is { Length: > 0 }) data.SetData(DataFormats.FileDrop, files);
+                    if (files is { Length: > 0 })
+                    {
+                        data.SetData(DataFormats.FileDrop, files);
+                        var effect = DataObject.WasCut(transfer) ? DragDropEffects.Move : DragDropEffects.Copy;
+                        data.SetData(DataObject.DropEffect, new MemoryStream(BitConverter.GetBytes((int)effect)));
+                    }
                     if (Wait(transfer.TryGetBitmapAsync()) is { } bitmap) data.SetImage(bitmap);
                     if (Wait(transfer.TryGetTextAsync()) is { } text) data.SetText(text);
                     return data;

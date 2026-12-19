@@ -74,7 +74,8 @@ namespace KillerShot.Files
         public readonly List<string> SucceededTargets = [];
     }
 
-    public static class FileOps
+    // Linux has its own version of each part under #if, in Linux/Platform/FileOps.Linux.cs.
+    public static partial class FileOps
     {
         private const int CopyProgressInterval = 4 << 20;
         private const int MaxCollisionRetries = 8;
@@ -428,7 +429,7 @@ namespace KillerShot.Files
                     if (merged.Canceled) { result.Canceled = true; return true; }
                     continue;
                 }
-                try { (moveDirectory ?? Directory.Move)(item.Source, item.Target); result.Succeeded++; result.SucceededTargets.Add(item.Target); }
+                try { (moveDirectory ?? MoveFolder)(item.Source, item.Target); result.Succeeded++; result.SucceededTargets.Add(item.Target); }
                 catch (IOException ex) when (ex.HResult == unchecked((int)0x80070011) && !IsLink(item.Source))
                 {
                     FileOpResult copied = CopyOrMoveCore([item.Source], targetDir, true,
@@ -554,6 +555,7 @@ namespace KillerShot.Files
         internal const uint CopyFileFailIfExists = 0x1;
         internal const uint CopyFileAllowDecryptedDestination = 0x8;
 
+#if NET48 || WINDOWS
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool CopyFileEx(string source, string destination, CopyProgressRoutine progress,
@@ -571,6 +573,9 @@ namespace KillerShot.Files
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool MoveFileEx(string source, string destination, uint flags);
+
+        private static void MoveFolder(string source, string destination) => Directory.Move(source, destination);
+#endif
 
         private static void MoveFile(string src, string dst, ref FileOpProgress progress,
                                      Action<FileOpProgress> onProgress, CancellationToken ct,
@@ -777,6 +782,7 @@ namespace KillerShot.Files
             if ((attributes & FileAttributes.ReadOnly) != 0) File.SetAttributes(path, attributes & ~FileAttributes.ReadOnly);
         }
 
+#if NET48 || WINDOWS
         /// <summary>
         /// Recycle Bin. THE one shell call in this file - see the header and ShellRecycle.cs. FOF_ALLOWUNDO is what
         /// makes it a recycle rather than a delete, and it is also what puts the operation on
@@ -835,6 +841,7 @@ namespace KillerShot.Files
             return result;
         }
 
+#endif
         // ── Rename / new folder ──────────────────────────────────
 
         /// <summary>Renames in place. Returns null on success, or the error to show.</summary>
@@ -899,6 +906,7 @@ namespace KillerShot.Files
 
         private const int ERROR_ALREADY_EXISTS = 183;
 
+#if NET48 || WINDOWS
         // The app manifest is not long-path aware, and unlike Directory.CreateDirectory the raw
         // call adds no \\?\ prefix, so a deep folder needs it written here.
         private static string Extended(string path)
@@ -911,6 +919,7 @@ namespace KillerShot.Files
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool CreateDirectoryW(string path, IntPtr security);
+#endif
 
         // ── Helpers ──────────────────────────────────────────────
 
@@ -984,6 +993,7 @@ namespace KillerShot.Files
             try { return new FileInfo(p).Length; } catch { return 0; }
         }
 
+#if NET48 || WINDOWS
         /// <summary>
         /// A drive-root hint for the rename fast path. A mounted volume can share the root;
         /// native ERROR_NOT_SAME_DEVICE then selects the staged copy-and-delete route.
@@ -1013,5 +1023,6 @@ namespace KillerShot.Files
         // The shell copy engine's legacy permissions code, seen wrapped as an HRESULT, is treated
         // the same as E_ACCESSDENIED.
         private const int DE_ACCESSDENIEDSRC  = 0x78;
+#endif
     }
 }
