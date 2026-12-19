@@ -103,6 +103,7 @@ run 0 '"total":1' recent --json
 
 if command -v openbox > /dev/null && command -v xterm > /dev/null; then
     openbox > /dev/null 2>&1 & started+=($!)
+    sleep 2   # openbox never puts a window in front that was already open when it started
     xterm -T "A test window" -geometry 60x12+100+100 & started+=($!)
     sleep 3
     run 0 '"title":"A test window"' windows --json
