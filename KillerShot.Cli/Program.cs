@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerShot.Capture;
 using KillerShot.Editor;
@@ -21,9 +22,10 @@ namespace KillerShot.Cli;
 /// runs in its own process without the tray, the global shortcuts or the single-instance claim,
 /// so it works beside a running KillerShot. Results go to stdout, a one-line reason goes to
 /// stderr, and the exit code says what happened. Anything not given on the command line follows
-/// the user's KillerShot settings.
+/// the user's KillerShot settings. Windows and Linux run these same commands; what each does its
+/// own way is in Program.Windows.cs and Linux/Platform/Cli.Linux.cs.
 /// </summary>
-public static class Program
+public static partial class Program
 {
     internal static readonly string[] Commands = ["capture", "qr", "edit", "text", "recording", "collections",
         "print", "scroll", "exit", "paste", "regions", "record", "recent", "open", "monitors", "windows",
@@ -47,16 +49,6 @@ public static class Program
 
     private static TextWriter Out = Console.Out;
     private static TextWriter Err = Console.Error;
-
-    /// <summary>Entry for KillerShot.Cli.exe. The command runs inside a KillerShot application
-    /// object, so the region selector and the window picker look the way they do in the app.</summary>
-    public static int RunConsole(string[] args)
-    {
-        App.PendingCli = args;
-        var app = new App();
-        app.InitializeComponent();
-        return app.Run();
-    }
 
     /// <summary>Runs one command on the UI thread and calls <paramref name="exit"/> with its exit
     /// code when it finishes.</summary>
@@ -82,9 +74,6 @@ public static class Program
 
     private static Task<int> RunAsync(string[] args, IEnumerable<IAudioCaptureSource>? audioSources)
     {
-        // A command line process can end at any moment, so it leaves importing and reading text
-        // in pictures to the app.
-        CaptureLibrary.BackgroundWork = false;
         if (args.Length == 0)
         {
             PrintUsage(Err);
@@ -100,6 +89,12 @@ public static class Program
                 Options.Parse(rest, [], []).NoPositionals();
                 Out.WriteLine(AppInfo.Version);
                 return Task.FromResult(ExitOk);
+        }
+        // A command line process can end at any moment, so it leaves importing and reading text
+        // in pictures to the app.
+        CaptureLibrary.BackgroundWork = false;
+        switch (args[0].ToLowerInvariant())
+        {
             case "capture": return CaptureAsync(rest);
             case "qr": return QrAsync(rest);
             case "edit": return Task.FromResult(Edit(rest));
@@ -229,6 +224,7 @@ public static class Program
             else Out.WriteLine("Sent the clipboard's picture to KillerShot.");
             return ExitOk;
         }
+        RequireClipboard();
         var image = ClipboardImages.FromClipboard() ?? throw new CliException("The clipboard holds no picture.", ExitFailed);
         string file = Path.GetFullPath(outPath);
         ImageOutput.Save(image, file, o.Int("quality", 10, 100) ?? CaptureSettings.JpegQuality, o.Has("overwrite"));
@@ -288,6 +284,23 @@ public static class Program
         return string.Create(invariant, $"{(index < 9 ? $"Alt+{index + 1}" : "     ")}  {p.Name}  {where}");
     }
 
+    /// <summary>Stops before any work when the command line has no clipboard on this desktop.</summary>
+    private static void RequireClipboard()
+    {
+        if (ClipboardRefusal is { } reason) throw new CliException(reason, ExitFailed);
+    }
+
+    /// <summary>Whether to copy the result: asked for, it must work; from the settings, a desktop
+    /// with no clipboard for the command line leaves it out and says so.</summary>
+    private static bool CopyWanted(Options o, bool setting, List<string> warnings)
+    {
+        bool? asked = o.Switch("clipboard", "no-clipboard");
+        if (asked == true) RequireClipboard();
+        if (asked != null || !setting || ClipboardRefusal is not { } reason) return asked ?? setting;
+        warnings.Add(reason);
+        return false;
+    }
+
     private static async Task SendToApp(string command)
     {
         try { await App.SendCommandAsync(command); }
@@ -320,6 +333,7 @@ public static class Program
             return ExitOk;
         }
         if (o.Positionals.Count != 1) throw new CliException("text needs one image path, or region.");
+        if (o.Has("copy")) RequireClipboard();
         BitmapSource image;
         if (o.Positionals[0].Equals("region", StringComparison.OrdinalIgnoreCase))
         {
@@ -341,14 +355,14 @@ public static class Program
                 var r = ParseRect(rectText);
                 if (r.Left < 0 || r.Top < 0 || r.Right > image.PixelWidth || r.Bottom > image.PixelHeight)
                     throw new CliException($"--rect falls outside the {image.PixelWidth} x {image.PixelHeight} picture.");
-                image = new CroppedBitmap(image, new System.Windows.Int32Rect(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top));
+                image = new CroppedBitmap(image, new Int32Rect(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top));
             }
         }
         string text = await TextRecognition.ReadAsync(image)
-            ?? throw new CliException("Windows has no text recognition language installed.", ExitFailed);
+            ?? throw new CliException(NoTextLanguage + " installed.", ExitFailed);
         if (o.Has("copy") && text.Length > 0)
         {
-            try { Clipboard.SetText(text); }
+            try { CopyText(text); }
             catch (System.Runtime.InteropServices.COMException error) { throw new CliException("The clipboard is busy: " + OneLine(error.Message), ExitFailed); }
         }
         if (o.Has("json")) Out.WriteLine(Json(j => { j.WriteStartObject(); j.WriteString("text", text); j.WriteEndObject(); }));
@@ -399,10 +413,10 @@ public static class Program
         }
         if (o.Int("margin", 1, 2000) is int pixels)
         {
-            var color = System.Windows.Media.Colors.White;
+            var color = Color.FromRgb(255, 255, 255);
             if (o.Value("margin-color") is { } hex)
             {
-                try { color = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(hex.StartsWith('#') ? hex : "#" + hex); }
+                try { color = (Color)ColorConverter.ConvertFromString(hex.StartsWith('#') ? hex : "#" + hex); }
                 catch (FormatException) { throw new CliException("--margin-color takes a hex color such as #FFFFFF."); }
             }
             try { doc.AddMargin(pixels, color); }
@@ -418,7 +432,8 @@ public static class Program
         {
             // The same --out rules as capture: a folder gets the usual name, and a file must be a
             // PNG or JPEG, refused as a usage error before anything is written.
-            if (string.Equals(Path.GetFullPath(outArg), source, StringComparison.OrdinalIgnoreCase) && !o.Has("overwrite"))
+            var sameName = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            if (string.Equals(Path.GetFullPath(outArg), source, sameName) && !o.Has("overwrite"))
                 throw new CliException("--out names the original; add --overwrite to replace it.");
             var target = OutputTarget.ForImage(outArg, null, o.Has("overwrite"));
             if (target.Folder is { } folder) saved = ImageOutput.SaveUnique(image, folder, editedName, quality);
@@ -490,7 +505,9 @@ public static class Program
         int delay = o.Int("delay", 0, 30) ?? CaptureSettings.DelaySeconds;
         bool cursor = o.Switch("cursor", "no-cursor") ?? CaptureSettings.IncludeCursor;
         bool shutter = o.Switch("shutter", "no-shutter") ?? CaptureSettings.PlaySound;
-        bool copy = o.Switch("clipboard", "no-clipboard") ?? CaptureSettings.CopyToClipboard;
+        if (mode == CaptureMode.Window && WindowRefusal is { } noWindows) throw new CliException(noWindows, ExitFailed);
+        var warnings = new List<string>();
+        bool copy = CopyWanted(o, CaptureSettings.CopyToClipboard, warnings);
         bool? saveSwitch = o.Switch("save", "no-save");
         string? outArg = o.Value("out");
         if (outArg != null && saveSwitch == false) throw new CliException("--out and --no-save cannot be combined.");
@@ -517,7 +534,8 @@ public static class Program
             {
                 var preset = RegionMemory.Presets.FirstOrDefault(p => p.Name.Equals(presetName, StringComparison.CurrentCultureIgnoreCase))
                     ?? throw new CliException($"No saved region is called \"{presetName}\".");
-                Win32.GetCursorPos(out var pointer);
+                if (!Win32.GetCursorPos(out var pointer) && preset.Place == null)
+                    throw new CliException($"The saved region \"{preset.Name}\" follows the pointer, and this desktop doesn't say where the pointer is.", ExitFailed);
                 if (!RegionMemory.Resolve(preset, pointer, monitors, out var placed))
                     throw new CliException($"The saved region \"{preset.Name}\" is no longer on the screen.", ExitFailed);
                 rect = placed;
@@ -579,11 +597,9 @@ public static class Program
                 if (bmp == null) throw new CliException("The window could not be captured.", ExitFailed);
                 break;
             case CaptureMode.Monitor:
-                if (monitor == null)
-                {
-                    Win32.GetCursorPos(out var p);
-                    monitor = frozen.MonitorAt(p);
-                }
+                // A Wayland desktop keeps the pointer to itself, so there it is the primary monitor.
+                monitor ??= Win32.GetCursorPos(out var p) ? frozen.MonitorAt(p)
+                    : frozen.Monitors.FirstOrDefault(m => m.Primary) ?? frozen.Monitors[0];
                 bmp = frozen.Crop(monitor.Bounds);
                 break;
             default:
@@ -597,7 +613,6 @@ public static class Program
         }
 
         var taken = DateTime.Now;
-        var warnings = new List<string>();
         // Scan every capture covers command line captures too, so the scan runs before the
         // library, the file or the clipboard gets anything. Review first is an editor step and
         // has no place in a command line capture.
@@ -606,7 +621,7 @@ public static class Program
         if (RedactSettings.ScanEveryCapture)
         {
             // The scan returns 0 both for "read, nothing found" and for "nothing was read", which
-            // happens when Windows has no text recognition language or no kinds are picked. Only a
+            // happens with no text recognition language installed or no kinds picked. Only a
             // capture whose words were actually read counts as checked.
             bool asked = false, read = false;
             var scanned = new EditorDocument(bmp, null, taken);
@@ -621,7 +636,7 @@ public static class Program
             redactions = Math.Max(found, 0);
             redactionChecked = found >= 0 && read;
             if (found < 0) warnings.Add("The redaction scan failed, so the capture was not checked for sensitive text.");
-            else if (asked && !read) warnings.Add("Windows has no text recognition language, so the capture was not checked for sensitive text.");
+            else if (asked && !read) warnings.Add(NoTextLanguage + ", so the capture was not checked for sensitive text.");
         }
         long? libraryId = null;
         string? libraryRef = null;
@@ -655,7 +670,7 @@ public static class Program
 
         bool copied = false;
         string? copyError = null;
-        if (copy) copied = ImageOutput.TryCopy(bmp, out copyError);
+        if (copy) copied = CopyImage(bmp, out copyError);
         // The capture may have reached only the clipboard when the library refused it; that is a
         // warning, not a failed command.
         if (editor)
@@ -731,7 +746,9 @@ public static class Program
         int gifSize = o.Int("gif-size", 10, 100) ?? VideoSettings.GifSize;
         bool loop = o.Switch("loop", "no-loop") ?? VideoSettings.GifLoop;
         bool cursor = o.Switch("cursor", "no-cursor") ?? VideoSettings.IncludeCursor;
-        bool copy = o.Switch("clipboard", "no-clipboard") ?? VideoSettings.CopyFile;
+        if (mode == CaptureMode.Window && WindowRefusal is { } noWindows) throw new CliException(noWindows, ExitFailed);
+        var warnings = new List<string>();
+        bool copy = CopyWanted(o, VideoSettings.CopyFile, warnings);
 
         Win32.RECT? rect = o.Value("rect") is { } r ? ParseRect(r) : null;
         IntPtr window = mode == CaptureMode.Window && o.Value("window") is { } w ? ResolveWindow(w) : IntPtr.Zero;
@@ -766,8 +783,8 @@ public static class Program
             case CaptureMode.Monitor:
                 if (monitor == null)
                 {
-                    Win32.GetCursorPos(out var p);
-                    monitor = FrozenDesktop.EnumerateMonitors().FirstOrDefault(m => m.Bounds.Contains(p))
+                    bool known = Win32.GetCursorPos(out var p);
+                    monitor = FrozenDesktop.EnumerateMonitors().FirstOrDefault(m => known && m.Bounds.Contains(p))
                         ?? FrozenDesktop.EnumerateMonitors().First(m => m.Primary);
                 }
                 area = monitor.Bounds;
@@ -844,6 +861,7 @@ public static class Program
         bool copied = false;
         if (recordingWarning != null) Err.WriteLine("Recording saved with a warning: " + OneLine(recordingWarning.Message));
         if (copy) copied = CopyRecording(path);
+        foreach (var warning in warnings) Err.WriteLine(warning);
 
         if (o.Has("json"))
         {
@@ -898,6 +916,7 @@ public static class Program
         if (o.Has("yes") && chosen is not ["delete"]) throw new CliException("--yes goes with --delete.");
         if (o.Has("out") && (chosen.Length == 0 || chosen[0] != "export")) throw new CliException("--out goes with --export.");
         string? action = chosen.Length == 0 ? null : chosen[0];
+        if (action == "copy") RequireClipboard();
         if (action != null && o.Has("limit")) throw new CliException("--limit only applies to the list.");
         int limit = action == null ? o.Int("limit", 1, RecentListMax) ?? RecentListDefault : 0;
         // A number is a position in the list, which moves when a capture arrives; id:<n> is the
@@ -1015,7 +1034,7 @@ public static class Program
         switch (action)
         {
             case "copy":
-                if (!ImageOutput.TryCopy(image!, out var error))
+                if (!CopyImage(image!, out var error))
                     throw new CliException("The clipboard is busy: " + OneLine(error ?? "another app is holding it"), ExitFailed);
                 break;
             case "export":
@@ -1245,6 +1264,7 @@ public static class Program
         var o = Options.Parse(args, ["limit"], ["json"]);
         o.NoPositionals();
         int limit = o.Int("limit", 1, 500) ?? 100;
+        if (WindowRefusal is { } reason) throw new CliException(reason, ExitFailed);
         var all = FrozenDesktop.EnumerateWindows();
         var shown = all.Take(limit).ToList();
         if (o.Has("json"))
@@ -1324,7 +1344,7 @@ public static class Program
             ("fileNamePattern", VideoSettings.FileNamePattern),
         };
         var shortcuts = Enum.GetValues<ShortcutAction>().Select(a => (Key: ShortcutName(a), Value: (object)CaptureSettings.ShortcutText(a))).ToArray();
-        var text = new (string Key, object Value)[] { ("language", TextRecognition.LanguageTag ?? "windows") };
+        var text = new (string Key, object Value)[] { ("language", TextRecognition.LanguageTag ?? DefaultLanguage) };
         var sections = new[] { ("capture", capture), ("recording", video), ("text", text), ("shortcuts", shortcuts) };
 
         if (o.Has("json"))
@@ -1424,7 +1444,7 @@ public static class Program
             "recording.notify" => () => VideoSettings.Notify = Bool(raw),
             "recording.outputfolder" => () => VideoSettings.OutputFolder = Folder(raw),
             "recording.filenamepattern" => () => VideoSettings.FileNamePattern = raw.Length > 0 ? raw : throw new CliException("The pattern cannot be empty."),
-            "text.language" => () => TextRecognition.LanguageTag = raw.Length == 0 || raw.Equals("windows", StringComparison.OrdinalIgnoreCase) ? null
+            "text.language" => () => TextRecognition.LanguageTag = raw.Length == 0 || raw.Equals(DefaultLanguage, StringComparison.OrdinalIgnoreCase) ? null
                 // Stored as the installed tag, so "EN-us" reads back as the chosen "en-US".
                 : TextRecognition.Languages.FirstOrDefault(l => l.Tag.Equals(raw, StringComparison.OrdinalIgnoreCase)).Tag is { } tag ? tag
                 : throw new CliException("That language is not installed; see killershot text --languages."),
@@ -1618,43 +1638,13 @@ public static class Program
     private static int MonitorNumber(MonitorBounds monitor) =>
         OrderedMonitors().FindIndex(m => m.Handle == monitor.Handle) + 1;
 
-    private static Win32.RECT VirtualDesktop()
-    {
-        int x = Win32.GetSystemMetrics(Win32.SM_XVIRTUALSCREEN), y = Win32.GetSystemMetrics(Win32.SM_YVIRTUALSCREEN);
-        return new Win32.RECT(x, y, x + Win32.GetSystemMetrics(Win32.SM_CXVIRTUALSCREEN), y + Win32.GetSystemMetrics(Win32.SM_CYVIRTUALSCREEN));
-    }
-
     // ------------------------------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------------------------------
 
-    /// <summary>Opens an image in the editor: a running KillerShot picks it up through the wake
-    /// event, otherwise KillerShot starts with it open.</summary>
-    private static void OpenInEditor(string path)
-    {
-        string exe = Environment.ProcessPath is { } self && Path.GetFileName(self).Equals(AppInfo.ExeName, StringComparison.OrdinalIgnoreCase)
-            ? self
-            : Path.Combine(AppContext.BaseDirectory, AppInfo.ExeName);
-        if (!File.Exists(exe)) throw new CliException("KillerShot.exe was not found beside the command line tool.", ExitFailed);
-        var start = new ProcessStartInfo(exe) { UseShellExecute = false };
-        start.ArgumentList.Add("--open");
-        start.ArgumentList.Add(path);
-        using var _ = Process.Start(start);
-    }
-
-    private static bool CopyFileDrop(string path)
-    {
-        for (int i = 0; i < 10; i++)
-        {
-            try
-            {
-                Clipboard.SetFileDropList(new System.Collections.Specialized.StringCollection { path });
-                return true;
-            }
-            catch { Thread.Sleep(50); }
-        }
-        return false;
-    }
+    /// <summary>Opens an image in the editor: a running KillerShot picks it up as a second launch's
+    /// request, otherwise KillerShot starts with it open.</summary>
+    private static void OpenInEditor(string path) => StartEditor(path);
 
     private static (int Width, int Height) ImageSize(string path)
     {
@@ -1667,16 +1657,7 @@ public static class Program
         catch { return (0, 0); }
     }
 
-    private static string ProcessName(IntPtr hwnd)
-    {
-        try
-        {
-            Win32.GetWindowThreadProcessId(hwnd, out uint pid);
-            using var process = Process.GetProcessById((int)pid);
-            return process.ProcessName;
-        }
-        catch { return ""; }
-    }
+    private static string ProcessName(IntPtr hwnd) => Win32.ProcessName(hwnd) ?? "";
 
     private static string Handle(IntPtr hwnd) => "0x" + hwnd.ToInt64().ToString("X", CultureInfo.InvariantCulture);
 
@@ -1703,45 +1684,14 @@ public static class Program
         return Encoding.UTF8.GetString(stream.ToArray());
     }
 
-    /// <summary>Connects stdout and stderr. A redirected handle is kept as it is, because
-    /// attaching first would swap a pipe for the console and lose the output. Started from a
-    /// console without redirection, the GUI build attaches to that console so the text shows.</summary>
-    private static void OpenConsole(bool attach)
-    {
-        try
-        {
-            if (attach && !IsRedirected(Win32.STD_OUTPUT_HANDLE) && !IsRedirected(Win32.STD_ERROR_HANDLE))
-                Win32.AttachConsole(Win32.ATTACH_PARENT_PROCESS);
-            var output = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
-            var error = new StreamWriter(Console.OpenStandardError(), new UTF8Encoding(false)) { AutoFlush = true };
-            Console.SetOut(output);
-            Console.SetError(error);
-            Out = output;
-            Err = error;
-        }
-        catch
-        {
-            Out = TextWriter.Null;
-            Err = TextWriter.Null;
-        }
-    }
-
-    private static bool IsRedirected(int which)
-    {
-        IntPtr handle = Win32.GetStdHandle(which);
-        return handle != IntPtr.Zero && handle != new IntPtr(-1) && Win32.GetFileType(handle) != Win32.FILE_TYPE_CHAR;
-    }
-
     private static void PrintUsage(TextWriter w) => w.Write(Usage);
 
     private const string Usage = """
         KillerShot command line
 
         Usage:
-          killershot <command> [options]
-          .\killershot <command> [options]   Portable copy, from its folder.
-          KillerShot.exe --cli <command> [options]
-          KillerShot.Cli.exe <command> [options]
+
+        """ + UsagePrograms + """
 
         Commands:
           capture [options]               Take a screenshot and print where it was saved.
@@ -1845,6 +1795,8 @@ public static class Program
         The steps that wait on you in the app (Ask to save, Review first, Open the editor,
         notifications, Copy file path, Open with, Email and the recording countdown) apply
         to app captures only.
+
+        """ + UsageNotes + """
         Exit codes: 0 success, 1 failure, 2 invalid command line, 3 cancelled.
 
         """;

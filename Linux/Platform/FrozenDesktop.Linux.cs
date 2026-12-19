@@ -39,10 +39,14 @@ internal sealed partial class FrozenDesktop
     /// <summary>The screens as Avalonia sees them, in physical pixels, from any open KillerShot window.</summary>
     private static IReadOnlyList<MonitorBounds> ScreensFromAvalonia()
     {
-        var window = (Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Windows.FirstOrDefault();
+        // A command line capture has only its own window, which is never shown.
+        var life = Avalonia.Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
+        var window = life?.Windows.FirstOrDefault() ?? life?.MainWindow;
         var screens = window?.Screens.All ?? [];
+        // Wayland names no primary screen, so the first one stands in, as it does under X11.
+        bool named = screens.Any(s => s.IsPrimary);
         return screens.Select((s, i) => new MonitorBounds((IntPtr)(i + 1),
-            new Win32.RECT(s.Bounds.X, s.Bounds.Y, s.Bounds.Right, s.Bounds.Bottom), s.IsPrimary)).ToList();
+            new Win32.RECT(s.Bounds.X, s.Bounds.Y, s.Bounds.Right, s.Bounds.Bottom), named ? s.IsPrimary : i == 0)).ToList();
     }
 
     /// <summary>Monitors moved and scaled onto the portal's picture, which starts at 0,0 and can be in

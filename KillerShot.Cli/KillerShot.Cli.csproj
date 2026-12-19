@@ -22,7 +22,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Program.cs" />
+    <Compile Remove="Program.cs;Program.Windows.cs" />
     <ProjectReference Include="..\KillerShot.csproj" />
   </ItemGroup>
 

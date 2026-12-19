@@ -2,6 +2,14 @@
 
 ## [2.0.1] - Unreleased
 
+KillerShot 2.0.1 brings the command line to Linux and fixes saving marked-up pictures there.
+
+### Fixed
+- On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
+
+### Added
+- The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
+
 ## [2.0.0] - 2026-12-18
 
 ### Fixed

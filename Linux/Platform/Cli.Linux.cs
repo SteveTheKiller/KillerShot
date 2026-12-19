@@ -1,0 +1,197 @@
+using System.Diagnostics;
+using System.Text;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
+using KillerShot.Capture;
+using KillerShot.Native;
+using KillerShot.Services;
+
+namespace KillerShot.Cli;
+
+/// <summary>
+/// Linux's side of the command line. A command that only reads files, settings or the library runs
+/// without a desktop, so it works over SSH and from cron; one that needs the screen, the clipboard
+/// or the region selector starts on the desktop the way the app does. Neither claims the single
+/// instance, so both work beside a running KillerShot.
+/// </summary>
+public static partial class Program
+{
+    private const string NoTextLanguage = "Tesseract 5 has no text recognition language";
+    private const string DefaultLanguage = "system";
+
+    /// <summary>A Wayland desktop gives its clipboard only to the window the person is using, which
+    /// a command never is.</summary>
+    private static string? ClipboardRefusal => DesktopSession.IsWayland
+        ? "A Wayland desktop gives its clipboard only to the window in use, so the command line cannot copy or paste there." : null;
+
+    private static string? WindowRefusal => DesktopSession.IsWayland
+        ? "A Wayland desktop does not show one program's windows to another. Use --mode region, monitor or all." : null;
+
+    private const string UsagePrograms = """
+          killershot <command> [options]
+          ./KillerShot <command> [options]   Unpacked copy, from its folder.
+
+        """;
+
+    private const string UsageNotes = """
+
+        On Linux:
+          capture, record, monitors, windows, paste, region and --copy need a desktop session.
+          Everything else runs without one.
+          Under Wayland the desktop may ask before the first capture or recording. The windows
+          command, window captures and the clipboard work under X11 only.
+          text reads with Tesseract 5 and its installed languages, named as Tesseract names them,
+          such as text.language=eng.
+
+
+        """;
+
+    /// <summary>The first argument of the background copy that keeps the clipboard (HoldClipboard).</summary>
+    internal const string ClipboardHolder = "--hold-clipboard";
+
+    /// <summary>Runs one command and returns its exit code.</summary>
+    internal static int RunConsole(string[] args, Func<AppBuilder> desktop)
+    {
+        // The commands every script tries first answer before anything graphical is loaded.
+        if (args.Length == 0 || args[0].ToLowerInvariant() is "help" or "--help" or "-h" or "/?" or "version" or "--version")
+        {
+            int answer = ExitFailed;
+            Start(args, attachConsole: false, code => answer = code);
+            return answer;
+        }
+        try
+        {
+            App.PendingCli = args;
+            if (!NeedsDesktop(args)) return RunWithoutDesktop(args);
+            if (!HasDesktop)
+            {
+                Console.Error.WriteLine($"killershot {args[0]} needs a desktop session, and none is running here.");
+                return ExitFailed;
+            }
+            return desktop().StartWithClassicDesktopLifetime(args);
+        }
+        catch (Exception error)
+        {
+            Console.Error.WriteLine(OneLine(error.Message));
+            return ExitFailed;
+        }
+    }
+
+    private static bool HasDesktop =>
+        Environment.GetEnvironmentVariable("DISPLAY") is { Length: > 0 } || Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 };
+
+    private static bool NeedsDesktop(string[] args)
+    {
+        bool Says(string option) => args.Any(a => a.Equals(option, StringComparison.OrdinalIgnoreCase) || a.StartsWith(option + "=", StringComparison.OrdinalIgnoreCase));
+        return args[0].ToLowerInvariant() switch
+        {
+            "capture" or "record" or "monitors" or "windows" or ClipboardHolder => true,
+            "paste" => Says("--out"),
+            "qr" => Says("region"),
+            "text" => Says("region") || Says("--copy"),
+            "recent" => Says("--copy"),
+            _ => false,
+        };
+    }
+
+    /// <summary>Pictures are decoded, edited and saved by Avalonia's own drawing, which works with
+    /// no window system behind it.</summary>
+    private static int RunWithoutDesktop(string[] args)
+    {
+        AppBuilder.Configure<App>().UseStandardRuntimePlatformSubsystem().UseSkia().UseHarfBuzz()
+            .UseWindowingSubsystem(() => { }, "None").SetupWithoutStarting();
+        int answer = ExitFailed;
+        using var done = new CancellationTokenSource();
+        Dispatcher.UIThread.Post(() => Start(args, attachConsole: false, code => { answer = code; done.Cancel(); }));
+        Dispatcher.UIThread.MainLoop(done.Token);
+        return answer;
+    }
+
+    private static void OpenConsole(bool attach)
+    {
+        Out = Console.Out;
+        Err = Console.Error;
+    }
+
+    private static Win32.RECT VirtualDesktop() => FrozenDesktop.EnumerateMonitors().Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
+
+    private static void StartEditor(string path)
+    {
+        if (!HasDesktop) throw new CliException("KillerShot's editor needs a desktop session, and none is running here.", ExitFailed);
+        StartAlone("--open", path);
+    }
+
+    /// <summary>Starts another copy of KillerShot that outlives this command. It gets a session of
+    /// its own and none of this command's output, so a script reading that output is not left
+    /// waiting for the app to close.</summary>
+    private static void StartAlone(params string[] arguments)
+    {
+        var start = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
+        foreach (string part in new[] { "-c", "setsid \"$0\" \"$@\" </dev/null >/dev/null 2>&1 &", Environment.ProcessPath! }.Concat(arguments))
+            start.ArgumentList.Add(part);
+        using var shell = Process.Start(start);
+        shell?.WaitForExit();
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // The clipboard. X11 keeps nothing itself: the program that copied answers every paste, so what
+    // a command copies would be gone when the command ends. A copy of KillerShot without a window
+    // takes the clipboard instead, and ends when anything else is copied.
+    // ------------------------------------------------------------------------------------------
+
+    private const string HeldPicture = "picture.png", HeldText = "text.txt", HeldFile = "file.txt", HeldReady = "ready";
+
+    private static bool CopyImage(BitmapSource image, out string? error) =>
+        TryHold(HeldPicture, ImageOutput.EncodePng(image), out error);
+
+    private static void CopyText(string text)
+    {
+        if (!TryHold(HeldText, Encoding.UTF8.GetBytes(text), out string? error)) throw new CliException(error!, ExitFailed);
+    }
+
+    private static bool CopyFileDrop(string path) => TryHold(HeldFile, Encoding.UTF8.GetBytes(path), out _);
+
+    private static bool TryHold(string name, byte[] content, out string? error)
+    {
+        error = null;
+        // The content waits in the person's own 0700 folder, and the holder deletes it once read.
+        ImageOpenRequests.MakePrivateFolder(ImageOpenRequests.RuntimeFolder);
+        string folder = Path.Combine(ImageOpenRequests.RuntimeFolder, "clipboard-" + Guid.NewGuid().ToString("N"));
+        ImageOpenRequests.MakePrivateFolder(folder);
+        try
+        {
+            File.WriteAllBytes(Path.Combine(folder, name), content);
+            StartAlone(ClipboardHolder, folder);
+            string ready = Path.Combine(folder, HeldReady);
+            for (var clock = Stopwatch.StartNew(); clock.Elapsed < TimeSpan.FromSeconds(15); Thread.Sleep(20))
+                if (File.Exists(ready)) return true;
+            error = "the copy of KillerShot that keeps it did not answer";
+            return false;
+        }
+        finally
+        {
+            try { Directory.Delete(folder, recursive: true); }
+            catch (Exception failure) when (failure is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    /// <summary>The background copy: takes the clipboard, says so, and ends once another program has it.</summary>
+    internal static async Task HoldClipboardAsync(string folder, IClassicDesktopStyleApplicationLifetime life)
+    {
+        try
+        {
+            string picture = Path.Combine(folder, HeldPicture), text = Path.Combine(folder, HeldText), file = Path.Combine(folder, HeldFile);
+            var data = new DataObject();
+            if (File.Exists(picture)) data.SetImage(new BitmapSource(new MemoryStream(File.ReadAllBytes(picture))));
+            if (File.Exists(text)) data.SetText(File.ReadAllText(text));
+            if (File.Exists(file)) data.SetFileDropList([File.ReadAllText(file)]);
+            Clipboard.SetDataObject(data, copy: false);
+            IntPtr mine = X11.ClipboardOwner();
+            if (mine == IntPtr.Zero) return;
+            File.WriteAllText(Path.Combine(folder, HeldReady), "");
+            while (X11.ClipboardOwner() == mine) await Task.Delay(1000);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
+        finally { life.Shutdown(); }
+    }
+}

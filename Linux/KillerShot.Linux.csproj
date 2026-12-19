@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\**" />
     <!-- Shared with the Windows app, same file on disk. -->
+    <Compile Include="..\KillerShot.Cli\Program.cs" Link="Cli\Program.cs" />
     <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />
     <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" Exclude="@(WindowsOnly)" />
     <Compile Include="..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\WheelScroll.cs;..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\TooltipTextConverter.cs" />

@@ -29,6 +29,8 @@ root=$work/root
 dpkg-deb --extract "$package" "$root"
 app=$root/opt/KillerShot
 [ "$(readlink "$root/usr/bin/killershot")" = /opt/KillerShot/KillerShot ] || fail "killershot is not on the PATH"
+[ "$(readlink "$app/KillerShot.Cli")" = KillerShot ] || fail "KillerShot.Cli, which tells other programs there is a command line, is missing"
+[ "$(env -u DISPLAY -u WAYLAND_DISPLAY HOME="$work/clihome" timeout 20 "$app/KillerShot.Cli" version)" = "$version" ] || fail "the packaged command line does not answer"
 entry=$root/usr/share/applications/net.thekiller.KillerShot.desktop
 [ -f "$entry" ] || fail "the menu entry is not named for the app id the portals check"
 program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$entry")

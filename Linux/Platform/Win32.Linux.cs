@@ -52,6 +52,11 @@ internal static class Win32
         return true;
     }
 
+    public static IntPtr GetForegroundWindow() => DesktopSession.IsWayland ? IntPtr.Zero : X11.ActiveWindow();
+
+    /// <summary>Whether a handle names a program window that is on the screen now.</summary>
+    public static bool IsWindow(IntPtr hwnd) => GetWindowRect(hwnd, out _);
+
     public static bool GetWindowRect(IntPtr hwnd, out RECT rect)
     {
         rect = DesktopSession.IsWayland ? default : X11.FrameOf(hwnd) ?? default;

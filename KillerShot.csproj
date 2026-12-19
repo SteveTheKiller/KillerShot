@@ -46,7 +46,7 @@
        build output) belongs to that project. -->
   <ItemGroup>
     <Compile Remove="KillerShot.Cli\**\*.cs" />
-    <Compile Include="KillerShot.Cli\Program.cs" />
+    <Compile Include="KillerShot.Cli\Program.cs;KillerShot.Cli\Program.Windows.cs" />
     <None Remove="KillerShot.Cli\**\*" />
     <EmbeddedResource Remove="KillerShot.Cli\**\*" />
     <Page Remove="KillerShot.Cli\**\*" />

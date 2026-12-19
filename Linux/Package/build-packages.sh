@@ -30,6 +30,9 @@ doc=$root/usr/share/doc/killershot
 mkdir -p "$app" "$doc" "$root/usr/bin" "$root/DEBIAN"
 install -m 755 "$work/published/KillerShot" "$app/KillerShot"
 install -m 644 "$work"/published/*.so "$app/"
+# KillerShot 2.0.0 has no commands and opens its window when asked for help. Other programs look for this name,
+# which only a KillerShot with the command line has, so they never start one to find out.
+ln -s KillerShot "$app/KillerShot.Cli"
 ln -s /opt/KillerShot/KillerShot "$root/usr/bin/killershot"
 # The screenshot and screen cast portals accept the app only under its id, so the menu entry carries that name.
 install -D -m 644 "$source/Linux/Package/KillerShot.desktop" "$root/usr/share/applications/net.thekiller.KillerShot.desktop"

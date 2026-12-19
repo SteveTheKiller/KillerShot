@@ -60,6 +60,9 @@ internal static class WindowCapture
         return X11.ProcessId(hwnd) == (uint)Environment.ProcessId ? IntPtr.Zero : hwnd;
     }
 
+    /// <summary>The window's frame in desktop pixels, or null when it is closed or hidden.</summary>
+    public static Win32.RECT? FrameBounds(IntPtr hwnd) => DesktopSession.IsWayland ? null : X11.FrameOf(hwnd);
+
     public static Task<(BitmapSource? Bitmap, bool UsedGraphicsCapture)> CaptureAsync(IntPtr hwnd, FrozenDesktop frozen, int timeoutMs = 1500, bool? includeCursor = null)
     {
         var frame = frozen.Windows.FirstOrDefault(w => w.Handle == hwnd)?.Bounds;

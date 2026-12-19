@@ -107,6 +107,20 @@ public partial class App
         return false;
     }
 
+    /// <summary>Hands one command to the running KillerShot for the command line. Throws
+    /// InvalidOperationException when none is listening.</summary>
+    internal static async Task SendCommandAsync(string command)
+    {
+        try
+        {
+            // Connecting asks whether anyone listens without waking them; a crashed copy's socket refuses.
+            using var socket = new Socket(AddressFamily.Unix, SocketType.Dgram, ProtocolType.Unspecified);
+            socket.Connect(new UnixDomainSocketEndPoint(ImageOpenRequests.WakeSocketPath(WakeName)));
+        }
+        catch (SocketException) { throw new InvalidOperationException("KillerShot is not running."); }
+        await OpenRequests.SendAsync(CommandPrefix + command, WakeName, TimeSpan.FromSeconds(10));
+    }
+
     private async Task DeliverToRunningAsync(string request)
     {
         int code = 0;

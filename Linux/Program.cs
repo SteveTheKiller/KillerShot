@@ -12,12 +12,22 @@ public partial class App : Application
     internal static string? Option(string name) { int i = Array.IndexOf(Args, "--" + name); return i >= 0 && i + 1 < Args.Length ? Args[i + 1] : null; }
     internal static bool IsPortable() => false;
 
+    /// <summary>The command this copy was started for, or null when it is the app.</summary>
+    internal static string[]? PendingCli { get; set; }
+    private static bool _kitReady;
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
-    public override void OnFrameworkInitializationCompleted()
+
+    /// <summary>The theme, the styles, the language and the grain, before any window exists.</summary>
+    internal static void InitializeKit()
     {
-        // --demo: a scratch library of real app screenshots (DemoMode.cs). It points settings at the demo
-        // copy, so it comes before the theme reads them, as in App.xaml.cs.
-        bool demo = Shell.DemoMode.TryEnter(Args);
+        if (_kitReady) return;
+        _kitReady = true;
+        ((App)Current!).LoadKit();
+    }
+
+    private void LoadKit()
+    {
         AppTheme.Configure();
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
@@ -36,6 +46,39 @@ public partial class App : Application
         LayoutDirection.Install();
         FilmGrain.Initialize();
         GrainTexture.Publish();
+    }
+
+    /// <summary>Starts a command, or the copy that keeps the clipboard for one. Neither claims the single
+    /// instance, opens the library or wipes the running app's playback copies, as in App.xaml.cs.</summary>
+    private void StartCommand(string[] command)
+    {
+        // The messages a command can print; the rest of the kit waits for the region selector.
+        Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
+        // With no desktop, Cli.Linux.cs runs the command itself.
+        if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime life) return;
+        life.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            // The clipboard and the list of monitors belong to a window. This one is never shown: the
+            // lifetime shows only a main window it has before it starts.
+            life.MainWindow = new Avalonia.Controls.Window();
+            if (command is [Cli.Program.ClipboardHolder, var folder]) _ = Cli.Program.HoldClipboardAsync(folder, life);
+            else Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
+        });
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (PendingCli is { } pending)
+        {
+            StartCommand(pending);
+            base.OnFrameworkInitializationCompleted();
+            return;
+        }
+        // --demo: a scratch library of real app screenshots (DemoMode.cs). It points settings at the demo
+        // copy, so it comes before the theme reads them, as in App.xaml.cs.
+        bool demo = Shell.DemoMode.TryEnter(Args);
+        InitializeKit();
         var life = (IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
         // Quitting is RequestExit's call, as on Windows: a capture overlay closing while the editor is
         // hidden, or a capture started from the command line with no editor, must not end the app.
@@ -79,13 +122,23 @@ public partial class App : Application
 static class Program
 {
     [STAThread]
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
-        App.Args = args;
-        // WPF lets a button draw outside its own box; Avalonia cuts it off there.
-        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
         // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+        // Before anything that could reach a running copy: a command never hands over to it or opens the editor.
+        if (args is [KillerShot.Cli.Program.ClipboardHolder, _]) return KillerShot.Cli.Program.RunConsole(args, () => Desktop(args));
+        if (KillerFamily.CommandLine.CommandLineEntry.GetArguments(args, KillerShot.Cli.Program.Commands) is { } command)
+            return KillerShot.Cli.Program.RunConsole(command, () => Desktop(args));
+        App.Args = args;
+        System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
+        return Desktop(args).StartWithClassicDesktopLifetime(args);
+    }
+
+    private static AppBuilder Desktop(string[] args)
+    {
+        // WPF lets a button draw outside its own box; Avalonia cuts it off there.
+        Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
         var app = AppBuilder.Configure<App>().UsePlatformDetect().With(new FontManagerOptions
         {
             DefaultFamilyName = "avares://KillerShot/Fonts/#Killer Sans UI",
@@ -98,7 +151,6 @@ static class Program
                 ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
             },
         }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
-        System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.TextWriterTraceListener(Console.Error));
         // About's rendering choice: software unless Hardware was picked, which tries OpenGL first.
         bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
         if (OperatingSystem.IsLinux())
@@ -106,6 +158,6 @@ static class Program
                 // The app id names the menu entry, so the dock groups the window under KillerShot's icon.
                 ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId } : new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });
-        app.StartWithClassicDesktopLifetime(args);
+        return app;
     }
 }

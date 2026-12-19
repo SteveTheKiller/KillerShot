@@ -34,6 +34,7 @@ internal static unsafe class X11
     [DllImport(Lib)] private static extern int XQueryTree(IntPtr d, nuint w, out nuint root, out nuint parent, out IntPtr children, out uint count);
     [DllImport(Lib)] private static extern int XFree(IntPtr p);
     [DllImport(Lib)] private static extern nuint XInternAtom(IntPtr d, string name, int onlyIfExists);
+    [DllImport(Lib)] private static extern nuint XGetSelectionOwner(IntPtr d, nuint selection);
     [DllImport(Lib)] private static extern int XGetWindowProperty(IntPtr d, nuint w, nuint property, nint offset, nint length, int delete, nuint type,
         out nuint actualType, out int actualFormat, out nuint items, out nuint bytesAfter, out IntPtr data);
     [DllImport(Lib)] private static extern int XTranslateCoordinates(IntPtr d, nuint src, nuint dst, int x, int y, out int dx, out int dy, out nuint child);
@@ -74,6 +75,17 @@ internal static unsafe class X11
         {
             using var c = new Connection();
             return Cardinals(c.Display, c.Root, XInternAtom(c.Display, "_NET_ACTIVE_WINDOW", 1), 1) is [var w, ..] ? (IntPtr)w : IntPtr.Zero;
+        }
+        catch (InvalidOperationException) { return IntPtr.Zero; }
+    }
+
+    /// <summary>The window that answers for the clipboard now, or zero when nothing is copied.</summary>
+    public static IntPtr ClipboardOwner()
+    {
+        try
+        {
+            using var c = new Connection();
+            return (IntPtr)XGetSelectionOwner(c.Display, XInternAtom(c.Display, "CLIPBOARD", 0));
         }
         catch (InvalidOperationException) { return IntPtr.Zero; }
     }
