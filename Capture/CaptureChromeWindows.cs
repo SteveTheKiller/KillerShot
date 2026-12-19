@@ -13,6 +13,9 @@ internal static class CaptureChromeWindows
 {
     public const int FramePx = 3;
 
+    /// <summary>Whether the card can end up in the recording. Windows keeps it out.</summary>
+    public static bool BarIsRecorded => false;
+
     /// <summary>A click-through accent frame around <paramref name="rect"/>, never activated.</summary>
     public static Window Frame(Win32.RECT rect)
     {

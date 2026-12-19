@@ -120,6 +120,7 @@ internal sealed class VideoController
                 _countdownSkip = null;
             }
             if (_chrome == null) return;   // discarded during the countdown
+            _chrome.HideIfRecorded();
 
             _outputFolder = outputFolder;
             _outputName = name;

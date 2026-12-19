@@ -20,6 +20,9 @@ internal static class CaptureChromeWindows
 {
     public const int FramePx = 3;
 
+    /// <summary>Whether the card can end up in the recording: on Wayland the desktop puts it anywhere.</summary>
+    public static bool BarIsRecorded => DesktopSession.IsWayland;
+
     /// <summary>The frame's top strip; it opens and closes the other three with it.</summary>
     public static Window Frame(Win32.RECT rect)
     {

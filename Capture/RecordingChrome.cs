@@ -10,8 +10,9 @@ namespace KillerShot.Video;
 
 /// <summary>
 /// What the user sees while recording: an accent frame just outside the recorded rectangle and a
-/// small control bar with the time, Pause, Stop and Discard. Both windows are excluded from screen
-/// capture, so neither can end up in the video even when they overlap it.
+/// small control bar with the time, Pause, Stop and Discard. Windows excludes both from screen
+/// capture, so neither can end up in the video even when they overlap it. Wayland can't, so there
+/// the bar shows only for the countdown.
 /// </summary>
 internal sealed class RecordingChrome
 {
@@ -60,6 +61,13 @@ internal sealed class RecordingChrome
     {
         _frame?.Show();
         _bar.Show();
+    }
+
+    /// <summary>Takes the bar away before the first frame where it would be in the video. The tray and
+    /// the shortcuts still pause, stop and discard.</summary>
+    public void HideIfRecorded()
+    {
+        if (CaptureChromeWindows.BarIsRecorded) _bar.Hide();
     }
 
     public void Close()
