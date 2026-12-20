@@ -31,6 +31,7 @@ internal sealed class VideoController
     private TaskCompletionSource _idle = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _stopSucceeded = true;
     private Action? _restoreEditor;
+    private Action? _unwatchScene;
 
     public bool IsRecording => _recorder != null || _starting || _stopping;
     public string? LastVideoPath { get; private set; }
@@ -120,7 +121,20 @@ internal sealed class VideoController
                 _countdownSkip = null;
             }
             if (_chrome == null) return;   // discarded during the countdown
-            _chrome.HideIfRecorded();
+            if (scene == null) _chrome.HideIfRecorded();
+            else
+            {
+                // A scene shows the screen only through a source that does. Any of its scenes can be switched to, and a
+                // hidden source shown, while it records.
+                void Check()
+                {
+                    if (scene.Set.Scenes.Any(s => s.Sources.Any(source => source.Kind is Scenes.SourceKind.Screen or Scenes.SourceKind.Region)))
+                        _chrome?.HideIfRecorded();
+                }
+                Check();
+                scene.Changed += Check;
+                _unwatchScene = () => scene.Changed -= Check;
+            }
 
             _outputFolder = outputFolder;
             _outputName = name;
@@ -362,6 +376,8 @@ internal sealed class VideoController
         _tick = null;
         var chrome = _chrome;
         _chrome = null;
+        _unwatchScene?.Invoke();
+        _unwatchScene = null;
         try { tick?.Stop(); } catch { }
         try { chrome?.Close(); } catch { }
         try { _tray.SetRecording(false); } catch { }
