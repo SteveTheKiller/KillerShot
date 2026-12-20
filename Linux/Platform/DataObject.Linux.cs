@@ -151,14 +151,22 @@ namespace System.Windows
         }
 
         private static string? _holdFailed;
+        private static long _holdFailedAt;
 
-        /// <summary>Copies a finished capture on GNOME with no KillerShot window in use (Cli.Linux.cs). False when this
-        /// holds no picture. Once it has failed it fails at once, because the caller tries ten times.</summary>
+        /// <summary>Copies a finished capture or recording on GNOME with no KillerShot window in use (Cli.Linux.cs). False
+        /// when this holds anything else, such as a list of files or a cut, which the copy that keeps it can't carry.
+        /// A failure counts for the next second, because the caller tries up to ten times in a row.</summary>
         internal bool TryHoldForGnome()
         {
-            if (_formats.GetValueOrDefault("PNG") is not MemoryStream png) return false;
-            if (_holdFailed == null && !global::KillerShot.Cli.Program.TryHoldForGnome(png.ToArray(), _formats.GetValueOrDefault(DataFormats.UnicodeText) as string,
-                (_formats.GetValueOrDefault(DataFormats.FileDrop) as string[])?.FirstOrDefault(), out string? error)) _holdFailed = error ?? "";
+            var png = _formats.GetValueOrDefault("PNG") as MemoryStream;
+            var files = _formats.GetValueOrDefault(DataFormats.FileDrop) as string[];
+            if (png == null && (files is not { Length: 1 } || _formats.ContainsKey(DropEffect))) return false;
+            if (_holdFailed == null || Environment.TickCount64 - _holdFailedAt >= 1000)
+            {
+                _holdFailed = global::KillerShot.Cli.Program.TryHoldForGnome(png?.ToArray(), _formats.GetValueOrDefault(DataFormats.UnicodeText) as string,
+                    files?.FirstOrDefault(), out string? error) ? null : error ?? "";
+                _holdFailedAt = Environment.TickCount64;
+            }
             if (_holdFailed != null) throw new System.Runtime.InteropServices.ExternalException(_holdFailed);
             return true;
         }
@@ -212,7 +220,11 @@ namespace KillerShot
                 if (Cli.Program.HoldsForGnome && !InUse && held.TryHoldForGnome()) return;
                 // As on Windows, a clipboard that can't be set is the caller's to report.
                 if (Top is not { Clipboard: { } board } top) throw new System.Runtime.InteropServices.ExternalException("KillerShot has no clipboard on this desktop.");
-                if (Wait(board.SetDataAsync(held.ToTransfer(top.StorageProvider)).ContinueWith(set => set.Exception?.GetBaseException())) is { } refused)
+                var transfer = held.ToTransfer(top.StorageProvider);
+                // Files go out through the desktop's file service, which a session without one never answers for.
+                if (transfer.Items.Count == 0 && held.GetDataPresent(DataFormats.FileDrop))
+                    throw new System.Runtime.InteropServices.ExternalException("The desktop's file service did not answer.");
+                if (Wait(board.SetDataAsync(transfer).ContinueWith(set => set.Exception?.GetBaseException())) is { } refused)
                     throw new System.Runtime.InteropServices.ExternalException(refused.Message, refused);
                 if (copy) Wait(board.FlushAsync().ContinueWith(_ => true));
             }

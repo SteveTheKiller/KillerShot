@@ -181,18 +181,24 @@ public static partial class Program
     private static bool TryHold(List<(string Name, byte[] Content)> parts, bool x11, TimeSpan wait, out string? error)
     {
         error = null;
-        // The content waits in the person's own 0700 folder, and the holder deletes it once read.
-        ImageOpenRequests.MakePrivateFolder(ImageOpenRequests.RuntimeFolder);
         string folder = Path.Combine(ImageOpenRequests.RuntimeFolder, "clipboard-" + Guid.NewGuid().ToString("N"));
-        ImageOpenRequests.MakePrivateFolder(folder);
         try
         {
+            // The content waits in the person's own 0700 folder, and is deleted once the holder has it.
+            ImageOpenRequests.MakePrivateFolder(ImageOpenRequests.RuntimeFolder);
+            ImageOpenRequests.MakePrivateFolder(folder);
             foreach (var (name, content) in parts) File.WriteAllBytes(Path.Combine(folder, name), content);
             StartAlone([ClipboardHolder, folder], x11);
             string ready = Path.Combine(folder, HeldReady);
             for (var clock = Stopwatch.StartNew(); clock.Elapsed < wait; Thread.Sleep(20))
                 if (File.Exists(ready)) return true;
             error = "the copy of KillerShot that keeps it did not answer";
+            return false;
+        }
+        // Such as a full or read-only runtime folder. The caller reports a failed copy, and the capture itself is fine.
+        catch (Exception failure) when (failure is IOException or UnauthorizedAccessException)
+        {
+            error = failure.Message;
             return false;
         }
         finally
@@ -207,6 +213,8 @@ public static partial class Program
     {
         try
         {
+            // Whoever asked has given up and taken the content away, so the clipboard stays as it is.
+            if (!Directory.Exists(folder)) return;
             string picture = Path.Combine(folder, HeldPicture), text = Path.Combine(folder, HeldText), file = Path.Combine(folder, HeldFile);
             var data = new DataObject();
             if (File.Exists(picture)) data.SetImage(new BitmapSource(new MemoryStream(File.ReadAllBytes(picture))));
