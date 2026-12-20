@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Avvia o ferma la cattura a intervalli</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Cattura a scorrimento</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Scorri ora la pagina. Invio termina, Esc annulla.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Scorri la pagina quando questa barra scompare. Alla fine, riaprila dal dock o dalla barra delle applicazioni e fai clic su Fatto.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} righe aggiunte. Continua a scorrere o premi Invio quando hai finito.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Scorrimento troppo ampio. Torna un po' indietro.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">L'immagine ha raggiunto il limite di dimensione, la cattura è terminata.</sys:String>

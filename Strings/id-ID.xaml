@@ -659,6 +659,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Mulai atau hentikan tangkapan berinterval</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Tangkapan gulir</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Gulir halaman sekarang. Enter menyelesaikan, Esc membatalkan.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Gulir halaman setelah bilah ini hilang. Jika sudah, buka lagi dari dok atau bilah tugas, lalu klik Selesai.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} baris ditambahkan. Terus gulir, atau tekan Enter jika selesai.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Terlalu jauh digulir untuk diikuti. Gulir kembali sedikit.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Gambar mencapai batas ukurannya, jadi tangkapan selesai.</sys:String>

@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">وقفے سے کیپچر شروع یا بند کریں</sys:String>
     <sys:String x:Key="Str_Scroll_Title">اسکرولنگ کیپچر</sys:String>
     <sys:String x:Key="Str_Scroll_Start">اب صفحہ اسکرول کریں۔ Enter سے مکمل ہوگا، Esc سے منسوخ۔</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">یہ بار غائب ہونے کے بعد صفحہ اسکرول کریں۔ مکمل ہونے پر اسے ڈاک یا ٹاسک بار سے دوبارہ کھولیں اور ہو گیا پر کلک کریں۔</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} لائنیں شامل ہوئیں۔ اسکرول کرتے رہیں، یا مکمل ہونے پر Enter دبائیں۔</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">اسکرول بہت آگے نکل گیا، پیروی ممکن نہیں۔ تھوڑا واپس اسکرول کریں۔</sys:String>
     <sys:String x:Key="Str_Scroll_Full">تصویر اپنی سائز کی حد کو پہنچ گئی، اس لیے کیپچر مکمل ہو گیا۔</sys:String>

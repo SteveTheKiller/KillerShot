@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Start eller stopp intervallopptak</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Rullende opptak</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Rull siden nå. Enter fullfører, Esc avbryter.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Rull siden når denne linjen er borte. Når du er ferdig, åpner du den igjen fra dokken eller oppgavelinjen og klikker Ferdig.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} linjer lagt til. Fortsett å rulle, eller trykk Enter når du er ferdig.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Rullet for langt. Rull litt tilbake.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Bildet nådde størrelsesgrensen, så opptaket er ferdig.</sys:String>

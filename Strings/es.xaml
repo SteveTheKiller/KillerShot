@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Iniciar o detener la captura por intervalos</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Captura con desplazamiento</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Desplaza la página ahora. Intro termina, Esc cancela.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Desplaza la página cuando desaparezca esta barra. Al terminar, vuelve a abrirla desde el dock o la barra de tareas y haz clic en Listo.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} líneas añadidas. Sigue desplazando o pulsa Intro al terminar.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Te desplazaste demasiado. Vuelve un poco atrás.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">La imagen llegó a su tamaño máximo y la captura terminó.</sys:String>

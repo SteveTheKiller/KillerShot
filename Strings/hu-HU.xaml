@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Időközönkénti felvétel indítása vagy leállítása</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Görgetős felvétel</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Most görgesse az oldalt. Az Enter befejezi, az Esc megszakítja.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Görgesse az oldalt, miután ez a sáv eltűnt. Ha végzett, nyissa meg újra a dokkból vagy a tálcáról, és kattintson a Kész gombra.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} sor hozzáadva. Görgessen tovább, vagy nyomja meg az Entert.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Túl messzire görgetett. Görgessen vissza egy kicsit.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">A kép elérte a méretkorlátot, ezért a felvétel befejeződött.</sys:String>

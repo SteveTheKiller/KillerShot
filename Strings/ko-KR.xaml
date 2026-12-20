@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">간격 캡처 시작 또는 중지</sys:String>
     <sys:String x:Key="Str_Scroll_Title">스크롤 캡처</sys:String>
     <sys:String x:Key="Str_Scroll_Start">지금 페이지를 스크롤하세요. Enter로 마치고 Esc로 취소합니다.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">이 막대가 사라지면 페이지를 스크롤하세요. 다 되면 독이나 작업 표시줄에서 다시 열고 완료를 클릭하세요.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0}줄을 추가했습니다. 계속 스크롤하거나, 다 되면 Enter를 누르세요.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">너무 멀리 스크롤해서 따라갈 수 없습니다. 조금 뒤로 스크롤하세요.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">사진이 크기 한도에 도달해 캡처를 마쳤습니다.</sys:String>

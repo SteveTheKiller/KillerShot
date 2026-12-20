@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Spustit nebo zastavit snímání v intervalech</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Snímek s posouváním</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Nyní posouvejte stránku. Enter dokončí, Esc zruší.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Až tento panel zmizí, posouvejte stránku. Nakonec ho znovu otevřete z doku nebo hlavního panelu a klikněte na Hotovo.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Přidáno řádků: {0}. Pokračujte v posouvání nebo stiskněte Enter.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Posunuto příliš daleko. Posuňte se kousek zpět.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Obrázek dosáhl maximální velikosti, snímání skončilo.</sys:String>

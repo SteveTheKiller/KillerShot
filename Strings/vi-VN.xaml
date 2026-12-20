@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Bắt đầu hoặc dừng chụp theo khoảng thời gian</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Chụp cuộn trang</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Hãy cuộn trang ngay. Enter để xong, Esc để hủy.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Hãy cuộn trang khi thanh này biến mất. Khi xong, mở lại thanh từ dock hoặc thanh tác vụ rồi nhấp Xong.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Đã thêm {0} dòng. Tiếp tục cuộn, hoặc nhấn Enter khi xong.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Cuộn quá xa. Hãy cuộn lại một chút.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Ảnh đã đạt giới hạn kích thước nên đã kết thúc chụp.</sys:String>

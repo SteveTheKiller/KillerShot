@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Аралықпен түсіруді бастау не тоқтату</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Айналдырып түсіру</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Енді бетті айналдырыңыз. Enter аяқтайды, Esc болдырмайды.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Осы жолақ жоғалған соң бетті айналдырыңыз. Біткенде оны доктан немесе тапсырмалар тақтасынан қайта ашып, Дайын түймесін басыңыз.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} жол қосылды. Айналдыруды жалғастырыңыз немесе біткенде Enter басыңыз.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Тым алысқа айналдырылды. Сәл кері айналдырыңыз.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Сурет өлшем шегіне жетті, түсіру аяқталды.</sys:String>

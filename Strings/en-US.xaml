@@ -659,6 +659,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Start or stop interval capture</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Scrolling capture</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Scroll the page now. Enter finishes, Esc cancels.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Scroll the page once this bar is gone. When you're done, open it again from the dock or taskbar and click Done.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} lines added. Keep scrolling, or press Enter when done.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Scrolled too far to follow. Scroll back a little.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">The picture reached its size limit, so the capture finished.</sys:String>

@@ -659,6 +659,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">अंतराल पर कैप्चर शुरू या बंद करें</sys:String>
     <sys:String x:Key="Str_Scroll_Title">स्क्रॉल करके कैप्चर</sys:String>
     <sys:String x:Key="Str_Scroll_Start">अब पृष्ठ को स्क्रॉल करें। Enter पूरा करता है, Esc रद्द करता है।</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">यह पट्टी हटने के बाद पृष्ठ को स्क्रॉल करें। पूरा होने पर इसे डॉक या टास्कबार से फिर खोलें और हो गया पर क्लिक करें।</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} पंक्तियाँ जुड़ीं। स्क्रॉल करते रहें, या पूरा होने पर Enter दबाएँ।</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">इतना आगे स्क्रॉल हुआ कि पीछा नहीं हो सका। थोड़ा वापस स्क्रॉल करें।</sys:String>
     <sys:String x:Key="Str_Scroll_Full">तस्वीर अपनी आकार सीमा तक पहुँच गई, इसलिए कैप्चर पूरा हो गया।</sys:String>

@@ -650,6 +650,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Začni ali ustavi zajem v intervalih</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Zajem s pomikanjem</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Zdaj se pomikajte po strani. Enter konča, Esc prekliče.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Ko ta vrstica izgine, se pomikajte po strani. Na koncu jo znova odprite iz sidrišča ali opravilne vrstice in kliknite Končano.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Dodanih vrstic: {0}. Nadaljujte s pomikanjem ali pritisnite Enter.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Pomaknili ste se predaleč. Pomaknite se malo nazaj.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Slika je dosegla omejitev velikosti, zato se je zajem končal.</sys:String>

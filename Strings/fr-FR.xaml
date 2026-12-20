@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Démarrer ou arrêter la capture à intervalles</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Capture avec défilement</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Faites défiler la page maintenant. Entrée termine, Échap annule.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Faites défiler la page une fois cette barre disparue. Ensuite, rouvrez-la depuis le dock ou la barre des tâches et cliquez sur Terminé.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} lignes ajoutées. Continuez à faire défiler ou appuyez sur Entrée.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Défilement trop rapide. Revenez un peu en arrière.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">L'image a atteint sa taille maximale ; la capture est terminée.</sys:String>

@@ -655,6 +655,7 @@
     <sys:String x:Key="Str_Region_IntervalToggle">Aralıklı yakalamayı başlat veya durdur</sys:String>
     <sys:String x:Key="Str_Scroll_Title">Kaydırmalı yakalama</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Şimdi sayfayı kaydırın. Enter bitirir, Esc iptal eder.</sys:String>
+    <sys:String x:Key="Str_Scroll_Away">Bu çubuk kaybolunca sayfayı kaydırın. Bitince çubuğu dock'tan veya görev çubuğundan yeniden açıp Bitti'ye tıklayın.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} satır eklendi. Kaydırmaya devam edin veya bitince Enter'a basın.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Çok fazla kaydırıldı. Biraz geri kaydırın.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Resim boyut sınırına ulaştı, yakalama tamamlandı.</sys:String>

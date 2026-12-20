@@ -15,7 +15,7 @@ namespace KillerShot.Shell;
 /// <summary>A scrolling capture in progress: the region is framed, and while the user scrolls it
 /// with the wheel, scroll bar or keys, it is grabbed a few times a second and stitched. Enter or
 /// Done finishes, Esc or Cancel throws it away. Nothing is sent to the scrolled program; the frame
-/// and the card are hidden from the grabs.</summary>
+/// and the card are hidden from the grabs. Under Wayland the card is minimized instead.</summary>
 internal sealed class ScrollCaptureSession
 {
     private const int HotkeyDone = 0x5C11, HotkeyCancel = 0x5C12;
@@ -36,6 +36,7 @@ internal sealed class ScrollCaptureSession
     private bool _keysOnCard;   // Wayland: the keys work from the card, and nothing else has them
 #endif
     private bool _doneRegistered, _cancelRegistered, _keysUnavailable;
+    private bool _cardIsBack;   // Wayland: the minimized card was opened again, so the capture is over
     // Stitching runs on a worker, one frame at a time, so a large region never stalls the
     // interface; a finish asked for meanwhile waits for that frame.
     private Task? _adding;
@@ -73,14 +74,47 @@ internal sealed class ScrollCaptureSession
 #endif
             // X11 cannot leave KillerShot's own windows out of a grab, so the first picture waits
             // for the timer: by then the frame strips are mapped and moved outside the region.
-            _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(110), DispatcherPriority.Normal, (_, _) => Tick(), Dispatcher.CurrentDispatcher);
-            _timer.Start();
+            if (CaptureChromeWindows.BarIsRecorded) StepAside();
+            else Every(110, Tick);
         }
         catch (Exception error)
         {
             Finish(keep: false, error);
         }
         return _result.Task;
+    }
+
+    private void Every(int milliseconds, Action action)
+    {
+        _timer?.Stop();
+        _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(milliseconds), DispatcherPriority.Normal, (_, _) => action(), Dispatcher.CurrentDispatcher);
+        _timer.Start();
+    }
+
+    /// <summary>Wayland puts the card anywhere, the region included, and can't leave it out of a grab.
+    /// So the card says how to finish, minimizes, and only then does the capture start. Opening it
+    /// again from the dock, the taskbar or the window switcher stops the grabs before it can be in
+    /// one, and leaves Done and Cancel.</summary>
+    private void StepAside()
+    {
+        if (_status != null) _status.Text = Loc("Str_Scroll_Away");
+        bool away = false;
+        _bar!.Activated += (_, _) =>
+        {
+            if (!away || _finished) return;
+            _cardIsBack = true;
+            _timer?.Stop();
+            if (_status != null) _status.Text = Loc("Str_Scroll_Title");
+            _bar?.Focus();
+        };
+        Every(5000, () =>
+        {
+            if (_bar == null) return;
+            away = true;
+            _bar.WindowState = WindowState.Minimized;
+            // The desktop animates it away, and the first picture has to be free of it.
+            Every(700, () => { if (!_cardIsBack) Every(110, Tick); });
+        });
     }
 
     private void Tick()
@@ -104,6 +138,7 @@ internal sealed class ScrollCaptureSession
         if (added.Exception is { } error) { Finish(keep: false, error.InnerException ?? error); return; }
         if (_finishRequested is bool keep) { Finish(keep); return; }
         if (_stitcher.Full) { SetStatus(Loc("Str_Scroll_Full")); Finish(keep: true); return; }
+        if (CaptureChromeWindows.BarIsRecorded) return;   // the card is minimized, or back with only its buttons
         SetStatus(_stitcher.LostTrack ? Loc("Str_Scroll_Lost")
             : !_stitcher.Moved ? Loc("Str_Scroll_Start")
             : string.Format(CultureInfo.CurrentCulture, Loc("Str_Scroll_Progress"), _stitcher.Added));

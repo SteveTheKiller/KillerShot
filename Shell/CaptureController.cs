@@ -252,7 +252,8 @@ internal sealed partial class CaptureController
             var picker = new RegionSelector(frozen);
             if (await picker.RunAsync() is not { } region || region.Width < 8 || region.Height < 8) return;
             var source = frozen.WindowAt(Center(region))?.Handle ?? IntPtr.Zero;
-            _tray.ShowInfo(Loc("Str_Scroll_Title"), Loc("Str_Scroll_Start"));
+            // Where the desktop can put its windows in the picture, the card gives the steps instead.
+            if (!Video.CaptureChromeWindows.BarIsRecorded) _tray.ShowInfo(Loc("Str_Scroll_Title"), Loc("Str_Scroll_Start"));
             var stitched = await new ScrollCaptureSession(region).RunAsync();
             if (stitched != null) await DeliverAsync(stitched, CaptureMode.Region, source, interval: false);
         }
