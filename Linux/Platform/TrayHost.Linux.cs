@@ -17,13 +17,13 @@ internal sealed class TrayHost : IDisposable
     private const string Service = "org.freedesktop.Notifications", Root = "/org/freedesktop/Notifications";
 
     public event Action<ShortcutAction?, CaptureMode?, IntPtr>? CaptureRequested;
-#pragma warning disable CS0067   // raised once the tray menu is in
-    public event Action? SaveLastRequested;
     public event Action? OpenEditorRequested;
-    public event Action? PrintLastRequested;
     public event Action? RecordRequested;
     public event Action? PauseRecordingRequested;
     public event Action? DiscardRecordingRequested;
+#pragma warning disable CS0067   // only the Windows menu has these
+    public event Action? SaveLastRequested;
+    public event Action? PrintLastRequested;
     public event Action? PrintScreenKeyChanged;
 #pragma warning restore CS0067
     public Func<bool>? RecordingPaused { get; set; }
@@ -52,7 +52,13 @@ internal sealed class TrayHost : IDisposable
     {
         // Exit goes through the app's own exit, which asks about unsaved edits first.
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
-            () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit());
+            () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit(),
+            [
+                (() => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop),
+                (() => Loc(_recording && RecordingPaused?.Invoke() == true ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke()),
+                (() => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke()),
+            ],
+            row => row == 0 || _recording);   // Pause and Discard wait for a recording, as in the Windows menu
         Relocalize();
         RegisterShortcuts();
         if (_failed.Count > 0)
@@ -82,6 +88,14 @@ internal sealed class TrayHost : IDisposable
         RegisterShortcuts();
     }
 
+    private async void RecordOrStop()
+    {
+        // The desktop's menu fades first, so it is not frozen into the region picker.
+        if (!_recording) await Task.Delay(250);
+        RecordRequested?.Invoke();
+    }
+
+    /// <summary>Brings the menu up to date with the language and the recording.</summary>
     public void Relocalize() => _icon?.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"));
 
     /// <summary>

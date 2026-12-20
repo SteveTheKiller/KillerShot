@@ -190,6 +190,7 @@ public partial class App
         Capture.ReviewRequested += OnReviewRequested;
         Video = new VideoController(Tray);
         Tray.RecordRequested += () => Video.Toggle();
+        Video.StateChanged += Tray.Relocalize;   // Stop, Pause and Discard follow the recording
         Tray.OpenEditorRequested += ShowEditor;
         Tray.BalloonClicked += ShowEditor;
         if (!demo) Tray.Start();
