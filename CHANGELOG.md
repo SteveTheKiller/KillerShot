@@ -24,7 +24,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
 - On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
 - On Linux, About shows the release date, and its text names Linux as well as Windows.
-- On Linux, headings in languages such as Russian and Greek are the same size as on Windows, instead of smaller.
+- On Linux, headings in languages such as Russian and Greek are the same size as on Windows, instead of smaller, and KillerShot's name in the title bar is level with the file name.
 - In the dialog for files that already exist, Skip and Keep both match the other buttons. The checkbox label on the What's new card is level with its box.
 - In right-to-left languages, shortcuts on menu tiles such as Ctrl+, and Ctrl+Alt+Shift+Left, and drive names in the file picker, keep their symbols in the right order.
 - The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one.

@@ -89,7 +89,8 @@ def main_window():
                 if r.tagName=='ScrollViewer.Resources': s.removeChild(r)
         return e
     w.load=named
-    try: w.window('Shell/MainWindow')
+    # Avalonia gives the wordmark's two fonts a shorter line than WPF, which left "Killer" 3 above the file name's baseline.
+    try: but(lambda:w.window('Shell/MainWindow'),('<TranslateTransform Y="-5"/>','<TranslateTransform Y="-2"/>'))()
     finally: w.load=load
 w.run('MainWindow.xaml',main_window)
 def page(p,ns,*pairs):
