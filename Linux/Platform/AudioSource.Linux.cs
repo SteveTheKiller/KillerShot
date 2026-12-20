@@ -30,7 +30,8 @@ internal sealed class PulseSource : IAudioCaptureSource
         string name = _loopback ? "System audio" : "Microphone";
         if (!Gst.Has("pulsesrc"))
             throw new InvalidOperationException(name + " recording needs GStreamer's pulsesrc. Install gstreamer1.0-plugins-good and gstreamer1.0-pulseaudio.");
-        var start = new ProcessStartInfo("gst-launch-1.0") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+        var start = Gst.Launch();
+        start.RedirectStandardOutput = start.RedirectStandardError = true;
         var args = new List<string> { "-q", "pulsesrc" };
         if (_loopback) args.Add("device=@DEFAULT_MONITOR@");
         args.AddRange(["do-timestamp=true", "!", "audioconvert", "!", "audioresample", "!",

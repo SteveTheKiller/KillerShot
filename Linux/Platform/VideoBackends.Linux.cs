@@ -179,7 +179,8 @@ internal sealed class Mp4Encoder : IVideoSink
             args.AddRange(Aac(_audioBitrate));
             args.AddRange(["!", "aacparse", "!", "queue", "!", "mux."]);
         }
-        var start = new ProcessStartInfo("gst-launch-1.0") { RedirectStandardInput = true, RedirectStandardError = true, RedirectStandardOutput = true, UseShellExecute = false };
+        var start = Gst.Launch();
+        start.RedirectStandardInput = start.RedirectStandardError = start.RedirectStandardOutput = true;
         foreach (var a in args) start.ArgumentList.Add(a);
         try { _gst = Process.Start(start); }
         catch (System.ComponentModel.Win32Exception) { throw new InvalidOperationException(Gst.Missing); }

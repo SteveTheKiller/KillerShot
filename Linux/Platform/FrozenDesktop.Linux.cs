@@ -39,8 +39,12 @@ internal sealed partial class FrozenDesktop
             double scale = OwnWindows.Select(w => w.RenderScaling).DefaultIfEmpty(1).Max();
             _seen = seen = new(layout, new Win32.RECT(0, 0, (int)Math.Round(layout.Width * scale), (int)Math.Round(layout.Height * scale)), false);
         }
-        return FitMonitors(screens, seen.Picture);
+        return _lastMonitors = FitMonitors(screens, seen.Picture);
     }
+
+    /// <summary>Wayland's monitors as they were last read. Avalonia answers only on the interface thread, and a recording starts on another.</summary>
+    internal static IReadOnlyList<MonitorBounds> LastMonitors => _lastMonitors;
+    private static volatile IReadOnlyList<MonitorBounds> _lastMonitors = [];
 
     /// <summary>Where a shared screen lies in the desktop's picture, from its place in Wayland's layout.</summary>
     internal static Win32.RECT InPicture(Win32.RECT place) => _seen is { } seen ? Fit(place, seen.Layout, seen.Picture) : place;

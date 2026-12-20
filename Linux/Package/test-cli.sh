@@ -3,6 +3,7 @@
 #   Linux/Package/test-cli.sh <KillerShot program>
 # The first part runs with no desktop. The second needs Xvfb and xclip, and openbox for the window checks;
 # recording also needs GStreamer, and reading text needs Tesseract. What is missing is named, not skipped quietly.
+# Ends with 0 when everything passed, 1 when something failed and 2 when nothing failed but something was not checked.
 set -uo pipefail
 app=$(realpath "$1")
 work=$(mktemp -d)
@@ -14,7 +15,13 @@ trap 'for p in "${started[@]}"; do kill "$p" 2>/dev/null; done; pkill -f "^$app 
 failed=0
 pass() { echo "PASS: $1"; }
 fail() { echo "FAIL: $1" >&2; failed=1; }
-missing() { echo "NOT CHECKED: $1"; }
+skipped=0
+missing() { echo "NOT CHECKED: $1"; skipped=1; }
+finish() {
+    [ $failed -eq 0 ] || exit 1
+    [ $skipped -eq 0 ] || { echo "The checks that ran passed. Some were not run; see NOT CHECKED above."; exit 2; }
+    echo "All command line checks passed."; exit 0
+}
 # run <exit code> <text the output must hold> <arguments>: standard output and errors together, 60 seconds at most.
 run() {
     local want=$1 text=$2; shift 2
@@ -68,7 +75,7 @@ run 1 "needs a desktop session" recent --copy 1
 run 1 "KillerShot is not running" recording stop
 run 1 "KillerShot is not running" exit
 
-command -v Xvfb > /dev/null && command -v xclip > /dev/null || { missing "everything that needs a screen: Xvfb or xclip is not installed"; exit $failed; }
+command -v Xvfb > /dev/null && command -v xclip > /dev/null || { missing "everything that needs a screen: Xvfb or xclip is not installed"; finish; }
 echo "== On an X11 desktop"
 export DISPLAY=:97
 Xvfb :97 -screen 0 800x600x24 > /dev/null 2>&1 & started+=($!)
@@ -117,7 +124,7 @@ if command -v gst-launch-1.0 > /dev/null && gst-inspect-1.0 mp4mux > /dev/null 2
     # Ctrl+C reaches every program in the terminal's group, the encoder too, and still leaves a finished file.
     python3 - "$app" "$work/stopped.mp4" <<'E'
 import os, signal, subprocess, sys, time
-p = subprocess.Popen([sys.argv[1], 'record', '--rect', '0,0,160,120', '--seconds', '60', '--sound', 'none', '--out', sys.argv[2], '--no-clipboard'], start_new_session=True)
+p = subprocess.Popen([sys.argv[1], 'record', '--rect', '0,0,800,600', '--seconds', '60', '--sound', 'none', '--out', sys.argv[2], '--no-clipboard'], start_new_session=True)
 time.sleep(5); os.killpg(p.pid, signal.SIGINT)
 sys.exit(p.wait(30))
 E
@@ -140,5 +147,13 @@ run 0 "Asked KillerShot to exit" exit
 for _ in $(seq 100); do kill -0 $running 2>/dev/null || break; sleep 0.1; done
 kill -0 $running 2>/dev/null && fail "the running copy did not exit" || pass "the running copy exited"
 
-[ $failed -eq 0 ] && echo "All command line checks passed."
-exit $failed
+echo other | xclip -selection clipboard
+"$app" --tray > /dev/null 2>&1 & running=$!; started+=($running)
+for _ in $(seq 100); do [ -S "$XDG_RUNTIME_DIR/KillerShot/KillerShot-Wake.sock" ] && break; sleep 0.1; done
+sleep 2
+timeout 20 "$app" --capture all > /dev/null 2>&1; sleep 4
+timeout 10 xclip -selection clipboard -t image/png -o > "$work/tray.png" 2>/dev/null
+is "a capture by a copy started in the tray is on the clipboard" "$(size "$work/tray.png")" 800x600
+kill $running 2>/dev/null
+
+finish

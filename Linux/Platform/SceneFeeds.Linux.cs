@@ -18,7 +18,7 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
     private ScreenGrabber? _grabber;
     private Win32.RECT _place;
     private long _placeChecked, _published, _ownChecked;
-    private bool _held;
+    private bool _held, _refused;
     private SceneArea[] _own = [];
 
     /// <summary>The target of a monitor: its RandR name on X11, such as HDMI-1. Empty is the main one.</summary>
@@ -60,7 +60,14 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
     protected override void Open()
     {
         _place = find() ?? throw new SceneFeedException(FeedProblem.Missing);
-        _grabber = new ScreenGrabber(_place, includeCursor: true);
+        // A feed that fails starts over every second, which would bring the sharing dialog back each time.
+        if (_refused) throw new SceneFeedException(FeedProblem.Blocked);
+        try { _grabber = new ScreenGrabber(_place, includeCursor: true); }
+        catch (Exception error) when (error is PortalCancelledException or WrongScreenException)
+        {
+            _refused = true;
+            throw new SceneFeedException(FeedProblem.Blocked);
+        }
         _placeChecked = Environment.TickCount64;
     }
 

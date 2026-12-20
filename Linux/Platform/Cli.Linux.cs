@@ -25,7 +25,7 @@ public static partial class Program
         ? "A Wayland desktop gives its clipboard only to the window in use, so the command line cannot copy or paste there." : null;
 
     private static string? WindowRefusal => DesktopSession.IsWayland
-        ? "A Wayland desktop does not show one program's windows to another. Use --mode region, monitor or all." : null;
+        ? "A Wayland desktop does not show one program's windows to another. Use --mode region or monitor, or all for a capture." : null;
 
     /// <summary>The person said no in the desktop's own dialog for screenshots or screen sharing.</summary>
     private static bool CancelledOnDesktop(Exception error) => error is PortalCancelledException;
@@ -39,10 +39,10 @@ public static partial class Program
     private const string UsageNotes = """
 
         On Linux:
-          capture, record, monitors, windows, paste, region and --copy need a desktop session.
-          Everything else runs without one.
-          Under Wayland the desktop may ask before the first capture or recording. The windows
-          command, window captures and the clipboard work under X11 only.
+          capture, record, monitors, windows, paste, open, region, --open and --copy need a desktop
+          session. Everything else runs without one.
+          Under Wayland the desktop may ask before the first capture or recording, and a recording
+          covers one screen. The windows command, window captures and the clipboard work under X11 only.
           text reads with Tesseract 5 and its installed languages, named as Tesseract names them,
           such as text.language=eng.
 
@@ -194,7 +194,8 @@ public static partial class Program
             File.WriteAllText(Path.Combine(folder, HeldReady), "");
             while (X11.ClipboardOwner() == mine) await Task.Delay(1000);
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException) { }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException
+            or System.Runtime.InteropServices.ExternalException) { }
         finally { life.Shutdown(); }
     }
 }

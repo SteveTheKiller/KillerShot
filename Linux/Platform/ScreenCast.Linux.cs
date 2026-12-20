@@ -48,10 +48,8 @@ internal sealed class ScreenCastStream : IDisposable
         int right = Math.Clamp(place.Width - left - Width, 0, place.Width), bottom = Math.Clamp(place.Height - top - Height, 0, place.Height);
         int fd = (int)remote.DangerousGetHandle();
         Inheritable(fd);
-        var start = new ProcessStartInfo("gst-launch-1.0")
-        {
-            RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = false, UseShellExecute = false,
-        };
+        var start = Gst.Launch();
+        start.RedirectStandardOutput = start.RedirectStandardError = true;
         foreach (var arg in new[]
         {
             "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "!", "videoconvert", "!",
@@ -70,18 +68,37 @@ internal sealed class ScreenCastStream : IDisposable
 
     /// <summary>Asks the portal for the screen <paramref name="rect"/> is on and starts reading it.
     /// Throws InvalidOperationException with a sentence for the person when sharing is refused or
-    /// GStreamer cannot read PipeWire.</summary>
-    public static ScreenCastStream Open(Win32.RECT rect, bool cursor) => OpenAsync(rect, cursor, 1, TokenKey).GetAwaiter().GetResult();
+    /// GStreamer cannot read PipeWire, and WrongScreenException when the shared screen is another one.</summary>
+    public static ScreenCastStream Open(Win32.RECT rect, bool cursor)
+    {
+        // With one screen there is nothing to tell apart. With more, each keeps its own permission, because
+        // the desktop gives back the screen that was shared before without asking again.
+        var screens = FrozenDesktop.LastMonitors;
+        if (screens.Count < 2) return OpenAsync(rect, cursor, 1, TokenKey).GetAwaiter().GetResult()!;
+        Win32.RECT? on = screens.FirstOrDefault(m => Holds(m.Bounds, rect))?.Bounds;
+        string key = TokenKey + (on is { } at ? $".{at.Left},{at.Top},{at.Width},{at.Height}" : ".all");
+        if (OpenAsync(rect, cursor, 1, key, on, check: true).GetAwaiter().GetResult() is { } stream) return stream;
+        if (on == null) throw new WrongScreenException("A Wayland desktop shares one screen at a time, so a recording can't cover more than one.");
+        // The permission that was kept brought the wrong screen back, or the person chose it. Ask once more.
+        return OpenAsync(rect, cursor, 1, key, on, check: true).GetAwaiter().GetResult()
+            ?? throw new WrongScreenException("The screen you shared isn't the one to record. Choose the screen the picked area is on.");
+    }
+
+    /// <summary>Whether a screen holds all of an area, give or take the rounding a scaled screen brings.</summary>
+    internal static bool Holds(Win32.RECT screen, Win32.RECT area) => area.Left >= screen.Left - 4 && area.Top >= screen.Top - 4
+        && area.Right <= screen.Right + 4 && area.Bottom <= screen.Bottom + 4;
 
     /// <summary>Asks the portal for one window, which the person picks in the desktop's own dialog the
     /// first time. Its restore token is kept under <paramref name="tokenKey"/>, so the same window comes
     /// back later without the dialog. Read it with GrabWindow.</summary>
-    public static ScreenCastStream OpenWindow(string tokenKey, bool cursor) => OpenAsync(null, cursor, 2, tokenKey).GetAwaiter().GetResult();
+    public static ScreenCastStream OpenWindow(string tokenKey, bool cursor) => OpenAsync(null, cursor, 2, tokenKey).GetAwaiter().GetResult()!;
 
     /// <summary>The desktop stopped sending: the window closed, or sharing was ended from the desktop.</summary>
     public bool Ended => _closed || _over.IsCompleted || _gst.HasExited;
 
-    private static async Task<ScreenCastStream> OpenAsync(Win32.RECT? area, bool cursor, uint types, string tokenKey)
+    /// <param name="on">The screen the area is on, for a desktop that does not say where the shared one is.</param>
+    /// <param name="check">Whether to look that the shared screen holds the area. When it does not, the answer is null and its permission is forgotten.</param>
+    private static async Task<ScreenCastStream?> OpenAsync(Win32.RECT? area, bool cursor, uint types, string tokenKey, Win32.RECT? on = null, bool check = false)
     {
         Gst.Require("pipewiresrc");
         var bus = await Portal.ConnectAsync().ConfigureAwait(false);
@@ -100,12 +117,23 @@ internal sealed class ScreenCastStream : IDisposable
             token = Portal.Token();
             // The sharing dialog waits on the person, the first time.
             var started = await Portal.RequestAsync(bus, token, Start(bus, session, token), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
-            if (started.TryGetValue("restore_token", out var keep) && Portal.Text(keep) is { Length: > 0 } restore)
+            var (node, w, hgt, position) = FirstStream(started);
+            bool told = position != null && w > 0 && hgt > 0;
+            var (x, y) = position ?? (0, 0);
+            if (check && told && !Holds(FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt)), area!.Value))
+            {
+                Settings.Set(tokenKey, "");
+                bus.Dispose();   // closing the connection closes the portal session
+                return null;
+            }
+            // A permission for a screen nobody named is not kept: it could bring the wrong one back for good.
+            if ((told || !check) && started.TryGetValue("restore_token", out var keep) && Portal.Text(keep) is { Length: > 0 } restore)
                 Settings.Set(tokenKey, restore);
-            var (node, w, hgt, x, y) = FirstStream(started);
             var remote = await bus.CallMethodAsync(OpenRemote(bus, session),
                 static (m, _) => m.GetBodyReader().ReadHandle<SafeFileHandle>()!, null).ConfigureAwait(false);
             bool sized = w > 0 && hgt > 0;
+            if (area is { } only && check && !told && on is { } screen)
+                return new ScreenCastStream(bus, remote, over.Task, node, only, screen);
             if (area is { } rect)
                 return new ScreenCastStream(bus, remote, over.Task, node, rect, sized ? FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt))
                     : new Win32.RECT(0, 0, Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2)));
@@ -119,13 +147,15 @@ internal sealed class ScreenCastStream : IDisposable
         catch { bus.Dispose(); throw; }
     }
 
-    private static (uint Node, int W, int H, int X, int Y) FirstStream(Dictionary<string, VariantValue> results)
+    /// <summary>The shared stream, its size, and its place when the desktop gives one.</summary>
+    private static (uint Node, int W, int H, (int X, int Y)? Place) FirstStream(Dictionary<string, VariantValue> results)
     {
         if (!results.TryGetValue("streams", out var streams) || streams.Type != VariantValueType.Array || streams.Count == 0)
             throw new InvalidOperationException("The desktop shared no screen.");
         var first = streams.GetItem(0);
         uint node = first.GetItem(0).GetUInt32();
-        int w = 0, h = 0, x = 0, y = 0;
+        int w = 0, h = 0;
+        (int, int)? place = null;
         var props = first.GetItem(1);
         for (int i = 0; i < props.Count; i++)
         {
@@ -135,10 +165,10 @@ internal sealed class ScreenCastStream : IDisposable
             switch (entry.Key.GetString())
             {
                 case "size": w = v.GetItem(0).GetInt32(); h = v.GetItem(1).GetInt32(); break;
-                case "position": x = v.GetItem(0).GetInt32(); y = v.GetItem(1).GetInt32(); break;
+                case "position": place = (v.GetItem(0).GetInt32(), v.GetItem(1).GetInt32()); break;
             }
         }
-        return (node, w, h, x, y);
+        return (node, w, h, place);
     }
 
     private void ReadFrames()
@@ -303,10 +333,18 @@ internal sealed class ScreenCastStream : IDisposable
     }
 }
 
-/// <summary>Finds GStreamer's command and elements, and names the package when one is missing.</summary>
+/// <summary>The person shared another screen than the one to record, or the area needs more than one.</summary>
+internal sealed class WrongScreenException(string message) : InvalidOperationException(message);
+
+/// <summary>Finds GStreamer's command and elements,and names the package when one is missing.</summary>
 internal static class Gst
 {
     public const string Missing = "Recording on Linux needs GStreamer. Install gstreamer1.0-tools and gstreamer1.0-plugins-good.";
+
+    /// <summary>Starts gst-launch-1.0 in a session of its own. A terminal's Ctrl+C goes to every program in its group, and
+    /// the encoder must not stop before KillerShot has written the last frames and closed its input. setsid becomes the
+    /// program it starts, so the process is gst-launch itself.</summary>
+    public static ProcessStartInfo Launch() => new("setsid") { UseShellExecute = false, ArgumentList = { "gst-launch-1.0" } };
     private static readonly Dictionary<string, bool> Known = new();
 
     public static bool Has(string element)
