@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">Scrollende Aufnahme</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Scrollen Sie jetzt die Seite. Eingabe beendet, Esc bricht ab.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Scrollen Sie die Seite, sobald diese Leiste verschwunden ist. Öffnen Sie sie danach wieder über das Dock oder die Taskleiste und klicken Sie auf Fertig.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Das Ende der Seite fehlt, weil zu schnell gescrollt wurde.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} Zeilen hinzugefügt. Weiter scrollen oder Eingabe drücken, wenn fertig.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Zu weit gescrollt. Scrollen Sie ein Stück zurück.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Das Bild hat die Größengrenze erreicht, die Aufnahme ist beendet.</sys:String>

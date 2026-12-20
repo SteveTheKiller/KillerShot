@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">Captura com rolagem</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Role a página agora. Enter conclui, Esc cancela.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Role a página depois que esta barra sumir. Ao terminar, abra-a de novo pela dock ou pela barra de tarefas e clique em Concluído.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Falta o fim da página porque ela rolou rápido demais.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} linhas adicionadas. Continue rolando ou pressione Enter ao terminar.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Rolou demais. Volte um pouco.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">A imagem atingiu o limite de tamanho, então a captura terminou.</sys:String>

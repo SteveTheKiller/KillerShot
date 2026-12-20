@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">স্ক্রল করে ক্যাপচার</sys:String>
     <sys:String x:Key="Str_Scroll_Start">এখন পেজটি স্ক্রল করুন। Enter শেষ করে, Esc বাতিল করে।</sys:String>
     <sys:String x:Key="Str_Scroll_Away">এই বারটি চলে গেলে পেজটি স্ক্রল করুন। শেষ হলে ডক বা টাস্কবার থেকে এটি আবার খুলে সম্পন্ন ক্লিক করুন।</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">খুব দ্রুত স্ক্রল হওয়ায় পেজের শেষ অংশ বাদ পড়েছে।</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0}টি লাইন যোগ হয়েছে। স্ক্রল চালিয়ে যান, শেষ হলে Enter চাপুন।</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">অনেক বেশি স্ক্রল হয়েছে। একটু পিছনে স্ক্রল করুন।</sys:String>
     <sys:String x:Key="Str_Scroll_Full">ছবিটি সর্বোচ্চ আকারে পৌঁছেছে, তাই ক্যাপচার শেষ হয়েছে।</sys:String>

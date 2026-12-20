@@ -657,6 +657,7 @@
     <sys:String x:Key="Str_Scroll_Title">Rullande skärmbild</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Rulla sidan nu. Retur avslutar, Esc avbryter.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Rulla sidan när det här fältet har försvunnit. När du är klar öppnar du det igen från dockan eller aktivitetsfältet och klickar på Klar.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Slutet av sidan saknas eftersom den rullades för snabbt.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} rader har lagts till. Fortsätt rulla, eller tryck på Retur när du är klar.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Rullade för långt för att kunna följa med. Rulla tillbaka lite.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Bilden nådde sin storleksgräns, så skärmbilden avslutades.</sys:String>

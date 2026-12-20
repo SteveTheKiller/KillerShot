@@ -104,7 +104,7 @@ internal sealed class ScrollCaptureSession
             if (!away || _finished) return;
             _cardIsBack = true;
             _timer?.Stop();
-            if (_status != null) _status.Text = Loc("Str_Scroll_Title");
+            if (_status != null) _status.Text = Loc(_stitcher?.LostTrack == true ? "Str_Scroll_Missing" : "Str_Scroll_Title");
             _bar?.Focus();
         };
         Every(5000, () =>

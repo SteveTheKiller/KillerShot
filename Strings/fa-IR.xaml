@@ -657,6 +657,7 @@
     <sys:String x:Key="Str_Scroll_Title">عکس‌برداری پیمایشی</sys:String>
     <sys:String x:Key="Str_Scroll_Start">اکنون صفحه را پیمایش کنید. Enter پایان می‌دهد، Esc لغو می‌کند.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">پس از ناپدید شدن این نوار، صفحه را پیمایش کنید. در پایان، آن را دوباره از داک یا نوار وظیفه باز کنید و روی «انجام شد» کلیک کنید.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">پایان صفحه جا افتاده است، چون خیلی سریع پیمایش شد.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">{0} خط اضافه شد. به پیمایش ادامه دهید، یا پس از پایان Enter را بزنید.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">بیش از حد پیمایش شد و قابل دنبال کردن نیست. کمی به عقب پیمایش کنید.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">تصویر به حد اندازه خود رسید، پس عکس‌برداری پایان یافت.</sys:String>

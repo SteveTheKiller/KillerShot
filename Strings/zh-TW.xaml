@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">捲動擷取</sys:String>
     <sys:String x:Key="Str_Scroll_Start">現在捲動頁面。按 Enter 完成，按 Esc 取消。</sys:String>
     <sys:String x:Key="Str_Scroll_Away">此工具列消失後再捲動頁面。完成後，從 Dock 或工作列重新開啟它，然後按一下完成。</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">捲動過快，頁面結尾缺漏。</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">已新增 {0} 行。繼續捲動，或完成後按 Enter。</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">捲動過多，無法跟上。請往回捲動一點。</sys:String>
     <sys:String x:Key="Str_Scroll_Full">圖片已達到大小上限，擷取已結束。</sys:String>

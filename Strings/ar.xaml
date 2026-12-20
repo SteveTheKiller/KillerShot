@@ -657,6 +657,7 @@
     <sys:String x:Key="Str_Scroll_Title">التقاط بالتمرير</sys:String>
     <sys:String x:Key="Str_Scroll_Start">مرّر الصفحة الآن. يُنهي Enter الالتقاط ويلغيه Esc.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">مرّر الصفحة بعد اختفاء هذا الشريط. عند الانتهاء، افتحه مجددًا من الشريط الجانبي أو شريط المهام وانقر تم.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">نهاية الصفحة ناقصة لأن التمرير كان سريعًا جدًا.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">تمت إضافة {0} سطر. واصل التمرير، أو اضغط Enter عند الانتهاء.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">تم التمرير لمسافة بعيدة جدًا لا يمكن تتبعها. مرّر للخلف قليلًا.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">بلغت الصورة حد الحجم، لذلك انتهى الالتقاط.</sys:String>

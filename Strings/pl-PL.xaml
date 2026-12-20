@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">Przechwytywanie przewijane</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Teraz przewijaj stronę. Enter kończy, Esc anuluje.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Przewijaj stronę, gdy ten pasek zniknie. Na koniec otwórz go ponownie z doku lub paska zadań i kliknij Gotowe.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Brakuje końca strony, bo przewijanie było zbyt szybkie.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Dodano wierszy: {0}. Przewijaj dalej lub naciśnij Enter.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Przewinięto za daleko. Przewiń trochę z powrotem.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Obraz osiągnął limit rozmiaru, więc przechwytywanie zakończono.</sys:String>

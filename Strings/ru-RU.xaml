@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">Снимок с прокруткой</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Прокрутите страницу. Enter завершает, Esc отменяет.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Прокрутите страницу, когда эта панель исчезнет. Закончив, снова откройте её из дока или панели задач и нажмите Готово.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Конец страницы не попал в снимок: прокрутка была слишком быстрой.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Добавлено строк: {0}. Прокручивайте дальше или нажмите Enter.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Прокручено слишком далеко. Вернитесь немного назад.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Изображение достигло предела размера, съёмка завершена.</sys:String>

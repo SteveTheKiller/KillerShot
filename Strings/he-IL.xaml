@@ -657,6 +657,7 @@
     <sys:String x:Key="Str_Scroll_Title">צילום בגלילה</sys:String>
     <sys:String x:Key="Str_Scroll_Start">גללו את הדף עכשיו. Enter מסיים, Esc מבטל.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">גללו את הדף אחרי שהסרגל הזה נעלם. בסיום, פתחו אותו שוב מהמעגן או משורת המשימות ולחצו על סיום.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">סוף הדף חסר כי הגלילה הייתה מהירה מדי.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">נוספו {0} שורות. המשיכו לגלול, או הקישו Enter בסיום.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">הגלילה הייתה רחוקה מדי למעקב. גללו חזרה מעט.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">התמונה הגיעה למגבלת הגודל, ולכן הצילום הסתיים.</sys:String>

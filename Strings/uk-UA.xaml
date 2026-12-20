@@ -656,6 +656,7 @@
     <sys:String x:Key="Str_Scroll_Title">Знімок із прокручуванням</sys:String>
     <sys:String x:Key="Str_Scroll_Start">Прокрутіть сторінку. Enter завершує, Esc скасовує.</sys:String>
     <sys:String x:Key="Str_Scroll_Away">Прокрутіть сторінку, коли ця панель зникне. Завершивши, знову відкрийте її з дока або панелі завдань і натисніть Готово.</sys:String>
+    <sys:String x:Key="Str_Scroll_Missing">Кінець сторінки не потрапив на знімок: прокручування було надто швидким.</sys:String>
     <sys:String x:Key="Str_Scroll_Progress">Додано рядків: {0}. Прокручуйте далі або натисніть Enter.</sys:String>
     <sys:String x:Key="Str_Scroll_Lost">Прокручено задалеко. Поверніться трохи назад.</sys:String>
     <sys:String x:Key="Str_Scroll_Full">Зображення досягло межі розміру, знімання завершено.</sys:String>
