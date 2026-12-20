@@ -136,9 +136,44 @@ public partial class App : Application
 
 static class Program
 {
+    [System.Runtime.InteropServices.DllImport("libc.so.6", EntryPoint = "dlopen")]
+    private static extern nint OpenLibrary(string path, int flags);
+
+    /// <summary>Ties the text shaper that ships with the app to its own code. FreeType 2.14 loads the system's HarfBuzz for the whole process
+    /// while fontconfig reads a font that isn't in its cache yet. A shaper still looking for its functions after that finds the system's, and the app crashes.</summary>
+    private static void BindTextShaper()
+    {
+        const int now = 2;
+        try { OpenLibrary(Path.Combine(AppContext.BaseDirectory, "libHarfBuzzSharp.so"), now); }
+        catch (EntryPointNotFoundException) { }   // a C library from before 2.34, older than any FreeType that does this
+    }
+
+    private static FontManagerOptions Fonts
+    {
+        get
+        {
+            var faces = new Dictionary<string, FontFamily>
+            {
+                ["Segoe MDL2 Assets"] = new("avares://KillerShot/Fonts/#Killer Icons"),
+                ["Marlett"] = new("avares://KillerShot/Fonts/#Killer Icons"),
+            };
+            // The Windows faces the themes name, as their closest faces here. One that is installed keeps its name: the system also
+            // picks it for scripts the app's own faces lack, and a stand-in without those letters would leave the text blank.
+            var installed = SkiaSharp.SKFontManager.Default.GetFontFamilies().ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, face) in new[]
+            {
+                ("Segoe UI", "avares://KillerShot/Fonts/#Killer Sans UI"), ("Microsoft Sans Serif", "Liberation Sans"),
+                ("Consolas", "Liberation Mono"), ("Courier New", "Liberation Mono"),
+            })
+                if (!installed.Contains(name)) faces[name] = new(face);
+            return new() { DefaultFamilyName = "avares://KillerShot/Fonts/#Killer Sans UI", FontFamilyMappings = faces };
+        }
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
+        BindTextShaper();   // before anything looks for a font
         // WPF registers pack: addresses; the shared files name their theme files and fonts with them.
         if (!UriParser.IsKnownScheme("pack")) UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
         // Before anything that could reach a running copy: a command never hands over to it or opens the editor.
@@ -154,18 +189,7 @@ static class Program
     {
         // WPF lets a button draw outside its own box; Avalonia cuts it off there.
         Visual.ClipToBoundsProperty.OverrideDefaultValue<Avalonia.Controls.Button>(false);
-        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(new FontManagerOptions
-        {
-            DefaultFamilyName = "avares://KillerShot/Fonts/#Killer Sans UI",
-            // The Windows faces the themes name, as their closest faces here.
-            FontFamilyMappings = new Dictionary<string, FontFamily>
-            {
-                ["Segoe MDL2 Assets"] = new("avares://KillerShot/Fonts/#Killer Icons"),
-                ["Marlett"] = new("avares://KillerShot/Fonts/#Killer Icons"),
-                ["Segoe UI"] = new("avares://KillerShot/Fonts/#Killer Sans UI"),
-                ["Microsoft Sans Serif"] = new("Liberation Sans"), ["Consolas"] = new("Liberation Mono"), ["Courier New"] = new("Liberation Mono"),
-            },
-        }).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
+        var app = AppBuilder.Configure<App>().UsePlatformDetect().With(Fonts).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         // About's rendering choice: software unless Hardware was picked, which tries OpenGL first.
         bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
         if (OperatingSystem.IsLinux())
