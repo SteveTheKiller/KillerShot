@@ -18,7 +18,7 @@
     <sys:String x:Key="Str_About_UpdateDetail">برنامه بسته می‌شود و به‌طور خودکار دوباره باز می‌شود.</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} دانلود و نصب شود؟</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">به‌روزرسانی</sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> ابزار.</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Publisher">ناشر</sys:String>
     <sys:String x:Key="Str_About_Sha">SHA-256 فایل EXE</sys:String>
     <sys:String x:Key="Str_About_Thumbprint">اثر انگشت</sys:String>
@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ضبط، ویرایش و سازماندهی تصاویر صفحه در یک آلبوم رمزگذاری‌شده برای Windows. یک ابزار GPLv3 از </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ضبط، ویرایش و سازماندهی تصاویر صفحه در یک آلبوم رمزگذاری‌شده برای Windows و Linux. یک ابزار GPLv3 از </sys:String>
     <sys:String x:Key="Str_About_Rendering">رندرینگ</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">خودکار</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">سخت‌افزاری</sys:String>

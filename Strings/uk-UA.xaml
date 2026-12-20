@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Створюйте, редагуйте та впорядковуйте знімки екрана в зашифрованому альбомі для Windows. Утиліта з ліцензією GPLv3 від </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Створюйте, редагуйте та впорядковуйте знімки екрана в зашифрованому альбомі для Windows і Linux. Утиліта з ліцензією GPLv3 від </sys:String>
     <sys:String x:Key="Str_About_Rendering">Відображення</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Автоматично</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Апаратне</sys:String>

@@ -135,7 +135,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Capture, edit and organize screenshots in an encrypted album for Windows. A GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Capture, edit and organize screenshots in an encrypted album for Windows and Linux. A GPLv3 </sys:String>
     <sys:String x:Key="Str_About_Rendering">Rendering</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatic</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>

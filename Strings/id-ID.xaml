@@ -135,7 +135,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Ambil, edit, dan kelola tangkapan layar dalam album terenkripsi untuk Windows. Utilitas GPLv3 dari </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Ambil, edit, dan kelola tangkapan layar dalam album terenkripsi untuk Windows dan Linux. Utilitas GPLv3 dari </sys:String>
     <sys:String x:Key="Str_About_Rendering">Rendering</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Otomatis</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Perangkat keras</sys:String>

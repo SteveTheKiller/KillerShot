@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Pořizujte, upravujte a organizujte snímky obrazovky v šifrovaném albu pro Windows. Nástroj GPLv3 od </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Pořizujte, upravujte a organizujte snímky obrazovky v šifrovaném albu pro Windows a Linux. Nástroj GPLv3 od </sys:String>
     <sys:String x:Key="Str_About_Rendering">Vykreslování</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automaticky</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>

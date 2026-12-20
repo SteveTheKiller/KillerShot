@@ -135,7 +135,7 @@
     <sys:String x:Key="Str_Btn_OK">ठीक है</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows के लिए एन्क्रिप्टेड एल्बम में स्क्रीनशॉट कैप्चर करें, संपादित करें और व्यवस्थित करें। GPLv3 उपयोगिता, निर्माता: </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows और Linux के लिए एन्क्रिप्टेड एल्बम में स्क्रीनशॉट कैप्चर करें, संपादित करें और व्यवस्थित करें। GPLv3 उपयोगिता, निर्माता: </sys:String>
     <sys:String x:Key="Str_About_Rendering">रेंडरिंग</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">स्वचालित</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">हार्डवेयर</sys:String>

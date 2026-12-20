@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">확인</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows용 암호화 앨범에서 스크린샷을 캡처하고 편집하고 정리하세요. GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows 및 Linux용 암호화 앨범에서 스크린샷을 캡처하고 편집하고 정리하세요. GPLv3 </sys:String>
     <sys:String x:Key="Str_About_Rendering">렌더링</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">자동</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">하드웨어</sys:String>

@@ -131,7 +131,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Képernyőképek készítése, szerkesztése és rendszerezése titkosított albumban Windowson. Egy GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Képernyőképek készítése, szerkesztése és rendszerezése titkosított albumban Windowson és Linuxon. Egy GPLv3 </sys:String>
     <sys:String x:Key="Str_About_Rendering">Megjelenítés</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatikus</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardveres</sys:String>

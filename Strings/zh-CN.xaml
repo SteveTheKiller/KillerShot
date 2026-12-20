@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">确定</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">在适用于 Windows 的加密相册中截取、编辑和整理截图。一个 GPLv3 的 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">在适用于 Windows 和 Linux 的加密相册中截取、编辑和整理截图。一个 GPLv3 的 </sys:String>
     <sys:String x:Key="Str_About_Rendering">渲染</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">自动</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">硬件</sys:String>

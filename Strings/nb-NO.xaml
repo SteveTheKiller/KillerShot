@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA">Ta, rediger og organiser skjermbilder i et kryptert album for Windows. Et GPLv3-</sys:String>
+    <sys:String x:Key="Str_About_DescA">Ta, rediger og organiser skjermbilder i et kryptert album for Windows og Linux. Et GPLv3-</sys:String>
     <sys:String x:Key="Str_About_Rendering">Gjengivelse</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automatisk</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Maskinvare</sys:String>

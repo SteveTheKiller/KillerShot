@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">Aceptar</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Captura, edita y organiza capturas de pantalla en un álbum cifrado para Windows. Una utilidad GPLv3 de </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Captura, edita y organiza capturas de pantalla en un álbum cifrado para Windows y Linux. Una utilidad GPLv3 de </sys:String>
     <sys:String x:Key="Str_About_Rendering">Renderizado</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Automático</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Hardware</sys:String>

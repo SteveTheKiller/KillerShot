@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows жүйесіне арналған шифрланған альбомда скриншоттар түсіріңіз, өңдеңіз және реттеңіз. GPLv3 құралы, авторы </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows және Linux жүйелеріне арналған шифрланған альбомда скриншоттар түсіріңіз, өңдеңіз және реттеңіз. GPLv3 құралы, авторы </sys:String>
     <sys:String x:Key="Str_About_Rendering">Көрсету</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Автоматты</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Аппараттық</sys:String>

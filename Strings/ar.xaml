@@ -18,7 +18,7 @@
     <sys:String x:Key="Str_About_UpdateDetail">سيُغلق التطبيق ثم يُعاد فتحه تلقائيًا.</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">هل تريد تنزيل {0} {1} وتثبيته؟</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">تحديث</sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> أداة.</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Publisher">الناشر</sys:String>
     <sys:String x:Key="Str_About_Sha">SHA-256 للملف التنفيذي</sys:String>
     <sys:String x:Key="Str_About_Thumbprint">البصمة الرقمية</sys:String>
@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">التقاط لقطات الشاشة وتحريرها وتنظيمها في ألبوم مشفّر لنظام Windows. ترخيص GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">التقاط لقطات الشاشة وتحريرها وتنظيمها في ألبوم مشفّر لنظامي Windows وLinux. أداة بترخيص GPLv3 من </sys:String>
     <sys:String x:Key="Str_About_Rendering">العرض</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">تلقائي</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">الأجهزة</sys:String>

@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">Tamam</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows için şifreli bir albümde ekran görüntüsü alın, düzenleyin ve sıralayın. Bir GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows ve Linux için şifreli bir albümde ekran görüntüsü alın, düzenleyin ve sıralayın. Bir GPLv3 </sys:String>
     <sys:String x:Key="Str_About_Rendering">İşleme</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">Otomatik</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">Donanım</sys:String>

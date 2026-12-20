@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">ٹھیک ہے</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows کے لیے ایک خفیہ کردہ البم میں اسکرین شاٹس کیپچر کریں، ان میں ترمیم کریں اور انہیں منظم کریں۔ ایک GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Windows اور Linux کے لیے ایک خفیہ کردہ البم میں اسکرین شاٹس کیپچر کریں، ان میں ترمیم کریں اور انہیں منظم کریں۔ ایک GPLv3 </sys:String>
     <sys:String x:Key="Str_About_Rendering">رینڈرنگ</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">خودکار</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">ہارڈویئر</sys:String>

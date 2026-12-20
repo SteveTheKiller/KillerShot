@@ -18,7 +18,7 @@
     <sys:String x:Key="Str_About_UpdateDetail">היישום ייסגר ויופעל מחדש באופן אוטומטי.</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">להוריד ולהתקין את {0} {1}?</sys:String>
     <sys:String x:Key="Str_About_UpdateNow">עדכון</sys:String>
-    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> בקוד פתוח.</sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Publisher">מפרסם</sys:String>
     <sys:String x:Key="Str_About_Sha">SHA-256 של ה-EXE</sys:String>
     <sys:String x:Key="Str_About_Thumbprint">טביעת אצבע</sys:String>
@@ -132,7 +132,7 @@
     <sys:String x:Key="Str_Btn_OK">אישור</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">צילום, עריכה וארגון של צילומי מסך באלבום מוצפן עבור Windows. כלי שירות ברישיון GPLv3 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">צילום, עריכה וארגון של צילומי מסך באלבום מוצפן עבור Windows ו-Linux. כלי שירות בקוד פתוח ברישיון GPLv3 מבית </sys:String>
     <sys:String x:Key="Str_About_Rendering">עיבוד גרפי</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">אוטומטי</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">חומרה</sys:String>
