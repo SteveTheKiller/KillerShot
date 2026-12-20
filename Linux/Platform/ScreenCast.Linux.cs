@@ -75,7 +75,7 @@ internal sealed class ScreenCastStream : IDisposable
 
     /// <summary>Asks the portal for one window, which the person picks in the desktop's own dialog the
     /// first time. Its restore token is kept under <paramref name="tokenKey"/>, so the same window comes
-    /// back later without the dialog. The frames are the window's size when sharing started.</summary>
+    /// back later without the dialog. Read it with GrabWindow.</summary>
     public static ScreenCastStream OpenWindow(string tokenKey, bool cursor) => OpenAsync(null, cursor, 2, tokenKey).GetAwaiter().GetResult();
 
     /// <summary>The desktop stopped sending: the window closed, or sharing was ended from the desktop.</summary>
@@ -109,9 +109,11 @@ internal sealed class ScreenCastStream : IDisposable
             if (area is { } rect)
                 return new ScreenCastStream(bus, remote, over.Task, node, rect, sized ? FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt))
                     : new Win32.RECT(0, 0, Math.Max(rect.Right, 2), Math.Max(rect.Bottom, 2)));
-            // A window is the whole stream, wherever it is.
+            // GNOME sends a window in a picture as big as its screen, clear around the window, and the size
+            // is the screen's. GrabWindow finds the window in it. KDE sends the window alone.
             if (!sized) { remote.Dispose(); throw new InvalidOperationException("The desktop shared a window without its size."); }
-            var whole = new Win32.RECT(0, 0, w, hgt);
+            var place = FrozenDesktop.InPicture(new Win32.RECT(0, 0, w, hgt));
+            var whole = new Win32.RECT(0, 0, place.Width, place.Height);
             return new ScreenCastStream(bus, remote, over.Task, node, whole, whole);
         }
         catch { bus.Dispose(); throw; }
@@ -169,6 +171,49 @@ internal sealed class ScreenCastStream : IDisposable
             if (!_have || Ended) return false;
             if (bgra.Length == _latest.Length) Buffer.BlockCopy(_latest, 0, bgra, 0, _latest.Length);
             return true;
+        }
+    }
+
+    /// <summary>Copies the window out of the newest frame, into a buffer <paramref name="begin"/> gives for
+    /// its width and height, which change when the window is resized. False while there is none.</summary>
+    public bool GrabWindow(Func<int, int, byte[]> begin)
+    {
+        lock (_gate)
+        {
+            if (!_have || Ended) return false;
+            var window = WindowIn(_latest, Width, Height);
+            if (window.IsEmpty) return false;
+            var bgra = begin(window.Width, window.Height);
+            int row = window.Width * 4;
+            for (int y = 0; y < window.Height; y++)
+                Buffer.BlockCopy(_latest, ((window.Top + y) * Width + window.Left) * 4, bgra, y * row, row);
+            return true;
+        }
+    }
+
+    /// <summary>Where the window lies in a frame that is clear around it. Its shadow is in the frame too, but
+    /// is never as solid as the window, see-through ones included, so the first look is for solid pixels.</summary>
+    internal static Win32.RECT WindowIn(byte[] bgra, int width, int height)
+    {
+        const byte Solid = 160, Any = 1;
+        var found = Bounds(Solid);
+        return found.IsEmpty ? Bounds(Any) : found;
+
+        Win32.RECT Bounds(byte least)
+        {
+            bool Seen(int x, int y) => bgra[(y * width + x) * 4 + 3] >= least;
+            bool RowHas(int y) { for (int x = 0; x < width; x++) if (Seen(x, y)) return true; return false; }
+            int top = 0, bottom = height;
+            while (top < bottom && !RowHas(top)) top++;
+            while (bottom > top && !RowHas(bottom - 1)) bottom--;
+            if (top == bottom) return new Win32.RECT(0, 0, 0, 0);
+            int left = width, right = 0;
+            for (int y = top; y < bottom; y++)
+            {
+                for (int x = 0; x < left; x++) if (Seen(x, y)) { left = x; break; }
+                for (int x = width - 1; x >= right; x--) if (Seen(x, y)) { right = x + 1; break; }
+            }
+            return new Win32.RECT(left, top, right, bottom);
         }
     }
 

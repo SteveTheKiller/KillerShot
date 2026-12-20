@@ -130,6 +130,8 @@ internal sealed class WindowFeed(string target) : SceneFeed
     private Win32.RECT _place;
     private long _placeChecked, _published;
     private ScreenCastStream? _cast;
+    // The stream's size is worked out from the screens, which Avalonia reads only on the interface thread.
+    private readonly int _screens = DesktopSession.IsWayland ? FrozenDesktop.EnumerateMonitors().Count : 0;
 
     /// <summary>Wayland's window choice is the desktop's, so a window source starts with a new name for
     /// its portal permission and nothing else.</summary>
@@ -207,10 +209,10 @@ internal sealed class WindowFeed(string target) : SceneFeed
                 throw new SceneFeedException(FeedProblem.Missing);
             }
             if (now - _published < LeastBetween) return false;
-            var shared = Begin(_cast.Width, _cast.Height);
-            if (!_cast.Grab(shared.Pixels)) return false;
+            byte[] shared = [];
+            if (!_cast.GrabWindow((w, h) => shared = Begin(w, h).Pixels)) return false;
             _published = now;
-            FeedPixels.MakeOpaque(shared.Pixels);
+            FeedPixels.MakeOpaque(shared);
             Publish();
             return true;
         }

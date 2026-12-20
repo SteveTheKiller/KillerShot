@@ -11,7 +11,10 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, the color picker opens instead of closing KillerShot, and its eyedropper uses the desktop's own, where there is one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 - On Linux, choosing the 98SE theme no longer crashes KillerShot.
-- On Linux under Wayland, recording a display scaled to 150% or 200% records the area you picked, at full size. A recording also ends and is saved when you stop sharing from the desktop's own button, instead of going on with a still picture. The bar with Pause, Stop and Discard goes away when recording starts, so it's no longer in the video, and the tray menu has all three.
+- On Linux under Wayland, recording a display scaled to 150% or 200% records the area you picked, at full size. A recording also ends and is saved when you stop sharing from the desktop's own button, instead of going on with a still picture. The bar with Pause, Stop and Discard goes away when recording starts, so it's no longer in the video. The tray menu has Stop, Pause and Discard. On a desktop with no tray, such as plain GNOME, the recording shortcut stops it, and so does `killershot recording stop`.
+- On Linux, captures reach the clipboard when KillerShot was started in the tray or by a capture command, and KillerShot says so when a copy fails.
+- On Linux, dragging files to another disk in the Files view copies them instead of moving them, as on Windows, and folders whose names differ only in capitals count as two folders.
+- On Linux under Wayland, a window in a scene fills its place and follows when it's resized, instead of sitting small in the top left corner.
 - On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
 - On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
