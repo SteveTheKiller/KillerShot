@@ -97,10 +97,15 @@ def page(p,ns,*pairs):
     """A WPF UserControl, under the compat layer's, with its events hooked when it loads."""
     def go(): w.write(p+'.axaml',w.control(w.begin(p))); w.hooks(p,ns,os.path.basename(p),True)
     (but(go,*pairs) if pairs else go)()
+# The same for the dialogs' taller title bar, where "Killer" sat 4.7 higher than on Windows. DialogChrome.Wordmark, the color
+# picker's, already lands where Windows has it and keeps its 5.
+LEVEL=('<TranslateTransform Y="-5"/>','<TranslateTransform Y="-0.3"/>')
 # The Files templates read the view's sizes through each list's Tag, which has no type to compile against.
 LATE=('x:Class="KillerShot.Files.FilesView"','x:Class="KillerShot.Files.FilesView" x:CompileBindings="False"')
 w.run('pages',controls_local(lambda:[page(*a) for a in(('Files/FilesView','KillerShot.Files',LATE),('Files/FilesWorkspace','KillerShot.Files'),
-    ('Shell/LibraryView','KillerShot.Shell'),('Controls/DialogTitleBar','KillerShot.Controls'))]))
-w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','AppSettingsDialog','ConfirmDialog','CustomizeToolbarDialog',
-    'FileDialog','PromptDialog','RecordingStorageDialog','RedactDialog')]))
+    ('Shell/LibraryView','KillerShot.Shell'),('Controls/DialogTitleBar','KillerShot.Controls',LEVEL))]))
+w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','AppSettingsDialog','CustomizeToolbarDialog','PromptDialog')]))
+# These four draw their own title bar.
+w.run('dialogs with a wordmark',controls_local(but(lambda:[w.dialog('Controls/'+d) for d in('ConfirmDialog','FileDialog','RecordingStorageDialog',
+    'RedactDialog')],LEVEL)))
 w.report()
