@@ -120,7 +120,7 @@ public sealed partial class Browser : IDisposable
             State.CurrentFolder = full;
             if (historyIndex is int index) State.HistoryIndex = index;
             else if (record && (State.HistoryIndex < 0
-                || !string.Equals(State.History[State.HistoryIndex], full, StringComparison.OrdinalIgnoreCase)))
+                || !string.Equals(State.History[State.HistoryIndex], full, FileOps.PathComparison)))
             {
                 if (State.HistoryIndex < State.History.Count - 1)
                     State.History.RemoveRange(State.HistoryIndex + 1, State.History.Count - State.HistoryIndex - 1);

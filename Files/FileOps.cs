@@ -241,11 +241,11 @@ namespace KillerShot.Files
 
 #if NET48 || WINDOWS
         internal const StringComparison PathComparison = StringComparison.OrdinalIgnoreCase;
-        private static readonly StringComparer PathComparer = StringComparer.OrdinalIgnoreCase;
+        internal static readonly StringComparer PathComparer = StringComparer.OrdinalIgnoreCase;
 #else
         // photos and Photos are two folders on Linux.
         internal const StringComparison PathComparison = StringComparison.Ordinal;
-        private static readonly StringComparer PathComparer = StringComparer.Ordinal;
+        internal static readonly StringComparer PathComparer = StringComparer.Ordinal;
 #endif
 
         /// <summary>Whether a folder is <paramref name="path"/> itself or inside it. Both are full paths with no separator at the end.</summary>

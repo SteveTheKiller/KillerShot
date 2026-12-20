@@ -8,12 +8,12 @@ public sealed partial class Browser
 {
     private FileSystemWatcher? _watcher;
     private DispatcherTimer? _watchDebounce;
-    private readonly HashSet<string> _touched = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _touched = new(FileOps.PathComparer);
     private readonly List<(string OldPath, string NewPath)> _renames = [];
     private bool _watchOverflow;
     private bool _flushing;
     private const int RelistThreshold = 200;
-    private readonly Dictionary<string, int> _watchRetries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, int> _watchRetries = new(FileOps.PathComparer);
     private const int WatchRetryLimit = 10;
 
     private void StartWatching(string folder)
@@ -119,13 +119,13 @@ public sealed partial class Browser
                     deadline.Token.ThrowIfCancellationRequested();
                     survivor = ParentOf(survivor);
                 }
-                var entries = new Dictionary<string, FileEntry?>(StringComparer.OrdinalIgnoreCase);
+                var entries = new Dictionary<string, FileEntry?>(FileOps.PathComparer);
                 var unreadable = new List<string>();
                 if (survivor == folder && !relist)
                     foreach (string path in touched)
                     {
                         deadline.Token.ThrowIfCancellationRequested();
-                        if (!string.Equals(Path.GetDirectoryName(path), folder, StringComparison.OrdinalIgnoreCase)) continue;
+                        if (!string.Equals(Path.GetDirectoryName(path), folder, FileOps.PathComparison)) continue;
                         // A file still being written or locked is left out of this batch rather
                         // than read as deleted, and is looked at again on the next flush.
                         try { entries[path] = ReadWatchEntry(path, folder, showHidden); }
@@ -170,7 +170,7 @@ public sealed partial class Browser
 
     private void ApplyWatchChanges(Dictionary<string, FileEntry?> observed, (string OldPath, string NewPath)[] renames)
     {
-        var existing = State.Results.ToDictionary(entry => entry.FilePath, StringComparer.OrdinalIgnoreCase);
+        var existing = State.Results.ToDictionary(entry => entry.FilePath, FileOps.PathComparer);
         int sequence = State.Results.Count == 0 ? 0 : State.Results.Max(entry => entry.Seq) + 1;
         bool renamed = false;
         foreach (var pair in renames)
