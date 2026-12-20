@@ -225,12 +225,13 @@ internal sealed class ScreenCastStream : IDisposable
     }
 
     /// <summary>Where the window lies in a frame that is clear around it. Its shadow is in the frame too, but
-    /// is never as solid as the window, see-through ones included, so the first look is for solid pixels.</summary>
+    /// is never as solid as a title bar or text, so the first look is for solid pixels. A see-through background,
+    /// such as a terminal's, is as faint as a shadow, and is told from one in <see cref="WithBackground"/>.</summary>
     internal static Win32.RECT WindowIn(byte[] bgra, int width, int height)
     {
         const byte Solid = 160, Any = 1;
         var found = Bounds(Solid);
-        return found.IsEmpty ? Bounds(Any) : found;
+        return found.IsEmpty ? Bounds(Any) : WithBackground(bgra, width, height, found);
 
         Win32.RECT Bounds(byte least)
         {
@@ -247,6 +248,60 @@ internal sealed class ScreenCastStream : IDisposable
                 for (int x = width - 1; x >= right; x--) if (Seen(x, y)) { right = x + 1; break; }
             }
             return new Win32.RECT(left, top, right, bottom);
+        }
+    }
+
+    /// <summary>Grows the solid part of a window over its see-through background. The background is equally faint
+    /// from line to line, where a shadow fades, so only a run of equal lines counts as one. Without such a run the
+    /// window has no see-through background and stays as it was found.</summary>
+    private static Win32.RECT WithBackground(byte[] bgra, int width, int height, Win32.RECT solid)
+    {
+        const int Run = 8, Faintest = 32, Samples = 64;
+        int left = solid.Left, top = solid.Top, right = solid.Right, bottom = solid.Bottom;
+        Span<int> counts = stackalloc int[256];
+
+        int background = -1;
+        for (int side = 0; side < 4 && background < 0; side++)
+        {
+            int first = Outside(side, 0, counts), n = 1;
+            if (first < Faintest) continue;
+            while (n < Run && Outside(side, n, counts) == first) n++;
+            if (n == Run) background = first;
+        }
+        if (background < 0) return solid;
+
+        for (bool grew = true; grew;)
+        {
+            grew = false;
+            for (int side = 0; side < 4; side++)
+            {
+                int n = 0;
+                while (Outside(side, n, counts) == background) n++;
+                // Some windows end in a brighter line of their own.
+                if (Outside(side, n, counts) > background && Outside(side, n + 1, counts) < background) n++;
+                if (n == 0) continue;
+                grew = true;
+                if (side == 0) top -= n; else if (side == 1) bottom += n; else if (side == 2) left -= n; else right += n;
+            }
+        }
+        return new Win32.RECT(left, top, right, bottom);
+
+        // How solid most of a line is, n lines out from one side of the window so far; -1 if no one value fills
+        // over half of it or the frame ends there.
+        int Outside(int side, int n, Span<int> seen)
+        {
+            bool row = side < 2;
+            int at = side switch { 0 => top - 1 - n, 1 => bottom + n, 2 => left - 1 - n, _ => right + n };
+            if (at < 0 || at >= (row ? height : width)) return -1;
+            int from = row ? left : top, length = (row ? right : bottom) - from, take = Math.Min(length, Samples);
+            seen.Clear();
+            for (int i = 0; i < take; i++)
+            {
+                int along = from + (int)((long)i * length / take);
+                int alpha = bgra[(row ? at * width + along : along * width + at) * 4 + 3];
+                if (++seen[alpha] * 2 > take) return alpha;
+            }
+            return -1;
         }
     }
 
