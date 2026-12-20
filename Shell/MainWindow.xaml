@@ -46,7 +46,7 @@
                             <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Margin="{TemplateBinding Padding}"
                                                     CanContentScroll="{TemplateBinding CanContentScroll}"/>
                             <Border Grid.ColumnSpan="2" Height="24" VerticalAlignment="Top" IsHitTestVisible="False"
-                                    Opacity="{DynamicResource EdgeFadeOpacity}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
+                                    Opacity="{DynamicResource EdgeShadowOpacity}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                         <GradientStop Color="#50000000" Offset="0"/>
@@ -62,7 +62,7 @@
                                 </Border.Visibility>
                             </Border>
                             <Border Grid.ColumnSpan="2" Height="28" VerticalAlignment="Bottom" IsHitTestVisible="False"
-                                    Opacity="{DynamicResource EdgeFadeOpacity}">
+                                    Opacity="{DynamicResource EdgeShadowOpacity}">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                         <GradientStop Color="#00000000" Offset="0"/>

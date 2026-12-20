@@ -23,6 +23,9 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
 - On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
 
+### Changed
+- On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
+
 ### Added
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
 - The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
