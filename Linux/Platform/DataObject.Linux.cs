@@ -191,8 +191,11 @@ namespace KillerShot
         {
             public static void SetDataObject(IDataObject data, bool copy)
             {
-                if (Top is not { Clipboard: { } board } top || data is not DataObject held) return;
-                Wait(board.SetDataAsync(held.ToTransfer(top.StorageProvider)).ContinueWith(_ => true));
+                if (data is not DataObject held) return;
+                // As on Windows, a clipboard that can't be set is the caller's to report.
+                if (Top is not { Clipboard: { } board } top) throw new System.Runtime.InteropServices.ExternalException("KillerShot has no clipboard on this desktop.");
+                if (Wait(board.SetDataAsync(held.ToTransfer(top.StorageProvider)).ContinueWith(set => set.Exception?.GetBaseException())) is { } refused)
+                    throw new System.Runtime.InteropServices.ExternalException(refused.Message, refused);
                 if (copy) Wait(board.FlushAsync().ContinueWith(_ => true));
             }
 

@@ -64,15 +64,18 @@ public partial class App : Application
             var window = new Avalonia.Controls.Window();
             life.MainWindow = window;
             if (command is [Cli.Program.ClipboardHolder, var folder]) { _ = Cli.Program.HoldClipboardAsync(folder, life); return; }
-            // Wayland lists the screens a moment after the window is made, and tells it their scaling just
-            // after that, or nothing at all at 100%.
-            if (KillerShot.Capture.DesktopSession.IsWayland)
-            {
-                for (int i = 0; i < 200 && window.Screens.All.Count == 0; i++) await Task.Delay(10);
-                for (int i = 0; i < 10 && window.RenderScaling == 1; i++) await Task.Delay(10);
-            }
+            await ScreensKnown(window);
             Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
         });
+    }
+
+    /// <summary>Wayland lists the screens a moment after a window is made, and tells it their scaling just
+    /// after that, or nothing at all at 100%.</summary>
+    private static async Task ScreensKnown(Avalonia.Controls.Window window)
+    {
+        if (!KillerShot.Capture.DesktopSession.IsWayland) return;
+        for (int i = 0; i < 200 && window.Screens.All.Count == 0; i++) await Task.Delay(10);
+        for (int i = 0; i < 10 && window.RenderScaling == 1; i++) await Task.Delay(10);
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -117,12 +120,16 @@ public partial class App : Application
         // picture, show the editor.
         string? command = CommandArgument(Args), open = OpenArgument(Args);
         if (open != null) OpenImage(open);
-        if (demo || open != null || command == null && !Args.Contains("--tray"))
+        if (demo || open != null || command == null && !Args.Contains("--tray")) ShowEditor();
+        Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
         {
-            ShowEditor();
-            life.MainWindow = EditorWindow;
-        }
-        if (command != null) Avalonia.Threading.Dispatcher.UIThread.Post(() => RunRemoteCommand(command), Avalonia.Threading.DispatcherPriority.Background);
+            // The clipboard and the list of monitors belong to a window, so a start with no editor gets one that is
+            // never shown, until the editor opens. It is made here because the lifetime shows a main window it starts with.
+            life.MainWindow ??= new KillerFamily.Compat.Window();
+            if (command == null) return;
+            await ScreensKnown(life.MainWindow);
+            RunRemoteCommand(command);
+        }, Avalonia.Threading.DispatcherPriority.Background);
         base.OnFrameworkInitializationCompleted();
     }
 }

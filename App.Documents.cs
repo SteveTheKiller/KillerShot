@@ -229,6 +229,10 @@ public partial class App
         if (_editor == null)
         {
             _editor = new MainWindow();
+#if !WINDOWS
+            // The clipboard goes through the main window here; WPF makes the first window the main one by itself.
+            if (ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime life) life.MainWindow = _editor;
+#endif
             _editor.Closed += (_, _) =>
             {
                 _editor = null;
