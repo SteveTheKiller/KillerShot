@@ -120,7 +120,7 @@ internal sealed class ScreenCastStream : IDisposable
             var (node, w, hgt, position) = FirstStream(started);
             bool told = position != null && w > 0 && hgt > 0;
             var (x, y) = position ?? (0, 0);
-            if (check && told && !Holds(FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt)), area!.Value))
+            if (check && (told ? !Holds(FrozenDesktop.InPicture(new Win32.RECT(x, y, x + w, y + hgt)), area!.Value) : on == null))
             {
                 Settings.Set(tokenKey, "");
                 bus.Dispose();   // closing the connection closes the portal session
@@ -336,7 +336,7 @@ internal sealed class ScreenCastStream : IDisposable
 /// <summary>The person shared another screen than the one to record, or the area needs more than one.</summary>
 internal sealed class WrongScreenException(string message) : InvalidOperationException(message);
 
-/// <summary>Finds GStreamer's command and elements,and names the package when one is missing.</summary>
+/// <summary>Finds GStreamer's command and elements, and names the package when one is missing.</summary>
 internal static class Gst
 {
     public const string Missing = "Recording on Linux needs GStreamer. Install gstreamer1.0-tools and gstreamer1.0-plugins-good.";
