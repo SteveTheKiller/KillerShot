@@ -49,17 +49,18 @@ internal sealed class ScreenCastStream : IDisposable
         int fd = (int)remote.DangerousGetHandle();
         Inheritable(fd);
         var start = Gst.Launch();
-        start.RedirectStandardOutput = start.RedirectStandardError = true;
+        start.RedirectStandardInput = start.RedirectStandardOutput = start.RedirectStandardError = true;
         foreach (var arg in new[]
         {
-            // A still screen sends nothing, so the last frame goes out again every second. Without that, this
-            // program would never find its pipe closed, and would stay behind if KillerShot was killed.
-            "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "keepalive-time=1000", "!", "videoconvert", "!",
+            "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "!", "videoconvert", "!",
             // The portal gives a size in Wayland's layout and the frames come in the screen's own pixels, so
             // they are brought to the picture's size before the cut. They already have it on most desktops.
             "videoscale", "add-borders=false", "!", $"video/x-raw,width={place.Width},height={place.Height},pixel-aspect-ratio=1/1", "!",
             "videocrop", $"left={left}", $"top={top}", $"right={right}", $"bottom={bottom}", "!",
             "videoscale", "!", "videoconvert", "!", $"video/x-raw,format=BGRA,width={Width},height={Height}", "!", "fdsink", "fd=1", "sync=false",
+            // Nothing is ever written to its input. If KillerShot is killed that pipe closes, typefind fails on the
+            // empty stream, and the program ends instead of staying behind with the screen.
+            "fdsrc", "fd=0", "!", "typefind",
         }) start.ArgumentList.Add(arg);
         _gst = Process.Start(start) ?? throw new InvalidOperationException(Gst.Missing);
         _gst.ErrorDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data)) Console.Error.WriteLine("KillerShot: pipewiresrc: " + e.Data); };
