@@ -32,4 +32,5 @@
     <SolidColorBrush x:Key="FilenameBrush" Color="#e8e8e8" po:Freeze="True"/>
     <Thickness x:Key="ContentPaneMargin">0</Thickness>
     <Thickness x:Key="TitleLogoMargin">4,2,0,0</Thickness>
+    <Thickness x:Key="MainTitleIconMargin">0,1,4,0</Thickness>
 </ResourceDictionary>

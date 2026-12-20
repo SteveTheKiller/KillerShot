@@ -16,6 +16,14 @@
     <PublishAot Condition="'$(KstNative)' == 'true'">true</PublishAot>
     <DefineConstants Condition="'$(KstNative)' == 'true'">$(DefineConstants);KSTNATIVE</DefineConstants>
   </PropertyGroup>
+  <!-- About shows this date. It is the Windows project's, so the two never disagree. -->
+  <PropertyGroup>
+    <WindowsProject>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../KillerShot.csproj'))</WindowsProject>
+    <ReleaseDate>$([System.Text.RegularExpressions.Regex]::Match($(WindowsProject), '&lt;ReleaseDate&gt;([^&lt;]+)').Groups[1].Value)</ReleaseDate>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ReleaseDate" Value="$(ReleaseDate)" />
+  </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="KillerShot" />
     <!-- clang does the linking, so it compiles this on the way. -->

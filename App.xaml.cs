@@ -154,6 +154,7 @@ public partial class App : Application
         if (SelfTestFlyoutScale.TryRun(e.Args)) return;
         if (SelfTestFlyoutSide.TryRun(e.Args)) return;
         if (SelfTestRightToLeftArrows.TryRun(e.Args)) return;
+        if (SelfTestThemeText.TryRun(e.Args)) return;
         if (SelfTestTitleTabs.TryRun(e.Args)) return;
         if (SelfTestCarouselCard.TryRun(e.Args)) return;
         if (SelfTestTray.TryRun(e.Args)) return;

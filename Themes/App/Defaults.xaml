@@ -34,6 +34,8 @@
     <Thickness x:Key="ContentPaneBaseBorderThickness">0</Thickness>
     <Thickness x:Key="ContentPaneOutlineThickness">1</Thickness>
     <GridLength x:Key="TitleBarGridLength">29</GridLength>
+    <!-- The main title bar centers its icon. The family TitleIconMargin pins the dialogs' icon 2 down. -->
+    <Thickness x:Key="MainTitleIconMargin">0,0,7,0</Thickness>
     <!-- The album's slider track, the toolbar width bar and the selected tile's shadow. -->
     <CornerRadius x:Key="LibrarySliderTrackCornerRadius">1</CornerRadius>
     <sys:Double x:Key="ToolbarWidthBarRadius">1</sys:Double>

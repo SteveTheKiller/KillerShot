@@ -22,9 +22,14 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
 - On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
+- On Linux, About shows the release date.
+- The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one.
+- Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
 
 ### Changed
 - On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
+- Empty checkboxes and option circles are darker than the surface around them, a horizontal scrollbar floats over the content, and dialogs have slightly shorter buttons and their icon closer to the corner.
+- On Windows, Chinese, Japanese and Korean titles and headings are a little smaller, to match the text around them.
 
 ### Added
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.

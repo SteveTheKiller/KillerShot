@@ -114,6 +114,7 @@
     <Resource Include="Resources\icons\**\*.png" />
     <Resource Include="Resources\kst-icon.png" />
     <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Fonts\*.CompositeFont" />
     <Resource Include="Resources\*.cur" />
     <!-- The What's new card reads this version's notes from it (Services/ReleaseNotes.cs). -->
     <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
