@@ -49,15 +49,42 @@ internal static partial class FolderCaptures
         try
         {
             var mounts = Mounts();
-            return MountOf(Path.GetFullPath(target), mounts) is { } mount && paths.All(path => MountOf(Path.GetFullPath(path), mounts)?.Point == mount.Point);
+            // Files dragged together mostly share a folder, and its links are followed once.
+            var folders = new Dictionary<string, string>(StringComparer.Ordinal);
+            return MountOf(Followed(target), mounts) is { } mount && paths.All(path => MountOf(InFollowedFolder(path, folders), mounts)?.Point == mount.Point);
         }
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
+    }
+
+    /// <summary>The path with every link in it followed, so a folder linked from another disk counts as being
+    /// there. Parts that don't exist yet stay as written.</summary>
+    private static string Followed(string path)
+    {
+        path = Path.GetFullPath(path);
+        for (string? known = path; known != null; known = Path.GetDirectoryName(known))
+        {
+            IntPtr real = RealPath(known, IntPtr.Zero);
+            if (real == IntPtr.Zero) continue;
+            try { return Path.Combine(Marshal.PtrToStringUTF8(real)!, Path.GetRelativePath(known, path) is var rest && rest != "." ? rest : ""); }
+            finally { Free(real); }
+        }
+        return path;
+    }
+
+    /// <summary>The path with the links in its folder followed. A link that is itself moved or deleted is not.</summary>
+    private static string InFollowedFolder(string path, Dictionary<string, string>? known = null)
+    {
+        path = Path.GetFullPath(path).TrimEnd('/');
+        if (Path.GetDirectoryName(path) is not { } folder) return "/";
+        if (known == null) return Path.Combine(Followed(folder), Path.GetFileName(path));
+        if (!known.TryGetValue(folder, out string? followed)) known[folder] = followed = Followed(folder);
+        return Path.Combine(followed, Path.GetFileName(path));
     }
 
     /// <summary>Moves a file or folder to the trash of the disk it is on.</summary>
     internal static void MoveToTrash(string path)
     {
-        path = Path.GetFullPath(path).TrimEnd('/');
+        path = InFollowedFolder(path);
         var trash = TrashFor(path, create: true) ?? throw new IOException(new UnauthorizedAccessException().Message);
         const UnixFileMode Private = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
         Directory.CreateDirectory(trash.Files, Private);
@@ -91,13 +118,12 @@ internal static partial class FolderCaptures
     private static Trash? TrashFor(string path, bool create)
     {
         var mounts = Mounts();
-        string full = Path.GetFullPath(path);
-        if (MountOf(full, mounts) is not { } mount || NetworkFileSystems.Contains(mount.Type)) return null;
+        if (MountOf(InFollowedFolder(path), mounts) is not { } mount || NetworkFileSystems.Contains(mount.Type)) return null;
 
         string? data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
         if (string.IsNullOrEmpty(data) || !Path.IsPathRooted(data))
             data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
-        if (MountOf(data, mounts)?.Point == mount.Point) return new Trash(Path.Combine(data, "Trash"), null);
+        if (MountOf(Followed(data), mounts)?.Point == mount.Point) return new Trash(Path.Combine(data, "Trash"), null);
 
         // Another local mount. An administrator's shared .Trash comes first, but only as the spec
         // trusts it: a real folder, not a link, with the sticky bit set. Then its own .Trash-uid at
@@ -167,4 +193,10 @@ internal static partial class FolderCaptures
 
     [LibraryImport("libc", EntryPoint = "access", StringMarshalling = StringMarshalling.Utf8)]
     private static partial int Access(string path, int mode);
+
+    [LibraryImport("libc", EntryPoint = "realpath", StringMarshalling = StringMarshalling.Utf8)]
+    private static partial IntPtr RealPath(string path, IntPtr resolved);
+
+    [LibraryImport("libc", EntryPoint = "free")]
+    private static partial void Free(IntPtr memory);
 }
