@@ -374,7 +374,9 @@ internal sealed class ScenesPage : Grid
         {
             FeedProblem.Missing => "Str_Scene_Missing",
             FeedProblem.InUse => "Str_Scene_InUse",
-            FeedProblem.Blocked => "Str_Scene_Blocked",
+#if WINDOWS
+            FeedProblem.Blocked => "Str_Scene_Blocked",   // names Windows' privacy settings
+#endif
             _ => "Str_Scene_NotWorking",
         });
     }

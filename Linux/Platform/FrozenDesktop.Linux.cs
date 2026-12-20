@@ -58,7 +58,7 @@ internal sealed partial class FrozenDesktop
             var bounds = new Win32.RECT(0, 0, w, h);
             var screens = ScreensFromAvalonia();
             if (screens.Count > 0) _seen = new(screens.Select(m => m.Bounds).Aggregate(Win32.RECT.Union), bounds, true);
-            return new FrozenDesktop(bounds, pixels, FitMonitors(screens, bounds), []);
+            return new FrozenDesktop(bounds, pixels, _lastMonitors = FitMonitors(screens, bounds), []);
         }
         var top = X11.TopWindows();
         var (screen, bgra) = X11.GrabScreen(includeCursor);

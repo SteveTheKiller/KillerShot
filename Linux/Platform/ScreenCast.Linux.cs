@@ -52,7 +52,9 @@ internal sealed class ScreenCastStream : IDisposable
         start.RedirectStandardOutput = start.RedirectStandardError = true;
         foreach (var arg in new[]
         {
-            "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "!", "videoconvert", "!",
+            // A still screen sends nothing, so the last frame goes out again every second. Without that, this
+            // program would never find its pipe closed, and would stay behind if KillerShot was killed.
+            "-q", "pipewiresrc", $"fd={fd}", $"path={node}", "always-copy=true", "keepalive-time=1000", "!", "videoconvert", "!",
             // The portal gives a size in Wayland's layout and the frames come in the screen's own pixels, so
             // they are brought to the picture's size before the cut. They already have it on most desktops.
             "videoscale", "add-borders=false", "!", $"video/x-raw,width={place.Width},height={place.Height},pixel-aspect-ratio=1/1", "!",

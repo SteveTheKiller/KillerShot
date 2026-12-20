@@ -42,7 +42,9 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
         return new(() => place);
     }
 
-    internal static string NameOf(MonitorBounds monitor) => DesktopSession.IsWayland ? "" : X11.MonitorName(monitor.Handle);
+    /// <summary>Wayland gives no names, so its screens go by their number, and the first one has none.</summary>
+    internal static string NameOf(MonitorBounds monitor) => !DesktopSession.IsWayland ? X11.MonitorName(monitor.Handle)
+        : monitor.Primary ? "" : monitor.Handle.ToString(CultureInfo.InvariantCulture);
 
     internal static string RegionTarget(Win32.RECT rect) =>
         string.Create(CultureInfo.InvariantCulture, $"{rect.Left},{rect.Top},{rect.Width},{rect.Height}");
@@ -62,8 +64,10 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
         _place = find() ?? throw new SceneFeedException(FeedProblem.Missing);
         // A feed that fails starts over every second, which would bring the sharing dialog back each time.
         if (_refused) throw new SceneFeedException(FeedProblem.Blocked);
+        // Missing GStreamer parts are not a refusal, and asking again once they are installed is right.
+        if (DesktopSession.IsWayland) Gst.Require("pipewiresrc");
         try { _grabber = new ScreenGrabber(_place, includeCursor: true); }
-        catch (Exception error) when (error is PortalCancelledException or WrongScreenException)
+        catch (InvalidOperationException) when (DesktopSession.IsWayland)
         {
             _refused = true;
             throw new SceneFeedException(FeedProblem.Blocked);
