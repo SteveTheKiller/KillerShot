@@ -29,7 +29,7 @@ public partial class FilesView
     private void UpdateToolbarForFolder()
     {
         string here = Navigation.CurrentFolder;
-        if (!string.Equals(here, _lastRecorded, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(here, _lastRecorded, FileOps.PathComparison))
         {
             _lastRecorded = here;
             RecordRecent(here);
@@ -40,14 +40,14 @@ public partial class FilesView
     // ── The star ─────────────────────────────────────────────
     private IEnumerable<string> SavedPlacePaths() => Places.Where(place => place.Pinned).Select(place => place.Path);
 
-    private bool IsFavorite(string path) => SavedPlacePaths().Contains(path, StringComparer.OrdinalIgnoreCase);
+    private bool IsFavorite(string path) => SavedPlacePaths().Contains(path, FileOps.PathComparer);
 
     private void FavoriteStar_Click(object sender, RoutedEventArgs e)
     {
         string here = Navigation.CurrentFolder;
         if (string.IsNullOrEmpty(here)) return;
         var paths = SavedPlacePaths().ToList();
-        if (IsFavorite(here)) paths.RemoveAll(path => string.Equals(path, here, StringComparison.OrdinalIgnoreCase));
+        if (IsFavorite(here)) paths.RemoveAll(path => string.Equals(path, here, FileOps.PathComparison));
         else paths.Add(here);
         SetPlaces(paths);
         UpdateFavoriteStar();
@@ -67,7 +67,7 @@ public partial class FilesView
     private void RecordRecent(string folder)
     {
         if (string.IsNullOrWhiteSpace(folder) || Browser.IsThisPc(folder)) return;
-        _recents.RemoveAll(path => string.Equals(path, folder, StringComparison.OrdinalIgnoreCase));
+        _recents.RemoveAll(path => string.Equals(path, folder, FileOps.PathComparison));
         _recents.Insert(0, folder);
         while (_recents.Count > RecentsMax) _recents.RemoveAt(_recents.Count - 1);
         SaveRecents();
@@ -121,7 +121,7 @@ public partial class FilesView
                 remove.Click += (_, re) =>
                 {
                     re.Handled = true;
-                    _recents.RemoveAll(q => string.Equals(q, path, StringComparison.OrdinalIgnoreCase));
+                    _recents.RemoveAll(q => string.Equals(q, path, FileOps.PathComparison));
                     SaveRecents();
                     menu.Items.Remove(item);
                     if (--rows == 0) menu.IsOpen = false;

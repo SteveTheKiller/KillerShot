@@ -262,11 +262,11 @@ public partial class FilesWorkspace : UserControl, IDisposable
         if (_disposed || !_tabs.Contains(tab)) return false;
         if (!success && state != null) success = await view.NavigateTo(fallback);
         if (_disposed || !_tabs.Contains(tab)) return false;
-        if (success && state != null && string.Equals(state.Folder, view.Navigation.CurrentFolder, StringComparison.OrdinalIgnoreCase))
+        if (success && state != null && string.Equals(state.Folder, view.Navigation.CurrentFolder, FileOps.PathComparison))
         {
             var navigation = view.Navigation;
             if (state.History.Length > 0 && state.HistoryIndex >= 0 && state.HistoryIndex < state.History.Length
-                && string.Equals(state.History[state.HistoryIndex], state.Folder, StringComparison.OrdinalIgnoreCase))
+                && string.Equals(state.History[state.HistoryIndex], state.Folder, FileOps.PathComparison))
             {
                 navigation.History.Clear();
                 navigation.History.AddRange(state.History);
@@ -275,7 +275,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
                 navigation.Notify(nameof(BrowseState.CanGoForward));
             }
             // A set, not a list scan per row, and one save afterwards instead of one per row.
-            var selected = new HashSet<string>(state.Selection, StringComparer.OrdinalIgnoreCase);
+            var selected = new HashSet<string>(state.Selection, FileOps.PathComparer);
             _holdSave = true;
             try
             {

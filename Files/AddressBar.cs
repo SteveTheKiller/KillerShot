@@ -85,7 +85,7 @@ public partial class FilesView
         try
         {
             string here = Navigation.CurrentFolder;
-            var match = Places.FirstOrDefault(place => string.Equals(place.Path, here, StringComparison.OrdinalIgnoreCase));
+            var match = Places.FirstOrDefault(place => string.Equals(place.Path, here, FileOps.PathComparison));
             if (match == null && here.Length > 0)
             {
                 if (_currentPlace != null) Places.Remove(_currentPlace);

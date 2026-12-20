@@ -41,10 +41,10 @@ namespace KillerShot.Files
         internal static int PerFileIconCount { get { lock (PerFile) return PerFile.Count; } }
         private sealed record Thumbnail(string Key, string Path, long Timestamp, long Generation, ImageSource? Image);
         private static long ThumbnailGeneration;
-        private static readonly Dictionary<string, LinkedListNode<Thumbnail>> Thumbnails = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, LinkedListNode<Thumbnail>> Thumbnails = new(FileOps.PathComparer);
         private static readonly LinkedList<Thumbnail> ThumbnailLru = new();
-        private static readonly Dictionary<string, Task<long?>> MetadataRequests = new(StringComparer.OrdinalIgnoreCase);
-        private static readonly Dictionary<string, Task<ImageSource?>> ThumbnailRequests = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly Dictionary<string, Task<long?>> MetadataRequests = new(FileOps.PathComparer);
+        private static readonly Dictionary<string, Task<ImageSource?>> ThumbnailRequests = new(FileOps.PathComparer);
 
         // Formats WIC can decode directly, so these get a real thumbnail of the image itself
         // rather than the generic per-extension icon every other file type shares.
@@ -506,13 +506,13 @@ namespace KillerShot.Files
                 for (var node = ThumbnailLru.Last; node != null; node = node.Previous)
                 {
                     if (node.Value.Timestamp != timestamp && node.Value.Generation > generation
-                        && string.Equals(node.Value.Path, filePath, StringComparison.OrdinalIgnoreCase))
-                        return node.Value.Key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? node.Value.Image : null;
+                        && string.Equals(node.Value.Path, filePath, FileOps.PathComparison))
+                        return node.Value.Key.StartsWith(prefix, FileOps.PathComparison) ? node.Value.Image : null;
                 }
                 for (var node = ThumbnailLru.First; node != null;)
                 {
                     var next = node.Next;
-                    if (node.Value.Timestamp != timestamp && string.Equals(node.Value.Path, filePath, StringComparison.OrdinalIgnoreCase))
+                    if (node.Value.Timestamp != timestamp && string.Equals(node.Value.Path, filePath, FileOps.PathComparison))
                     {
                         Thumbnails.Remove(node.Value.Key);
                         ThumbnailLru.Remove(node);

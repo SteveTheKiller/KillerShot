@@ -281,7 +281,7 @@ public partial class FilesView
             try
             {
                 if (ReadClipboard()?.GetData(DataFormats.FileDrop) is string[] still
-                    && still.SequenceEqual(paths, StringComparer.OrdinalIgnoreCase))
+                    && still.SequenceEqual(paths, FileOps.PathComparer))
                     WriteClipboard(new DataObject());
             }
             catch (Exception error) when (error is System.Runtime.InteropServices.ExternalException or InvalidOperationException) { }
@@ -303,8 +303,8 @@ public partial class FilesView
             if (path == null) { SetCommandError(Loc("Str_Status_OpFailed")); return null; }
             await SelectArrivals(target, [path]);
             EndMutation(lease);
-            if (string.Equals(Navigation.CurrentFolder, target, StringComparison.OrdinalIgnoreCase)
-                && ResultsList.SelectedItem is FileEntry created && string.Equals(created.FilePath, path, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(Navigation.CurrentFolder, target, FileOps.PathComparison)
+                && ResultsList.SelectedItem is FileEntry created && string.Equals(created.FilePath, path, FileOps.PathComparison))
                 BeginRename();
             return path;
         }
@@ -353,13 +353,13 @@ public partial class FilesView
 
     private async Task SelectArrivals(string target, IReadOnlyList<string> paths)
     {
-        if (!string.Equals(Navigation.CurrentFolder, target, StringComparison.OrdinalIgnoreCase)) return;
+        if (!string.Equals(Navigation.CurrentFolder, target, FileOps.PathComparison)) return;
         var elapsed = System.Diagnostics.Stopwatch.StartNew();
         while (elapsed.Elapsed < TimeSpan.FromSeconds(2)
-            && paths.Any(path => !Navigation.Results.Any(entry => string.Equals(entry.FilePath, path, StringComparison.OrdinalIgnoreCase))))
+            && paths.Any(path => !Navigation.Results.Any(entry => string.Equals(entry.FilePath, path, FileOps.PathComparison))))
             await Task.Delay(20);
-        if (!string.Equals(Navigation.CurrentFolder, target, StringComparison.OrdinalIgnoreCase)) return;
-        var hits = Navigation.Results.Where(entry => paths.Contains(entry.FilePath, StringComparer.OrdinalIgnoreCase)).ToArray();
+        if (!string.Equals(Navigation.CurrentFolder, target, FileOps.PathComparison)) return;
+        var hits = Navigation.Results.Where(entry => paths.Contains(entry.FilePath, FileOps.PathComparer)).ToArray();
         if (hits.Length == 0) return;
         ResultsList.SelectedItems.Clear();
         foreach (var hit in hits) ResultsList.SelectedItems.Add(hit);
