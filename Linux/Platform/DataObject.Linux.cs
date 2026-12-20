@@ -150,6 +150,19 @@ namespace System.Windows
             return transfer;
         }
 
+        private static string? _holdFailed;
+
+        /// <summary>Copies a finished capture on GNOME with no KillerShot window in use (Cli.Linux.cs). False when this
+        /// holds no picture. Once it has failed it fails at once, because the caller tries ten times.</summary>
+        internal bool TryHoldForGnome()
+        {
+            if (_formats.GetValueOrDefault("PNG") is not MemoryStream png) return false;
+            if (_holdFailed == null && !global::KillerShot.Cli.Program.TryHoldForGnome(png.ToArray(), _formats.GetValueOrDefault(DataFormats.UnicodeText) as string,
+                (_formats.GetValueOrDefault(DataFormats.FileDrop) as string[])?.FirstOrDefault(), out string? error)) _holdFailed = error ?? "";
+            if (_holdFailed != null) throw new System.Runtime.InteropServices.ExternalException(_holdFailed);
+            return true;
+        }
+
         internal const string DropEffect = "Preferred DropEffect";
         // What GNOME's and KDE's file managers, and the ones that follow them, put beside the files.
         private static readonly DataFormat<byte[]> GnomeFiles = DataFormat.CreateBytesPlatformFormat("x-special/gnome-copied-files");
@@ -187,11 +200,16 @@ namespace KillerShot
         private static TopLevel? Top => Avalonia.Application.Current?.ApplicationLifetime
             is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime { MainWindow: { } window } ? window : null;
 
+        /// <summary>Whether the person is in one of KillerShot's windows.</summary>
+        private static bool InUse => Avalonia.Application.Current?.ApplicationLifetime
+            is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime life && life.Windows.Any(window => window.IsActive);
+
         extension(KillerFamily.Compat.Clipboard)
         {
             public static void SetDataObject(IDataObject data, bool copy)
             {
                 if (data is not DataObject held) return;
+                if (Cli.Program.HoldsForGnome && !InUse && held.TryHoldForGnome()) return;
                 // As on Windows, a clipboard that can't be set is the caller's to report.
                 if (Top is not { Clipboard: { } board } top) throw new System.Runtime.InteropServices.ExternalException("KillerShot has no clipboard on this desktop.");
                 if (Wait(board.SetDataAsync(held.ToTransfer(top.StorageProvider)).ContinueWith(set => set.Exception?.GetBaseException())) is { } refused)

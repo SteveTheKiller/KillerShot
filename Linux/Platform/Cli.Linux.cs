@@ -127,9 +127,16 @@ public static partial class Program
     /// <summary>Starts another copy of KillerShot that outlives this command. It gets a session of
     /// its own and none of this command's output, so a script reading that output is not left
     /// waiting for the app to close.</summary>
-    private static void StartAlone(params string[] arguments)
+    private static void StartAlone(params string[] arguments) => StartAlone(arguments, x11: false);
+
+    private static void StartAlone(string[] arguments, bool x11)
     {
         var start = new ProcessStartInfo("/bin/sh") { UseShellExecute = false };
+        if (x11)
+        {
+            start.Environment.Remove("WAYLAND_DISPLAY");
+            start.Environment["XDG_SESSION_TYPE"] = "x11";
+        }
         foreach (string part in new[] { "-c", "setsid \"$0\" \"$@\" </dev/null >/dev/null 2>&1 &", Environment.ProcessPath! }.Concat(arguments))
             start.ArgumentList.Add(part);
         using var shell = Process.Start(start);
@@ -154,7 +161,24 @@ public static partial class Program
 
     private static bool CopyFileDrop(string path) => TryHold(HeldFile, Encoding.UTF8.GetBytes(path), out _);
 
-    private static bool TryHold(string name, byte[] content, out string? error)
+    private static bool TryHold(string name, byte[] content, out string? error) =>
+        TryHold([(name, content)], x11: false, TimeSpan.FromSeconds(15), out error);
+
+    /// <summary>GNOME under Wayland ignores a clipboard from a program with no window in use, and says nothing. It does
+    /// take one from an X11 program at any time, so the copy that keeps it runs as one.</summary>
+    internal static bool HoldsForGnome { get; } = DesktopSession.IsWayland && Environment.GetEnvironmentVariable("DISPLAY") is { Length: > 0 }
+        && (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Split(':').Contains("GNOME", StringComparer.OrdinalIgnoreCase);
+
+    internal static bool TryHoldForGnome(byte[]? picture, string? text, string? file, out string? error)
+    {
+        var parts = new List<(string, byte[])>();
+        if (picture != null) parts.Add((HeldPicture, picture));
+        if (text != null) parts.Add((HeldText, Encoding.UTF8.GetBytes(text)));
+        if (file != null) parts.Add((HeldFile, Encoding.UTF8.GetBytes(file)));
+        return TryHold(parts, x11: true, TimeSpan.FromSeconds(6), out error);
+    }
+
+    private static bool TryHold(List<(string Name, byte[] Content)> parts, bool x11, TimeSpan wait, out string? error)
     {
         error = null;
         // The content waits in the person's own 0700 folder, and the holder deletes it once read.
@@ -163,10 +187,10 @@ public static partial class Program
         ImageOpenRequests.MakePrivateFolder(folder);
         try
         {
-            File.WriteAllBytes(Path.Combine(folder, name), content);
-            StartAlone(ClipboardHolder, folder);
+            foreach (var (name, content) in parts) File.WriteAllBytes(Path.Combine(folder, name), content);
+            StartAlone([ClipboardHolder, folder], x11);
             string ready = Path.Combine(folder, HeldReady);
-            for (var clock = Stopwatch.StartNew(); clock.Elapsed < TimeSpan.FromSeconds(15); Thread.Sleep(20))
+            for (var clock = Stopwatch.StartNew(); clock.Elapsed < wait; Thread.Sleep(20))
                 if (File.Exists(ready)) return true;
             error = "the copy of KillerShot that keeps it did not answer";
             return false;
