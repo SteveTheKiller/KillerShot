@@ -25,6 +25,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, About shows the release date, and its text names Linux as well as Windows.
 - On Linux, headings in languages such as Russian and Greek are the same size as on Windows, instead of smaller.
 - In the dialog for files that already exist, Skip and Keep both match the other buttons.
+- In right-to-left languages, shortcuts on menu tiles such as Ctrl+, and Ctrl+Alt+Shift+Left, and drive names in the file picker, keep their symbols in the right order.
 - The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one.
 - Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
 
