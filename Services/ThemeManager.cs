@@ -38,29 +38,20 @@ namespace KillerShot.Services
         /// <summary>The interface language the font stacks are built for, a culture name such as "zh-CN".</summary>
         internal static string UiLanguage { get; private set; } = "en-US";
         internal static FontFamily KillerSansUiStack { get; private set; } = UiStack(UiLanguage);
-        internal static readonly FontFamily KillerSansFont = new(FontBase, "./Fonts/#Killer Sans");
+        internal static readonly FontFamily KillerSansFont = UiFontStack.Family(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans");
         internal static FontFamily LacquerHeadingStack { get; private set; } = HeadingStack(UiLanguage);
         // The title bar's file name: Killer Sans over the language's fallbacks, so a CJK name is not left to the
         // system default face.
         internal static FontFamily KillerSansTitleStack { get; private set; } = TitleStack(UiLanguage);
 
-#if WINDOWS
-        private static Uri UiFontBase => new($"pack://application:,,,/{AssemblyName};component/");
-        private static Uri FontBase => new("pack://application:,,,/");
         // The title and heading stacks draw CJK characters at UiFontStack.CjkScale against their Latin text (#490).
         // The UI stack keeps CJK at full size: menus, dialogs and buttons draw at 10 to 13, where 90% clogs the strokes.
-        private static FontFamily TitleStack(string language) => UiFontStack.Family(FontBase, UiFontStack.ScaledTitle(language));
-        private static FontFamily HeadingStack(string language) => UiFontStack.Family(FontBase, UiFontStack.ScaledHeading(language));
-#else
-        // Avalonia reads the app's fonts from avares: addresses; a pack: base leaves every stack on the
-        // default face, so the title's Killer Sans and the headings' Lacquer never loaded.
-        private static Uri UiFontBase => new($"avares://{AssemblyName}/");
-        private static Uri FontBase => UiFontBase;
-        // Avalonia has no composite fonts, so CJK stays at full size here.
-        private static FontFamily TitleStack(string language) => new(FontBase, UiFontStack.Title(language));
-        private static FontFamily HeadingStack(string language) => new(FontBase, UiFontStack.Heading(language));
-#endif
-        private static FontFamily UiStack(string language) => new(UiFontBase, UiFontStack.For(language));
+        private static FontFamily UiStack(string language) =>
+            UiFontStack.Family(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
+        private static FontFamily TitleStack(string language) =>
+            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.ScaledTitle(language));
+        private static FontFamily HeadingStack(string language) =>
+            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.ScaledHeading(language));
 
         /// <summary>
         /// Builds the font stacks for an interface language and republishes the theme when they
@@ -69,7 +60,9 @@ namespace KillerShot.Services
         /// </summary>
         internal static void SetUiLanguage(string language)
         {
-            bool changed = UiFontStack.ScaledFor(language) != UiFontStack.ScaledFor(UiLanguage);
+            // Traditional Chinese shares the Latin stack but not its caption gap.
+            bool changed = UiFontStack.ScaledFor(language) != UiFontStack.ScaledFor(UiLanguage) ||
+                           UiFontStack.ToolbarCaptionUnderGap(language) != UiFontStack.ToolbarCaptionUnderGap(UiLanguage);
             UiLanguage = language;
             if (!changed) return;
             KillerSansUiStack = UiStack(language);
