@@ -403,13 +403,17 @@ internal static class Gst
     /// the encoder must not stop before KillerShot has written the last frames and closed its input. setsid becomes the
     /// program it starts, so the process is gst-launch itself.</summary>
     public static ProcessStartInfo Launch() => new("setsid") { UseShellExecute = false, ArgumentList = { "gst-launch-1.0" } };
-    private static readonly Dictionary<string, bool> Known = new();
+    // When to look for a part again. One that is there stays there; one that is missing can be installed while KillerShot runs.
+    private static readonly Dictionary<string, long> Found = new();
+    private static readonly Dictionary<string, long> Missed = new();
 
     public static bool Has(string element)
     {
-        lock (Known)
+        lock (Found)
         {
-            if (Known.TryGetValue(element, out bool have)) return have;
+            if (Found.ContainsKey(element)) return true;
+            if (Missed.TryGetValue(element, out long at) && Environment.TickCount64 - at < 5000) return false;
+            bool have;
             try
             {
                 using var p = Process.Start(new ProcessStartInfo("gst-inspect-1.0", element) { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false });
@@ -418,7 +422,8 @@ internal static class Gst
                 have = p.ExitCode == 0;
             }
             catch (System.ComponentModel.Win32Exception) { have = false; }
-            return Known[element] = have;
+            (have ? Found : Missed)[element] = Environment.TickCount64;
+            return have;
         }
     }
 
