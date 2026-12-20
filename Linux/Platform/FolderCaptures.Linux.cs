@@ -41,12 +41,15 @@ internal static partial class FolderCaptures
     }
 
     /// <summary>Whether two paths are on one mount, so a rename can carry a file between them.</summary>
-    internal static bool SameMount(string a, string b)
+    internal static bool SameMount(string a, string b) => SameMount([a], b);
+
+    /// <summary>The same for many paths, reading the list of mounts once: a drag asks on every move.</summary>
+    internal static bool SameMount(IEnumerable<string> paths, string target)
     {
         try
         {
             var mounts = Mounts();
-            return MountOf(Path.GetFullPath(a), mounts) is { } mount && mount.Point == MountOf(Path.GetFullPath(b), mounts)?.Point;
+            return MountOf(Path.GetFullPath(target), mounts) is { } mount && paths.All(path => MountOf(Path.GetFullPath(path), mounts)?.Point == mount.Point);
         }
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
     }
@@ -68,13 +71,15 @@ internal static partial class FolderCaptures
             // follows it, and a failed move takes the claim back.
             string candidate = n == 1 ? name : $"{stem}.{n}{extension}";
             string info = Path.Combine(trash.Info, candidate + ".trashinfo"), target = Path.Combine(trash.Files, candidate);
+            FileStream stream;
+            try { stream = new FileStream(info, FileMode.CreateNew, FileAccess.Write); }
+            catch (IOException) when (File.Exists(info)) { continue; }
+            // From here the name is ours, so an error, such as a full disk, is an error and not a taken name.
             try
             {
-                using var stream = new FileStream(info, FileMode.CreateNew, FileAccess.Write);
-                byte[] text = Encoding.UTF8.GetBytes($"[Trash Info]\nPath={Escape(recorded)}\nDeletionDate={DateTime.Now:yyyy-MM-ddTHH:mm:ss}\n");
-                stream.Write(text);
+                using (stream) stream.Write(Encoding.UTF8.GetBytes($"[Trash Info]\nPath={Escape(recorded)}\nDeletionDate={DateTime.Now:yyyy-MM-ddTHH:mm:ss}\n"));
             }
-            catch (IOException) when (File.Exists(info)) { continue; }
+            catch { File.Delete(info); throw; }
             if (File.Exists(target) || Directory.Exists(target)) { File.Delete(info); continue; }
             try { if (Directory.Exists(path)) Directory.Move(path, target); else File.Move(path, target); }
             catch { File.Delete(info); throw; }

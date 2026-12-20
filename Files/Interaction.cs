@@ -272,8 +272,7 @@ public partial class FilesView
                 if (effect != DragDropEffects.None && paths.Any(path =>
                     {
                         string full = System.IO.Path.GetFullPath(path).TrimEnd(System.IO.Path.DirectorySeparatorChar);
-                        return destination.Equals(full, StringComparison.OrdinalIgnoreCase)
-                            || destination.StartsWith(full + System.IO.Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+                        return FileOps.IsWithin(destination, full);
                     }))
                 {
                     effect = DragDropEffects.None;

@@ -322,15 +322,14 @@ public partial class FilesView
         {
             string full = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar);
             string destination = Path.GetFullPath(target).TrimEnd(Path.DirectorySeparatorChar);
-            if (destination.Equals(full, StringComparison.OrdinalIgnoreCase)
-                || destination.StartsWith(full + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            if (FileOps.IsWithin(destination, full))
             { SetCommandError(Loc("Str_Status_DropIntoSelf")); return null; }
             if (effect == DragDropEffects.Move && !MutableEntry(new FileEntry { FilePath = path })) return null;
         }
         // Moving an item into the folder it is already in changes nothing, the way Explorer treats
         // it. A copy there is a duplicate beside it ("name - Copy"), which FileOps names.
         string[] incoming = effect != DragDropEffects.Move ? paths : paths.Where(path => !string.Equals(Path.GetDirectoryName(path.TrimEnd(Path.DirectorySeparatorChar)),
-            target.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase)).ToArray();
+            target.TrimEnd(Path.DirectorySeparatorChar), FileOps.PathComparison)).ToArray();
         if (incoming.Length == 0) return null;
         var result = await RunCopyMove(incoming, target, effect == DragDropEffects.Move, cancellationToken);
         if (!result.Canceled && result.SucceededTargets.Count > 0 && effect == DragDropEffects.Move)
@@ -348,8 +347,7 @@ public partial class FilesView
         bool shift = (modifiers & ModifierKeys.Shift) != 0;
         if (ctrl && shift) return DragDropEffects.None; // Shortcuts are outside this view's file-operation scope.
         var wanted = shift ? DragDropEffects.Move : ctrl ? DragDropEffects.Copy
-            : paths.All(path => string.Equals(Path.GetPathRoot(Path.GetFullPath(path)), Path.GetPathRoot(Path.GetFullPath(target)),
-                StringComparison.OrdinalIgnoreCase)) && (allowed & DragDropEffects.Move) != 0 ? DragDropEffects.Move : DragDropEffects.Copy;
+            : (allowed & DragDropEffects.Move) != 0 && FileOps.AllOnVolume(paths, target) ? DragDropEffects.Move : DragDropEffects.Copy;
         return (allowed & wanted) != 0 ? wanted : DragDropEffects.None;
     }
 

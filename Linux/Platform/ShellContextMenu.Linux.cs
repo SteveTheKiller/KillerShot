@@ -13,27 +13,33 @@ public static class ShellContextMenu
     public static bool ShowProperties(string path) => Ask("ShowItemProperties", path);
 
     /// <summary>Opens a folder, or the folder a file is in with the file selected. With no file
-    /// manager on the bus, the desktop's own program for folders opens it without the selection.</summary>
-    public static void ShowInFolder(string path)
+    /// manager on the bus, the desktop's own program for folders opens it without the selection.
+    /// The window does not wait: a file manager can take seconds to start.</summary>
+    public static void ShowInFolder(string path) => Task.Run(() =>
     {
-        bool folder = Directory.Exists(path);
-        if (Ask(folder ? "ShowFolders" : "ShowItems", path)) return;
-        string open = folder ? path : Path.GetDirectoryName(Path.GetFullPath(path)) ?? "/";
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(open) { UseShellExecute = true })?.Dispose();
-    }
+        try
+        {
+            bool folder = Directory.Exists(path);
+            if (Ask(folder ? "ShowFolders" : "ShowItems", path)) return;
+            string open = folder ? path : Path.GetDirectoryName(Path.GetFullPath(path)) ?? "/";
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(open) { UseShellExecute = true })?.Dispose();
+        }
+        catch { }   // nothing on this desktop opens folders
+    });
 
     private static bool Ask(string method, string path)
     {
         try
         {
             string uri = new Uri(Path.GetFullPath(path)).AbsoluteUri;
-            return Task.Run(async () =>
+            // One that has not answered yet is still starting and has the request. One that is not there answers with an error at once.
+            Task.Run(async () =>
             {
                 var bus = DBusConnection.Session;
                 await bus.ConnectAsync().ConfigureAwait(false);
                 await bus.CallMethodAsync(Request(bus, method, uri)).ConfigureAwait(false);
-                return true;
             }).Wait(TimeSpan.FromSeconds(3));
+            return true;
         }
         catch { return false; }
     }

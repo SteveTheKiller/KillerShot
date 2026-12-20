@@ -44,7 +44,12 @@ public static partial class FileOps
         IntPtr data, IntPtr cancel, uint flags)
     {
         using (var from = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1, FileOptions.SequentialScan))
-        using (var to = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1))
+        // Only this account can read the copy until it is complete and gets the original's permissions.
+        using (var to = new FileStream(destination, new FileStreamOptions
+        {
+            Mode = FileMode.CreateNew, Access = FileAccess.Write, Share = FileShare.None, BufferSize = 1,
+            UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
+        }))
         {
             long total = from.Length, done = 0;
             byte[] buffer = new byte[CopyBuffer];
@@ -92,6 +97,9 @@ public static partial class FileOps
 
     /// <summary>Whether a rename can carry a file from one to the other: they are on the same mount.</summary>
     private static bool SameVolume(string a, string b) => FolderCaptures.SameMount(a, b);
+
+    /// <summary>Whether every path is on the target's disk, which makes a plain drag a move.</summary>
+    internal static bool AllOnVolume(IEnumerable<string> paths, string target) => FolderCaptures.SameMount(paths, target);
 
     [LibraryImport("libc", EntryPoint = "renameat2", SetLastError = true, StringMarshalling = StringMarshalling.Utf8)]
     private static partial int RenameAt(int fromFolder, string from, int toFolder, string to, uint flags);

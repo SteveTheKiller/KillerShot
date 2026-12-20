@@ -239,6 +239,19 @@ namespace KillerShot.Files
             Action<string, string>? moveDirectory = null, Action<string, string, uint>? renameFile = null)
             => CopyOrMoveCore(sources, targetDir, move, onConflict, onProgress, ct, true, replace, moveDirectory, renameFile);
 
+#if NET48 || WINDOWS
+        internal const StringComparison PathComparison = StringComparison.OrdinalIgnoreCase;
+        private static readonly StringComparer PathComparer = StringComparer.OrdinalIgnoreCase;
+#else
+        // photos and Photos are two folders on Linux.
+        internal const StringComparison PathComparison = StringComparison.Ordinal;
+        private static readonly StringComparer PathComparer = StringComparer.Ordinal;
+#endif
+
+        /// <summary>Whether a folder is <paramref name="path"/> itself or inside it. Both are full paths with no separator at the end.</summary>
+        internal static bool IsWithin(string folder, string path)
+            => folder.Equals(path, PathComparison) || folder.StartsWith(path + Path.DirectorySeparatorChar, PathComparison);
+
         private static FileOpResult CopyOrMoveCore(IEnumerable<string> sources, string targetDir, bool move,
                                                    Func<ConflictInfo, ConflictChoice> onConflict,
                                                    Action<FileOpProgress> onProgress,
@@ -261,8 +274,7 @@ namespace KillerShot.Files
             {
                 if (!Directory.Exists(source)) continue;
                 string full = Path.GetFullPath(source).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-                if (destination.Equals(full, StringComparison.OrdinalIgnoreCase)
-                    || destination.StartsWith(full + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                if (IsWithin(destination, full))
                     result.Failed.Add((source, Services.LocaleManager.Loc("Str_Status_DropIntoSelf")));
             }
             if (result.Failed.Count > 0) return result;
@@ -276,12 +288,12 @@ namespace KillerShot.Files
                 foreach (string source in sources)
                 {
                     string full = Path.GetFullPath(source).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-                    bool sameFolder = string.Equals(Path.GetDirectoryName(full), destination, StringComparison.OrdinalIgnoreCase);
+                    bool sameFolder = string.Equals(Path.GetDirectoryName(full), destination, PathComparison);
                     if (sameFolder && move) continue;
                     if (sameFolder && (File.Exists(full) || Directory.Exists(full)))
                     {
-                        renamed ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                        renamed[source] = CopyName(full, Directory.Exists(full), renamed.Values.ToDictionary(v => v, v => v, StringComparer.OrdinalIgnoreCase));
+                        renamed ??= new Dictionary<string, string>(PathComparer);
+                        renamed[source] = CopyName(full, Directory.Exists(full), renamed.Values.ToDictionary(v => v, v => v, PathComparer));
                     }
                     kept.Add(source);
                 }
@@ -309,7 +321,7 @@ namespace KillerShot.Files
                 if (ct.IsCancellationRequested) { result.Canceled = true; return result; }
 
                 string target = item.Target;
-                if (string.Equals(Path.GetFullPath(item.Source), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(Path.GetFullPath(item.Source), Path.GetFullPath(target), PathComparison))
                 {
                     result.Failed.Add((item.Source, Services.LocaleManager.Loc("Str_Status_DropIntoSelf")));
                     progress.ItemsDone++;
@@ -388,7 +400,7 @@ namespace KillerShot.Files
                 if (!Directory.Exists(s) || !SameVolume(s, targetDir)) return false;
 
             var moves = new List<(string Source, string Target, ConflictChoice Choice)>();
-            var plannedTargets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var plannedTargets = new Dictionary<string, string>(PathComparer);
             foreach (string s in list)
             {
                 if (ct.IsCancellationRequested) { result.Canceled = true; return true; }
@@ -1007,6 +1019,14 @@ namespace KillerShot.Files
                                      StringComparison.OrdinalIgnoreCase);
             }
             catch { return false; }
+        }
+
+        /// <summary>Whether every path is on the target's disk, which makes a plain drag a move.</summary>
+        internal static bool AllOnVolume(IEnumerable<string> paths, string target)
+        {
+            foreach (string path in paths)
+                if (!SameVolume(path, target)) return false;
+            return true;
         }
 
         // ── Recycle Bin flags (ShellRecycle.cs) ─────────────────
