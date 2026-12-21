@@ -234,14 +234,31 @@ internal sealed class PrintPreviewWindow : Window
         try
         {
             var ticket = Ticket();
-            ticket = queue.MergeAndValidatePrintTicket(queue.DefaultPrintTicket, ticket).ValidatedPrintTicket;
-            var dialog = new PrintDialog { PrintQueue = queue, PrintTicket = ticket };
             var sheet = CreateSheet();
             sheet.Measure(new Size(_pageWidth, _pageHeight)); sheet.Arrange(new Rect(0, 0, _pageWidth, _pageHeight));
+#if WINDOWS
+            ticket = queue.MergeAndValidatePrintTicket(queue.DefaultPrintTicket, ticket).ValidatedPrintTicket;
+            var dialog = new PrintDialog { PrintQueue = queue, PrintTicket = ticket };
             // PrintVisual begins at the driver's printable origin; compensate so the preview and job agree.
             var visual = new DrawingVisual();
             using (var dc = visual.RenderOpen()) dc.DrawRectangle(new VisualBrush(sheet), null, new Rect(-_originX, -_originY, _pageWidth, _pageHeight));
             dialog.PrintVisual(visual, _jobName);
+#else
+            // CUPS gets the sheet as it looks in the preview: drawn at 300 dpi into a PDF page the paper's size, already turned.
+            const double dpi = 300;
+            int width = (int)Math.Round(_pageWidth * dpi / 96), height = (int)Math.Round(_pageHeight * dpi / 96);
+            var page = new RenderTargetBitmap(width, height, dpi, dpi, PixelFormats.Pbgra32);
+            page.Render(sheet);
+            byte[] pixels = new byte[width * height * 4];
+            page.CopyPixels(pixels, width * 4, 0);
+            string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "killershot-print-" + Guid.NewGuid().ToString("N") + ".pdf");
+            try
+            {
+                using (var pdf = System.IO.File.Create(file)) PagePdf.Write(pdf, pixels, width, height, _pageWidth, _pageHeight);
+                Cups.Print(queue.FullName, ticket, file);
+            }
+            finally { System.IO.File.Delete(file); }
+#endif
             Printed = true;
         }
         catch (Exception ex) { _status.Text = ex.Message; }

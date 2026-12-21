@@ -42,7 +42,7 @@
     <!-- The Windows motif's brush builder and rasterizer and the UI Automation audit; the kit's Linux
          ThemeMotif and Accessible.cs stand in for them. -->
     <WindowsOnly Include="..\Controls\TrashPolkaMotif.cs;..\Controls\TrashPolkaRaster.cs;..\Controls\AccessibilityAudit.cs" />
-    <WindowsOnly Include="..\Controls\CarouselAutomation.cs;..\Controls\PrintPreviewWindow.cs;..\Controls\TaskbarIdentity.cs;..\Controls\DwmChrome.cs;..\Controls\SnapLayouts.cs" />
+    <WindowsOnly Include="..\Controls\CarouselAutomation.cs;..\Controls\TaskbarIdentity.cs;..\Controls\DwmChrome.cs;..\Controls\SnapLayouts.cs" />
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService.Extras.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
@@ -51,8 +51,6 @@
     <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />
     <!-- The UI Access Print Screen helper, WPF's render mode switch and the Explorer context menu; Linux/Platform has the Linux sides. -->
     <WindowsOnly Include="..\Services\PrintScreenHelper.cs;..\Services\RenderModeService.cs;..\Files\ShellContextMenu.cs" />
-    <!-- WPF's print preview and the hotkey-driven scrolling capture; Linux/Platform has stand-ins until the capture slice. -->
-    <WindowsOnly Include="..\Services\PrintOutput.cs" />
     <!-- The embedded e_sqlcipher.dll and its kernel32 loader; the package puts libe_sqlcipher.so beside the app. -->
     <WindowsOnly Include="..\Services\SqlCipherBootstrap.cs" />
     <!-- The album change signal is a named event, which .NET has only on Windows; Linux/Platform uses sockets. -->
