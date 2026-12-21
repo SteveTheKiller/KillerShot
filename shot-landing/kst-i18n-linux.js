@@ -2,7 +2,7 @@
 // The English text is in the pages.
 // Load after the other kst-i18n files and before kst.js.
 (function () {
-  var keys = ["grp_linux", "lin_get", "hero_note", "lin_dl_t", "lin_dl_note", "lin_any", "f_lin_same_t", "f_lin_same_d", "f_lin_keys_t", "f_lin_keys_d", "f_lin_cam_t", "f_lin_cam_d", "f_lin_album_t", "f_lin_album_d", "lin_repo_t", "lin_repo_d", "lin_copy", "t_linux", "app_linux"];
+  var keys = ["grp_linux", "lin_get", "hero_note", "lin_dl_t", "lin_dl_note", "lin_any", "f_lin_same_t", "f_lin_same_d", "f_lin_keys_t", "f_lin_keys_d", "f_lin_cam_t", "f_lin_cam_d", "f_lin_album_t", "f_lin_album_d", "lin_repo_t", "lin_repo_d", "lin_copy", "t_linux", "app_linux", "app_p1"];
   var texts = {
   "es": [
       "Linux",
@@ -23,7 +23,8 @@
       "Añade el repositorio de Killer Tools una vez y KillerShot se actualiza junto con el resto de tu sistema.",
       "Copiar",
       "La versión de Linux es un programa nativo de 64 bits aparte, así que los requisitos de Windows anteriores no le afectan. Es Avalonia sobre .NET 10, compilado por adelantado, y funciona en X11 o Wayland. En X11, las capturas salen directamente del servidor X. En Wayland, salen del portal de capturas de pantalla del escritorio, y las grabaciones de su portal ScreenCast a través de PipeWire. La grabación y las Escenas usan GStreamer, y la búsqueda de texto usa el Tesseract 5 de la propia distribución con los archivos de idioma que tengas instalados. Los paquetes .deb y .rpm se instalan en /opt/KillerShot, y el .tar.gz se ejecuta desde la carpeta donde se descomprime.",
-      "KillerShot también funciona en Linux, en Wayland y X11, con el mismo álbum, editor, grabaciones y Escenas. Se instala desde un paquete .deb o .rpm, o se ejecuta desde un .tar.gz descomprimido."
+      "KillerShot también funciona en Linux, en Wayland y X11, con el mismo álbum, editor, grabaciones y Escenas. Se instala desde un paquete .deb o .rpm, o se ejecuta desde un .tar.gz descomprimido.",
+      "<b>KillerShot</b> es un álbum de capturas de pantalla cifrado para Windows y Linux, con captura, edición y grabación de pantalla integradas. Print Screen añade las capturas a una base de datos SQLCipher local protegida con AES-256. Las colecciones y las notas las mantienen ordenadas, y el reconocimiento de texto local te ayuda a encontrar una imagen por una palabra que contiene. Sin cuenta en la nube, suscripción, anuncios ni telemetría."
   ],
   "fr": [
       "Linux",
@@ -44,7 +45,8 @@
       "Ajoutez le dépôt Killer Tools une seule fois, et KillerShot se met à jour avec le reste de votre système.",
       "Copier",
       "La version Linux est un programme natif 64 bits distinct, donc les exigences Windows ci-dessus ne s'y appliquent pas. C'est Avalonia sur .NET 10, compilé à l'avance, et il fonctionne sous X11 ou Wayland. Sous X11, les captures viennent directement du serveur X. Sous Wayland, elles viennent du portail de capture d'écran du bureau, et les enregistrements de son portail ScreenCast via PipeWire. L'enregistrement et les Scènes reposent sur GStreamer, et la recherche de texte utilise le Tesseract 5 de la distribution avec les fichiers de langue que vous avez installés. Les paquets .deb et .rpm s'installent dans /opt/KillerShot, et le .tar.gz s'exécute depuis le dossier où il a été décompressé.",
-      "KillerShot fonctionne aussi sous Linux, avec Wayland et X11, avec le même album, le même éditeur, les mêmes enregistrements et les mêmes Scènes. Il s'installe depuis un paquet .deb ou .rpm, ou s'exécute depuis un .tar.gz décompressé."
+      "KillerShot fonctionne aussi sous Linux, avec Wayland et X11, avec le même album, le même éditeur, les mêmes enregistrements et les mêmes Scènes. Il s'installe depuis un paquet .deb ou .rpm, ou s'exécute depuis un .tar.gz décompressé.",
+      "<b>KillerShot</b> est un album de captures d'écran chiffré pour Windows et Linux, avec capture, édition et enregistrement d'écran intégrés. Print Screen ajoute les captures à une base SQLCipher locale protégée en AES-256. Les collections et les notes les gardent organisées, et la reconnaissance de texte locale vous aide à retrouver une image grâce à un mot qu'elle contient. Ni compte cloud, ni abonnement, ni publicité, ni télémétrie."
   ],
   "de": [
       "Linux",
@@ -65,7 +67,8 @@
       "Fügen Sie das Repository von Killer Tools einmal hinzu, und KillerShot wird mit dem Rest Ihres Systems aktualisiert.",
       "Kopieren",
       "Der Linux-Build ist ein eigenständiges natives 64-Bit-Programm, daher gelten die oben genannten Windows-Anforderungen für ihn nicht. Er basiert auf Avalonia mit .NET 10, ist vorab kompiliert und läuft unter X11 oder Wayland. Unter X11 kommen die Aufnahmen direkt vom X-Server. Unter Wayland kommen sie aus dem Screenshot-Portal des Desktops und die Aufzeichnungen aus dessen ScreenCast-Portal über PipeWire. Aufzeichnung und Szenen laufen über GStreamer, und die Textsuche nutzt das Tesseract 5 der Distribution mit den Sprachdateien, die Sie installiert haben. Die Pakete .deb und .rpm werden in /opt/KillerShot installiert, und das .tar.gz läuft aus dem Ordner, in den es entpackt wurde.",
-      "KillerShot läuft auch unter Linux, mit Wayland und X11, mit demselben Album, Editor, denselben Aufzeichnungen und Szenen. Es wird aus einem .deb- oder .rpm-Paket installiert oder läuft aus einem entpackten .tar.gz."
+      "KillerShot läuft auch unter Linux, mit Wayland und X11, mit demselben Album, Editor, denselben Aufzeichnungen und Szenen. Es wird aus einem .deb- oder .rpm-Paket installiert oder läuft aus einem entpackten .tar.gz.",
+      "<b>KillerShot</b> ist ein verschlüsseltes Screenshot-Album für Windows und Linux mit integrierter Aufnahme, Bearbeitung und Bildschirmaufzeichnung. Print Screen legt Screenshots in einer lokalen SQLCipher-Datenbank ab, die mit AES-256 geschützt ist. Sammlungen und Notizen halten Ordnung, und die lokale Texterkennung hilft Ihnen, ein Bild über ein darin enthaltenes Wort zu finden. Kein Cloud-Konto, kein Abo, keine Werbung und keine Telemetrie."
   ],
   "it": [
       "Linux",
@@ -86,7 +89,8 @@
       "Aggiungi il repository di Killer Tools una sola volta e KillerShot si aggiorna insieme al resto del sistema.",
       "Copia",
       "La versione per Linux è un programma nativo a 64 bit a sé stante, quindi i requisiti di Windows indicati sopra non la riguardano. È Avalonia su .NET 10, compilato in anticipo, e gira con X11 o Wayland. Con X11 le catture arrivano direttamente dal server X. Con Wayland arrivano dal portale di screenshot del desktop e le registrazioni dal suo portale ScreenCast tramite PipeWire. Registrazione e Scene usano GStreamer, e la ricerca del testo usa il Tesseract 5 della distribuzione con i file di lingua che hai installato. I pacchetti .deb e .rpm si installano in /opt/KillerShot e il .tar.gz funziona dalla cartella in cui viene decompresso.",
-      "KillerShot funziona anche su Linux, con Wayland e X11, con lo stesso album, lo stesso editor, le stesse registrazioni e le stesse Scene. Si installa da un pacchetto .deb o .rpm oppure funziona da un .tar.gz decompresso."
+      "KillerShot funziona anche su Linux, con Wayland e X11, con lo stesso album, lo stesso editor, le stesse registrazioni e le stesse Scene. Si installa da un pacchetto .deb o .rpm oppure funziona da un .tar.gz decompresso.",
+      "<b>KillerShot</b> è un album cifrato di screenshot per Windows e Linux, con cattura, modifica e registrazione dello schermo integrate. Print Screen aggiunge gli screenshot a un database SQLCipher locale protetto con AES-256. Raccolte e note li tengono in ordine, e il riconoscimento del testo locale ti aiuta a ritrovare un'immagine da una parola che contiene. Nessun account cloud, abbonamento, pubblicità o telemetria."
   ],
   "pt": [
       "Linux",
@@ -107,7 +111,8 @@
       "Adicione o repositório do Killer Tools uma vez e o KillerShot é atualizado junto com o resto do sistema.",
       "Copiar",
       "A versão para Linux é um programa nativo de 64 bits separado, então os requisitos do Windows acima não se aplicam a ela. Ela usa Avalonia no .NET 10, compilada com antecedência, e roda no X11 ou no Wayland. No X11, as capturas vêm direto do servidor X. No Wayland, vêm do portal de captura de tela do desktop, e as gravações do portal ScreenCast dele, por meio do PipeWire. A gravação e as Cenas usam o GStreamer, e a busca de texto usa o Tesseract 5 da própria distribuição, com os arquivos de idioma que você instalou. Os pacotes .deb e .rpm são instalados em /opt/KillerShot, e o .tar.gz roda a partir da pasta em que é descompactado.",
-      "O KillerShot também roda no Linux, no Wayland e no X11, com o mesmo álbum, editor, gravações e Cenas. Ele é instalado a partir de um pacote .deb ou .rpm, ou roda a partir de um .tar.gz descompactado."
+      "O KillerShot também roda no Linux, no Wayland e no X11, com o mesmo álbum, editor, gravações e Cenas. Ele é instalado a partir de um pacote .deb ou .rpm, ou roda a partir de um .tar.gz descompactado.",
+      "<b>KillerShot</b> é um álbum de capturas de tela criptografado para Windows e Linux, com captura, edição e gravação de tela integradas. O Print Screen adiciona as capturas a um banco de dados SQLCipher local protegido com AES-256. Coleções e notas mantêm tudo organizado, e o reconhecimento de texto local ajuda você a encontrar uma imagem por uma palavra que aparece nela. Sem conta na nuvem, assinatura, anúncios ou telemetria."
   ],
   "ru": [
       "Linux",
@@ -128,7 +133,8 @@
       "Добавьте репозиторий Killer Tools один раз, и KillerShot будет обновляться вместе с остальной системой.",
       "Копировать",
       "Сборка для Linux это отдельная нативная 64-разрядная программа, поэтому перечисленные выше требования Windows к ней не относятся. Она написана на Avalonia под .NET 10, компилируется заранее и работает в X11 или Wayland. В X11 снимки берутся прямо с X-сервера. В Wayland они поступают из портала снимков экрана рабочего стола, а записи из его портала ScreenCast через PipeWire. Запись и Сцены работают на GStreamer, а поиск текста использует Tesseract 5 из самого дистрибутива с установленными вами языковыми файлами. Пакеты .deb и .rpm устанавливаются в /opt/KillerShot, а .tar.gz запускается из папки, в которую распакован.",
-      "KillerShot работает и в Linux, в Wayland и X11, с тем же альбомом, редактором, записями и Сценами. Он устанавливается из пакета .deb или .rpm либо запускается из распакованного .tar.gz."
+      "KillerShot работает и в Linux, в Wayland и X11, с тем же альбомом, редактором, записями и Сценами. Он устанавливается из пакета .deb или .rpm либо запускается из распакованного .tar.gz.",
+      "<b>KillerShot</b> это зашифрованный альбом скриншотов для Windows и Linux со встроенными захватом, редактированием и записью экрана. Клавиша Print Screen добавляет снимки в локальную базу SQLCipher, защищенную AES-256. Коллекции и заметки помогают держать их в порядке, а локальное распознавание текста позволяет найти снимок по слову на нем. Без облачной учетной записи, подписки, рекламы и телеметрии."
   ],
   "pl": [
       "Linux",
@@ -149,7 +155,8 @@
       "Dodaj repozytorium Killer Tools raz, a KillerShot będzie się aktualizować razem z resztą systemu.",
       "Kopiuj",
       "Wersja dla Linuksa to osobny natywny program 64-bitowy, więc powyższe wymagania Windows go nie dotyczą. Działa na Avalonia i .NET 10, jest kompilowany z wyprzedzeniem i pracuje w X11 lub Waylandzie. W X11 zrzuty pochodzą bezpośrednio z serwera X. W Waylandzie pochodzą z portalu zrzutów ekranu pulpitu, a nagrania z jego portalu ScreenCast przez PipeWire. Nagrywanie i Sceny korzystają z GStreamera, a wyszukiwanie tekstu używa Tesseract 5 z dystrybucji i zainstalowanych przez ciebie plików językowych. Pakiety .deb i .rpm instalują się w /opt/KillerShot, a .tar.gz działa z folderu, do którego go rozpakowano.",
-      "KillerShot działa też w Linuksie, w Waylandzie i X11, z tym samym albumem, edytorem, nagraniami i Scenami. Instaluje się z pakietu .deb lub .rpm albo działa z rozpakowanego .tar.gz."
+      "KillerShot działa też w Linuksie, w Waylandzie i X11, z tym samym albumem, edytorem, nagraniami i Scenami. Instaluje się z pakietu .deb lub .rpm albo działa z rozpakowanego .tar.gz.",
+      "<b>KillerShot</b> to szyfrowany album zrzutów ekranu dla Windows i Linux z wbudowanym przechwytywaniem, edycją i nagrywaniem ekranu. Print Screen dodaje zrzuty do lokalnej bazy SQLCipher chronionej szyfrowaniem AES-256. Kolekcje i notatki utrzymują porządek, a lokalne rozpoznawanie tekstu pomaga znaleźć obraz po słowie, które się w nim znajduje. Bez konta w chmurze, subskrypcji, reklam i telemetrii."
   ],
   "cs": [
       "Linux",
@@ -170,7 +177,8 @@
       "Přidejte repozitář Killer Tools jednou a KillerShot se bude aktualizovat spolu se zbytkem systému.",
       "Kopírovat",
       "Linuxové sestavení je samostatný nativní 64bitový program, takže na něj výše uvedené požadavky Windows neplatí. Je to Avalonia na .NET 10, kompilovaná předem, a běží v X11 nebo ve Waylandu. V X11 se snímky berou přímo ze serveru X. Ve Waylandu pocházejí z portálu snímků obrazovky desktopu a nahrávky z jeho portálu ScreenCast přes PipeWire. Nahrávání a Scény běží na GStreameru a hledání textu používá Tesseract 5 z distribuce s jazykovými soubory, které máte nainstalované. Balíčky .deb a .rpm se instalují do /opt/KillerShot a .tar.gz běží ze složky, do které se rozbalí.",
-      "KillerShot běží také v Linuxu, ve Waylandu i v X11, se stejným albem, editorem, nahrávkami a Scénami. Instaluje se z balíčku .deb nebo .rpm, nebo běží z rozbaleného .tar.gz."
+      "KillerShot běží také v Linuxu, ve Waylandu i v X11, se stejným albem, editorem, nahrávkami a Scénami. Instaluje se z balíčku .deb nebo .rpm, nebo běží z rozbaleného .tar.gz.",
+      "<b>KillerShot</b> je šifrované album snímků obrazovky pro Windows a Linux s vestavěným pořizováním, úpravami a nahráváním obrazovky. Print Screen přidává snímky do místní databáze SQLCipher chráněné pomocí AES-256. Kolekce a poznámky v nich udržují pořádek a místní rozpoznávání textu vám pomůže najít obrázek podle slova, které obsahuje. Žádný cloudový účet, předplatné, reklamy ani telemetrie."
   ],
   "tr": [
       "Linux",
@@ -191,7 +199,8 @@
       "Killer Tools deposunu bir kez ekleyin, KillerShot sistemin geri kalanıyla birlikte güncellensin.",
       "Kopyala",
       "Linux sürümü ayrı, yerel bir 64 bit programdır; bu yüzden yukarıdaki Windows gereksinimleri onun için geçerli değildir. .NET 10 üzerinde Avalonia'dır, önceden derlenmiştir ve X11 veya Wayland altında çalışır. X11'de yakalamalar doğrudan X sunucusundan gelir. Wayland'de masaüstünün ekran görüntüsü portalından, kayıtlar ise ScreenCast portalından PipeWire üzerinden gelir. Kayıt ve Sahneler GStreamer ile çalışır; metin araması dağıtımın kendi Tesseract 5'ini ve kurduğunuz dil dosyalarını kullanır. .deb ve .rpm paketleri /opt/KillerShot içine kurulur, .tar.gz ise açıldığı klasörden çalışır.",
-      "KillerShot Linux'ta da Wayland ve X11 altında, aynı albüm, düzenleyici, kayıtlar ve Sahnelerle çalışır. Bir .deb veya .rpm paketinden kurulur ya da açılmış bir .tar.gz içinden çalışır."
+      "KillerShot Linux'ta da Wayland ve X11 altında, aynı albüm, düzenleyici, kayıtlar ve Sahnelerle çalışır. Bir .deb veya .rpm paketinden kurulur ya da açılmış bir .tar.gz içinden çalışır.",
+      "<b>KillerShot</b>, Windows ve Linux için yakalama, düzenleme ve ekran kaydı yerleşik olarak gelen şifreli bir ekran görüntüsü albümüdür. Print Screen, ekran görüntülerini AES-256 ile korunan yerel bir SQLCipher veritabanına ekler. Koleksiyonlar ve notlar onları düzenli tutar, yerel metin tanıma da bir resmi içindeki bir kelimeyle bulmanıza yardımcı olur. Bulut hesabı, abonelik, reklam veya telemetri yok."
   ],
   "uk": [
       "Linux",
@@ -212,7 +221,8 @@
       "Додайте репозиторій Killer Tools один раз, і KillerShot оновлюватиметься разом з рештою системи.",
       "Копіювати",
       "Збірка для Linux це окрема нативна 64-розрядна програма, тож наведені вище вимоги Windows до неї не стосуються. Вона написана на Avalonia під .NET 10, компілюється наперед і працює в X11 або Wayland. В X11 знімки беруться просто з X-сервера. У Wayland вони надходять із порталу знімків екрана робочого стола, а записи з його порталу ScreenCast через PipeWire. Запис і Сцени працюють на GStreamer, а пошук тексту використовує Tesseract 5 із самого дистрибутива та встановлені вами мовні файли. Пакети .deb і .rpm встановлюються в /opt/KillerShot, а .tar.gz запускається з папки, до якої його розпаковано.",
-      "KillerShot працює і в Linux, у Wayland та X11, з тим самим альбомом, редактором, записами й Сценами. Він установлюється з пакета .deb або .rpm чи запускається з розпакованого .tar.gz."
+      "KillerShot працює і в Linux, у Wayland та X11, з тим самим альбомом, редактором, записами й Сценами. Він установлюється з пакета .deb або .rpm чи запускається з розпакованого .tar.gz.",
+      "<b>KillerShot</b> це зашифрований альбом знімків екрана для Windows і Linux із вбудованим захопленням, редагуванням і записом екрана. Клавіша Print Screen додає знімки до локальної бази SQLCipher, захищеної AES-256. Колекції та нотатки допомагають підтримувати порядок, а локальне розпізнавання тексту дає змогу знайти знімок за словом на ньому. Без хмарного облікового запису, підписки, реклами й телеметрії."
   ],
   "sv": [
       "Linux",
@@ -233,7 +243,8 @@
       "Lägg till paketarkivet för Killer Tools en gång, så uppdateras KillerShot tillsammans med resten av systemet.",
       "Kopiera",
       "Linux-bygget är ett separat inbyggt 64-bitarsprogram, så Windows-kraven ovan gäller inte det. Det är Avalonia på .NET 10, förkompilerat, och körs i X11 eller Wayland. I X11 kommer fångsterna direkt från X-servern. I Wayland kommer de från skrivbordets skärmbildsportal, och inspelningarna från dess ScreenCast-portal via PipeWire. Inspelning och Scener kör GStreamer, och textsökningen använder distributionens egen Tesseract 5 med de språkfiler du har installerat. Paketen .deb och .rpm installeras i /opt/KillerShot, och .tar.gz körs från mappen den packas upp i.",
-      "KillerShot körs också i Linux, i Wayland och X11, med samma album, redigerare, inspelningar och Scener. Det installeras från ett .deb- eller .rpm-paket, eller körs från en uppackad .tar.gz."
+      "KillerShot körs också i Linux, i Wayland och X11, med samma album, redigerare, inspelningar och Scener. Det installeras från ett .deb- eller .rpm-paket, eller körs från en uppackad .tar.gz.",
+      "<b>KillerShot</b> är ett krypterat skärmbildsalbum för Windows och Linux, med inbyggd skärmbildstagning, redigering och skärminspelning. Print Screen lägger skärmbilder i en lokal SQLCipher-databas som skyddas med AES-256. Samlingar och anteckningar håller ordning, och lokal textigenkänning hjälper dig att hitta en bild utifrån ett ord i den. Inget molnkonto, ingen prenumeration, inga annonser och ingen telemetri."
   ],
   "nb": [
       "Linux",
@@ -254,7 +265,8 @@
       "Legg til pakkearkivet til Killer Tools én gang, så oppdateres KillerShot sammen med resten av systemet.",
       "Kopier",
       "Linux-bygget er et eget nativt 64-biters program, så Windows-kravene ovenfor gjelder ikke for det. Det er Avalonia på .NET 10, forhåndskompilert, og kjører under X11 eller Wayland. Under X11 kommer opptakene rett fra X-serveren. Under Wayland kommer de fra skrivebordets skjermbildeportal, og skjermopptakene fra dens ScreenCast-portal via PipeWire. Opptak og Scener kjører på GStreamer, og tekstsøket bruker distribusjonens egen Tesseract 5 med språkfilene du har installert. Pakkene .deb og .rpm installeres i /opt/KillerShot, og .tar.gz kjører fra mappen den er pakket ut i.",
-      "KillerShot kjører også på Linux, under Wayland og X11, med samme album, redigeringsprogram, opptak og Scener. Det installeres fra en .deb- eller .rpm-pakke, eller kjører fra en utpakket .tar.gz."
+      "KillerShot kjører også på Linux, under Wayland og X11, med samme album, redigeringsprogram, opptak og Scener. Det installeres fra en .deb- eller .rpm-pakke, eller kjører fra en utpakket .tar.gz.",
+      "<b>KillerShot</b> er et kryptert skjermbildealbum for Windows og Linux, med innebygd opptak, redigering og skjermopptak. Print Screen legger skjermbilder i en lokal SQLCipher-database beskyttet med AES-256. Samlinger og notater holder orden, og lokal tekstgjenkjenning hjelper deg å finne et bilde ut fra et ord i det. Ingen skykonto, abonnement, reklame eller telemetri."
   ],
   "hu": [
       "Linux",
@@ -275,7 +287,8 @@
       "Adja hozzá egyszer a Killer Tools tárolót, és a KillerShot a rendszer többi részével együtt frissül.",
       "Másolás",
       "A Linuxos build különálló, natív 64 bites program, ezért a fenti Windows-követelmények nem vonatkoznak rá. Avalonia .NET 10-en, előre lefordítva, és X11 vagy Wayland alatt fut. X11-en a rögzítések közvetlenül az X-kiszolgálóról érkeznek. Waylanden az asztal képernyőkép-portáljából, a felvételek pedig a ScreenCast-portáljából jönnek a PipeWire-on át. A felvétel és a Jelenetek GStreamert használnak, a szövegkeresés pedig a disztribúció saját Tesseract 5-ét a telepített nyelvi fájlokkal. A .deb és .rpm csomagok az /opt/KillerShot mappába települnek, a .tar.gz pedig abból a mappából fut, ahová kicsomagolják.",
-      "A KillerShot Linuxon is fut, Wayland és X11 alatt, ugyanazzal az albummal, szerkesztővel, felvételekkel és Jelenetekkel. .deb vagy .rpm csomagból telepíthető, vagy kicsomagolt .tar.gz-ből futtatható."
+      "A KillerShot Linuxon is fut, Wayland és X11 alatt, ugyanazzal az albummal, szerkesztővel, felvételekkel és Jelenetekkel. .deb vagy .rpm csomagból telepíthető, vagy kicsomagolt .tar.gz-ből futtatható.",
+      "A <b>KillerShot</b> titkosított képernyőkép-album Windowshoz és Linuxhoz, beépített rögzítéssel, szerkesztéssel és képernyőfelvétellel. A Print Screen a képernyőképeket egy helyi, AES-256 titkosítással védett SQLCipher-adatbázisba menti. A gyűjtemények és jegyzetek rendben tartják őket, a helyi szövegfelismerés pedig segít megtalálni egy képet a benne szereplő szó alapján. Nincs felhőfiók, előfizetés, hirdetés vagy telemetria."
   ],
   "ja": [
       "Linux",
@@ -296,7 +309,8 @@
       "Killer Tools のリポジトリを一度追加すれば、KillerShot はシステムの他の部分と一緒に更新されます。",
       "コピー",
       "Linux 版は別のネイティブ 64 ビットプログラムなので、上記の Windows の要件は適用されません。.NET 10 上の Avalonia を事前コンパイルしたもので、X11 または Wayland で動作します。X11 ではキャプチャを X サーバーから直接取得します。Wayland ではデスクトップのスクリーンショットポータルから、録画は ScreenCast ポータルから PipeWire 経由で取得します。録画とシーンは GStreamer で動作し、テキスト検索にはディストリビューション標準の Tesseract 5 と、インストール済みの言語ファイルを使います。.deb と .rpm パッケージは /opt/KillerShot にインストールされ、.tar.gz は展開したフォルダーから実行できます。",
-      "KillerShot は Linux でも Wayland と X11 で動作し、同じアルバム、エディター、録画、シーンを使えます。.deb または .rpm パッケージからインストールするか、展開した .tar.gz から実行します。"
+      "KillerShot は Linux でも Wayland と X11 で動作し、同じアルバム、エディター、録画、シーンを使えます。.deb または .rpm パッケージからインストールするか、展開した .tar.gz から実行します。",
+      "<b>KillerShot</b> は Windows と Linux 用の暗号化スクリーンショットアルバムで、キャプチャ、編集、画面録画の機能を備えています。Print Screen で撮ったスクリーンショットは、AES-256 で保護されたローカルの SQLCipher データベースに追加されます。コレクションとメモで整理でき、ローカルの文字認識により画像内の単語から画像を探せます。クラウドアカウント、サブスクリプション、広告、テレメトリは一切ありません。"
   ],
   "ko": [
       "Linux",
@@ -317,7 +331,8 @@
       "Killer Tools 저장소를 한 번 추가하면 KillerShot이 시스템의 나머지와 함께 업데이트됩니다.",
       "복사",
       "Linux 빌드는 별도의 네이티브 64비트 프로그램이므로 위의 Windows 요구 사항이 적용되지 않습니다. .NET 10 위의 Avalonia를 미리 컴파일한 것이며 X11 또는 Wayland에서 실행됩니다. X11에서는 캡처를 X 서버에서 바로 가져옵니다. Wayland에서는 데스크톱의 스크린샷 포털에서, 녹화는 ScreenCast 포털에서 PipeWire를 거쳐 가져옵니다. 녹화와 장면은 GStreamer로 동작하고, 텍스트 검색은 배포판의 Tesseract 5와 설치해 둔 언어 파일을 사용합니다. .deb와 .rpm 패키지는 /opt/KillerShot에 설치되고, .tar.gz는 압축을 푼 폴더에서 실행됩니다.",
-      "KillerShot은 Linux에서도 Wayland와 X11로 실행되며 같은 앨범, 편집기, 녹화, 장면을 씁니다. .deb 또는 .rpm 패키지로 설치하거나 압축을 푼 .tar.gz에서 실행합니다."
+      "KillerShot은 Linux에서도 Wayland와 X11로 실행되며 같은 앨범, 편집기, 녹화, 장면을 씁니다. .deb 또는 .rpm 패키지로 설치하거나 압축을 푼 .tar.gz에서 실행합니다.",
+      "<b>KillerShot</b>은 캡처, 편집, 화면 녹화 기능을 갖춘 Windows와 Linux용 암호화 스크린샷 앨범입니다. Print Screen을 누르면 스크린샷이 AES-256으로 보호되는 로컬 SQLCipher 데이터베이스에 추가됩니다. 컬렉션과 메모로 정리할 수 있고, 로컬 텍스트 인식 덕분에 사진 속 단어로 사진을 찾을 수 있습니다. 클라우드 계정, 구독, 광고, 원격 분석이 없습니다."
   ],
   "vi": [
       "Linux",
@@ -338,7 +353,8 @@
       "Thêm kho lưu trữ Killer Tools một lần, KillerShot sẽ được cập nhật cùng phần còn lại của hệ thống.",
       "Sao chép",
       "Bản Linux là một chương trình gốc 64-bit riêng, nên các yêu cầu Windows ở trên không áp dụng cho nó. Nó là Avalonia trên .NET 10, biên dịch trước, và chạy trên X11 hoặc Wayland. Trên X11, ảnh chụp lấy thẳng từ máy chủ X. Trên Wayland, ảnh chụp đến từ cổng chụp màn hình của desktop, còn bản quay đến từ cổng ScreenCast của nó qua PipeWire. Việc quay và các Cảnh chạy trên GStreamer, còn tìm kiếm văn bản dùng Tesseract 5 của chính bản phân phối với các file ngôn ngữ bạn đã cài. Gói .deb và .rpm cài vào /opt/KillerShot, còn .tar.gz chạy từ thư mục nơi nó được giải nén.",
-      "KillerShot cũng chạy trên Linux, trong Wayland và X11, với cùng album, trình chỉnh sửa, bản quay và Cảnh. Nó cài từ gói .deb hoặc .rpm, hoặc chạy từ một file .tar.gz đã giải nén."
+      "KillerShot cũng chạy trên Linux, trong Wayland và X11, với cùng album, trình chỉnh sửa, bản quay và Cảnh. Nó cài từ gói .deb hoặc .rpm, hoặc chạy từ một file .tar.gz đã giải nén.",
+      "<b>KillerShot</b> là album ảnh chụp màn hình được mã hóa cho Windows và Linux, tích hợp sẵn chụp, chỉnh sửa và ghi màn hình. Print Screen thêm ảnh chụp vào cơ sở dữ liệu SQLCipher cục bộ được bảo vệ bằng AES-256. Bộ sưu tập và ghi chú giúp sắp xếp chúng, và tính năng nhận dạng văn bản cục bộ giúp bạn tìm một bức ảnh theo một từ nằm trong đó. Không tài khoản đám mây, không thuê bao, không quảng cáo, không thu thập dữ liệu."
   ],
   "id": [
       "Linux",
@@ -359,7 +375,8 @@
       "Tambahkan repositori Killer Tools sekali saja, dan KillerShot diperbarui bersama sistem Anda yang lain.",
       "Salin",
       "Build Linux adalah program native 64-bit yang terpisah, jadi persyaratan Windows di atas tidak berlaku untuknya. Ia berupa Avalonia di .NET 10, dikompilasi lebih dulu, dan berjalan di X11 atau Wayland. Di X11, tangkapan diambil langsung dari server X. Di Wayland, tangkapan berasal dari portal tangkapan layar desktop, dan rekaman dari portal ScreenCast-nya lewat PipeWire. Perekaman dan Adegan memakai GStreamer, dan pencarian teks memakai Tesseract 5 bawaan distribusi dengan berkas bahasa yang Anda pasang. Paket .deb dan .rpm dipasang di /opt/KillerShot, dan .tar.gz berjalan dari folder tempat ia diekstrak.",
-      "KillerShot juga berjalan di Linux, di Wayland dan X11, dengan album, editor, rekaman, dan Adegan yang sama. Ia dipasang dari paket .deb atau .rpm, atau berjalan dari .tar.gz yang sudah diekstrak."
+      "KillerShot juga berjalan di Linux, di Wayland dan X11, dengan album, editor, rekaman, dan Adegan yang sama. Ia dipasang dari paket .deb atau .rpm, atau berjalan dari .tar.gz yang sudah diekstrak.",
+      "<b>KillerShot</b> adalah album tangkapan layar terenkripsi untuk Windows dan Linux, dengan penangkapan, pengeditan, dan perekaman layar bawaan. Print Screen menambahkan tangkapan layar ke database SQLCipher lokal yang dilindungi AES-256. Koleksi dan catatan menjaganya tetap rapi, dan pengenalan teks lokal membantu Anda menemukan gambar lewat kata di dalamnya. Tanpa akun cloud, langganan, iklan, atau telemetri."
   ],
   "bn": [
       "Linux",
@@ -380,7 +397,8 @@
       "Killer Tools রিপোজিটরি একবার যোগ করুন, তাহলে KillerShot সিস্টেমের বাকি অংশের সঙ্গে আপডেট হবে।",
       "কপি করুন",
       "Linux বিল্ড আলাদা একটি নেটিভ 64-বিট প্রোগ্রাম, তাই উপরের Windows-এর প্রয়োজনীয়তা এর জন্য প্রযোজ্য নয়। এটি .NET 10-এর ওপর Avalonia, আগে থেকে কম্পাইল করা, এবং X11 বা Wayland-এ চলে। X11-এ ক্যাপচার সরাসরি X সার্ভার থেকে আসে। Wayland-এ আসে ডেস্কটপের স্ক্রিনশট পোর্টাল থেকে, আর রেকর্ডিং আসে তার ScreenCast পোর্টাল থেকে PipeWire হয়ে। রেকর্ডিং ও দৃশ্য GStreamer-এ চলে, আর টেক্সট অনুসন্ধান ডিস্ট্রিবিউশনের নিজস্ব Tesseract 5 এবং আপনার ইনস্টল করা ভাষার ফাইল ব্যবহার করে। .deb ও .rpm প্যাকেজ /opt/KillerShot-এ ইনস্টল হয়, আর .tar.gz যে ফোল্ডারে আনপ্যাক করা হয় সেখান থেকেই চলে।",
-      "KillerShot Linux-এও Wayland ও X11-এ চলে, একই অ্যালবাম, এডিটর, রেকর্ডিং ও দৃশ্য নিয়ে। এটি .deb বা .rpm প্যাকেজ থেকে ইনস্টল হয়, অথবা আনপ্যাক করা .tar.gz থেকে চলে।"
+      "KillerShot Linux-এও Wayland ও X11-এ চলে, একই অ্যালবাম, এডিটর, রেকর্ডিং ও দৃশ্য নিয়ে। এটি .deb বা .rpm প্যাকেজ থেকে ইনস্টল হয়, অথবা আনপ্যাক করা .tar.gz থেকে চলে।",
+      "<b>KillerShot</b> হলো Windows ও Linux-এর জন্য একটি এনক্রিপ্টেড স্ক্রিনশট অ্যালবাম, যাতে ক্যাপচার, এডিটিং এবং স্ক্রিন রেকর্ডিং বিল্ট-ইন আছে। Print Screen স্ক্রিনশটগুলো AES-256 দিয়ে সুরক্ষিত একটি লোকাল SQLCipher ডেটাবেসে যোগ করে। কালেকশন ও নোট সেগুলোকে গুছিয়ে রাখে, আর লোকাল টেক্সট রিকগনিশন ছবির ভেতরের কোনো শব্দ দিয়ে ছবিটি খুঁজে পেতে সাহায্য করে। কোনো ক্লাউড অ্যাকাউন্ট, সাবস্ক্রিপশন, বিজ্ঞাপন বা টেলিমেট্রি নেই।"
   ],
   "kk": [
       "Linux",
@@ -401,7 +419,8 @@
       "Killer Tools репозиторийін бір рет қосыңыз, сонда KillerShot жүйенің қалған бөлігімен бірге жаңартылады.",
       "Көшіру",
       "Linux құрастырмасы бөлек төл 64 биттік бағдарлама болып табылады, сондықтан жоғарыдағы Windows талаптары оған қатысты емес. Ол .NET 10 негізіндегі Avalonia, алдын ала құрастырылған, және X11 немесе Wayland жүйесінде жұмыс істейді. X11 жүйесінде түсірілімдер тікелей X серверінен алынады. Wayland жүйесінде олар жұмыс үстелінің скриншот порталынан, ал жазбалар оның ScreenCast порталынан PipeWire арқылы келеді. Жазу және Көріністер GStreamer арқылы жұмыс істейді, ал мәтінді іздеу дистрибутивтің өз Tesseract 5 құралын және сіз орнатқан тіл файлдарын пайдаланады. .deb және .rpm бумалары /opt/KillerShot ішіне орнатылады, ал .tar.gz ашылған қалтадан іске қосылады.",
-      "KillerShot Linux жүйесінде де Wayland және X11 арқылы жұмыс істейді, альбом, өңдегіш, жазбалар және Көріністер сондай. Ол .deb немесе .rpm бумасынан орнатылады немесе ашылған .tar.gz файлынан іске қосылады."
+      "KillerShot Linux жүйесінде де Wayland және X11 арқылы жұмыс істейді, альбом, өңдегіш, жазбалар және Көріністер сондай. Ол .deb немесе .rpm бумасынан орнатылады немесе ашылған .tar.gz файлынан іске қосылады.",
+      "<b>KillerShot</b> Windows және Linux үшін шифрланған скриншот альбомы, оған түсіру, өңдеу және экранды жазу кіріктірілген. Print Screen скриншоттарды AES-256 арқылы қорғалған жергілікті SQLCipher дерекқорына қосады. Жинақтар мен жазбалар оларды ретке келтіреді, ал жергілікті мәтінді тану суретті ішіндегі сөз бойынша табуға көмектеседі. Бұлттық тіркелгі, жазылым, жарнама және телеметрия жоқ."
   ],
   "sl": [
       "Linux",
@@ -422,7 +441,8 @@
       "Repozitorij Killer Tools dodaj enkrat, KillerShot pa se bo posodabljal skupaj s preostalim sistemom.",
       "Kopiraj",
       "Različica za Linux je ločen izvorni 64-bitni program, zato zgornje zahteve za Windows zanjo ne veljajo. Je Avalonia na .NET 10, vnaprej prevedena, in teče v X11 ali Waylandu. V X11 zajemi prihajajo neposredno iz strežnika X. V Waylandu prihajajo iz portala za posnetke zaslona na namizju, posnetki pa iz njegovega portala ScreenCast prek PipeWire. Snemanje in Prizori uporabljajo GStreamer, iskanje besedila pa uporablja Tesseract 5 iz same distribucije z jezikovnimi datotekami, ki si jih namestil. Paketa .deb in .rpm se namestita v /opt/KillerShot, .tar.gz pa teče iz mape, v katero ga razpakiraš.",
-      "KillerShot teče tudi v Linuxu, v Waylandu in X11, z istim albumom, urejevalnikom, posnetki in Prizori. Namesti se iz paketa .deb ali .rpm ali pa teče iz razpakiranega .tar.gz."
+      "KillerShot teče tudi v Linuxu, v Waylandu in X11, z istim albumom, urejevalnikom, posnetki in Prizori. Namesti se iz paketa .deb ali .rpm ali pa teče iz razpakiranega .tar.gz.",
+      "<b>KillerShot</b> je šifrirani album posnetkov zaslona za Windows in Linux z vgrajenim zajemom, urejanjem in snemanjem zaslona. Print Screen doda posnetke v lokalno zbirko SQLCipher, zaščiteno z AES-256. Zbirke in zapiski skrbijo za red, lokalno prepoznavanje besedila pa pomaga najti sliko po besedi na njej. Brez računa v oblaku, naročnine, oglasov ali telemetrije."
   ],
   "hi": [
       "Linux",
@@ -443,7 +463,8 @@
       "Killer Tools रिपॉज़िटरी एक बार जोड़ें, और KillerShot बाकी सिस्टम के साथ अपडेट होता रहेगा।",
       "कॉपी करें",
       "Linux बिल्ड एक अलग नेटिव 64-बिट प्रोग्राम है, इसलिए ऊपर की Windows आवश्यकताएँ उस पर लागू नहीं होतीं। यह .NET 10 पर Avalonia है, पहले से कंपाइल किया हुआ, और X11 या Wayland पर चलता है। X11 पर कैप्चर सीधे X सर्वर से आते हैं। Wayland पर वे डेस्कटॉप के स्क्रीनशॉट पोर्टल से आते हैं, और रिकॉर्डिंग उसके ScreenCast पोर्टल से PipeWire के ज़रिए। रिकॉर्डिंग और दृश्य GStreamer पर चलते हैं, और टेक्स्ट खोज डिस्ट्रिब्यूशन के अपने Tesseract 5 और आपकी इंस्टॉल की हुई भाषा फ़ाइलों का उपयोग करती है। .deb और .rpm पैकेज /opt/KillerShot में इंस्टॉल होते हैं, और .tar.gz उसी फ़ोल्डर से चलता है जहाँ उसे खोला गया हो।",
-      "KillerShot Linux पर भी Wayland और X11 में चलता है, उसी एल्बम, एडिटर, रिकॉर्डिंग और दृश्य के साथ। इसे .deb या .rpm पैकेज से इंस्टॉल किया जाता है, या खोले गए .tar.gz से चलाया जाता है।"
+      "KillerShot Linux पर भी Wayland और X11 में चलता है, उसी एल्बम, एडिटर, रिकॉर्डिंग और दृश्य के साथ। इसे .deb या .rpm पैकेज से इंस्टॉल किया जाता है, या खोले गए .tar.gz से चलाया जाता है।",
+      "<b>KillerShot</b> Windows और Linux के लिए एक एन्क्रिप्टेड स्क्रीनशॉट एल्बम है, जिसमें कैप्चर, संपादन और स्क्रीन रिकॉर्डिंग शामिल हैं। Print Screen स्क्रीनशॉट को AES-256 से सुरक्षित एक लोकल SQLCipher डेटाबेस में जोड़ता है। संग्रह और नोट उन्हें व्यवस्थित रखते हैं, और लोकल टेक्स्ट पहचान से आप तस्वीर के अंदर के किसी शब्द से उसे ढूँढ सकते हैं। कोई क्लाउड खाता, सदस्यता, विज्ञापन या टेलीमेट्री नहीं।"
   ],
   "zh-cn": [
       "Linux",
@@ -464,7 +485,8 @@
       "添加一次 Killer Tools 软件源，KillerShot 就会随系统的其余部分一起更新。",
       "复制",
       "Linux 版本是单独的原生 64 位程序，因此上文的 Windows 要求不适用于它。它是基于 .NET 10 的 Avalonia，预先编译，在 X11 或 Wayland 下运行。在 X11 下，截取内容直接来自 X 服务器。在 Wayland 下，截图来自桌面的截图门户，录制内容来自其 ScreenCast 门户，经由 PipeWire 获取。录制和场景使用 GStreamer，文字搜索使用发行版自带的 Tesseract 5 和你已安装的语言文件。.deb 和 .rpm 软件包安装在 /opt/KillerShot，.tar.gz 则从解压后的文件夹中运行。",
-      "KillerShot 也能在 Linux 上运行，支持 Wayland 和 X11，相册、编辑器、录制和场景都与 Windows 版相同。可从 .deb 或 .rpm 软件包安装，也可从解压后的 .tar.gz 运行。"
+      "KillerShot 也能在 Linux 上运行，支持 Wayland 和 X11，相册、编辑器、录制和场景都与 Windows 版相同。可从 .deb 或 .rpm 软件包安装，也可从解压后的 .tar.gz 运行。",
+      "<b>KillerShot</b> 是一款适用于 Windows 和 Linux 的加密截图相册，内置截取、编辑和屏幕录制功能。按下 Print Screen 即可把截图加入受 AES-256 保护的本地 SQLCipher 数据库。集合和备注让截图井井有条，本地文字识别还能让你凭图片里的文字找到图片。没有云账户、订阅、广告或遥测。"
   ],
   "zh": [
       "Linux",
@@ -485,7 +507,8 @@
       "新增一次 Killer Tools 軟體庫，KillerShot 就會隨系統的其餘部分一起更新。",
       "複製",
       "Linux 版本是獨立的原生 64 位元程式，因此上文的 Windows 需求不適用於它。它是以 .NET 10 為基礎的 Avalonia，預先編譯，在 X11 或 Wayland 下執行。在 X11 下，擷取內容直接來自 X 伺服器。在 Wayland 下，截圖來自桌面的螢幕截圖入口，錄製內容來自其 ScreenCast 入口，經由 PipeWire 取得。錄製與場景使用 GStreamer，文字搜尋使用發行版內建的 Tesseract 5 與你已安裝的語言檔。.deb 與 .rpm 套件安裝在 /opt/KillerShot，.tar.gz 則從解壓縮後的資料夾執行。",
-      "KillerShot 也能在 Linux 上執行，支援 Wayland 與 X11，相簿、編輯器、錄製與場景都與 Windows 版相同。可從 .deb 或 .rpm 套件安裝，也可從解壓縮後的 .tar.gz 執行。"
+      "KillerShot 也能在 Linux 上執行，支援 Wayland 與 X11，相簿、編輯器、錄製與場景都與 Windows 版相同。可從 .deb 或 .rpm 套件安裝，也可從解壓縮後的 .tar.gz 執行。",
+      "<b>KillerShot</b> 是適用於 Windows 和 Linux 的加密截圖相簿，內建擷取、編輯與螢幕錄影功能。按下 Print Screen 即可將截圖加入以 AES-256 保護的本機 SQLCipher 資料庫。集合與筆記讓截圖井然有序，本機文字辨識則能讓您用圖片中的文字找到圖片。沒有雲端帳戶、訂閱、廣告或遙測。"
   ],
   "ar": [
       "Linux",
@@ -506,7 +529,8 @@
       "أضف مستودع Killer Tools مرة واحدة، فيتحدّث KillerShot مع بقية النظام.",
       "نسخ",
       "إصدار Linux برنامج أصلي مستقل بمعمارية 64 بت، لذلك لا تنطبق عليه متطلبات Windows المذكورة أعلاه. وهو Avalonia على .NET 10 ومُجمَّع مسبقًا، ويعمل تحت X11 أو Wayland. تحت X11 تأتي اللقطات مباشرة من خادم X. وتحت Wayland تأتي من بوابة لقطات الشاشة في سطح المكتب، وتأتي التسجيلات من بوابة ScreenCast فيه عبر PipeWire. ويعمل التسجيل والمشاهد على GStreamer، ويستخدم البحث في النص Tesseract 5 الخاص بالتوزيعة مع ملفات اللغات التي ثبّتتها. وتُثبَّت حزمتا .deb و.rpm في /opt/KillerShot، ويعمل ملف .tar.gz من المجلد الذي فُكّ ضغطه فيه.",
-      "يعمل KillerShot أيضًا على Linux، تحت Wayland وX11، بالألبوم والمحرر والتسجيلات والمشاهد نفسها. ويُثبَّت من حزمة .deb أو .rpm، أو يعمل من ملف .tar.gz بعد فك ضغطه."
+      "يعمل KillerShot أيضًا على Linux، تحت Wayland وX11، بالألبوم والمحرر والتسجيلات والمشاهد نفسها. ويُثبَّت من حزمة .deb أو .rpm، أو يعمل من ملف .tar.gz بعد فك ضغطه.",
+      "<b>KillerShot</b> ألبوم لقطات شاشة مشفّر لنظامي Windows وLinux، مع الالتقاط والتحرير وتسجيل الشاشة مدمجة فيه. يضيف Print Screen لقطات الشاشة إلى قاعدة بيانات SQLCipher محلية محمية بـ AES-256. تحافظ المجموعات والملاحظات على تنظيمها، ويساعدك التعرّف المحلي على النص في العثور على صورة بكلمة داخلها. بلا حساب سحابي ولا اشتراك ولا إعلانات ولا قياس عن بُعد."
   ],
   "he": [
       "Linux",
@@ -527,7 +551,8 @@
       "הוסיפו את מאגר Killer Tools פעם אחת, ו-KillerShot יתעדכן יחד עם שאר המערכת.",
       "העתקה",
       "הגרסה ל-Linux היא תוכנית מקורית נפרדת של 64 סיביות, ולכן דרישות Windows שלמעלה אינן חלות עליה. היא Avalonia על .NET 10, מקומפלת מראש, ורצה תחת X11 או Wayland. תחת X11 הצילומים מגיעים ישירות משרת X. תחת Wayland הם מגיעים מפורטל צילומי המסך של שולחן העבודה, וההקלטות מפורטל ה-ScreenCast שלו דרך PipeWire. הקלטה וסצנות פועלות על GStreamer, וחיפוש הטקסט משתמש ב-Tesseract 5 של ההפצה עם קובצי השפה שהתקנתם. חבילות ה-.deb וה-.rpm מותקנות ב-/opt/KillerShot, וקובץ ה-.tar.gz רץ מהתיקייה שאליה חולץ.",
-      "KillerShot פועל גם ב-Linux, תחת Wayland ו-X11, עם אותם אלבום, עורך, הקלטות וסצנות. הוא מותקן מחבילת .deb או .rpm, או רץ מקובץ .tar.gz שחולץ."
+      "KillerShot פועל גם ב-Linux, תחת Wayland ו-X11, עם אותם אלבום, עורך, הקלטות וסצנות. הוא מותקן מחבילת .deb או .rpm, או רץ מקובץ .tar.gz שחולץ.",
+      "<b>KillerShot</b> הוא אלבום צילומי מסך מוצפן ל-Windows ול-Linux, עם צילום, עריכה והקלטת מסך מובנים. Print Screen מוסיף צילומי מסך למסד נתונים מקומי של SQLCipher המוגן ב-AES-256. אוספים והערות שומרים עליהם מסודרים, וזיהוי טקסט מקומי עוזר למצוא תמונה לפי מילה שבתוכה. בלי חשבון בענן, מנוי, פרסומות או טלמטריה."
   ],
   "fa": [
       "Linux",
@@ -548,7 +573,8 @@
       "مخزن Killer Tools را یک بار اضافه کنید تا KillerShot همراه بقیه سیستم به‌روز شود.",
       "کپی",
       "نسخه Linux برنامه‌ای بومی و جداگانه با معماری ۶۴ بیتی است، پس نیازمندی‌های Windows در بالا برای آن صدق نمی‌کند. این نسخه Avalonia روی .NET 10 است، از پیش کامپایل شده، و زیر X11 یا Wayland اجرا می‌شود. در X11 تصاویر مستقیم از سرور X می‌آیند. در Wayland از پورتال عکس صفحه دسکتاپ می‌آیند و ضبط‌ها از پورتال ScreenCast آن از طریق PipeWire. ضبط و صحنه‌ها با GStreamer کار می‌کنند و جست‌وجوی متن از Tesseract 5 خود توزیع با فایل‌های زبانی که نصب کرده‌اید استفاده می‌کند. بسته‌های .deb و .rpm در /opt/KillerShot نصب می‌شوند و .tar.gz از پوشه‌ای که در آن باز شده اجرا می‌شود.",
-      "KillerShot در Linux هم زیر Wayland و X11 اجرا می‌شود، با همان آلبوم، ویرایشگر، ضبط‌ها و صحنه‌ها. آن را از بسته .deb یا .rpm نصب می‌کنند، یا از .tar.gz باز شده اجرا می‌کنند."
+      "KillerShot در Linux هم زیر Wayland و X11 اجرا می‌شود، با همان آلبوم، ویرایشگر، ضبط‌ها و صحنه‌ها. آن را از بسته .deb یا .rpm نصب می‌کنند، یا از .tar.gz باز شده اجرا می‌کنند.",
+      "<b>KillerShot</b> یک آلبوم رمزگذاری‌شده عکس صفحه برای Windows و Linux است، با عکس‌برداری، ویرایش و ضبط صفحه در خود برنامه. Print Screen عکس‌ها را به یک پایگاه داده محلی SQLCipher با محافظت AES-256 اضافه می‌کند. مجموعه‌ها و یادداشت‌ها آن‌ها را منظم نگه می‌دارند و تشخیص متن محلی کمک می‌کند تصویری را با کلمه‌ای درونش پیدا کنید. بدون حساب ابری، اشتراک، تبلیغات یا تله‌متری."
   ],
   "ur": [
       "Linux",
@@ -569,7 +595,8 @@
       "Killer Tools ریپوزٹری ایک بار شامل کریں، اور KillerShot سسٹم کے باقی حصے کے ساتھ اپ ڈیٹ ہوتا رہے گا۔",
       "کاپی کریں",
       "Linux بلڈ ایک الگ نیٹو 64 بٹ پروگرام ہے، اس لیے اوپر کی Windows ضروریات اس پر لاگو نہیں ہوتیں۔ یہ .NET 10 پر Avalonia ہے، پہلے سے کمپائل شدہ، اور X11 یا Wayland کے تحت چلتا ہے۔ X11 پر کیپچر براہِ راست X سرور سے آتے ہیں۔ Wayland پر وہ ڈیسک ٹاپ کے اسکرین شاٹ پورٹل سے آتے ہیں، اور ریکارڈنگز اس کے ScreenCast پورٹل سے PipeWire کے ذریعے۔ ریکارڈنگ اور مناظر GStreamer پر چلتے ہیں، اور ٹیکسٹ تلاش ڈسٹری بیوشن کا اپنا Tesseract 5 اور آپ کی انسٹال کی ہوئی زبان کی فائلیں استعمال کرتی ہے۔ .deb اور .rpm پیکیج /opt/KillerShot میں انسٹال ہوتے ہیں، اور .tar.gz اس فولڈر سے چلتا ہے جس میں اسے کھولا گیا ہو۔",
-      "KillerShot Linux پر بھی Wayland اور X11 کے تحت چلتا ہے، اسی البم، ایڈیٹر، ریکارڈنگز اور مناظر کے ساتھ۔ اسے .deb یا .rpm پیکیج سے انسٹال کیا جاتا ہے، یا کھولے گئے .tar.gz سے چلایا جاتا ہے۔"
+      "KillerShot Linux پر بھی Wayland اور X11 کے تحت چلتا ہے، اسی البم، ایڈیٹر، ریکارڈنگز اور مناظر کے ساتھ۔ اسے .deb یا .rpm پیکیج سے انسٹال کیا جاتا ہے، یا کھولے گئے .tar.gz سے چلایا جاتا ہے۔",
+      "<b>KillerShot</b> Windows اور Linux کے لیے ایک انکرپٹڈ اسکرین شاٹ البم ہے، جس میں کیپچر، ترمیم اور اسکرین ریکارڈنگ شامل ہیں۔ Print Screen اسکرین شاٹس کو ایک مقامی SQLCipher ڈیٹا بیس میں شامل کرتا ہے جو AES-256 سے محفوظ ہے۔ مجموعے اور نوٹس انہیں منظم رکھتے ہیں، اور مقامی متن شناخت آپ کو تصویر کے اندر کے لفظ سے اسے ڈھونڈنے میں مدد دیتی ہے۔ کوئی کلاؤڈ اکاؤنٹ، سبسکرپشن، اشتہار یا ٹیلی میٹری نہیں۔"
   ]
   };
   Object.keys(texts).forEach(function (locale) {
