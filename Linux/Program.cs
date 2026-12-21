@@ -46,6 +46,14 @@ public partial class App : Application
         LayoutDirection.Install();
         FilmGrain.Initialize();
         GrainTexture.Publish();
+        // Linux desktops give no contrast palette, so while the desktop asks for high contrast the app shows Black with
+        // no grain and saves neither, and goes back to the saved theme the moment it stops asking.
+        KillerFamily.Accessibility.DesktopContrast.Changed += () =>
+        {
+            System.Windows.SystemParameters.Changed(nameof(System.Windows.SystemParameters.HighContrast));
+            ThemeManager.StandIn(KillerFamily.Accessibility.DesktopContrast.High ? Theme.Black : null);
+        };
+        KillerFamily.Accessibility.DesktopContrast.Watch();
     }
 
     /// <summary>Starts a command, or the copy that keeps the clipboard for one. Neither claims the single
