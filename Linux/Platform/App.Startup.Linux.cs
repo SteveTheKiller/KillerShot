@@ -194,6 +194,7 @@ public partial class App
         Tray.OpenEditorRequested += ShowEditor;
         Tray.BalloonClicked += ShowEditor;
         if (!demo) Tray.Start();
+        System.Printing.LocalPrintServer.Warm();   // the printers, asked for in the background before Print needs them
     }
 
     private void ReleaseInstance()

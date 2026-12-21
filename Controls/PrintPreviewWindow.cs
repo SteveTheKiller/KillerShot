@@ -243,6 +243,7 @@ internal sealed class PrintPreviewWindow : Window
             var visual = new DrawingVisual();
             using (var dc = visual.RenderOpen()) dc.DrawRectangle(new VisualBrush(sheet), null, new Rect(-_originX, -_originY, _pageWidth, _pageHeight));
             dialog.PrintVisual(visual, _jobName);
+            Printed = true;
 #else
             // CUPS gets the sheet as it looks in the preview: drawn at 300 dpi into a PDF page the paper's size, already turned.
             const double dpi = 300;
@@ -251,18 +252,34 @@ internal sealed class PrintPreviewWindow : Window
             page.Render(sheet);
             byte[] pixels = new byte[width * height * 4];
             page.CopyPixels(pixels, width * 4, 0);
-            string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "killershot-print-" + Guid.NewGuid().ToString("N") + ".pdf");
-            try
-            {
-                using (var pdf = System.IO.File.Create(file)) PagePdf.Write(pdf, pixels, width, height, _pageWidth, _pageHeight);
-                Cups.Print(queue.FullName, ticket, file);
-            }
-            finally { System.IO.File.Delete(file); }
+            // The PDF stays in memory and goes to lp on stdin, so the picture never lands unencrypted in a temp folder.
+            using var pdf = new System.IO.MemoryStream();
+            PagePdf.Write(pdf, pixels, width, height, _pageWidth, _pageHeight);
+            SendToCups(queue.FullName, ticket, pdf.ToArray());
 #endif
+        }
+        catch (Exception ex) { _status.Text = ex.Message; }
+        // A Linux job still on its way to CUPS keeps Print off; SendToCups turns it back on.
+        finally { _printing = Sending; _print.IsEnabled = Queue != null && !Sending; }
+        if (Printed) Close();
+    }
+
+    /// <summary>True while a Linux job is on its way to CUPS, so the window stays open and Print stays off.</summary>
+    private bool Sending { get; set; }
+
+#if !WINDOWS
+    /// <summary>Waits for lp off the UI thread, then closes the window or says why the job failed.</summary>
+    private async void SendToCups(string printer, PrintTicket ticket, byte[] pdf)
+    {
+        Sending = true;
+        try
+        {
+            await Cups.Print(printer, ticket, pdf);
             Printed = true;
         }
         catch (Exception ex) { _status.Text = ex.Message; }
-        finally { _printing = false; _print.IsEnabled = Queue != null; }
+        finally { Sending = false; _printing = false; _print.IsEnabled = Queue != null; }
         if (Printed) Close();
     }
+#endif
 }

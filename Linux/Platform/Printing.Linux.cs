@@ -123,19 +123,33 @@ namespace System.Printing
 
     public sealed class LocalPrintServer : IDisposable
     {
-        public void Dispose() { }
-        private readonly List<PrintQueue> _all;
-        public LocalPrintServer()
+        private static Task<(List<PrintQueue> All, PrintQueue? Default)>? _known;
+
+        /// <summary>Asks CUPS for the printers in the background, so the print window opens without waiting for it. Each opening of
+        /// the window asks again for the next one.</summary>
+        internal static void Warm() => _known = Task.Run(() =>
         {
             // Every printer, the ones found on the network too. An older lpstat has no -e and names each one at the start of a line.
             string? names = Cups.Ask("lpstat", ["-e"]);
             if (string.IsNullOrWhiteSpace(names)) names = Cups.Ask("lpstat", ["-a"]);
-            _all = [.. (names ?? "").Split('\n').Select(line => line.Split(' ', 2)[0].Trim()).Where(n => n.Length > 0).Distinct().Select(n => new PrintQueue(n))];
-            string said = _all.Count == 0 ? "" : Cups.Ask("lpstat", ["-d"]) ?? "";
+            List<PrintQueue> all = [.. (names ?? "").Split('\n').Select(line => line.Split(' ', 2)[0].Trim()).Where(n => n.Length > 0).Distinct().Select(n => new PrintQueue(n))];
+            string said = all.Count == 0 ? "" : Cups.Ask("lpstat", ["-d"]) ?? "";
             int colon = said.IndexOf(':');
             string chosen = colon < 0 ? "" : said[(colon + 1)..].Trim();
-            DefaultPrintQueue = _all.FirstOrDefault(q => q.FullName == chosen);
+            var first = all.FirstOrDefault(q => q.FullName == chosen);
+            // The printer the window opens on is asked what it can do here too, since a network printer can be slow to answer.
+            (first ?? all.FirstOrDefault())?.GetPrintCapabilities();
+            return (all, first);
+        });
+
+        private readonly List<PrintQueue> _all;
+        public LocalPrintServer()
+        {
+            // Started at launch, so this is normally done. The first print right after launch waits for it, at most a few seconds.
+            if (_known == null) Warm();
+            (_all, DefaultPrintQueue) = _known!.GetAwaiter().GetResult();
         }
+        public void Dispose() => Warm();
         public PrintQueue? DefaultPrintQueue { get; }
         public IEnumerable<PrintQueue> GetPrintQueues(EnumeratedPrintQueueTypes[] _) => _all;
     }
@@ -167,8 +181,9 @@ namespace System.Printing
             catch (Win32Exception) { return null; }
         }
 
-        /// <summary>The job as lp takes it. The page is already the size of the paper and already turned, so nothing may scale or turn it.</summary>
-        internal static List<string> Job(string printer, PrintTicket ticket, string file)
+        /// <summary>The job as lp takes it, the page coming in on stdin so no copy of the picture is left on disk. The page is already
+        /// the size of the paper and already turned, so nothing may scale or turn it.</summary>
+        internal static List<string> Job(string printer, PrintTicket ticket)
         {
             List<string> job = ["-d", printer, "-t", "KillerShot"];
             void Option(string name, string value) => job.AddRange(["-o", name + "=" + value]);
@@ -176,19 +191,24 @@ namespace System.Printing
             if (ticket.CopyCount is > 1 and var copies) Option("copies", copies.ToString(CultureInfo.InvariantCulture));
             if (ticket.OutputColor is { } color) Option("print-color-mode", color == OutputColor.Color ? "color" : "monochrome");
             Option("print-scaling", "none");
-            job.AddRange(["--", file]);
             return job;
         }
 
-        /// <summary>Hands a PDF to the printer. It returns once CUPS has its own copy.</summary>
-        internal static void Print(string printer, PrintTicket ticket, string file)
+        /// <summary>Hands a PDF to the printer, off the UI thread. It ends once CUPS has its own copy.</summary>
+        internal static async Task Print(string printer, PrintTicket ticket, byte[] pdf)
         {
-            using var running = Process.Start(Command("lp", Job(printer, ticket, file)))!;
+            var start = Command("lp", Job(printer, ticket));
+            start.RedirectStandardInput = true;
+            using var running = Process.Start(start)!;
             var said = running.StandardOutput.ReadToEndAsync();
             var wrong = running.StandardError.ReadToEndAsync();
-            if (!running.WaitForExit(30000)) { running.Kill(); throw new IOException("lp did not answer."); }
-            said.GetAwaiter().GetResult();
-            if (running.ExitCode != 0) throw new IOException(wrong.GetAwaiter().GetResult().Trim() is { Length: > 0 } reason ? reason : "lp " + running.ExitCode);
+            await running.StandardInput.BaseStream.WriteAsync(pdf);
+            running.StandardInput.Close();
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            try { await running.WaitForExitAsync(limit.Token); }
+            catch (OperationCanceledException) { running.Kill(); throw new IOException("lp did not answer."); }
+            await said;
+            if (running.ExitCode != 0) throw new IOException((await wrong).Trim() is { Length: > 0 } reason ? reason : "lp " + running.ExitCode);
         }
     }
 }
