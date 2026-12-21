@@ -1,5 +1,7 @@
-// The part of System.Printing the print preview uses, answered by CUPS through its own commands: lpstat lists the printers,
-// lpoptions says what one can do, and lp takes the job. A system without CUPS simply has no printers.
+// The part of System.Printing a print preview window uses, answered by CUPS through its own commands: lpstat lists the
+// printers, lpoptions says what one can do, and lp takes the job. A system without CUPS simply has no printers.
+// The app draws each sheet itself, at the printer's resolution, and PagePdf wraps it in a page the paper's size;
+// call LocalPrintServer.Warm() at startup so the window never waits for CUPS.
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -48,15 +50,18 @@ namespace System.Printing
             PageMediaSize? Sized(Match match, double unit)
             {
                 double width = double.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) * unit, height = double.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture) * unit;
-                if (width <= 0 || height <= 0) return null;
+                if (width <= 0 || height <= 0 || width > Largest || height > Largest) return null;
                 // A size that is a paper we know gets its name: w288h432 is 4x6. Any other size in inches is called by them.
                 string? name = Inches.Values.FirstOrDefault(p => Same(p.Width * 96, width) && Same(p.Height * 96, height)).Name
                     ?? Millimeters.Values.FirstOrDefault(p => Same(p.Width / 25.4 * 96, width) && Same(p.Height / 25.4 * 96, height)).Name
                     ?? (unit == 96 ? "NorthAmerica " + match.Groups[1].Value + "x" + match.Groups[2].Value : null);
-                return new(choice, new(name == null ? (kind.Trim().Length > 0 ? kind.Trim() : choice) : name + kind), width, height);
+                // A size with no name of its own keeps the printer's whole word, so two of them never merge into one.
+                return new(choice, new(name == null ? choice : name + kind), width, height);
             }
         }
         private static bool Same(double a, double b) => Math.Abs(a - b) < 2;   // half a millimeter
+        /// <summary>100 inches. A printer that names a bigger paper is not believed, since the page is drawn in memory.</summary>
+        private const double Largest = 9600;
         /// <summary>w288h432, in points.</summary>
         [GeneratedRegex(@"^w(\d{1,6})h(\d{1,6})$")] private static partial Regex Points();
         /// <summary>4x6, 100x150mm, and the standard's own iso_a4_210x297mm.</summary>
@@ -91,7 +96,7 @@ namespace System.Printing
         internal PageMediaSize? Paper { get; private set; }
 
         /// <summary>Reads the lines of lpoptions -l: "PageSize/Media Size: Letter *A4 Legal", the star on the one in use.</summary>
-        internal static PrintCapabilities Read(string text, string? unused = null)
+        internal static PrintCapabilities Read(string text)
         {
             var made = new PrintCapabilities();
             foreach (string line in text.Split('\n'))
@@ -138,7 +143,9 @@ namespace System.Printing
             string chosen = colon < 0 ? "" : said[(colon + 1)..].Trim();
             var first = all.FirstOrDefault(q => q.FullName == chosen);
             // The printer the window opens on is asked what it can do here too, since a network printer can be slow to answer.
+            // The others are asked behind it, so picking one in the window does not wait for it either.
             (first ?? all.FirstOrDefault())?.GetPrintCapabilities();
+            _ = Task.Run(() => Parallel.ForEach(all, queue => queue.GetPrintCapabilities()));
             return (all, first);
         });
 
@@ -202,10 +209,19 @@ namespace System.Printing
             using var running = Process.Start(start)!;
             var said = running.StandardOutput.ReadToEndAsync();
             var wrong = running.StandardError.ReadToEndAsync();
-            await running.StandardInput.BaseStream.WriteAsync(pdf);
-            running.StandardInput.Close();
+            // One limit covers the page going in and lp finishing, so a stuck lp never leaves the window waiting.
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-            try { await running.WaitForExitAsync(limit.Token); }
+            try
+            {
+                try
+                {
+                    await running.StandardInput.BaseStream.WriteAsync(pdf, limit.Token);
+                    running.StandardInput.Close();
+                }
+                // lp stopped reading, normally because it refused the job before taking the page. Its own words say why.
+                catch (IOException) { }
+                await running.WaitForExitAsync(limit.Token);
+            }
             catch (OperationCanceledException) { running.Kill(); throw new IOException("lp did not answer."); }
             await said;
             if (running.ExitCode != 0) throw new IOException((await wrong).Trim() is { Length: > 0 } reason ? reason : "lp " + running.ExitCode);
@@ -213,7 +229,7 @@ namespace System.Printing
     }
 }
 
-namespace KillerShot.Services
+namespace KillerFamily.Compat
 {
     /// <summary>One printed sheet as a PDF page the size of the paper, the picture filling it edge to edge.</summary>
     internal static class PagePdf

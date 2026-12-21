@@ -252,10 +252,7 @@ internal sealed class PrintPreviewWindow : Window
             page.Render(sheet);
             byte[] pixels = new byte[width * height * 4];
             page.CopyPixels(pixels, width * 4, 0);
-            // The PDF stays in memory and goes to lp on stdin, so the picture never lands unencrypted in a temp folder.
-            using var pdf = new System.IO.MemoryStream();
-            PagePdf.Write(pdf, pixels, width, height, _pageWidth, _pageHeight);
-            SendToCups(queue.FullName, ticket, pdf.ToArray());
+            SendToCups(queue.FullName, ticket, pixels, width, height, _pageWidth, _pageHeight);
 #endif
         }
         catch (Exception ex) { _status.Text = ex.Message; }
@@ -268,12 +265,20 @@ internal sealed class PrintPreviewWindow : Window
     private bool Sending { get; set; }
 
 #if !WINDOWS
-    /// <summary>Waits for lp off the UI thread, then closes the window or says why the job failed.</summary>
-    private async void SendToCups(string printer, PrintTicket ticket, byte[] pdf)
+    /// <summary>Packs the drawn sheet into a PDF and waits for lp, both off the UI thread, then closes the window or says why
+    /// the job failed.</summary>
+    private async void SendToCups(string printer, PrintTicket ticket, byte[] pixels, int width, int height, double pageWidth, double pageHeight)
     {
         Sending = true;
         try
         {
+            // The PDF stays in memory and goes to lp on stdin, so the picture never lands unencrypted in a temp folder.
+            byte[] pdf = await Task.Run(() =>
+            {
+                using var packed = new System.IO.MemoryStream();
+                PagePdf.Write(packed, pixels, width, height, pageWidth, pageHeight);
+                return packed.ToArray();
+            });
             await Cups.Print(printer, ticket, pdf);
             Printed = true;
         }
