@@ -34,10 +34,13 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
 - Empty checkboxes and option circles are darker than the surface around them, a horizontal scrollbar floats over the content, and dialogs have slightly shorter buttons and their icon closer to the corner.
 - On Windows, Chinese, Japanese and Korean titles and headings are a little smaller, to match the text around them.
+- The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11. A mouse click hides it, and it shows on Linux too.
 
 ### Added
 - Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
 - The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
+- On Linux, Trash Polka's artwork shows in dialogs, message boxes and menus, and dialogs have the theme's round corners.
+- On Linux, Alt+drag moves any of KillerShot's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
 - On Linux, KillerShot checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 

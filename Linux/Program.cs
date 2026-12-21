@@ -29,6 +29,7 @@ public partial class App : Application
     private void LoadKit()
     {
         AppTheme.Configure();
+        KillerShot.Controls.AltDrag.Register();   // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)
