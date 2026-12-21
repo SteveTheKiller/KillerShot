@@ -43,7 +43,7 @@
          ThemeMotif and Accessible.cs stand in for them. -->
     <WindowsOnly Include="..\Controls\TrashPolkaMotif.cs;..\Controls\TrashPolkaRaster.cs;..\Controls\AccessibilityAudit.cs" />
     <WindowsOnly Include="..\Controls\CarouselAutomation.cs;..\Controls\PrintPreviewWindow.cs;..\Controls\TaskbarIdentity.cs;..\Controls\DwmChrome.cs;..\Controls\SnapLayouts.cs" />
-    <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService*.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
+    <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService.Extras.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
     <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs;..\Controls\VirtualizingWrapPanel.cs;..\Controls\ThemeTransition.cs;..\Shell\CollectionBrowser.Windows.cs" />

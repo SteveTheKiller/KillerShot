@@ -1,8 +1,8 @@
 namespace KillerShot.Services;
 
 /// <summary>
-/// KillerShot's own update members on Linux. There is no Store build here, and a Linux copy is
-/// updated by the package manager that installed it, so the About card never checks GitHub for one.
+/// KillerShot's own update members on Linux. There is no Store build here. The release check is the shared one in
+/// Services/UpdateService.cs; how a copy then updates (package manager command, release page) is the kit's LinuxUpdate.cs.
 /// </summary>
 internal static partial class UpdateService
 {
@@ -11,7 +11,7 @@ internal static partial class UpdateService
 
     internal sealed class UpdateTarget
     {
-        internal bool Unsupported { get; set; } = true;
+        internal bool Unsupported { get; set; }
     }
 
     internal static UpdateTarget Target() => new();

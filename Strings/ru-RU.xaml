@@ -9,6 +9,10 @@
     <sys:String x:Key="Str_About_NotNow">Не сейчас</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateCheck">Проверять обновления при запуске</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Хотите скачать и установить его сейчас? Приложение закроется и снова откроется автоматически.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Чтобы обновить, выполните это в терминале:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Копировать команду</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Скачайте новую версию со страницы её выпуска.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Открыть страницу</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Доступен {0} {1}</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступно обновление: {0}</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Обновления приходят через Microsoft Store</sys:String>

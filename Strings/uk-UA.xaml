@@ -9,6 +9,10 @@
     <sys:String x:Key="Str_About_NotNow">Не зараз</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateCheck">Перевіряти оновлення під час запуску</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Завантажити та встановити зараз? Програма закриється та відкриється знову автоматично.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Щоб оновити, виконайте це в терміналі:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Копіювати команду</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Завантажте нову версію зі сторінки її випуску.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Відкрити сторінку</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Доступний {0} {1}</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступне оновлення: {0}</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Оновлення надходять через Microsoft Store</sys:String>

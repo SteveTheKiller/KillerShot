@@ -9,6 +9,10 @@
     <sys:String x:Key="Str_About_NotNow">Қазір емес</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateCheck">Іске қосылғанда жаңартуларды тексеру</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Оны қазір жүктеп, орнатқыңыз келе ме? Қолданба автоматты түрде жабылып, қайта ашылады.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Жаңарту үшін терминалда мынаны орындаңыз:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Команданы көшіру</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Жаңа нұсқаны оның шығарылым бетінен жүктеп алыңыз.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Бетті ашу</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} қолжетімді</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Жаңарту бар: {0}</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Жаңартулар Microsoft Store арқылы келеді</sys:String>

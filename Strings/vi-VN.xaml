@@ -9,6 +9,10 @@
     <sys:String x:Key="Str_About_NotNow">Để sau</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateCheck">Kiểm tra cập nhật khi khởi động</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateDetail">Bạn có muốn tải xuống và cài đặt ngay bây giờ không? Ứng dụng sẽ tự động đóng và mở lại.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCommand">Để cập nhật, hãy chạy lệnh này trong terminal:</sys:String>
+    <sys:String x:Key="Str_About_CopyCommand">Sao chép lệnh</sys:String>
+    <sys:String x:Key="Str_About_UpdatePage">Tải phiên bản mới từ trang phát hành của nó.</sys:String>
+    <sys:String x:Key="Str_About_OpenPage">Mở trang</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Phiên bản {0} {1} đã có sẵn</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Có bản cập nhật: {0}</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Bản cập nhật được cung cấp qua Microsoft Store</sys:String>
