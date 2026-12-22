@@ -63,7 +63,7 @@ public partial class FilesView
                     if (ResultsList.SelectedItem is FileEntry entry) StartCommand(Browser.ActivateEntry(entry));
                 }, "Enter"),
                 Tile("host", "\uE70F", "Str_Files_OpenInShot", () => StartCommand(OpenSelectionInHost()), enabled: host),
-                Tile("explorer", "\uE838", "Str_Menu_ShowExplorer", () =>
+                Tile("explorer", "\uE838", OperatingSystem.IsWindows() ? "Str_Menu_ShowExplorer" : "Str_Lib_ShowInExplorer", () =>
                 {
                     if (SelectedPaths.FirstOrDefault() is { } path)
 #if NET48 || WINDOWS
@@ -108,7 +108,9 @@ public partial class FilesView
 #endif
                 Tile("properties", "\uE946", "Str_Menu_Properties", () => AfterMenu(() =>
                 {
-                    if (paths.FirstOrDefault() is { } path && !ShellContextMenu.ShowProperties(path)) SetCommandError(Loc("Str_Status_ShellFailed"));
+                    // On Linux the file manager shows them, and this fails only when there is none.
+                    if (paths.FirstOrDefault() is { } path && !ShellContextMenu.ShowProperties(path))
+                        SetCommandError(OperatingSystem.IsWindows() ? Loc("Str_Status_ShellFailed") : string.Format(Loc("Str_Handoff_AppMissing"), Loc("Str_Tab_Explorer")));
                 }), "Alt+Enter"),
                 Tile("refresh", "\uE72C", "Str_Btn_Reload", () => StartCommand(NavigateTo(Navigation.CurrentFolder)), "F5"),
             ]);
