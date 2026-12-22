@@ -711,8 +711,9 @@ namespace KillerShot
                 }, accepted: RemoveUserUninstallIntegration);
         }
 
+        // Not Path.GetTempPath, which a TEMP variable can move or shorten: the copy compares its own path with this one.
         private static string UninstallStagingRoot(bool machine) => machine ? MachineInstallDir
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppName);
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp");
 
         private static int RunUninstallHelper(string[] args)
         {

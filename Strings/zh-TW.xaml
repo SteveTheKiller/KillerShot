@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">開啟頁面</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} 已推出</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">有可用更新：{0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">無法檢查更新</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">無法驗證已下載的更新，已將其捨棄。未安裝任何內容。</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">無法啟動更新。&#10;{0}&#10;&#10;要開啟發行頁面自行下載嗎？</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">未能更新至 {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">您仍在使用 {0}。</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 已安裝，但最後一步未完成</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">開啟報告</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">下載頁面</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">更新透過 Microsoft Store 提供</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">相簿不能放在網路資料夾中。請選擇此電腦上的資料夾。</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">此相簿由較新版本的 KillerShot 建立。請更新 KillerShot 以開啟它。</sys:String>

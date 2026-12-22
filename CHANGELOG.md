@@ -8,6 +8,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, clicking in the window no longer freezes KillerShot.
 - On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. As on Windows, it shows a notification, adds the error to `crash.log` and goes on.
 - Updating from About or the startup prompt asks about unsaved edits first and saves a running recording, as Exit does. That covers work you do while the update gets ready. Before, the update closed KillerShot and unsaved edits were lost.
+- About says "Couldn't check for updates" when the check fails, instead of showing nothing. When your network has used up GitHub's hourly limit, the check still finds the new version.
 - On Linux, the capture commands in Settings work when KillerShot's folder has characters such as an apostrophe in its name. A copy run from a folder keeps its shortcuts when you move it, and no longer hides the menu entry of a .deb or .rpm you install later.
 - On Linux, the language menu lists all 28 languages instead of only English.
 - On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it. The window opens where you closed it, instead of in the top left corner.
@@ -41,6 +42,8 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
 
 ### Changed
+- On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and KillerShot closes only once it's running and ready. If the update fails, the old version reopens and tells you.
+- On Windows, uninstalling a copy installed just for you leaves its last temporary file in Temp instead of in `%LOCALAPPDATA%\KillerShot`.
 - On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
 - Empty checkboxes and option circles are darker than the surface around them, and dialogs have slightly shorter buttons and their icon closer to the corner.
 - On Windows, Chinese, Japanese and Korean titles and headings are a little smaller, to match the text around them.

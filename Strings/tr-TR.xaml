@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">Sayfayı aç</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} kullanılabilir</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Güncelleme mevcut: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Güncellemeler denetlenemedi</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi. Hiçbir şey yüklenmedi.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Güncelleme başlatılamadı.&#10;{0}&#10;&#10;Kendiniz indirmek için sürümler sayfası açılsın mı?</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} sürümüne güncellenemedi</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Hâlâ {0} sürümünü kullanıyorsunuz.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} yüklendi, ancak son bir adım tamamlanmadı</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Raporu aç</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">İndirme sayfası</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Güncellemeler Microsoft Store üzerinden gelir</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">Albümler bir ağ klasöründe tutulamaz. Bu bilgisayarda bir klasör seçin.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">Bu albüm KillerShot'ın daha yeni bir sürümüyle oluşturuldu. Açmak için KillerShot'ı güncelleyin.</sys:String>

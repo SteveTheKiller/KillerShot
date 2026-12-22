@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">فتح الصفحة</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} متاح</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">يتوفر تحديث: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">تعذر البحث عن تحديثات</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">تعذر التحقق من التحديث الذي تم تنزيله وتم تجاهله. لم يتم تثبيت أي شيء.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">تعذر بدء التحديث.&#10;{0}&#10;&#10;هل تريد فتح صفحة الإصدارات لتنزيله بنفسك؟</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">لم يكتمل التحديث إلى {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">ما زلت تستخدم {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">تم تثبيت {0}، لكن خطوة أخيرة لم تكتمل</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">فتح التقرير</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">صفحة التنزيل</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">تصل التحديثات عبر Microsoft Store</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">لا يمكن حفظ الألبومات في مجلد شبكة. اختر مجلدًا على هذا الكمبيوتر.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">أُنشئ هذا الألبوم بإصدار أحدث من KillerShot. حدّث KillerShot لفتحه.</sys:String>

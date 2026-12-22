@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">ページを開く</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} が利用可能です</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">更新が利用可能: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">更新を確認できませんでした</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">ダウンロードした更新を検証できなかったため、破棄しました。何もインストールされていません。</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">更新を開始できませんでした。&#10;{0}&#10;&#10;リリースページを開いて、自分でダウンロードしますか？</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} に更新できませんでした</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">現在のバージョンは {0} のままです。</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} はインストールされましたが、最後の手順が完了しませんでした</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">レポートを開く</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">ダウンロードページ</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">更新は Microsoft Store から配信されます</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">アルバムはネットワーク フォルダーに保存できません。この PC のフォルダーを選んでください。</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">このアルバムは新しいバージョンの KillerShot で作成されました。開くには KillerShot を更新してください。</sys:String>

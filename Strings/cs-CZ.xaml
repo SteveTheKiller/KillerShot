@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">Otevřít stránku</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Je k dispozici {0} {1}</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Je dostupná aktualizace: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Aktualizace se nepodařilo zkontrolovat</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Staženou aktualizaci nebylo možné ověřit, proto byla zahozena. Nic nebylo nainstalováno.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Aktualizaci se nepodařilo spustit.&#10;{0}&#10;&#10;Otevřít stránku vydání a stáhnout ji ručně?</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Aktualizace na {0} se nezdařila</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Stále používáte {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Verze {0} je nainstalovaná, ale poslední krok se nedokončil</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Otevřít hlášení</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stránka ke stažení</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Aktualizace přicházejí přes Microsoft Store</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">Alba nelze uchovávat v síťové složce. Vyberte složku v tomto počítači.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">Toto album vytvořila novější verze KillerShotu. Chcete-li ho otevřít, aktualizujte KillerShot.</sys:String>

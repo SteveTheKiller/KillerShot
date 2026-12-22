@@ -387,12 +387,17 @@ public partial class App
     private ExitApproval? _updateApproval;
 
     /// <summary>Closes the app for an update that <see cref="CanExitForUpdate"/> agreed to. The update's helper
-    /// can take seconds to get ready, so work done since that answer is asked about too. Cancel keeps the app
-    /// open: the helper then gives up after a minute on Windows, and updates once the app closes on Linux.</summary>
-    internal void ExitForUpdate()
+    /// can take seconds to get ready, so work done since that answer is asked about too. False when the app stays
+    /// open. On Linux the update then goes in once the app does close.</summary>
+    internal bool ExitForUpdate()
     {
-        if (_updateApproval is { } approval && !ExitApprovalIsCurrent(approval) && !CanExitForUpdate()) return;
+        if (_updateApproval is { } approval && !ExitApprovalIsCurrent(approval) && !CanExitForUpdate()) return false;
+#if WINDOWS
+        // That question can stay on screen longer than the new version waits. Closing now would close for nothing.
+        if (SelfUpdate.Pending is { StillWaiting: false }) return false;
+#endif
         IsExiting = true;
         this.Shutdown();
+        return true;
     }
 }

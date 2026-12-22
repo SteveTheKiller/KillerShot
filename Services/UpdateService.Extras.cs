@@ -22,6 +22,7 @@ namespace KillerShot.Services
         static partial void ChooseUpdateTarget(UpdateTarget target)
         {
             if (IsStoreBuild) target.Unsupported = true;
+            else target.FinishesItself = true;
         }
     }
 }

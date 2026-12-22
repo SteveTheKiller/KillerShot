@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">Oldal megnyitása</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Elérhető a {0} {1}</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Elérhető frissítés: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Nem sikerült frissítést keresni</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">A letöltött frissítést nem sikerült ellenőrizni, ezért elvetettük. Semmi sem lett telepítve.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">A frissítést nem sikerült elindítani.&#10;{0}&#10;&#10;Megnyitja a kiadások oldalát, hogy saját maga letöltse?</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Nem sikerült a frissítés erre: {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Továbbra is ezt a verziót használja: {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">A(z) {0} telepítve van, de egy utolsó lépés nem fejeződött be</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Jelentés megnyitása</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Letöltési oldal</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">A frissítések a Microsoft Store-on keresztül érkeznek</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">Az albumok nem lehetnek hálózati mappában. Válasszon mappát ezen a számítógépen.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">Ezt az albumot a KillerShot egy újabb verziója készítette. A megnyitásához frissítse a KillerShotot.</sys:String>

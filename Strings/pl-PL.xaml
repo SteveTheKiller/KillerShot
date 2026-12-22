@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">Otwórz stronę</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">Dostępny jest {0} {1}</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Dostępna aktualizacja: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Nie udało się sprawdzić aktualizacji</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Nie udało się zweryfikować pobranej aktualizacji, więc została odrzucona. Nic nie zostało zainstalowane.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Nie udało się uruchomić aktualizacji.&#10;{0}&#10;&#10;Otworzyć stronę wydań, aby pobrać ją samodzielnie?</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Aktualizacja do {0} nie powiodła się</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Nadal używasz {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Wersja {0} jest zainstalowana, ale ostatni krok nie został ukończony</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Otwórz raport</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Strona pobierania</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Aktualizacje są dostarczane przez Microsoft Store</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">Albumów nie można przechowywać w folderze sieciowym. Wybierz folder na tym komputerze.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">Ten album utworzyła nowsza wersja KillerShot. Zaktualizuj KillerShot, aby go otworzyć.</sys:String>

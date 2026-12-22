@@ -33,6 +33,12 @@ public partial class App : Application
             Shutdown(Services.TrustedUpdate.Apply(e.Args));
             return;
         }
+        // The new version's copy, which finishes an update (Services/FinishUpdate.cs).
+        if (Services.FinishUpdate.Run(e.Args, new Services.UpdateComputer()) is int updated)
+        {
+            Shutdown(updated);
+            return;
+        }
         string runningExe = Environment.ProcessPath ?? "";
         if (DeferredUninstall.IsHelperRequest(e.Args, runningExe, MachineInstallDir, UninstallStagingRoot(false)))
         {
@@ -133,6 +139,7 @@ public partial class App : Application
         if (SelfTestContextMenus.TryRun(e.Args)) return;
         if (SelfTestChromeInteraction.TryRun(e.Args)) return;
         if (SelfTestReleaseSafety.TryRun(e.Args)) return;
+        if (SelfTestUpdate.TryRun(e.Args)) return;
         if (SelfTestInstallation.TryRun(e.Args)) return;
         if (SelfTestInstallationIntegration.TryRun(e.Args)) return;
         if (SelfTestExternalAlbumChanges.TryRun(e.Args)) return;
@@ -226,6 +233,7 @@ public partial class App : Application
         }
 
         InitializeKit();
+        var update = demo ? null : Features.About.UpdateResult.Take(e.Args);
         if (!demo) OfferInstallConflictRepair();
         ImageDrag.Initialize();
         // The encrypted library opens with the Windows-account key without a prompt, off this
@@ -276,6 +284,9 @@ public partial class App : Application
         }
         else if (openPath != null || !e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase)))
             ShowEditor();
+        // Once the editor is on screen, to have a window to belong to.
+        if (update != null)
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => Features.About.UpdateResult.Tell(update, EditorWindow)));
     }
 
     /// <summary>The path after --open, as a full path, or null.</summary>

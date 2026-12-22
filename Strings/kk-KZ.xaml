@@ -15,6 +15,14 @@
     <sys:String x:Key="Str_About_OpenPage">Бетті ашу</sys:String>
     <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} қолжетімді</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Жаңарту бар: {0}</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Жаңартуларды тексеру мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">Жүктелген жаңартуды тексеру мүмкін болмады, сондықтан ол жойылды. Ештеңе орнатылған жоқ.</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Жаңартуды іске қосу мүмкін болмады.&#10;{0}&#10;&#10;Өзіңіз жүктеп алу үшін шығарылымдар бетін ашу керек пе?</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} нұсқасына жаңарту мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Сіз әлі де {0} нұсқасын пайдаланып отырсыз.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} нұсқасы орнатылды, бірақ соңғы қадам аяқталмады</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Есепті ашу</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Жүктеп алу беті</sys:String>
     <sys:String x:Key="Str_Update_StoreChannel">Жаңартулар Microsoft Store арқылы келеді</sys:String>
     <sys:String x:Key="Str_Album_NetworkFolder">Альбомдарды желілік қалтада сақтауға болмайды. Осы компьютердегі қалтаны таңдаңыз.</sys:String>
     <sys:String x:Key="Str_Album_NewerSchema">Бұл альбом KillerShot-тың жаңа нұсқасында жасалған. Оны ашу үшін KillerShot-ты жаңартыңыз.</sys:String>

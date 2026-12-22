@@ -370,7 +370,7 @@ internal static class SelfTestReleaseSafety
             foreach (var child in Visuals(VisualTreeHelper.GetChild(root, i))) yield return child;
     }
 
-    private static void Render(FrameworkElement element, string path)
+    internal static void Render(FrameworkElement element, string path)
     {
         if (element is Window window) element = (FrameworkElement)window.Content;
         element.UpdateLayout();
