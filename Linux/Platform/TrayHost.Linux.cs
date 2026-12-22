@@ -54,7 +54,8 @@ internal sealed class TrayHost : IDisposable
         _rows = MenuRows();
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
             () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit(),
-            [.. _rows.Select(r => (r.Text, r.Run))], row => _rows[row].Enabled?.Invoke() != false, null, [.. _rows.Select(r => r.Keys)]);
+            [.. _rows.Select(r => (r.Text, r.Run))], row => _rows[row].Enabled?.Invoke() != false, null, [.. _rows.Select(r => r.Keys)],
+            "\uE8A7", "\uF3B1", [.. _rows.Select(r => r.Glyph)]);
         Relocalize();
         RegisterShortcuts();
         WarnIfFailed();
@@ -64,6 +65,21 @@ internal sealed class TrayHost : IDisposable
     /// desktop's own keyboard settings run.</summary>
     internal void RequestShortcut(ShortcutAction action) =>
         CaptureRequested?.Invoke(action, null, DesktopSession.IsWayland ? IntPtr.Zero : X11.ActiveWindow());
+
+    /// <summary>Runs a command from the right-click list on the dock or taskbar icon, as the tray menu's row does.
+    /// Record stops a recording that is running, because the desktop's list can't change its name.</summary>
+    internal void RequestFromMenu(string command)
+    {
+        if (command == "record") { RecordOrStop(); return; }
+        CaptureMode? mode = command switch
+        {
+            "capture-window" => CaptureMode.Window,
+            "capture-monitor" => CaptureMode.Monitor,
+            "capture-all" => CaptureMode.AllMonitors,
+            _ => null,
+        };
+        AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero));
+    }
 
     /// <summary>Releases the shortcuts while a recorder in the settings is listening, so the keys reach it.</summary>
     public void Suspend()
@@ -91,7 +107,7 @@ internal sealed class TrayHost : IDisposable
     }
 
     /// <summary>One row between Open and Exit. A row whose tile has a flyout on Windows opens a submenu here.</summary>
-    private sealed record Row(Func<string> Text, Action Run, Func<bool>? Enabled = null, Func<string?>? Keys = null, string? Region = null);
+    private sealed record Row(Func<string?> Glyph, Func<string> Text, Action Run, Func<bool>? Enabled = null, Func<string?>? Keys = null, string? Region = null);
     private IReadOnlyList<Row> _rows = [];
     private Dictionary<string, KillerFamily.Controls.CardTile> _regions = [];
     private readonly Dictionary<string, string> _submenus = [];   // what each submenu shows now
@@ -100,33 +116,34 @@ internal sealed class TrayHost : IDisposable
     /// that start hidden there show here.</summary>
     private List<Row> MenuRows()
     {
-        Row Capture(string text, CaptureMode? mode, ShortcutAction? keys = null) =>
-            new(() => Loc(text), () => AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero)), null, keys is { } k ? () => Keys(k) : null);
+        Row Capture(string glyph, string text, CaptureMode? mode, ShortcutAction? keys = null) =>
+            new(() => glyph, () => Loc(text), () => AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero)), null, keys is { } k ? () => Keys(k) : null);
         Row Region(string id, string text, ShortcutAction? keys = null) =>
-            new(() => Loc(text), () => _regions.GetValueOrDefault(id)?.Run?.Invoke(), () => _regions.GetValueOrDefault(id)?.Enabled == true,
+            new(() => _regions.GetValueOrDefault(id)?.Glyph, () => Loc(text), () => _regions.GetValueOrDefault(id)?.Run?.Invoke(), () => _regions.GetValueOrDefault(id)?.Enabled == true,
                 keys is { } k ? () => Keys(k) : null, id);
         bool recording() => _recording;
+        bool paused() => _recording && RecordingPaused?.Invoke() == true;
         bool last() => HasLastCapture?.Invoke() == true;
         List<Row> rows =
         [
-            Capture("Str_Btn_Capture", null),
-            Capture("Str_Mode_Window", CaptureMode.Window, ShortcutAction.Window),
-            Capture("Str_Mode_Monitor", CaptureMode.Monitor, ShortcutAction.Monitor),
-            Capture("Str_Mode_AllMonitors", CaptureMode.AllMonitors, ShortcutAction.AllMonitors),
+            Capture("\uE722", "Str_Btn_Capture", null),
+            Capture("\uF7ED", "Str_Mode_Window", CaptureMode.Window, ShortcutAction.Window),
+            Capture("\uE7F4", "Str_Mode_Monitor", CaptureMode.Monitor, ShortcutAction.Monitor),
+            Capture("\uEBC6", "Str_Mode_AllMonitors", CaptureMode.AllMonitors, ShortcutAction.AllMonitors),
             Region("repeat", "Str_Region_Repeat", ShortcutAction.RepeatRegion),
             Region("saved", "Str_Region_Saved"),
             Region("scrolling", "Str_Scroll_Title"),
             Region("interval", "Str_Region_Interval", ShortcutAction.Interval),
-            Capture("Str_Mode_Qr", CaptureMode.Qr),
-            new(() => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
-            new(() => Loc(_recording && RecordingPaused?.Invoke() == true ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
-            new(() => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),
-            new(() => Loc("Str_Tray_SaveLast"), () => SaveLastRequested?.Invoke(), last),
-            new(() => Loc("Str_Tray_PrintLast"), () => PrintLastRequested?.Invoke(), last),
-            new(() => Loc("Str_Tray_OpenFolder"), OpenFolder),
+            Capture("\uED14", "Str_Mode_Qr", CaptureMode.Qr),
+            new(() => _recording ? "\uE71A" : "\uE714", () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
+            new(() => paused() ? "\uE768" : "\uE769", () => Loc(paused() ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
+            new(() => "\uE711", () => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),
+            new(() => "\uE74E", () => Loc("Str_Tray_SaveLast"), () => SaveLastRequested?.Invoke(), last),
+            new(() => "\uE749", () => Loc("Str_Tray_PrintLast"), () => PrintLastRequested?.Invoke(), last),
+            new(() => "\uE838", () => Loc("Str_Tray_OpenFolder"), OpenFolder),
         ];
         // Under Wayland the desktop holds the shortcuts, so there is nothing to claim again.
-        if (!DesktopSession.IsWayland) rows.Add(new(() => Loc("Str_Tray_Retry"), Retry, () => _failed.Count > 0));
+        if (!DesktopSession.IsWayland) rows.Add(new(() => "\uE72C", () => Loc("Str_Tray_Retry"), Retry, () => _failed.Count > 0));
         return rows;
     }
 
