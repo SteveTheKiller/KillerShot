@@ -95,7 +95,7 @@ internal static class SelfTestUpdate
                 release.Check = () => throw new IOException("offline");
                 card.About.Show();
                 await Task.Delay(300);
-                Check(card.Text == Offered && card.Enabled, card.ToString());
+                Check(card.Text == Offered && card.Visible && card.Enabled, card.ToString());
             });
             await Try("a failed check at startup says nothing", async () =>
             {
@@ -130,9 +130,27 @@ internal static class SelfTestUpdate
                 Check(person.Seen[1].Contains("The new version stopped with exit code 5."), person.ToString());
                 await Until(() => card.Text == Offered && card.Enabled, card);
             });
+            await Try("an administrator's step that fails isn't explained with an unrelated Windows message", async () =>
+            {
+                var card = new Card(new Release { Swap = () => throw TrustedUpdate.FailureFor(1) });
+                await Until(() => card.Enabled, card);
+                using var person = new Person(folder, "step-failed", true, false);
+                card.About.Update();
+                await person.Answered();
+                Check(person.Seen[1].Contains("exit code 1.") && !person.Seen[1].Contains("Incorrect function"), person.ToString());
+            });
+            await Try("the Print Screen helper's permission prompt never comes from a tampered environment", () =>
+            {
+                Check(UpdateComputer.CompanionStart(Environment.ProcessPath!, elevated: false).Verb == "runas", "There is no permission prompt.");
+                Environment.SetEnvironmentVariable("COR_ENABLE_PROFILING", "0");
+                try { UpdateComputer.CompanionStart(Environment.ProcessPath!, elevated: false); }
+                catch (System.Security.SecurityException error) when (error.Message.Contains("COR_ENABLE_PROFILING")) { return Task.CompletedTask; }
+                finally { Environment.SetEnvironmentVariable("COR_ENABLE_PROFILING", null); }
+                throw new InvalidOperationException("The prompt would have been shown.");
+            });
             await Try("a declined permission prompt stays quiet", async () =>
             {
-                var card = new Card(new Release { Swap = () => throw new System.ComponentModel.Win32Exception(1223) });
+                var card = new Card(new Release { Swap = () => throw TrustedUpdate.FailureFor(1223) });
                 await Until(() => card.Enabled, card);
                 using var person = new Person(folder, "declined", true);
                 card.About.Update();

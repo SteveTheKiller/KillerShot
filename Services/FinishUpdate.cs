@@ -4,10 +4,12 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 using KillerFamily.Deployment;
+using Microsoft.Win32.SafeHandles;
 
 namespace KillerShot.Services
 {
@@ -99,10 +101,17 @@ namespace KillerShot.Services
             // Only an administrator's copy has rights that a swapped folder could turn against someone.
             using var pinned = request.Kind == UpdateKind.Machine ? InstallationFiles.PinDirectory(folder, mustExist: true) : null;
             using var app = computer.FindApp(request.App, request.Start);
-            if (app == null || !Allowed(request, computer, folder, app.Path)) return InstallerExitCodes.SecurityRejected;
+            if (app == null) return InstallerExitCodes.SecurityRejected;
+            // Windows only knows the path while the app is running, so it is read once, here.
+            string target = app.Path;
+            // A copy opened through a folder link, a mapped drive or a short name is named by its real path there. All that
+            // counts is that it is the app beside this copy. An all-users copy has one path, and works through nothing else.
+            string beside = Path.Combine(folder, Path.GetFileName(target));
+            if (request.Kind != UpdateKind.Machine && SameFile(target, beside)) target = beside;
+            if (!Allowed(request, computer, folder, target)) return InstallerExitCodes.SecurityRejected;
 
             // Everything that can go wrong early does so here, while the app is still open.
-            var swap = new Swap(request, computer, app.Path);
+            var swap = new Swap(request, computer, target);
             swap.Prepare();
             var report = new StringBuilder();
             string end;
@@ -111,7 +120,7 @@ namespace KillerShot.Services
                 using var status = new UpdateStatus(UpdateFiles.Status(folder, request.Id));
                 status.Write(UpdateStatus.Ready);
                 end = app.WaitForExit(CloseTime) ? swap.Run(report) : UpdateStatus.LeftOpen;
-                if (end == UpdateStatus.Done) FollowUp(request, computer, app.Path, report);
+                if (end == UpdateStatus.Done) FollowUp(request, computer, target, report);
                 if (WriteReport(folder, request, report)) status.Write(UpdateStatus.HasReport);
                 status.Write(end);
             }
@@ -125,7 +134,7 @@ namespace KillerShot.Services
             }
             else
             {
-                try { OpenAgain(computer, app.Path, end, report.Length > 0, request.Id); }
+                try { OpenAgain(computer, target, end, report.Length > 0, request.Id); }
                 catch (Exception error)
                 {
                     if (report.Length == 0) report.AppendLine(computer.AppName + " " + request.Version + " is in place.").AppendLine();
@@ -215,6 +224,31 @@ namespace KillerShot.Services
         internal static bool Same(string? left, string right) => left != null
             && string.Equals(left.TrimEnd('\\'), right.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 
+        /// <summary>Whether two paths lead to one and the same file on disk.</summary>
+        private static bool SameFile(string left, string right)
+        {
+            if (Same(left, right)) return true;
+            if (!File.Exists(left) || !File.Exists(right)) return false;
+            // Both stay open while they are compared, because a file's number can be used again once it is gone.
+            using var one = new FileStream(left, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using var other = new FileStream(right, FileMode.Open, FileAccess.Read, FileShare.Read);
+            return GetFileInformationByHandle(one.SafeFileHandle, out var first) && GetFileInformationByHandle(other.SafeFileHandle, out var second)
+                && first.Volume == second.Volume && first.IndexHigh == second.IndexHigh && first.IndexLow == second.IndexLow;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct FileInformation
+        {
+            internal uint Attributes;
+            internal System.Runtime.InteropServices.ComTypes.FILETIME Creation, Access, Write;
+            internal uint Volume, SizeHigh, SizeLow, Links, IndexHigh, IndexLow;
+        }
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetFileInformationByHandle(SafeFileHandle file, out FileInformation information);
+
         internal static string Hash(string path)
         {
             using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -255,9 +289,16 @@ namespace KillerShot.Services
             /// <summary>Gives the status line the update ends with. Anything but done has its reason in the report.</summary>
             internal string Run(StringBuilder report)
             {
-                try
+                IDisposable held;
+                // The app has closed by now, so whatever keeps this from starting has to end in the earlier version opening again.
+                try { held = computer.Lock(Path.GetDirectoryName(target)!); }
+                catch (Exception error)
                 {
-                    using var held = computer.Lock(Path.GetDirectoryName(target)!);
+                    return Kept(report, error is Win32Exception { NativeErrorCode: InstallerExitCodes.Busy }
+                        ? "There was another install or update of " + computer.AppName + " running." : error.Message);
+                }
+                using (held)
+                {
                     try
                     {
                         if (Hash(target) != _original || !Hash(_fresh).Equals(request.Sha256, StringComparison.OrdinalIgnoreCase))
@@ -281,10 +322,6 @@ namespace KillerShot.Services
                             .AppendLine("Download " + computer.AppName + ": " + computer.DownloadPage);
                         return UpdateStatus.Broken;
                     }
-                }
-                catch (Win32Exception error) when (error.NativeErrorCode == InstallerExitCodes.Busy)
-                {
-                    return Kept(report, "There was another install or update of " + computer.AppName + " running.");
                 }
             }
 

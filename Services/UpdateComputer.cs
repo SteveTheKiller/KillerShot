@@ -14,7 +14,7 @@ using Microsoft.Win32.SafeHandles;
 namespace KillerShot.Services
 {
     /// <summary>The Windows side of <see cref="FinishUpdate"/>, for the app that <see cref="AppInfo"/> describes.</summary>
-    internal sealed class UpdateComputer : IUpdateComputer
+    internal sealed partial class UpdateComputer : IUpdateComputer
     {
         /// <summary>Set for the new version's copy, so a missing .NET runtime ends it at once instead of behind a message box.</summary>
         internal const string NoRuntimeMessage = "DOTNET_DISABLE_GUI_ERRORS";
@@ -81,12 +81,26 @@ namespace KillerShot.Services
         public void RefreshCompanion(string exe)
         {
             if (AppInfo.UpdateCompanionPath.Length == 0 || !File.Exists(AppInfo.UpdateCompanionPath)) return;
+            using var installer = Process.Start(CompanionStart(exe, IsElevated)) ?? throw new IOException("The " + AppInfo.UpdateCompanionName + " installer didn't start.");
+            if (!installer.WaitForExit(30000)) throw new IOException("The " + AppInfo.UpdateCompanionName + " installer hasn't finished.");
+            if (installer.ExitCode != 0) throw new IOException("The " + AppInfo.UpdateCompanionName + " installer stopped with exit code "
+                + installer.ExitCode.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".");
+        }
+
+        /// <summary>APP HOOK: runs right before a permission prompt. Throw to refuse it, for example when the environment that
+        /// the administrator's copy would inherit can't be trusted.</summary>
+        static partial void BeforePermissionPrompt();
+
+        /// <summary>How the companion's installer starts: with a permission prompt, unless this is an administrator already.</summary>
+        internal static ProcessStartInfo CompanionStart(string exe, bool elevated)
+        {
             var start = new ProcessStartInfo(exe, AppInfo.UpdateCompanionArguments)
             { UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, WorkingDirectory = Environment.SystemDirectory };
-            if (!IsElevated) { start.UseShellExecute = true; start.Verb = "runas"; }
-            using var installer = Process.Start(start) ?? throw new IOException("The " + AppInfo.UpdateCompanionName + " installer didn't start.");
-            if (!installer.WaitForExit(30000)) throw new IOException("The " + AppInfo.UpdateCompanionName + " installer hasn't finished.");
-            if (installer.ExitCode != 0) throw new Win32Exception(installer.ExitCode);
+            if (elevated) return start;
+            BeforePermissionPrompt();
+            start.UseShellExecute = true;
+            start.Verb = "runas";
+            return start;
         }
 
         public void Open(string exe, string arguments)

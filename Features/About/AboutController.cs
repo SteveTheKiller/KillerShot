@@ -165,7 +165,8 @@ namespace KillerShot.Features.About
             _host.Publisher    = _host.Loc("Str_About_Computing");
             _host.Thumbprint   = _host.Loc("Str_About_Computing");
             _host.Sha256       = _host.Loc("Str_About_Computing");
-            _host.UpdateVisible = false;
+            // An update that is on offer, or on its way, stays on the card while it is checked again.
+            _host.UpdateVisible = _updating || _updateTag is not null;
             _host.StartupUpdateCheck = StartupCheckEnabled;
             if (_host is IAboutStartup startup)
                 startup.StartWithWindows = KillerFamily.Deployment.StartupRegistration.IsEnabled(AppInfo.DisplayName);
