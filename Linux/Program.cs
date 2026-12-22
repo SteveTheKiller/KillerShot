@@ -43,6 +43,7 @@ public partial class App : Application
             if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
         }
         KillerFamily.Compat.TreeExtensions.TrackInput();
+        SelectedText.Track();
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/Controls/Controls.xaml")));
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/Controls/FilesStyles.xaml")));
         Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/AppStyles.xaml")));
