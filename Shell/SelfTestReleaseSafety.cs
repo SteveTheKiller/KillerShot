@@ -69,6 +69,12 @@ internal static class SelfTestReleaseSafety
             exitPrompted = RespondToConfirmation(false, () => exitAttempt = App.Instance.CanExitAsync(), alternative: true);
             Check(exitPrompted && await exitAttempt! && ReferenceEquals(App.Instance.Document, original),
                 "Discard permits exit without replacing the document.");
+            bool updateGoes = true;
+            exitPrompted = RespondToConfirmation(false, () => updateGoes = Features.About.AboutController.AllowsShutdown());
+            Check(exitPrompted && !updateGoes && original.Dirty, "Canceling keeps an update from closing the app over an unsaved crop.");
+            exitPrompted = RespondToConfirmation(false, () => updateGoes = Features.About.AboutController.AllowsShutdown(), alternative: true);
+            Check(exitPrompted && updateGoes, "Discard lets an update close the app.");
+            report.Add("update_asks_about_unsaved_edits=True");
             string exitSave = Path.Combine(folder, "exit-save.png");
             ImageOutput.Save(image, exitSave);
             original.FilePath = exitSave;

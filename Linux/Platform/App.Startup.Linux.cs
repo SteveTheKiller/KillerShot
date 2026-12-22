@@ -66,10 +66,13 @@ public partial class App
         ];
     }
 
-    /// <summary>The command that starts this copy of KillerShot, for Settings and its desktop file.</summary>
+    /// <summary>The command that starts this copy of KillerShot, as a shell and a desktop's own shortcuts read
+    /// it, for Settings and its desktop file.</summary>
     internal static string LaunchCommandLine()
     {
-        static string Quote(string path) => path.Contains(' ') ? "\"" + path + "\"" : path;
+        // A path of plain characters needs no quotes. Inside quotes these four still mean something.
+        static string Quote(string path) => path.All(c => char.IsLetterOrDigit(c) || "/._-+,:@%".Contains(c)) ? path
+            : "\"" + string.Concat(path.Select(c => c is '\\' or '"' or '`' or '$' ? "\\" + c : c.ToString())) + "\"";
         // An AppImage runs from a folder that is gone when it ends, so the command is the AppImage file.
         if (LinuxUpdate.AppImage() is { } image) return Quote(image);
         foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries))

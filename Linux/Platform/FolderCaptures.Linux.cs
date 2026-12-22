@@ -76,6 +76,8 @@ internal static partial class FolderCaptures
     {
         path = Path.GetFullPath(path).TrimEnd('/');
         if (Path.GetDirectoryName(path) is not { } folder) return "/";
+        // Asking for something inside the folder is what makes the automounter mount it; following its links doesn't.
+        Access(folder + "/.", 0);
         if (known == null) return Path.Combine(Followed(folder), Path.GetFileName(path));
         if (!known.TryGetValue(folder, out string? followed)) known[folder] = followed = Followed(folder);
         return Path.Combine(followed, Path.GetFileName(path));
@@ -117,7 +119,7 @@ internal static partial class FolderCaptures
     /// <summary>The trash a file on this path goes to, or null when it has none.</summary>
     private static Trash? TrashFor(string path, bool create)
     {
-        // Followed first: looking at the folder is what makes the automounter mount it.
+        // Followed first, as that also has the automounter mount the folder.
         path = InFollowedFolder(path);
         var mounts = Mounts();
         if (MountOf(path, mounts) is not { } mount ||NetworkFileSystems.Contains(mount.Type)) return null;

@@ -28,5 +28,17 @@ namespace KillerShot.Features.About
         partial void SkipStartupCheck(ref bool skip) => skip |= Services.UpdateService.IsStoreBuild;
 
         partial void HoldUpdate(ref bool hold) => hold |= Services.UpdateService.IsStoreBuild;
+
+        /// <summary>The update closes KillerShot, so it goes through the same checks as Exit first: unsaved
+        /// edits, a running recording and captures still waiting to be saved.</summary>
+        partial void ConfirmUpdateShutdown(ref bool proceed) => proceed &= AllowsShutdown();
+
+        internal static bool AllowsShutdown() => App.Instance.CanExitForUpdate();
+
+        partial void ShutdownForUpdate(ref bool handled)
+        {
+            handled = true;
+            App.Instance.ExitForUpdate();
+        }
     }
 }

@@ -355,4 +355,37 @@ public partial class App
         }
         finally { _exitRequested = false; }
     }
+
+    /// <summary>What Exit asks and saves, for an update, which closes the app itself. The answer comes back
+    /// before anything of the update starts, with the windows still running while it waits.</summary>
+    internal bool CanExitForUpdate()
+    {
+        if (_exitRequested || IsExiting) return false;
+        _exitRequested = true;
+        try
+        {
+            var asked = CanExitAsync();
+#if WINDOWS
+            var frame = new System.Windows.Threading.DispatcherFrame();
+#else
+            var frame = new Avalonia.Threading.DispatcherFrame();
+#endif
+            _ = asked.ContinueWith(_ => frame.Continue = false, TaskScheduler.Default);
+            if (!asked.IsCompleted)
+#if WINDOWS
+                System.Windows.Threading.Dispatcher.PushFrame(frame);
+#else
+                Avalonia.Threading.Dispatcher.UIThread.PushFrame(frame);
+#endif
+            return asked.GetAwaiter().GetResult();
+        }
+        finally { _exitRequested = false; }
+    }
+
+    /// <summary>Closes the app for an update that <see cref="CanExitForUpdate"/> agreed to, with no second question.</summary>
+    internal void ExitForUpdate()
+    {
+        IsExiting = true;
+        this.Shutdown();
+    }
 }
