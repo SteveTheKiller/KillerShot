@@ -137,7 +137,9 @@ public static partial class Program
             start.Environment.Remove("WAYLAND_DISPLAY");
             start.Environment["XDG_SESSION_TYPE"] = "x11";
         }
-        foreach (string part in new[] { "-c", "setsid \"$0\" \"$@\" </dev/null >/dev/null 2>&1 &", Environment.ProcessPath! }.Concat(arguments))
+        // An AppImage's own folder is gone when this command ends, so the other copy starts from the AppImage file.
+        string program = LinuxUpdate.AppImage() ?? Environment.ProcessPath!;
+        foreach (string part in new[] { "-c", "setsid \"$0\" \"$@\" </dev/null >/dev/null 2>&1 &", program }.Concat(arguments))
             start.ArgumentList.Add(part);
         using var shell = Process.Start(start);
         shell?.WaitForExit();

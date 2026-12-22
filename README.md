@@ -64,13 +64,15 @@ sudo zypper install killershot
 
 You can also download a package from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest) and install it from the folder you saved it in. Use the [.deb](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb) on Ubuntu 22.04, Debian 12 and newer with `sudo apt install ./KillerShot-linux-amd64.deb`, or the [.rpm](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm) on Fedora with `sudo dnf install ./KillerShot-linux-x86_64.rpm`, or on openSUSE Leap 16 with `sudo zypper install --allow-unsigned-rpm ./KillerShot-linux-x86_64.rpm`. On any other distribution, unpack the [.tar.gz](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz) and run `KillerShot` from its folder.
 
+To run it without installing anything, download [KillerShot-x86_64.AppImage](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-x86_64.AppImage), make it executable with `chmod +x KillerShot-x86_64.AppImage`, and start it. It's the same app in one file.
+
 The packages install in `/opt/KillerShot`, add the `killershot` command and a menu entry, and need no .NET install. Remove one with `sudo apt remove killershot`, `sudo dnf remove killershot` or `sudo zypper remove killershot`.
 
 Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures, and KillerShot's capture settings list the command to bind to a key for each one. A scene's camera appears in video calls through v4l2loopback.
 
 The album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.
 
-Installed from the Killer Tools repository, KillerShot updates with the rest of the system. A .deb or .rpm installed by hand and the .tar.gz are updated by hand: install a newer package over the old one, or unpack a newer .tar.gz over the old folder. The app itself never checks GitHub for updates.
+KillerShot checks GitHub for a new version as it does on Windows. The AppImage downloads the new one, checks it against the release's signed SHA256SUMS.txt, and swaps itself. A .deb or .rpm shows the one command that upgrades it and adds the repository if it isn't set up yet, after which it updates with the rest of the system. The .tar.gz opens the release page.
 
 ## Build from source
 

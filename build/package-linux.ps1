@@ -6,8 +6,9 @@
 # It packs the committed tree (git archive HEAD) into a folder in the WSL home and builds there, so nothing is
 # written into this checkout and the package is built from exactly what gets tagged. build-packages.sh builds
 # the Linux SQLCipher library from verified source there too.
-# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio, cpio, curl, tclsh and gcc.
-# The results are KillerShot-linux-amd64.deb, KillerShot-linux-x86_64.rpm and KillerShot-linux-x86_64.tar.gz.
+# WSL needs the .NET 10 SDK, clang, binutils, python3, dpkg-deb, rpmbuild, rpm2cpio, cpio, curl, tclsh, gcc and mksquashfs.
+# The results are KillerShot-linux-amd64.deb, KillerShot-linux-x86_64.rpm, KillerShot-linux-x86_64.tar.gz and
+# KillerShot-x86_64.AppImage.
 # The names carry no version, so links to releases/latest/download/<name> never go stale.
 [CmdletBinding()]
 param(
@@ -22,12 +23,14 @@ $assets = [ordered]@{
     "killershot_${Version}_amd64.deb"         = 'KillerShot-linux-amd64.deb'
     "killershot-$Version-1.x86_64.rpm"        = 'KillerShot-linux-x86_64.rpm'
     "killershot-$Version-linux-x86_64.tar.gz" = 'KillerShot-linux-x86_64.tar.gz'
+    # The app's updater looks for exactly this name in SHA256SUMS.txt (LinuxUpdate.AppImageAsset in Linux/Program.cs).
+    "killershot-$Version-x86_64.AppImage"     = 'KillerShot-x86_64.AppImage'
 }
 
 function Fail([string]$Message) { throw "Linux package: $Message" }
 
 if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { Fail 'WSL is not installed.' }
-$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl tclsh gcc make; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
+$missing = wsl -e bash -lc 'for t in clang objdump python3 dpkg-deb rpmbuild rpm2cpio cpio curl tclsh gcc make mksquashfs; do command -v $t >/dev/null || echo $t; done; [ -x "$(command -v dotnet || echo ~/.dotnet/dotnet)" ] || echo dotnet' 2>$null
 if ($LASTEXITCODE -ne 0) { Fail 'WSL did not start.' }
 $missing = @($missing | Where-Object { $_ })
 if ($missing.Count) { Fail "WSL is missing $($missing -join ', '). Install them in WSL first." }

@@ -69,9 +69,11 @@ public partial class App
     /// <summary>The command that starts this copy of KillerShot, for Settings and its desktop file.</summary>
     internal static string LaunchCommandLine()
     {
+        static string Quote(string path) => path.Contains(' ') ? "\"" + path + "\"" : path;
+        // An AppImage runs from a folder that is gone when it ends, so the command is the AppImage file.
+        if (LinuxUpdate.AppImage() is { } image) return Quote(image);
         foreach (string folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries))
             if (File.Exists(Path.Combine(folder, "killershot"))) return "killershot";
-        static string Quote(string path) => path.Contains(' ') ? "\"" + path + "\"" : path;
         string process = Environment.ProcessPath ?? "dotnet";
         // Run through the shared runtime, the command is the runtime and this app's own file.
         return Path.GetFileNameWithoutExtension(process) == "dotnet"

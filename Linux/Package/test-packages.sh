@@ -6,7 +6,8 @@ folder=$(realpath "$1") version=$2
 package=$folder/killershot_${version}_amd64.deb
 rpmfile=$folder/killershot-${version}-1.x86_64.rpm
 tarball=$folder/killershot-${version}-linux-x86_64.tar.gz
-for f in "$package" "$rpmfile" "$tarball"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
+appimage=$folder/killershot-${version}-x86_64.AppImage
+for f in "$package" "$rpmfile" "$tarball" "$appimage"; do [ -f "$f" ] || { echo "FAIL: $f was not built" >&2; exit 1; }; done
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
@@ -87,3 +88,17 @@ untarred=$(cd "$work/untar/KillerShot" && LD_LIBRARY_PATH="$PWD" ldd ./KillerSho
 (cd "$app" && find . ! -type d | sed 's:^\./::' | sort) | diff - "$work/tar-app" > /dev/null || fail "the tarball's app files differ from the .deb's"
 for f in $(cat "$work/tar-app"); do cmp -s "$app/$f" "$work/untar/KillerShot/$f" || fail "$f differs between the tarball and the .deb"; done
 echo "PASS: the tarball is one root-owned KillerShot folder with the same files and its libraries found."
+
+# The AppImage holds the .deb's app, starts it through AppRun, and its menu entry runs the program wherever the file is.
+[ -x "$appimage" ] || fail "the AppImage was not built or is not executable"
+[ "$(head -c 4 "$appimage" | od -An -c | tr -d ' ')" = '177ELF' ] || fail "the AppImage does not start with its starter"
+(cd "$work" && "$appimage" --appimage-extract > /dev/null) || fail "the AppImage did not unpack"
+squash=$work/squashfs-root
+for f in $(cd "$app" && ls); do cmp -s "$app/$f" "$squash/usr/lib/killershot/$f" || fail "$f differs between the AppImage and the .deb"; done
+aentry=$squash/net.thekiller.KillerShot.desktop
+grep -qx 'Exec=KillerShot --open %f' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
+[ -f "$squash/killershot.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
+[ -s "$squash/usr/share/doc/killershot/copyright" ] && [ -s "$squash/usr/share/doc/killershot/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
+[ "$(env -u DISPLAY -u WAYLAND_DISPLAY HOME="$work/clihome" timeout 20 "$squash/AppRun" version)" = "$version" ] || fail "the AppImage command line does not answer"
+echo "PASS: the AppImage holds the .deb's app, its menu entry and icon, its licenses, and its command line works."

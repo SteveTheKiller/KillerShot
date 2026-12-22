@@ -2,7 +2,7 @@
 
 ## [2.0.1] - Unreleased
 
-KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets the keyboard shortcuts and the Files view working there, and adds the command line.
+KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets the keyboard shortcuts and the Files view working there, and adds the command line and an AppImage.
 
 ### Fixed
 - On Linux, clicking in the window no longer freezes KillerShot.
@@ -52,6 +52,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, the file picker shows the desktop's own file icons and disk names, and KillerShot follows the desktop's settings for wheel speed, drag distance and animations.
 - On Linux, screen readers work under Wayland too and read the icon buttons by name. They can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
+- A Linux AppImage, KillerShot-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
 - On Linux, KillerShot checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 
 ## [2.0.0] - 2026-12-18
