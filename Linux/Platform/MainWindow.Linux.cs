@@ -103,30 +103,36 @@ public partial class MainWindow
             return;
         }
         base.OnClosing(e);
+        // Saved here, because a closed window no longer knows where it was. Hide has already saved a
+        // hidden one, which may not know either.
+        if (!e.Cancel && IsVisible) SavePlacement();
     }
 
-    protected override void OnClosed(EventArgs e)
+    /// <summary>Hidden to the tray or for a capture, the window can be closed without showing again.</summary>
+    public override void Hide()
+    {
+        if (IsVisible) SavePlacement();
+        base.Hide();
+    }
+
+    private void SavePlacement()
     {
         bool savePlacement = true;
         AdjustSaveWindowPlacement(ref savePlacement);
         if (savePlacement) WindowPlacement.Save(this, Services.ThemeManager.SetSetting);
-        base.OnClosed(e);
     }
 
     private bool _hidingToTray;
     private int _hideGeneration;
 
-    /// <summary>Fades the window out and hides it, keeping everything in it, and saves where it sat
-    /// as a real close would. It fades back in when shown again.</summary>
+    /// <summary>Fades the window out and hides it, keeping everything in it. It fades back in when
+    /// shown again.</summary>
     private void HideToTray()
     {
         if (_hidingToTray) return;
         StopRecording(apply: null);
         _hidingToTray = true;
         CommitPendingText();
-        bool savePlacement = true;
-        AdjustSaveWindowPlacement(ref savePlacement);
-        if (savePlacement) WindowPlacement.Save(this, Services.ThemeManager.SetSetting);
         int generation = ++_hideGeneration;
         Anim.FadeOut(RootGrid, () =>
         {

@@ -10,7 +10,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - Updating from About or the startup prompt asks about unsaved edits first and saves a running recording, as Exit does. Before, the update closed KillerShot and unsaved edits were lost.
 - On Linux, the capture commands in Settings work when KillerShot's folder has characters such as an apostrophe in its name. A copy run from a folder keeps its shortcuts when you move it, and no longer hides the menu entry of a .deb or .rpm you install later.
 - On Linux, the language menu lists all 28 languages instead of only English.
-- On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it.
+- On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it. The window opens where you closed it, instead of in the top left corner.
 - On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash. On a network share the system mounts when it's needed, Delete asks before it deletes for good, as on other shares. The type column names each kind of file as the desktop does, instead of its extension, and is no longer blank for folders.
 - On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
@@ -53,7 +53,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, the tray menu has the same captures as on Windows, with saved regions, the repeat and interval captures, Save last, Print last and the captures folder.
 - On Linux, the file picker shows the desktop's own file icons and disk names, and KillerShot follows the desktop's settings for wheel speed, drag distance and animations.
 - On Linux, screen readers work under Wayland too and read the icon buttons by name. They can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
-- On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
+- On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain or Trash Polka ink, and goes back to your own theme when it stops. Your theme choice isn't changed.
 - A Linux AppImage, KillerShot-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
 - On Linux, KillerShot checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 
