@@ -30,9 +30,9 @@
     <LinkerArg Include="&quot;$(MSBuildThisFileDirectory)OlderGlibc.c&quot;;-Wl,--wrap=fmod;-Wl,--wrap=fmodf" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.1" /><PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-    <PackageReference Include="Avalonia.X11" Version="12.2.1" /><PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.1" /><PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.X11" Version="12.2.2" /><PackageReference Include="Avalonia.Wayland" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" /><PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
     <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
   </ItemGroup>
