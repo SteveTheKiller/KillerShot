@@ -123,7 +123,7 @@ public partial class App : Application
             ListenForWake();
             life.Exit += (_, _) => ReleaseInstance();
         }
-        if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); }
+        if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
         // The library opens off this thread so the window paints first, after the wipe of decrypted
         // copies a session that did not close cleanly left behind, as in App.xaml.cs.
         if (demo) Shell.DemoMode.BeginSeed();
