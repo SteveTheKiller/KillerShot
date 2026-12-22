@@ -31,7 +31,7 @@ namespace KillerShot.Shell
             if (_albumSwitchFrozen) { e.Handled = true; return; }
             // Alt chords arrive as Key.System with the key in SystemKey on Windows, and as the key itself on Linux.
             // Alt+Shift+arrow docks the collection strip, or folds it on its own side.
-            var dockKey =e.Key == Key.System ? e.SystemKey : e.Key;
+            var dockKey = e.Key == Key.System ? e.SystemKey : e.Key;
             if (!AnyOverlayOpen && (dockKey is Key.Left or Key.Right ? NavigationDock.HandleKey(e)
                 : StripDock.HandleKey(e))) return;
 
