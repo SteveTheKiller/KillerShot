@@ -43,6 +43,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 
 ### Changed
 - On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and KillerShot closes only once it's running and ready. If the update fails, the old version reopens and tells you.
+- Updated the encrypted album engine to SQLCipher 4.22.0 (SQLite 3.55.0). Existing albums open unchanged.
 - On Windows, uninstalling a copy installed just for you leaves its last temporary file in Temp instead of in `%LOCALAPPDATA%\KillerShot`.
 - On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
 - Empty checkboxes and option circles are darker than the surface around them, and dialogs have slightly shorter buttons and their icon closer to the corner.

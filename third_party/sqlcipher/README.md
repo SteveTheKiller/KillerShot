@@ -15,32 +15,39 @@ also use this DLL; their copies are the same signed file.
 
 | | |
 |---|---|
-| SQLCipher | 4.20.0 community (SQLite 3.54.1) |
+| SQLCipher | 4.22.0 community (SQLite 3.55.0) |
 | LibTomCrypt | 1.18.2 |
 | Toolchain | llvm-mingw 20260616 (clang 22.1.8), ucrt |
-| e_sqlcipher.dll sha256 | signed `91db382675516caa0b6dea22776c054ac354e0178e861359405d7f9832042f57` (unsigned build was `c7aef1d1588adb83bf3b8a58eefb22baddf66ffdc81ff22cd06e683bf4f8b3be`) |
-| Signature | Signed and timestamped 2026-11-16 with the Open Source Developer Stephen Riley certificate. |
+| e_sqlcipher.dll sha256 | signed `e957232cbdc7c539c1046221ee958fd0e89ad6eb331d071fdea0714a1b781a2a` (unsigned build was `cea00690685a94f1f9cb4d6ebcf3a2e624c1d35b42edfd39b2010695352cf7e2`) |
+| Signature | Signed and timestamped 2026-12-22 with the Open Source Developer Stephen Riley certificate. |
 
 Source tarballs (verify before building):
 
 | Tarball | URL | sha256 |
 |---|---|---|
-| sqlcipher v4.20.0 | github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.20.0.tar.gz | `38705f51b61ac0636a5fd064f9a77fafabc7227b2aa2513f1b14c8bb1102affc` |
+| sqlcipher v4.22.0 | github.com/sqlcipher/sqlcipher/archive/refs/tags/v4.22.0.tar.gz | `da37fa00352b7f95fbea49edbe564bceb6279ba780fe011caf6c3bf4d9807089` |
 | libtomcrypt 1.18.2 | github.com/libtom/libtomcrypt/releases/download/v1.18.2/crypt-1.18.2.tar.xz | `96ad4c3b8336050993c5bc2cf6c057484f2b0f9f763448151567fbab5e767b84` |
 | llvm-mingw 20260616 | github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-ucrt-ubuntu-22.04-x86_64.tar.xz | `534b92e067b22a6b4441f48ae9240a3341b17825d04d577eab0cf85c44b4deda` |
 
-## Dependency verification, November 16, 2026 (4.20.0)
+## Dependency verification, December 22, 2026 (4.22.0)
 
-[SQLCipher 4.20.0](https://www.zetetic.net/blog/2026/10/27/sqlcipher-4.20.0-release/) is a
-maintenance release: SQLite 3.54.1, a deferred-error fix when `PRAGMA cipher_migrate` fails
-(KillerShot never calls it) and a WebAssembly-only change. `PBKDF2_ITER` is still 256000
-(src/sqlcipher.c line 111). The LibTomCrypt and llvm-mingw tarballs matched the hashes above.
-The rebuilt DLL is PE32+ x64 and reports `4.20.0 community`.
+[SQLCipher 4.22.0](https://www.zetetic.net/blog/2026/12/15/sqlcipher-4.22.0-and-5.0.0-rc.1-release/)
+carries SQLite 3.55.0. `PBKDF2_ITER` is still 256000. The DLL and the Linux library are built with
+`SQLITE_EXTRA_INIT_MUTEXED`, which SQLCipher recommends since 4.21.0. It finishes setting up before
+a second connection can start, and it doesn't change the file format. The DLL is the one built and
+signed for Killendar, copied by hash.
 
-`--selftest-sqlcipher-compat <folder> create` run on the 4.19.0 build made an account album and
-a password album; `open 4.20.0` on the 4.20.0 build opened both, returned identical picture bytes,
-found the note through search, refused a wrong password and changed the password. Album, storage
-and library self-tests were rerun on the 4.20.0 build. Repeat the compat pair on every bump.
+`--selftest-sqlcipher-compat <folder> create` run on the 4.20.0 build made an account album and
+a password album; `open 4.22.0` on the 4.22.0 build opened both, returned identical picture bytes,
+found the note through search, refused a wrong password and changed the password. Albums made by
+4.22.0 open in the 4.20.0 build too. The Linux library passed the same checks in both directions.
+28 album, storage, library, marks and privacy self-tests passed on the 4.22.0 Windows build.
+Repeat the compat pair on every bump.
+
+SQLite 3.55.0 refuses `CREATE`, `ALTER` and `DROP` while another statement on the same connection is
+part-way through writing that table, or while that connection is still preparing a statement.
+KillerShot creates its tables when an album opens, before any other statement runs on that
+connection. Its one `RETURNING` insert (`AllocateCaptureId`) finishes before the next command.
 
 Build note: copying a DLL in keeps its old timestamp, and MSBuild then keeps embedding the
 previous one. Touch the file (or rebuild clean) after replacing it.
@@ -71,7 +78,7 @@ Extract the three tarballs into one folder. Generate the amalgamation first
 (needs tclsh):
 
 ```sh
-cd sqlcipher-4.20.0 && ./configure --with-tempstore=yes && make sqlite3.c && cd ..
+cd sqlcipher-4.22.0 && ./configure --with-tempstore=yes && make sqlite3.c && cd ..
 ```
 
 Then run `build-e_sqlcipher.sh` (in this folder). It compiles the amalgamation plus the
@@ -85,11 +92,11 @@ Linux app. A library written on either system opens on the other.
 
 | | |
 |---|---|
-| SQLCipher | 4.20.0 community (SQLite 3.54.1) |
+| SQLCipher | 4.22.0 community (SQLite 3.55.0) |
 | LibTomCrypt | 1.18.2 |
 | Toolchain | gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1) |
 | Needs | glibc 2.34 or later |
-| libe_sqlcipher.so sha256 | `d00b0391c8fba7d15fe282b8e8ce412437e06057eac9f99fb808072f7fa6fbcb` |
+| libe_sqlcipher.so sha256 | `0f1c0d10bc369194569a25937aa1b84cc6081f2b43016c4cafdcda4808474e88` |
 
 The library is not kept in git. `make-libe_sqlcipher.sh` builds it on every Linux package build:
 it downloads the SQLCipher and LibTomCrypt tarballs above, refuses either one whose SHA-256
