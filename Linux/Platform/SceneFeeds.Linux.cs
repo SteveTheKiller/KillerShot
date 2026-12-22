@@ -34,12 +34,17 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
         ParseRegion(target) is { } rect && FrozenDesktop.EnumerateMonitors().Any(m => !Win32.RECT.Intersect(m.Bounds, rect).IsEmpty) ? rect : null);
 
     /// <summary>Wayland's monitors come from Avalonia, which answers only on the interface thread, so
-    /// there the place is looked up now and kept. X11 asks the server again whenever it checks.</summary>
+    /// there the place is looked up now and kept. While there is none, each check asks that thread to look
+    /// again, so a screen plugged in later shows up. X11 asks the server again whenever it checks.</summary>
     private static ScreenFeed Find(Func<Win32.RECT?> find)
     {
         if (!DesktopSession.IsWayland) return new(find);
-        var place = find();
-        return new(() => place);
+        object? place = find();   // boxed, so the feed's thread reads all of it or none
+        return new(() =>
+        {
+            if (place == null) Avalonia.Threading.Dispatcher.UIThread.Post(() => place ??= find());
+            return (Win32.RECT?)place;
+        });
     }
 
     /// <summary>Wayland gives no names, so its screens go by their number, and the first one has none.</summary>
