@@ -1,0 +1,122 @@
+using System.Xml.Linq;
+using KillerShot.Capture;
+
+// The right-click list on KillerShot's dock or taskbar icon on Linux: the packages' menu entry (Linux/Package/KillerShot.desktop)
+// and the one a copy run from a folder or an AppImage writes for itself (Linux/Platform/MenuEntry.cs). It opens no window.
+//   dotnet run --project tests/LinuxDockList/LinuxDockList.csproj --artifacts-path <scratch> -- <repository>
+internal static class Program
+{
+    private static int _failed;
+
+    // The entry a folder copy of 2.0.0 wrote.
+    private const string Old = "[Desktop Entry]\nType=Application\nName=KillerShot\nComment=Screenshots, screen recording and an image editor\n" +
+        "Exec=/home/me/old/KillerShot %F\nIcon=killershot\nCategories=Graphics;Utility;\nStartupWMClass=KillerShot\nNoDisplay=true\n";
+
+    // Each action, the words the tray menu has for it, and what it runs.
+    private static readonly (string Id, string Text, string Arguments)[] Actions =
+    [
+        ("capture", "Str_Btn_Capture", "--from-menu --capture"),
+        ("window", "Str_Mode_Window", "--from-menu --capture window"),
+        ("monitor", "Str_Mode_Monitor", "--from-menu --capture monitor"),
+        ("all-monitors", "Str_Mode_AllMonitors", "--from-menu --capture all"),
+        ("record", "Str_Tray_Record", "--from-menu --record"),
+    ];
+
+    private static int Main(string[] args)
+    {
+        string repository = args[0], packaged = File.ReadAllText(Path.Combine(repository, "Linux", "Package", "KillerShot.desktop")).Replace("\r\n", "\n");
+        var groups = Groups(packaged);
+        Say("the packages list every action, in order", groups["Desktop Entry"].GetValueOrDefault("Actions") == string.Concat(Actions.Select(a => a.Id + ";")));
+        Say("and hold no other group", groups.Count == Actions.Length + 1);
+        var files = Directory.GetFiles(Path.Combine(repository, "Strings"), "*.xaml");
+        foreach (var (id, text, arguments) in Actions)
+        {
+            var group = groups.GetValueOrDefault("Desktop Action " + id) ?? [];
+            Say($"{id} runs its command", group.GetValueOrDefault("Exec") == "/opt/KillerShot/KillerShot " + arguments);
+            Say($"{id} has an icon", group.GetValueOrDefault("Icon") is { Length: > 0 });
+            var wrong = files.Where(file => group.GetValueOrDefault(NameKey(file)) != Words(file, text)).Select(Path.GetFileNameWithoutExtension).ToList();
+            Say($"{id} is named as in the tray menu in all {files.Length} languages {string.Join(", ", wrong)}", files.Length > 20 && wrong.Count == 0);
+        }
+
+        // What a folder copy writes: the same list, starting itself, and still hidden from the menu.
+        string own = MenuEntry.Text(packaged, "/home/me/KillerShot/KillerShot");
+        var mine = Groups(own);
+        Say("a folder copy's entry stays out of the menu", mine["Desktop Entry"]["NoDisplay"] == "true" && !own.Contains("MimeType"));
+        Say("it opens this copy", mine["Desktop Entry"]["Exec"] == "/home/me/KillerShot/KillerShot %F");
+        Say("its list is the packages'", mine["Desktop Entry"]["Actions"] == groups["Desktop Entry"].GetValueOrDefault("Actions") && Actions.All(a =>
+            mine["Desktop Action " + a.Id]["Exec"] == "/home/me/KillerShot/KillerShot " + a.Arguments
+            && mine["Desktop Action " + a.Id]["Name[de]"] == groups["Desktop Action " + a.Id]["Name[de]"]));
+        // Plasma shows a bouncing icon beside the pointer while a program starts, and a capture from the list had it in the picture.
+        Say("neither entry asks for the desktop's starting icon", groups["Desktop Entry"].GetValueOrDefault("StartupNotify") == "false"
+            && mine["Desktop Entry"].GetValueOrDefault("StartupNotify") == "false");
+        Say("and starts nothing in /opt", !own.Contains("/opt/"));
+        Say("a path with a percent sign or a backslash is written as the format reads it",
+            Groups(MenuEntry.Text(packaged, "\"/a\\\\b/100%/k\""))["Desktop Action record"]["Exec"] == "\"/a\\\\\\\\b/100%%/k\" --from-menu --record");
+
+        string work = Path.Combine(Path.GetTempPath(), "KillerShot-dock-" + Guid.NewGuid().ToString("N"));
+        string home = Path.Combine(work, "home"), system = Path.Combine(work, "system"), file = Path.Combine(home, "applications", "net.thekiller.KillerShot.desktop");
+        string package = Path.Combine(system, "applications", "net.thekiller.KillerShot.desktop");
+        void Keep(string command, string? source = null) => MenuEntry.Keep(home, [system], source ?? packaged, command);
+        void Put(string text) { Directory.CreateDirectory(Path.GetDirectoryName(file)!); File.WriteAllText(file, text); }
+        try
+        {
+            Keep("/new/KillerShot");
+            Say("a first start writes the entry", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
+            Keep("/moved/KillerShot");
+            Say("it follows a copy that was moved", File.ReadAllText(file) == MenuEntry.Text(packaged, "/moved/KillerShot"));
+            Put(Old);
+            Keep("/new/KillerShot");
+            Say("2.0.0's entry gets the list", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
+            Put(MenuEntry.Text(packaged.Replace("Name[de]=", "Name[de]=Alt "), "/new/KillerShot"));
+            Keep("/new/KillerShot");
+            Say("so does one with another version's list", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
+            foreach (var (what, changed) in new[] { ("2.0.0's entry", Old), ("an entry with the list", MenuEntry.Text(packaged, "/new/KillerShot")) })
+            {
+                Put(changed.Replace("NoDisplay=true", "NoDisplay=false"));
+                Keep("/other/KillerShot");
+                Say($"{what} the person changed is left alone", File.ReadAllText(file) == changed.Replace("NoDisplay=true", "NoDisplay=false"));
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(package)!);
+            File.WriteAllText(package, packaged);
+            foreach (var (what, written) in new[] { ("2.0.0's entry", Old), ("an entry with the list", MenuEntry.Text(packaged, "/new/KillerShot")) })
+            {
+                Put(written);
+                Keep("killershot");
+                Say($"{what} goes once a package has its own", !File.Exists(file));
+            }
+            Keep("killershot");
+            Say("and none is written beside a package's", !File.Exists(file));
+        }
+        finally { if (Directory.Exists(work)) Directory.Delete(work, true); }
+        Console.WriteLine(_failed == 0 ? "PASS" : $"FAIL: {_failed}");
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static Dictionary<string, Dictionary<string, string>> Groups(string text)
+    {
+        var groups = new Dictionary<string, Dictionary<string, string>>();
+        Dictionary<string, string>? group = null;
+        foreach (string line in text.Split('\n').Where(l => l.Length > 0))
+            if (line[0] == '[') groups.Add(line[1..^1], group = []);
+            else group!.Add(line[..line.IndexOf('=')], line[(line.IndexOf('=') + 1)..]);   // Add throws on a key written twice
+        return groups;
+    }
+
+    // The language a desktop asks for. KillerShot has one Portuguese and one Norwegian, and two kinds of Chinese.
+    private static string NameKey(string file) => Path.GetFileNameWithoutExtension(file) switch
+    {
+        "en-US" => "Name",
+        "zh-CN" => "Name[zh_CN]",
+        "zh-TW" => "Name[zh_TW]",
+        var tag => $"Name[{tag.Split('-')[0]}]",
+    };
+
+    private static string Words(string file, string key) =>
+        XDocument.Load(file).Root!.Elements().Single(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == key)).Value;
+
+    private static void Say(string what, bool ok)
+    {
+        Console.WriteLine($"{(ok ? "ok  " : "FAIL")} {what}");
+        if (!ok) _failed++;
+    }
+}

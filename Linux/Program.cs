@@ -78,8 +78,9 @@ public partial class App : Application
             // lifetime shows only a main window it has before it starts.
             var window = new Avalonia.Controls.Window();
             life.MainWindow = window;
-            if (command is [Cli.Program.ClipboardHolder, var folder]) { _ = Cli.Program.HoldClipboardAsync(folder, life); return; }
+            if (command is [Cli.Program.ClipboardHolder, var folder]) { OffTheDock(window); _ = Cli.Program.HoldClipboardAsync(folder, life); return; }
             await ScreensKnown(window);
+            OffTheDock(window);
             Cli.Program.Start(command, attachConsole: false, code => life.Shutdown(code));
         });
     }
@@ -91,6 +92,17 @@ public partial class App : Application
         if (!KillerShot.Capture.DesktopSession.IsWayland) return;
         for (int i = 0; i < 200 && window.Screens.All.Count == 0; i++) await Task.Delay(10);
         for (int i = 0; i < 10 && window.RenderScaling == 1; i++) await Task.Delay(10);
+    }
+
+    /// <summary>Avalonia tells a Wayland desktop of a window as soon as it is made. GNOME then lists one that is never shown,
+    /// and a click on the dock icon goes to it instead of opening the editor. The clipboard and the monitors work without it.</summary>
+    private static void OffTheDock(Avalonia.Controls.Window window)
+    {
+        if (!OnWayland || window.IsVisible || window.PlatformImpl is not { } inner) return;
+        // The names are written out in place, so the native build keeps the method.
+        var kind = Type.GetType("Avalonia.Wayland.WindowBaseImpl, Avalonia.Wayland");
+        if (kind?.IsInstanceOfType(inner) == true && kind.GetMethod("Hide") is { } hide) hide.Invoke(inner, null);
+        else System.Diagnostics.Trace.WriteLine("KillerShot: a window that is never shown stays on the dock, Avalonia's Wayland window has changed.");
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -125,6 +137,7 @@ public partial class App : Application
         {
             ListenForWake();
             life.Exit += (_, _) => ReleaseInstance();
+            Task.Run(KillerShot.Capture.Portal.EnsureDesktopFile);
         }
         if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
         // The library opens off this thread so the window paints first, after the wipe of decrypted
@@ -147,10 +160,11 @@ public partial class App : Application
         {
             // The clipboard and the list of monitors belong to a window, so a start with no editor gets one that is
             // never shown, until the editor opens. It is made here because the lifetime shows a main window it starts with.
-            life.MainWindow ??= new KillerFamily.Compat.Window();
-            if (command == null) return;
-            await ScreensKnown(life.MainWindow);
-            RunRemoteCommand(command);
+            var window = life.MainWindow ??= new KillerFamily.Compat.Window();
+            if (window.IsVisible && command == null) return;
+            await ScreensKnown(window);
+            OffTheDock(window);
+            if (command != null) RunLaunchCommand(command);
         }, Avalonia.Threading.DispatcherPriority.Background);
         base.OnFrameworkInitializationCompleted();
     }

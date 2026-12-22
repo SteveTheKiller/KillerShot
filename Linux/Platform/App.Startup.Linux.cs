@@ -29,13 +29,17 @@ public partial class App
     private FileStream? _instance;
     private Socket? _wake;
 
-    /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval], or --record.</summary>
+    private const string MenuPrefix = "menu:";
+
+    /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval], or --record.
+    /// The dock's right-click list puts --from-menu in front.</summary>
     internal static string? CommandArgument(string[] args)
     {
-        if (args.Contains("--record")) return "record";
+        string menu = args.Contains("--from-menu") ? MenuPrefix : "";
+        if (args.Contains("--record")) return menu + "record";
         int i = Array.IndexOf(args, "--capture");
         if (i < 0) return null;
-        return (i + 1 < args.Length ? args[i + 1] : null) switch
+        return menu + (i + 1 < args.Length ? args[i + 1] : null) switch
         {
             "window" => "capture-window",
             "monitor" => "capture-monitor",
@@ -44,6 +48,12 @@ public partial class App
             "interval" => "capture-interval",
             _ => "capture",
         };
+    }
+
+    private void RunLaunchCommand(string command)
+    {
+        if (command.StartsWith(MenuPrefix, StringComparison.Ordinal)) Tray?.RequestFromMenu(command[MenuPrefix.Length..]);
+        else RunRemoteCommand(command);
     }
 
     /// <summary>
@@ -175,7 +185,7 @@ public partial class App
         {
             OpenRequests.Drain(request =>
             {
-                if (request.StartsWith(CommandPrefix, StringComparison.Ordinal)) { RunRemoteCommand(request[CommandPrefix.Length..]); return; }
+                if (request.StartsWith(CommandPrefix, StringComparison.Ordinal)) { RunLaunchCommand(request[CommandPrefix.Length..]); return; }
                 if (request.Length > 0) OpenImage(request);
                 ShowEditor();
             });

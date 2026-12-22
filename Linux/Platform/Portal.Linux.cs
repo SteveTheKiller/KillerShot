@@ -83,33 +83,19 @@ internal static class Portal
     /// one in /usr/share/applications; a copy run from a folder writes its own to the person's
     /// applications folder, pointing at itself, so its shortcuts and permissions work the same way. That
     /// one follows the copy when it's moved, and goes once a package has its own, whose menu entry it
-    /// would hide. A file the person changed is left alone.
+    /// would hide. A file the person changed is left alone. The dock's right-click list is in it too, so the app
+    /// also calls this as it starts.
     /// </summary>
-    private static void EnsureDesktopFile()
+    internal static void EnsureDesktopFile()
     {
-        string name = AppId + ".desktop";
         string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } h ? h
             : System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
         var dirs = (Environment.GetEnvironmentVariable("XDG_DATA_DIRS") is { Length: > 0 } d ? d : "/usr/local/share:/usr/share")
             .Split(':', StringSplitOptions.RemoveEmptyEntries)
             // Some desktops search the person's own folder here too, and the file in it is no package's.
             .Where(dir => System.IO.Path.TrimEndingDirectorySeparator(dir) != System.IO.Path.TrimEndingDirectorySeparator(home));
-        // The file format reads each backslash twice, and % starts a field.
-        string exec = App.LaunchCommandLine().Replace("\\", "\\\\").Replace("%", "%%");
-        string entry = "[Desktop Entry]\nType=Application\nName=KillerShot\nComment=Screenshots, screen recording and an image editor\n" +
-            $"Exec={exec} %F\nIcon=killershot\nCategories=Graphics;Utility;\nStartupWMClass=KillerShot\nNoDisplay=true\n";
-        static string WithoutExec(string text) => string.Join('\n', text.Split('\n').Where(line => !line.StartsWith("Exec=", StringComparison.Ordinal)));
-        try
-        {
-            string folder = System.IO.Path.Combine(home, "applications"), own = System.IO.Path.Combine(folder, name);
-            string? written = File.Exists(own) ? File.ReadAllText(own) : null;
-            if (written != null && WithoutExec(written) != WithoutExec(entry)) return;
-            if (dirs.Any(dir => File.Exists(System.IO.Path.Combine(dir, "applications", name)))) { if (written != null) File.Delete(own); return; }
-            if (written == entry) return;
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(own, entry);
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        using var packaged = new StreamReader(typeof(App).Assembly.GetManifestResourceStream("KillerShot.desktop")!);
+        MenuEntry.Keep(home, dirs, packaged.ReadToEnd(), App.LaunchCommandLine());
     }
 
     /// <summary>A string or object path result as text.</summary>

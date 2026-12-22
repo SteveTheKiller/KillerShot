@@ -30,6 +30,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland, the bar with Done and Cancel stays out of scrolling captures. It minimizes before the capture starts, and opening it again from the dock or taskbar brings back Done and Cancel.
 - On Linux under Wayland with more than one screen, a recording checks that the screen you shared is the one with the area you picked, and asks again when it isn't. A recording there covers one screen. If KillerShot is closed by force, nothing goes on reading the screen.
 - On Linux, MP4 recordings show their length and real frame size, as on Windows. MP4s record without GStreamer's "bad" plugins installed, and when GStreamer can't write a recording with sound, KillerShot says why instead of freezing.
+- On Linux under GNOME and Wayland, KillerShot no longer stops responding when its window hides with a tooltip open, and a click on its dock icon opens the window while KillerShot is in the tray.
 - On Linux, a window that was closed maximized goes back to its earlier size and place when you restore it.
 - On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
@@ -55,7 +56,8 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
 - On Linux, Trash Polka's artwork shows in dialogs, message boxes and menus, and dialogs have the theme's round corners.
 - On Linux, Alt+drag moves any of KillerShot's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
-- On Linux, the tray menu has the same captures as on Windows, with saved regions, the repeat and interval captures, Save last, Print last and the captures folder.
+- On Linux, the tray menu has the same captures as on Windows, with saved regions, the repeat and interval captures, Save last, Print last and the captures folder. Each row has the icon it has on Windows, in a color that suits the desktop's light or dark setting.
+- On Linux, right-clicking KillerShot's icon on the dock or taskbar lists Capture, Window, Monitor, All monitors and Record video, in your language. They work with KillerShot open, in the tray or closed, and also on a desktop with no tray, such as plain GNOME. Record video stops a recording that is running.
 - On Linux, the file picker shows the desktop's own file icons and disk names, and KillerShot follows the desktop's settings for wheel speed, drag distance and animations.
 - On Linux, screen readers work under Wayland too and read the icon buttons by name. They can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain or Trash Polka ink, and goes back to your own theme when it stops. Your theme choice isn't changed.

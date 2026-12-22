@@ -11,6 +11,20 @@ for f in "$package" "$rpmfile" "$tarball" "$appimage"; do [ -f "$f" ] || { echo 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
+# The right-click list on the dock or taskbar icon: every action starts this package's program and has an icon and
+# its name in each of the app's languages.
+languages=$(ls "$(dirname "$0")"/../../Strings/*.xaml | wc -l)
+actions() {
+    local id block count=0
+    for id in $(sed -n 's/^Actions=//p' "$1" | tr ';' ' '); do
+        block=$(sed -n "/^\[Desktop Action $id\]$/,/^$/p" "$1")
+        grep -qE "^Exec=$2 --from-menu --(capture( window| monitor| all)?|record)$" <<< "$block" || fail "$3: the action $id does not start $2"
+        grep -q '^Icon=.' <<< "$block" || fail "$3: the action $id has no icon"
+        [ "$(grep -cE '^Name(\[[a-zA-Z_]+\])?=.' <<< "$block")" = "$languages" ] || fail "$3: the action $id is not named in all $languages languages"
+        count=$((count + 1))
+    done
+    [ "$count" = 5 ] || fail "$3: the dock list has $count actions instead of 5"
+}
 
 dpkg-deb --contents "$package" > "$work/contents"
 if awk '$2 != "root/root"' "$work/contents" | grep -q .; then fail "a packaged file does not belong to root"; fi
@@ -34,9 +48,10 @@ app=$root/opt/KillerShot
 [ "$(env -u DISPLAY -u WAYLAND_DISPLAY HOME="$work/clihome" timeout 20 "$app/KillerShot.Cli" version)" = "$version" ] || fail "the packaged command line does not answer"
 entry=$root/usr/share/applications/net.thekiller.KillerShot.desktop
 [ -f "$entry" ] || fail "the menu entry is not named for the app id the portals check"
-program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$entry")
+program=$(sed -n '/^\[Desktop Action/q; s/^Exec=\([^ ]*\).*/\1/p' "$entry")
 [ -x "$root$program" ] || fail "the menu entry starts $program, which is not in the package"
-[ -f "$root/usr/share/icons/hicolor/256x256/apps/$(sed -n 's/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+[ -f "$root/usr/share/icons/hicolor/256x256/apps/$(sed -n '/^\[Desktop Action/q; s/^Icon=//p' "$entry").png" ] || fail "the menu entry's icon is missing"
+actions "$entry" "$program" "the packages"   # the RPM's copy is compared with this one below
 [ -f "$app/libe_sqlcipher.so" ] || fail "SQLCipher is missing, so the capture library cannot open"
 [ -s "$root/usr/share/doc/killershot/copyright" ] || fail "the license is missing"
 for part in skiasharp harfbuzzsharp ilcompiler; do
@@ -82,6 +97,7 @@ mkdir "$work/untar"
 tar -xzf "$tarball" -C "$work/untar"
 for f in KillerShot libe_sqlcipher.so net.thekiller.KillerShot.desktop killershot.png doc/copyright; do [ -e "$work/untar/KillerShot/$f" ] || fail "the tarball has no $f"; done
 [ -x "$work/untar/KillerShot/KillerShot" ] || fail "the tarball's KillerShot cannot be started"
+cmp -s "$entry" "$work/untar/KillerShot/net.thekiller.KillerShot.desktop" || fail "the tarball's menu entry differs from the .deb's"
 untarred=$(cd "$work/untar/KillerShot" && LD_LIBRARY_PATH="$PWD" ldd ./KillerShot ./*.so | grep "not found" || true)
 [ -z "$untarred" ] || fail "libraries the unpacked app links to are not on this system: $untarred"
 (cd "$work/untar" && find KillerShot ! -type d | sort) | sed -n 's:^KillerShot/::p' | grep -vE '^(doc/|net\.thekiller\.KillerShot\.desktop$|killershot\.png$)' | sort > "$work/tar-app"
@@ -97,6 +113,7 @@ squash=$work/squashfs-root
 for f in $(cd "$app" && ls); do cmp -s "$app/$f" "$squash/usr/lib/killershot/$f" || fail "$f differs between the AppImage and the .deb"; done
 aentry=$squash/net.thekiller.KillerShot.desktop
 grep -qx 'Exec=KillerShot --open %f' "$aentry" || fail "the AppImage menu entry starts a fixed path"
+actions "$aentry" KillerShot "the AppImage"
 grep -qx "X-AppImage-Version=$version" "$aentry" || fail "the AppImage version is not in its menu entry"
 [ -f "$squash/killershot.png" ] && [ -L "$squash/.DirIcon" ] || fail "the AppImage has no icon"
 [ -s "$squash/usr/share/doc/killershot/copyright" ] && [ -s "$squash/usr/share/doc/killershot/appimage-runtime-LICENSE.txt" ] || fail "the AppImage has no licenses"
