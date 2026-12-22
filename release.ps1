@@ -155,7 +155,7 @@ function Update-LandingFacts {
         (& $sumRow $ExePath 'Windows 10/11 x64'),
         (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer')
     ) + @(foreach ($p in $LinuxPaths) {
-        $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE Leap 16, Tumbleweed x64' } else { 'Any Linux x64' }
+        $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE Leap 16, Tumbleweed x64' } elseif ($p.EndsWith('.AppImage')) { 'Any Linux x64, no install' } else { 'Any Linux x64' }
         & $sumRow $p $label
     }) + @(
         (& $sumRow $SourceZipPath 'Source code')
@@ -402,10 +402,11 @@ Write-Host "`n==> Building the Linux packages..." -ForegroundColor Cyan
 $deb = Join-Path $releaseDir 'KillerShot-linux-amd64.deb'
 $rpm = Join-Path $releaseDir 'KillerShot-linux-x86_64.rpm'
 $tgz = Join-Path $releaseDir 'KillerShot-linux-x86_64.tar.gz'
-foreach ($f in $deb, $rpm, $tgz) { if (-not (Test-Path -LiteralPath $f)) { throw "Linux package not produced: $f" } }
+$appImage = Join-Path $releaseDir 'KillerShot-x86_64.AppImage'
+foreach ($f in $deb, $rpm, $tgz, $appImage) { if (-not (Test-Path -LiteralPath $f)) { throw "Linux package not produced: $f" } }
 
 # --- 11. SHA256SUMS.txt ---
-$assets = @($exe, $storeExe, $deb, $rpm, $tgz, $licenseOut) + $thirdPartyLicenses + @($srcZip)
+$assets = @($exe, $storeExe, $deb, $rpm, $tgz, $appImage, $licenseOut) + $thirdPartyLicenses + @($srcZip)
 $sumsPath = Join-Path $releaseDir "SHA256SUMS.txt"
 # A Linux AppImage update takes only a signed list that names the release it is offered, so an older signed list can't
 # take an app back a version (KillerUI Linux/Kit/LinuxUpdateRules.cs SignedReleaseIsNewer).
@@ -502,7 +503,7 @@ if ($DryRun) {
     # The landing facts are written only on a real release, after the GitHub release exists. A dry
     # run checks that every one of them can still be found, so changed markup turns up here.
     Write-Host "`n==> Checking the landing page release facts..." -ForegroundColor Cyan
-    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz) -CheckOnly
+    $null = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz, $appImage) -CheckOnly
     Write-Host "`n==> DryRun: stopping before tag and release. Notes: $notesFile" -ForegroundColor Yellow
     if (-not $SkipSign) { Write-Host "    SHA256SUMS.txt.sig would be published with the other files." }
     exit 0
@@ -540,7 +541,7 @@ try {
     # After the release exists, so the site never announces a version whose download is not up
     # yet. Only shot-landing changes; it is committed and pushed on its own.
     Write-Host "`n==> Updating the landing page release facts..." -ForegroundColor Cyan
-    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz)
+    $pages = Update-LandingFacts -Version $Version -ReleaseDate $releaseDate -ExePath $exe -StoreExePath $storeExe -SourceZipPath $srcZip -LinuxPaths @($deb, $rpm, $tgz, $appImage)
     if ($pages.Count) {
         $siteCommitFiles = @($pages | ForEach-Object { Join-Path (Join-Path $PSScriptRoot 'shot-landing') $_ })
         git add -- @siteCommitFiles
