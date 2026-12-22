@@ -12,7 +12,7 @@ namespace KillerShot.Services
 
     internal static class LinuxUpdate
     {
-        private const string Repo = "https://packages.killertools.net";
+        private const string Repo = LinuxUpdateRules.Repo;
 
         /// <summary>The release asset an AppImage copy updates to, such as "KillerApp-x86_64.AppImage". Null when the app
         /// ships no AppImage: an AppImage copy then opens the release page like a tarball.</summary>
@@ -62,10 +62,7 @@ namespace KillerShot.Services
         internal static string Command(LinuxInstall kind, string package)
         {
             if (kind == LinuxInstall.Deb)
-                return (Exists("/etc/apt/sources.list.d/killertools.sources") ? ""
-                    : $"sudo curl -fsSL -o /usr/share/keyrings/killertools.gpg {Repo}/killertools.gpg && "
-                    + $"sudo curl -fsSL -o /etc/apt/sources.list.d/killertools.sources {Repo}/killertools.sources && ")
-                    + $"sudo apt update && sudo apt install --only-upgrade {package}";
+                return LinuxUpdateRules.AptCommand(Exists("/etc/apt/sources.list.d/killertools.sources"), package);
             if (Exists("/usr/bin/zypper"))
                 return (Exists("/etc/zypp/repos.d/killertools.repo") ? "" : $"sudo zypper addrepo {Repo}/killertools.repo && ")
                     + $"sudo zypper refresh && sudo zypper update {package}";
