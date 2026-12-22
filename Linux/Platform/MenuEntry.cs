@@ -32,19 +32,33 @@ internal static class MenuEntry
         return $"{text}{Check}{Sum(text + list)}\n{list}";
     }
 
-    /// <summary>Writes this copy's entry, or brings it up to date after the copy moved or its list changed. It goes once a package has
+    /// <summary>Writes this copy's entry and its icon, or brings the entry up to date after the copy moved or its list changed. It goes once a package has
     /// its own, whose place in the menu it would take. An entry the person changed is left alone.</summary>
     /// <param name="home">The person's data folder.</param>
     /// <param name="shared">The system's data folders.</param>
-    internal static void Keep(string home, IEnumerable<string> shared, string packaged, string command)
+    /// <param name="icon">The picture the entry names. Only a package puts it among the system's icons.</param>
+    internal static void Keep(string home, IEnumerable<string> shared, string packaged, string command, byte[] icon)
     {
         string folder = Path.Combine(home, "applications"), own = Path.Combine(folder, Name);
+        string pictures = Path.Combine(home, "icons", "hicolor", "256x256", "apps"), picture = Path.Combine(pictures, "killershot.png");
         lock (Writing)
             try
             {
                 string? written = File.Exists(own) ? File.ReadAllText(own) : null;
                 if (written != null && !Ours(written)) return;
-                if (shared.Any(dir => File.Exists(Path.Combine(dir, "applications", Name)))) { if (written != null) File.Delete(own); return; }
+                if (shared.Any(dir => File.Exists(Path.Combine(dir, "applications", Name))))
+                {
+                    if (written == null) return;
+                    File.Delete(own);
+                    if (File.Exists(picture) && File.ReadAllBytes(picture).AsSpan().SequenceEqual(icon)) File.Delete(picture);
+                    return;
+                }
+                // The icon goes first, so it's there when the desktop reads the entry.
+                if (!File.Exists(picture))
+                {
+                    Directory.CreateDirectory(pictures);
+                    File.WriteAllBytes(picture, icon);
+                }
                 string entry = Text(packaged, command);
                 if (written == entry) return;
                 Directory.CreateDirectory(folder);

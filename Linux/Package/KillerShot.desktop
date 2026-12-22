@@ -11,7 +11,7 @@ Keywords=screenshot;capture;screen;record;recording;gif;annotate;editor;
 MimeType=image/png;image/jpeg;image/bmp;image/gif;image/tiff;
 StartupWMClass=KillerShot
 StartupNotify=false
-Actions=capture;window;monitor;all-monitors;record;
+Actions=capture;monitor;all-monitors;record;
 
 [Desktop Action capture]
 Name=Capture
@@ -44,38 +44,6 @@ Name[zh_CN]=截图
 Name[zh_TW]=擷取
 Icon=camera-photo
 Exec=/opt/KillerShot/KillerShot --from-menu --capture
-
-[Desktop Action window]
-Name=Window
-Name[ar]=نافذة
-Name[bn]=উইন্ডো
-Name[cs]=Okno
-Name[de]=Fenster
-Name[es]=Ventana
-Name[fa]=پنجره
-Name[fr]=Fenêtre
-Name[he]=חלון
-Name[hi]=विंडो
-Name[hu]=Ablak
-Name[id]=Jendela
-Name[it]=Finestra
-Name[ja]=ウィンドウ
-Name[kk]=Терезе
-Name[ko]=창
-Name[nb]=Vindu
-Name[pl]=Okno
-Name[pt]=Janela
-Name[ru]=Окно
-Name[sl]=Okno
-Name[sv]=Fönster
-Name[tr]=Pencere
-Name[uk]=Вікно
-Name[ur]=ونڈو
-Name[vi]=Cửa sổ
-Name[zh_CN]=窗口
-Name[zh_TW]=視窗
-Icon=preferences-system-windows
-Exec=/opt/KillerShot/KillerShot --from-menu --capture window
 
 [Desktop Action monitor]
 Name=Monitor

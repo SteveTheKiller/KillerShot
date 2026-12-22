@@ -95,7 +95,9 @@ internal static class Portal
             // Some desktops search the person's own folder here too, and the file in it is no package's.
             .Where(dir => System.IO.Path.TrimEndingDirectorySeparator(dir) != System.IO.Path.TrimEndingDirectorySeparator(home));
         using var packaged = new StreamReader(typeof(App).Assembly.GetManifestResourceStream("KillerShot.desktop")!);
-        MenuEntry.Keep(home, dirs, packaged.ReadToEnd(), App.LaunchCommandLine());
+        using var icon = new MemoryStream();
+        using (var picture = typeof(App).Assembly.GetManifestResourceStream("killershot.png")!) picture.CopyTo(icon);
+        MenuEntry.Keep(home, dirs, packaged.ReadToEnd(), App.LaunchCommandLine(), icon.ToArray());
     }
 
     /// <summary>A string or object path result as text.</summary>

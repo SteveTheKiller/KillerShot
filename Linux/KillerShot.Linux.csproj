@@ -75,6 +75,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <EmbeddedResource Include="Package\KillerShot.desktop" LogicalName="KillerShot.desktop" />
+    <EmbeddedResource Include="..\Resources\kst-icon.png" LogicalName="killershot.png" />
   </ItemGroup>
   <!-- translate.py turns the WPF XAML into gen before every build; nothing under gen is edited or committed.
        Kit is KillerUI's Linux/Kit, copied: change it there first. -->

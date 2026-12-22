@@ -12,11 +12,11 @@ internal static class Program
     private const string Old = "[Desktop Entry]\nType=Application\nName=KillerShot\nComment=Screenshots, screen recording and an image editor\n" +
         "Exec=/home/me/old/KillerShot %F\nIcon=killershot\nCategories=Graphics;Utility;\nStartupWMClass=KillerShot\nNoDisplay=true\n";
 
-    // Each action, the words the tray menu has for it, and what it runs.
+    // Each action, the words the tray menu has for it, and what it runs. Window isn't one: Wayland shows no program's
+    // windows to another, so there it would save the whole screen, and the file can't list it for X11 alone.
     private static readonly (string Id, string Text, string Arguments)[] Actions =
     [
         ("capture", "Str_Btn_Capture", "--from-menu --capture"),
-        ("window", "Str_Mode_Window", "--from-menu --capture window"),
         ("monitor", "Str_Mode_Monitor", "--from-menu --capture monitor"),
         ("all-monitors", "Str_Mode_AllMonitors", "--from-menu --capture all"),
         ("record", "Str_Tray_Record", "--from-menu --record"),
@@ -56,12 +56,20 @@ internal static class Program
         string work = Path.Combine(Path.GetTempPath(), "KillerShot-dock-" + Guid.NewGuid().ToString("N"));
         string home = Path.Combine(work, "home"), system = Path.Combine(work, "system"), file = Path.Combine(home, "applications", "net.thekiller.KillerShot.desktop");
         string package = Path.Combine(system, "applications", "net.thekiller.KillerShot.desktop");
-        void Keep(string command, string? source = null) => MenuEntry.Keep(home, [system], source ?? packaged, command);
+        string picture = Path.Combine(home, "icons", "hicolor", "256x256", "apps", "killershot.png");
+        byte[] icon = [1, 2, 3], other = [4, 5];
+        bool Has(byte[] bytes) => File.Exists(picture) && File.ReadAllBytes(picture).SequenceEqual(bytes);
+        void Keep(string command) => MenuEntry.Keep(home, [system], packaged, command, icon);
         void Put(string text) { Directory.CreateDirectory(Path.GetDirectoryName(file)!); File.WriteAllText(file, text); }
         try
         {
             Keep("/new/KillerShot");
             Say("a first start writes the entry", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
+            // The entry names its icon, and only a package puts that in the desktop's icons. Plasma's taskbar was blank without it.
+            Say("and the icon it names", groups["Desktop Entry"]["Icon"] == "killershot" && mine["Desktop Entry"]["Icon"] == "killershot" && Has(icon));
+            if (File.Exists(picture)) File.Delete(picture);
+            Keep("/new/KillerShot");
+            Say("an entry with no icon gets it", Has(icon));
             Keep("/moved/KillerShot");
             Say("it follows a copy that was moved", File.ReadAllText(file) == MenuEntry.Text(packaged, "/moved/KillerShot"));
             Put(Old);
@@ -82,8 +90,13 @@ internal static class Program
             {
                 Put(written);
                 Keep("killershot");
-                Say($"{what} goes once a package has its own", !File.Exists(file));
+                Say($"{what} goes once a package has its own, with its icon", !File.Exists(file) && !File.Exists(picture));
             }
+            Put(MenuEntry.Text(packaged, "/new/KillerShot"));
+            Directory.CreateDirectory(Path.GetDirectoryName(picture)!);
+            File.WriteAllBytes(picture, other);
+            Keep("killershot");
+            Say("an icon the person chose stays", !File.Exists(file) && Has(other));
             Keep("killershot");
             Say("and none is written beside a package's", !File.Exists(file));
         }

@@ -18,12 +18,12 @@ actions() {
     local id block count=0
     for id in $(sed -n 's/^Actions=//p' "$1" | tr ';' ' '); do
         block=$(sed -n "/^\[Desktop Action $id\]$/,/^$/p" "$1")
-        grep -qE "^Exec=$2 --from-menu --(capture( window| monitor| all)?|record)$" <<< "$block" || fail "$3: the action $id does not start $2"
+        grep -qE "^Exec=$2 --from-menu --(capture( monitor| all)?|record)$" <<< "$block" || fail "$3: the action $id does not start $2"
         grep -q '^Icon=.' <<< "$block" || fail "$3: the action $id has no icon"
         [ "$(grep -cE '^Name(\[[a-zA-Z_]+\])?=.' <<< "$block")" = "$languages" ] || fail "$3: the action $id is not named in all $languages languages"
         count=$((count + 1))
     done
-    [ "$count" = 5 ] || fail "$3: the dock list has $count actions instead of 5"
+    [ "$count" = 4 ] || fail "$3: the dock list has $count actions instead of 4"
 }
 
 dpkg-deb --contents "$package" > "$work/contents"
