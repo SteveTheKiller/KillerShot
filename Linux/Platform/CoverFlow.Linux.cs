@@ -246,7 +246,10 @@ internal sealed partial class CoverFlow
 
     // ---- screen readers ----
 
+    private protected override Avalonia.Automation.Peers.AutomationPeer NativePeer() => new CarouselPeer(this, nameof(CoverFlow));
+
     /// <summary>Avalonia's peer reads the name from AutomationProperties and tells screen readers
-    /// when it changes, so there is nothing more to raise.</summary>
-    private static void TellReadersName(string name) { }
+    /// when it changes, so only the captures and the selected one are left to raise.</summary>
+    private void TellReadersName(string name) =>
+        (Avalonia.Automation.Peers.ControlAutomationPeer.FromElement(this) as CarouselPeer)?.Refresh();
 }

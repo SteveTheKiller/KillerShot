@@ -33,7 +33,10 @@ internal static class WpfMouse
 internal abstract class PeeredSurface : DrawnElement
 {
     private protected abstract WpfPeer? WpfPeer();
-    protected sealed override AvaloniaPeer OnCreateAutomationPeer() => WpfPeer() is { } peer ? PeerBridge.For(this, peer) : base.OnCreateAutomationPeer();
+    /// <summary>One of Avalonia's own peers, for an element with items in it, which the bridge cannot carry.</summary>
+    private protected virtual AvaloniaPeer? NativePeer() => null;
+    protected sealed override AvaloniaPeer OnCreateAutomationPeer() =>
+        NativePeer() ?? (WpfPeer() is { } peer ? PeerBridge.For(this, peer) : base.OnCreateAutomationPeer());
 }
 
 /// <summary>A drawn element with WPF's per-button mouse calls: the base for CoverFlow and SceneStage.</summary>
@@ -181,7 +184,18 @@ public class DrawnCanvas : Avalonia.Controls.Canvas
 internal abstract class PeeredStackPanel : Avalonia.Controls.StackPanel
 {
     private protected abstract WpfPeer? WpfPeer();
-    protected sealed override AvaloniaPeer OnCreateAutomationPeer() => WpfPeer() is { } peer ? PeerBridge.For(this, peer) : base.OnCreateAutomationPeer();
+    protected sealed override AvaloniaPeer OnCreateAutomationPeer() => WpfPeer() switch
+    {
+        null => base.OnCreateAutomationPeer(),
+        { } peer when peer is IInvokeProvider action => new Invokable(this, peer, action),
+        { } peer => PeerBridge.For(this, peer),
+    };
+
+    /// <summary>The kit's bridge with the peer's action, which the bridge leaves out.</summary>
+    private sealed class Invokable(Avalonia.Controls.Control owner, WpfPeer peer, IInvokeProvider action) : PeerBridge(owner, peer), IInvokeProvider
+    {
+        public void Invoke() => action.Invoke();
+    }
 }
 
 /// <summary>A stack panel that draws under its children: the collection header's base.</summary>
