@@ -140,10 +140,12 @@ internal static class TrayPictures
         ushort index = font.CharacterToGlyphMap.GetGlyph(char.ConvertToUtf32(glyph, 0));
         if (index == 0) return null;   // the font has no such glyph
         var ink = _scheme switch { 1 => Color.FromRgb(0xF2, 0xF2, 0xF2), 2 => Color.FromRgb(0x2B, 0x2B, 0x2B), _ => Color.FromRgb(0x89, 0x89, 0x89) };
-        var picture = new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(Size, Size));
+        // MATE's own tray doesn't shrink a picture, so at 64 pixels the menu would be too tall for the screen.
+        int size = (Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "").Split(':').Contains("MATE") ? 16 : Size;
+        var picture = new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(size, size));
         using (var drawing = picture.CreateDrawingContext())
         {
-            var run = new Avalonia.Media.GlyphRun(font, Size, glyph.AsMemory(), [index], new Point(0, Size));   // the font sits on its baseline
+            var run = new Avalonia.Media.GlyphRun(font, size, glyph.AsMemory(), [index], new Point(0, size));   // the font sits on its baseline
             drawing.DrawGeometry(new SolidColorBrush(ink, usable ? 1 : 0.45), null, run.BuildGeometry());
         }
         // Avalonia encodes the picture while it answers the desktop, where a failure would cost the whole menu. Try it here first.
