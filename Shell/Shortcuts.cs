@@ -29,8 +29,9 @@ namespace KillerShot.Shell
             if (_recording != null) { RecorderKey(e); return; }
             // An album switch is replacing the picture: no shortcut may change it meanwhile.
             if (_albumSwitchFrozen) { e.Handled = true; return; }
+            // Alt chords arrive as Key.System with the key in SystemKey on Windows, and as the key itself on Linux.
             // Alt+Shift+arrow docks the collection strip, or folds it on its own side.
-            var dockKey = e.Key == Key.System ? e.SystemKey : e.Key;
+            var dockKey =e.Key == Key.System ? e.SystemKey : e.Key;
             if (!AnyOverlayOpen && (dockKey is Key.Left or Key.Right ? NavigationDock.HandleKey(e)
                 : StripDock.HandleKey(e))) return;
 
@@ -112,7 +113,7 @@ namespace KillerShot.Shell
 
             // Alt+F3 keeps the title bar's search field open or lets it rest as its magnifier (TitleSearch.cs),
             // as in KillerNotes.
-            if (alt && !ctrl && !shift && e.Key == Key.System && e.SystemKey == Key.F3)
+            if (alt && !ctrl && !shift && dockKey == Key.F3)
             {
                 if (!e.IsRepeat) ToggleSearchBar();
                 e.Handled = true;
@@ -139,7 +140,7 @@ namespace KillerShot.Shell
 
             // Alt+Shift+G, the family Film Grain chord. A text field takes no Alt chords, so it is
             // safe while typing.
-            if (alt && shift && !ctrl && e.Key == Key.System && e.SystemKey == Key.G)
+            if (alt && shift && !ctrl && dockKey == Key.G)
             {
                 if (!e.IsRepeat) _themePicker.ToggleFilmGrain();
                 e.Handled = true;
@@ -148,29 +149,28 @@ namespace KillerShot.Shell
 
             // Alt+Shift+T and Alt+Shift+L open the rail's theme and language menus, beside the
             // family's Alt+Shift+G film grain chord.
-            if (alt && shift && !ctrl && e.Key == Key.System && e.SystemKey is Key.T or Key.L)
+            if (alt && shift && !ctrl && dockKey is Key.T or Key.L)
             {
                 if (!e.IsRepeat)
                 {
-                    if (e.SystemKey == Key.T) _themePicker.Toggle(); else _languageMenu.Open();
+                    if (dockKey == Key.T) _themePicker.Toggle(); else _languageMenu.Open();
                 }
                 e.Handled = true;
                 return;
             }
 
             // Alt+1 to Alt+9 capture the saved regions in the order the Saved regions menu lists them.
-            if (alt && !ctrl && !shift && e.Key == Key.System && e.SystemKey is >= Key.D1 and <= Key.D9)
+            if (alt && !ctrl && !shift && dockKey is >= Key.D1 and <= Key.D9)
             {
-                int index = e.SystemKey - Key.D1;
+                int index = dockKey - Key.D1;
                 if (!e.IsRepeat && App.Instance.Capture is { } capture && index < Services.RegionMemory.Presets.Count)
                     _ = capture.CapturePreset(Services.RegionMemory.Presets[index]);
                 e.Handled = true;
                 return;
             }
 
-            // Alt+M hides or shows the toolbar, as in KillerPDF. Alt combinations arrive as
-            // Key.System with the letter in SystemKey.
-            if (alt && !ctrl && e.Key == Key.System && e.SystemKey == Key.M)
+            // Alt+M hides or shows the toolbar, as in KillerPDF.
+            if (alt && !ctrl && dockKey == Key.M)
             {
                 ToggleToolbarHidden();
                 e.Handled = true;

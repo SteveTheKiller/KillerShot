@@ -53,6 +53,8 @@
     <WindowsOnly Include="..\Services\PrintScreenHelper.cs;..\Services\RenderModeService.cs;..\Files\ShellContextMenu.cs" />
     <!-- Programs as .exe files and Simple MAPI mail; Linux/Platform/Handoff.Linux.cs has desktop entries and the portal. -->
     <WindowsOnly Include="..\Services\Handoff.Windows.cs" />
+    <!-- It reads the language list from the assembly's WPF resources, which this build has none of; gen has the list. -->
+    <WindowsOnly Include="..\Services\ShippedLanguages.cs" />
     <!-- The embedded e_sqlcipher.dll and its kernel32 loader; the package puts libe_sqlcipher.so beside the app. -->
     <WindowsOnly Include="..\Services\SqlCipherBootstrap.cs" />
     <!-- The album change signal is a named event, which .NET has only on Windows; Linux/Platform uses sockets. -->
@@ -61,11 +63,11 @@
     <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>
   <ItemGroup>
-    <!-- gen has each page's mouse, key and text events. Its ShippedLanguages.cs is the one file the shared folder already has. -->
-    <Compile Include="**\*.cs" Exclude="bin\**;obj\**;gen\ShippedLanguages.cs" />
+    <!-- gen has each page's mouse, key and text events, and the languages in Strings. -->
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**" />
     <!-- Shared with the Windows app, same file on disk. -->
     <Compile Include="..\KillerShot.Cli\Program.cs" Link="Cli\Program.cs" />
-    <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs;..\Services\ShippedLanguages.cs" />
+    <Compile Include="..\Services\ThemeManager.cs;..\Services\AppTheme.cs;..\Services\ThemeAccentRules.cs;..\Services\UiFontStack.cs;..\Services\ColorContrast.cs;..\Services\FilmGrain.cs;..\Services\LocaleManager.cs;..\Services\TranslationFileReader.cs;..\Services\LayoutDirection.cs;..\Services\LayoutDirection.Wiring.cs" />
     <Compile Include="..\Services\CaptureLibrary*.cs;..\Services\Settings.cs;..\Services\AppInfo.cs;..\Services\ReleaseNotes.cs;..\Services\WebLink.cs;..\Services\SingleFlight.cs;..\Services\SaveFileNamePolicy.cs;..\Services\ThumbnailCache.cs" Exclude="@(WindowsOnly)" />
     <Compile Include="..\Controls\GlyphContentConverter.cs;..\Controls\GrainTexture.cs;..\Controls\TrashPolkaInk.cs;..\Controls\TabSurfaceBorder.cs;..\Controls\TabTuck.cs;..\Controls\TabTitleScroll.cs;..\Controls\PickerBorder.cs;..\Controls\FooterLink.cs;..\Controls\CardBuilder.cs;..\Controls\AccentShadow.cs;..\Controls\AccessibleControls.cs;..\Controls\WheelScroll.cs;..\Controls\LanguageFlags.cs;..\Controls\CapCenterMargin.cs;..\Controls\Anim.cs;..\Controls\FadeCompletion.cs;..\Controls\TooltipTextConverter.cs" />
     <Compile Include="..\App.Documents.cs;..\Qr\*.cs;..\Editor\*.cs;..\Files\*.cs;..\Features\**\*.cs;..\Controls\*.cs;..\Services\*.cs;..\Shell\*.cs;..\Capture\*.cs;..\Scenes\Core\*.cs;..\Scenes\Windows\FeedPixels.cs;..\Scenes\Windows\PictureFeed.cs;..\Scenes\Windows\SceneArt.cs;..\Scenes\Windows\SceneGrabber.cs;..\Scenes\Windows\SceneStudio.cs;..\Scenes\Windows\WindowsFeeds.cs" Exclude="@(Compile);..\Shell\SelfTest*.cs;@(WindowsOnly)" />

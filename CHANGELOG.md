@@ -6,7 +6,8 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 
 ### Fixed
 - On Linux, clicking in the window no longer freezes KillerShot.
-- On Linux, the main window's keyboard shortcuts work, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it.
+- On Linux, the language menu lists all 28 languages instead of only English.
+- On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it.
 - On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash.
 - On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
