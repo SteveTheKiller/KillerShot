@@ -21,10 +21,15 @@ namespace KillerShot.Files
         {
             if (string.IsNullOrEmpty(path)) return string.Empty;
 #if !(NET48 || WINDOWS)
-            // Linux has no shell to name a type, so the column shows the extension.
-            if (!isDirectory) return ExtensionOf(path).TrimStart('.').ToUpperInvariant();
-#endif
-
+            // The desktop's own names (Linux/Platform/MimeNames.Linux.cs), or the extension for a type it has none for.
+            string ending = isDirectory ? FolderKey : ExtensionOf(path);
+            lock (Cache)
+                if (Cache.TryGetValue(ending, out var known)) return known;
+            string type = (isDirectory ? KillerShot.Services.MimeNames.ForFolder() : KillerShot.Services.MimeNames.ForFile("file" + ending))
+                          ?? (isDirectory ? string.Empty : ending.TrimStart('.').ToUpperInvariant());
+            lock (Cache) Cache[ending] = type;
+            return type;
+#else
             // A drive root is the one directory whose type is not "File folder", and the shell
             // only knows which kind of disk it is by looking at it.
             bool isRoot = isDirectory && path.Length <= 3 && path.Length >= 2 && path[1] == ':';
@@ -40,6 +45,7 @@ namespace KillerShot.Files
 
             lock (Cache) Cache[key] = name;
             return name;
+#endif
         }
 
         // Path.GetExtension throws on the characters a virtual archive path can carry, and all
