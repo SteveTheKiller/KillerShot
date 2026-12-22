@@ -39,7 +39,9 @@ internal static class Program
         }
 
         // What a folder copy writes: the same list, starting itself, and still hidden from the menu.
-        string own = MenuEntry.Text(packaged, "/home/me/KillerShot/KillerShot");
+        byte[] icon = [1, 2, 3];
+        string Text(string from, string command) => MenuEntry.Text(from, command, icon);
+        string own = Text(packaged,"/home/me/KillerShot/KillerShot");
         var mine = Groups(own);
         Say("a folder copy's entry stays out of the menu", mine["Desktop Entry"]["NoDisplay"] == "true" && !own.Contains("MimeType"));
         Say("it opens this copy", mine["Desktop Entry"]["Exec"] == "/home/me/KillerShot/KillerShot %F");
@@ -51,48 +53,91 @@ internal static class Program
             && mine["Desktop Entry"].GetValueOrDefault("StartupNotify") == "false");
         Say("and starts nothing in /opt", !own.Contains("/opt/"));
         Say("a path with a percent sign or a backslash is written as the format reads it",
-            Groups(MenuEntry.Text(packaged, "\"/a\\\\b/100%/k\""))["Desktop Action record"]["Exec"] == "\"/a\\\\\\\\b/100%%/k\" --from-menu --record");
+            Groups(Text(packaged,"\"/a\\\\b/100%/k\""))["Desktop Action record"]["Exec"] == "\"/a\\\\\\\\b/100%%/k\" --from-menu --record");
 
         string work = Path.Combine(Path.GetTempPath(), "KillerShot-dock-" + Guid.NewGuid().ToString("N"));
         string home = Path.Combine(work, "home"), system = Path.Combine(work, "system"), file = Path.Combine(home, "applications", "net.thekiller.KillerShot.desktop");
         string package = Path.Combine(system, "applications", "net.thekiller.KillerShot.desktop");
         string picture = Path.Combine(home, "icons", "hicolor", "256x256", "apps", "killershot.png");
-        byte[] icon = [1, 2, 3], other = [4, 5];
+        byte[] other = [4, 5];
         bool Has(byte[] bytes) => File.Exists(picture) && File.ReadAllBytes(picture).SequenceEqual(bytes);
         void Keep(string command) => MenuEntry.Keep(home, [system], packaged, command, icon);
         void Put(string text) { Directory.CreateDirectory(Path.GetDirectoryName(file)!); File.WriteAllText(file, text); }
         try
         {
             Keep("/new/KillerShot");
-            Say("a first start writes the entry", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
+            Say("a first start writes the entry", File.ReadAllText(file) == Text(packaged,"/new/KillerShot"));
             // The entry names its icon, and only a package puts that in the desktop's icons. Plasma's taskbar was blank without it.
             Say("and the icon it names", groups["Desktop Entry"]["Icon"] == "killershot" && mine["Desktop Entry"]["Icon"] == "killershot" && Has(icon));
             if (File.Exists(picture)) File.Delete(picture);
             Keep("/new/KillerShot");
             Say("an entry with no icon gets it", Has(icon));
             Keep("/moved/KillerShot");
-            Say("it follows a copy that was moved", File.ReadAllText(file) == MenuEntry.Text(packaged, "/moved/KillerShot"));
+            Say("it follows a copy that was moved", File.ReadAllText(file) == Text(packaged,"/moved/KillerShot"));
             Put(Old);
             Keep("/new/KillerShot");
-            Say("2.0.0's entry gets the list", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
-            Put(MenuEntry.Text(packaged.Replace("Name[de]=", "Name[de]=Alt "), "/new/KillerShot"));
+            Say("2.0.0's entry gets the list", File.ReadAllText(file) == Text(packaged,"/new/KillerShot"));
+            Put(Text(packaged.Replace("Name[de]=", "Name[de]=Alt "), "/new/KillerShot"));
             Keep("/new/KillerShot");
-            Say("so does one with another version's list", File.ReadAllText(file) == MenuEntry.Text(packaged, "/new/KillerShot"));
-            foreach (var (what, changed) in new[] { ("2.0.0's entry", Old), ("an entry with the list", MenuEntry.Text(packaged, "/new/KillerShot")) })
+            Say("so does one with another version's list", File.ReadAllText(file) == Text(packaged,"/new/KillerShot"));
+            foreach (var (what, changed) in new[] { ("2.0.0's entry", Old), ("an entry with the list", Text(packaged,"/new/KillerShot")) })
             {
                 Put(changed.Replace("NoDisplay=true", "NoDisplay=false"));
                 Keep("/other/KillerShot");
                 Say($"{what} the person changed is left alone", File.ReadAllText(file) == changed.Replace("NoDisplay=true", "NoDisplay=false"));
             }
+            foreach (var (what, from, to) in new[] { ("the command", "KillerShot %F", "KillerShot --x11 %F"), ("a command in the list", "--capture monitor", "--capture region") })
+            {
+                File.Delete(file);
+                Keep("/new/KillerShot");
+                string changed = File.ReadAllText(file).Replace(from, to);
+                Put(changed);
+                Keep("/new/KillerShot");
+                Say($"an entry where the person changed {what} is left alone", changed.Contains(to) && File.ReadAllText(file) == changed);
+            }
+
+            // Another version's icon replaces the one KillerShot wrote, and never one the person chose.
+            File.Delete(file);
+            File.Delete(picture);
+            Keep("/new/KillerShot");
+            byte[] first = icon;
+            icon = [6, 7, 8];
+            Keep("/new/KillerShot");
+            Say("another version brings its icon", Has(icon));
+            File.WriteAllBytes(picture, other);
+            icon = [9];
+            Keep("/new/KillerShot");
+            Say("but not over one the person chose", Has(other));
+            icon = first;
+            File.Delete(picture);
+
+            // A folder of icons KillerShot can't write to, here because a file has its name.
+            string pictures = Path.Combine(home, "icons");
+            Directory.Delete(pictures, true);
+            File.WriteAllText(pictures, "");
+            File.Delete(file);
+            Keep("/new/KillerShot");
+            Say("an icon that can't be written doesn't cost the entry", File.Exists(file));
+            File.Delete(pictures);
+
             Directory.CreateDirectory(Path.GetDirectoryName(package)!);
             File.WriteAllText(package, packaged);
-            foreach (var (what, written) in new[] { ("2.0.0's entry", Old), ("an entry with the list", MenuEntry.Text(packaged, "/new/KillerShot")) })
+            File.Delete(file);
+            string elsewhere = package + ".away";
+            File.Move(package, elsewhere);
+            Keep("/new/KillerShot");
+            icon = [6, 7, 8];
+            File.Move(elsewhere, package);
+            Keep("killershot");
+            Say("another version's package takes the older icon away too", !File.Exists(file) && !File.Exists(picture));
+            icon = first;
+            foreach (var (what, written) in new[] { ("2.0.0's entry", Old), ("an entry with the list", Text(packaged,"/new/KillerShot")) })
             {
                 Put(written);
                 Keep("killershot");
                 Say($"{what} goes once a package has its own, with its icon", !File.Exists(file) && !File.Exists(picture));
             }
-            Put(MenuEntry.Text(packaged, "/new/KillerShot"));
+            Put(Text(packaged,"/new/KillerShot"));
             Directory.CreateDirectory(Path.GetDirectoryName(picture)!);
             File.WriteAllBytes(picture, other);
             Keep("killershot");

@@ -10,7 +10,7 @@ namespace KillerShot.Capture;
 /// </summary>
 internal static class MenuEntry
 {
-    private const string Name = "net.thekiller.KillerShot.desktop", Packaged = "/opt/KillerShot/KillerShot", Check = "X-KillerShot-Check=";
+    private const string Name = "net.thekiller.KillerShot.desktop", Packaged = "/opt/KillerShot/KillerShot", Check = "X-KillerShot-Check=", Icon = "X-KillerShot-Icon=";
     private static readonly Lock Writing = new();
 
     // 2.0.0 wrote this much, with no list and no check.
@@ -20,7 +20,8 @@ internal static class MenuEntry
     /// <summary>This copy's entry.</summary>
     /// <param name="packaged">The packages' entry.</param>
     /// <param name="command">What starts this copy, as a shell reads it.</param>
-    internal static string Text(string packaged, string command)
+    /// <param name="icon">The picture that goes with it. The entry says which one it was, so another version knows it from the person's own.</param>
+    internal static string Text(string packaged, string command, byte[] icon)
     {
         // The file format reads each backslash twice, and % starts a field.
         string exec = command.Replace("\\", "\\\\").Replace("%", "%%");
@@ -28,7 +29,7 @@ internal static class MenuEntry
         string actions = packaged.Split('\n').First(line => line.StartsWith("Actions=", StringComparison.Ordinal));
         string list = packaged[packaged.IndexOf("\n[Desktop Action ", StringComparison.Ordinal)..].Replace("Exec=" + Packaged, "Exec=" + exec);
         // Plasma's starting icon beside the pointer would be in a capture made from the list.
-        string text = $"{Start}Exec={exec} %F\n{End}StartupNotify=false\n{actions}\n";
+        string text = $"{Start}Exec={exec} %F\n{End}StartupNotify=false\n{actions}\n{Icon}{Sum(icon)}\n";
         return $"{text}{Check}{Sum(text + list)}\n{list}";
     }
 
@@ -50,16 +51,20 @@ internal static class MenuEntry
                 {
                     if (written == null) return;
                     File.Delete(own);
-                    if (File.Exists(picture) && File.ReadAllBytes(picture).AsSpan().SequenceEqual(icon)) File.Delete(picture);
+                    if (Wrote(picture, written, icon)) File.Delete(picture);
                     return;
                 }
                 // The icon goes first, so it's there when the desktop reads the entry.
-                if (!File.Exists(picture))
+                try
                 {
-                    Directory.CreateDirectory(pictures);
-                    File.WriteAllBytes(picture, icon);
+                    if (!File.Exists(picture) || (Wrote(picture, written, icon) && !File.ReadAllBytes(picture).AsSpan().SequenceEqual(icon)))
+                    {
+                        Directory.CreateDirectory(pictures);
+                        File.WriteAllBytes(picture, icon);
+                    }
                 }
-                string entry = Text(packaged, command);
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* The list and the portals work without it. */ }
+                string entry = Text(packaged, command, icon);
                 if (written == entry) return;
                 Directory.CreateDirectory(folder);
                 File.WriteAllText(own, entry);
@@ -67,13 +72,17 @@ internal static class MenuEntry
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
     }
 
-    // An entry of any version carries the sum of its own text, so one the person changed no longer matches.
+    // Whether the icon is one KillerShot put there: this version's, or the one the entry was written with.
+    private static bool Wrote(string picture, string? written, byte[] icon) => File.Exists(picture) && Sum(File.ReadAllBytes(picture)) is var sum
+        && (sum == Sum(icon) || written?.Contains($"\n{Icon}{sum}\n") == true);
+
+    // An entry of any version carries the sum of its own text, so one the person changed no longer matches. 2.0.0's has none,
+    // and its command names where that copy was, so only the rest can be compared.
     private static bool Ours(string written) =>
         written.Split('\n').FirstOrDefault(line => line.StartsWith(Check, StringComparison.Ordinal)) is { } check
-            ? check == Check + Sum(written.Replace(check + "\n", "")) : Lines(written) == Start + End;
+            ? check == Check + Sum(written.Replace(check + "\n", ""))
+            : string.Join('\n', written.Split('\n').Where(line => !line.StartsWith("Exec=", StringComparison.Ordinal))) == Start + End;
 
-    private static string Sum(string text) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Lines(text))))[..16];
-
-    // The commands name where the copy is, which changes when it moves.
-    private static string Lines(string text) => string.Join('\n', text.Split('\n').Where(line => !line.StartsWith("Exec=", StringComparison.Ordinal)));
+    private static string Sum(string text) => Sum(Encoding.UTF8.GetBytes(text));
+    private static string Sum(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes))[..16];
 }
