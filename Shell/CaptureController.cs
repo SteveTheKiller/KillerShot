@@ -17,7 +17,7 @@ internal sealed partial class CaptureController
     private bool _busy;
     internal bool IsBusy => _busy;
 
-    public BitmapSource? Last { get; private set; }
+    public BitmapSource? Last { get; private set { field = value; _tray.MenuChanged(); } }
 
     /// <summary>Raised on the UI thread with each finished capture and when it was taken. With
     /// Scan every capture on, the last argument is the scanned document, its redaction boxes
@@ -58,6 +58,8 @@ internal sealed partial class CaptureController
         _tray.PrintLastRequested += PrintLast;
         _tray.HasLastCapture = () => Last != null;
         _tray.RegionItems = RegionTiles;
+        RegionMemory.Changed += _tray.MenuChanged;
+        IntervalChanged += _tray.MenuChanged;
         // Once startup settles, so the first Print Screen opens the selector as fast as later ones.
         Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(RegionSelector.Warm));
     }

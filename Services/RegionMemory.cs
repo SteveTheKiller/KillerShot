@@ -22,11 +22,15 @@ internal static class RegionMemory
         string.Join(";", monitors.OrderBy(m => m.Bounds.Left).ThenBy(m => m.Bounds.Top)
             .Select(m => string.Create(CultureInfo.InvariantCulture, $"{m.Bounds.Left},{m.Bounds.Top},{m.Bounds.Width},{m.Bounds.Height}{(m.Primary ? "p" : "")}")));
 
+    /// <summary>The last region or the saved ones changed.</summary>
+    public static event Action? Changed;
+
     public static void Remember(Win32.RECT region, IReadOnlyList<MonitorBounds> monitors)
     {
         if (region.IsEmpty) return;
         Settings.Set("LastRegion", string.Create(CultureInfo.InvariantCulture,
             $"{region.Left},{region.Top},{region.Width},{region.Height}|{Layout(monitors)}"));
+        Changed?.Invoke();
     }
 
     /// <summary>The last region, when it was taken on the current monitor layout.</summary>
@@ -126,6 +130,7 @@ internal static class RegionMemory
             list.Add(node);
         }
         Settings.Set("RegionPresets", list.ToJsonString());
+        Changed?.Invoke();
     }
 
     /// <summary>Where a saved region captures now: its place, or its size centered on the pointer

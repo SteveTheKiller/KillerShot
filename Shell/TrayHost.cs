@@ -122,6 +122,9 @@ internal sealed class TrayHost : IDisposable
 
     public void Relocalize() => UpdateTip();
 
+    /// <summary>What the menu shows changed. Windows' card is built each time it opens; Linux's is kept by the desktop.</summary>
+    public void MenuChanged() { }
+
     public void RegisterShortcuts()
     {
         foreach (var id in _hotkeyIds.Keys) Win32.UnregisterHotKey(Handle, id);

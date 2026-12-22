@@ -21,9 +21,9 @@ internal sealed class TrayHost : IDisposable
     public event Action? RecordRequested;
     public event Action? PauseRecordingRequested;
     public event Action? DiscardRecordingRequested;
-#pragma warning disable CS0067   // only the Windows menu has these
     public event Action? SaveLastRequested;
     public event Action? PrintLastRequested;
+#pragma warning disable CS0067   // only the Windows menu has the Print Screen switch
     public event Action? PrintScreenKeyChanged;
 #pragma warning restore CS0067
     public Func<bool>? RecordingPaused { get; set; }
@@ -51,18 +51,13 @@ internal sealed class TrayHost : IDisposable
     public void Start()
     {
         // Exit goes through the app's own exit, which asks about unsaved edits first.
+        _rows = MenuRows();
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
             () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit(),
-            [
-                (() => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop),
-                (() => Loc(_recording && RecordingPaused?.Invoke() == true ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke()),
-                (() => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke()),
-            ],
-            row => row == 0 || _recording);   // Pause and Discard wait for a recording, as in the Windows menu
+            [.. _rows.Select(r => (r.Text, r.Run))], row => _rows[row].Enabled?.Invoke() != false, null, [.. _rows.Select(r => r.Keys)]);
         Relocalize();
         RegisterShortcuts();
-        if (_failed.Count > 0)
-            ShowWarning(Loc("Str_Tray_ShortcutTakenTitle"), string.Format(Loc("Str_Tray_ShortcutTaken"), string.Join(", ", _failed)));
+        WarnIfFailed();
     }
 
     /// <summary>Runs a shortcut's action as if its keys were pressed, for the command line a Wayland
@@ -95,8 +90,127 @@ internal sealed class TrayHost : IDisposable
         RecordRequested?.Invoke();
     }
 
-    /// <summary>Brings the menu up to date with the language and the recording.</summary>
-    public void Relocalize() => _icon?.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"));
+    /// <summary>One row between Open and Exit. A row whose tile has a flyout on Windows opens a submenu here.</summary>
+    private sealed record Row(Func<string> Text, Action Run, Func<bool>? Enabled = null, Func<string?>? Keys = null, string? Region = null);
+    private IReadOnlyList<Row> _rows = [];
+    private Dictionary<string, KillerFamily.Controls.CardTile> _regions = [];
+    private readonly Dictionary<string, string> _submenus = [];   // what each submenu shows now
+
+    /// <summary>The Windows tray card's tiles, in its order. The desktop draws this menu, so it has no drawer: the tiles
+    /// that start hidden there show here.</summary>
+    private List<Row> MenuRows()
+    {
+        Row Capture(string text, CaptureMode? mode, ShortcutAction? keys = null) =>
+            new(() => Loc(text), () => AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero)), null, keys is { } k ? () => Keys(k) : null);
+        Row Region(string id, string text, ShortcutAction? keys = null) =>
+            new(() => Loc(text), () => _regions.GetValueOrDefault(id)?.Run?.Invoke(), () => _regions.GetValueOrDefault(id)?.Enabled == true,
+                keys is { } k ? () => Keys(k) : null, id);
+        bool recording() => _recording;
+        bool last() => HasLastCapture?.Invoke() == true;
+        List<Row> rows =
+        [
+            Capture("Str_Btn_Capture", null),
+            Capture("Str_Mode_Window", CaptureMode.Window, ShortcutAction.Window),
+            Capture("Str_Mode_Monitor", CaptureMode.Monitor, ShortcutAction.Monitor),
+            Capture("Str_Mode_AllMonitors", CaptureMode.AllMonitors, ShortcutAction.AllMonitors),
+            Region("repeat", "Str_Region_Repeat", ShortcutAction.RepeatRegion),
+            Region("saved", "Str_Region_Saved"),
+            Region("scrolling", "Str_Scroll_Title"),
+            Region("interval", "Str_Region_Interval", ShortcutAction.Interval),
+            Capture("Str_Mode_Qr", CaptureMode.Qr),
+            new(() => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
+            new(() => Loc(_recording && RecordingPaused?.Invoke() == true ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
+            new(() => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),
+            new(() => Loc("Str_Tray_SaveLast"), () => SaveLastRequested?.Invoke(), last),
+            new(() => Loc("Str_Tray_PrintLast"), () => PrintLastRequested?.Invoke(), last),
+            new(() => Loc("Str_Tray_OpenFolder"), OpenFolder),
+        ];
+        // Under Wayland the desktop holds the shortcuts, so there is nothing to claim again.
+        if (!DesktopSession.IsWayland) rows.Add(new(() => Loc("Str_Tray_Retry"), Retry, () => _failed.Count > 0));
+        return rows;
+    }
+
+    /// <summary>A shortcut that works now, as the menu's key text, or null.</summary>
+    private string? Keys(ShortcutAction action)
+    {
+        bool works = DesktopSession.IsWayland ? PortalBound.ContainsKey(action) : !_failedActions.Contains(action);
+        if (!works || !Shortcut.TryParse(CaptureSettings.ShortcutText(action), out var shortcut)) return null;
+        string text = shortcut.Text.Replace(" ", "");
+        return text.Length > 1 && text[^2] == '+' && char.IsAsciiDigit(text[^1]) ? text[..^1] + "D" + text[^1] : text;   // the digit keys are D0 to D9
+    }
+
+    /// <summary>The desktop's menu fades first, so it is not in the picture.</summary>
+    private static async void AfterMenu(Action action)
+    {
+        await Task.Delay(250);
+        action();
+    }
+
+    private void OpenFolder()
+    {
+        try
+        {
+            Directory.CreateDirectory(CaptureSettings.OutputFolder);
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(CaptureSettings.OutputFolder) { UseShellExecute = true });
+        }
+        catch (Exception error) { ShowWarning(Loc("Str_Tray_FailedTitle"), error.Message); }
+    }
+
+    private void Retry()
+    {
+        RegisterShortcuts();
+        if (_failed.Count == 0) ShowInfo(Loc("Str_Tray_ShortcutsReadyTitle"), Loc("Str_Tray_ShortcutsReady"));
+        else WarnIfFailed();
+    }
+
+    private void WarnIfFailed()
+    {
+        if (_failed.Count > 0)
+            ShowWarning(Loc("Str_Tray_ShortcutTakenTitle"), string.Format(Loc("Str_Tray_ShortcutTaken"), string.Join(", ", _failed)));
+    }
+
+    /// <summary>Brings the menu up to date with the language, the recording, the last capture, the regions and the shortcuts.
+    /// The desktop keeps the menu and closes an open one when it changes, so only what differs is sent.</summary>
+    public void Relocalize()
+    {
+        if (_icon == null || _disposed) return;
+        _regions = RegionItems?.Invoke(a => Keys(a) ?? "").SelectMany(g => g).ToDictionary(t => t.Id!) ?? [];
+        if (!_icon.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"))) return;
+        if (Avalonia.Controls.TrayIcon.GetIcons(Avalonia.Application.Current!) is not [{ Menu: { } menu }, ..]) return;
+        foreach (var (i, row) in _rows.Index())
+        {
+            if (row.Region is not { } id || _regions.GetValueOrDefault(id)?.Flyout is not { } flyout || menu.Items[i + 1] is not NativeMenuItem item) continue;
+            string shows = string.Join("\n", flyout.Select(Describe));
+            if (item.Menu != null && _submenus.GetValueOrDefault(id) == shows) continue;
+            _submenus[id] = shows;
+            item.Menu ??= new NativeMenu();
+            item.Menu.Items.Clear();
+            foreach (var entry in flyout) item.Menu.Items.Add(Native(entry));
+        }
+    }
+
+    public void MenuChanged() => Relocalize();
+
+    private static string Describe(object entry) => entry is not MenuItem item ? "-"
+        : $"{item.Header}|{item.InputGestureText}|{item.IsEnabled}|{item.IsChecked}({string.Join(",", item.Items.OfType<object>().Select(Describe))})";
+
+    /// <summary>A flyout's row for the desktop to draw. Its click is the flyout row's own.</summary>
+    private static NativeMenuItem Native(object entry)
+    {
+        if (entry is not MenuItem item) return new NativeMenuItemSeparator();
+        // The desktop reads one underscore as an access key. It has no place for the gray detail, so that follows the name.
+        string text = $"{item.Header}".Replace("_", "__");
+        if (item.InputGestureText is { Length: > 0 } detail && detail != text) text += $"  ({detail})";
+        var native = new NativeMenuItem(text) { IsEnabled = item.IsEnabled };
+        if (item.IsCheckable) { native.ToggleType = MenuItemToggleType.CheckBox; native.IsChecked = item.IsChecked; }
+        if (item.HasItems)
+        {
+            native.Menu = new NativeMenu();
+            foreach (var child in item.Items.OfType<object>()) native.Menu.Items.Add(Native(child));
+        }
+        else native.Click += (_, _) => item.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.MenuItem.ClickEvent));
+        return native;
+    }
 
     /// <summary>
     /// Claims the capture shortcuts. On X11 KillerShot grabs the keys itself. Wayland lets no program
@@ -105,6 +219,12 @@ internal sealed class TrayHost : IDisposable
     /// without that portal.
     /// </summary>
     public void RegisterShortcuts()
+    {
+        ClaimShortcuts();
+        Relocalize();   // the menu shows the keys that work
+    }
+
+    private void ClaimShortcuts()
     {
         _hotkeys?.Dispose();
         _hotkeys = null;
@@ -159,6 +279,7 @@ internal sealed class TrayHost : IDisposable
                 if (portal == null) return;
                 if (_portalKeys != keys || _disposed) { portal.Dispose(); return; }
                 _portal = portal;
+                Relocalize();
             });
         });
     }
