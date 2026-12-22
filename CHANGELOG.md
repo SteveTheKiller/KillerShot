@@ -7,10 +7,12 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 ### Fixed
 - On Linux, clicking in the window no longer freezes KillerShot.
 - On Linux, the main window's keyboard shortcuts work, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it.
-- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in Explorer work, and Delete uses the desktop's trash.
+- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash.
 - On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 - On Linux, Print opens the print preview and prints to the system's printers, with paper, orientation, scale, color and copies. It ended with an error before.
+- On Linux, a new capture can open in the programs you pick in Capture settings, and can start an email with the picture attached. Neither worked before.
+- On Linux, menus, settings and messages speak of the file manager and the system instead of Explorer and Windows, and App settings no longer shows a Print Screen switch that did nothing there. On GNOME, that switch is in Capture settings.
 - In the file picker, a long name ends in "..." instead of being cut off or running over the size, the icon view shows names on two lines, and letters like g and j show whole in the list view. The "..." comes at the end of Arabic and Hebrew names too, also in the places list and beside the selected file. In right-to-left languages, names there and on tabs keep their beginning, also names made only of digits such as a date and time, and sizes and dates read in order.
 - On Linux, choosing the 98SE theme no longer crashes KillerShot.
 - On Linux under Wayland, recording a display scaled to 150% or 200% records the area you picked, at full size. A recording also ends and is saved when you stop sharing from the desktop's own button, instead of going on with a still picture. The bar with Pause, Stop and Discard goes away when recording starts, so it's no longer in the video. The tray menu has Stop, Pause and Discard. On a desktop with no tray, such as plain GNOME, the recording shortcut stops it, and so does `killershot recording stop`.

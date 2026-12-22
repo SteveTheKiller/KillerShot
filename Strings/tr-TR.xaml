@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Bu sahne boş. Araç çubuğundan içine bir şey ekleyin.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Sahneyi yeniden adlandır</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">"{0}" sahnesi silinsin mi?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Dosya yöneticisinde göster</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Dosya yöneticisinde aç</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Dosya yöneticisi</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programlar|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Bu ad ayrılmıştır. Başka bir ad seçin.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Hiçbir e-posta programı resmi almadı. Sistem ayarlarından varsayılan bir e-posta uygulaması belirleyin.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Metin tanıma ile hassas metni bulur ve kutularla kapatır. Metin tanıma bazı şeyleri kaçırabileceği için kaydetmeden önce her kutuyu kontrol edin.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} zaten başka bir programa ait.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 kodlayıcısı en fazla 4096 x 2304 piksel video kabul eder, bu yüzden birden çok monitör gibi daha büyük bir alan sığacak şekilde küçültülür. GIF tam boyutu korur.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Bu albümün hesap anahtarı okunamadı. Albümü oluşturan kullanıcı hesabıyla açın veya parola korumalı bir kopya kullanın.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Sistem tarafından engellendi</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Oturum açtığımda başlat</sys:String>
 </ResourceDictionary>

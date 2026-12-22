@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">הסצנה הזו ריקה. אפשר להוסיף לה משהו מסרגל הכלים.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">שינוי שם הסצנה</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">למחוק את הסצנה "{0}"?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">הצגה במנהל הקבצים</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">פתיחה במנהל הקבצים</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">מנהל הקבצים</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">תוכנות|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">השם הזה שמור. יש לבחור שם אחר.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">אף תוכנת דוא״ל לא קיבלה את התמונה. הגדירו תוכנת דוא״ל כברירת מחדל בהגדרות המערכת.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">מוצאת טקסט רגיש באמצעות זיהוי טקסט ומכסה אותו בתיבות. בדקו כל תיבה לפני השמירה, כי זיהוי טקסט עלול לפספס דברים.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} כבר שייך לתוכנה אחרת.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">מקודד H.264 תומך בווידאו עד 4096 x 2304 פיקסלים, ולכן אזור גדול יותר, כמו כמה צגים, מוקטן כך שיתאים. GIF שומר על הגודל המלא.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">לא ניתן היה לקרוא את מפתח החשבון של האלבום הזה. פתחו אותו עם חשבון המשתמש שיצר אותו, או השתמשו בעותק מוגן בסיסמה.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">חסום על ידי המערכת</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">הפעלה בעת הכניסה למערכת</sys:String>
 </ResourceDictionary>

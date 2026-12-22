@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Ta scena jest pusta. Dodaj coś z paska narzędzi.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Zmień nazwę sceny</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Usunąć scenę „{0}”?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Pokaż w menedżerze plików</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Otwórz w menedżerze plików</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Menedżer plików</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programy|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Ta nazwa jest zarezerwowana. Wybierz inną.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Żaden program pocztowy nie przyjął obrazu. Ustaw domyślną aplikację poczty w ustawieniach systemu.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Znajduje poufny tekst za pomocą rozpoznawania tekstu i zakrywa go ramkami. Sprawdź każdą ramkę przed zapisaniem, bo rozpoznawanie tekstu może coś przeoczyć.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} należy już do innego programu.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">Koder H.264 obsługuje wideo do 4096 x 2304 pikseli, więc większy obszar, na przykład kilka monitorów, jest zmniejszany, aby się zmieścił. GIF zachowuje pełny rozmiar.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Nie można odczytać klucza konta tego albumu. Otwórz go na koncie użytkownika, na którym został utworzony, albo użyj kopii chronionej hasłem.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Zablokowane przez system</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Uruchamiaj po zalogowaniu</sys:String>
 </ResourceDictionary>

@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">このシーンは空です。ツールバーから何か追加してください。</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">シーン名の変更</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">シーン「{0}」を削除しますか?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">ファイルマネージャーで表示</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">ファイルマネージャーで開く</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">ファイルマネージャー</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">プログラム|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">この名前は予約されています。別の名前を指定してください。</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">画像を受け取るメール プログラムがありません。システム設定で既定のメール アプリを設定してください。</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">文字認識で機密情報を見つけ、ボックスで覆います。文字認識は見落とすことがあるため、保存する前にすべてのボックスを確認してください。</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} は、別のプログラムがすでに使用しています。</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 エンコーダーが扱える動画は最大 4096 x 2304 ピクセルです。複数のモニターなど、それより大きい範囲は収まるように縮小されます。GIF は元のサイズのままです。</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">このアルバムのアカウントキーを読み取れませんでした。作成時のユーザーアカウントで開くか、パスワードで保護されたコピーを使用してください。</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">システムによってブロックされています</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">サインイン時に起動する</sys:String>
 </ResourceDictionary>

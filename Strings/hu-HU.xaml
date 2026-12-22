@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">A jelenet üres. Adjon hozzá valamit az eszköztárról.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Jelenet átnevezése</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Törli a(z) „{0}” jelenetet?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Megjelenítés a fájlkezelőben</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Megnyitás a fájlkezelőben</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Fájlkezelő</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programok|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Ez a név fenntartott. Válasszon másikat.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Egy levelezőprogram sem vette át a képet. Állítson be alapértelmezett levelezőalkalmazást a rendszerbeállításokban.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Szövegfelismeréssel megkeresi a bizalmas szöveget, és dobozokkal letakarja. Mentés előtt ellenőrizzen minden dobozt, mert a szövegfelismerés kihagyhat valamit.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">A(z) {0} már egy másik programhoz tartozik.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">A H.264-kódoló legfeljebb 4096 x 2304 képpontos videót fogad, ezért a nagyobb terület, például több monitor, kicsinyítve kerül a videóba. A GIF megtartja a teljes méretet.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Az album fiókkulcsa nem olvasható. Nyissa meg az albumot az azt létrehozó felhasználói fiókban, vagy használjon jelszóval védett másolatot.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">A rendszer letiltotta</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Indítás bejelentkezéskor</sys:String>
 </ResourceDictionary>

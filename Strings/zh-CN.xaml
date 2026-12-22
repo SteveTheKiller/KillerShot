@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">此场景为空。请从工具栏向其中添加内容。</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">重命名场景</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">删除场景“{0}”？</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">在文件管理器中显示</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">在文件管理器中打开</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">文件管理器</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">程序|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">该名称是保留名称。请选择其他名称。</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">没有邮件程序接收该图片。请在系统设置中设置默认邮件应用。</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">使用文字识别查找敏感文字，并用方框遮盖。文字识别可能会遗漏内容，请在保存前检查每个方框。</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} 已被其他程序占用。</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 编码器最多支持 4096 x 2304 像素的视频，因此较大的区域（例如多个显示器）会按比例缩小以适应。GIF 保持完整尺寸。</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">无法读取此相册的账户密钥。请使用创建该相册的用户账户打开，或使用受密码保护的副本。</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">已被系统阻止</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">登录时启动</sys:String>
 </ResourceDictionary>

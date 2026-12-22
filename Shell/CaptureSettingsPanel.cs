@@ -190,7 +190,7 @@ namespace KillerShot.Shell
                 var dialog = new KillerShot.Controls.FileDialog(KillerShot.Controls.FileDialogMode.Open)
                 {
                     Title = Loc("Str_CS_AddApp"), Filter = Loc("Str_CS_AppFilter"),
-                    InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                    InitialDirectory = Handoff.ProgramsFolder,
                 };
                 if (dialog.ShowDialog(this) != true || !Handoff.IsProgram(dialog.FileName)) return;
                 Handoff.Apps = [.. Handoff.Apps, dialog.FileName];

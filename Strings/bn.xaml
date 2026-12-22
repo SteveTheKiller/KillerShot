@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">এই দৃশ্য খালি। টুলবার থেকে কিছু যোগ করুন।</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">দৃশ্যের নাম বদলান</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">"{0}" দৃশ্যটি মুছবেন?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">ফাইল ম্যানেজারে দেখান</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">ফাইল ম্যানেজারে খুলুন</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">ফাইল ম্যানেজার</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">প্রোগ্রাম|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">এই নামটি সংরক্ষিত। অন্য একটি নাম বেছে নিন।</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">কোনো ইমেল প্রোগ্রাম ছবিটি নেয়নি। সিস্টেম সেটিংসে একটি ডিফল্ট ইমেল অ্যাপ ঠিক করুন।</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">লেখা শনাক্তকরণ দিয়ে সংবেদনশীল লেখা খুঁজে বাক্স দিয়ে ঢেকে দেয়। সংরক্ষণের আগে প্রতিটি বাক্স দেখে নিন, কারণ লেখা শনাক্তকরণ কিছু বাদ দিতে পারে।</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} ইতিমধ্যে অন্য একটি প্রোগ্রামের দখলে।</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 এনকোডার সর্বোচ্চ 4096 x 2304 পিক্সেলের ভিডিও নেয়, তাই বড় এলাকা, যেমন একাধিক মনিটর, ছোট করে মানানসই করা হয়। GIF পুরো আকার রাখে।</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">এই অ্যালবামের অ্যাকাউন্ট কী পড়া যায়নি। যে ব্যবহারকারী অ্যাকাউন্ট দিয়ে এটি তৈরি করা হয়েছে তা দিয়ে খুলুন, অথবা পাসওয়ার্ড দিয়ে সুরক্ষিত একটি কপি ব্যবহার করুন।</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">সিস্টেম ব্লক করেছে</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">সাইন ইন করলে চালু করুন</sys:String>
 </ResourceDictionary>

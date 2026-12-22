@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Denne scenen er tom. Legg til noe fra verktøylinjen.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Gi scenen nytt navn</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Slette scenen "{0}"?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Vis i filbehandleren</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Åpne i filbehandleren</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Filbehandler</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programmer|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Dette navnet er reservert. Velg et annet.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Ingen e-postprogram tok imot bildet. Velg en standard e-postapp i systeminnstillingene.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Finner sensitiv tekst med tekstgjenkjenning og dekker den med bokser. Sjekk hver boks før du lagrer, for tekstgjenkjenningen kan overse ting.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} tilhører allerede et annet program.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264-koderen tar video opptil 4096 x 2304 piksler, så et større område, for eksempel flere skjermer, skaleres ned så det passer. GIF beholder full størrelse.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Kontonøkkelen til dette albumet kunne ikke leses. Åpne det med brukerkontoen som opprettet det, eller bruk en passordbeskyttet kopi.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Blokkert av systemet</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Start når jeg logger på</sys:String>
 </ResourceDictionary>

@@ -929,4 +929,17 @@
     <sys:String x:Key="Str_Scene_NoSources">This scene is empty. Add something to it from the toolbar.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Rename scene</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Delete the scene "{0}"?</sys:String>
+    <!-- Linux wording: Linux/translate.py shows these in place of the key without Linux. -->
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Show in file manager</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Open in file manager</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">File manager</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programs|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">That name is reserved. Choose another one.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">No email program took the picture. Set a default email app in your system settings.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Finds sensitive text with text recognition and covers it with boxes. Check every box before you save, because text recognition can miss things.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} already belongs to another program.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">The H.264 encoder takes video up to 4096 x 2304 pixels, so a larger area, such as several monitors, is scaled down to fit. GIF keeps the full size.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">This album's account key could not be read. Open it with the user account that created it, or use a password-protected copy.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Blocked by the system</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Start when I sign in</sys:String>
 </ResourceDictionary>

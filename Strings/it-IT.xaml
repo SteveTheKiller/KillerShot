@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Questa scena è vuota. Aggiungi qualcosa dalla barra degli strumenti.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Rinomina scena</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Eliminare la scena "{0}"?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Mostra nel gestore file</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Apri nel gestore file</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Gestore file</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programmi|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Questo nome è riservato. Scegline un altro.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Nessun programma di posta ha accettato l'immagine. Imposta un'app di posta predefinita nelle impostazioni di sistema.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Trova il testo sensibile con il riconoscimento del testo e lo copre con riquadri. Controlla ogni riquadro prima di salvare, perché il riconoscimento del testo può sfuggire qualcosa.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} appartiene già a un altro programma.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">Il codificatore H.264 accetta video fino a 4096 x 2304 pixel, quindi un'area più grande, come più monitor, viene ridotta per rientrarvi. Il GIF mantiene le dimensioni complete.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Impossibile leggere la chiave dell’account di questo album. Aprilo con l’account utente che lo ha creato oppure usa una copia protetta da password.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Bloccato dal sistema</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Avvia all'accesso</sys:String>
 </ResourceDictionary>

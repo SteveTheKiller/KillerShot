@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Cảnh này đang trống. Hãy thêm nội dung vào từ thanh công cụ.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Đổi tên cảnh</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Xóa cảnh "{0}"?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Hiện trong trình quản lý tệp</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Mở trong trình quản lý tệp</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Trình quản lý tệp</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Chương trình|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Tên này đã được dành riêng. Hãy chọn tên khác.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Không chương trình email nào nhận ảnh. Hãy đặt ứng dụng email mặc định trong cài đặt hệ thống.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Tìm văn bản nhạy cảm bằng tính năng nhận dạng văn bản và che lại bằng các ô. Hãy kiểm tra từng ô trước khi lưu, vì nhận dạng văn bản có thể bỏ sót.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} đã thuộc về một chương trình khác.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">Bộ mã hóa H.264 nhận video tối đa 4096 x 2304 pixel, nên vùng lớn hơn, như nhiều màn hình, sẽ được thu nhỏ cho vừa. GIF giữ nguyên kích thước đầy đủ.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Không thể đọc khóa tài khoản của album này. Hãy mở album bằng tài khoản người dùng đã tạo album hoặc dùng bản sao được bảo vệ bằng mật khẩu.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Bị hệ thống chặn</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Khởi động khi tôi đăng nhập</sys:String>
 </ResourceDictionary>

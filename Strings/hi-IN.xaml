@@ -929,4 +929,16 @@
     <sys:String x:Key="Str_Scene_NoSources">यह दृश्य खाली है। टूलबार से इसमें कुछ जोड़ें।</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">दृश्य का नाम बदलें</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">दृश्य "{0}" हटाएँ?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">फ़ाइल मैनेजर में दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">फ़ाइल मैनेजर में खोलें</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">फ़ाइल मैनेजर</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">प्रोग्राम|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">वह नाम आरक्षित है। कोई दूसरा चुनें।</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">किसी ईमेल प्रोग्राम ने तस्वीर स्वीकार नहीं की। सिस्टम सेटिंग में डिफ़ॉल्ट ईमेल ऐप चुनें।</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">टेक्स्ट पहचान से संवेदनशील टेक्स्ट ढूँढता है और उसे बॉक्स से ढक देता है। सहेजने से पहले हर बॉक्स जाँचें, क्योंकि टेक्स्ट पहचान कुछ छोड़ सकती है।</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} पहले से किसी दूसरे प्रोग्राम के पास है।</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 एनकोडर 4096 x 2304 पिक्सेल तक का वीडियो लेता है, इसलिए बड़े क्षेत्र, जैसे कई मॉनिटर, को फ़िट करने के लिए छोटा कर दिया जाता है। GIF पूरा आकार रखता है।</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">इस एल्बम की खाता कुंजी पढ़ी नहीं जा सकी। इसे उसी उपयोगकर्ता खाते से खोलें जिसने इसे बनाया था, या पासवर्ड से सुरक्षित प्रति इस्तेमाल करें।</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">सिस्टम ने अवरुद्ध किया है</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">साइन इन करने पर शुरू करें</sys:String>
 </ResourceDictionary>

@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Cette scène est vide. Ajouter quelque chose depuis la barre d’outils.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Renommer la scène</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Supprimer la scène « {0} » ?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Afficher dans le gestionnaire de fichiers</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Ouvrir dans le gestionnaire de fichiers</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Gestionnaire de fichiers</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Programmes|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Ce nom est réservé. Choisissez-en un autre.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Aucun programme de messagerie n'a pris l'image. Définissez une application de messagerie par défaut dans les paramètres du système.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Trouve le texte sensible avec la reconnaissance de texte et le couvre de cadres. Vérifiez chaque cadre avant d’enregistrer, car la reconnaissance de texte peut manquer des éléments.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} appartient déjà à un autre programme.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">L'encodeur H.264 accepte des vidéos jusqu'à 4096 x 2304 pixels. Une zone plus grande, comme plusieurs écrans, est donc réduite pour tenir. Le GIF garde la taille complète.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">La clé de compte de cet album n’a pas pu être lue. Ouvrez-le avec le compte utilisateur qui l’a créé ou utilisez une copie protégée par mot de passe.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Bloqué par le système</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Lancer à l'ouverture de session</sys:String>
 </ResourceDictionary>

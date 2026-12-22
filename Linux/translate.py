@@ -22,6 +22,15 @@ def controls_local(f):
         finally: w.write=real
     return go
 w.themes_and_languages()
+def linux_wording():
+    """A string with a ...Linux twin shows the twin's text here, so shared code and XAML keep asking for one key."""
+    folder=os.path.join(w.OUT,'Strings')
+    for f in os.listdir(folder):
+        p=os.path.join(folder,f); s=open(p,encoding='utf-8').read()
+        twins=dict(re.findall(r'x:Key="(\w+)Linux"[^>]*>([^<]*)<',s))
+        s=re.sub(r'(x:Key="(\w+)"[^>]*>)([^<]*)',lambda m:m[1]+twins.get(m[2],m[3]),s)
+        with open(p,'w',encoding='utf-8',newline='\n') as out: out.write(s)
+linux_wording()
 # The styles KillerShot uses. The kit writes ScrollBar, ToolTip, Separator, the menus, the two scroll viewers and Slider by
 # hand, so their WPF versions stay behind. The calendar styles serve only a Windows self-test.
 CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCaptionWidth','CardLabel','CardMenu','CardQuickButton','CardSegment',
@@ -104,7 +113,9 @@ LEVEL=('<TranslateTransform Y="-5"/>','<TranslateTransform Y="-0.3"/>')
 LATE=('x:Class="KillerShot.Files.FilesView"','x:Class="KillerShot.Files.FilesView" x:CompileBindings="False"')
 w.run('pages',controls_local(lambda:[page(*a) for a in(('Files/FilesView','KillerShot.Files',LATE),('Files/FilesWorkspace','KillerShot.Files'),
     ('Shell/LibraryView','KillerShot.Shell'),('Controls/DialogTitleBar','KillerShot.Controls',LEVEL))]))
-w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','AppSettingsDialog','CustomizeToolbarDialog','PromptDialog')]))
+w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','CustomizeToolbarDialog','PromptDialog')]))
+# The Print Screen switch drives the Windows keyboard hook. Linux has its own button for the key in Capture settings.
+w.run('app settings',controls_local(but(lambda:w.dialog('Controls/AppSettingsDialog'),('x:Name="PrintScreenKeyBox"','x:Name="PrintScreenKeyBox" IsVisible="False"'))))
 # These four draw their own title bar.
 w.run('dialogs with a wordmark',controls_local(but(lambda:[w.dialog('Controls/'+d) for d in('ConfirmDialog','FileDialog','RecordingStorageDialog',
     'RedactDialog')],LEVEL)))

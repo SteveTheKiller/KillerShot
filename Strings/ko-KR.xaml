@@ -926,4 +926,16 @@
     <sys:String x:Key="Str_Scene_NoSources">이 장면은 비어 있습니다. 도구 모음에서 무언가를 추가하세요.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">장면 이름 바꾸기</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">'{0}' 장면을 삭제하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">파일 관리자에서 표시</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">파일 관리자에서 열기</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">파일 관리자</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">프로그램|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">예약된 이름입니다. 다른 이름을 선택하세요.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">사진을 받은 이메일 프로그램이 없습니다. 시스템 설정에서 기본 메일 앱을 지정하세요.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">텍스트 인식으로 민감한 텍스트를 찾아 상자로 가립니다. 텍스트 인식이 놓치는 부분이 있을 수 있으므로 저장하기 전에 모든 상자를 확인하세요.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0}은(는) 이미 다른 프로그램에서 사용 중입니다.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">H.264 인코더는 최대 4096 x 2304픽셀 동영상만 받으므로, 여러 모니터처럼 더 큰 영역은 크기에 맞게 축소됩니다. GIF는 원래 크기를 유지합니다.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">이 앨범의 계정 키를 읽을 수 없습니다. 앨범을 만든 사용자 계정으로 열거나 암호로 보호된 사본을 사용하세요.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">시스템에서 차단됨</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">로그인할 때 시작</sys:String>
 </ResourceDictionary>

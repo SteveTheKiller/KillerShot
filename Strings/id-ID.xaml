@@ -929,4 +929,16 @@
     <sys:String x:Key="Str_Scene_NoSources">Adegan ini kosong. Tambahkan sesuatu dari bilah alat.</sys:String>
     <sys:String x:Key="Str_Scene_RenameTitle">Ganti nama adegan</sys:String>
     <sys:String x:Key="Str_Scene_DeleteTitle">Hapus adegan "{0}"?</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorerLinux">Tampilkan di pengelola file</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolderLinux">Buka di pengelola file</sys:String>
+    <sys:String x:Key="Str_Tab_ExplorerLinux">Pengelola file</sys:String>
+    <sys:String x:Key="Str_CS_AppFilterLinux">Program|*</sys:String>
+    <sys:String x:Key="Str_FD_FolderReservedLinux">Nama itu sudah dicadangkan. Pilih nama lain.</sys:String>
+    <sys:String x:Key="Str_Handoff_NoMailLinux">Tidak ada program email yang menerima gambar. Atur aplikasi email default di pengaturan sistem.</sys:String>
+    <sys:String x:Key="Str_Redact_IntroLinux">Menemukan teks sensitif dengan pengenalan teks dan menutupnya dengan kotak. Periksa setiap kotak sebelum menyimpan, karena pengenalan teks bisa melewatkan sesuatu.</sys:String>
+    <sys:String x:Key="Str_Tray_ShortcutTakenLinux">{0} sudah dipakai program lain.</sys:String>
+    <sys:String x:Key="Str_VS_Mp4WidthLimitLinux">Encoder H.264 menerima video hingga 4096 x 2304 piksel, jadi area yang lebih besar, seperti beberapa monitor, diperkecil agar pas. GIF mempertahankan ukuran penuh.</sys:String>
+    <sys:String x:Key="Str_Album_KeyUnavailableLinux">Kunci akun album ini tidak dapat dibaca. Buka dengan akun pengguna yang membuatnya, atau gunakan salinan yang dilindungi kata sandi.</sys:String>
+    <sys:String x:Key="Str_Scene_BlockedLinux">Diblokir oleh sistem</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindowsLinux">Mulai saat saya masuk</sys:String>
 </ResourceDictionary>
