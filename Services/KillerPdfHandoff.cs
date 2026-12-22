@@ -30,6 +30,7 @@ internal static class KillerPdfHandoff
     internal static string? FindKillerPdf()
     {
         if (FindOverride != null) return FindOverride();
+        if (!OperatingSystem.IsWindows()) return FindCommand();
         foreach (var hive in new[] { Registry.CurrentUser, Registry.LocalMachine })
         {
             try
@@ -42,10 +43,25 @@ internal static class KillerPdfHandoff
         return null;
     }
 
+    /// <summary>The killerpdf command its Linux packages install, or the link the tarball puts in
+    /// ~/.local/bin, which a desktop session may not have on its PATH.</summary>
+    private static string? FindCommand()
+    {
+        var folders = (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator)
+            .Append(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "bin"));
+        foreach (string folder in folders)
+        {
+            if (!Path.IsPathRooted(folder)) continue;
+            string command = Path.Combine(folder, "killerpdf");
+            if (Handoff.IsProgram(command)) return command;
+        }
+        return null;
+    }
+
     internal static bool IsInstalled => FindKillerPdf() != null;
 
     /// <summary>The folder's own pictures, not its subfolders', in Explorer's name order so the PDF's
-    /// pages match what the user sees. Enumeration order alone is alphabetical on NTFS ("page 10"
+    /// pages match what the user sees, with numbers counted as numbers on Linux too. Enumeration order alone is alphabetical on NTFS ("page 10"
     /// before "page 2") and creation order on FAT and exFAT cards.</summary>
     internal static List<string> ImagesIn(string folder)
     {
@@ -54,7 +70,7 @@ internal static class KillerPdfHandoff
             var images = Directory.EnumerateFiles(folder)
                 .Where(f => ImageExtensions.Contains(Path.GetExtension(f), StringComparer.OrdinalIgnoreCase))
                 .ToList();
-            images.Sort((a, b) => StrCmpLogicalW(Path.GetFileName(a), Path.GetFileName(b)));
+            images.Sort((a, b) => CompareNames(Path.GetFileName(a), Path.GetFileName(b)));
             return images;
         }
         catch (Exception) { return []; }
@@ -87,6 +103,10 @@ internal static class KillerPdfHandoff
         }
         catch (Exception) { return false; }
     }
+
+    private static int CompareNames(string a, string b) => OperatingSystem.IsWindows() ? StrCmpLogicalW(a, b)
+        : string.Compare(a, b, System.Globalization.CultureInfo.CurrentCulture,
+            System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.NumericOrdering);
 
     [System.Runtime.InteropServices.DllImport("shlwapi.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
     private static extern int StrCmpLogicalW(string a, string b);
@@ -271,7 +291,9 @@ internal static class KillerPdfHandoff
         int length = exe.Length + 3;
         foreach (var image in images)
         {
-            string name = string.Equals(Path.GetDirectoryName(image), folder, StringComparison.OrdinalIgnoreCase) ? Path.GetFileName(image) : image;
+            // A name that starts with a dash would read as an option, so it goes over as a full path.
+            string name = Path.GetFileName(image);
+            if (name.StartsWith('-') || !string.Equals(Path.GetDirectoryName(image), folder, Files.FileOps.PathComparison)) name = image;
             length += name.Length + 3;
             if (length > MaxCommandLine) return Result.TooMany;
             info.ArgumentList.Add(name);
