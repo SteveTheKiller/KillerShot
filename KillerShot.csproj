@@ -60,6 +60,8 @@
     <None Remove="Linux\**" />
     <EmbeddedResource Remove="Linux\**" />
     <Page Remove="Linux\**" />
+    <!-- The tests are programs of their own. -->
+    <Compile Remove="Tests\**" />
   </ItemGroup>
 
   <!-- KillerShot.PrintScreen.exe rides inside KillerShot.exe as a resource and is put in Program
