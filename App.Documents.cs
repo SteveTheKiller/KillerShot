@@ -377,14 +377,21 @@ public partial class App
 #else
                 Avalonia.Threading.Dispatcher.UIThread.PushFrame(frame);
 #endif
-            return asked.GetAwaiter().GetResult();
+            if (!asked.GetAwaiter().GetResult()) return false;
+            _updateApproval = CaptureExitApproval();
+            return true;
         }
         finally { _exitRequested = false; }
     }
 
-    /// <summary>Closes the app for an update that <see cref="CanExitForUpdate"/> agreed to, with no second question.</summary>
+    private ExitApproval? _updateApproval;
+
+    /// <summary>Closes the app for an update that <see cref="CanExitForUpdate"/> agreed to. The update's helper
+    /// can take seconds to get ready, so work done since that answer is asked about too. Cancel keeps the app
+    /// open: the helper then gives up after a minute on Windows, and updates once the app closes on Linux.</summary>
     internal void ExitForUpdate()
     {
+        if (_updateApproval is { } approval && !ExitApprovalIsCurrent(approval) && !CanExitForUpdate()) return;
         IsExiting = true;
         this.Shutdown();
     }

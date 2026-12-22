@@ -91,7 +91,9 @@ internal static class Portal
         string home = Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } h ? h
             : System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
         var dirs = (Environment.GetEnvironmentVariable("XDG_DATA_DIRS") is { Length: > 0 } d ? d : "/usr/local/share:/usr/share")
-            .Split(':', StringSplitOptions.RemoveEmptyEntries);
+            .Split(':', StringSplitOptions.RemoveEmptyEntries)
+            // Some desktops search the person's own folder here too, and the file in it is no package's.
+            .Where(dir => System.IO.Path.TrimEndingDirectorySeparator(dir) != System.IO.Path.TrimEndingDirectorySeparator(home));
         // The file format reads each backslash twice, and % starts a field.
         string exec = App.LaunchCommandLine().Replace("\\", "\\\\").Replace("%", "%%");
         string entry = "[Desktop Entry]\nType=Application\nName=KillerShot\nComment=Screenshots, screen recording and an image editor\n" +
