@@ -10,11 +10,33 @@ namespace KillerShot.Services
     internal static class UpdateFiles
     {
         /// <summary>Exactly 32 lowercase hex digits, so an id can never carry a path.</summary>
-        internal static bool IsId(string text) => text.Length == 32 && text.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
+        internal static bool IsId(string text) => text.Length == IdLength && text.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
+
+        private const string OldMark = ".old-";
+        private const int IdLength = 32;
+
+        /// <summary>The name the old exe has while the new one takes its place, and for as long as something still runs from it.</summary>
+        internal static string MovedAside(string exe, string id) => exe + OldMark + id;
+
+        /// <summary>Whether this is an old exe that an update or an install moved aside. An install names it as ExecutableDeployment does
+        /// (".&lt;id&gt;.bak") or, in an app with an installer of its own, ".previous-&lt;id&gt;". Only the ending counts, because a
+        /// portable copy can have any name.</summary>
+        internal static bool IsMovedAside(string exe) => EndsWithId(exe, OldMark, "") || EndsWithId(exe, ".previous-", "") || EndsWithId(exe, ".", ".bak");
+
+        private static bool EndsWithId(string exe, string before, string after)
+        {
+            int id = exe.Length - after.Length - IdLength;
+            return id >= before.Length && exe.EndsWith(after, StringComparison.OrdinalIgnoreCase)
+                && exe.Substring(0, id).EndsWith(before, StringComparison.OrdinalIgnoreCase) && exe.Skip(id).Take(IdLength).All(Uri.IsHexDigit);
+        }
 
         internal static string Exe(string folder, string id) => Path.Combine(folder, ".update-" + id + ".exe");
         internal static string Status(string folder, string id) => Path.Combine(folder, ".update-" + id + ".status");
         internal static string Report(string folder, string id) => Path.Combine(folder, ".update-" + id + ".txt");
+
+        /// <summary>Not a file: the event that calls an all-users update off (<see cref="UpdateStop"/>). In the namespace all sign-ins
+        /// share, so an administrator's copy finds it from any of them.</summary>
+        internal static string StopEvent(string id) => @"Global\KillerTools-Stop-Update-" + id;
 
         /// <summary>Deletes what finished updates left in the app's own folder. A copy that is still working is left alone, and
         /// so is a report, which the app may be about to show; ExecutableDeployment takes those once they are a day old.</summary>

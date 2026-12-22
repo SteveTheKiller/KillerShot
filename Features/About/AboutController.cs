@@ -279,7 +279,7 @@ namespace KillerShot.Features.About
 
         private async Task InstallAsync(string tag)
         {
-            if (_updating) return;
+            if (_updating || TellAlreadyUpdated()) return;
             bool hold = false;
             HoldUpdate(ref hold);
             if (hold) return;
@@ -333,7 +333,8 @@ namespace KillerShot.Features.About
                 UpdateShutdownCanceled();
                 // A failed helper launch retains the verified download for recovery.
                 Offer(tag);
-                UpdateHandoffFailed(ex);
+                // Another window may have finished its update while this one was downloading.
+                if (!TellAlreadyUpdated()) UpdateHandoffFailed(ex);
                 return;
             }
             // From here the helper is waiting for this process to exit and will replace its exe,
@@ -356,6 +357,20 @@ namespace KillerShot.Features.About
                 UpdateShutdownCanceled();
                 Offer(tag);
             }
+#endif
+        }
+
+        /// <summary>When another window or an install already updated the app, this window runs from the old exe and can't update
+        /// anything. It says so and what to do, and gives true. Closing a window that goes to the tray doesn't end the old copy, so
+        /// the notice names the tray menu's Exit too.</summary>
+        private bool TellAlreadyUpdated()
+        {
+#if NET48 || WINDOWS
+            if (!SelfUpdate.IsReplaced()) return false;
+            ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName, _host.Loc("Str_Tray_Exit")), _host.Window);
+            return true;
+#else
+            return false;
 #endif
         }
 
