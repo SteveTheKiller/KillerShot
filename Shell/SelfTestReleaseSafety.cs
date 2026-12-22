@@ -75,6 +75,13 @@ internal static class SelfTestReleaseSafety
             exitPrompted = RespondToConfirmation(false, () => updateGoes = Features.About.AboutController.AllowsShutdown(), alternative: true);
             Check(exitPrompted && updateGoes, "Discard lets an update close the app.");
             report.Add("update_asks_about_unsaved_edits=True");
+            // The update can take seconds to get ready after that answer, and the person can go on drawing.
+            original.Add(new ShapeAnnotation(ShapeKind.Rectangle, new Point(0, 0), new Point(1, 1), Colors.Red, 1));
+            exitPrompted = RespondToConfirmation(false, () => App.Instance.ExitForUpdate(),
+                renderPath: Path.Combine(folder, "edited-while-updating.png"));
+            Check(exitPrompted && !App.Instance.IsExiting && original.Dirty,
+                "An edit made while an update gets ready is asked about, and Cancel keeps KillerShot open with it.");
+            report.Add("update_asks_about_edits_made_while_it_got_ready=True");
             string exitSave = Path.Combine(folder, "exit-save.png");
             ImageOutput.Save(image, exitSave);
             original.FilePath = exitSave;
@@ -239,6 +246,14 @@ internal static class SelfTestReleaseSafety
                 "Retry saves the pending capture and clears the notice.");
             Check(await App.Instance.CanExitAsync(), "Exit may proceed once all captures are saved.");
             report.Add("pending_exit_cancel_and_retry_preserve_capture=True");
+            // Last, as it really closes the app.
+            App.Instance.Document?.MarkSaved();
+            exitPrompted = RespondToConfirmation(false, () =>
+            {
+                if (Features.About.AboutController.AllowsShutdown()) App.Instance.ExitForUpdate();
+            });
+            Check(!exitPrompted && App.Instance.IsExiting, "With nothing new to ask about, an update closes the app without a question.");
+            report.Add("update_closes_app_without_new_edits=True");
             code = 0;
         }
         catch (Exception ex) { report.Add(ex.ToString()); }
