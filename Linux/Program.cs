@@ -100,6 +100,8 @@ public partial class App : Application
             base.OnFrameworkInitializationCompleted();
             return;
         }
+        // From here on this is the app itself: an exception nobody caught is logged and survived, as in App.xaml.cs.
+        CrashLog.Install(this);
         // --demo: a scratch library of real app screenshots (DemoMode.cs). It points settings at the demo
         // copy, so it comes before the theme reads them, as in App.xaml.cs.
         bool demo = Shell.DemoMode.TryEnter(Args);

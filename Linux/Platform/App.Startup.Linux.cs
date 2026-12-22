@@ -183,6 +183,7 @@ public partial class App
     private void StartControllers(bool demo)
     {
         Tray = new TrayHost();
+        CrashLog.Warn = message => Dispatcher.UIThread.Post(() => Tray?.ShowWarning(AppInfo.DisplayName, message));
         CaptureLibrary.WriteFailed += error => Dispatcher.UIThread.Post(() =>
             Tray?.ShowWarning(LocaleManager.Loc("Str_Tray_SaveFailedTitle"), error));
         Capture = new CaptureController(Tray) { HideEditor = HideEditorForCapture };
