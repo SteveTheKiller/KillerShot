@@ -120,6 +120,9 @@ internal static class ShellIcons
         {
             if (header == null) return null;
             (width, height) = (header.Info.Width, header.Info.Height);
+            // Avalonia throws when a long strip shrinks to less than one pixel across.
+            int side = Math.Max(width, height);
+            if ((long)Math.Min(width, height) * Math.Min(px, side) < side) return null;
             // The mirrored ways up are left as they are: a flipped photo reads better than a sideways one.
             turn = header.EncodedOrigin switch
             {
