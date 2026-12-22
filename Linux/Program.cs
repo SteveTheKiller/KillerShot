@@ -33,7 +33,6 @@ public partial class App : Application
         AppTheme.Configure();
         KillerFamily.Accessibility.AccessibleControls.Initialize();   // the focus ring, and names for the icon buttons, as in App.xaml.cs
         KillerShot.Controls.AltDrag.Register();   // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
-        KillerShot.Controls.AltSize.Register();
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)

@@ -24,19 +24,19 @@ namespace KillerShot.Controls
     }
     /// <summary>
     /// Alt+drag as on Windows: Alt and the left button anywhere in a window moves it, Alt and the right button sizes it
-    /// from the nearest edge or corner. The window manager does the move and the size, as for its own title bar, so
-    /// snapping and screens are the desktop's. GNOME and Plasma 6 keep their own window drag on Super, so Alt reaches the
-    /// app; a desktop that drags on Alt itself takes the press before the app sees it. A window that must stay put turns
-    /// it off with SetIsEnabled.
+    /// from the nearest edge or corner. The window manager does the move, as for its own title bar, so snapping and screens
+    /// are the desktop's; the window does the size itself (AltSize). GNOME and Plasma 6 keep their own window drag on
+    /// Super, so Alt reaches the app; a desktop that drags on Alt itself takes the press before the app sees it. A window
+    /// that must stay put turns it off with SetIsEnabled.
     /// </summary>
     public static class AltDrag
     {
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Avalonia.Controls.Window, object> Off = new();
         private static bool _registered, _swallowRelease;
 
-        /// <summary>Hands a press to the window manager. Tests stand in for it: a headless window has none.</summary>
+        /// <summary>What a press starts. Tests stand in for both.</summary>
         internal static Action<Avalonia.Controls.Window, Avalonia.Input.PointerPressedEventArgs> Move = (w, e) => w.BeginMoveDrag(e);
-        internal static Action<Avalonia.Controls.Window, Avalonia.Controls.WindowEdge, Avalonia.Input.PointerPressedEventArgs> Resize = (w, edge, e) => w.BeginResizeDrag(edge, e);
+        internal static Action<Avalonia.Controls.Window, Avalonia.Controls.WindowEdge, Avalonia.Input.PointerPressedEventArgs> Resize = AltSize.Start;
 
         public static void Register()
         {
@@ -50,7 +50,7 @@ namespace KillerShot.Controls
 
         private static void Pressed(Avalonia.Controls.Window window, Avalonia.Input.PointerPressedEventArgs e)
         {
-            // The window manager can keep the release of a size, so a new press means that release isn't coming.
+            // A size can end without its release, so a new press means that release isn't coming.
             _swallowRelease = false;
             if (e.KeyModifiers != Avalonia.Input.KeyModifiers.Alt || !ShouldHandle(window)) return;
             var point = e.GetCurrentPoint(window);
@@ -92,6 +92,76 @@ namespace KillerShot.Controls
         public static bool GetIsEnabled(Avalonia.Controls.Window window) => !Off.TryGetValue(window, out _);
         public static void SetIsEnabled(Avalonia.Controls.Window window, bool value) { if (value) Off.Remove(window); else Off.AddOrUpdate(window, true); }
         internal static bool ShouldHandle(Avalonia.Controls.Window window) => GetIsEnabled(window);
+    }
+}
+namespace KillerShot.Controls
+{
+    using Avalonia;
+    using Avalonia.Controls;
+    using Avalonia.Input;
+    using Avalonia.Interactivity;
+    using Point = Avalonia.Point;
+    using Size = Avalonia.Size;
+    using Window = Avalonia.Controls.Window;   // the kit has its own
+
+    /// <summary>
+    /// Alt+right-drag sizing that the window does itself. The window manager can't be asked: X11 is told the left button
+    /// started it, so nothing happens, and GNOME's Wayland session goes on sizing after the right button is let go.
+    /// </summary>
+    internal static class AltSize
+    {
+        private static (Window Window, WindowEdge Edge, PixelPoint Pointer, PixelPoint Place, Size Size)? _from;
+
+        internal static void Start(Window window, WindowEdge edge, PointerPressedEventArgs e)
+        {
+            if (_from is { } last) End(last.Window);
+            _from = (window, edge, Pointer(window, e), window.Position, window.ClientSize);
+            e.Pointer.Capture(window);
+            window.AddHandler(InputElement.PointerMovedEvent, Move, RoutingStrategies.Tunnel, handledEventsToo: true);
+            window.AddHandler(InputElement.PointerReleasedEvent, Release, RoutingStrategies.Tunnel, handledEventsToo: true);
+        }
+
+        private static PixelPoint Pointer(Window window, PointerEventArgs e) =>
+            window.Position + PixelPoint.FromPoint(e.GetPosition(null), window.RenderScaling);
+
+        private static void Move(object? sender, PointerEventArgs e)
+        {
+            if (_from is not { } from || sender != from.Window) return;
+            var window = from.Window;
+            if (!e.GetCurrentPoint(null).Properties.IsRightButtonPressed) { End(window); return; }
+            e.Handled = true;
+            var (across, down) = Sides(from.Edge);
+            // Only X11 lets a window move itself. Elsewhere the right and bottom sides follow the pointer from anywhere.
+            bool fixedPlace = window.TryGetPlatformHandle()?.HandleDescriptor != "XID";
+            if (fixedPlace) (across, down) = (Math.Abs(across), Math.Abs(down));
+            double scale = window.RenderScaling;
+            var by = Pointer(window, e) - from.Pointer;
+            double width = Math.Clamp(from.Size.Width + across * by.X / scale, Math.Max(window.MinWidth, 120), Math.Max(window.MaxWidth, 120));
+            double height = Math.Clamp(from.Size.Height + down * by.Y / scale, Math.Max(window.MinHeight, 40), Math.Max(window.MaxHeight, 40));
+            (window.Width, window.Height) = (width, height);
+            if (fixedPlace) return;
+            // The side opposite the one that moves stays where it is.
+            window.Position = new(from.Place.X + (across < 0 ? (int)Math.Round((from.Size.Width - width) * scale) : 0),
+                from.Place.Y + (down < 0 ? (int)Math.Round((from.Size.Height - height) * scale) : 0));
+        }
+
+        private static (int Across, int Down) Sides(WindowEdge edge) => (
+            edge is WindowEdge.West or WindowEdge.NorthWest or WindowEdge.SouthWest ? -1 : edge is WindowEdge.East or WindowEdge.NorthEast or WindowEdge.SouthEast ? 1 : 0,
+            edge is WindowEdge.North or WindowEdge.NorthWest or WindowEdge.NorthEast ? -1 : edge is WindowEdge.South or WindowEdge.SouthWest or WindowEdge.SouthEast ? 1 : 0);
+
+        private static void Release(object? sender, PointerReleasedEventArgs e)
+        {
+            if (_from is not { } from || sender != from.Window) return;
+            e.Pointer.Capture(null);
+            End(from.Window);   // AltDrag keeps the release from opening a menu
+        }
+
+        private static void End(Window window)
+        {
+            _from = null;
+            window.RemoveHandler(InputElement.PointerMovedEvent, Move);
+            window.RemoveHandler(InputElement.PointerReleasedEvent, Release);
+        }
     }
 }
 namespace KillerFamily.Windowing { /// <summary>The compositor keeps a window on its screen.</summary>
