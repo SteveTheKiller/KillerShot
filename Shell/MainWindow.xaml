@@ -1251,7 +1251,7 @@
                                 Visibility="{DynamicResource ShortcutCaptionVisibility}"
                                 Background="{DynamicResource DialogTitleBarBrush}">
                             <Grid Margin="4,0,2,0">
-                                <TextBlock Text="Keyboard shortcuts" VerticalAlignment="Center"
+                                <TextBlock Text="{DynamicResource Str_KS_Title}" VerticalAlignment="Center"
                                            FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
                                            Foreground="{DynamicResource ChromeTextBrush}"/>
                                 <Button Content="&#xE8BB;" Click="ShortcutsClose_Click"
@@ -1263,7 +1263,7 @@
                             </Grid>
                         </Border>
 
-                        <Grid Margin="0,18,0,0">
+                        <Grid Margin="{DynamicResource ShortcutBodyMargin}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
@@ -1276,6 +1276,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{DynamicResource Str_KS_Title}" theme:HeadingAccent.Enabled="True"
+                                           Visibility="{DynamicResource ShortcutModernHeaderVisibility}"
                                            FontFamily="{DynamicResource HeadingFont}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0">
                                     <Button x:Name="KsViewList" Style="{StaticResource KsToggle}" Tag="on"
@@ -1370,7 +1371,7 @@
                                 Visibility="{DynamicResource AboutCaptionVisibility}"
                                 Background="{DynamicResource DialogTitleBarBrush}">
                             <Grid Margin="4,0,2,0">
-                                <TextBlock Text="About" VerticalAlignment="Center"
+                                <TextBlock x:Name="AboutCaptionText" VerticalAlignment="Center"
                                            FontFamily="Tahoma" FontSize="11" FontWeight="Bold"
                                            Foreground="{DynamicResource ChromeTextBrush}"/>
                                 <Button Content="&#xE8BB;" Click="AboutClose_Click"

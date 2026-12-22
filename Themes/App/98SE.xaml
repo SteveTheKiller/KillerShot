@@ -13,6 +13,8 @@
     <sys:Double x:Key="AboutShadowOpacity">0</sys:Double>
     <Visibility x:Key="ShortcutCaptionVisibility">Visible</Visibility>
     <Visibility x:Key="ShortcutModernHeaderVisibility">Collapsed</Visibility>
+    <!-- The 20px title bar, then KillerPDF's 14 above the view buttons. -->
+    <Thickness x:Key="ShortcutBodyMargin">0,34,0,0</Thickness>
     <CornerRadius x:Key="DialogTitleCornerRadius">0</CornerRadius>
     <Thickness x:Key="DialogTitleTextMargin">4,0,0,0</Thickness>
     <Thickness x:Key="DialogCaptionCloseMargin">0,2,3,2</Thickness>

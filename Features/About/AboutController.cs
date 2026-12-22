@@ -146,6 +146,10 @@ namespace KillerShot.Features.About
             _host.ReleaseDate = AppInfo.ReleaseDate;
 
             var (sigValid, subject, thumb) = CodeSignature.GetSignerInfo();
+#if !NET48 && !WINDOWS
+            // A Linux program carries no signature to read the publisher from, so the card names them itself.
+            (sigValid, subject) = (true, AppInfo.SignerName);
+#endif
             AdjustSignature(ref sigValid, ref subject, ref thumb);
             _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
 

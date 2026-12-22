@@ -21,6 +21,8 @@ namespace KillerShot.Shell
         void IAboutExtras.SyncExtraRows()
         {
             if (ShortcutsOverlay.Visibility == Visibility.Visible) ShortcutsOverlay.Visibility = Visibility.Collapsed;
+            // The 98SE title bar: the rail button's tooltip without its key.
+            AboutCaptionText.Text = Loc("Str_TT_About").Replace(" (F12)", "");
             SyncRenderModeRadios();
             _syncingCloseToTray = true;
             CloseToTrayCheck.IsChecked = App.CloseToTray;
