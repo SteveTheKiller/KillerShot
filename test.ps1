@@ -28,6 +28,12 @@ function Check([string]$Name, [scriptblock]$Body) {
     if ($LASTEXITCODE -ne 0) { Fail "$Name failed with exit code $LASTEXITCODE - fix it before releasing" }
 }
 
+# These files never need the tests again. Anything a test reads must stay out of this list.
+$docs = '^(shot-landing|docs)/|^(README|CONTRIBUTING)\.md$'
+. (Join-Path $PSScriptRoot 'build\docs-only-tests.ps1')
+$pass = Start-TestPass $PSScriptRoot $docs
+if ($pass.Kept) { exit 0 }
+
 $app = Join-Path $PSScriptRoot 'bin\Release\net10.0-windows\KillerShot.exe'
 $appDll = Join-Path $PSScriptRoot 'bin\Release\net10.0-windows\KillerShot.dll'
 $work = Join-Path ([IO.Path]::GetTempPath()) ('KillerShot-test-' + [guid]::NewGuid().ToString('N'))
@@ -74,6 +80,7 @@ try {
     if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
+Save-TestPass $pass
 Write-Host ""
 Write-Host "GREEN: release.ps1 is clear to run." -ForegroundColor Green
 exit 0
