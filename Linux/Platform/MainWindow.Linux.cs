@@ -32,6 +32,8 @@ public partial class MainWindow
         HookEvents();
         // The family chrome is the frame, so the window manager draws none of its own, as in Killendar.
         WindowDecorations = Avalonia.Controls.WindowDecorations.None;
+        // The translator drops the page's own WindowChrome, and without it no edge sizes the window.
+        System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome { ResizeBorderThickness = new Thickness(8) });
         TitleBarGrid.Background = Avalonia.Media.Brushes.Transparent;   // so its empty parts take the pointer
         TitleBarGrid.PointerPressed += (_, e) =>
         {

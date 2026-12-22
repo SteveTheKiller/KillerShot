@@ -14,6 +14,8 @@ public partial class App : Application
 
     /// <summary>The command this copy was started for, or null when it is the app.</summary>
     internal static string[]? PendingCli { get; set; }
+    /// <summary>Running on Avalonia's own Wayland backend, set before the app starts.</summary>
+    internal static bool OnWayland { get; set; }
     private static bool _kitReady;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
@@ -29,7 +31,9 @@ public partial class App : Application
     private void LoadKit()
     {
         AppTheme.Configure();
+        KillerFamily.Accessibility.AccessibleControls.Initialize();   // the focus ring, and names for the icon buttons, as in App.xaml.cs
         KillerShot.Controls.AltDrag.Register();   // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
+        KillerShot.Controls.AltSize.Register();
         ThemeManager.Initialize();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)
@@ -99,6 +103,10 @@ public partial class App : Application
         // copy, so it comes before the theme reads them, as in App.xaml.cs.
         bool demo = Shell.DemoMode.TryEnter(Args);
         InitializeKit();
+        // What the desktop says about motion and its pointer, as Windows' settings do there.
+        KillerFamily.Accessibility.DesktopMotion.Watch();
+        CursorTheme.PlaceTips();
+        IconTheme.Watch();   // the desktop's icon theme for the file picker, which GNOME gives only through the portal
         var life = (IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
         // Quitting is RequestExit's call, as on Windows: a capture overlay closing while the editor is
         // hidden, or a capture started from the command line with no editor, must not end the app.
@@ -114,6 +122,7 @@ public partial class App : Application
             ListenForWake();
             life.Exit += (_, _) => ReleaseInstance();
         }
+        if (OnWayland) WaylandAccessibility.Start();
         // The library opens off this thread so the window paints first, after the wipe of decrypted
         // copies a session that did not close cleanly left behind, as in App.xaml.cs.
         if (demo) Shell.DemoMode.BeginSeed();
@@ -201,8 +210,9 @@ static class Program
         var app = AppBuilder.Configure<App>().UsePlatformDetect().With(Fonts).LogToTrace(Avalonia.Logging.LogEventLevel.Warning);
         // About's rendering choice: software unless Hardware was picked, which tries OpenGL first.
         bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
+        App.OnWayland = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11");
         if (OperatingSystem.IsLinux())
-            app = Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11")
+            app = App.OnWayland
                 // The app id names the menu entry, so the dock groups the window under KillerShot's icon.
                 ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId } : new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId }).UseWayland()
                 : app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });

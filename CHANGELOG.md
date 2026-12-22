@@ -8,7 +8,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, clicking in the window no longer freezes KillerShot.
 - On Linux, the main window's keyboard shortcuts work, a click outside a card closes it, and the name in the title bar drags the window.
 - On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in Explorer work, and Delete uses the desktop's trash.
-- On Linux, the color picker opens instead of closing KillerShot, and its eyedropper uses the desktop's own, where there is one.
+- On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 - On Linux, Print opens the print preview and prints to the system's printers, with paper, orientation, scale, color and copies. It ended with an error before.
 - In the file picker, a long name ends in "..." instead of being cut off or running over the size, the icon view shows names on two lines, and letters like g and j show whole in the list view. The "..." comes at the end of Arabic and Hebrew names too, also in the places list and beside the selected file. In right-to-left languages, names there and on tabs keep their beginning, also names made only of digits such as a date and time, and sizes and dates read in order.
@@ -42,7 +42,8 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
 - On Linux, Trash Polka's artwork shows in dialogs, message boxes and menus, and dialogs have the theme's round corners.
 - On Linux, Alt+drag moves any of KillerShot's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
-- On Linux, screen readers can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
+- On Linux, the file picker shows the desktop's own file icons and disk names, and KillerShot follows the desktop's settings for wheel speed, drag distance and animations.
+- On Linux, screen readers work under Wayland too and read the icon buttons by name. They can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
 - On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain, and goes back to your own theme when it stops. Your theme choice isn't changed.
 - On Linux, KillerShot checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
 
