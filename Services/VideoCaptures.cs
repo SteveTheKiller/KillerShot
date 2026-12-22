@@ -79,6 +79,9 @@ internal static class VideoCaptures
             }
             catch { return (0, 0, TimeSpan.Zero); }
         }
+#if !(NET48 || WINDOWS)
+        return Mp4Info.Read(path);   // Linux/Platform/Mp4Info.Linux.cs
+#else
         IPropertyStore? store = null;
         try
         {
@@ -91,6 +94,7 @@ internal static class VideoCaptures
         }
         catch { return (0, 0, TimeSpan.Zero); }
         finally { if (store != null) Marshal.ReleaseComObject(store); }
+#endif
     }
 
     /// <summary>A poster frame no larger than longSide on its long side: the thumbnail Windows

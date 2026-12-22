@@ -40,8 +40,8 @@ namespace KillerShot.Controls
         /// when it is inside the user's own profile.</summary>
         internal static string ShortFolder(string folder)
         {
-            string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).TrimEnd('\\') + "\\";
-            return folder.StartsWith(profile, StringComparison.OrdinalIgnoreCase) ? folder[profile.Length..] : folder;
+            string profile = Path.TrimEndingDirectorySeparator(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) + Path.DirectorySeparatorChar;
+            return folder.StartsWith(profile, Files.FileOps.PathComparison) ? folder[profile.Length..] : folder;
         }
 
         private string Picked => LibraryChoice.IsChecked == true ? RecordingStorage.Library : RecordingStorage.Folder;

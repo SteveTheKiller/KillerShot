@@ -24,6 +24,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland, a window in a scene fills its place and follows when it's resized, instead of sitting small in the top left corner. A see-through terminal shows whole too.
 - On Linux under Wayland, the bar with Done and Cancel stays out of scrolling captures. It minimizes before the capture starts, and opening it again from the dock or taskbar brings back Done and Cancel.
 - On Linux under Wayland with more than one screen, a recording checks that the screen you shared is the one with the area you picked, and asks again when it isn't. A recording there covers one screen. If KillerShot is closed by force, nothing goes on reading the screen.
+- On Linux, MP4 recordings show their length and real frame size, as on Windows.
 - On Linux, a window that was closed maximized goes back to its earlier size and place when you restore it.
 - On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
