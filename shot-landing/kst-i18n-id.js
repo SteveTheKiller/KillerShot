@@ -454,7 +454,7 @@ I18N["id"] = {
  "mcp_tool_15_title": "Edit gambar",
  "mcp_tool_15_body": "Pangkas, putar, balik, ubah ukuran, atau tambahkan bingkai pada gambar, menyimpan PNG atau JPEG baru dan tidak pernah menimpa aslinya.",
  "mcp_privacy_title": "Keamanan data dan izin",
- "mcp_privacy_1": "KillerShot berjalan di komputer Anda dan menyimpan tangkapannya di sana. Alat mengembalikan jalur file, bukan gambar, jadi gambar tetap di PC Anda kecuali agen Anda membuka filenya. Tangkapan layar bisa menampilkan apa saja di layar, termasuk aplikasi lain dan informasi pribadi, jadi tinjau setiap permintaan tangkapan sebelum Anda menyetujuinya. Tangkapan oleh agen tidak menyentuh papan klip dan tidak memutar suara kamera kecuali permintaan meminta papan klip.",
+ "mcp_privacy_1": "KillerShot berjalan di komputer Anda dan menyimpan tangkapannya di sana. Alat mengembalikan jalur file, bukan gambar, jadi gambar tetap di PC Anda kecuali agen Anda membuka filenya. Tangkapan layar bisa menampilkan apa saja di layar, termasuk aplikasi lain dan informasi pribadi, jadi tinjau setiap permintaan tangkapan sebelum Anda menyetujuinya. Tangkapan oleh agen tidak menyentuh papan klip kecuali diminta dalam permintaan.",
  "mcp_limits_title": "Batasan saat ini",
  "mcp_limits_body": "Jalur keluaran harus absolut, dan file yang sudah ada tidak pernah ditimpa. Tangkapan layar bisa menunggu hingga 30 detik sebelum menangkap. Rekaman berlangsung 1 sampai 300 detik. Rekaman MP4 yang lebih besar dari 4096 x 2304 piksel diperkecil agar pas. Nama jendela dan monitor berasal dari alat daftar. Pemilih wilayah dan pemilih jendela tidak ditawarkan kepada agen, karena membutuhkan Anda di depan layar.",
  "mcp_nav_arch": "Cara kerjanya",
