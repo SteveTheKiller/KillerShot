@@ -9,7 +9,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. As on Windows, it shows a notification, adds the error to `crash.log` and goes on.
 - On Linux, the language menu lists all 28 languages instead of only English.
 - On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it.
-- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash. The type column names each kind of file as the desktop does, instead of its extension, and is no longer blank for folders.
+- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash. On a network share the system mounts when it's needed, Delete asks before it deletes for good, as on other shares. The type column names each kind of file as the desktop does, instead of its extension, and is no longer blank for folders.
 - On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
 - On Linux, Print opens the print preview and prints to the system's printers, with paper, orientation, scale, color and copies. It ended with an error before.
@@ -39,7 +39,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 
 ### Changed
 - On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
-- Empty checkboxes and option circles are darker than the surface around them, a horizontal scrollbar floats over the content, and dialogs have slightly shorter buttons and their icon closer to the corner.
+- Empty checkboxes and option circles are darker than the surface around them, and dialogs have slightly shorter buttons and their icon closer to the corner.
 - On Windows, Chinese, Japanese and Korean titles and headings are a little smaller, to match the text around them.
 - The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11. A mouse click hides it, and it shows on Linux too.
 

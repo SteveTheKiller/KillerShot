@@ -117,8 +117,10 @@ internal static partial class FolderCaptures
     /// <summary>The trash a file on this path goes to, or null when it has none.</summary>
     private static Trash? TrashFor(string path, bool create)
     {
+        // Followed first: looking at the folder is what makes the automounter mount it.
+        path = InFollowedFolder(path);
         var mounts = Mounts();
-        if (MountOf(InFollowedFolder(path), mounts) is not { } mount || NetworkFileSystems.Contains(mount.Type)) return null;
+        if (MountOf(path, mounts) is not { } mount ||NetworkFileSystems.Contains(mount.Type)) return null;
 
         string? data = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
         if (string.IsNullOrEmpty(data) || !Path.IsPathRooted(data))
@@ -147,10 +149,11 @@ internal static partial class FolderCaptures
         return new Trash(root, mount.Point);
     }
 
-    /// <summary>The deepest mount holding the path.</summary>
+    /// <summary>The deepest mount holding the path. Of two at one place the last is on top, such as a
+    /// share over the automounter's own entry.</summary>
     private static Mount? MountOf(string path, List<Mount> mounts) =>
         mounts.Where(m => m.Point == "/" || path == m.Point || path.StartsWith(m.Point + "/", StringComparison.Ordinal))
-            .MaxBy(m => m.Point.Length);
+            .OrderBy(m => m.Point.Length).LastOrDefault();
 
     /// <summary>The mounts this process sees, from /proc/self/mountinfo: the fifth field is the
     /// mount point, with spaces and the like written in octal, and the type follows the lone dash.</summary>
