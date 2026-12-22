@@ -169,7 +169,7 @@ internal sealed class Mp4Encoder : IVideoSink
             "rawvideoparse", "format=bgra", $"width={width}", $"height={height}", $"framerate={_fps}/1", "!",
             "videoconvert", "!", "videoscale", "!", $"video/x-raw,format=I420,width={outW},height={outH}", "!" };
         args.AddRange(Gst.H264(kbps));
-        args.AddRange(["!", "h264parse", "!", "queue", "!", "mp4mux", "name=mux", "faststart=true", "!", "filesink", $"location={_path}"]);
+        args.AddRange(["!", "queue", "!", "mp4mux", "name=mux", "faststart=true", "!", "filesink", $"location={_path}"]);
         if (_audioBitrate > 0)
         {
             _fifo = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"killershot-{Environment.ProcessId}-{Guid.NewGuid():N}.pcm");
@@ -191,8 +191,31 @@ internal sealed class Mp4Encoder : IVideoSink
         _gst.BeginOutputReadLine();
         _video = _gst.StandardInput.BaseStream;
         // Opening a named pipe for writing waits for its reader, so it opens beside the video.
-        if (_fifo != null) _audioOpen = Task.Run(() => _audio = new FileStream(_fifo, FileMode.Open, FileAccess.Write, FileShare.ReadWrite, 1 << 16));
+        if (_fifo != null)
+        {
+            _audioOpen = Task.Run(() => _audio = new FileStream(_fifo, FileMode.Open, FileAccess.Write, FileShare.ReadWrite, 1 << 16));
+            _ = _gst.WaitForExitAsync().ContinueWith(_ => ReleaseAudio(), TaskScheduler.Default);
+        }
         return Task.CompletedTask;
+    }
+
+    // GStreamer can quit without ever opening the sound pipe, and the open for writing would wait for good.
+    // Opening both ends at once never waits, and it lets the other open through.
+    private void ReleaseAudio()
+    {
+        if (_audioOpen is not { IsCompleted: false } open) return;
+        try
+        {
+            using var both = new FileStream(_fifo!, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+            open.Wait(TimeSpan.FromSeconds(5));
+        }
+        catch (Exception error) when (error is IOException or AggregateException) { }
+    }
+
+    // What is still buffered can't go to a GStreamer that has quit.
+    private void CloseAudio()
+    {
+        try { _audio?.Dispose(); } catch (IOException error) { _error ??= Failed(error); }
     }
 
     public void AddFrame(byte[] bgra, TimeSpan timestamp)
@@ -244,10 +267,12 @@ internal sealed class Mp4Encoder : IVideoSink
         _video?.Dispose();
         if (_audioOpen != null)
         {
-            // A pipe nobody wrote to still needs a writer to open and close it, or GStreamer waits forever.
-            if (_audio == null) { try { using var _ = new FileStream(_fifo!, FileMode.Open, FileAccess.Write); } catch (IOException) { } }
-            try { await _audioOpen.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false); } catch (Exception) { }
-            _audio?.Dispose();
+            try { await _audioOpen.WaitAsync(TimeSpan.FromSeconds(30)).ConfigureAwait(false); }
+            catch (TimeoutException) { await Task.Run(ReleaseAudio).ConfigureAwait(false); }
+            catch (IOException error) { _error ??= Failed(error); }
+            // An MP4 with an empty sound track can't be played, so a recording that got no sound has a moment of silence.
+            if (_audioFrames == 0) AddAudio(new byte[AudioCapture.Rate / 10 * AudioCapture.Channels * 2], TimeSpan.Zero);
+            CloseAudio();
         }
         await _gst.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(60)).ConfigureAwait(false);
         if (_gst.ExitCode != 0) _error ??= Failed(null);
@@ -272,8 +297,9 @@ internal sealed class Mp4Encoder : IVideoSink
     public void Dispose()
     {
         try { if (_gst is { HasExited: false }) _gst.Kill(); } catch (InvalidOperationException) { }
+        ReleaseAudio();
         _gst?.Dispose();
-        _audio?.Dispose();
+        CloseAudio();
         if (_fifo != null) try { File.Delete(_fifo); } catch (IOException) { }
     }
 

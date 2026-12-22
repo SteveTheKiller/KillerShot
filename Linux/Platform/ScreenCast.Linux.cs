@@ -434,13 +434,16 @@ internal static class Gst
             : Missing);
     }
 
-    /// <summary>The first H.264 encoder this system has, with its settings for a target bitrate in kbit/s.</summary>
+    /// <summary>The first H.264 encoder this system has, with its settings for a target bitrate in kbit/s, and the parser
+    /// after it. The parser is in another package than x264, which works without it. The other encoders need it.</summary>
     public static string[] H264(int kbps)
     {
-        if (Has("x264enc")) return ["x264enc", $"bitrate={kbps}", "speed-preset=veryfast", "key-int-max=120"];
-        if (Has("openh264enc")) return ["openh264enc", $"bitrate={kbps * 1000}", "complexity=low"];
-        if (Has("vah264enc")) return ["vah264enc", $"bitrate={kbps}"];
-        if (Has("vaapih264enc")) return ["vaapih264enc", $"bitrate={kbps}"];
+        bool parser = Has("h264parse");
+        string[] parse = parser ? ["!", "h264parse"] : [];
+        if (Has("x264enc")) return ["x264enc", $"bitrate={kbps}", "speed-preset=veryfast", "key-int-max=120", .. parse];
+        if (parser && Has("openh264enc")) return ["openh264enc", $"bitrate={kbps * 1000}", "complexity=low", .. parse];
+        if (parser && Has("vah264enc")) return ["vah264enc", $"bitrate={kbps}", .. parse];
+        if (parser && Has("vaapih264enc")) return ["vaapih264enc", $"bitrate={kbps}", .. parse];
         throw new InvalidOperationException("Recording an MP4 on Linux needs an H.264 encoder for GStreamer. Install gstreamer1.0-plugins-ugly, which has x264.");
     }
 }
