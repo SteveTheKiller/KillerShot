@@ -24,6 +24,8 @@ internal static class SelfTestInstallation
             PublicationBlocksUninstall(Path.Combine(folder, "publication-lock"), report);
             WorkerBlocksPublication(Path.Combine(folder, "worker-lock"), report);
             LeaseScopesAreIndependent(folder, report);
+            UninstallRemovesOnlyAnEmptyFolder(Path.Combine(folder, "empty-folder"), report, false);
+            UninstallRemovesOnlyAnEmptyFolder(Path.Combine(folder, "kept-folder"), report, true);
             code = 0;
         }
         catch (Exception error) { report.Add(error.ToString()); }
@@ -154,6 +156,32 @@ internal static class SelfTestInstallation
         if (!probe.Wait(5000) || probe.Result != InstallerExitCodes.Busy)
             throw new InvalidOperationException("Lifecycle leases did not normalize or separate target scopes.");
         report.Add("same target spellings share a lease; independent target directories do not block PASS");
+    }
+
+    /// <summary>A just-me uninstall leaves no empty install folder, and keeps one that holds a file of the user's.</summary>
+    private static void UninstallRemovesOnlyAnEmptyFolder(string folder, List<string> report, bool userFile)
+    {
+        string targetDirectory = Path.Combine(folder, "installed");
+        Directory.CreateDirectory(targetDirectory);
+        string source = Path.Combine(folder, "source.exe");
+        File.WriteAllText(source, "image");
+        File.Copy(source, Path.Combine(targetDirectory, "KillerShot.exe"));
+        string mine = Path.Combine(targetDirectory, "my notes.txt");
+        if (userFile) File.WriteAllText(mine, "notes");
+        var processes = new FakeProcesses();
+        var uninstall = new DeferredUninstall(processes);
+        string operation = Guid.NewGuid().ToString("N");
+        string staging = Path.Combine(folder, "staging");
+        if (uninstall.Start(source, staging, targetDirectory, ["KillerShot.exe"], false, operation) != UninstallWorkflow.Pending)
+            throw new InvalidOperationException("The synthetic uninstall did not start.");
+        processes.Worker = true;
+        string worker = Path.Combine(DeferredUninstall.OperationDirectory(staging, operation), DeferredUninstall.WorkerName);
+        int result = uninstall.RunWorker(worker, staging, targetDirectory, ["KillerShot.exe"], false, operation,
+            () => { }, attempts: 1, retryMilliseconds: 0);
+        report.Add($"just-me uninstall result={result}, folder remains={Directory.Exists(targetDirectory)}, user file={File.Exists(mine)}");
+        if (result != InstallerExitCodes.Success || Directory.Exists(targetDirectory) != userFile || File.Exists(mine) != userFile)
+            throw new InvalidOperationException("A just-me uninstall left its empty folder or touched a user's file.");
+        report.Add((userFile ? "a folder with a user's file stays" : "the empty install folder is removed") + " PASS");
     }
 
     private sealed class FakeProcesses : IInstallRelaunchProcesses

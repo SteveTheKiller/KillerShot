@@ -147,6 +147,7 @@ namespace KillerShot.Services
                 if (result != 0 && receipt.Error.Length == 0) receipt.Error = "Uninstall cleanup did not complete. Retained files are listed in this receipt.";
                 UninstallWorkflow.WriteReceipt(path, receipt);
                 if (result == 0 && machine) ScheduleMachineCleanup(directory, targetDirectory, ScheduleRemoval);
+                else if (result == 0) RemoveEmptyFolder(targetDirectory);
                 return result;
             }
             catch (Exception error)
@@ -159,6 +160,18 @@ namespace KillerShot.Services
                 }
                 return result;
             }
+        }
+
+        /// <summary>A just-me uninstall runs from a copy in Temp, so the install folder can go at once.
+        /// One that still holds something is not KillerShot's to remove, and stays.</summary>
+        private static void RemoveEmptyFolder(string folder)
+        {
+            try
+            {
+                RejectLinks(folder);
+                Directory.Delete(folder, recursive: false);
+            }
+            catch { /* Best effort: the uninstall itself already succeeded. */ }
         }
 
         /// <summary>A machine-wide uninstall runs from a copy staged inside the install folder, which
