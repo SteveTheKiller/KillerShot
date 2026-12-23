@@ -9,7 +9,6 @@ KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Lin
 - On Linux, clicking in the window no longer freezes KillerShot. It also keeps responding when its window hides with a tooltip open under GNOME and Wayland, and when you open the menu of a folder that is on, or links to, a slow or unreachable network share.
 - On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. Opening the color picker, choosing 98SE, opening a folder with files that aren't pictures, and the first start after a font is installed no longer crash it.
 - On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
-- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerShot is busy.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved and copied, and Print and Resize work. The eyedropper works on X11, and on Wayland desktops that have one.
 - On Linux, the keyboard shortcuts work, the name in the title bar drags the window and its edges resize it. The window opens where you closed it, and under X11 no longer on a screen you've since unplugged.
 - On Linux, Rename, New folder, Cut, Copy, Paste and Delete work in the Files view, and Delete uses the desktop's trash. Dragging files to another disk copies them instead of moving them, and names that differ only in capitals count as two files.
@@ -20,6 +19,7 @@ KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Lin
 - On GNOME, Print Screen works right after you give it to KillerShot, and goes back to GNOME right after you turn that off. Under Wayland, Settings no longer lists a key another program has as KillerShot's.
 - On Linux, the language menu lists all 28 languages instead of only English, and menus and messages say file manager and Trash instead of Explorer and Recycle Bin. The slider under the library's carousel moves through the pictures.
 - In right-to-left languages, file names keep their beginning, and sizes, dates and shortcuts such as Ctrl+, read in the right order. On Linux, Arabic, Persian, Urdu and Hebrew text no longer goes blank when Segoe UI or Courier New is installed.
+- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerShot is busy.
 - In the file picker, long names end in "..." instead of being cut off, pictures are sharp on scaled displays and phone photos are upright. It no longer downloads online-only OneDrive pictures just to show them.
 - The 98SE theme shows Chinese text in a Chinese font, and the shortcuts card's title bar no longer covers its buttons. Trash Polka's artwork stays lined up on Windows when a card scrolls, and film grain on Linux has no gaps on displays scaled above 100%.
 
