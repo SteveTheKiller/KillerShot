@@ -751,6 +751,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">The original may contain content hidden by edits or redaction. It will open as a separate copy. Saved edits will stay in the album. Continue?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">The screen capture stopped providing frames.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">The monitor resolution changed. Start a new recording.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">The window was closed, so the recording ended.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter or Esc is in use by another app. Click Done or Cancel, or focus this bar to use its keys.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Click this bar to use Enter and Esc, or click Done or Cancel.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Scroll up</sys:String>

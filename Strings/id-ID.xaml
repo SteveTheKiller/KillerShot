@@ -750,6 +750,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Yang asli mungkin berisi konten yang disembunyikan oleh edit atau redaksi. Akan dibuka sebagai salinan terpisah. Hasil edit yang disimpan tetap di album. Lanjutkan?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Penangkapan layar berhenti menyediakan frame.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Resolusi monitor berubah. Mulai perekaman baru.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Jendela ditutup, jadi perekaman berakhir.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter atau Esc sedang dipakai aplikasi lain. Klik Selesai atau Batal, atau fokuskan bilah ini untuk memakai tombolnya.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Klik bilah ini untuk memakai Enter dan Esc, atau klik Selesai atau Batal.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Gulir ke atas</sys:String>

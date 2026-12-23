@@ -29,6 +29,7 @@ internal static unsafe class X11
     [DllImport(Lib)] private static extern IntPtr XOpenDisplay(IntPtr name);
     [DllImport(Lib)] private static extern int XCloseDisplay(IntPtr d);
     [DllImport(Lib)] private static extern nuint XDefaultRootWindow(IntPtr d);
+    [DllImport(Lib)] private static extern int XDefaultScreen(IntPtr d);
     [DllImport(Lib)] private static extern IntPtr XGetImage(IntPtr d, nuint drawable, int x, int y, uint w, uint h, nuint planes, int format);
     [DllImport(Lib)] private static extern int XGetWindowAttributes(IntPtr d, nuint w, out WindowAttributes a);
     [DllImport(Lib)] private static extern int XQueryTree(IntPtr d, nuint w, out nuint root, out nuint parent, out IntPtr children, out uint count);
@@ -138,7 +139,77 @@ internal static unsafe class X11
         return true;
     }
 
-    private static byte[] Grab(IntPtr display, nuint root, Win32.RECT r)
+    internal enum WindowRead { Read, NotNow, Gone }
+
+    /// <summary>
+    /// A program's window with its frame. With a compositor, which every current desktop runs, the
+    /// server keeps the picture of each window whole, so it is read from the window itself: whatever
+    /// covers it stays out, and so does the edge of the screen. Without one only what shows on the
+    /// screen exists, so the window's place is cut from there.
+    /// </summary>
+    /// <param name="place">Where the window is on the screen, or null while it is minimized or hidden.</param>
+    /// <param name="picture">Makes room for a picture of this width and height.</param>
+    public static WindowRead GrabWindow(IntPtr window, bool includeCursor, out Win32.RECT? place, Func<int, int, byte[]> picture)
+    {
+        using var c = new Connection();
+        place = null;
+        nuint client = (nuint)window, frame = client;
+        if (XGetWindowAttributes(c.Display, client, out var a) == 0) return WindowRead.Gone;
+        // Some window managers keep a minimized window mapped, and it says so itself. 3 is IconicState.
+        if (a.MapState != IsViewable || Cardinals(c.Display, client, XInternAtom(c.Display, "WM_STATE", 1), 1) is [3]) return WindowRead.NotNow;
+        for (int i = 0; i < 16; i++)
+        {
+            if (XQueryTree(c.Display, frame, out nuint root, out nuint parent, out IntPtr children, out _) == 0) return WindowRead.NotNow;
+            if (children != IntPtr.Zero) XFree(children);
+            if (parent == root || parent == 0) break;
+            frame = parent;
+        }
+        if (XGetWindowAttributes(c.Display, frame, out var f) == 0 || f.MapState != IsViewable) return WindowRead.NotNow;
+        var bounds = new Win32.RECT(f.X, f.Y, f.X + f.Width + 2 * f.BorderWidth, f.Y + f.Height + 2 * f.BorderWidth);
+        // A window that draws its own frame can have clear corners, and so can a menu.
+        bool clear = a.Width == f.Width && a.Height == f.Height;
+        bounds = WithoutShadow(c.Display, client, XInternAtom(c.Display, "_GTK_FRAME_EXTENTS", 1), bounds);
+        if (bounds.IsEmpty) return WindowRead.NotNow;
+        place = bounds;
+
+        byte[] pixels;
+        try
+        {
+            if (XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0)
+            {
+                // From the window's own corner, which is inside its border.
+                int x = bounds.Left - f.X - f.BorderWidth, y = bounds.Top - f.Y - f.BorderWidth;
+                pixels = Grab(c.Display, frame, new Win32.RECT(x, y, x + bounds.Width, y + bounds.Height), keepAlpha: clear);
+            }
+            else
+            {
+                if (XGetWindowAttributes(c.Display, c.Root, out var screen) == 0) return WindowRead.NotNow;
+                var seen = Win32.RECT.Intersect(bounds, new Win32.RECT(0, 0, screen.Width, screen.Height));
+                pixels = new byte[bounds.Width * bounds.Height * 4];
+                if (!seen.IsEmpty)
+                {
+                    var part = Grab(c.Display, c.Root, seen);
+                    for (int row = 0; row < seen.Height; row++)
+                        Buffer.BlockCopy(part, row * seen.Width * 4, pixels, ((seen.Top - bounds.Top + row) * bounds.Width + seen.Left - bounds.Left) * 4, seen.Width * 4);
+                }
+            }
+        }
+        // The window changed its size or went away between the two questions.
+        catch (InvalidOperationException) { return WindowRead.NotNow; }
+        if (includeCursor) DrawCursor(c.Display, pixels, bounds);
+        Buffer.BlockCopy(pixels, 0, picture(bounds.Width, bounds.Height), 0, pixels.Length);
+        return WindowRead.Read;
+    }
+
+    /// <summary>A window that draws its own frame draws its shadow inside its own window too, and says how
+    /// wide with _GTK_FRAME_EXTENTS; the window is the rest. Some window managers put it into a container,
+    /// which is as large as the window. A larger one is a frame around it.</summary>
+    private static Win32.RECT WithoutShadow(IntPtr d, nuint window, nuint extents, Win32.RECT bounds) =>
+        Cardinals(d, window, extents, 4) is [var l, var r, var t, var b]
+            && XGetWindowAttributes(d, window, out var a) != 0 && a.Width + 2 * a.BorderWidth == bounds.Width && a.Height + 2 * a.BorderWidth == bounds.Height
+            ? new Win32.RECT(bounds.Left + (int)l, bounds.Top + (int)t, bounds.Right - (int)r, bounds.Bottom - (int)b) : bounds;
+
+    private static byte[] Grab(IntPtr display, nuint root, Win32.RECT r, bool keepAlpha = false)
     {
         IntPtr image = XGetImage(display, root, r.Left, r.Top, (uint)r.Width, (uint)r.Height, nuint.MaxValue, ZPixmap);
         if (image == IntPtr.Zero) throw new InvalidOperationException("The X server did not return the screen's pixels.");
@@ -147,7 +218,7 @@ internal static unsafe class X11
             byte* p = (byte*)image;
             int width = *(int*)p, height = *(int*)(p + 4);
             byte* data = *(byte**)(p + 16);
-            int byteOrder = *(int*)(p + 24), stride = *(int*)(p + 44), bpp = *(int*)(p + 48);
+            int byteOrder = *(int*)(p + 24), depth = *(int*)(p + 40), stride = *(int*)(p + 44), bpp = *(int*)(p + 48);
             nuint red = *(nuint*)(p + 56), green = *(nuint*)(p + 64), blue = *(nuint*)(p + 72);
             var dst = new byte[width * height * 4];
             if (bpp == 32 && byteOrder == 0 && red == 0xFF0000 && green == 0xFF00 && blue == 0xFF)
@@ -156,6 +227,7 @@ internal static unsafe class X11
                 for (int y = 0; y < height; y++)
                 {
                     Marshal.Copy((IntPtr)(data + (long)y * stride), dst, y * width * 4, width * 4);
+                    if (keepAlpha && depth == 32) continue;
                     for (int i = y * width * 4 + 3; i < (y + 1) * width * 4; i += 4) dst[i] = 0xFF;
                 }
             }
@@ -339,10 +411,7 @@ internal static unsafe class X11
                 // program's class is that program's window then. A manager's own frames name none.
                 if (client == 0 && HasProperty(c.Display, frame, atoms.WmClass)) client = frame;
                 if (client == 0) continue;
-                // A client-side-decorated window without a window manager frame draws its shadow inside
-                // its own window and says how wide with _GTK_FRAME_EXTENTS; the window is the rest.
-                if (client == frame && Cardinals(c.Display, client, atoms.GtkFrameExtents, 4) is [var l, var r, var t, var b])
-                    bounds = new Win32.RECT(bounds.Left + (int)l, bounds.Top + (int)t, bounds.Right - (int)r, bounds.Bottom - (int)b);
+                bounds = WithoutShadow(c.Display, client, atoms.GtkFrameExtents, bounds);
                 var types = Cardinals(c.Display, client, atoms.WindowType, 32) ?? [];
                 if (types.Contains(atoms.TypeDesktop) || types.Contains(atoms.TypeDock)) continue;
                 var owners = Owners(c.Display, client);

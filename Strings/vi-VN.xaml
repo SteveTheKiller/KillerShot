@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Bản gốc có thể chứa nội dung đã bị ẩn do chỉnh sửa hoặc che đen. Ảnh sẽ mở dưới dạng bản sao riêng. Các chỉnh sửa đã lưu vẫn sẽ được giữ trong album. Tiếp tục?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Quá trình ghi màn hình đã ngừng cung cấp khung hình.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Độ phân giải màn hình đã thay đổi. Hãy bắt đầu bản ghi mới.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Cửa sổ đã đóng nên quá trình ghi đã kết thúc.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Ứng dụng khác đang dùng Enter hoặc Esc. Nhấp Xong hoặc Hủy, hoặc đặt tiêu điểm vào thanh này để dùng các phím.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Nhấp vào thanh này để dùng Enter và Esc, hoặc nhấp Xong hoặc Hủy.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Cuộn lên</sys:String>

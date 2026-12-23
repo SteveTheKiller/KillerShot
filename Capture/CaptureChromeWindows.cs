@@ -39,14 +39,23 @@ internal static class CaptureChromeWindows
         };
         // Windows rescales a per-monitor window when it lands on a monitor with another scale, which
         // moves and resizes it; the frame must stay exactly around the recorded rectangle.
-        frame.Loaded += (_, _) => PlaceFrame(frame, rect);
-        frame.DpiChanged += (_, _) => PlaceFrame(frame, rect);
+        frame.Loaded += (_, _) => PlaceFrame(frame, PlacedAt(frame) ?? rect);
+        frame.DpiChanged += (_, _) => PlaceFrame(frame, PlacedAt(frame) ?? rect);
         return frame;
+    }
+
+    /// <summary>The rectangle a frame or bar was last put beside, which moves with a recorded window.</summary>
+    private static Win32.RECT? PlacedAt(Window window) => window.Tag as Win32.RECT?;
+
+    internal static void ShowFrame(Window frame, bool shown)
+    {
+        if (shown) frame.Show(); else frame.Hide();
     }
 
     /// <summary>Puts the frame just outside <paramref name="rect"/>, in physical pixels.</summary>
     internal static void PlaceFrame(Window frame, Win32.RECT rect)
     {
+        frame.Tag = rect;
         var h = new WindowInteropHelper(frame).Handle;
         if (h == IntPtr.Zero) return;
         Win32.SetWindowPos(h, Win32.HWND_TOPMOST, rect.Left - FramePx, rect.Top - FramePx,
@@ -77,7 +86,7 @@ internal static class CaptureChromeWindows
         };
         bar.Loaded += (_, _) => Place(bar, rect);
         // After a rescale the bar has a new size, so it is measured and placed again.
-        bar.DpiChanged += (_, _) => bar.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () => Place(bar, rect));
+        bar.DpiChanged += (_, _) => bar.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () => Place(bar, PlacedAt(bar) ?? rect));
         return bar;
     }
 
@@ -93,6 +102,7 @@ internal static class CaptureChromeWindows
     /// inside its bottom edge for a full-screen rectangle.</summary>
     public static void Place(Window bar, Win32.RECT rect)
     {
+        bar.Tag = rect;
         var h = new WindowInteropHelper(bar).Handle;
         Win32.GetWindowRect(h, out var wr);
         int bw = wr.Width, bh = wr.Height;

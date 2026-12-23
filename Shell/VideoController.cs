@@ -21,6 +21,7 @@ internal sealed class VideoController
     private readonly IEnumerable<IAudioCaptureSource>? _audioSources;
     private readonly Func<string, IVideoSink>? _sinkFactory;
     private readonly Func<IFrameGrabber>? _grabberFactory;
+    private readonly Func<RecordedWindow, Win32.RECT, WindowGrabber> _windowGrabber;
     private readonly Action<string, string> _showWarning;
     private Recorder? _recorder;
     private RecordingChrome? _chrome;
@@ -32,6 +33,7 @@ internal sealed class VideoController
     private bool _stopSucceeded = true;
     private Action? _restoreEditor;
     private Action? _unwatchScene;
+    private WindowGrabber? _window;
 
     public bool IsRecording => _recorder != null || _starting || _stopping;
     public string? LastVideoPath { get; private set; }
@@ -42,12 +44,14 @@ internal sealed class VideoController
     private static string Loc(string key) => LocaleManager.Loc(key);
 
     public VideoController(TrayHost tray, IEnumerable<IAudioCaptureSource>? audioSources = null, Func<string, IVideoSink>? sinkFactory = null,
-        Func<IFrameGrabber>? grabberFactory = null, Action<string, string>? showWarning = null)
+        Func<IFrameGrabber>? grabberFactory = null, Action<string, string>? showWarning = null,
+        Func<RecordedWindow, Win32.RECT, WindowGrabber>? windowGrabber = null)
     {
         _tray = tray;
         _audioSources = audioSources;
         _sinkFactory = sinkFactory;
         _grabberFactory = grabberFactory;
+        _windowGrabber = windowGrabber ?? ((window, video) => WindowGrabber.Start(window, video, VideoSettings.IncludeCursor));
         _showWarning = showWarning ?? tray.ShowWarning;
         _tray.PauseRecordingRequested += TogglePause;
         _tray.DiscardRecordingRequested += () => _ = StopAsync(true);
@@ -73,7 +77,9 @@ internal sealed class VideoController
         await StartAsync(window, () => studio.Watch(this, false), studio);
     }
 
-    public async Task StartAsync(Win32.RECT rect, Action? restoreEditor = null, Scenes.SceneStudio? scene = null)
+    /// <param name="window">Records this window itself, wherever it goes, instead of <paramref name="rect"/>
+    /// on the screen.</param>
+    public async Task StartAsync(Win32.RECT rect, Action? restoreEditor = null, Scenes.SceneStudio? scene = null, RecordedWindow? window = null)
     {
         if (IsRecording) { restoreEditor?.Invoke(); return; }
         _restoreEditor = restoreEditor;
@@ -91,6 +97,8 @@ internal sealed class VideoController
         try
         {
             bool gif = scene == null && VideoSettings.Format == "gif";
+            // All of the window, also when a part of it is past the edge of the screen.
+            if (window is { } whole) rect = whole.Area;
             var beside = rect;
             if (scene != null) rect = new Win32.RECT(0, 0, Scenes.SceneStudio.Width, Scenes.SceneStudio.Height);
             else if (!gif)
@@ -109,6 +117,11 @@ internal sealed class VideoController
             _chrome.StopClicked += () => _ = StopAsync(discard: false);
             _chrome.DiscardClicked += () => _ = StopAsync(discard: true);
             _chrome.Show();
+            if (window is { } followed)
+            {
+                var live = _window = _windowGrabber(followed, rect);
+                _chrome.Follow(followed.Area, () => live.Place);
+            }
 
             if (VideoSettings.Countdown)
             {
@@ -146,10 +159,14 @@ internal sealed class VideoController
             sink = _sinkFactory?.Invoke(_path) ?? (gif
                 ? new GifEncoder(_path, VideoSettings.GifColors >= 256 ? 255 : VideoSettings.GifColors, VideoSettings.GifSize / 100.0, VideoSettings.GifLoop)
                 : new Mp4Encoder(_path, VideoSettings.Mp4BitsPerPixel, VideoSettings.Sound == SoundSource.None ? 0 : VideoSettings.AudioKbps * 1000));
+            Func<IFrameGrabber?>? frames = _grabberFactory;
+            if (scene != null) frames = () => new Scenes.SceneGrabber(scene);
+            else if (_window is { } picked) frames = () => picked.WhenReady();
             _recorder = new Recorder(rect, sink, fps, VideoSettings.IncludeCursor, gif ? SoundSource.None : VideoSettings.Sound,
-                gif ? null : _audioSources, scene != null ? () => new Scenes.SceneGrabber(scene) : _grabberFactory);
+                gif ? null : _audioSources, frames);
             await _recorder.StartAsync();
             recorderStarted = true;
+            if (_window?.Unreadable == true) _showWarning(Loc("Str_Mode_Window"), Loc("Str_Tray_WindowFallback"));
             if (_stopRequested) return;
             _tick = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
             _tick.Tick += (_, _) =>
@@ -380,6 +397,9 @@ internal sealed class VideoController
         _unwatchScene = null;
         try { tick?.Stop(); } catch { }
         try { chrome?.Close(); } catch { }
+        // The recorder has let go of it by now, unless it never got it.
+        try { _window?.Dispose(); } catch { }
+        _window = null;
         try { _tray.SetRecording(false); } catch { }
     }
 

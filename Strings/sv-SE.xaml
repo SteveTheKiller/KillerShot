@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Originalet kan innehålla sådant som dolts av redigeringar eller maskering. Det öppnas som en separat kopia. Sparade redigeringar stannar i albumet. Vill du fortsätta?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Skärmupptagningen slutade leverera bildrutor.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Skärmens upplösning har ändrats. Starta en ny inspelning.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Fönstret stängdes, så inspelningen avslutades.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Retur eller Esc används av en annan app. Klicka på Klar eller Avbryt, eller ge det här fältet fokus för att använda dess tangenter.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Klicka på det här fältet för att använda Retur och Esc, eller klicka på Klar eller Avbryt.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Rulla uppåt</sys:String>

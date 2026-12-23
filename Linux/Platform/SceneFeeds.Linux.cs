@@ -136,9 +136,15 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
 /// back after that. A refused dialog or a closed window is not asked about again until the window is
 /// added again, because a feed that fails starts over on its own.
 /// </summary>
-internal sealed class WindowFeed(string target) : SceneFeed
+/// <param name="only">For a recording on X11: this very window, read from its own picture where the
+/// desktop keeps one, so what covers it stays out.</param>
+internal sealed class WindowFeed(string target, IntPtr only = default, bool cursor = true) : SceneFeed
 {
-    private const int LeastBetween = 33;
+    /// <summary>How often a recording looks for menus and dialogs that opened, in milliseconds. Listing
+    /// the windows asks the X server several things about each one.</summary>
+    internal const int LookEvery = 100;
+
+    private const int LeastBetween = 33, LeastBetweenRecorded = 15;
     private const string PortalPrefix = "portal:";
     private static readonly HashSet<string> Refused = [], Gone = [];
 
@@ -148,6 +154,19 @@ internal sealed class WindowFeed(string target) : SceneFeed
     private ScreenCastStream? _cast;
     // The stream's size is worked out from the screens, which Avalonia reads only on the interface thread.
     private readonly int _screens = DesktopSession.IsWayland ? FrozenDesktop.EnumerateMonitors().Count : 0;
+
+    /// <summary>A recorded window's frame on the screen when it was last read, or null while it is minimized
+    /// or hidden.</summary>
+    internal Win32.RECT? Place { get { lock (_placeGate) return _seenAt; } }
+    private readonly Lock _placeGate = new();
+    private Win32.RECT? _seenAt;
+
+    /// <summary>X11 takes the windows of another desktop off the screen, so they count as hidden.</summary>
+    internal static bool IsAway(IntPtr window) => false;
+
+    /// <summary>One program runs both windows, as it does a window and its menus. The list already has only
+    /// the program's own, unless neither window names one.</summary>
+    internal static bool RunTogether(IntPtr a, IntPtr b) => X11.ProcessId(a) != 0;
 
     /// <summary>Wayland's window choice is the desktop's, so a window source starts with a new name for
     /// its portal permission and nothing else.</summary>
@@ -180,6 +199,7 @@ internal sealed class WindowFeed(string target) : SceneFeed
 
     protected override void Open()
     {
+        if (only != IntPtr.Zero) return;
         if (DesktopSession.IsWayland)
         {
             // A window picked on X11 has no portal permission; it is a different window here.
@@ -201,12 +221,12 @@ internal sealed class WindowFeed(string target) : SceneFeed
         }
         if (WindowTarget.Parse(target) is not { } wanted) throw new SceneFeedException(FeedProblem.Other);
         _window = wanted.Find(OpenWindows().ToList()) is { } found ? (IntPtr)found.Handle : throw new SceneFeedException(FeedProblem.Missing);
-        _place = Place() ?? throw new SceneFeedException(FeedProblem.Missing);
+        _place = PlaceOnScreen() ?? throw new SceneFeedException(FeedProblem.Missing);
         _placeChecked = Environment.TickCount64;
     }
 
     /// <summary>The window's frame, kept to the screen: X refuses a grab that reaches past its edge.</summary>
-    private Win32.RECT? Place()
+    private Win32.RECT? PlaceOnScreen()
     {
         if (X11.FrameOf(_window) is not { } frame) return null;
         var screen = X11.Monitors().Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
@@ -217,6 +237,17 @@ internal sealed class WindowFeed(string target) : SceneFeed
     protected override bool Read()
     {
         long now = Environment.TickCount64;
+        if (only != IntPtr.Zero)
+        {
+            if (now - _published < LeastBetweenRecorded) return false;
+            _published = now;
+            var read = X11.GrabWindow(only, cursor, out var place, (w, h) => Begin(w, h).Pixels);
+            lock (_placeGate) _seenAt = place;
+            if (read == X11.WindowRead.Gone) throw new SceneFeedException(FeedProblem.Missing);
+            if (read != X11.WindowRead.Read) return false;
+            Publish();
+            return true;
+        }
         if (_cast != null)
         {
             if (_cast.Ended)
@@ -236,7 +267,7 @@ internal sealed class WindowFeed(string target) : SceneFeed
         {
             _placeChecked = now;
             // A closed or minimized window is no longer on the screen, and the scene says so.
-            _place = Place() ?? throw new SceneFeedException(FeedProblem.Missing);
+            _place = PlaceOnScreen() ?? throw new SceneFeedException(FeedProblem.Missing);
         }
         if (now - _published < LeastBetween) return false;
         _published = now;

@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Oryginał może zawierać treści ukryte przez zmiany lub maskowanie. Zostanie otwarty jako osobna kopia. Zapisane zmiany pozostaną w albumie. Kontynuować?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Przechwytywanie ekranu przestało dostarczać klatki.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Rozdzielczość monitora uległa zmianie. Rozpocznij nowe nagranie.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Okno zostało zamknięte, więc nagrywanie się zakończyło.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Inna aplikacja używa Enter lub Esc. Kliknij Gotowe lub Anuluj albo ustaw fokus na tym pasku, aby użyć jego klawiszy.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Kliknij ten pasek, aby użyć Enter i Esc, albo kliknij Gotowe lub Anuluj.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Przewiń w górę</sys:String>

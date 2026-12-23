@@ -1,0 +1,197 @@
+using System.Reflection;
+
+// Recording a window, checked without a window or a screen: a source made up here stands in for the
+// window, and a sink made up here takes the frames. The recorder, the fitting into the video's size and
+// the end of the recording are the app's own.
+internal static class WindowRecording
+{
+    const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+    const uint Red = 0xFFFF0000, Green = 0xFF00FF00, Blue = 0xFF0000FF, Black = 0xFF000000;
+    static int failures;
+    static Assembly asm = null!;
+
+    static void Check(string what, bool ok, string detail = "")
+    {
+        Console.WriteLine((ok ? "PASS: " : "FAIL: ") + what + (detail.Length > 0 && !ok ? ": " + detail : ""));
+        if (!ok) failures++;
+    }
+
+    static Type T(string name) => asm.GetType("KillerShot." + name) ?? throw new InvalidOperationException("The app has no " + name + ".");
+    static object New(string name, params object?[] with) => Activator.CreateInstance(T(name), Any, null, with, null)!;
+    static object Rect(int l, int t, int r, int b) => New("Native.Win32+RECT", l, t, r, b);
+
+    /// <summary>A picture whose every pixel is what <paramref name="color"/> says.</summary>
+    static object Picture(int width, int height, Func<int, int, uint> color)
+    {
+        object frame = New("Scenes.SceneFrame", width, height);
+        var pixels = (byte[])frame.GetType().GetProperty("Pixels", Any)!.GetValue(frame)!;
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++) BitConverter.TryWriteBytes(pixels.AsSpan((y * width + x) * 4), color(x, y));
+        return frame;
+    }
+
+    static object Layers(params (object Picture, int Left, int Top)[] layers)
+    {
+        var list = Array.CreateInstance(T("Capture.WindowLayer"), layers.Length);
+        for (int i = 0; i < layers.Length; i++) list.SetValue(New("Capture.WindowLayer", layers[i].Picture, layers[i].Left, layers[i].Top), i);
+        return list;
+    }
+
+    /// <summary>Answers for an interface of the app's.</summary>
+    public class Stand : DispatchProxy
+    {
+        public Func<string, object?[], object?> Answer = (_, _) => null;
+        protected override object? Invoke(MethodInfo? method, object?[]? args) => Answer(method!.Name, args ?? []);
+    }
+
+    static object Make(string type, Func<string, object?[], object?> answer)
+    {
+        object made = DispatchProxy.Create(T(type), typeof(Stand));
+        ((Stand)made).Answer = answer;
+        return made;
+    }
+
+    static object Source(Func<object> read) => Make("Capture.IWindowSource", (name, _) => name == "Read" ? read() : null);
+
+    /// <summary>The grabber the recorder gets for a window. The video is as big as the area that was picked,
+    /// which is more than the window when a dialog reached past its edge.</summary>
+    static object Grabber(object source, int width, int height, object? frame = null, object? area = null)
+    {
+        var picked = New("Capture.RecordedWindow", (IntPtr)1, frame ?? Rect(0, 0, width, height), area ?? frame ?? Rect(0, 0, width, height));
+        return New("Capture.WindowGrabber", source, picked, width, height);
+    }
+
+    sealed class Clip
+    {
+        public readonly List<byte[]> Frames = [];
+        public int Width, Height;
+        public bool Finished;
+    }
+
+    static async Task<(Clip Clip, Exception? Error, bool Finalized)> Record(object source, int width, int height, int fps, Func<Clip, bool> until, int most)
+    {
+        var clip = new Clip();
+        object sink = Make("Video.IVideoSink", (name, args) =>
+        {
+            switch (name)
+            {
+                case "StartAsync": (clip.Width, clip.Height) = ((int)args[0]!, (int)args[1]!); return Task.CompletedTask;
+                case "AddFrame": lock (clip.Frames) clip.Frames.Add((byte[])((byte[])args[0]!).Clone()); return null;
+                case "FinishAsync": clip.Finished = true; return Task.CompletedTask;
+                default: return null;
+            }
+        });
+        var factory = typeof(WindowRecording).GetMethod(nameof(Factory), Any)!.MakeGenericMethod(T("Capture.IFrameGrabber")).Invoke(null, [Grabber(source, width, height)]);
+        // The rectangle says where the window is on the screen. Nothing may be read from there.
+        object recorder = New("Video.Recorder", Rect(0, 0, width, height), sink, fps, false, Enum.ToObject(T("Video.SoundSource"), 0), null, factory);
+        await (Task)recorder.GetType().GetMethod("StartAsync")!.Invoke(recorder, null)!;
+        bool Failed() => (bool)recorder.GetType().GetProperty("HasFailed")!.GetValue(recorder)!;
+        for (int waited = 0; waited < most && !until(clip) && !Failed(); waited += 20) await Task.Delay(20);
+        Exception? error = null;
+        try { await (Task)recorder.GetType().GetMethod("StopAsync")!.Invoke(recorder, null)!; }
+        catch (Exception e) { error = e; }
+        return (clip, error, (bool)recorder.GetType().GetProperty("IsFinalized")!.GetValue(recorder)!);
+    }
+
+    static Func<TGrabber> Factory<TGrabber>(object grabber) => () => (TGrabber)grabber;
+
+    static uint At(byte[] pixels, int width, int x, int y) => BitConverter.ToUInt32(pixels, (y * width + x) * 4);
+    static string Hex(uint color) => color.ToString("X8");
+
+    static byte[] Grab(object grabber, int width, int height)
+    {
+        // Whatever was in the buffer before must not show.
+        var pixels = new byte[width * height * 4];
+        Array.Fill(pixels, (byte)0x77);
+        bool any = (bool)grabber.GetType().GetMethod("Grab")!.Invoke(grabber, [pixels])!;
+        Check("the grabber has a picture", any);
+        return pixels;
+    }
+
+    static void Is(string what, byte[] pixels, int width, int x, int y, uint color) => Check(what, At(pixels, width, x, y) == color, $"{Hex(At(pixels, width, x, y))} at {x},{y}, not {Hex(color)}");
+
+    static async Task<int> Main(string[] args)
+    {
+        asm = Assembly.LoadFrom(args[0]);
+        try
+        {
+            await FramesComeFromTheWindow();
+            await AStillWindowKeepsRecording();
+            await AClosedWindowEndsAndKeepsTheVideo();
+            OtherSizesFit();
+            DialogsAreOnTheWindow();
+        }
+        catch (Exception error) { Check("the checks ran", false, error is TargetInvocationException { InnerException: { } inner } ? inner.ToString() : error.ToString()); }
+        Console.WriteLine(failures == 0 ? "PASS: window recording" : $"FAIL: {failures} window recording checks");
+        return failures == 0 ? 0 : 1;
+    }
+
+    static async Task FramesComeFromTheWindow()
+    {
+        object red = Layers((Picture(64, 48, (_, _) => Red), 0, 0)), blue = Layers((Picture(64, 48, (_, _) => Blue), 0, 0));
+        int reads = 0;
+        var (clip, error, _) = await Record(Source(() => ++reads < 8 ? red : blue), 64, 48, 30, c => c.Frames.Count >= 15, 5000);
+        Check("a recording of a window has no error", error == null, error?.Message ?? "");
+        Check("the video is as big as the window", (clip.Width, clip.Height) == (64, 48), $"{clip.Width} x {clip.Height}");
+        Check("every frame comes from the window", clip.Frames.Count >= 15 && clip.Frames.All(f => Enumerable.Range(0, 64 * 48).All(i => BitConverter.ToUInt32(f, i * 4) is Red or Blue)), clip.Frames.Count + " frames");
+        Check("the frames follow the window", clip.Frames.Count > 0 && At(clip.Frames[0], 64, 5, 5) == Red && At(clip.Frames[^1], 64, 5, 5) == Blue);
+    }
+
+    // A window that does not change, or is minimized, gives the same picture again and again.
+    static async Task AStillWindowKeepsRecording()
+    {
+        object same = Layers((Picture(32, 32, (_, _) => Green), 0, 0));
+        var (clip, error, _) = await Record(Source(() => same), 32, 32, 5, c => c.Frames.Count >= 10, 6000);
+        Check("a still window records past the limit for missing frames", error == null && clip.Frames.Count >= 10, $"{clip.Frames.Count} frames, {error?.Message}");
+    }
+
+    static async Task AClosedWindowEndsAndKeepsTheVideo()
+    {
+        object red = Layers((Picture(32, 32, (_, _) => Red), 0, 0));
+        int reads = 0;
+        var (clip, error, finalized) = await Record(Source(() => ++reads <= 5 ? red : throw (Exception)New("Capture.WindowClosedException")), 32, 32, 20, _ => false, 3000);
+        Check("closing the window ends the recording and says so", error != null && error.InnerException?.GetType().Name == "WindowClosedException", error?.ToString() ?? "no error");
+        Check("the video up to then is kept", clip.Finished && finalized && clip.Frames.Count == 5, $"{clip.Frames.Count} frames");
+    }
+
+    static void OtherSizesFit()
+    {
+        var small = Grab(Grabber(Source(() => Layers((Picture(32, 24, (_, _) => Red), 0, 0))), 64, 48), 64, 48);
+        Is("a window made smaller stays in the middle", small, 64, 16, 12, Red);
+        Is("and keeps its size", small, 64, 47, 35, Red);
+        Is("with black beside it", small, 64, 15, 12, Black);
+        Is("and under it", small, 64, 40, 36, Black);
+
+        var large = Grab(Grabber(Source(() => Layers((Picture(256, 96, (x, _) => x < 128 ? Red : Blue), 0, 0))), 64, 48), 64, 48);
+        Is("a window made larger is shown whole, left", large, 64, 2, 24, Red);
+        Is("and right", large, 64, 61, 24, Blue);
+        Is("in its own shape, with black above", large, 64, 30, 5, Black);
+
+        // MP4 needs even sizes. The odd line is cut, and the rest is not redrawn to make room for it.
+        var odd = Grab(Grabber(Source(() => Layers((Picture(65, 49, (x, y) => (x + y) % 2 == 0 ? Red : Blue), 0, 0))), 64, 48), 64, 48);
+        Is("an odd size keeps its pixels", odd, 64, 0, 0, Red);
+        Is("to the last one", odd, 64, 62, 47, Blue);
+
+        var rounded = Grab(Grabber(Source(() => Layers((Picture(64, 48, (x, y) => x + y < 3 ? 0u : Red), 0, 0))), 64, 48), 64, 48);
+        Is("a rounded corner is black", rounded, 64, 0, 0, Black);
+    }
+
+    static void DialogsAreOnTheWindow()
+    {
+        object main = Picture(64, 48, (_, _) => Red), dialog = Picture(20, 10, (_, _) => Green);
+        // A shadow is half see-through black.
+        object shadow = Picture(20, 10, (_, _) => 0x80000000);
+        var over = Grab(Grabber(Source(() => Layers((main, 0, 0), (dialog, 10, 8), (dialog, 55, 40), (shadow, 40, 0))), 64, 48), 64, 48);
+        Is("a dialog is where it sits on the window", over, 64, 10, 8, Green);
+        Is("and ends at its edge", over, 64, 9, 8, Red);
+        Is("and is cut at the window's edge", over, 64, 63, 47, Green);
+        Check("a dialog's shadow darkens the window", (At(over, 64, 45, 5) >> 16 & 0xFF) is > 120 and < 135, Hex(At(over, 64, 45, 5)));
+
+        // The dialog reached 16 past the right and 4 past the bottom when the window was picked.
+        object frame = Rect(100, 100, 148, 144), area = Rect(100, 100, 164, 148);
+        var past = Grab(Grabber(Source(() => Layers((Picture(48, 44, (_, _) => Red), 0, 0), (dialog, 44, 38))), 64, 48, frame, area), 64, 48);
+        Is("the window keeps its corner in the picked area", past, 64, 0, 0, Red);
+        Is("a dialog past the edge shows there", past, 64, 60, 46, Green);
+        Is("and beside it is black", past, 64, 60, 10, Black);
+    }
+}

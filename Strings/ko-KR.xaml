@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">원본에는 편집이나 교정으로 가려진 내용이 있을 수 있습니다. 별도 사본으로 열립니다. 저장된 편집 내용은 앨범에 남습니다. 계속하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">화면 캡처가 프레임 제공을 중단했습니다.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">모니터 해상도가 바뀌었습니다. 새 녹화를 시작하세요.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">창이 닫혀서 녹화가 종료되었습니다.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">다른 앱이 Enter 또는 Esc를 사용 중입니다. 완료 또는 취소를 클릭하거나, 이 막대에 포커스를 두어 해당 키를 사용하세요.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Enter와 Esc를 사용하려면 이 막대를 클릭하거나, 완료 또는 취소를 클릭하세요.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">위로 스크롤</sys:String>

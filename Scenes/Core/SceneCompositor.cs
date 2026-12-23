@@ -151,7 +151,7 @@ internal static unsafe class SceneCompositor
     }
 
     /// <summary>A color laid over another, both with their alpha already multiplied in.</summary>
-    private static uint Over(uint front, uint back)
+    internal static uint Over(uint front, uint back)
     {
         uint alpha = front >> 24;
         if (alpha == 255) return front;

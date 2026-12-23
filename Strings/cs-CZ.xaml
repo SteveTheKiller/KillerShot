@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Originál může obsahovat obsah skrytý úpravami nebo začerněním. Otevře se jako samostatná kopie. Uložené úpravy zůstanou v albu. Pokračovat?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Snímání obrazovky přestalo poskytovat snímky.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Rozlišení monitoru se změnilo. Spusťte nové nahrávání.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Okno bylo zavřeno, takže nahrávání skončilo.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter nebo Esc používá jiná aplikace. Klikněte na Hotovo nebo Zrušit, nebo zaměřte tento panel a použijte jeho klávesy.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Klikněte na tento panel a použijte Enter a Esc, nebo klikněte na Hotovo nebo Zrušit.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Posunout nahoru</sys:String>

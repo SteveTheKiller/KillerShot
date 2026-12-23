@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Оригінал може містити дані, приховані правками або зафарбовуванням. Він відкриється як окрема копія. Збережені правки залишаться в альбомі. Продовжити?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Захоплення екрана перестало надавати кадри.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Роздільність монітора змінилася. Почніть новий запис.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Вікно закрито, тому запис завершено.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter або Esc використовує інша програма. Натисніть Готово чи Скасувати або переведіть фокус на цю панель, щоб використовувати клавіші.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Клацніть цю панель, щоб використовувати Enter і Esc, або натисніть Готово чи Скасувати.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Прокрутити вгору</sys:String>

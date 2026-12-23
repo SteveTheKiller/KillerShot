@@ -124,7 +124,8 @@ internal sealed partial class CaptureController
                     {
                         var completed = restore;
                         restore = null;
-                        await recorder.StartAsync(picked.Value, completed);
+                        await recorder.StartAsync(picked.Value, completed,
+                            window: mode == CaptureMode.Window ? frozen.Recorded(WindowCapture.CapturableRoot(picker.PickedWindow)) : null);
                     }
                     return;
                 }

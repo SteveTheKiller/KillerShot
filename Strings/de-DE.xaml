@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">Das Original kann Inhalte enthalten, die durch Änderungen oder Schwärzungen verborgen sind. Es wird als separate Kopie geöffnet. Die gespeicherten Änderungen bleiben im Album. Fortfahren?</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">Die Bildschirmaufnahme liefert keine Bilder mehr.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">Die Monitorauflösung hat sich geändert. Starten Sie eine neue Aufnahme.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">Das Fenster wurde geschlossen, daher wurde die Aufnahme beendet.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">Enter oder Esc wird von einer anderen App verwendet. Klicken Sie auf Fertig oder Abbrechen, oder fokussieren Sie diese Leiste, um ihre Tasten zu verwenden.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">Klicken Sie auf diese Leiste, um Enter und Esc zu verwenden, oder klicken Sie auf Fertig oder Abbrechen.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">Nach oben scrollen</sys:String>

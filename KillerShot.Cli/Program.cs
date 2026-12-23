@@ -757,18 +757,21 @@ public static partial class Program
         var desktop = VirtualDesktop();
 
         Win32.RECT area;
+        RecordedWindow? itself = null;
         switch (mode)
         {
             case CaptureMode.Region when rect == null:
             case CaptureMode.Window when pick:
                 App.InitializeKit();
-                var selector = new RegionSelector(FrozenDesktop.Capture(), windowOnly: mode == CaptureMode.Window);
+                var frozen = FrozenDesktop.Capture();
+                var selector = new RegionSelector(frozen, windowOnly: mode == CaptureMode.Window);
                 if (await selector.RunAsync() is not { } picked)
                 {
                     Err.WriteLine("Recording cancelled.");
                     return ExitCancelled;
                 }
                 if (selector.PickedWindow != IntPtr.Zero) window = selector.PickedWindow;
+                itself = frozen.Recorded(window);
                 area = picked;
                 break;
             case CaptureMode.Region:
@@ -778,6 +781,7 @@ public static partial class Program
                 if (window == IntPtr.Zero) window = WindowCapture.CapturableRoot(Win32.GetForegroundWindow());
                 if (window == IntPtr.Zero || WindowCapture.FrameBounds(window) is not { } frame)
                     throw new CliException("No capturable window is in front. Pass --window with a handle or title, or --pick.", ExitFailed);
+                itself = new(window, frame, frame);
                 area = frame;
                 break;
             case CaptureMode.Monitor:
@@ -795,6 +799,8 @@ public static partial class Program
         }
         area = Win32.RECT.Intersect(area, desktop);
         if (area.IsEmpty) throw new CliException("The area to record is outside the desktop.", ExitFailed);
+        // A window is recorded whole, also when a part of it is past the edge of the screen.
+        if (itself is { } whole) area = whole.Area;
         if (!gif)
         {
             var (ew, eh) = Mp4Encoder.EvenSize(area.Width, area.Height);
@@ -813,6 +819,7 @@ public static partial class Program
         bool published = false;
         IVideoSink sink = null!;
         Recorder recorder = null!;
+        WindowGrabber? live = null;
         TimeSpan duration;
         var stop = new TaskCompletionSource();
         ConsoleCancelEventHandler onCancel = (_, e) => { e.Cancel = true; stop.TrySetResult(); };
@@ -827,7 +834,8 @@ public static partial class Program
             sink = gif
                 ? new GifEncoder(recordingPath, gifColors >= 256 ? 255 : gifColors, gifSize / 100.0, loop)
                 : new Mp4Encoder(recordingPath, bitsPerPixel, sound == SoundSource.None ? 0 : VideoSettings.AudioKbps * 1000);
-            recorder = new Recorder(area, sink, fps, cursor, sound, audioSources);
+            if (itself is { } followed) live = WindowGrabber.Start(followed, area, cursor);
+            recorder = new Recorder(area, sink, fps, cursor, sound, audioSources, live == null ? null : () => live.WhenReady());
             Console.CancelKeyPress += onCancel;
             var starting = recorder.StartAsync();
             // Ctrl+C stops a recording, and one that is still starting a second later is waiting for the
@@ -835,6 +843,7 @@ public static partial class Program
             if (await Task.WhenAny(starting, stop.Task) != starting && await Task.WhenAny(starting, Task.Delay(1000)) != starting)
                 throw new CliException("Recording cancelled.", ExitCancelled);
             await starting;
+            if (live?.Unreadable == true) warnings.Add("The window could not be read by itself, so the recording shows that part of the screen, with anything over it.");
             // A capture, encoder or audio failure ends the wait at once instead of idling out --seconds.
             var deadline = Task.Delay(seconds * 1000);
             while (!deadline.IsCompleted && !stop.Task.IsCompleted && !recorder.HasFailed)
@@ -859,6 +868,7 @@ public static partial class Program
         finally
         {
             Console.CancelKeyPress -= onCancel;
+            live?.Dispose();
             if (stageFolder != null && (!recordingComplete || published))
                 try { Directory.Delete(stageFolder); } catch { }
         }
@@ -1764,6 +1774,8 @@ public static partial class Program
         record options:
           --seconds <1-3600>              How long to record. Required. Ctrl+C stops early.
           --mode region|window|monitor|all  What to record. Default: region, chosen on screen.
+                                          A window is recorded without what covers it, and
+                                          closing it ends the recording.
           --rect, --monitor, --window, --pick  The same as for capture.
           --out <file|folder>             Save to this .mp4 or .gif file, or into this folder.
           --format mp4|gif                Default: the setting, or the --out file's extension.

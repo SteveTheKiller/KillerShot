@@ -105,6 +105,7 @@ public partial class App : Application
         if (SelfTestNovemberEditor.TryRun(e.Args)) return;
         if (SelfTestNovemberVisuals.TryRun(e.Args)) return;
         if (SelfTestVideoOutput.TryRun(e.Args)) return;
+        if (SelfTestWindowRecording.TryRun(e.Args)) return;
         if (SelfTestFilesCore.TryRun(e.Args)) return;
         if (SelfTestFilesTabs.TryRun(e.Args)) return;
         if (SelfTestMouseHistory.TryRun(e.Args)) return;

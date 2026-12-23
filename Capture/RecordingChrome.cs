@@ -3,13 +3,14 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using KillerShot.Native;
 using KillerShot.Services;
 
 namespace KillerShot.Video;
 
 /// <summary>
-/// What the user sees while recording: an accent frame just outside the recorded rectangle and a
+/// What the user sees while recording: an accent frame just outside the recorded rectangle or window and a
 /// small control bar with the time, Pause, Stop and Discard. Windows excludes both from screen
 /// capture, so neither can end up in the video even when they overlap it. Wayland can't, so there
 /// the bar shows only for the countdown.
@@ -22,6 +23,8 @@ internal sealed class RecordingChrome
     private readonly Ellipse _dot;
     private readonly Button _pause, _stop, _discard;
     private bool? _announcedPause;
+    private DispatcherTimer? _follow;
+    private Win32.RECT? _place;
 
     public event Action? PauseClicked;
     public event Action? StopClicked;
@@ -70,8 +73,37 @@ internal sealed class RecordingChrome
         if (CaptureChromeWindows.BarIsRecorded) _bar.Hide();
     }
 
+    /// <summary>Keeps the frame and the bar with a window that moves or changes size. While it is not on
+    /// the screen the frame is not either, and the bar stays where it was.</summary>
+    /// <param name="place">Where the window is now, or null while it is not on the screen.</param>
+    public void Follow(Win32.RECT start, Func<Win32.RECT?> place)
+    {
+        _place = start;
+        _follow = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) };
+        _follow.Tick += (_, _) =>
+        {
+            var now = place();
+            if (now.Equals(_place)) return;
+            bool wasShown = _place != null;
+            _place = now;
+            if (now is not { } rect)
+            {
+                if (_frame != null) CaptureChromeWindows.ShowFrame(_frame, false);
+                return;
+            }
+            if (_frame != null)
+            {
+                CaptureChromeWindows.PlaceFrame(_frame, rect);
+                if (!wasShown) CaptureChromeWindows.ShowFrame(_frame, true);
+            }
+            CaptureChromeWindows.Place(_bar, rect);
+        };
+        _follow.Start();
+    }
+
     public void Close()
     {
+        _follow?.Stop();
         try { _frame?.Close(); } catch { }
         try { _bar.Close(); } catch { }
     }
@@ -102,7 +134,8 @@ internal sealed class RecordingChrome
         _time.Text = Loc("Str_Rec_Saving");
         AnnounceState();
         _pause.IsEnabled = _stop.IsEnabled = _discard.IsEnabled = false;
-        _frame?.Hide();
+        _follow?.Stop();
+        if (_frame != null) CaptureChromeWindows.ShowFrame(_frame, false);
     }
 
     private static string Format(TimeSpan t) => t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss") : t.ToString(@"m\:ss");

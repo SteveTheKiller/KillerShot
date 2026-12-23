@@ -6,7 +6,7 @@ using KillerShot.Native;
 namespace KillerShot.Video;
 
 /// <summary>
-/// Records one screen rectangle into a sink. A capture thread grabs frames on a steady clock and
+/// Records one screen rectangle, a window or a scene into a sink. A capture thread grabs frames on a steady clock and
 /// an encoder thread feeds them to the sink, so a slow encoder costs dropped frames rather than
 /// a drifting clock. Paused time is cut out of the timestamps.
 /// </summary>
@@ -25,7 +25,7 @@ internal sealed class Recorder
     private Exception? _error;
     private readonly SoundSource _sound;
     private readonly IEnumerable<IAudioCaptureSource>? _audioSources;
-    private readonly Func<IFrameGrabber>? _grabberFactory;
+    private readonly Func<IFrameGrabber?>? _grabberFactory;
     private AudioCapture? _audio;
     private IFrameGrabber? _grabber;
 
@@ -41,8 +41,10 @@ internal sealed class Recorder
     /// <summary>Whether frames come from Windows Graphics Capture rather than the GDI fallback.</summary>
     public bool UsesGraphicsCapture { get; private set; }
 
+    /// <param name="grabberFactory">Makes the source of the frames, off the interface thread. Without one, or
+    /// when it makes none, the frames come from <paramref name="rect"/> on the screen.</param>
     public Recorder(Win32.RECT rect, IVideoSink sink, int fps, bool includeCursor, SoundSource sound = SoundSource.None,
-        IEnumerable<IAudioCaptureSource>? audioSources = null, Func<IFrameGrabber>? grabberFactory = null)
+        IEnumerable<IAudioCaptureSource>? audioSources = null, Func<IFrameGrabber?>? grabberFactory = null)
     {
         _sound = sound;
         _audioSources = audioSources;

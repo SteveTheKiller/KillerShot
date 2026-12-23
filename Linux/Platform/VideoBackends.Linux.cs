@@ -33,9 +33,23 @@ internal static class CaptureChromeWindows
             return top;
         }
         var others = new[] { Strip(), Strip(), Strip() };
-        top.Opened += (_, _) => { foreach (var s in others) s.Show(); PlaceFrame(top, rect, others); };
+        Others.Add(top, others);
+        top.Tag = rect;
+        top.Opened += (_, _) => { foreach (var s in others) s.Show(); PlaceFrame(top, PlacedAt(top) ?? rect); };
         top.Closed += (_, _) => { foreach (var s in others) s.Close(); };
         return top;
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Window, Window[]> Others = [];
+
+    /// <summary>The rectangle a frame or bar was last put beside, which moves with a recorded window.</summary>
+    private static Win32.RECT? PlacedAt(Window window) => window.Tag as Win32.RECT?;
+
+    internal static void ShowFrame(Window frame, bool shown)
+    {
+        if (!Others.TryGetValue(frame, out var others)) return;   // Wayland shows none
+        foreach (var strip in others.Prepend(frame))
+            if (shown) strip.Show(); else strip.Hide();
     }
 
     private static Window Strip()
@@ -49,10 +63,11 @@ internal static class CaptureChromeWindows
         return strip;
     }
 
-    internal static void PlaceFrame(Window frame, Win32.RECT rect) { }
-
-    private static void PlaceFrame(Window top, Win32.RECT r, Window[] others)
+    /// <summary>Puts the strips just outside <paramref name="r"/>, in physical pixels.</summary>
+    internal static void PlaceFrame(Window top, Win32.RECT r)
     {
+        if (!Others.TryGetValue(top, out var others)) return;
+        top.Tag = r;
         int p = FramePx;
         Set(top, r.Left - p, r.Top - p, r.Width + p * 2, p);
         Set(others[0], r.Left - p, r.Bottom, r.Width + p * 2, p);
@@ -90,7 +105,7 @@ internal static class CaptureChromeWindows
                 bar.SetResourceReference(Window.BackgroundProperty, "OverlayWindowBrush");
             }
         };
-        if (!DesktopSession.IsWayland) bar.Loaded += (_, _) => Place(bar, rect);
+        if (!DesktopSession.IsWayland) bar.Loaded += (_, _) => Place(bar, PlacedAt(bar) ?? rect);
         return bar;
     }
 
@@ -106,6 +121,7 @@ internal static class CaptureChromeWindows
     /// inside its bottom edge for a full-screen rectangle.</summary>
     public static void Place(Window bar, Win32.RECT rect)
     {
+        bar.Tag = rect;
         var h = new WindowInteropHelper(bar).Handle;
         if (h == IntPtr.Zero) return;
         Win32.GetWindowRect(h, out var wr);

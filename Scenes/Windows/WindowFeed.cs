@@ -6,7 +6,9 @@ namespace KillerShot.Scenes;
 
 /// <summary>One window, live, read from its own surface so whatever covers it stays out. It follows
 /// the window's size. A minimized window keeps its last picture.</summary>
-internal sealed unsafe class WindowFeed(string target) : SceneFeed
+/// <param name="only">For a recording: this very window and never another one like it, with the shadow it
+/// draws for itself.</param>
+internal sealed unsafe class WindowFeed(string target, IntPtr only = default, bool cursor = true) : SceneFeed
 {
     [StructLayout(LayoutKind.Sequential)]
     private struct TextureDescription
@@ -31,6 +33,31 @@ internal sealed unsafe class WindowFeed(string target) : SceneFeed
     private GraphicsCapture.SizeInt32 _poolSize;
     private int _stagingWidth, _stagingHeight;
     private long? _refitted;
+    private bool _drawsShadow;
+
+    /// <summary>How often a recording looks for menus and dialogs that opened, in milliseconds: often
+    /// enough that a menu is there soon, without listing every window for each frame.</summary>
+    internal const int LookEvery = 33;
+
+    /// <summary>A recorded window's frame on the desktop now, or null while it is minimized or hidden.</summary>
+    internal Win32.RECT? Place
+    {
+        get
+        {
+            if (!Win32.IsWindowVisible(only) || Win32.IsIconic(only)) return null;
+            // Some programs hide a popup by making it fully clear. Its own picture is still the solid one.
+            if (Win32.GetLayeredWindowAttributes(only, out _, out byte opacity, out uint set) && (set & Win32.LWA_ALPHA) != 0 && opacity == 0) return null;
+            return WindowCapture.FrameBounds(only);
+        }
+    }
+
+    /// <summary>One thread runs both windows, as it does a window and its menus. The taskbar shares only
+    /// its process with the File Explorer windows.</summary>
+    internal static bool RunTogether(IntPtr a, IntPtr b) => Win32.GetWindowThreadProcessId(a, out _) == Win32.GetWindowThreadProcessId(b, out _);
+
+    /// <summary>The window is on another virtual desktop.</summary>
+    internal static bool IsAway(IntPtr window) =>
+        Win32.DwmGetWindowAttribute(window, Win32.DWMWA_CLOAKED, out int cloaked, 4) == 0 && cloaked != 0;
 
     internal static IReadOnlyList<WindowTarget> OpenWindows()
     {
@@ -59,7 +86,12 @@ internal sealed unsafe class WindowFeed(string target) : SceneFeed
 
     protected override void Open()
     {
-        if (WindowTarget.Parse(target) is not { } wanted || (_window = Find(wanted)) == IntPtr.Zero) throw new SceneFeedException(FeedProblem.Missing);
+        _window = only != IntPtr.Zero ? only : WindowTarget.Parse(target) is { } wanted ? Find(wanted) : IntPtr.Zero;
+        if (_window == IntPtr.Zero || !Win32.IsWindow(_window)) throw new SceneFeedException(FeedProblem.Missing);
+        // Such a window is drawn whole by its program, see-through parts included. One that only has its
+        // opacity or a clear color set leaves nothing useful in the fourth byte.
+        _drawsShadow = only != IntPtr.Zero && (unchecked((uint)Win32.GetWindowLong(_window, Win32.GWL_EXSTYLE)) & Win32.WS_EX_LAYERED) != 0
+            && !Win32.GetLayeredWindowAttributes(_window, out _, out _, out _);
         // A device of its own, because a device context belongs to one thread.
         _device = new GraphicsCapture.Device();
         GraphicsCapture.RequestBorderless(1000);
@@ -127,7 +159,7 @@ internal sealed unsafe class WindowFeed(string target) : SceneFeed
         _refitted = null;
         _pool = GraphicsCapture.CreateFreeThreadedPool(_device!.WinRT, 2, _poolSize);
         _session = GraphicsCapture.CreateSession(_pool, _item);
-        try { GraphicsCapture.ConfigureSession(_session, includeCursor: true); } catch (COMException) { }
+        try { GraphicsCapture.ConfigureSession(_session, cursor); } catch (COMException) { }
         GraphicsCapture.StartCapture(_session);
     }
 
@@ -170,7 +202,7 @@ internal sealed unsafe class WindowFeed(string target) : SceneFeed
             int row = part.Width * 4;
             for (int y = 0; y < part.Height; y++)
                 new ReadOnlySpan<byte>((byte*)map.Data + (long)y * map.RowPitch, row).CopyTo(frame.Pixels.AsSpan(y * row));
-            FeedPixels.MakeOpaqueInside(frame.Pixels, part.Width, part.Height);
+            if (!_drawsShadow) FeedPixels.MakeOpaqueInside(frame.Pixels, part.Width, part.Height);
         }
         finally { ((delegate* unmanaged[Stdcall]<IntPtr, IntPtr, uint, void>)WinRt.Slot(context, 15))(context, _staging, 0); }
         Publish();

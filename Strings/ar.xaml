@@ -747,6 +747,7 @@
     <sys:String x:Key="Str_Marks_OriginalWarning">قد تحتوي الصورة الأصلية على محتوى مخفي بالتعديلات أو الحجب. ستُفتح كنسخة منفصلة. ستبقى التعديلات المحفوظة في الألبوم. هل تريد المتابعة؟</sys:String>
     <sys:String x:Key="Str_Record_NoFrames">توقف التقاط الشاشة عن توفير الإطارات.</sys:String>
     <sys:String x:Key="Str_Video_MonitorChanged">تغيّرت دقة الشاشة. ابدأ تسجيلًا جديدًا.</sys:String>
+    <sys:String x:Key="Str_Record_WindowClosed">أُغلقت النافذة، لذا انتهى التسجيل.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysUnavailable">المفتاح Enter أو Esc مستخدم في تطبيق آخر. انقر تم أو إلغاء، أو ركّز على هذا الشريط لاستخدام مفاتيحه.</sys:String>
     <sys:String x:Key="Str_Scroll_KeysOnCard">انقر على هذا الشريط لاستخدام Enter وEsc، أو انقر تم أو إلغاء.</sys:String>
     <sys:String x:Key="Str_Scroll_Up">تمرير لأعلى</sys:String>

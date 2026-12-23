@@ -91,15 +91,27 @@ internal sealed partial class FrozenDesktop
 
     /// <summary>What sits over <paramref name="window"/> that its capture keeps, topmost first: the
     /// same app's popups and the windows it owns. These are the windows <see cref="PopupsOver"/> names.</summary>
-    public IEnumerable<TopWindow> KeptOver(IntPtr window)
+    public IEnumerable<TopWindow> KeptOver(IntPtr window) => KeptOver(TopWindows, window);
+
+    /// <summary>The same for any list of windows, topmost first.</summary>
+    public static IEnumerable<TopWindow> KeptOver(IReadOnlyList<TopWindow> windows, IntPtr window)
     {
-        var owner = TopWindows.FirstOrDefault(t => t.Handle == window);
+        var owner = windows.FirstOrDefault(t => t.Handle == window);
         if (owner is null) yield break;
-        foreach (var t in TopWindows)
+        foreach (var t in windows)
         {
             if (t.Handle == window) yield break;
             if (t.ProcessId == owner.ProcessId && (t.Popup || t.Owners?.Contains(window) == true)) yield return t;
         }
+    }
+
+    /// <summary>A window as a recording follows it, with the dialogs it had open. Null for one that is not
+    /// in <see cref="Windows"/>.</summary>
+    public RecordedWindow? Recorded(IntPtr window)
+    {
+        for (int i = 0; i < _frames.Count; i++)
+            if (_frames[i].Handle == window) return new(window, _frames[i].Bounds, Windows[i].Bounds);
+        return null;
     }
 
     /// <summary>The topmost recorded window whose own frame is under a point, with the dialogs it
