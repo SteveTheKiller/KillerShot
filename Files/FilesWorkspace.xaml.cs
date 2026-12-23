@@ -118,8 +118,12 @@ public partial class FilesWorkspace : UserControl, IDisposable
     private int _tabWindow;
     private long _activation;
 
+#if WINDOWS
     public static readonly DependencyProperty CollectionContentProperty = DependencyProperty.Register(
         nameof(CollectionContent), typeof(object), typeof(FilesWorkspace));
+#else
+    public static readonly Avalonia.StyledProperty<object?> CollectionContentProperty = Avalonia.AvaloniaProperty.Register<FilesWorkspace, object?>(nameof(CollectionContent));
+#endif
     /// <summary>The library's own view, shown as the page of every collection tab.</summary>
     public object? CollectionContent
     {
@@ -135,7 +139,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // The tabs find their foot shade on the strip, not on this control, so it still reaches them when the
         // band sits in the title bar outside this control's tree.
         TabStrip.Tag = TabBandShadow;
-        _tabBandHome = (Panel)TabBar.Parent;
+        _tabBandHome = (Panel)TabBar.Parent!;
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); SaveSession(); };
         Restore(collectionFirst: false);
@@ -280,7 +284,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
             try
             {
                 foreach (var entry in navigation.Results.Where(entry => selected.Contains(entry.FilePath)))
-                    view.ResultsList.SelectedItems.Add(entry);
+                    view.ResultsList.SelectedItems!.Add(entry);
             }
             finally { _holdSave = false; }
             await Dispatcher.InvokeAsync(() =>

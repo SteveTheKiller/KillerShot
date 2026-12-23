@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'Kit')
 import wpf2ava as w
 w.configure(namespaces='xmlns:editor="using:KillerShot.Editor" xmlns:files="using:KillerShot.Files" xmlns:shellns="using:KillerShot.Files" '
     'xmlns:models="using:KillerShot.Files" xmlns:kc="using:KillerShot.Controls" xmlns:kui="using:KillerShot.Controls" xmlns:sys="using:System"',
-    rows={'TabStrip':'files:FilesTab'},late_bound=('BigFlowSlider',))   # CoverFlow.MaximumIndex is untyped here
+    rows={'TabStrip':'files:FilesTab','ResultsList':'files:FileEntry'})
 def controls_local(f):
     """The header says local: is KillerShot.Shell, as MainWindow and LibraryView mean it; in the files whose local: is
     KillerShot.Controls the prefix becomes controls: as each one is written."""
@@ -109,9 +109,15 @@ def page(p,ns,*pairs):
 # The same for the dialogs' taller title bar, where "Killer" sat 4.7 higher than on Windows. DialogChrome.Wordmark, the color
 # picker's, already lands where Windows has it and keeps its 5.
 LEVEL=('<TranslateTransform Y="-5"/>','<TranslateTransform Y="-0.3"/>')
-# The Files templates read the view's sizes through each list's Tag, which has no type to compile against.
-LATE=('x:Class="KillerShot.Files.FilesView"','x:Class="KillerShot.Files.FilesView" x:CompileBindings="False"')
-w.run('pages',controls_local(lambda:[page(*a) for a in(('Files/FilesView','KillerShot.Files',LATE),('Files/FilesWorkspace','KillerShot.Files'),
+# The Files templates read the view's sizes through the list's Tag. A compiled binding has to be told what is in it, what
+# the list of places holds, and that the collection page's content is the workspace's own property, not every UserControl's.
+SIZES=('{Binding Tag.','{Binding ((files:ResultsViewState)Tag).')
+PLACES=('x:Name="PlacesBox"','x:Name="PlacesBox" x:DataType="controls:PickerPlace"')
+CONTENT=('RelativeSource={RelativeSource AncestorType=UserControl}}" x:CompileBindings="False"','RelativeSource={RelativeSource AncestorType=files:FilesWorkspace}}"')
+# A column's grip shows while its column does. The view answers in WPF's Visibility, and IsVisible takes only true or false.
+GRIPS=[('IsVisible="{Binding ViewState.%sGripVisibility,'%c,'IsVisible="{Binding %s,'%shown) for c,shown in(('Location','!ViewState.LocationHidden'),
+    *((c,'ViewState.%sVisible'%c) for c in('Size','Modified','Type','Created')))]
+w.run('pages',controls_local(lambda:[page(*a) for a in(('Files/FilesView','KillerShot.Files',SIZES,PLACES,*GRIPS),('Files/FilesWorkspace','KillerShot.Files',CONTENT),
     ('Shell/LibraryView','KillerShot.Shell'),('Controls/DialogTitleBar','KillerShot.Controls',LEVEL))]))
 w.run('dialogs',controls_local(lambda:[w.dialog('Controls/'+d) for d in('AlbumsDialog','CustomizeToolbarDialog','PromptDialog')]))
 # The Print Screen switch drives the Windows keyboard hook. Linux has its own button for the key in Capture settings.
