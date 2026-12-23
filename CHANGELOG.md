@@ -9,6 +9,7 @@ KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Lin
 - On Linux, clicking in the window no longer freezes KillerShot. It also keeps responding when its window hides with a tooltip open under GNOME and Wayland, and when you open the menu of a folder that is on, or links to, a slow or unreachable network share.
 - On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. Opening the color picker, choosing 98SE, opening a folder with files that aren't pictures, and the first start after a font is installed no longer crash it.
 - On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
+- On Windows, a fast spin of the mouse wheel scrolls lists and dialogs the whole way, instead of losing turns while KillerShot is busy.
 - On Linux, pictures with marks, redactions or inserted pictures can be saved and copied, and Print and Resize work. The eyedropper works on X11, and on Wayland desktops that have one.
 - On Linux, the keyboard shortcuts work, the name in the title bar drags the window and its edges resize it. The window opens where you closed it, and under X11 no longer on a screen you've since unplugged.
 - On Linux, Rename, New folder, Cut, Copy, Paste and Delete work in the Files view, and Delete uses the desktop's trash. Dragging files to another disk copies them instead of moving them, and names that differ only in capitals count as two files.
