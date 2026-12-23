@@ -1,6 +1,6 @@
 # KillerShot Changelog
 
-## [2.0.1] - Unreleased
+## [2.0.1] - 2026-12-23
 
 KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Linux after almost any click, and adds a Linux AppImage and command line.
 
