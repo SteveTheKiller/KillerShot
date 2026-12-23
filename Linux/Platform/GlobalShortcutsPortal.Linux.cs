@@ -111,8 +111,8 @@ internal sealed class GlobalShortcutsPortal : IDisposable
 
     /// <summary>
     /// The desktop's description of a trigger in KillerShot's own words: GNOME says "Press
-    /// &lt;Control&gt;&lt;Alt&gt;Print", Settings shows "Ctrl+Alt+PrtScn". Anything it does not
-    /// recognize is shown as the desktop wrote it.
+    /// &lt;Control&gt;&lt;Alt&gt;Print" and Plasma "Ctrl+Alt+Print", Settings shows "Ctrl+Alt+PrtScn".
+    /// Anything it does not recognize is shown as the desktop wrote it.
     /// </summary>
     internal static string Readable(string description)
     {
@@ -126,7 +126,7 @@ internal sealed class GlobalShortcutsPortal : IDisposable
         if (mods.Contains("<shift>")) parts.Add("Shift");
         if (mods.Contains("<super>") || mods.Contains("<meta>")) parts.Add("Super");
         string key = match.Groups[2].Value;
-        parts.Add(key == "Print" ? "PrtScn" : key.Length == 1 ? key.ToUpperInvariant() : key);
+        parts.Add(key == "Print" || key.EndsWith("+Print", StringComparison.Ordinal) ? key[..^5] + "PrtScn" : key.Length == 1 ? key.ToUpperInvariant() : key);
         return string.Join("+", parts);
     }
 

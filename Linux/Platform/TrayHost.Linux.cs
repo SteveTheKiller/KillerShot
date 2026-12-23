@@ -148,12 +148,13 @@ internal sealed class TrayHost : IDisposable
         return rows;
     }
 
-    /// <summary>A shortcut that works now, as the menu's key text, or null.</summary>
+    /// <summary>A shortcut that works now, as the menu's key text, or null. Under Wayland that is the key the
+    /// desktop gave, which can be another one than KillerShot asked for.</summary>
     private string? Keys(ShortcutAction action)
     {
-        bool works = DesktopSession.IsWayland ? PortalBound.ContainsKey(action) : !_failedActions.Contains(action);
-        if (!works || !Shortcut.TryParse(CaptureSettings.ShortcutText(action), out var shortcut)) return null;
-        string text = shortcut.Text.Replace(" ", "");
+        string? works = DesktopSession.IsWayland ? PortalBound.GetValueOrDefault(action) : _failedActions.Contains(action) ? null : CaptureSettings.ShortcutText(action);
+        if (!Shortcut.TryParse(works, out var shortcut)) return null;
+        string text = shortcut.Text.Replace(" ", "").Replace("PrtScn", "PrintScreen");
         return text.Length > 1 && text[^2] == '+' && char.IsAsciiDigit(text[^1]) ? text[..^1] + "D" + text[^1] : text;   // the digit keys are D0 to D9
     }
 

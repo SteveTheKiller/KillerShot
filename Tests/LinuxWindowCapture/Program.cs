@@ -294,16 +294,16 @@ internal static class Program
         window.Show();
         window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
         Pump();
-        Say("a key the desktop gave KillerShot shows in Settings", Row("Monitor") is TextBlock { Text: "CTRL+Print" });
+        Say("a key the desktop gave KillerShot shows in Settings", Row("Monitor") is TextBlock { Text: "CTRL+PrtScn" });
         Say("a key another program has shows the command to set up instead", Row("All monitors") is TextBox box && box.Text!.EndsWith("--capture all", StringComparison.Ordinal));
         Say("the tray menu shows the key KillerShot has", Gesture("Monitor") != null);
         Say("the tray menu doesn't show the one it doesn't have", Gesture("All monitors") == null);
-        File.Delete(Path.Combine(folder, "held"));   // given to KillerShot in the desktop's settings
+        File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print=Alt+Print");   // the person gives it another one in the desktop's settings
         Settle();
         window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
         Pump();
-        Say("a key given to KillerShot later shows in Settings", Row("All monitors") is TextBlock { Text: "SHIFT+Print" });
-        Say("and in the tray menu", Gesture("All monitors") != null);
+        Say("a key given to KillerShot later shows in Settings", Row("All monitors") is TextBlock { Text: "Alt+PrtScn" });
+        Say("and in the tray menu", Gesture("All monitors") is { Key: Key.PrintScreen, KeyModifiers: KeyModifiers.Alt });
         Say("Print is GNOME's at first", Press() == 0);
         Click();
         Settle();

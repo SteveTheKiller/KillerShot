@@ -1,8 +1,8 @@
 # A stand-in for GNOME's shortcuts portal, on a private session bus. As on GNOME, Print goes to a program only when the
 # shell had given it up at the moment the program asked, and nobody is told when that didn't work.
 # portal.py FOLDER: the folder of the gsettings stand-in. "press" there is a press of Print; "bound" and "pressed" count.
-# "held" there names a key another program has. It is answered as Plasma does, with the shortcut listed and no key for it,
-# and once that file is gone every program is told the key is its own now.
+# "held" there names a key another program has. It is answered as Plasma does, with the shortcut listed and no key for it.
+# "KEY=OTHER" there gives the program OTHER instead, and the program is told so in Plasma's words.
 import os, sys, gi
 gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib
@@ -21,11 +21,12 @@ def free():
 
 def held():
     path = os.path.join(folder, "held")
-    if not os.path.exists(path): return None
+    if not os.path.exists(path): return ""
     with open(path) as f: return f.read()
 
 def listed(wanted):
-    return GLib.Variant("a(sa{sv})", [(i, {"trigger_description": GLib.Variant("s", "" if p["preferred_trigger"] == held() else "Press " + p["preferred_trigger"])}) for i, p in wanted])
+    key, _, other = held().partition("=")
+    return GLib.Variant("a(sa{sv})", [(i, {"trigger_description": GLib.Variant("s", other if p["preferred_trigger"] == key else "Press " + p["preferred_trigger"])}) for i, p in wanted])
 
 asked, was = {}, held()
 
