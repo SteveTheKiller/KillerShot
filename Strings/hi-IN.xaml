@@ -116,7 +116,7 @@
     <sys:String x:Key="Str_Theme_Light">हल्का</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">बेचैनी</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">शोक</sys:String>
-    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">कचरा पोल्का</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">समाधि</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">टूलबार</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">बड़े आइकन</sys:String>
