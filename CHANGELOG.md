@@ -2,6 +2,10 @@
 
 ## [2.0.2] - Unreleased
 
+### Fixed
+- On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
+- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
+
 ## [2.0.1] - 2026-12-23
 
 KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Linux after almost any click, and adds a Linux AppImage and command line.
