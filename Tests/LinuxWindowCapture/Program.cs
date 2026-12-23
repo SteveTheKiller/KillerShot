@@ -1,15 +1,21 @@
+using System.Diagnostics;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.Loader;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 // Where KillerShot offers a Window capture on Linux. A Wayland desktop shows no program's windows to another, so
 // there it would take the whole screen and is offered nowhere; under X11 it is offered everywhere. It drives the
 // built Linux app without a display, saves pictures of what it checked, and opens no window. Run it on Linux:
-//   dotnet LinuxWindowCapture.dll <folder with KillerShot.dll> <wayland or x11> <picture folder>
+//   dotnet LinuxWindowCapture.dll <folder with KillerShot.dll> <wayland or x11> <picture folder> [command]
+// With "command" it starts the whole app for "--capture window", as a key set up in the desktop's settings does, first
+// with KillerShot closed and then, from a second process, with it running.
 internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -32,19 +38,31 @@ internal static class Program
         _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(folder, "KillerShot.dll"));
         UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
 
+        bool second = args.Length > 3 && args[3] == "second";
         string settings = Directory.CreateTempSubdirectory("kst-window").FullName;
+        if (args.Length > 3 && !second)
+        {
+            // This run's own instance lock and wake socket, which the second process finds too.
+            Environment.SetEnvironmentVariable("XDG_DATA_HOME", Directory.CreateDirectory(Path.Combine(settings, "data")).FullName);
+            Environment.SetEnvironmentVariable("XDG_RUNTIME_DIR", Directory.CreateDirectory(Path.Combine(settings, "run")).FullName);
+        }
         Settings.GetMethod("UseFolder", All)!.Invoke(null, [settings]);
         T("Services.CaptureLibrary").GetMethod("UseFolder", All)!.Invoke(null, [Path.Combine(settings, "library")]);
         var type = T("App");
+        var builder = ((AppBuilder)typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0)
+            .MakeGenericMethod(type).Invoke(null, null)!).UseSkia().UseHarfBuzz()
+            .With((Avalonia.Media.FontManagerOptions)_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null).GetProperty("Fonts", All)!.GetValue(null)!)
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        if (args.Length > 3)
+        {
+            type.GetField("Args", All)!.SetValue(null, new[] { "--capture", "window" });
+            int code = second ? builder.StartWithClassicDesktopLifetime([]) : Command(builder, offered, args);
+            Directory.Delete(settings, true);
+            return code;
+        }
         type.GetField("Args", All)!.SetValue(null, new[] { "--theme", "Dark" });
         // No desktop lifetime here, so the app's own start stops at its last step; the kit is loaded below.
-        try
-        {
-            ((AppBuilder)typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0)
-                .MakeGenericMethod(type).Invoke(null, null)!).UseSkia().UseHarfBuzz()
-                .With((Avalonia.Media.FontManagerOptions)_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null).GetProperty("Fonts", All)!.GetValue(null)!)
-                .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
-        }
+        try { builder.SetupWithoutStarting(); }
         catch (NullReferenceException) { }
         type.GetMethod("InitializeKit", All)!.Invoke(null, null);
 
@@ -57,22 +75,80 @@ internal static class Program
         TrayMenu(offered);
         MainWindow(offered);
         GnomeKeys(offered);
-        Say("the saved mode is still the one the person used", Settings.GetMethod("Get", All, [typeof(string)])!.Invoke(null, ["LastMode"]) + "" == "Window");
+        Say("the saved mode is still the one the person used", SavedMode() == "Window");
 
         Directory.Delete(settings, true);
         Console.WriteLine(_failed == 0 ? $"PASS {_session}" : $"{_failed} FAILED {_session}");
         return _failed;
     }
 
-    private static void CaptureBar(bool offered)
+    private static object Frozen(out object monitor)
     {
         var rectangle = Activator.CreateInstance(T("Native.Win32+RECT"), 0, 0, 1920, 1080)!;
-        var monitor = Activator.CreateInstance(T("Capture.MonitorBounds"), IntPtr.Zero, rectangle, true)!;
+        monitor = Activator.CreateInstance(T("Capture.MonitorBounds"), IntPtr.Zero, rectangle, true)!;
         var monitors = Array.CreateInstance(monitor.GetType(), 1);
         monitors.SetValue(monitor, 0);
         var frozen = T("Capture.FrozenDesktop").GetConstructors(All).First(c => !c.IsStatic);
         object?[] values = [rectangle, new byte[1920 * 1080 * 4], monitors, Array.CreateInstance(T("Capture.WindowBounds"), 0), .. frozen.GetParameters().Skip(4).Select(p => p.DefaultValue)];
-        var desktop = frozen.Invoke(values);
+        return frozen.Invoke(values);
+    }
+
+    // A key set up for "killershot --capture window", from the launch to Escape, with Window as the mode used last.
+    private static int Command(AppBuilder builder, bool offered, string[] args)
+    {
+        foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [action, ""]);   // nothing to grab
+        T("Services.CaptureSettings").GetProperty("LastMode", All)!.SetValue(null, Mode("Window"));
+        var life = new ClassicDesktopStyleApplicationLifetime();
+        builder.SetupWithLifetime(life);
+        var capture = Application.Current!.GetType().GetProperty("Capture", All)!.GetValue(Application.Current)!;
+        var freeze = capture.GetType().GetProperty("Freeze", All)!;
+        freeze.SetValue(capture, Expression.Lambda(freeze.PropertyType, Expression.Constant(Frozen(out _)), Expression.Parameter(typeof(bool))).Compile());
+
+        Asked("with KillerShot closed");
+        var start = new ProcessStartInfo(Environment.ProcessPath!);
+        foreach (string value in new[] { typeof(Program).Assembly.Location, args[0], args[1], args[2], "second" }) start.ArgumentList.Add(value);
+        using var other = Process.Start(start)!;
+        Asked("with KillerShot running");
+        Say("the second launch hands its command over and ends", Until(() => other.HasExited) && other.ExitCode == 0);
+        if (!other.HasExited) other.Kill();
+        void Run() => Application.Current!.GetType().GetMethod("TestRunRemoteCommand", All)!.Invoke(Application.Current, ["capture"]);
+        Run();
+        Asked("with Window used last");
+        // A mode the person picks in the bar is kept even after Escape, so the checks above would see one KillerShot wrote.
+        Run();
+        Asked("with another mode picked", "Monitor");
+        Console.WriteLine(_failed == 0 ? $"PASS {_session} command" : $"{_failed} FAILED {_session} command");
+        return _failed;
+
+        void Asked(string when, string? pick = null)
+        {
+            string wanted = offered ? "Window" : "Region";
+            Window? Bar() => life.Windows.FirstOrDefault(w => w.GetType().Name == "CaptureBar" && w.IsVisible);
+            bool opened = Until(() => Bar() != null);
+            Say($"{when}, the capture bar opens", opened);
+            if (!opened) return;
+            var modes = Bar()!.GetVisualDescendants().OfType<ComboBox>().Single();
+            Say($"{when}, the bar is on {wanted}", (modes.SelectedItem as ComboBoxItem)?.Content + "" == wanted);
+            if (pick != null) modes.SelectedItem = modes.Items.OfType<ComboBoxItem>().Single(i => i.Content + "" == pick);
+            life.Windows.First(w => w.GetType().Name == "RegionOverlay").KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+            Say($"{when}, Escape closes it", Until(() => Bar() == null && !(bool)capture.GetType().GetProperty("IsBusy", All)!.GetValue(capture)!));
+            Say($"{when}, nothing is captured", capture.GetType().GetProperty("Last", All)!.GetValue(capture) == null);
+            Say($"{when}, the saved mode is {pick ?? "still Window"}", SavedMode() == (pick ?? "Window"));
+        }
+    }
+
+    private static string SavedMode() => Settings.GetMethod("Get", All, [typeof(string)])!.Invoke(null, ["LastMode"]) + "";
+
+    private static bool Until(Func<bool> seen)
+    {
+        for (int i = 0; i < 1000 && !seen(); i++) { Thread.Sleep(20); Pump(); }
+        return seen();
+    }
+
+    private static void CaptureBar(bool offered)
+    {
+        var desktop = Frozen(out var monitor);
         var mode = T("Shell.CaptureController").GetMethod("Resolve", All)!.Invoke(null, [Action("LastMode"), null]);
         var selector = Activator.CreateInstance(T("Shell.RegionSelector"), All, null, [desktop, false, true, mode, false], null)!;
         var bar = (Window)Activator.CreateInstance(T("Shell.CaptureBar"), All, null, [selector, monitor], null)!;
