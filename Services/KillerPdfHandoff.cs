@@ -95,12 +95,7 @@ internal static class KillerPdfHandoff
 
     private static bool IsNetworkPath(string folder)
     {
-        try
-        {
-            if (folder.StartsWith(@"\\", StringComparison.Ordinal)) return true;
-            string? root = Path.GetPathRoot(folder);
-            return !string.IsNullOrEmpty(root) && new DriveInfo(root).DriveType == DriveType.Network;
-        }
+        try { return FolderCaptures.IsNetworkPath(folder); }
         catch (Exception) { return false; }
     }
 

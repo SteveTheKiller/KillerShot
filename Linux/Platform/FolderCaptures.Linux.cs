@@ -14,7 +14,37 @@ internal static partial class FolderCaptures
     private static readonly HashSet<string> NetworkFileSystems = new(StringComparer.Ordinal)
     {
         "nfs", "nfs4", "cifs", "smb3", "smbfs", "sshfs", "fuse.sshfs", "9p", "afs", "ceph", "glusterfs", "davfs", "fuse.rclone",
+        "fuse.glusterfs", "fuse.ceph-fuse", "fuse.s3fs", "fuse.curlftpfs", "fuse.smbnetfs",
+        // The places GNOME and Plasma put the shares opened in their file managers.
+        "fuse.gvfsd-fuse", "fuse.kio-fuse",
     };
+
+    /// <summary>Whether a folder is on a network mount, or on a mount the automounter hasn't made yet, which could be
+    /// one. It reads only the list of mounts and the links on local disks, since even asking whether a folder is there
+    /// waits for a share that is slow or gone. The drive types are Windows'.</summary>
+    internal static bool IsNetworkPath(string path, Func<string, DriveType>? _ = null)
+    {
+        try
+        {
+            var mounts = Mounts();
+            bool Remote(string at) => MountOf(at, mounts) is { } mount && (mount.Type == "autofs" || NetworkFileSystems.Contains(mount.Type));
+            string at = "/";
+            var parts = new Stack<string>(Path.GetFullPath(path).Split('/').Reverse());
+            for (int links = 0; parts.TryPop(out string? part);)
+            {
+                if (part is "" or ".") continue;
+                if (part == "..") { at = Path.GetDirectoryName(at) ?? "/"; continue; }
+                string next = Path.Combine(at, part);
+                if (Remote(next)) return true;
+                if (new FileInfo(next).LinkTarget is not { } target) { at = next; continue; }
+                if (++links > 40) return false;   // as the system gives up on links that go round
+                if (target.StartsWith('/')) at = "/";
+                foreach (string step in target.Split('/').Reverse()) parts.Push(step);
+            }
+            return Remote(at);
+        }
+        catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
+    }
 
     private sealed record Trash(string Root, string? TopDir)
     {

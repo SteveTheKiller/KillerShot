@@ -201,8 +201,9 @@ public sealed partial class Browser : IDisposable
             string label = drive.Name.TrimEnd('\\');
             try
             {
-                // A ready network mapping can still block on its optional volume label.
-                if (drive.DriveType != DriveType.Network && drive.IsReady && !string.IsNullOrWhiteSpace(drive.VolumeLabel))
+                // A ready network mapping can still block on its optional volume label. On Linux the label is only
+                // the mount's path again, and asking for its type already touches the share.
+                if (OperatingSystem.IsWindows() && drive.DriveType != DriveType.Network && drive.IsReady && !string.IsNullOrWhiteSpace(drive.VolumeLabel))
                     label = drive.VolumeLabel + " (" + label + ")";
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }

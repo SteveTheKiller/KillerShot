@@ -46,6 +46,7 @@ internal static partial class FolderCaptures
     {
         string? path = PathOf(id);
         if (path == null) return false;
+        if (!OperatingSystem.IsWindows()) return IsNetworkPath(path);
         if (path.StartsWith(@"\\", StringComparison.Ordinal)) return true;
         lock (LinkedGate) return Linked.Values.Any(folder => folder.Network &&
             path.StartsWith(folder.Path.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));
@@ -267,8 +268,7 @@ internal static partial class FolderCaptures
                 try
                 {
                     // A stalled share must not occupy the local-directory scan slots.
-                    bool network = folder.Path.StartsWith(@"\\", StringComparison.Ordinal)
-                        || DriveTypeReader(Path.GetPathRoot(folder.Path)!) == DriveType.Network;
+                    bool network = IsNetworkPath(folder.Path, DriveTypeReader);
                     folder.Network = network;
                     slots = network ? NetworkScanSlots : ScanSlots;
                     await slots.WaitAsync();

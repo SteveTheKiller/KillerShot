@@ -129,9 +129,7 @@ internal static partial class FolderCaptures
                 try
                 {
                     string path = Folder;
-                    bool network = path.StartsWith(@"\\", StringComparison.Ordinal)
-                        || new DriveInfo(Path.GetPathRoot(path)!).DriveType == DriveType.Network;
-                    slots = network ? NetworkScanSlots : ScanSlots;
+                    slots = IsNetworkPath(path) ? NetworkScanSlots : ScanSlots;
                     await slots.WaitAsync();
                     var items = Items();
                     lock (_gate) if (generation == _screenshotsGeneration) _screenshots = items;
@@ -323,6 +321,11 @@ internal static partial class FolderCaptures
     }
 
 #if NET48 || WINDOWS
+    /// <summary>Whether a folder is on a share or a mapped network drive, without touching it.</summary>
+    internal static bool IsNetworkPath(string path, Func<string, DriveType>? driveType = null) =>
+        path.StartsWith(@"\\", StringComparison.Ordinal)
+        || (driveType ?? (root => new DriveInfo(root).DriveType))(Path.GetPathRoot(path)!) == DriveType.Network;
+
     /// <summary>Whether a delete in this folder can go to the Recycle Bin. A network share or a
     /// removable drive has none, and Windows would delete the file for good without a word, so
     /// only a local fixed drive whose Recycle Bin answers counts (audit BF-001, 2026-10-27).</summary>
