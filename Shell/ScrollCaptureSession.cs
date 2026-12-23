@@ -160,6 +160,7 @@ internal sealed class ScrollCaptureSession
         _status = new TextBlock { MinWidth = 220, MaxWidth = 380, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
         _status.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
         AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
+        KillerFamily.Accessibility.LiveText.Announce(_status);
         var done = CaptureChromeWindows.Button(Loc("Str_Scroll_Done"), () => Finish(keep: true));
         done.ToolTip = Loc("Str_Scroll_Done") + " (Enter)";
         var cancel = CaptureChromeWindows.Button(Loc("Str_Btn_Cancel"), () => Finish(keep: false));

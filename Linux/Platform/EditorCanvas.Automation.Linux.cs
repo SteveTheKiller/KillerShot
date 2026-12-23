@@ -15,7 +15,11 @@ public sealed partial class EditorCanvas
 
     protected override AutomationPeer OnCreateAutomationPeer() => new EditorCanvasPeer(this);
 
-    partial void TellReadersRegion() => Readers?.RefreshName();
+    partial void TellReadersRegion()
+    {
+        Readers?.RefreshName();
+        KillerFamily.Accessibility.ScreenReader.Say(this);   // Avalonia only passes the new name on
+    }
     partial void ResetReaderChildren() => Readers?.Refresh();
 }
 

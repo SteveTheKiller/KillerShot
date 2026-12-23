@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using KillerShot.Capture;
 using KillerShot.Editor;
 
@@ -13,6 +15,7 @@ namespace KillerShot.Shell;
 public partial class MainWindow
 {
     private Border? _reviewBar;
+    private TextBlock? _reviewText;
     private (EditorDocument Doc, DateTime Taken, CaptureMode Mode)? _review;
 
     internal bool InReview => _review is { } r && ReferenceEquals(r.Doc, _doc);
@@ -68,9 +71,11 @@ public partial class MainWindow
     {
         if (_reviewBar == null)
         {
-            var text = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0), MaxWidth = 360 };
-            text.SetResourceReference(TextBlock.TextProperty, "Str_Review_Hint");
-            text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            _reviewText = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0), MaxWidth = 360 };
+            _reviewText.SetResourceReference(TextBlock.TextProperty, "Str_Review_Hint");
+            _reviewText.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            // On the text and not on the card: Windows shows screen readers no Border.
+            AutomationProperties.SetLiveSetting(_reviewText, AutomationLiveSetting.Assertive);
             var accept = new Button { Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(0, 0, 6, 0) };
             accept.SetResourceReference(ContentProperty, "Str_Review_Accept");
             accept.SetResourceReference(StyleProperty, "PrimaryButton");
@@ -81,7 +86,7 @@ public partial class MainWindow
             discard.SetResourceReference(StyleProperty, "OutlineButton");
             discard.Click += (_, _) => DiscardReview();
             var row = new StackPanel { Orientation = Orientation.Horizontal };
-            row.Children.Add(text);
+            row.Children.Add(_reviewText);
             row.Children.Add(accept);
             row.Children.Add(discard);
             _reviewBar = new Border
@@ -90,11 +95,15 @@ public partial class MainWindow
                 VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(16, 0, 16, 16),
             };
             _reviewBar.SetResourceReference(StyleProperty, "FlyoutCard");
-            AutomationProperties.SetLiveSetting(_reviewBar, AutomationLiveSetting.Assertive);
             _reviewBar.SetResourceReference(AutomationProperties.NameProperty, "Str_Review_Hint");
             Panel.SetZIndex(_reviewBar, 50);
             ((Panel)ContentPane.Child).Children.Add(_reviewBar);
         }
         SyncReview();
+        // The bar never changes its text, so a screen reader hears of it only when it is told. Once it is laid out.
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (InReview) UIElementAutomationPeer.CreatePeerForElement(_reviewText!)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }), DispatcherPriority.Background);
     }
 }

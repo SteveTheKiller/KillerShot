@@ -139,7 +139,7 @@ public partial class App : Application
             life.Exit += (_, _) => ReleaseInstance();
             Task.Run(KillerShot.Capture.Portal.EnsureDesktopFile);
         }
-        if (OnWayland) { WaylandAccessibility.Start(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
+        if (OnWayland) { KillerFamily.Accessibility.ScreenReader.StartOnWayland(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }
         // The library opens off this thread so the window paints first, after the wipe of decrypted
         // copies a session that did not close cleanly left behind, as in App.xaml.cs.
         if (demo) Shell.DemoMode.BeginSeed();

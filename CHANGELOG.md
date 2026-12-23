@@ -3,6 +3,7 @@
 ## [2.0.2] - Unreleased
 
 ### Fixed
+- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording or where a keyboard crop is. On Windows too, a capture that waits for review, text copied from a picture and the state of a scrolling capture are now announced.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
 

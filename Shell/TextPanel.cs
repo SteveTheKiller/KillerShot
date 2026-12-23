@@ -121,6 +121,7 @@ public partial class MainWindow
         _textStatus = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) };
         _textStatus.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
         AutomationProperties.SetLiveSetting(_textStatus, AutomationLiveSetting.Polite);
+        KillerFamily.Accessibility.LiveText.Announce(_textStatus);
         content.Children.Add(_textStatus);
 
         var buttons = new WrapPanel { Margin = new Thickness(0, 0, 0, 8) };
