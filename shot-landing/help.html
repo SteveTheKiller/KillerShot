@@ -43,6 +43,7 @@
 html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
 .kbd-row { display: contents; }
 .kbd-row .k { font-family: Consolas, monospace; font-size: 12px; color: var(--text2); }
+html[dir="rtl"] .kbd-row .k { direction: ltr; text-align: right; }
 .kbd-row .d { font-size: 13px; color: var(--text); }
 @media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { overflow-wrap: anywhere; } }
 @media (min-width: 901px) { .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
@@ -160,6 +161,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <a href="#album" data-i18n="h_album_nav">Encrypted album</a>
 <a href="#editor" data-i18n="h_editor">Editor</a>
 <a href="#recording" data-i18n="h_recording">Recording</a>
+<a href="#scenes" data-i18n="grp_scenes">Scenes &amp; camera</a>
 <a href="#command-line" data-i18n="h_cli">Command line</a>
 <a href="#shortcuts" data-i18n="h_keys">Keyboard shortcuts</a>
 </nav>
@@ -259,6 +261,25 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <p data-i18n="h_mp4_2"><b>Animated GIF</b> records at 5 to 25 frames per second, at full, three-quarter or half size, with 32 to 256 colors, and loops forever unless you turn that off. GIFs have no sound.</p>
 <p data-i18n="h_mp4_3">Recordings save to <code>Videos\Screen Recordings</code> unless you choose another folder, with their own file name pattern. KillerShot can also copy the finished file to the clipboard and show a notification that opens its folder.</p>
 </div></div></div>
+<h2 class="help-cat" id="scenes" data-i18n="grp_scenes">Scenes &amp; camera</h2>
+<div class="acc-item"><button class="acc-head"><span data-i18n="hk_scenes">Scenes</span><span class="kbd">F10</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_scenes_d">Put your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, then drag and resize anything in it.</p>
+</div></div></div>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_camera_t">A camera for video calls</span><span class="kbd">Ctrl + K</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p>
+</div></div></div>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_record_t">Record a scene</span><span class="kbd">Ctrl + R</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p>
+</div></div></div>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_switch_t">Switch scenes</span><span class="kbd">Ctrl + Alt + 1-9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with Ctrl+Alt+1 to 9, with a fade, a slide or a cut.</p>
+</div></div></div>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_sources_t">Shapes, borders and effects</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_sources_d">Give a picture or your webcam rounded corners or a circle, a border in your color, and its own brightness, contrast and blur, or take out a green screen behind you. Drop a picture in as a layer or as a new scene.</p>
+</div></div></div>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_text_t">Text on screen</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_text_d">Add headlines and smaller lines of text, with a dark background behind them when the picture underneath is busy.</p>
+</div></div></div>
 <h2 class="help-cat" id="command-line" data-i18n="h_cli">Command line</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="h_cli_t">Command line</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="h_cli_1">The same capture and recording code runs headless from Command Prompt, PowerShell, scripts and scheduled tasks. Each command runs in its own process, so it works whether or not KillerShot is already open in the tray, and it never touches the running copy's shortcuts.</p>
@@ -345,6 +366,8 @@ base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['h
   F5:['view','Shelves'], F6:['view','Files'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Sidebar'], F10:['view','Scenes'],
   V:['nav','Select and move'], P:['nav','Pen'], H:['nav','Highlighter'], A:['nav','Arrow'], R:['nav','Rectangle'],
   E:['nav','Ellipse'], T:['nav','Text'], X:['nav','Redact'], C:['nav','Crop'],
+  L:['nav','Line'], F:['nav','Fill shapes'], N:['nav','Numbered step'], B:['nav','Callout'],
+  F2:['appt','Edit the selected text or callout'], Tab:['appt','Select the next or previous mark'],
   Del:['appt','Delete the selected mark'], Back:['appt','Delete the selected mark'], Enter:['appt','Finish the text you are typing'],
   Left:['appt','Move the selected mark'], Right:['appt','Move the selected mark'], Up:['appt','Move the selected mark'], Down:['appt','Move the selected mark'],
   PrtSc:['file','Capture a region'] },
@@ -353,20 +376,33 @@ ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equal
   Z:['appt','Undo'], Y:['appt','Redo'], C:['appt','Copy the finished picture'],
   N:['file','Capture a region'], L:['file','Show or hide the capture library'], F:['file','Search the library'], R:['file','Start or stop a video recording'],
   O:['file','Open an image'], S:['file','Save'], P:['file','Print'], PrtSc:['file','Capture the monitor under the mouse'],
+  K:['view','Start or stop the camera'], Q:['file','Read QR code'], E:['file','Show in File Explorer'], Enter:['file','Copy and save'], Del:['file','Discard'],
+  V:['appt','Paste picture on top'], A:['appt','Select every mark'], D:['appt','Duplicate the selected marks'],
+  LBr:['appt','Move the selection forward or back a layer (Shift for all the way)'], RBr:['appt','Move the selection forward or back a layer (Shift for all the way)'],
+  Left:['appt','Resize the selected mark (Shift for 10 px)'], Right:['appt','Resize the selected mark (Shift for 10 px)'],
+  Up:['appt','Resize the selected mark (Shift for 10 px)'], Down:['appt','Resize the selected mark (Shift for 10 px)'],
+  H:['appt','Rotate right'], G:['appt','Rotate left'], I:['appt','Resize'], M:['appt','Add margin'],
   Comma:['help','App Settings'] },
-alt: { M:['view','Hide or show the toolbar'], PrtSc:['file','Capture the active window'] },
-shift: { Enter:['appt','Start a new line of text'], Left:['appt','Move the selected mark 10 px'], Right:['appt','Move the selected mark 10 px'],
+alt: { M:['view','Hide or show the toolbar'], PrtSc:['file','Capture the active window'], F3:['view','Show search bar'],
+  D1:['file','Saved regions'], D2:['file','Saved regions'], D3:['file','Saved regions'], D4:['file','Saved regions'], D5:['file','Saved regions'],
+  D6:['file','Saved regions'], D7:['file','Saved regions'], D8:['file','Saved regions'], D9:['file','Saved regions'] },
+shift: { Tab:['appt','Select the next or previous mark'], Enter:['appt','Start a new line of text'], Left:['appt','Move the selected mark 10 px'], Right:['appt','Move the selected mark 10 px'],
   Up:['appt','Move the selected mark 10 px'], Down:['appt','Move the selected mark 10 px'], PrtSc:['file','Capture all monitors'] },
 ctrlshift: { D1:['view','Small icons'], D2:['view','Large icons'], D3:['view','No text'], D4:['view','Text beside the icons'],
   Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'],
   Tab:['view','Library: previous tab'],
-  D5:['view','Text under the icons'], D6:['view','Text only'], Z:['appt','Redo'], S:['file','Save as'], PrtSc:['file','Start or stop a video recording'] },
-altshift: { G:['view','Film Grain'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
+  D5:['view','Text under the icons'], D6:['view','Text only'], Z:['appt','Redo'], S:['file','Save as'], PrtSc:['file','Start or stop a video recording'],
+  R:['file','Pause or resume a recording'], D:['file','Discard a recording'], V:['file','Paste as new picture'], P:['file','Scrolling capture'],
+  T:['file','Read a region'], Q:['file','QR code reading'], N:['file','New collection'], X:['file','Exit'],
+  Comma:['view','Video settings'], L:['view','Library'],
+  C:['appt','Copy text'], H:['appt','Flip horizontally'], G:['appt','Flip vertically'], O:['appt','Insert picture from file'],
+  LBr:['appt','Move the selection forward or back a layer (Shift for all the way)'], RBr:['appt','Move the selection forward or back a layer (Shift for all the way)'] },
+altshift: { G:['view','Film Grain'], T:['view','Theme'], L:['view','Language'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
   Up:['view','Carousel at the top'], Down:['view','Carousel at the bottom'] } };
 var CATNAME = { file:'FILE', view:'VIEW', nav:'TOOLS', appt:'EDIT', help:'HELP' };
 
-// Captions follow the page language: the wording of the list below where it matches, kst-i18n-keys.js
-// otherwise. English stays the fallback.
+// Captions follow the page language: the wording of the list below where it matches, kst-i18n-keys.js or
+// kst-i18n-shortcuts.js otherwise. English stays the fallback.
 var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keyboard shortcuts':'kbm_list', 'About KillerShot':'hk_f12',
   'Shelves':'kbm_shelves', 'Grid':'kbm_grid', 'Timeline':'kbm_timeline',
   'Select and move':'hk_v', 'Pen':'hk_p', 'Highlighter':'hk_h', 'Arrow':'hk_a', 'Rectangle':'hk_r', 'Ellipse':'hk_e', 'Text':'hk_t', 'Redact':'hk_x', 'Crop':'hk_c',
@@ -379,6 +415,16 @@ var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keybo
   'Hide or show the toolbar':'hk_tbhide', 'Small icons':'kbm_small', 'Large icons':'kbm_large', 'No text':'kbm_notext',
   'Text beside the icons':'kbm_beside', 'Text under the icons':'kbm_under', 'Text only':'kbm_only', 'Film Grain':'kbm_grain',
   'Sidebar on the left':'kbm_sideleft', 'Sidebar on the right':'kbm_sideright', 'Carousel at the top':'kbm_cartop', 'Carousel at the bottom':'kbm_carbottom',
+  'Pause or resume a recording':'hk_recpause', 'Discard a recording':'hk_recdiscard',
+  'Start or stop the camera':'hs_camera', 'Line':'hs_line', 'Fill shapes':'hs_fill', 'Numbered step':'hs_step', 'Callout':'hs_callout',
+  'Paste picture on top':'hs_paste', 'Copy text':'hs_copytext', 'Paste as new picture':'hs_pastenew', 'Select every mark':'hs_selectall',
+  'Duplicate the selected marks':'hs_duplicate', 'Move the selection forward or back a layer (Shift for all the way)':'hs_layer',
+  'Edit the selected text or callout':'hs_edittext', 'Resize the selected mark (Shift for 10 px)':'hs_resizemark', 'Select the next or previous mark':'hs_nextmark',
+  'Rotate right':'hs_rotright', 'Rotate left':'hs_rotleft', 'Flip horizontally':'hs_fliph', 'Flip vertically':'hs_flipv', 'Resize':'hs_resize',
+  'Add margin':'hs_margin', 'Insert picture from file':'hs_insert', 'Copy and save':'hs_accept', 'Discard':'hs_discard', 'Show search bar':'hs_searchbar',
+  'Read QR code':'hs_qr', 'QR code reading':'hs_qrreading', 'Scrolling capture':'hs_scroll', 'Read a region':'hs_readregion', 'Saved regions':'hs_regions',
+  'Exit':'hs_exit', 'Video settings':'hs_vidset', 'Library':'hs_library', 'New collection':'hs_newcol', 'Show in File Explorer':'hs_explorer',
+  'Theme':'hs_theme', 'Language':'hs_language',
   FILE:'hk_file', VIEW:'hk_view', TOOLS:'hk_tools', EDIT:'hk_edit', HELP:'hk_help' };
 function kbText(text){
   var lang = document.documentElement.getAttribute('lang') || 'en';
@@ -483,6 +529,22 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + Print Screen</span><span class="d" data-i18n="hk_mon">Capture the monitor under the mouse</span></div>
 <div class="kbd-row"><span class="k">Shift + Print Screen</span><span class="d" data-i18n="hk_all">Capture all monitors</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + Print Screen</span><span class="d" data-i18n="hk_rec">Start or stop a video recording</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Alt + Print Screen</span><span class="d" data-i18n="hs_repeat">Repeat last region</span></div>
+</div>
+<div class="kbd-group"><h4 data-i18n="hk_tools">Tools</h4>
+<div class="kbd-row"><span class="k">V</span><span class="d" data-i18n="hk_v">Select and move</span></div>
+<div class="kbd-row"><span class="k">P</span><span class="d" data-i18n="hk_p">Pen</span></div>
+<div class="kbd-row"><span class="k">H</span><span class="d" data-i18n="hk_h">Highlighter</span></div>
+<div class="kbd-row"><span class="k">A</span><span class="d" data-i18n="hk_a">Arrow</span></div>
+<div class="kbd-row"><span class="k">R</span><span class="d" data-i18n="hk_r">Rectangle</span></div>
+<div class="kbd-row"><span class="k">E</span><span class="d" data-i18n="hk_e">Ellipse</span></div>
+<div class="kbd-row"><span class="k">T</span><span class="d" data-i18n="hk_t">Text</span></div>
+<div class="kbd-row"><span class="k">X</span><span class="d" data-i18n="hk_x">Redact</span></div>
+<div class="kbd-row"><span class="k">C</span><span class="d" data-i18n="hk_c">Crop</span></div>
+<div class="kbd-row"><span class="k">L</span><span class="d" data-i18n="hs_line">Line</span></div>
+<div class="kbd-row"><span class="k">F</span><span class="d" data-i18n="hs_fill">Fill shapes</span></div>
+<div class="kbd-row"><span class="k">N</span><span class="d" data-i18n="hs_step">Numbered step</span></div>
+<div class="kbd-row"><span class="k">B</span><span class="d" data-i18n="hs_callout">Callout</span></div>
 </div>
 <div class="kbd-group"><h4 data-i18n="hk_file">File</h4>
 <div class="kbd-row"><span class="k">Ctrl + N</span><span class="d" data-i18n="hk_new">Capture a region</span></div>
@@ -497,25 +559,25 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + Shift + S</span><span class="d" data-i18n="hk_saveas">Save as</span></div>
 <div class="kbd-row"><span class="k">Ctrl + C</span><span class="d" data-i18n="hk_copy">Copy the finished picture</span></div>
 <div class="kbd-row"><span class="k">Ctrl + P</span><span class="d" data-i18n="hk_print">Print</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + V</span><span class="d" data-i18n="hs_pastenew">Paste as new picture</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + P</span><span class="d" data-i18n="hs_scroll">Scrolling capture</span></div>
+<div class="kbd-row"><span class="k">Alt + 1 to 9</span><span class="d" data-i18n="hs_regions">Saved regions</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + T</span><span class="d" data-i18n="hs_readregion">Read a region</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Q</span><span class="d" data-i18n="hs_qr">Read QR code</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + Q</span><span class="d" data-i18n="hs_qrreading">QR code reading</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Enter</span><span class="d" data-i18n="hs_accept">Copy and save</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Delete</span><span class="d" data-i18n="hs_discard">Discard</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + X</span><span class="d" data-i18n="hs_exit">Exit</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hk_help">Help</h4>
-<div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="hk_f1">Keyboard shortcuts, as a list or a keyboard map</span></div>
-<div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="hk_f12">About KillerShot</span></div>
-<div class="kbd-row"><span class="k">Ctrl + ,</span><span class="d" data-i18n="hk_appsettings">App Settings</span></div>
-<div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="hk_esc">Close a card, go back from the library to the open image, cancel the current mark or text, or cancel a capture</span></div>
+<div class="kbd-group"><h4 data-i18n="hs_library">Library</h4>
+<div class="kbd-row"><span class="k">Ctrl + Shift + L</span><span class="d" data-i18n="hs_library">Library</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + N</span><span class="d" data-i18n="hs_newcol">New collection</span></div>
+<div class="kbd-row"><span class="k">Ctrl + M</span><span class="d" data-i18n="hs_moveto">Move to</span></div>
+<div class="kbd-row"><span class="k">F2</span><span class="d" data-i18n="hs_note">Note</span></div>
+<div class="kbd-row"><span class="k">Ctrl + E</span><span class="d" data-i18n="hs_explorer">Show in File Explorer</span></div>
+<div class="kbd-row"><span class="k">Delete</span><span class="d" data-i18n="hs_delcapture">Delete the selected capture; a folder file goes to the Recycle Bin</span></div>
 </div>
 </div><div class="kbd-col">
-<div class="kbd-group"><h4 data-i18n="hk_tools">Tools</h4>
-<div class="kbd-row"><span class="k">V</span><span class="d" data-i18n="hk_v">Select and move</span></div>
-<div class="kbd-row"><span class="k">P</span><span class="d" data-i18n="hk_p">Pen</span></div>
-<div class="kbd-row"><span class="k">H</span><span class="d" data-i18n="hk_h">Highlighter</span></div>
-<div class="kbd-row"><span class="k">A</span><span class="d" data-i18n="hk_a">Arrow</span></div>
-<div class="kbd-row"><span class="k">R</span><span class="d" data-i18n="hk_r">Rectangle</span></div>
-<div class="kbd-row"><span class="k">E</span><span class="d" data-i18n="hk_e">Ellipse</span></div>
-<div class="kbd-row"><span class="k">T</span><span class="d" data-i18n="hk_t">Text</span></div>
-<div class="kbd-row"><span class="k">X</span><span class="d" data-i18n="hk_x">Redact</span></div>
-<div class="kbd-row"><span class="k">C</span><span class="d" data-i18n="hk_c">Crop</span></div>
-</div>
 <div class="kbd-group"><h4 data-i18n="hk_edit">Edit</h4>
 <div class="kbd-row"><span class="k">Ctrl + Z</span><span class="d" data-i18n="hk_undo">Undo</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Y / Ctrl + Shift + Z</span><span class="d" data-i18n="hk_redo">Redo</span></div>
@@ -523,6 +585,23 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Arrow keys</span><span class="d" data-i18n="hk_nudge">Move the selected mark (Shift for 10 px)</span></div>
 <div class="kbd-row"><span class="k">Enter</span><span class="d" data-i18n="hk_enter">Finish the text you are typing</span></div>
 <div class="kbd-row"><span class="k">Shift + Enter</span><span class="d" data-i18n="hk_newline">Start a new line of text</span></div>
+<div class="kbd-row"><span class="k">Ctrl + V</span><span class="d" data-i18n="hs_paste">Paste picture on top</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + O</span><span class="d" data-i18n="hs_insert">Insert picture from file</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + C</span><span class="d" data-i18n="hs_copytext">Copy text</span></div>
+<div class="kbd-row"><span class="k">Ctrl + A</span><span class="d" data-i18n="hs_selectall">Select every mark</span></div>
+<div class="kbd-row"><span class="k">Ctrl + click</span><span class="d" data-i18n="hs_addmark">Add a mark to the selection, or remove it</span></div>
+<div class="kbd-row"><span class="k">Tab / Shift + Tab</span><span class="d" data-i18n="hs_nextmark">Select the next or previous mark</span></div>
+<div class="kbd-row"><span class="k">Ctrl + D</span><span class="d" data-i18n="hs_duplicate">Duplicate the selected marks</span></div>
+<div class="kbd-row"><span class="k">Ctrl + ] / Ctrl + [</span><span class="d" data-i18n="hs_layer">Move the selection forward or back a layer (Shift for all the way)</span></div>
+<div class="kbd-row"><span class="k">F2</span><span class="d" data-i18n="hs_edittext">Edit the selected text or callout</span></div>
+<div class="kbd-row"><span class="k">Ctrl + arrow keys</span><span class="d" data-i18n="hs_resizemark">Resize the selected mark (Shift for 10 px)</span></div>
+<div class="kbd-row"><span class="k">Ctrl + H</span><span class="d" data-i18n="hs_rotright">Rotate right</span></div>
+<div class="kbd-row"><span class="k">Ctrl + G</span><span class="d" data-i18n="hs_rotleft">Rotate left</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + H</span><span class="d" data-i18n="hs_fliph">Flip horizontally</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + G</span><span class="d" data-i18n="hs_flipv">Flip vertically</span></div>
+<div class="kbd-row"><span class="k">Ctrl + I</span><span class="d" data-i18n="hs_resize">Resize</span></div>
+<div class="kbd-row"><span class="k">Ctrl + M</span><span class="d" data-i18n="hs_margin">Add margin</span></div>
+<div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-i18n="hs_trim">Trim plain border</span></div>
 </div>
 <div class="kbd-group"><h4 data-i18n="hk_view">View</h4>
 <div class="kbd-row"><span class="k">Ctrl + 0</span><span class="d" data-i18n="hk_fit">Fit to the window</span></div>
@@ -534,6 +613,12 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
 <div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_scenes">Scenes</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + 1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
+<div class="kbd-row"><span class="k">Ctrl + K</span><span class="d" data-i18n="hs_camera">Start or stop the camera</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Alt + ,</span><span class="d" data-i18n="hs_capset">Capture settings</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + ,</span><span class="d" data-i18n="hs_vidset">Video settings</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + T</span><span class="d" data-i18n="hs_theme">Theme</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + L</span><span class="d" data-i18n="hs_language">Language</span></div>
+<div class="kbd-row"><span class="k">Alt + F3</span><span class="d" data-i18n="hs_searchbar">Show search bar</span></div>
 <div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-files-key="hk_newtab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_newtab">New tab</span></span></div>
 <div class="kbd-row"><span class="k">Ctrl + W</span><span class="d" data-files-key="hk_closetab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_closetab">Close tab</span></span></div>
 <div class="kbd-row"><span class="k">Ctrl + Tab / Ctrl + Shift + Tab</span><span class="d" data-files-key="hk_nexttab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_nexttab">next tab (Shift: previous)</span></span></div>
@@ -543,8 +628,14 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Alt + drag</span><span class="d" data-i18n="hk_altmove">Move the window</span></div>
 <div class="kbd-row"><span class="k">Alt + right-drag</span><span class="d" data-i18n="hk_altresize">Resize the window from the nearest edge or corner</span></div>
 </div>
+<div class="kbd-group"><h4 data-i18n="hk_help">Help</h4>
+<div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="hk_f1">Keyboard shortcuts, as a list or a keyboard map</span></div>
+<div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="hk_f12">About KillerShot</span></div>
+<div class="kbd-row"><span class="k">Ctrl + ,</span><span class="d" data-i18n="hk_appsettings">App Settings</span></div>
+<div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="hk_esc">Close a card, go back from the library to the open image, cancel the current mark or text, or cancel a capture</span></div>
+</div>
 </div></div>
-<p data-i18n="h_keys_1">The five global shortcuts can be changed or turned off in Capture settings: click one, then press the new keys. Backspace turns it off and Esc keeps it. Single-letter tool keys stand down while you are typing.</p>
+<p data-i18n="h_keys_1">The global shortcuts can be changed or turned off in Capture settings: click one, then press the new keys. Backspace turns it off and Esc keeps it. Single-letter tool keys stand down while you are typing.</p>
 
 </div>
 </div>
@@ -557,9 +648,10 @@ window.addEventListener('resize', fit);
 </footer>
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-tabs.js?v=6"></script>
-<script src="kst-i18n.js?v=17"></script>
-<script src="kst-i18n-ar.js?v=2"></script><script src="kst-i18n-he.js?v=2"></script><script src="kst-i18n-fa.js?v=2"></script><script src="kst-i18n-ur.js?v=2"></script><script src="kst-i18n-hi.js?v=2"></script><script src="kst-i18n-id.js?v=2"></script>
+<script src="kst-i18n.js?v=19"></script>
+<script src="kst-i18n-ar.js?v=5"></script><script src="kst-i18n-he.js?v=5"></script><script src="kst-i18n-fa.js?v=5"></script><script src="kst-i18n-ur.js?v=5"></script><script src="kst-i18n-hi.js?v=5"></script><script src="kst-i18n-id.js?v=5"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
+<script src="kst-i18n-scenes.js?v=1"></script><script src="kst-i18n-shortcuts.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script>

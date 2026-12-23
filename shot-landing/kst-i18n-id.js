@@ -318,7 +318,7 @@ I18N["id"] = {
  "hk_grain": "Aktifkan atau matikan Butiran Film",
  "hk_altmove": "Pindahkan jendela",
  "hk_altresize": "Ubah ukuran jendela dari tepi atau sudut terdekat",
- "h_keys_1": "Kelima pintasan global bisa diubah atau dimatikan di pengaturan Tangkapan: klik salah satunya, lalu tekan tombol baru. Backspace mematikannya dan Esc mempertahankannya. Tombol alat satu huruf mengalah saat Anda mengetik.",
+ "h_keys_1": "Pintasan global bisa diubah atau dimatikan di pengaturan Tangkapan: klik salah satunya, lalu tekan tombol baru. Backspace mematikannya dan Esc mempertahankannya. Tombol alat satu huruf mengalah saat Anda mengetik.",
  "page_tech_title": "KillerShot: Teknis",
  "page_tech_description": "Cara kerja KillerShot: album tangkapan layar terenkripsi, desktop beku, Windows Graphics Capture, penanganan DPI, format papan klip, dan alur perekaman MP4 dan GIF.",
  "tk_1": "Teknologi di balik",
