@@ -12,7 +12,7 @@
 <link rel="icon" type="image/x-icon" href="brand/kst-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="f4edadab-be79-4795-a3a4-b27491501f36"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="kst.css?v=10">
+<link rel="stylesheet" href="kst.css?v=11">
 <style>
 .page-hero { text-align: center; padding: 44px 16px 8px; }
 .page-hero .wm-logo { height: clamp(55px, 9.5vw, 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
@@ -34,6 +34,10 @@
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
 @media (max-width: 900px) { .outline { display:flex; flex-direction:row; flex-wrap:wrap; padding:8px; gap:4px; } .outline a { border-left:0; border-radius:5px; padding:6px 10px; } .outline a.on { border-left:0; } }
+/* Right to left: the diagram keeps its layout, so its names and code stay left to right and each translated line stays on its own side. */
+html[dir="rtl"] .diagram svg text:not([data-i18n]), html[dir="rtl"] .dlb-image svg text:not([data-i18n]) { direction: ltr; }
+html[dir="rtl"] .diagram svg text[data-i18n][text-anchor="end"], html[dir="rtl"] .dlb-image svg text[data-i18n][text-anchor="end"] { text-anchor: start; }
+html[dir="rtl"] .diagram svg text[data-i18n]:not([text-anchor]), html[dir="rtl"] .dlb-image svg text[data-i18n]:not([text-anchor]) { text-anchor: end; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=9">
 <link rel="stylesheet" href="landing-side-tabs.css?v=1">
@@ -140,68 +144,68 @@
 <h2 data-i18n="t_stack">Tech stack</h2>
 <p data-i18n="t_stack_1">KillerShot needs Windows 11 (build 22000 or later) on x64. Window capture uses the Windows Graphics Capture API, and the minimum keeps that one path for every user instead of a fallback that cannot see covered windows.</p>
 <table class="spec-table"><tr><th data-i18n="t_component">Component</th><th data-i18n="t_detail">Detail</th></tr>
-<tr><td>UI</td><td data-i18n="t_ui">WPF on .NET 10, x64, with the family window chrome, rail and themes</td></tr>
-<tr><td>Album</td><td data-i18n="t_db">SQLCipher (AES-256) through Microsoft.Data.Sqlite, with an FTS5 full-text index</td></tr>
-<tr><td>Text search</td><td data-i18n="t_ocr">Windows OCR (<code>Windows.Media.Ocr</code>) in the languages of your Windows profile, run in the background</td></tr>
-<tr><td>Desktop capture</td><td data-i18n="t_gdi">One GDI <code>BitBlt</code> of the whole virtual desktop with <code>CAPTUREBLT</code>, taken when the shortcut fires</td></tr>
-<tr><td>Window capture</td><td data-i18n="t_wgc">Windows Graphics Capture through the Windows SDK projection, composited over the frozen desktop</td></tr>
-<tr><td>Recording capture</td><td data-i18n="t_rec_wgc">Windows Graphics Capture of each monitor the recording covers, with GDI as the fallback when it is unavailable</td></tr>
-<tr><td>Video</td><td data-i18n="t_video">Windows <code>MediaTranscoder</code> to H.264 MP4, with hardware acceleration when the PC offers it</td></tr>
-<tr><td>Sound</td><td data-i18n="t_sound">WASAPI loopback of the default playback device and the default microphone, mixed to 48 kHz stereo, encoded as AAC</td></tr>
+<tr><td data-i18n="t_row_ui">UI</td><td data-i18n="t_ui">WPF on .NET 10, x64, with the family window chrome, rail and themes</td></tr>
+<tr><td data-i18n="t_row_album">Album</td><td data-i18n="t_db">SQLCipher (AES-256) through Microsoft.Data.Sqlite, with an FTS5 full-text index</td></tr>
+<tr><td data-i18n="t_row_text">Text search</td><td data-i18n="t_ocr">Windows OCR (<code>Windows.Media.Ocr</code>) in the languages of your Windows profile, run in the background</td></tr>
+<tr><td data-i18n="t_row_desktop">Desktop capture</td><td data-i18n="t_gdi">One GDI <code>BitBlt</code> of the whole virtual desktop with <code>CAPTUREBLT</code>, taken when the shortcut fires</td></tr>
+<tr><td data-i18n="t_row_window">Window capture</td><td data-i18n="t_wgc">Windows Graphics Capture through the Windows SDK projection, composited over the frozen desktop</td></tr>
+<tr><td data-i18n="t_row_reccap">Recording capture</td><td data-i18n="t_rec_wgc">Windows Graphics Capture of each monitor the recording covers, with GDI as the fallback when it is unavailable</td></tr>
+<tr><td data-i18n="t_row_video">Video</td><td data-i18n="t_video">Windows <code>MediaTranscoder</code> to H.264 MP4, with hardware acceleration when the PC offers it</td></tr>
+<tr><td data-i18n="t_row_sound">Sound</td><td data-i18n="t_sound">WASAPI loopback of the default playback device and the default microphone, mixed to 48 kHz stereo, encoded as AAC</td></tr>
 <tr><td>GIF</td><td data-i18n="t_gifenc">An encoder written for KillerShot: per-frame palettes, changed-area frames and LZW compression</td></tr>
 </table>
-<p data-i18n="t_linux">The Linux build is a separate native 64-bit program, so the Windows requirements above do not apply to it. It is Avalonia on .NET 10, compiled ahead of time, and runs under X11 or Wayland. On X11, captures come straight from the X server. On Wayland, they come from the desktop's screenshot portal, and recordings from its ScreenCast portal through PipeWire. Recording and Scenes run on GStreamer, and text search uses the distribution's own Tesseract 5 with the language files you have installed. The .deb and .rpm packages install in /opt/KillerShot, and the .tar.gz runs from the folder it is unpacked in.</p>
+<p><span data-i18n="t_linux">The Linux build is a separate native 64-bit program, so the Windows requirements above do not apply to it. It is Avalonia on .NET 10, compiled ahead of time, and runs under X11 or Wayland. On X11, captures come straight from the X server. On Wayland, they come from the desktop's screenshot portal, and recordings from its ScreenCast portal through PipeWire. Recording and Scenes run on GStreamer, and text search uses the distribution's own Tesseract 5 with the language files you have installed. The .deb and .rpm packages install in /opt/KillerShot, and the .tar.gz runs from the folder it is unpacked in.</span> <span data-i18n="lin_appimage">There is also an AppImage, which runs from wherever you save it and updates itself.</span></p>
 </div>
 <div class="tech-sec" id="album">
 <h2 data-i18n="t_album">The encrypted album</h2>
 <p data-i18n="t_album_1">The album is one SQLCipher database, <code>Library.kshot</code> in <code>%LOCALAPPDATA%\KillerShot</code>. Its pictures, thumbnails, window titles, notes, recognized text, QR results and search index are stored in encrypted database pages. Reading that content requires the key; the file's salt is stored unencrypted so SQLCipher can derive the key from a password.</p>
 <figure class="diagram">
 <button type="button" class="diagram-zoom" aria-label="Enlarge diagram: how the album is keyed and what it holds">
-<svg viewBox="0 0 620 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the album is keyed and what it holds">
+<svg viewBox="0 0 620 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How the album is keyed and what it holds" data-i18n-aria-label="td_label">
 <defs>
 <marker id="kstA" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="var(--accent)"/></marker>
 <marker id="kstM" markerWidth="8" markerHeight="8" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)"/></marker>
 </defs>
 <g font-family="Consolas, monospace">
 <rect x="20" y="20" width="270" height="96" rx="10" fill="var(--panel)" stroke="var(--pane-border)"/>
-<text x="155" y="50" text-anchor="middle" font-size="17" fill="var(--accent)">Windows account</text>
-<text x="155" y="75" text-anchor="middle" font-size="13" fill="var(--text)">DPAPI seals Library.key</text>
-<text x="155" y="96" text-anchor="middle" font-size="12.5" fill="var(--muted)">random 256-bit key (default)</text>
+<text x="155" y="50" text-anchor="middle" font-size="17" fill="var(--accent)" data-i18n="td_account" data-i18n-max-width="250">Windows account</text>
+<text x="155" y="75" text-anchor="middle" font-size="13" fill="var(--text)" data-i18n="td_dpapi" data-i18n-max-width="250">DPAPI seals Library.key</text>
+<text x="155" y="96" text-anchor="middle" font-size="12.5" fill="var(--muted)" data-i18n="td_random" data-i18n-max-width="250">random 256-bit key (default)</text>
 <rect x="330" y="20" width="270" height="96" rx="10" fill="var(--panel)" stroke="var(--pane-border)"/>
-<text x="465" y="50" text-anchor="middle" font-size="17" fill="var(--accent)">Your password</text>
-<text x="465" y="75" text-anchor="middle" font-size="13" fill="var(--text)">optional, set in Capture settings</text>
-<text x="465" y="96" text-anchor="middle" font-size="12.5" fill="var(--muted)">Library.key is deleted</text>
+<text x="465" y="50" text-anchor="middle" font-size="17" fill="var(--accent)" data-i18n="td_password" data-i18n-max-width="250">Your password</text>
+<text x="465" y="75" text-anchor="middle" font-size="13" fill="var(--text)" data-i18n="td_optional" data-i18n-max-width="250">optional, set in Capture settings</text>
+<text x="465" y="96" text-anchor="middle" font-size="12.5" fill="var(--muted)" data-i18n="td_deleted" data-i18n-max-width="250">Library.key is deleted</text>
 <line x1="155" y1="116" x2="155" y2="182" stroke="var(--accent)" stroke-width="2" marker-end="url(#kstA)"/>
-<text x="145" y="146" text-anchor="end" font-size="12.5" fill="var(--muted)">raw key,</text>
-<text x="145" y="163" text-anchor="end" font-size="12.5" fill="var(--muted)">no stretching</text>
+<text x="145" y="146" text-anchor="end" font-size="12.5" fill="var(--muted)" data-i18n="td_raw" data-i18n-max-width="140">raw key,</text>
+<text x="145" y="163" text-anchor="end" font-size="12.5" fill="var(--muted)" data-i18n="td_stretch" data-i18n-max-width="140">no stretching</text>
 <line x1="465" y1="116" x2="465" y2="182" stroke="var(--accent)" stroke-width="2" marker-end="url(#kstA)"/>
 <text x="475" y="146" font-size="12.5" fill="var(--muted)">PBKDF2-HMAC-SHA512</text>
-<text x="475" y="163" font-size="12.5" fill="var(--muted)">256,000 rounds</text>
+<text x="475" y="163" font-size="12.5" fill="var(--muted)" data-i18n="td_rounds" data-i18n-max-width="135">256,000 rounds</text>
 <rect x="10" y="190" width="600" height="380" rx="12" fill="none" stroke="var(--accent)" stroke-dasharray="7 6"/>
-<text x="310" y="216" text-anchor="middle" font-size="14" fill="var(--accent)">SQLCipher 4.20: AES-256-CBC on every 4 KB page</text>
-<text x="310" y="234" text-anchor="middle" font-size="12.5" fill="var(--muted)">random IV and HMAC-SHA512 per page</text>
+<text x="310" y="216" text-anchor="middle" font-size="14" fill="var(--accent)" data-i18n="td_cipher" data-i18n-max-width="570">SQLCipher 4.22: AES-256-CBC on every 4 KB page</text>
+<text x="310" y="234" text-anchor="middle" font-size="12.5" fill="var(--muted)" data-i18n="td_iv" data-i18n-max-width="570">random IV and HMAC-SHA512 per page</text>
 <rect x="40" y="248" width="540" height="300" rx="9" fill="var(--panel)" stroke="var(--pane-border)"/>
 <text x="310" y="278" text-anchor="middle" font-size="18" fill="var(--accent)">Library.kshot</text>
 <rect x="70" y="294" width="480" height="54" rx="5" fill="var(--modal)" stroke="var(--pane-border)"/>
 <text x="90" y="317" font-size="15" fill="var(--text)">captures</text>
-<text x="90" y="337" font-size="12.5" fill="var(--muted)">PNG, JPEG thumbnail, window, note, OCR text</text>
+<text x="90" y="337" font-size="12.5" fill="var(--muted)" data-i18n="td_captures" data-i18n-max-width="450">PNG, JPEG thumbnail, window, note, OCR text</text>
 <rect x="70" y="356" width="480" height="54" rx="5" fill="var(--modal)" stroke="var(--pane-border)"/>
 <text x="90" y="379" font-size="15" fill="var(--text)">collections</text>
-<text x="90" y="399" font-size="12.5" fill="var(--muted)">name and creation time</text>
+<text x="90" y="399" font-size="12.5" fill="var(--muted)" data-i18n="td_collections" data-i18n-max-width="450">name and creation time</text>
 <rect x="70" y="418" width="480" height="54" rx="5" fill="var(--modal)" stroke="var(--pane-border)"/>
 <text x="90" y="441" font-size="15" fill="var(--text)">capture_search (FTS5)</text>
-<text x="90" y="461" font-size="12.5" fill="var(--muted)">title, program, note, OCR text, collection</text>
+<text x="90" y="461" font-size="12.5" fill="var(--muted)" data-i18n="td_search" data-i18n-max-width="450">title, program, note, OCR text, collection</text>
 <rect x="70" y="480" width="480" height="54" rx="5" fill="var(--modal)" stroke="var(--pane-border)"/>
 <text x="90" y="503" font-size="15" fill="var(--text)">meta</text>
-<text x="90" y="523" font-size="12.5" fill="var(--muted)">schema version</text>
+<text x="90" y="523" font-size="12.5" fill="var(--muted)" data-i18n="td_schema" data-i18n-max-width="450">schema version</text>
 <line x1="155" y1="626" x2="155" y2="578" stroke="var(--muted)" stroke-width="2" marker-end="url(#kstM)"/>
 <line x1="465" y1="626" x2="465" y2="578" stroke="var(--muted)" stroke-width="2" marker-end="url(#kstM)"/>
 <rect x="20" y="626" width="270" height="70" rx="10" fill="var(--panel)" stroke="var(--pane-border)"/>
 <text x="155" y="655" text-anchor="middle" font-size="16" fill="var(--accent)">Print Screen</text>
-<text x="155" y="679" text-anchor="middle" font-size="12.5" fill="var(--muted)">each capture as a PNG</text>
+<text x="155" y="679" text-anchor="middle" font-size="12.5" fill="var(--muted)" data-i18n="td_png" data-i18n-max-width="250">each capture as a PNG</text>
 <rect x="330" y="626" width="270" height="70" rx="10" fill="var(--panel)" stroke="var(--pane-border)"/>
 <text x="465" y="655" text-anchor="middle" font-size="16" fill="var(--accent)">Windows OCR</text>
-<text x="465" y="679" text-anchor="middle" font-size="12.5" fill="var(--muted)">its text, read on this PC</text>
+<text x="465" y="679" text-anchor="middle" font-size="12.5" fill="var(--muted)" data-i18n="td_ocr" data-i18n-max-width="250">its text, read on this PC</text>
 </g>
 </svg>
 </button>
@@ -259,10 +263,10 @@
 <h2 data-i18n="t_clip">Clipboard and files</h2>
 <p data-i18n="t_clip_1">A capture is put on the clipboard twice in one data object: as PNG, which keeps every pixel for apps that read it, and as a standard bitmap for everything else. The data stays available after KillerShot exits. A clipboard held by another program is retried briefly, then reported.</p>
 <table class="spec-table"><tr><th data-i18n="t_what">What</th><th data-i18n="t_where">Where</th></tr>
-<tr><td>Settings</td><td data-i18n="t_settings"><code>%APPDATA%\KillerShot\settings.json</code></td></tr>
-<tr><td>Capture library</td><td data-i18n="t_recent"><code>%LOCALAPPDATA%\KillerShot\Library.kshot</code>, every capture as PNG with a thumbnail, in one SQLCipher database (AES-256). The key is a random 256-bit key sealed with Windows DPAPI to your account in <code>Library.key</code>, or your password</td></tr>
-<tr><td>Screenshots</td><td data-i18n="t_shots">Windows' Screenshots known folder, usually <code>Pictures\Screenshots</code>, unless you choose another</td></tr>
-<tr><td>Recordings</td><td data-i18n="t_videos"><code>Videos\Screen Recordings</code>, unless you choose another, or the album's encrypted Recordings collection if you keep them there</td></tr>
+<tr><td data-i18n="t_row_settings">Settings</td><td data-i18n="t_settings"><code>%APPDATA%\KillerShot\settings.json</code></td></tr>
+<tr><td data-i18n="t_row_library">Capture library</td><td data-i18n="t_recent"><code>%LOCALAPPDATA%\KillerShot\Library.kshot</code>, every capture as PNG with a thumbnail, in one SQLCipher database (AES-256). The key is a random 256-bit key sealed with Windows DPAPI to your account in <code>Library.key</code>, or your password</td></tr>
+<tr><td data-i18n="t_row_shots">Screenshots</td><td data-i18n="t_shots">Windows' Screenshots known folder, usually <code>Pictures\Screenshots</code>, unless you choose another</td></tr>
+<tr><td data-i18n="t_row_recs">Recordings</td><td data-i18n="t_videos"><code>Videos\Screen Recordings</code>, unless you choose another, or the album's encrypted Recordings collection if you keep them there</td></tr>
 </table>
 <p data-i18n="t_clip_2">Saved files are written to a temporary name and then moved into place, so a failed write never leaves a cut-off image behind.</p>
 </div>
@@ -275,7 +279,7 @@
 </div>
 <div class="tech-sec" id="cli">
 <h2 data-i18n="t_cli">Command line and KillerMCP</h2>
-<p data-i18n="t_cli_1">The command line is compiled into KillerShot.exe and runs behind its <code>--cli</code> switch, in its own process, without the tray, the shortcuts or the single-instance claim. It uses the same capture, recording and file code as the window. See the <a href="help.html#command-line">command reference</a>.</p>
+<p><span data-i18n="t_cli_1">The command line is compiled into KillerShot.exe and runs behind its <code>--cli</code> switch, in its own process, without the tray, the shortcuts or the single-instance claim. It uses the same capture, recording and file code as the window. See the <a href="help.html#command-line">command reference</a>.</span> <span data-i18n="cli_linux">On Linux, the command is <code>killershot</code>.</span></p>
 <p data-i18n="t_cli_2">KillerMCP runs those commands for AI agents and passes back the JSON they print. It never asks for overwrite and leaves the clipboard alone unless asked. See the <a href="mcp.html">KillerMCP page</a>.</p>
 </div>
 <div class="tech-sec" id="privacy">
@@ -303,7 +307,7 @@
 <script src="landing-side-tabs.js?v=1"></script>
 <script src="kst-i18n.js?v=18"></script>
 <script src="kst-i18n-ar.js?v=4"></script><script src="kst-i18n-he.js?v=4"></script><script src="kst-i18n-fa.js?v=4"></script><script src="kst-i18n-ur.js?v=4"></script><script src="kst-i18n-hi.js?v=4"></script><script src="kst-i18n-id.js?v=4"></script>
-<script src="kst-i18n-linux.js?v=3"></script>
+<script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-technical.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="kst.js?v=7"></script>
 <script>

@@ -7,7 +7,7 @@
   "es": [
       "Linux",
       "Descargar para Linux",
-      "Instálalo en Windows o Linux, o ejecútalo de forma portátil en Windows. Gratis, de código abierto, GPLv3.<br>Sin cuenta, suscripción ni anuncios.<br>La aplicación no envía analíticas de uso.",
+      "Instálalo en Windows o Linux, o ejecútalo de forma portátil. Gratis, de código abierto, GPLv3.<br>Sin cuenta, suscripción ni anuncios.<br>La aplicación no envía analíticas de uso.",
       "Descargar",
       "64 bits, para Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 y posteriores, sin necesidad de instalar .NET. El .deb y el .rpm se instalan en /opt/KillerShot con una entrada de menú y el comando <code>killershot</code>; el .tar.gz se ejecuta desde la carpeta donde lo descomprimes. Un paquete instalado a mano y el .tar.gz se actualizan a mano, y la aplicación nunca consulta GitHub por sí misma.",
       "Cualquier distribución",
@@ -29,7 +29,7 @@
   "fr": [
       "Linux",
       "Télécharger pour Linux",
-      "Installez-le sous Windows ou Linux, ou lancez-le en version portable sous Windows. Gratuit, open source, GPLv3.<br>Ni compte, ni abonnement, ni publicité.<br>L'application n'envoie aucune statistique d'usage.",
+      "Installez-le sous Windows ou Linux, ou lancez-le en version portable. Gratuit, open source, GPLv3.<br>Ni compte, ni abonnement, ni publicité.<br>L'application n'envoie aucune statistique d'usage.",
       "Télécharger",
       "64 bits, pour Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 et les versions plus récentes, sans installation de .NET. Le .deb et le .rpm s'installent dans /opt/KillerShot avec une entrée de menu et la commande <code>killershot</code> ; le .tar.gz s'exécute depuis le dossier où vous le décompressez. Un paquet installé à la main et le .tar.gz se mettent à jour à la main, et l'application ne consulte jamais GitHub elle-même.",
       "Toute distribution",
@@ -51,7 +51,7 @@
   "de": [
       "Linux",
       "Für Linux herunterladen",
-      "Installieren Sie es unter Windows oder Linux, oder starten Sie es unter Windows portabel. Kostenlos, quelloffen, GPLv3.<br>Kein Konto, kein Abo, keine Werbung.<br>Die App sendet keine Nutzungsanalysen.",
+      "Installieren Sie es unter Windows oder Linux, oder starten Sie es portabel. Kostenlos, quelloffen, GPLv3.<br>Kein Konto, kein Abo, keine Werbung.<br>Die App sendet keine Nutzungsanalysen.",
       "Herunterladen",
       "64-Bit, für Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 und neuer, ohne .NET-Installation. Das .deb und das .rpm landen in /opt/KillerShot, mit Menüeintrag und dem Befehl <code>killershot</code>; das .tar.gz läuft aus dem Ordner, in den Sie es entpacken. Ein von Hand installiertes Paket und das .tar.gz aktualisieren Sie von Hand, und die App sucht nie selbst auf GitHub nach Updates.",
       "Jede Distribution",
@@ -73,7 +73,7 @@
   "it": [
       "Linux",
       "Scarica per Linux",
-      "Installalo su Windows o Linux, oppure eseguilo in modalità portatile su Windows. Gratuito, open source, GPLv3.<br>Nessun account, abbonamento o pubblicità.<br>L'app non invia statistiche di utilizzo.",
+      "Installalo su Windows o Linux, oppure eseguilo in modalità portatile. Gratuito, open source, GPLv3.<br>Nessun account, abbonamento o pubblicità.<br>L'app non invia statistiche di utilizzo.",
       "Scarica",
       "64 bit, per Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 e versioni successive, senza bisogno di installare .NET. Il .deb e il .rpm si installano in /opt/KillerShot con una voce di menu e il comando <code>killershot</code>; il .tar.gz si esegue dalla cartella in cui lo decomprimi. Un pacchetto installato a mano e il .tar.gz si aggiornano a mano, e l'app non controlla mai GitHub da sola.",
       "Qualsiasi distribuzione",
@@ -95,7 +95,7 @@
   "pt": [
       "Linux",
       "Baixar para Linux",
-      "Instale no Windows ou no Linux, ou execute como portátil no Windows. Gratuito, código aberto, GPLv3.<br>Sem conta, assinatura ou anúncios.<br>O aplicativo não envia análises de uso.",
+      "Instale no Windows ou no Linux, ou execute como portátil. Gratuito, código aberto, GPLv3.<br>Sem conta, assinatura ou anúncios.<br>O aplicativo não envia análises de uso.",
       "Baixar",
       "64 bits, para Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 e mais recentes, sem precisar instalar o .NET. O .deb e o .rpm são instalados em /opt/KillerShot, com uma entrada de menu e o comando <code>killershot</code>; o .tar.gz roda a partir da pasta em que você o descompacta. Um pacote instalado à mão e o .tar.gz são atualizados à mão, e o app nunca consulta o GitHub por conta própria.",
       "Qualquer distribuição",
@@ -117,7 +117,7 @@
   "ru": [
       "Linux",
       "Скачать для Linux",
-      "Установите его в Windows или Linux либо запустите портативно в Windows. Бесплатно, открытый код, GPLv3.<br>Без учетной записи, подписки и рекламы.<br>Приложение не отправляет аналитику использования.",
+      "Установите его в Windows или Linux либо запустите портативно. Бесплатно, открытый код, GPLv3.<br>Без учетной записи, подписки и рекламы.<br>Приложение не отправляет аналитику использования.",
       "Скачать",
       "64-разрядная, для Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 и новее, без установки .NET. Пакеты .deb и .rpm ставятся в /opt/KillerShot, добавляют пункт меню и команду <code>killershot</code>; .tar.gz запускается из папки, в которую вы его распаковали. Пакет, установленный вручную, и .tar.gz обновляются вручную, а само приложение никогда не проверяет GitHub.",
       "Любой дистрибутив",
@@ -139,7 +139,7 @@
   "pl": [
       "Linux",
       "Pobierz na Linuxa",
-      "Zainstaluj go w Windows lub Linuksie albo uruchom jako przenośny w Windows. Bezpłatny, open source, GPLv3.<br>Bez konta, subskrypcji i reklam.<br>Aplikacja nie wysyła danych analitycznych o użyciu.",
+      "Zainstaluj go w Windows lub Linuksie albo uruchom jako przenośny. Bezpłatny, open source, GPLv3.<br>Bez konta, subskrypcji i reklam.<br>Aplikacja nie wysyła danych analitycznych o użyciu.",
       "Pobierz",
       "64-bitowa, dla Ubuntu 22.04, Debiana 12, Fedora, openSUSE Leap 16 i nowszych, bez instalowania .NET. Pakiety .deb i .rpm instalują się w /opt/KillerShot, z wpisem w menu i poleceniem <code>killershot</code>; plik .tar.gz uruchamia się z folderu, do którego go rozpakujesz. Pakiet zainstalowany ręcznie i plik .tar.gz aktualizuje się ręcznie, a sama aplikacja nigdy nie sprawdza GitHuba.",
       "Dowolna dystrybucja",
@@ -161,7 +161,7 @@
   "cs": [
       "Linux",
       "Stáhnout pro Linux",
-      "Nainstalujte si ho ve Windows nebo Linuxu, případně ho ve Windows spusťte jako přenosný. Zdarma, open source, GPLv3.<br>Žádný účet, předplatné ani reklamy.<br>Aplikace neodesílá žádnou analytiku používání.",
+      "Nainstalujte si ho ve Windows nebo Linuxu, případně ho spusťte jako přenosný. Zdarma, open source, GPLv3.<br>Žádný účet, předplatné ani reklamy.<br>Aplikace neodesílá žádnou analytiku používání.",
       "Stáhnout",
       "64bitová, pro Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 a novější, bez instalace .NET. Balíčky .deb a .rpm se instalují do /opt/KillerShot, s položkou v nabídce a příkazem <code>killershot</code>; soubor .tar.gz se spouští ze složky, do které jej rozbalíte. Ručně nainstalovaný balíček a soubor .tar.gz se aktualizují ručně a aplikace sama GitHub nikdy nekontroluje.",
       "Jakákoli distribuce",
@@ -183,7 +183,7 @@
   "tr": [
       "Linux",
       "Linux için İndir",
-      "Windows veya Linux'a kurun ya da Windows'ta taşınabilir olarak çalıştırın. Ücretsiz, açık kaynak, GPLv3.<br>Hesap, abonelik veya reklam yok.<br>Uygulama kullanım analizi göndermez.",
+      "Windows veya Linux'a kurun ya da taşınabilir olarak çalıştırın. Ücretsiz, açık kaynak, GPLv3.<br>Hesap, abonelik veya reklam yok.<br>Uygulama kullanım analizi göndermez.",
       "İndir",
       "64 bit; Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ve sonrası için, .NET kurulumu gerekmez. .deb ve .rpm, bir menü girdisi ve <code>killershot</code> komutuyla /opt/KillerShot içine kurulur; .tar.gz ise açtığınız klasörden çalışır. Elle kurulan bir paket ve .tar.gz elle güncellenir, uygulamanın kendisi GitHub'ı asla denetlemez.",
       "Herhangi bir dağıtım",
@@ -205,7 +205,7 @@
   "uk": [
       "Linux",
       "Завантажити для Linux",
-      "Установіть його в Windows або Linux чи запустіть портативно в Windows. Безкоштовно, відкритий код, GPLv3.<br>Без облікового запису, підписки й реклами.<br>Програма не надсилає аналітику використання.",
+      "Установіть його в Windows або Linux чи запустіть портативно. Безкоштовно, відкритий код, GPLv3.<br>Без облікового запису, підписки й реклами.<br>Програма не надсилає аналітику використання.",
       "Завантажити",
       "64-розрядна, для Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 і новіших, без встановлення .NET. Пакети .deb і .rpm ставляться в /opt/KillerShot, додають пункт меню й команду <code>killershot</code>; .tar.gz запускається з папки, до якої ви його розпакували. Пакет, установлений уручну, і .tar.gz оновлюються вручну, а сам застосунок ніколи не перевіряє GitHub.",
       "Будь-який дистрибутив",
@@ -227,7 +227,7 @@
   "sv": [
       "Linux",
       "Ladda ned för Linux",
-      "Installera den i Windows eller Linux, eller kör den portabelt i Windows. Gratis, öppen källkod, GPLv3.<br>Inget konto, ingen prenumeration och inga annonser.<br>Appen skickar ingen användningsanalys.",
+      "Installera den i Windows eller Linux, eller kör den portabelt. Gratis, öppen källkod, GPLv3.<br>Inget konto, ingen prenumeration och inga annonser.<br>Appen skickar ingen användningsanalys.",
       "Hämta",
       "64-bitars, för Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 och senare, utan att .NET behöver installeras. Paketen .deb och .rpm installeras i /opt/KillerShot med en menypost och kommandot <code>killershot</code>; .tar.gz körs från mappen du packar upp den i. Ett paket som installerats för hand och .tar.gz uppdateras för hand, och appen söker aldrig själv efter uppdateringar på GitHub.",
       "Valfri distribution",
@@ -249,7 +249,7 @@
   "nb": [
       "Linux",
       "Last ned for Linux",
-      "Installer den på Windows eller Linux, eller kjør den portabelt på Windows. Gratis, åpen kildekode, GPLv3.<br>Ingen konto, abonnement eller reklame.<br>Appen sender ingen bruksanalyse.",
+      "Installer den på Windows eller Linux, eller kjør den portabelt. Gratis, åpen kildekode, GPLv3.<br>Ingen konto, abonnement eller reklame.<br>Appen sender ingen bruksanalyse.",
       "Last ned",
       "64-biters, for Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 og nyere, uten at .NET må installeres. .deb og .rpm installeres i /opt/KillerShot med et menyvalg og kommandoen <code>killershot</code>; .tar.gz kjører fra mappen du pakker den ut i. En pakke installert for hånd og .tar.gz oppdateres for hånd, og appen ser aldri selv etter oppdateringer på GitHub.",
       "Alle distribusjoner",
@@ -271,7 +271,7 @@
   "hu": [
       "Linux",
       "Letöltés Linuxra",
-      "Telepítheti Windowsra vagy Linuxra, Windowson pedig hordozhatóan is futtathatja. Ingyenes, nyílt forráskódú, GPLv3.<br>Nincs fiók, előfizetés vagy hirdetés.<br>Az alkalmazás nem küld használati statisztikát.",
+      "Telepítheti Windowsra vagy Linuxra, vagy futtathatja hordozhatóan. Ingyenes, nyílt forráskódú, GPLv3.<br>Nincs fiók, előfizetés vagy hirdetés.<br>Az alkalmazás nem küld használati statisztikát.",
       "Letöltés",
       "64 bites, Ubuntu 22.04-hez, Debian 12-höz, Fedora-hoz, openSUSE Leap 16-hoz és újabbakhoz, .NET telepítése nélkül. A .deb és a .rpm az /opt/KillerShot mappába települ, menübejegyzéssel és a <code>killershot</code> paranccsal; a .tar.gz abból a mappából fut, ahová kicsomagolja. A kézzel telepített csomagot és a .tar.gz fájlt kézzel kell frissíteni, az alkalmazás pedig sosem ellenőrzi magától a GitHubot.",
       "Bármely disztribúció",
@@ -293,7 +293,7 @@
   "ja": [
       "Linux",
       "Linux版をダウンロード",
-      "Windows または Linux にインストールするか、Windows ではポータブルで実行できます。無料、オープンソース、GPLv3。<br>アカウント、サブスクリプション、広告なし。<br>アプリは利用状況の分析データを送信しません。",
+      "Windows または Linux にインストールするか、ポータブルで実行できます。無料、オープンソース、GPLv3。<br>アカウント、サブスクリプション、広告なし。<br>アプリは利用状況の分析データを送信しません。",
       "ダウンロード",
       "64 ビット版で、Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 以降に対応し、.NET のインストールは不要です。.deb と .rpm は /opt/KillerShot にインストールされ、メニュー項目と <code>killershot</code> コマンドが追加されます。.tar.gz は展開したフォルダーから実行します。手動でインストールしたパッケージと .tar.gz は手動で更新し、アプリ自体が GitHub を確認することはありません。",
       "任意のディストリビューション",
@@ -315,7 +315,7 @@
   "ko": [
       "Linux",
       "Linux용 다운로드",
-      "Windows나 Linux에 설치하거나, Windows에서는 포터블로 실행하세요. 무료, 오픈 소스, GPLv3.<br>계정, 구독, 광고가 없습니다.<br>앱은 사용 분석 정보를 전송하지 않습니다.",
+      "Windows나 Linux에 설치하거나, 포터블로 실행하세요. 무료, 오픈 소스, GPLv3.<br>계정, 구독, 광고가 없습니다.<br>앱은 사용 분석 정보를 전송하지 않습니다.",
       "다운로드",
       "64비트이며 Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 이상을 지원하고 .NET을 따로 설치할 필요가 없습니다. .deb와 .rpm은 /opt/KillerShot에 설치되며 메뉴 항목과 <code>killershot</code> 명령이 추가됩니다. .tar.gz는 압축을 푼 폴더에서 실행합니다. 직접 설치한 패키지와 .tar.gz는 직접 업데이트하며, 앱이 스스로 GitHub를 확인하는 일은 없습니다.",
       "모든 배포판",
@@ -337,7 +337,7 @@
   "vi": [
       "Linux",
       "Tải về cho Linux",
-      "Cài đặt trên Windows hoặc Linux, hoặc chạy bản di động trên Windows. Miễn phí, mã nguồn mở, GPLv3.<br>Không tài khoản, không thuê bao, không quảng cáo.<br>Ứng dụng không gửi dữ liệu phân tích sử dụng.",
+      "Cài đặt trên Windows hoặc Linux, hoặc chạy bản di động. Miễn phí, mã nguồn mở, GPLv3.<br>Không tài khoản, không thuê bao, không quảng cáo.<br>Ứng dụng không gửi dữ liệu phân tích sử dụng.",
       "Tải xuống",
       "64-bit, cho Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 trở lên, không cần cài .NET. File .deb và .rpm được cài vào /opt/KillerShot cùng một mục menu và lệnh <code>killershot</code>; file .tar.gz chạy từ thư mục bạn giải nén ra. Gói cài thủ công và file .tar.gz được cập nhật thủ công, còn ứng dụng không bao giờ tự kiểm tra GitHub.",
       "Mọi bản phân phối",
@@ -359,7 +359,7 @@
   "id": [
       "Linux",
       "Unduh untuk Linux",
-      "Instal di Windows atau Linux, atau jalankan portabel di Windows. Gratis, open source, GPLv3.<br>Tanpa akun, langganan, atau iklan.<br>Aplikasi tidak mengirim analitik penggunaan.",
+      "Instal di Windows atau Linux, atau jalankan versi portabelnya. Gratis, open source, GPLv3.<br>Tanpa akun, langganan, atau iklan.<br>Aplikasi tidak mengirim analitik penggunaan.",
       "Unduh",
       "64-bit, untuk Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16, dan yang lebih baru, tanpa perlu menginstal .NET. Paket .deb dan .rpm terpasang di /opt/KillerShot dengan entri menu dan perintah <code>killershot</code>; .tar.gz dijalankan dari folder tempat Anda mengekstraknya. Paket yang diinstal manual dan .tar.gz diperbarui secara manual, dan aplikasinya sendiri tidak pernah memeriksa GitHub.",
       "Distribusi apa pun",
@@ -381,7 +381,7 @@
   "bn": [
       "Linux",
       "Linux-এর জন্য ডাউনলোড করুন",
-      "Windows বা Linux-এ ইনস্টল করুন, অথবা Windows-এ পোর্টেবল হিসেবে চালান। বিনামূল্যে, ওপেন সোর্স, GPLv3।<br>কোনো অ্যাকাউন্ট, সাবস্ক্রিপশন বা বিজ্ঞাপন নেই।<br>অ্যাপটি কোনো ব্যবহার অ্যানালিটিক্স পাঠায় না।",
+      "Windows বা Linux-এ ইনস্টল করুন, অথবা পোর্টেবল হিসেবে চালান। বিনামূল্যে, ওপেন সোর্স, GPLv3।<br>কোনো অ্যাকাউন্ট, সাবস্ক্রিপশন বা বিজ্ঞাপন নেই।<br>অ্যাপটি কোনো ব্যবহার অ্যানালিটিক্স পাঠায় না।",
       "ডাউনলোড",
       "64-বিট, Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ও তার পরের সংস্করণের জন্য, .NET ইনস্টল করতে হয় না। .deb ও .rpm /opt/KillerShot-এ ইনস্টল হয় এবং একটি মেনু এন্ট্রি ও <code>killershot</code> কমান্ড যোগ করে; .tar.gz যে ফোল্ডারে আনপ্যাক করেন সেখান থেকেই চলে। হাতে ইনস্টল করা প্যাকেজ আর .tar.gz হাতে আপডেট করতে হয়, আর অ্যাপ নিজে কখনো GitHub-এ খোঁজ করে না।",
       "যেকোনো ডিস্ট্রিবিউশন",
@@ -403,7 +403,7 @@
   "kk": [
       "Linux",
       "Linux үшін жүктеу",
-      "Windows немесе Linux жүйесіне орнатыңыз, не Windows жүйесінде тасымалды түрде іске қосыңыз. Тегін, ашық кодты, GPLv3.<br>Тіркелгі, жазылым немесе жарнама жоқ.<br>Қолданба пайдалану аналитикасын жібермейді.",
+      "Windows немесе Linux жүйесіне орнатыңыз, не тасымалды түрде іске қосыңыз. Тегін, ашық кодты, GPLv3.<br>Тіркелгі, жазылым немесе жарнама жоқ.<br>Қолданба пайдалану аналитикасын жібермейді.",
       "Жүктеп алу",
       "64 биттік, Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 және одан жаңа нұсқаларға арналған, .NET орнатудың қажеті жоқ. .deb және .rpm /opt/KillerShot ішіне орнатылады, мәзір жазбасын және <code>killershot</code> пәрменін қосады; .tar.gz шығарған қалтаңыздан іске қосылады. Қолмен орнатылған бума мен .tar.gz қолмен жаңартылады, ал бағдарламаның өзі GitHub-ты ешқашан тексермейді.",
       "Кез келген дистрибутив",
@@ -425,7 +425,7 @@
   "sl": [
       "Linux",
       "Prenesi za Linux",
-      "Namesti ga v Windows ali Linux ali ga zaženi prenosno v Windows. Brezplačno, odprtokodno, GPLv3.<br>Brez računa, naročnine ali oglasov.<br>Program ne pošilja analitike uporabe.",
+      "Namesti ga v Windows ali Linux ali ga zaženi prenosno. Brezplačno, odprtokodno, GPLv3.<br>Brez računa, naročnine ali oglasov.<br>Program ne pošilja analitike uporabe.",
       "Prenesi",
       "64-bitna različica za Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 in novejše, brez nameščanja .NET. Paketa .deb in .rpm se namestita v /opt/KillerShot z vnosom v meniju in ukazom <code>killershot</code>; .tar.gz se zažene iz mape, v katero ga razpakiraš. Ročno nameščeni paket in .tar.gz posodobiš ročno, aplikacija pa sama nikoli ne preverja GitHuba.",
       "Katera koli distribucija",
@@ -447,7 +447,7 @@
   "hi": [
       "Linux",
       "Linux के लिए डाउनलोड करें",
-      "इसे Windows या Linux पर इंस्टॉल करें, या Windows पर पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3।<br>कोई खाता, सदस्यता या विज्ञापन नहीं।<br>ऐप कोई उपयोग एनालिटिक्स नहीं भेजता।",
+      "इसे Windows या Linux पर इंस्टॉल करें, या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3।<br>कोई खाता, सदस्यता या विज्ञापन नहीं।<br>ऐप कोई उपयोग एनालिटिक्स नहीं भेजता।",
       "डाउनलोड",
       "64-बिट, Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 और नए वर्ज़न के लिए, .NET इंस्टॉल करने की ज़रूरत नहीं। .deb और .rpm /opt/KillerShot में इंस्टॉल होते हैं और एक मेन्यू एंट्री व <code>killershot</code> कमांड जोड़ते हैं; .tar.gz उसी फ़ोल्डर से चलता है जिसमें आप उसे खोलते हैं। हाथ से इंस्टॉल किया पैकेज और .tar.gz हाथ से अपडेट करने पड़ते हैं, और ऐप खुद GitHub को कभी नहीं जाँचता।",
       "कोई भी डिस्ट्रीब्यूशन",
@@ -469,7 +469,7 @@
   "zh-cn": [
       "Linux",
       "下载 Linux 版",
-      "可在 Windows 或 Linux 上安装，也可在 Windows 上以便携模式运行。免费、开源、GPLv3。<br>无需账户和订阅，没有广告。<br>应用不会发送使用情况分析数据。",
+      "可在 Windows 或 Linux 上安装，也可以便携模式运行。免费、开源、GPLv3。<br>无需账户和订阅，没有广告。<br>应用不会发送使用情况分析数据。",
       "下载",
       "64 位，适用于 Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更新版本，无需安装 .NET。.deb 和 .rpm 安装到 /opt/KillerShot，并添加菜单项和 <code>killershot</code> 命令；.tar.gz 从你解压的文件夹中运行。手动安装的软件包和 .tar.gz 需要手动更新，应用本身从不检查 GitHub。",
       "任意发行版",
@@ -491,7 +491,7 @@
   "zh": [
       "Linux",
       "下載 Linux 版",
-      "可在 Windows 或 Linux 上安裝，也可在 Windows 上以可攜模式執行。免費、開放原始碼、GPLv3。<br>無需帳戶、訂閱，沒有廣告。<br>應用程式不會傳送使用分析資料。",
+      "可在 Windows 或 Linux 上安裝，也能以可攜模式執行。免費、開放原始碼、GPLv3。<br>無需帳戶、訂閱，沒有廣告。<br>應用程式不會傳送使用分析資料。",
       "下載",
       "64 位元，適用於 Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更新版本，不需要安裝 .NET。.deb 和 .rpm 會安裝到 /opt/KillerShot，並新增選單項目和 <code>killershot</code> 命令；.tar.gz 則從你解壓縮的資料夾中執行。手動安裝的套件和 .tar.gz 需要手動更新，應用程式本身從不檢查 GitHub。",
       "任何發行版",
@@ -513,7 +513,7 @@
   "ar": [
       "Linux",
       "تنزيل لنظام Linux",
-      "ثبّته على Windows أو Linux، أو شغّله كنسخة محمولة على Windows. مجاني ومفتوح المصدر بترخيص GPLv3.<br>بلا حساب ولا اشتراك ولا إعلانات.<br>لا يرسل التطبيق أي تحليلات استخدام.",
+      "ثبّته على Windows أو Linux، أو شغّله كنسخة محمولة. مجاني ومفتوح المصدر بترخيص GPLv3.<br>بلا حساب ولا اشتراك ولا إعلانات.<br>لا يرسل التطبيق أي تحليلات استخدام.",
       "تنزيل",
       "إصدار 64 بت لأنظمة Ubuntu 22.04 وDebian 12 وFedora وopenSUSE Leap 16 وما بعدها، دون الحاجة إلى تثبيت <bdi dir='ltr'>.NET</bdi>. تُثبَّت حزمتا <bdi dir='ltr'>.deb</bdi> و<bdi dir='ltr'>.rpm</bdi> في <bdi dir='ltr'>/opt/KillerShot</bdi> مع عنصر في القائمة والأمر <code>killershot</code>، ويعمل ملف <bdi dir='ltr'>.tar.gz</bdi> من المجلد الذي تفك ضغطه فيه. الحزمة المثبّتة يدويًا وملف <bdi dir='ltr'>.tar.gz</bdi> يُحدَّثان يدويًا، والتطبيق نفسه لا يفحص GitHub أبدًا.",
       "أي توزيعة",
@@ -535,7 +535,7 @@
   "he": [
       "Linux",
       "הורדה ל-Linux",
-      "התקינו אותו ב-Windows או ב-Linux, או הריצו אותו כנייד ב-Windows. חינמי, בקוד פתוח, GPLv3.<br>בלי חשבון, מנוי או פרסומות.<br>היישום לא שולח נתוני שימוש.",
+      "התקינו אותו ב-Windows או ב-Linux, או הריצו אותו כנייד. חינמי, בקוד פתוח, GPLv3.<br>בלי חשבון, מנוי או פרסומות.<br>היישום לא שולח נתוני שימוש.",
       "הורדה",
       "64 סיביות, עבור Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ואילך, ללא צורך בהתקנת <bdi dir='ltr'>.NET</bdi>. הקבצים <bdi dir='ltr'>.deb</bdi> ו-<bdi dir='ltr'>.rpm</bdi> מותקנים ב-<bdi dir='ltr'>/opt/KillerShot</bdi> עם פריט בתפריט והפקודה <code>killershot</code>, וקובץ ה-<bdi dir='ltr'>.tar.gz</bdi> פועל מהתיקייה שבה חילצתם אותו. חבילה שהותקנה ידנית וקובץ ה-<bdi dir='ltr'>.tar.gz</bdi> מתעדכנים ידנית, והיישום עצמו אינו בודק את GitHub לעולם.",
       "כל הפצה",
@@ -557,7 +557,7 @@
   "fa": [
       "Linux",
       "دانلود برای Linux",
-      "آن را در Windows یا Linux نصب کنید، یا در Windows به‌صورت قابل حمل اجرا کنید. رایگان، متن‌باز، GPLv3.<br>بدون حساب کاربری، اشتراک یا تبلیغات.<br>برنامه هیچ تحلیل آماری استفاده‌ای نمی‌فرستد.",
+      "آن را در Windows یا Linux نصب کنید، یا به‌صورت قابل حمل اجرا کنید. رایگان، متن‌باز، GPLv3.<br>بدون حساب کاربری، اشتراک یا تبلیغات.<br>برنامه هیچ تحلیل آماری استفاده‌ای نمی‌فرستد.",
       "دانلود",
       "۶۴ بیتی، برای Ubuntu 22.04 و Debian 12 و Fedora و openSUSE Leap 16 و جدیدتر، بدون نیاز به نصب <bdi dir='ltr'>.NET</bdi>. بسته‌های <bdi dir='ltr'>.deb</bdi> و <bdi dir='ltr'>.rpm</bdi> در <bdi dir='ltr'>/opt/KillerShot</bdi> نصب می‌شوند و یک ورودی منو و دستور <code>killershot</code> اضافه می‌کنند؛ فایل <bdi dir='ltr'>.tar.gz</bdi> از پوشه‌ای که آن را در آن باز می‌کنید اجرا می‌شود. بسته‌ای که دستی نصب شده و فایل <bdi dir='ltr'>.tar.gz</bdi> دستی به‌روز می‌شوند و خود برنامه هرگز GitHub را بررسی نمی‌کند.",
       "هر توزیع",
@@ -579,7 +579,7 @@
   "ur": [
       "Linux",
       "‏Linux کے لیے ڈاؤن لوڈ کریں",
-      "اسے Windows یا Linux پر انسٹال کریں، یا Windows پر پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔<br>کوئی اکاؤنٹ، سبسکرپشن یا اشتہار نہیں۔<br>ایپ استعمال کا کوئی اینالیٹکس نہیں بھیجتی۔",
+      "اسے Windows یا Linux پر انسٹال کریں، یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔<br>کوئی اکاؤنٹ، سبسکرپشن یا اشتہار نہیں۔<br>ایپ استعمال کا کوئی اینالیٹکس نہیں بھیجتی۔",
       "ڈاؤن لوڈ",
       "64 بٹ، Ubuntu 22.04، Debian 12، Fedora، openSUSE Leap 16 اور نئے ورژنز کے لیے، <bdi dir='ltr'>.NET</bdi> انسٹال کرنے کی ضرورت نہیں۔ <bdi dir='ltr'>.deb</bdi> اور <bdi dir='ltr'>.rpm</bdi> <bdi dir='ltr'>/opt/KillerShot</bdi> میں انسٹال ہوتے ہیں اور ایک مینو انٹری اور <code>killershot</code> کمانڈ شامل کرتے ہیں؛ <bdi dir='ltr'>.tar.gz</bdi> اسی فولڈر سے چلتا ہے جس میں آپ اسے کھولیں۔ ہاتھ سے انسٹال کیا ہوا پیکیج اور <bdi dir='ltr'>.tar.gz</bdi> ہاتھ سے اپ ڈیٹ کیے جاتے ہیں، اور ایپ خود GitHub کو کبھی نہیں جانچتی۔",
       "کوئی بھی ڈسٹری بیوشن",
@@ -602,5 +602,41 @@
   Object.keys(texts).forEach(function (locale) {
     if (!I18N[locale]) return;
     keys.forEach(function (key, i) { I18N[locale][key] = texts[locale][i]; });
+  });
+
+  // 2.0.1: the AppImage on the About and Technical pages, then the Linux command under the command line texts.
+  var added = {
+    "es": ["También hay un AppImage, que se ejecuta desde donde lo guardes y se actualiza solo.", "En Linux, el comando es <code>killershot</code>."],
+    "fr": ["Il existe aussi une AppImage, qui s'exécute depuis l'endroit où vous l'enregistrez et se met à jour toute seule.", "Sous Linux, la commande est <code>killershot</code>."],
+    "de": ["Es gibt auch ein AppImage, das von dort läuft, wo Sie es speichern, und sich selbst aktualisiert.", "Unter Linux lautet der Befehl <code>killershot</code>."],
+    "it": ["C'è anche un'AppImage, che funziona da dove la salvi e si aggiorna da sola.", "Su Linux, il comando è <code>killershot</code>."],
+    "pt": ["Há também um AppImage, que roda de onde você o salvar e se atualiza sozinho.", "No Linux, o comando é <code>killershot</code>."],
+    "ru": ["Есть и AppImage: он запускается оттуда, куда вы его сохранили, и обновляется сам.", "В Linux команда называется <code>killershot</code>."],
+    "uk": ["Є також AppImage: він запускається звідти, куди ви його зберегли, і оновлюється сам.", "У Linux команда називається <code>killershot</code>."],
+    "pl": ["Jest też AppImage, który uruchamiasz stamtąd, gdzie go zapiszesz, i który aktualizuje się sam.", "W systemie Linux polecenie to <code>killershot</code>."],
+    "cs": ["K dispozici je i AppImage, který se spouští odkudkoli, kam ho uložíte, a aktualizuje se sám.", "V Linuxu je příkaz <code>killershot</code>."],
+    "hu": ["AppImage is van, amely onnan fut, ahová menti, és magától frissül.", "Linuxon a parancs neve <code>killershot</code>."],
+    "sl": ["Na voljo je tudi AppImage, ki teče iz mape, kamor ga shraniš, in se posodobi sam.", "V Linuxu je ukaz <code>killershot</code>."],
+    "sv": ["Det finns också en AppImage, som körs från den plats där du sparar den och uppdaterar sig själv.", "På Linux heter kommandot <code>killershot</code>."],
+    "nb": ["Det finnes også en AppImage, som kjører fra der du lagrer den og oppdaterer seg selv.", "På Linux heter kommandoen <code>killershot</code>."],
+    "tr": ["Kaydettiğiniz yerden çalışan ve kendini güncelleyen bir AppImage da var.", "Linux'ta komut <code>killershot</code> adını taşır."],
+    "vi": ["Ngoài ra còn có AppImage, chạy từ bất kỳ nơi nào bạn lưu và tự cập nhật.", "Trên Linux, lệnh là <code>killershot</code>."],
+    "id": ["Ada juga AppImage, yang berjalan dari mana pun Anda menyimpannya dan memperbarui dirinya sendiri.", "Di Linux, perintahnya adalah <code>killershot</code>."],
+    "ja": ["AppImage もあります。保存した場所からそのまま実行でき、自動で更新されます。", "Linux でのコマンド名は <code>killershot</code> です。"],
+    "ko": ["AppImage도 있으며, 저장한 위치에서 바로 실행되고 스스로 업데이트됩니다.", "Linux에서는 명령 이름이 <code>killershot</code>입니다."],
+    "zh-cn": ["此外还有 AppImage，保存在哪里就从哪里运行，并会自行更新。", "在 Linux 上，命令是 <code>killershot</code>。"],
+    "zh": ["另外還有 AppImage，儲存在哪裡就從哪裡執行，並會自行更新。", "在 Linux 上，指令是 <code>killershot</code>。"],
+    "bn": ["একটি AppImage-ও আছে, যা আপনি যেখানে রাখবেন সেখান থেকেই চলে এবং নিজে থেকেই আপডেট হয়।", "Linux-এ কমান্ডটি হলো <code>killershot</code>।"],
+    "hi": ["एक AppImage भी है, जो उसी जगह से चलता है जहाँ आप उसे सहेजें, और खुद अपडेट हो जाता है।", "Linux पर कमांड <code>killershot</code> है।"],
+    "kk": ["AppImage те бар: ол өзіңіз сақтаған жерден іске қосылады және өздігінен жаңартылады.", "Linux жүйесінде пәрмен <code>killershot</code> деп аталады."],
+    "ar": ["ويوجد أيضًا ملف AppImage يعمل من المكان الذي تحفظه فيه ويحدّث نفسه بنفسه.", "على Linux، الأمر هو <code>killershot</code>."],
+    "he": ["יש גם קובץ AppImage, שרץ מהמקום שבו תשמרו אותו ומתעדכן בעצמו.", "ב-Linux הפקודה היא <code>killershot</code>."],
+    "fa": ["یک AppImage هم هست که از همان جایی که ذخیره‌اش کنید اجرا می‌شود و خودش به‌روز می‌شود.", "در Linux، فرمان <code>killershot</code> است."],
+    "ur": ["ایک AppImage بھی ہے، جو اسی جگہ سے چلتی ہے جہاں آپ اسے محفوظ کریں، اور خود اپ ڈیٹ ہو جاتی ہے۔", "Linux پر کمانڈ <code>killershot</code> ہے۔"]
+  };
+  Object.keys(added).forEach(function (locale) {
+    if (!I18N[locale]) return;
+    I18N[locale].lin_appimage = added[locale][0];
+    I18N[locale].cli_linux = added[locale][1];
   });
 }());
