@@ -152,8 +152,8 @@ function Update-LandingFacts {
             '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
     }
     $sumRows = @(
-        (& $sumRow $ExePath 'Windows 10/11 x64'),
-        (& $sumRow $StoreExePath 'Windows 10/11 x64, Store installer')
+        (& $sumRow $ExePath 'Windows 11 x64'),
+        (& $sumRow $StoreExePath 'Windows 11 x64, Store installer')
     ) + @(foreach ($p in $LinuxPaths) {
         $label = if ($p.EndsWith('.deb')) { 'Debian, Ubuntu x64' } elseif ($p.EndsWith('.rpm')) { 'Fedora, openSUSE Leap 16, Tumbleweed x64' } elseif ($p.EndsWith('.AppImage')) { 'Any Linux x64, no install' } else { 'Any Linux x64' }
         & $sumRow $p $label
