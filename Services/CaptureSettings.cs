@@ -53,9 +53,10 @@ internal static class CaptureSettings
         set => Settings.Set("IntervalSeconds", Math.Clamp(value, 1, 3600).ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
+    /// <summary>The mode used last, or Region where this desktop doesn't offer that mode.</summary>
     public static CaptureMode LastMode
     {
-        get => Enum.TryParse<CaptureMode>(Settings.Get("LastMode"), out var m) && Enum.IsDefined(m) ? m : CaptureMode.Region;
+        get => Enum.TryParse<CaptureMode>(Settings.Get("LastMode"), out var m) && Enum.IsDefined(m) && CaptureChoices.Offered(m) ? m : CaptureMode.Region;
         set => Settings.Set("LastMode", value.ToString());
     }
 

@@ -67,7 +67,7 @@ internal sealed class CaptureBar : Window
         _photo = Choice("Str_Capture_Photo", 0xE722, false);
         _video = Choice("Str_Capture_Video", 0xE714, true);
         row.Children.Add(_photo); row.Children.Add(_video);
-        foreach (var mode in Enum.GetValues<CaptureMode>())
+        foreach (var mode in Enum.GetValues<CaptureMode>().Where(CaptureChoices.Offered))
             _modes.Items.Add(new ComboBoxItem { Tag = mode, Content = LocaleManager.Loc(mode switch
             {
                 CaptureMode.Region => "Str_Mode_Region", CaptureMode.Window => "Str_Mode_Window",

@@ -127,7 +127,7 @@ internal sealed class TrayHost : IDisposable
         List<Row> rows =
         [
             Capture("\uE722", "Str_Btn_Capture", null),
-            Capture("\uF7ED", "Str_Mode_Window", CaptureMode.Window, ShortcutAction.Window),
+            .. CaptureChoices.Offered(CaptureMode.Window) ? new[] { Capture("\uF7ED", "Str_Mode_Window", CaptureMode.Window, ShortcutAction.Window) } : [],
             Capture("\uE7F4", "Str_Mode_Monitor", CaptureMode.Monitor, ShortcutAction.Monitor),
             Capture("\uEBC6", "Str_Mode_AllMonitors", CaptureMode.AllMonitors, ShortcutAction.AllMonitors),
             Region("repeat", "Str_Region_Repeat", ShortcutAction.RepeatRegion),
@@ -278,7 +278,7 @@ internal sealed class TrayHost : IDisposable
     private void RegisterPortalShortcuts()
     {
         var wanted = new Dictionary<ShortcutAction, Shortcut>();
-        foreach (ShortcutAction action in Enum.GetValues<ShortcutAction>())
+        foreach (ShortcutAction action in Enum.GetValues<ShortcutAction>().Where(CaptureChoices.Offered))
             if (Shortcut.TryParse(CaptureSettings.ShortcutText(action), out var sc)) wanted[action] = sc;
         string keys = string.Join(";", wanted.Select(p => p.Key + "=" + GlobalShortcutsPortal.Trigger(p.Value)));
         if (keys == _portalKeys) return;

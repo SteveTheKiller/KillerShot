@@ -413,6 +413,7 @@ namespace KillerShot.Shell
                 (CaptureMode.Qr, "\uED14", "Str_Mode_Qr", null),
             })
             {
+                if (!CaptureChoices.Offered(mode)) continue;
                 var m = mode;
                 modes.Add(new CardTile(glyph, Loc(key), Keys(action), () => StartCapture(m)) { Checked = mode == selected });
             }

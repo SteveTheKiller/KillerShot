@@ -173,6 +173,7 @@ namespace KillerShot.Shell
                     (KillerShot.Capture.ShortcutAction.Interval, "Str_Region_IntervalToggle"),
                 })
                 {
+                    if (!KillerShot.Capture.CaptureChoices.Offered(action)) continue;
                     var text = CaptureSettings.ShortcutText(action);
                     if (!Shortcut.TryParse(text, out var sc)) continue;
                     var mods = sc.Modifiers & ~KillerShot.Native.Win32.MOD_NOREPEAT;

@@ -1,0 +1,195 @@
+using System.Reflection;
+using System.Runtime.Loader;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+
+// Where KillerShot offers a Window capture on Linux. A Wayland desktop shows no program's windows to another, so
+// there it would take the whole screen and is offered nowhere; under X11 it is offered everywhere. It drives the
+// built Linux app without a display, saves pictures of what it checked, and opens no window. Run it on Linux:
+//   dotnet LinuxWindowCapture.dll <folder with KillerShot.dll> <wayland or x11> <picture folder>
+internal static class Program
+{
+    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    private static Assembly _app = null!;
+    private static string _session = "", _pictures = "";
+    private static int _failed;
+
+    private static int Main(string[] args)
+    {
+        string folder = Path.GetFullPath(args[0]);
+        _session = args[1];
+        _pictures = Directory.CreateDirectory(args[2]).FullName;
+        bool offered = _session == "x11";
+        // Before the app reads them. No session bus either, so no desktop is asked for anything.
+        Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", offered ? null : "none");
+        Environment.SetEnvironmentVariable("XDG_SESSION_TYPE", _session);
+        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
+        _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(folder, "KillerShot.dll"));
+        UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+
+        string settings = Directory.CreateTempSubdirectory("kst-window").FullName;
+        _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null).GetMethod("UseFolder", All)!.Invoke(null, [settings]);
+        T("Services.CaptureLibrary").GetMethod("UseFolder", All)!.Invoke(null, [Path.Combine(settings, "library")]);
+        var type = T("App");
+        type.GetField("Args", All)!.SetValue(null, new[] { "--theme", "Dark" });
+        // No desktop lifetime here, so the app's own start stops at its last step; the kit is loaded below.
+        try
+        {
+            ((AppBuilder)typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0)
+                .MakeGenericMethod(type).Invoke(null, null)!).UseSkia().UseHarfBuzz()
+                .With((Avalonia.Media.FontManagerOptions)_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null).GetProperty("Fonts", All)!.GetValue(null)!)
+                .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+        }
+        catch (NullReferenceException) { }
+        type.GetMethod("InitializeKit", All)!.Invoke(null, null);
+
+        // The mode someone used last, under X11 or in 2.0.0.
+        var saved = T("Services.CaptureSettings").GetProperty("LastMode", All)!;
+        saved.SetValue(null, Mode("Window"));
+
+        CaptureBar(offered);
+        Requests(offered);
+        TrayMenu(offered);
+        MainWindow(offered);
+
+        Directory.Delete(settings, true);
+        Console.WriteLine(_failed == 0 ? $"PASS {_session}" : $"{_failed} FAILED {_session}");
+        return _failed;
+    }
+
+    private static void CaptureBar(bool offered)
+    {
+        var rectangle = Activator.CreateInstance(T("Native.Win32+RECT"), 0, 0, 1920, 1080)!;
+        var monitor = Activator.CreateInstance(T("Capture.MonitorBounds"), IntPtr.Zero, rectangle, true)!;
+        var monitors = Array.CreateInstance(monitor.GetType(), 1);
+        monitors.SetValue(monitor, 0);
+        var frozen = T("Capture.FrozenDesktop").GetConstructors(All).First(c => !c.IsStatic);
+        object?[] values = [rectangle, new byte[1920 * 1080 * 4], monitors, Array.CreateInstance(T("Capture.WindowBounds"), 0), .. frozen.GetParameters().Skip(4).Select(p => p.DefaultValue)];
+        var desktop = frozen.Invoke(values);
+        var mode = T("Shell.CaptureController").GetMethod("Resolve", All)!.Invoke(null, [Action("LastMode"), null]);
+        var selector = Activator.CreateInstance(T("Shell.RegionSelector"), All, null, [desktop, false, true, mode, false], null)!;
+        var bar = (Window)Activator.CreateInstance(T("Shell.CaptureBar"), All, null, [selector, monitor], null)!;
+        bar.Show();
+        Pump();
+        var modes = bar.GetVisualDescendants().OfType<ComboBox>().Single();
+        Say("the capture bar", offered, modes.Items.OfType<ComboBoxItem>().Any(i => i.Content + "" == "Window"));
+        string wanted = offered ? "Window" : "Region";
+        Say($"with Window used last, the bar opens on {wanted}", (modes.SelectedItem as ComboBoxItem)?.Content + "" == wanted);
+        Picture(bar, "bar");
+        // Without a display the open list is drawn inside the bar's own window, so make room for it.
+        if (bar.Content is Control row) { row.Height = row.Bounds.Height; row.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top; }
+        bar.SizeToContent = SizeToContent.Manual;
+        bar.Height = 190;
+        Pump();
+        modes.IsDropDownOpen = true;
+        for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
+        Picture(bar, "bar-list");
+        modes.IsDropDownOpen = false;
+        Pump();
+    }
+
+    // A key someone set up for the Window command in the desktop's own settings still arrives.
+    private static void Requests(bool offered)
+    {
+        var resolve = T("Shell.CaptureController").GetMethod("Resolve", All)!;
+        string wanted = offered ? "Window" : "Region";
+        Say($"the Window command starts {wanted}", resolve.Invoke(null, [Action("Window"), null]) + "" == wanted);
+        Say($"a request for Window starts {wanted}", resolve.Invoke(null, [null, Mode("Window")]) + "" == wanted);
+        Say("Monitor is still Monitor", resolve.Invoke(null, [Action("Monitor"), null]) + "" == "Monitor");
+    }
+
+    private static void TrayMenu(bool offered)
+    {
+        var host = Activator.CreateInstance(T("Shell.TrayHost"), true)!;
+        if (!offered)
+        {
+            // The keys the desktop is asked for. Under X11 the app would grab them itself, which needs a display.
+            host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+            string asked = host.GetType().GetField("_portalKeys", All)!.GetValue(host) + "";
+            Say("the keys the desktop is asked for", offered, asked.Contains("Window="));
+            Say("the other keys are still asked for", asked.Contains("LastMode=") && asked.Contains("Monitor="));
+        }
+        foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [action, ""]);   // nothing to grab
+        host.GetType().GetMethod("Start")!.Invoke(host, null);
+        Pump();
+        var rows = TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().Select(r => r.Header).ToList();
+        Say("the tray menu", offered, rows.Contains("Window"));
+        Say("the tray menu has the other captures", new[] { "Capture", "Monitor", "All monitors", "Read QR code" }.All(rows.Contains));
+        foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [action,
+                ((System.Collections.IDictionary)T("Services.CaptureSettings").GetField("Defaults", All)!.GetValue(null)!)[action]]);
+    }
+
+    private static void MainWindow(bool offered)
+    {
+        var window = (Window)T("Shell.MainWindow").GetConstructors(All).Single(c => c.GetParameters().Length == 1).Invoke([null]);
+        window.Width = 1200;
+        window.Height = 800;
+        window.Show();
+        Pump();
+        void Call(string name) { window.GetType().GetMethod(name, All, [])!.Invoke(window, null); Pump(); }
+        object Field(string name) => window.GetType().GetField(name, All)!.GetValue(window)!;
+
+        window.GetType().GetMethod("CaptureBtn_Click", All)!.Invoke(window, [Field("CaptureBtn"), null]);
+        var menu = (ContextMenu)Field("CaptureMenu");
+        for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
+        if (TopLevel.GetTopLevel(menu) is { } card)
+        {
+            Say("the editor's Capture menu", offered, Texts(card).Contains("Window"));
+            Say("it has the other captures", Texts(card).Contains("Monitor") && Texts(card).Contains("Region"));
+            Picture(card, "menu");
+        }
+        else Say("the editor's Capture menu opens", false);
+        menu.Close();
+
+        Call("ShowCaptureSettings");
+        var rows = (Grid)Field("ShortcutRows");
+        Say("the shortcut in Settings", offered, rows.Children.OfType<TextBlock>().Any(t => t.Text == "Window"));
+        Say("Settings has the other shortcuts", rows.Children.OfType<TextBlock>().Any(t => t.Text == "Monitor"));
+        foreach (string name in new[] { "PickWindowToggle", "WindowDialogsToggle" })
+            Say(name + " in Settings", offered, ((Control)Field(name)).IsVisible);
+        if (TopLevel.GetTopLevel(rows) is { } settings)
+            foreach (string page in new[] { "CsPageShortcuts", "CsPageCapture" })
+            {
+                window.GetType().GetField("_settingsPage", All)!.SetValue(window, page);
+                Call("ShowSettingsPage");
+                for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
+                Picture(settings, page == "CsPageCapture" ? "settings-capture" : "settings-shortcuts");
+            }
+
+        Call("ToggleShortcutsOverlay");
+        for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
+        Say("the F1 shortcut list", offered, Texts(window).Contains("Capture the active window"));
+        Say("the F1 list has the other captures", Texts(window).Any(t => t.StartsWith("Capture the monitor", StringComparison.Ordinal)));
+        Picture(window, "shortcuts");
+    }
+
+    private static List<string> Texts(Visual root) =>
+        root.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+
+    private static Type T(string name) => _app.GetType("KillerShot." + name, true)!;
+    private static object Mode(string name) => Enum.Parse(T("Capture.CaptureMode"), name);
+    private static object Action(string name) => Enum.Parse(T("Capture.ShortcutAction"), name);
+    private static void Pump() { for (int i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs(); }
+
+    private static void Picture(TopLevel top, string name)
+    {
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick(40);
+        Pump();
+        using var frame = top.CaptureRenderedFrame();
+        frame?.Save(Path.Combine(_pictures, $"{name}-{_session}.png"));
+    }
+
+    private static void Say(string where, bool wanted, bool seen) => Say(where + (wanted ? " offers Window" : " leaves Window out"), wanted == seen);
+    private static void Say(string what, bool ok)
+    {
+        Console.WriteLine((ok ? "PASS " : "FAIL ") + what);
+        if (!ok) _failed++;
+    }
+}

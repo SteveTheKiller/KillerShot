@@ -17,6 +17,8 @@ public partial class MainWindow
         ShortcutConflictText.Inlines?.Clear();
         ShortcutConflictText.Inlines?.Add(ShortcutConflictRun);
         UpdatePrintScreenOwner();
+        // Both are about capturing a window.
+        PickWindowToggle.IsVisible = WindowDialogsToggle.IsVisible = CaptureChoices.Offered(CaptureMode.Window);
         if (!DesktopSession.IsWayland) return;
 
         var commands = App.ShortcutCommands().ToDictionary(c => c.Action, c => c.Command);

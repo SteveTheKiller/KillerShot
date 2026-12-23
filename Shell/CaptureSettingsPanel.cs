@@ -242,7 +242,7 @@ namespace KillerShot.Shell
 
         private void BuildShortcutRows()
         {
-            BuildRecorderRows(ShortcutRows, ShortcutActions);
+            BuildRecorderRows(ShortcutRows, [.. ShortcutActions.Where(a => CaptureChoices.Offered(a.Action))]);
             BuildRecorderRows(VideoShortcutRows, [(ShortcutAction.Video, "Str_VS_ShortcutLabel")]);
             RefreshConflictText();
 #if !WINDOWS

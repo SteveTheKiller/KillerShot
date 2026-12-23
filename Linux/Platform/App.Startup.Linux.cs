@@ -67,7 +67,6 @@ public partial class App
         return
         [
             (KillerShot.Capture.ShortcutAction.LastMode, launch + " --capture"),
-            (KillerShot.Capture.ShortcutAction.Window, launch + " --capture window"),
             (KillerShot.Capture.ShortcutAction.Monitor, launch + " --capture monitor"),
             (KillerShot.Capture.ShortcutAction.AllMonitors, launch + " --capture all"),
             (KillerShot.Capture.ShortcutAction.RepeatRegion, launch + " --capture repeat"),

@@ -71,13 +71,17 @@ internal sealed partial class CaptureController
 
     public Task StartVideo(bool fromShortcut) => RunAsync(fromShortcut ? ShortcutAction.Video : null, CaptureMode.Region, IntPtr.Zero, video: true);
 
-    internal static CaptureMode Resolve(ShortcutAction? action, CaptureMode? mode) => mode ?? action switch
+    internal static CaptureMode Resolve(ShortcutAction? action, CaptureMode? mode)
     {
-        ShortcutAction.Window => CaptureMode.Window,
-        ShortcutAction.Monitor => CaptureMode.Monitor,
-        ShortcutAction.AllMonitors => CaptureMode.AllMonitors,
-        _ => CaptureSettings.LastMode is CaptureMode.Qr ? CaptureMode.Region : CaptureSettings.LastMode,
-    };
+        var wanted = mode ?? action switch
+        {
+            ShortcutAction.Window => CaptureMode.Window,
+            ShortcutAction.Monitor => CaptureMode.Monitor,
+            ShortcutAction.AllMonitors => CaptureMode.AllMonitors,
+            _ => CaptureSettings.LastMode is CaptureMode.Qr ? CaptureMode.Region : CaptureSettings.LastMode,
+        };
+        return CaptureChoices.Offered(wanted) ? wanted : CaptureMode.Region;
+    }
 
     private async Task RunAsync(ShortcutAction? action, CaptureMode? requested, IntPtr foreground, bool video = false,
         Win32.RECT? fixedRegion = null, bool interval = false)
