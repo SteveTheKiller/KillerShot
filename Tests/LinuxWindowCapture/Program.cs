@@ -15,7 +15,8 @@ using Avalonia.VisualTree;
 // built Linux app without a display, saves pictures of what it checked, and opens no window. Run it on Linux:
 //   dotnet LinuxWindowCapture.dll <folder with KillerShot.dll> <wayland or x11> <picture folder> [command]
 // With "command" it starts the whole app for "--capture window", as a key set up in the desktop's settings does, first
-// with KillerShot closed and then, from a second process, with it running.
+// with KillerShot closed and then, from a second process, with it running. "keys portal.py", under dbus-run-session,
+// checks who gets Print on GNOME instead.
 internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -32,7 +33,8 @@ internal static class Program
         // Before the app reads them. No session bus either, so no desktop is asked for anything.
         Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", offered ? null : "none");
         Environment.SetEnvironmentVariable("XDG_SESSION_TYPE", _session);
-        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
+        bool keys = args.Length > 4 && args[3] == "keys";
+        if (!keys) Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
         AssemblyLoadContext.Default.Resolving += (context, name) =>
             File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
         _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(folder, "KillerShot.dll"));
@@ -53,7 +55,7 @@ internal static class Program
             .MakeGenericMethod(type).Invoke(null, null)!).UseSkia().UseHarfBuzz()
             .With((Avalonia.Media.FontManagerOptions)_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null).GetProperty("Fonts", All)!.GetValue(null)!)
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
-        if (args.Length > 3)
+        if (args.Length > 3 && !keys)
         {
             type.GetField("Args", All)!.SetValue(null, new[] { "--capture", "window" });
             int code = second ? builder.StartWithClassicDesktopLifetime([]) : Command(builder, offered, args);
@@ -65,6 +67,13 @@ internal static class Program
         try { builder.SetupWithoutStarting(); }
         catch (NullReferenceException) { }
         type.GetMethod("InitializeKit", All)!.Invoke(null, null);
+        if (keys)
+        {
+            PrintScreen(args[4]);
+            Directory.Delete(settings, true);
+            Console.WriteLine(_failed == 0 ? $"PASS {_session} keys" : $"{_failed} FAILED {_session} keys");
+            return _failed;
+        }
 
         // The mode someone used last, under X11 or in 2.0.0.
         var saved = T("Services.CaptureSettings").GetProperty("LastMode", All)!;
@@ -248,14 +257,73 @@ internal static class Program
         Picture(window, "shortcuts");
     }
 
-    // "Use KillerShot for Print Screen" on GNOME, with a stand-in for gsettings that keeps each key in a file. GNOME keeps
-    // its own window screenshot where KillerShot has none to put in its place.
-    private static void GnomeKeys(bool offered)
+    // A stand-in for gsettings that keeps each key in a file. "busy" beside them makes it refuse a new value.
+    private static string GSettings()
     {
         string folder = Directory.CreateTempSubdirectory("kst-gsettings").FullName, tool = Path.Combine(folder, "gsettings");
         File.WriteAllText(tool, $"#!/bin/sh\ncase $1 in\nget) cat \"{folder}/$3\";;\nset) [ ! -e \"{folder}/busy\" ] && printf %s \"$4\" > \"{folder}/$3\";;\nreset) printf %s default > \"{folder}/$3\";;\nesac\n");
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         Environment.SetEnvironmentVariable("PATH", folder + ":" + Environment.GetEnvironmentVariable("PATH"));
+        return folder;
+    }
+
+    // "Use KillerShot for Print Screen" in Settings, then the key itself, in a KillerShot that started while GNOME had it.
+    private static void PrintScreen(string script)
+    {
+        Environment.SetEnvironmentVariable("XDG_CURRENT_DESKTOP", "GNOME");
+        string folder = GSettings();
+        File.WriteAllText(Path.Combine(folder, "show-screenshot-ui"), "['Print']");
+        File.WriteAllText(Path.Combine(folder, "screenshot"), "['<Shift>Print']");
+        File.WriteAllText(Path.Combine(folder, "screenshot-window"), "['<Alt>Print']");
+        int Count(string name) => File.Exists(Path.Combine(folder, name)) && int.TryParse(File.ReadAllText(Path.Combine(folder, name)), out int n) ? n : 0;
+        using var portal = Process.Start(new ProcessStartInfo("python3") { ArgumentList = { script, folder }, RedirectStandardOutput = true })!;
+        portal.StandardOutput.ReadLine();
+
+        int captures = 0;
+        var host = Activator.CreateInstance(T("Shell.TrayHost"), true)!;
+        var requested = host.GetType().GetEvent("CaptureRequested", All)!;
+        var values = requested.EventHandlerType!.GetMethod("Invoke")!.GetParameters().Select(p => Expression.Parameter(p.ParameterType)).ToArray();
+        requested.AddEventHandler(host, Expression.Lambda(requested.EventHandlerType, Expression.Invoke(Expression.Constant((Action)(() => captures++))), values).Compile());
+        host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+        Until(() => Count("bound") == 1);
+
+        var window = (Window)T("Shell.MainWindow").GetConstructors(All).Single(c => c.GetParameters().Length == 1).Invoke([host]);
+        window.Show();
+        window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
+        Pump();
+        Say("Print is GNOME's at first", Press() == 0);
+        Click();
+        Settle();
+        Say("Print is KillerShot's once GNOME gave it up", Press() == 1);
+        Click();
+        Settle();
+        Say("Print is GNOME's again after giving it back", Press() == 0);
+        for (int i = 0; i < 3; i++) Click();   // each asks while the last answer is still on its way
+        Settle();
+        Say("Print takes one capture after a few quick clicks", Press() == 1);
+
+        window.Close();
+        ((IDisposable)host).Dispose();
+        portal.Kill();
+        Directory.Delete(folder, true);
+
+        void Click() => window.GetType().GetMethod("PrintScreenOwner_Click", All)!.Invoke(window, [null, null]);
+        void Settle() { for (int i = 0; i < 75; i++) { Thread.Sleep(20); Pump(); } }
+        int Press()
+        {
+            int before = captures, pressed = Count("pressed");
+            File.WriteAllText(Path.Combine(folder, "press"), "");
+            Until(() => Count("pressed") > pressed);
+            for (int i = 0; i < 15; i++) { Thread.Sleep(20); Pump(); }
+            return captures - before;
+        }
+    }
+
+    // "Use KillerShot for Print Screen" on GNOME, with a stand-in for gsettings. GNOME keeps its own window screenshot
+    // where KillerShot has none to put in its place.
+    private static void GnomeKeys(bool offered)
+    {
+        string folder = GSettings();
         string[] keys = ["show-screenshot-ui", "screenshot", "screenshot-window"];
         string[] own = ["['Print']", "['<Shift>Print']", "['<Super>w']"];
         void Put(params string[] values) { foreach (var (i, key) in keys.Index()) File.WriteAllText(Path.Combine(folder, key), values[i]); }

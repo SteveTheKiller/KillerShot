@@ -41,6 +41,7 @@ internal sealed class TrayHost : IDisposable
     private X11Hotkeys? _hotkeys;
     private GlobalShortcutsPortal? _portal;
     private string? _portalKeys;   // the shortcut set the portal session was bound with
+    private object? _portalAsk;   // the latest request for one, so an older answer is dropped
 
     /// <summary>The keys the desktop bound through the shortcuts portal on Wayland, by action.</summary>
     internal IReadOnlyDictionary<ShortcutAction, string> PortalBound => _portal?.Bound ?? new Dictionary<ShortcutAction, string>();
@@ -241,6 +242,14 @@ internal sealed class TrayHost : IDisposable
         Relocalize();   // the menu shows the keys that work
     }
 
+    /// <summary>Asks for the same keys again after GNOME let go of some. It refuses a key it still holds without saying so,
+    /// and never tries that key again by itself.</summary>
+    internal void ClaimFreedKeys()
+    {
+        _portalKeys = null;
+        RegisterShortcuts();
+    }
+
     private void ClaimShortcuts()
     {
         _hotkeys?.Dispose();
@@ -292,6 +301,7 @@ internal sealed class TrayHost : IDisposable
         string keys = string.Join(";", wanted.Select(p => p.Key + "=" + GlobalShortcutsPortal.Trigger(p.Value)));
         if (keys == _portalKeys) return;
         _portalKeys = keys;
+        object ask = _portalAsk = new();
         _portal?.Dispose();
         _portal = null;
         if (wanted.Count == 0) return;
@@ -303,7 +313,7 @@ internal sealed class TrayHost : IDisposable
             {
                 // A later change or exit may have replaced this request while the desktop was asking.
                 if (portal == null) return;
-                if (_portalKeys != keys || _disposed) { portal.Dispose(); return; }
+                if (_portalAsk != ask || _disposed) { portal.Dispose(); return; }
                 _portal = portal;
                 Relocalize();
             });

@@ -82,7 +82,11 @@ public partial class MainWindow
     private void TogglePrintScreenOwner()
     {
         if (Services.GnomeScreenshotKeys.HandedOver) Services.GnomeScreenshotKeys.GiveBack();
-        else Services.GnomeScreenshotKeys.HandOver();
+        else
+        {
+            Services.GnomeScreenshotKeys.HandOver();
+            _shortcutHost?.ClaimFreedKeys();
+        }
         UpdatePrintScreenOwner();
     }
 }
