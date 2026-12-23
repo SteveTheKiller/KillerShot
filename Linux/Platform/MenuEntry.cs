@@ -73,19 +73,19 @@ internal static class MenuEntry
                 string entry = Text(packaged, command, there);
                 if (written == entry) return;
                 Directory.CreateDirectory(folder);
-                File.WriteAllText(own, entry);
+                Put(own, Encoding.UTF8.GetBytes(entry));
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
     }
 
-    // A disk that fills up leaves no half-written icon, which a later start would take for the person's own.
-    private static void Put(string picture, byte[] icon)
+    // A disk that fills up leaves no half-written icon or entry, which a later start would take for the person's own.
+    private static void Put(string file, byte[] bytes)
     {
-        string part = picture + ".part";
+        string part = file + ".part";
         try
         {
-            File.WriteAllBytes(part, icon);
-            File.Move(part, picture, overwrite: true);
+            File.WriteAllBytes(part, bytes);
+            File.Move(part, file, overwrite: true);
         }
         catch { File.Delete(part); throw; }
     }

@@ -74,6 +74,14 @@ internal static class Program
             Say("an entry with no icon gets it", Has(icon));
             Keep("/moved/KillerShot");
             Say("it follows a copy that was moved", File.ReadAllText(file) == Text(packaged,"/moved/KillerShot"));
+            // Written over, a full disk would cut it short, and every later start would take what's left for the person's own.
+            using (var open = OperatingSystem.IsWindows() ? null : File.OpenText(file))
+            {
+                Keep("/again/KillerShot");
+                if (open != null) Say("the entry is swapped for a finished one, never written over", open.ReadToEnd() == Text(packaged, "/moved/KillerShot"));
+            }
+            Say("and leaves nothing else beside it", File.ReadAllText(file) == Text(packaged, "/again/KillerShot")
+                && Directory.GetFileSystemEntries(Path.GetDirectoryName(file)!).Length == 1);
             Put(Old);
             Keep("/new/KillerShot");
             Say("2.0.0's entry gets the list", File.ReadAllText(file) == Text(packaged,"/new/KillerShot"));
