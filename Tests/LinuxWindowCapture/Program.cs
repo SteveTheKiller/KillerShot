@@ -305,15 +305,20 @@ internal static class Program
         Settle();
         Say("a key given to KillerShot later shows in the open Settings", Row("All monitors") is TextBlock { Text: "Ctrl+F9" });
         Say("and in the tray menu", Gesture("All monitors") is { Key: Key.F9, KeyModifiers: KeyModifiers.Control });
+        File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print=Press <Shift>Print");   // GNOME's words, for a key GNOME still has
+        Settle();
+        Say("the tray menu doesn't show a key GNOME has", Gesture("All monitors") == null);
         Say("Print is GNOME's at first", Shells(() => Press() == 0) == 1);
         Click();
         Settle();
         Say("Print is KillerShot's once GNOME gave it up", Shells(() => Press() == 1) == 0);
         Say("Settings shows it then", Row("Region") is TextBlock { Text: "PrtScn" });
+        Say("and the tray menu shows the other one", Gesture("All monitors") is { Key: Key.PrintScreen, KeyModifiers: KeyModifiers.Shift });
         Click();
         Settle();
         Say("Print is GNOME's again after giving it back", Shells(() => Press() == 0) == 1);
         Say("and Settings stops showing it", Command());
+        Say("and so does the tray menu", Gesture("All monitors") == null);
         for (int i = 0; i < 3; i++) Click();   // each asks while the last answer is still on its way
         Settle();
         Say("Print takes one capture after a few quick clicks", Shells(() => Press() == 1) == 0);
