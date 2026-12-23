@@ -44,6 +44,8 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one. The title bar of the shortcuts card no longer covers its List and Keyboard buttons, and that title and About's are in your language.
 - The online guide link on the shortcuts card opens the shortcuts on the help page, instead of the top of the Technical page.
 - Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
+- In the Trash Polka theme on Windows, the artwork behind buttons, the footer and other parts stays lined up with the rest of the window when they move, such as when a card scrolls or you resize the window.
+- Under a Windows contrast theme, the line under the tab you point at in the Files view is in the theme's text color instead of a dimmed gray.
 
 ### Changed
 - On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and KillerShot closes only once it's running and ready. If the update fails, the old version reopens and tells you.
