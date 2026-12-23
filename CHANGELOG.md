@@ -12,6 +12,7 @@ KillerShot 2.0.2 records a window without what covers it, lets Linux screen read
 - On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider. It used to resize a hidden column instead.
 - On Linux, a settings window that closes no longer takes the keyboard from the text box you're typing in, in another KillerShot window.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
+- On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open beside their buttons instead of further into the window.
 - Every theme's name is translated in all 28 languages. Trash Polka was in English everywhere, and so were other names in twelve languages, such as German and Persian.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
 - Under X11 on Xfce, a window that draws its own title bar is captured without a strip of the desktop around it.
