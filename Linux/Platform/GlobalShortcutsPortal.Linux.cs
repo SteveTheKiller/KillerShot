@@ -14,17 +14,18 @@ internal sealed class GlobalShortcutsPortal : IDisposable
     private const string Interface = "org.freedesktop.portal.GlobalShortcuts";
     private readonly DBusConnection _bus;
     private readonly string _session;
-    private IDisposable? _watch;
+    private IDisposable? _watch, _changes;
 
-    /// <summary>The keys the desktop shows for each bound action, in its own words.</summary>
+    /// <summary>The keys the desktop shows for each action it gave one, in its own words.</summary>
     public IReadOnlyDictionary<ShortcutAction, string> Bound { get; private set; } = new Dictionary<ShortcutAction, string>();
 
     private GlobalShortcutsPortal(DBusConnection bus, string session) { _bus = bus; _session = session; }
 
     /// <summary>Opens a session, binds <paramref name="wanted"/> and calls <paramref name="pressed"/>
-    /// on the bus thread for each press. Returns null when the desktop has no GlobalShortcuts portal or
-    /// the person declines; the Settings commands still work then.</summary>
-    public static async Task<GlobalShortcutsPortal?> StartAsync(IReadOnlyDictionary<ShortcutAction, Shortcut> wanted, Action<ShortcutAction> pressed)
+    /// on the bus thread for each press, and <paramref name="changed"/> there when <see cref="Bound"/> changes later.
+    /// Returns null when the desktop has no GlobalShortcuts portal or the person declines; the Settings commands
+    /// still work then.</summary>
+    public static async Task<GlobalShortcutsPortal?> StartAsync(IReadOnlyDictionary<ShortcutAction, Shortcut> wanted, Action<ShortcutAction> pressed, Action changed)
     {
         DBusConnection? bus = null;
         try
@@ -43,6 +44,29 @@ internal sealed class GlobalShortcutsPortal : IDisposable
                 (Exception? lost, (string Session, string Id) press, object? _, object? _) =>
                 {
                     if (lost == null && press.Session == session && Enum.TryParse<ShortcutAction>(press.Id, out var action)) pressed(action);
+                }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+            // The person can give KillerShot a key, or take one away, in the desktop's own settings at any time.
+            portal._changes = await bus.AddMatchAsync(
+                new MatchRule { Type = MessageType.Signal, Sender = Portal.Bus, Path = Portal.Path, Interface = Interface, Member = "ShortcutsChanged" },
+                static (m, _) =>
+                {
+                    var r = m.GetBodyReader();
+                    string on = r.ReadObjectPathAsString();
+                    var keys = new Dictionary<ShortcutAction, string>();
+                    var end = r.ReadArrayStart(DBusType.Struct);
+                    while (r.HasNext(end))
+                    {
+                        r.AlignStruct();
+                        string id = r.ReadString();
+                        AddBound(keys, id, r.ReadDictionaryOfStringToVariantValue().TryGetValue("trigger_description", out var text) ? Portal.Text(text) : null);
+                    }
+                    return (on, keys);
+                },
+                (Exception? lost, (string Session, Dictionary<ShortcutAction, string> Keys) now, object? _, object? _) =>
+                {
+                    if (lost != null || now.Session != session) return;
+                    portal.Bound = now.Keys;
+                    changed();
                 }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
             token = Portal.Token();
             // The desktop's binding dialog waits on the person, so give it time.
@@ -67,17 +91,22 @@ internal sealed class GlobalShortcutsPortal : IDisposable
         {
             var item = list.GetItem(i);
             if (item.Type != VariantValueType.Struct || item.Count < 2 || item.GetItem(0).Type != VariantValueType.String) continue;
-            if (!Enum.TryParse<ShortcutAction>(item.GetItem(0).GetString(), out var action)) continue;
             var props = item.GetItem(1);
-            string shown = "";
+            string? shown = null;
             for (int p = 0; p < props.Count; p++)
             {
                 var entry = props.GetDictionaryEntry(p);
-                if (entry.Key.GetString() == "trigger_description") shown = Readable(Portal.Text(entry.Value) ?? "");
+                if (entry.Key.GetString() == "trigger_description") shown = Portal.Text(entry.Value);
             }
-            bound[action] = shown;
+            AddBound(bound, item.GetItem(0).GetString(), shown);
         }
         return bound;
+    }
+
+    /// <summary>Plasma also lists a shortcut whose key another program has, with no key for it. That one is left out.</summary>
+    private static void AddBound(Dictionary<ShortcutAction, string> bound, string id, string? description)
+    {
+        if (Enum.TryParse<ShortcutAction>(id, out var action) && Readable(description ?? "") is { Length: > 0 } shown) bound[action] = shown;
     }
 
     /// <summary>
@@ -174,7 +203,8 @@ internal sealed class GlobalShortcutsPortal : IDisposable
     public void Dispose()
     {
         _watch?.Dispose();
-        _watch = null;
+        _changes?.Dispose();
+        _watch = _changes = null;
         _bus.Dispose();   // dropping the connection ends the session on the portal's side
     }
 }

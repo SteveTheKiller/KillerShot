@@ -1,6 +1,8 @@
 # A stand-in for GNOME's shortcuts portal, on a private session bus. As on GNOME, Print goes to a program only when the
 # shell had given it up at the moment the program asked, and nobody is told when that didn't work.
 # portal.py FOLDER: the folder of the gsettings stand-in. "press" there is a press of Print; "bound" and "pressed" count.
+# "held" there names a key another program has. It is answered as Plasma does, with the shortcut listed and no key for it,
+# and once that file is gone every program is told the key is its own now.
 import os, sys, gi
 gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib
@@ -16,6 +18,16 @@ XML = """<node><interface name="org.freedesktop.host.portal.Registry">
 
 def free():
     with open(os.path.join(folder, "show-screenshot-ui")) as f: return f.read() == "[]"
+
+def held():
+    path = os.path.join(folder, "held")
+    if not os.path.exists(path): return None
+    with open(path) as f: return f.read()
+
+def listed(wanted):
+    return GLib.Variant("a(sa{sv})", [(i, {"trigger_description": GLib.Variant("s", "" if p["preferred_trigger"] == held() else "Press " + p["preferred_trigger"])}) for i, p in wanted])
+
+asked, was = {}, held()
 
 def count(name):
     counts[name] += 1
@@ -34,7 +46,8 @@ def call(bus, sender, path, interface, method, args, invocation):
     else:
         session, wanted = args.unpack()[:2]
         sessions[session] = (sender, next((i for i, p in wanted if p.get("preferred_trigger") == "Print"), None) if free() else None)
-        results = {"shortcuts": GLib.Variant("a(sa{sv})", [(i, {"trigger_description": GLib.Variant("s", "Press " + p["preferred_trigger"])}) for i, p in wanted])}
+        asked[session] = (sender, wanted)
+        results = {"shortcuts": listed(wanted)}
     def answer():
         bus.emit_signal(sender, request, "org.freedesktop.portal.Request", "Response", GLib.Variant("(ua{sv})", (0, results)))
         if method == "BindShortcuts": count("bound")
@@ -46,6 +59,11 @@ def gone(bus, sender, path, interface, signal, args):
         for session in [s for s, (who, _) in sessions.items() if who == name]: del sessions[session]
 
 def press():
+    global was
+    if was != held():
+        was = held()
+        for session, (sender, wanted) in asked.items():
+            if session in sessions: bus.emit_signal(sender, PATH, SHORTCUTS, "ShortcutsChanged", GLib.Variant.new_tuple(GLib.Variant("o", session), listed(wanted)))
     key = os.path.join(folder, "press")
     if os.path.exists(key):
         os.remove(key)

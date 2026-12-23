@@ -275,6 +275,7 @@ internal static class Program
         File.WriteAllText(Path.Combine(folder, "show-screenshot-ui"), "['Print']");
         File.WriteAllText(Path.Combine(folder, "screenshot"), "['<Shift>Print']");
         File.WriteAllText(Path.Combine(folder, "screenshot-window"), "['<Alt>Print']");
+        File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print");   // as Spectacle has it on Plasma
         int Count(string name) => File.Exists(Path.Combine(folder, name)) && int.TryParse(File.ReadAllText(Path.Combine(folder, name)), out int n) ? n : 0;
         using var portal = Process.Start(new ProcessStartInfo("python3") { ArgumentList = { script, folder }, RedirectStandardOutput = true })!;
         portal.StandardOutput.ReadLine();
@@ -285,12 +286,24 @@ internal static class Program
         var values = requested.EventHandlerType!.GetMethod("Invoke")!.GetParameters().Select(p => Expression.Parameter(p.ParameterType)).ToArray();
         requested.AddEventHandler(host, Expression.Lambda(requested.EventHandlerType, Expression.Invoke(Expression.Constant((Action)(() => captures++))), values).Compile());
         host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
-        Until(() => Count("bound") == 1);
+        Until(() => ((System.Collections.ICollection)host.GetType().GetProperty("PortalBound", All)!.GetValue(host)!).Count > 0);
+        host.GetType().GetMethod("Start")!.Invoke(host, null);
+        Pump();
 
         var window = (Window)T("Shell.MainWindow").GetConstructors(All).Single(c => c.GetParameters().Length == 1).Invoke([host]);
         window.Show();
         window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
         Pump();
+        Say("a key the desktop gave KillerShot shows in Settings", Row("Monitor") is TextBlock { Text: "CTRL+Print" });
+        Say("a key another program has shows the command to set up instead", Row("All monitors") is TextBox box && box.Text!.EndsWith("--capture all", StringComparison.Ordinal));
+        Say("the tray menu shows the key KillerShot has", Gesture("Monitor") != null);
+        Say("the tray menu doesn't show the one it doesn't have", Gesture("All monitors") == null);
+        File.Delete(Path.Combine(folder, "held"));   // given to KillerShot in the desktop's settings
+        Settle();
+        window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
+        Pump();
+        Say("a key given to KillerShot later shows in Settings", Row("All monitors") is TextBlock { Text: "SHIFT+Print" });
+        Say("and in the tray menu", Gesture("All monitors") != null);
         Say("Print is GNOME's at first", Press() == 0);
         Click();
         Settle();
@@ -307,6 +320,13 @@ internal static class Program
         portal.Kill();
         Directory.Delete(folder, true);
 
+        KeyGesture? Gesture(string name) => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().Single(r => r.Header == name).Gesture;
+        Control Row(string name)
+        {
+            var rows = (Grid)window.GetType().GetField("ShortcutRows", All)!.GetValue(window)!;
+            int row = Grid.GetRow(rows.Children.OfType<TextBlock>().First(t => t.Text == name));
+            return rows.Children.Single(c => Grid.GetRow(c) == row && Grid.GetColumn(c) == 1);
+        }
         void Click() => window.GetType().GetMethod("PrintScreenOwner_Click", All)!.Invoke(window, [null, null]);
         void Settle() { for (int i = 0; i < 75; i++) { Thread.Sleep(20); Pump(); } }
         int Press()

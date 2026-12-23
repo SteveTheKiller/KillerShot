@@ -309,7 +309,8 @@ internal sealed class TrayHost : IDisposable
         _ = Task.Run(async () =>
         {
             var portal = await GlobalShortcutsPortal.StartAsync(wanted, action =>
-                Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, IntPtr.Zero)));
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, IntPtr.Zero)),
+                () => Avalonia.Threading.Dispatcher.UIThread.Post(Relocalize));
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
                 // A later change or exit may have replaced this request while the desktop was asking.

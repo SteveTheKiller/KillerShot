@@ -30,7 +30,6 @@ public partial class MainWindow
                 var action = (ShortcutAction)button.Tag!;
                 if (bound.TryGetValue(action, out var keys))
                 {
-                    if (keys.Length == 0) keys = Services.Shortcut.TryParse(Services.CaptureSettings.ShortcutText(action), out var sc) ? sc.Short : "";
                     var shown = new TextBlock
                     {
                         Text = keys,
