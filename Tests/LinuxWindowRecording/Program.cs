@@ -25,6 +25,7 @@ internal static class Program
     [DllImport(Lib)] private static extern nuint XInternAtom(IntPtr d, string name, int onlyIfExists);
     [DllImport(Lib)] private static extern int XSetSelectionOwner(IntPtr d, nuint selection, nuint owner, nuint time);
     [DllImport(Lib)] private static extern int XChangeProperty(IntPtr d, nuint w, nuint property, nuint type, int format, int mode, byte[] data, int items);
+    [DllImport(Lib)] private static extern int XDeleteProperty(IntPtr d, nuint w, nuint property);
     [DllImport(Lib)] private static extern int XSync(IntPtr d, int discard);
     [DllImport(Composite)] private static extern void XCompositeRedirectSubwindows(IntPtr d, nuint w, int update);
 
@@ -126,6 +127,14 @@ internal static class Program
         public void Stop() => ((IDisposable)_source).Dispose();
     }
 
+    /// <summary>The part of a picked window the recording starts with.</summary>
+    private static string? Start(nuint window, int left = 700)
+    {
+        object picked = New("Capture.RecordedWindow", (IntPtr)window, Rect(700, 500, 940, 640), Rect(left, 500, 940, 640));
+        object? readable = T("Scenes.WindowFeed").GetMethod("Readable", BindingFlags.NonPublic | BindingFlags.Static)?.Invoke(null, [picked]);
+        return readable?.GetType().GetProperty("Area", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(readable)?.ToString();
+    }
+
     private static int Main(string[] args)
     {
         string folder = Path.GetFullPath(args[0]);
@@ -223,6 +232,29 @@ internal static class Program
         XSync(D, 0);
         Say("but a frame around it is", shadowed.Until(() => shadowed.Place == "700,500 240x140"), shadowed.Seen);
         shadowed.Stop();
+
+        // The border some window managers leave around the frame to grab it by is empty.
+        XMoveResizeWindow(D, own, 20, 30, 200, 100);
+        XDeleteProperty(D, own, XInternAtom(D, "_GTK_FRAME_EXTENTS", 0));
+        XChangeProperty(D, own, XInternAtom(D, "_NET_FRAME_EXTENTS", 0), 6, 32, 0, new[] { 5L, 5L, 20L, 5L }.SelectMany(BitConverter.GetBytes).ToArray(), 4);
+        XSync(D, 0);
+        Say("an empty border around the frame is not part of it", Start(own) == "715,510 210x125", Start(own));
+        Say("a dialog past the frame keeps its side", Start(own, 650) == "650,510 275x125", Start(own, 650));
+        var framed = new Recording(own, 210, 125);
+        Say("nor of the video", framed.Until(() => framed.Place == "715,510 210x125" && framed.Of(Blue) == 200 * 100 && framed.Of(Green) == 210 * 125 - 200 * 100), framed.Seen);
+        framed.Stop();
+        // KWin paints its title bars on the screen itself and leaves the window's own picture of them black.
+        nuint kwin = XCreateSimpleWindow(D, _root, -20, -20, 1, 1, 0, 0, 0);
+        byte[] title = "KWin"u8.ToArray();
+        XChangeProperty(D, kwin, XInternAtom(D, "_NET_WM_NAME", 0), XInternAtom(D, "UTF8_STRING", 0), 8, 0, title, title.Length);
+        XChangeProperty(D, _root, XInternAtom(D, "_NET_SUPPORTING_WM_CHECK", 0), 33, 32, 0, BitConverter.GetBytes((long)kwin), 1);
+        XSync(D, 0);
+        string inside = compositor ? "720,530 200x100" : "715,510 210x125";
+        Say(compositor ? "under KWin the title bar stays out" : "without a compositor KWin's title bar is on the screen", Start(own) == inside, Start(own));
+        var under = compositor ? new Recording(own, 200, 100) : new Recording(own, 210, 125);
+        Say("and the video is the same", under.Until(() => under.Place == inside && under.Of(Blue) == 200 * 100), under.Seen);
+        under.Stop();
+        XDeleteProperty(D, _root, XInternAtom(D, "_NET_SUPPORTING_WM_CHECK", 0));
         XDestroyWindow(D, holder);
 
         XWarpPointer(D, 0, _root, 0, 0, 0, 0, 220, 180);

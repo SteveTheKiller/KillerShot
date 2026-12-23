@@ -781,7 +781,7 @@ public static partial class Program
                 if (window == IntPtr.Zero) window = WindowCapture.CapturableRoot(Win32.GetForegroundWindow());
                 if (window == IntPtr.Zero || WindowCapture.FrameBounds(window) is not { } frame)
                     throw new CliException("No capturable window is in front. Pass --window with a handle or title, or --pick.", ExitFailed);
-                itself = new(window, frame, frame);
+                itself = Scenes.WindowFeed.Readable(new(window, frame, frame));
                 area = frame;
                 break;
             case CaptureMode.Monitor:

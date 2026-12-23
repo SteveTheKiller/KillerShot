@@ -5,7 +5,7 @@
 KillerShot 2.0.2 records a window without what covers it, lets Linux screen readers speak its messages, and shows only the shortcut keys it really has.
 
 ### Fixed
-- Recording a window records the window itself, so windows lying over it stay out of the video. It follows the window when you move it, keeps the last picture while it's minimized, and ends with the video saved when you close it. On Linux this works under X11, on desktops with a compositor.
+- Recording a window records the window itself, so windows lying over it stay out of the video. It follows the window when you move it, keeps the last picture while it's minimized, and ends with the video saved when you close it. On Linux this works under X11 on desktops with a compositor, and leaves out the title bar KDE Plasma draws.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording or where a keyboard crop is. On Windows too, a capture that waits for review, text copied from a picture and the state of a scrolling capture are now announced.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot.
 - On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.

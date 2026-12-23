@@ -49,7 +49,14 @@ internal static class CaptureChromeWindows
     {
         if (!Others.TryGetValue(frame, out var others)) return;   // Wayland shows none
         foreach (var strip in others.Prepend(frame))
-            if (shown) strip.Show(); else strip.Hide();
+        {
+            if (!shown) { strip.Hide(); continue; }
+            // A window manager forgets that a hidden window stays on top, and reads it again as the window
+            // appears.
+            strip.Topmost = false;
+            strip.Topmost = true;
+            strip.Show();
+        }
     }
 
     private static Window Strip()

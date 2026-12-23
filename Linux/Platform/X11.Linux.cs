@@ -153,30 +153,21 @@ internal static unsafe class X11
     {
         using var c = new Connection();
         place = null;
-        nuint client = (nuint)window, frame = client;
+        nuint client = (nuint)window;
         if (XGetWindowAttributes(c.Display, client, out var a) == 0) return WindowRead.Gone;
         // Some window managers keep a minimized window mapped, and it says so itself. 3 is IconicState.
         if (a.MapState != IsViewable || Cardinals(c.Display, client, XInternAtom(c.Display, "WM_STATE", 1), 1) is [3]) return WindowRead.NotNow;
-        for (int i = 0; i < 16; i++)
-        {
-            if (XQueryTree(c.Display, frame, out nuint root, out nuint parent, out IntPtr children, out _) == 0) return WindowRead.NotNow;
-            if (children != IntPtr.Zero) XFree(children);
-            if (parent == root || parent == 0) break;
-            frame = parent;
-        }
-        if (XGetWindowAttributes(c.Display, frame, out var f) == 0 || f.MapState != IsViewable) return WindowRead.NotNow;
-        var bounds = new Win32.RECT(f.X, f.Y, f.X + f.Width + 2 * f.BorderWidth, f.Y + f.Height + 2 * f.BorderWidth);
-        // A window that draws its own frame can have clear corners, and so can a menu.
-        bool clear = a.Width == f.Width && a.Height == f.Height;
-        bounds = WithoutShadow(c.Display, client, XInternAtom(c.Display, "_GTK_FRAME_EXTENTS", 1), bounds);
-        if (bounds.IsEmpty) return WindowRead.NotNow;
+        bool composited = XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0;
+        if (Shown(c, client, a, composited, out nuint frame, out var f) is not { } bounds) return WindowRead.NotNow;
         place = bounds;
 
         byte[] pixels;
         try
         {
-            if (XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0)
+            if (composited)
             {
+                // A window that draws its own frame can have clear corners, and so can a menu.
+                bool clear = a.Width == f.Width && a.Height == f.Height;
                 // From the window's own corner, which is inside its border.
                 int x = bounds.Left - f.X - f.BorderWidth, y = bounds.Top - f.Y - f.BorderWidth;
                 pixels = Grab(c.Display, frame, new Win32.RECT(x, y, x + bounds.Width, y + bounds.Height), keepAlpha: clear);
@@ -200,6 +191,48 @@ internal static unsafe class X11
         Buffer.BlockCopy(pixels, 0, picture(bounds.Width, bounds.Height), 0, pixels.Length);
         return WindowRead.Read;
     }
+
+    /// <summary>What <see cref="GrabWindow"/> reads of a window, or null while it is minimized or hidden.</summary>
+    public static Win32.RECT? ShownFrame(IntPtr window)
+    {
+        using var c = new Connection();
+        bool composited = XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0;
+        return XGetWindowAttributes(c.Display, (nuint)window, out var a) != 0 && a.MapState == IsViewable ? Shown(c, (nuint)window, a, composited, out _, out _) : null;
+    }
+
+    /// <summary>
+    /// The window with the frame a window manager put around it, as far as there is something to see.
+    /// Some keep an empty border around the frame to grab it by, which _NET_FRAME_EXTENTS leaves out.
+    /// KWin with its compositor paints the title bar straight onto the screen and leaves it black in the
+    /// frame's own picture, so there the window goes without.
+    /// </summary>
+    private static Win32.RECT? Shown(Connection c, nuint client, in WindowAttributes a, bool composited, out nuint frame, out WindowAttributes f)
+    {
+        (frame, f) = (client, a);
+        for (int i = 0; i < 16; i++)
+        {
+            if (XQueryTree(c.Display, frame, out nuint root, out nuint parent, out IntPtr children, out _) == 0) return null;
+            if (children != IntPtr.Zero) XFree(children);
+            if (parent == root || parent == 0) break;
+            frame = parent;
+        }
+        if (XGetWindowAttributes(c.Display, frame, out f) == 0 || f.MapState != IsViewable) return null;
+        var bounds = new Win32.RECT(f.X, f.Y, f.X + f.Width + 2 * f.BorderWidth, f.Y + f.Height + 2 * f.BorderWidth);
+        if (a.Width == f.Width && a.Height == f.Height)
+            bounds = WithoutShadow(c.Display, client, XInternAtom(c.Display, "_GTK_FRAME_EXTENTS", 1), bounds);
+        else
+        {
+            var sides = composited && ManagedByKWin(c) ? [0, 0, 0, 0] : Cardinals(c.Display, client, XInternAtom(c.Display, "_NET_FRAME_EXTENTS", 1), 4);
+            if (sides is [var l, var r, var t, var b] && XTranslateCoordinates(c.Display, client, c.Root, 0, 0, out int x, out int y, out _) != 0)
+                bounds = Win32.RECT.Intersect(bounds, new Win32.RECT(x - (int)l, y - (int)t, x + a.Width + (int)r, y + a.Height + (int)b));
+        }
+        return bounds.IsEmpty ? null : bounds;
+    }
+
+    /// <summary>The window manager says its name on a window that the root window names.</summary>
+    private static bool ManagedByKWin(Connection c) =>
+        Cardinals(c.Display, c.Root, XInternAtom(c.Display, "_NET_SUPPORTING_WM_CHECK", 1), 1) is [var manager]
+            && Text(c.Display, manager, XInternAtom(c.Display, "_NET_WM_NAME", 1)) == "KWin";
 
     /// <summary>A window that draws its own frame draws its shadow inside its own window too, and says how
     /// wide with _GTK_FRAME_EXTENTS; the window is the rest. Some window managers put it into a container,

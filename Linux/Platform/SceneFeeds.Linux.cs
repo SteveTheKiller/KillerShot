@@ -155,6 +155,11 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
     // The stream's size is worked out from the screens, which Avalonia reads only on the interface thread.
     private readonly int _screens = DesktopSession.IsWayland ? FrozenDesktop.EnumerateMonitors().Count : 0;
 
+    /// <summary>What a recording can show of the picked window: not the empty border some window managers put
+    /// around the frame, and not a title bar that is only on the screen.</summary>
+    internal static RecordedWindow Readable(RecordedWindow picked) =>
+        !DesktopSession.IsWayland && X11.ShownFrame(picked.Handle) is { } shown ? picked.Showing(shown) : picked;
+
     /// <summary>A recorded window's frame on the screen when it was last read, or null while it is minimized
     /// or hidden.</summary>
     internal Win32.RECT? Place { get { lock (_placeGate) return _seenAt; } }

@@ -110,7 +110,7 @@ internal sealed partial class FrozenDesktop
     public RecordedWindow? Recorded(IntPtr window)
     {
         for (int i = 0; i < _frames.Count; i++)
-            if (_frames[i].Handle == window) return new(window, _frames[i].Bounds, Windows[i].Bounds);
+            if (_frames[i].Handle == window) return Scenes.WindowFeed.Readable(new(window, _frames[i].Bounds, Windows[i].Bounds));
         return null;
     }
 

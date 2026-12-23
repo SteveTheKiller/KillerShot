@@ -39,6 +39,9 @@ internal sealed unsafe class WindowFeed(string target, IntPtr only = default, bo
     /// enough that a menu is there soon, without listing every window for each frame.</summary>
     internal const int LookEvery = 33;
 
+    /// <summary>What a recording can show of the picked window. Windows gives all of it.</summary>
+    internal static RecordedWindow Readable(RecordedWindow picked) => picked;
+
     /// <summary>A recorded window's frame on the desktop now, or null while it is minimized or hidden.</summary>
     internal Win32.RECT? Place
     {

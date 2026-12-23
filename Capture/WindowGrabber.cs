@@ -13,6 +13,12 @@ internal readonly record struct RecordedWindow(IntPtr Handle, Win32.RECT Frame, 
     internal Win32.RECT AreaAt(Win32.RECT frame) => new(
         frame.Left + Area.Left - Frame.Left, frame.Top + Area.Top - Frame.Top,
         frame.Right + Area.Right - Frame.Right, frame.Bottom + Area.Bottom - Frame.Bottom);
+
+    /// <summary>The same window with only <paramref name="shown"/> of its frame to record. A dialog past the
+    /// frame's edge keeps its side of the area.</summary>
+    internal RecordedWindow Showing(Win32.RECT shown) => new(Handle, shown, new(
+        Area.Left < Frame.Left ? Area.Left : shown.Left, Area.Top < Frame.Top ? Area.Top : shown.Top,
+        Area.Right > Frame.Right ? Area.Right : shown.Right, Area.Bottom > Frame.Bottom ? Area.Bottom : shown.Bottom));
 }
 
 /// <summary>A picture and where its corner is, from the corner of the window's frame.</summary>
