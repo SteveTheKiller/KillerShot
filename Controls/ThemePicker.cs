@@ -62,7 +62,7 @@ namespace KillerShot.Controls
         private void RunTransition(Action<Action>? transition, Action apply)
         {
             if (transition != null) transition(apply);
-            else ThemeTransition.CrossFade((FrameworkElement)_window.Content, apply);
+            else ThemeTransition.CrossFade((FrameworkElement)_window.Content!, apply);
         }
 
         internal ThemePicker(Window window, ContextMenu menu, FrameworkElement button,
@@ -329,7 +329,7 @@ namespace KillerShot.Controls
             Brush? ring = _window.TryFindResource("TextBrush") as Brush;
             foreach (RadioButton option in _accentDots)
             {
-                var dot = (Border)option.Content;
+                var dot = (Border)option.Content!;
                 bool chosen = option.Tag is Accent accent && accent == selected;
                 option.IsChecked = chosen;
                 dot.BorderBrush = option.IsMouseOver || option.IsKeyboardFocusWithin || chosen ? ring : Brushes.Transparent;
