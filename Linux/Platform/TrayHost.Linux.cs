@@ -41,7 +41,7 @@ internal sealed class TrayHost : IDisposable
     private X11Hotkeys? _hotkeys;
     private GlobalShortcutsPortal? _portal;
     private string? _portalKeys;   // the shortcut set the portal session was bound with
-    private object? _portalAsk;   // the latest request for one, so an older answer is dropped
+    private CancellationTokenSource? _portalAsk;   // the latest request for one; a newer one calls it off
 
     /// <summary>The keys the desktop bound through the shortcuts portal on Wayland, by action.</summary>
     internal IReadOnlyDictionary<ShortcutAction, string> PortalBound => _portal?.Bound ?? new Dictionary<ShortcutAction, string>();
@@ -252,6 +252,22 @@ internal sealed class TrayHost : IDisposable
         Relocalize();
     }
 
+    /// <summary>Lets go of every key until <see cref="Resume"/>, so GNOME can take its own back. Suspend alone keeps the
+    /// portal session.</summary>
+    internal void ReleaseKeys()
+    {
+        Suspend();
+        _portalKeys = null;
+        EndPortal();
+    }
+
+    private void EndPortal()
+    {
+        _portalAsk?.Cancel();
+        _portal?.Dispose();
+        _portal = null;
+    }
+
     private void ClaimShortcuts(bool freed)
     {
         _hotkeys?.Dispose();
@@ -303,20 +319,19 @@ internal sealed class TrayHost : IDisposable
         string keys = string.Join(";", wanted.Select(p => p.Key + "=" + GlobalShortcutsPortal.Trigger(p.Value)));
         if (keys == _portalKeys) return;
         _portalKeys = keys;
-        object ask = _portalAsk = new();
-        _portal?.Dispose();
-        _portal = null;
+        EndPortal();
         if (wanted.Count == 0) return;
+        var ask = _portalAsk = new();
         _ = Task.Run(async () =>
         {
             var portal = await GlobalShortcutsPortal.StartAsync(wanted, action =>
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, IntPtr.Zero)),
-                () => Avalonia.Threading.Dispatcher.UIThread.Post(Relocalize));
+                () => Avalonia.Threading.Dispatcher.UIThread.Post(Relocalize), ask.Token);
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
                 // A later change or exit may have replaced this request while the desktop was asking.
                 if (portal == null) return;
-                if (_portalAsk != ask || _disposed) { portal.Dispose(); return; }
+                if (ask.IsCancellationRequested) { portal.Dispose(); return; }
                 _portal = portal;
                 Relocalize();
             });
@@ -407,8 +422,7 @@ internal sealed class TrayHost : IDisposable
     {
         _disposed = true;
         _hotkeys?.Dispose();
-        _portal?.Dispose();
-        _portal = null;
+        EndPortal();
         _icon?.Remove();
     }
 }

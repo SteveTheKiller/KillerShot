@@ -83,10 +83,12 @@ public partial class MainWindow
         StopRecording(apply: null);
         if (Services.GnomeScreenshotKeys.HandedOver)
         {
-            // On X11 GNOME takes a key back a moment after its setting changes, and only if nobody holds it then.
-            _shortcutHost?.Suspend();
+            // GNOME takes a key back a moment after its setting changes, and only if nobody holds it then. On Wayland its
+            // portal also needs a moment to let go of KillerShot's.
+            _shortcutHost?.ReleaseKeys();
+            if (DesktopSession.IsWayland) Thread.Sleep(300);
             Services.GnomeScreenshotKeys.GiveBack();
-            if (!DesktopSession.IsWayland) Thread.Sleep(300);
+            Thread.Sleep(300);
             _shortcutHost?.Resume();
         }
         else

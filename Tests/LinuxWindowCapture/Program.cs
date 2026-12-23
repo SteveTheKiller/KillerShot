@@ -304,19 +304,23 @@ internal static class Program
         Pump();
         Say("a key given to KillerShot later shows in Settings", Row("All monitors") is TextBlock { Text: "Alt+PrtScn" });
         Say("and in the tray menu", Gesture("All monitors") is { Key: Key.PrintScreen, KeyModifiers: KeyModifiers.Alt });
-        Say("Print is GNOME's at first", Press() == 0);
+        Say("Print is GNOME's at first", Shells(() => Press() == 0) == 1);
         Click();
         Settle();
-        Say("Print is KillerShot's once GNOME gave it up", Press() == 1);
+        Say("Print is KillerShot's once GNOME gave it up", Shells(() => Press() == 1) == 0);
         Click();
         Settle();
-        Say("Print is GNOME's again after giving it back", Press() == 0);
+        Say("Print is GNOME's again after giving it back", Shells(() => Press() == 0) == 1);
         for (int i = 0; i < 3; i++) Click();   // each asks while the last answer is still on its way
         Settle();
-        Say("Print takes one capture after a few quick clicks", Press() == 1);
-
+        Say("Print takes one capture after a few quick clicks", Shells(() => Press() == 1) == 0);
+        for (int i = 0; i < 3; i++) Click();
+        Settle();
+        Say("Print is GNOME's after a few more that end with giving it back", Shells(() => Press() == 0) == 1);
         window.Close();
         ((IDisposable)host).Dispose();
+        Settle();
+        Say("Print is GNOME's with KillerShot closed", Shells(() => Press() == 0) == 1);
         portal.Kill();
         Directory.Delete(folder, true);
 
@@ -336,6 +340,12 @@ internal static class Program
             Until(() => Count("pressed") > pressed);
             for (int i = 0; i < 15; i++) { Thread.Sleep(20); Pump(); }
             return captures - before;
+        }
+        // How many presses opened GNOME's own tool, or -1 when KillerShot didn't do what it should.
+        int Shells(Func<bool> press)
+        {
+            int before = Count("shell");
+            return press() ? Count("shell") - before : -1;
         }
     }
 

@@ -24,13 +24,14 @@ internal sealed class GlobalShortcutsPortal : IDisposable
     /// <summary>Opens a session, binds <paramref name="wanted"/> and calls <paramref name="pressed"/>
     /// on the bus thread for each press, and <paramref name="changed"/> there when <see cref="Bound"/> changes later.
     /// Returns null when the desktop has no GlobalShortcuts portal or the person declines; the Settings commands
-    /// still work then.</summary>
-    public static async Task<GlobalShortcutsPortal?> StartAsync(IReadOnlyDictionary<ShortcutAction, Shortcut> wanted, Action<ShortcutAction> pressed, Action changed)
+    /// still work then. <paramref name="stop"/> ends the session at once, also while the desktop is still answering.</summary>
+    public static async Task<GlobalShortcutsPortal?> StartAsync(IReadOnlyDictionary<ShortcutAction, Shortcut> wanted, Action<ShortcutAction> pressed, Action changed, CancellationToken stop)
     {
         DBusConnection? bus = null;
         try
         {
             bus = await Portal.ConnectAsync().ConfigureAwait(false);
+            stop.Register(bus.Dispose);
             string token = Portal.Token();
             var created = await Portal.RequestAsync(bus, token, CreateSession(bus, token, Portal.Token()), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             string session = created.TryGetValue("session_handle", out var handle) ? Portal.Text(handle) ?? "" : "";
@@ -75,9 +76,9 @@ internal sealed class GlobalShortcutsPortal : IDisposable
             bus = null;   // the portal owns it now
             return portal;
         }
-        catch (Exception error) when (error is InvalidOperationException or DBusErrorReplyException or DBusConnectionException or IOException)
+        catch (Exception error) when (stop.IsCancellationRequested || error is InvalidOperationException or DBusErrorReplyException or DBusConnectionException or IOException)
         {
-            Console.Error.WriteLine("KillerShot: global shortcuts portal unavailable: " + error.Message);
+            if (!stop.IsCancellationRequested) Console.Error.WriteLine("KillerShot: global shortcuts portal unavailable: " + error.Message);
             return null;
         }
         finally { bus?.Dispose(); }
