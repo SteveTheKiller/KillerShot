@@ -2,72 +2,43 @@
 
 ## [2.0.1] - Unreleased
 
-KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets the keyboard shortcuts and the Files view working there, and adds the command line and an AppImage.
+KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Linux after almost any click, and adds a Linux AppImage and command line.
 
 ### Fixed
-- On Linux, clicking in the window no longer freezes KillerShot.
-- On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. As on Windows, it shows a notification, adds the error to `crash.log` and goes on.
-- On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge, with the minimize, maximize and close buttons out of sight, and moving it with Win+Shift+an arrow key kept the other monitor's size.
-- Updating from About or the startup prompt asks about unsaved edits first and saves a running recording, as Exit does. That covers work you do while the update gets ready. Before, the update closed KillerShot and unsaved edits were lost. When KillerShot was installed again while its window was open, Update says so and how to get the new version.
-- About says "Couldn't check for updates" when the check fails, instead of showing nothing. When your network has used up GitHub's hourly limit, the check still finds the new version.
-- On Linux, the capture commands in Settings work when KillerShot's folder has characters such as an apostrophe in its name. A copy run from a folder keeps its shortcuts when you move it, and no longer hides the menu entry of a .deb or .rpm you install later. Under Wayland, Settings no longer lists a key another program has, such as Print Screen on GNOME or Plasma, as KillerShot's. It shows the command to set up instead, and the key as soon as KillerShot has it.
-- On Linux, the language menu lists all 28 languages instead of only English.
-- On Linux, the main window's keyboard shortcuts work, also those with Alt such as Alt+Shift+T for themes, a click outside a card closes it, the name in the title bar drags the window, and its edges and corners resize it. The window opens where you closed it, instead of in the top left corner.
-- On Linux, the Files view no longer crashes on a folder with files that aren't pictures. Rename, New folder, Cut, Copy, Paste, Delete and Show in file manager work, and Delete uses the desktop's trash. On a network share the system mounts when it's needed, Delete asks before it deletes for good, as on other shares. The type column names each kind of file as the desktop does, instead of its extension, and is no longer blank for folders.
-- On Linux, the color picker opens instead of closing KillerShot, and its eyedropper works on X11 and on Wayland desktops that have one.
-- On Linux, pictures with marks, redactions or inserted pictures can be saved, copied and printed, and Resize works. These ended with an error before.
-- On Linux, Print opens the print preview and prints to the system's printers, with paper, orientation, scale, color and copies. It ended with an error before.
-- On Linux, a new capture can open in the programs you pick in Capture settings, and can start an email with the picture attached. Neither worked before.
-- On Linux, Make PDF shows in the menus when KillerPDF is installed, and opens the pictures there as one PDF.
-- On Linux, menus, settings and messages speak of the file manager, the Trash and the system instead of Explorer, the Recycle Bin and Windows, and App settings no longer shows a Print Screen switch that did nothing there. On GNOME, that switch is in Capture settings. Print Screen now works right after you turn it on, and goes back to GNOME right after you turn it off, without restarting KillerShot. Under Wayland it now leaves GNOME's own window screenshot key alone, and gives it back if 2.0.0 took it.
-- In the file picker, a long name ends in "..." instead of being cut off or running over the size, the icon view shows names on two lines, and letters like g and j show whole in the list view. The "..." comes at the end of Arabic and Hebrew names too, also in the places list and beside the selected file. In right-to-left languages, names there and on tabs keep their beginning, also names made only of digits such as a date and time, and sizes and dates read in order.
-- The file picker turns phone photos the right way up, shows pictures sharp on a scaled display, and no longer downloads online-only OneDrive pictures to show them. On Linux, it also keeps small pictures at their own size, shows a picture again after it's overwritten, and no longer reports an error for one too thin or too large to shrink.
-- On Linux, choosing the 98SE theme no longer crashes KillerShot.
-- On Linux under Wayland, recording a display scaled to 150% or 200% records the area you picked, at full size. A recording also ends and is saved when you stop sharing from the desktop's own button, instead of going on with a still picture. The bar with Pause, Stop and Discard goes away when recording starts, so it's no longer in the video. The tray menu has Stop, Pause and Discard. On a desktop with no tray, such as plain GNOME, the recording shortcut stops it, and so does `killershot recording stop`.
-- On Linux, captures and recordings reach the clipboard when KillerShot was started in the tray or by a capture command, including on GNOME under Wayland with no KillerShot window open. KillerShot also says so when a copy fails.
-- On Linux, dragging files to another disk in the Files view copies them instead of moving them, as on Windows, also when the folder is a link to the other disk. Deleting a folder through such a link works too, and names that differ only in capitals count as two files or folders, also for New folder, thumbnails, favorites and recent folders, and for the file picker's places.
-- On Linux, KillerShot no longer crashes on the first start after a font is installed, as it did on Ubuntu 26.04. Arabic, Persian, Urdu and Hebrew text no longer goes blank when Segoe UI or Courier New is installed.
-- On Linux under Wayland, a window in a scene fills its place and follows when it's resized, instead of sitting small in the top left corner. A see-through terminal shows whole too, and a screen plugged in after the scene opened appears in it.
-- On Linux under Wayland, the bar with Done and Cancel stays out of scrolling captures. It minimizes before the capture starts, and opening it again from the dock or taskbar brings back Done and Cancel.
-- On Linux under Wayland with more than one screen, a recording checks that the screen you shared is the one with the area you picked, and asks again when it isn't. A recording there covers one screen. If KillerShot is closed by force, nothing goes on reading the screen.
-- On Linux, MP4 recordings show their length and real frame size, as on Windows. MP4s record without GStreamer's "bad" plugins installed, and when GStreamer can't write a recording with sound, KillerShot says why instead of freezing.
-- On Linux under GNOME and Wayland, KillerShot no longer stops responding when its window hides with a tooltip open, and a click on its dock icon opens the window while KillerShot is in the tray.
-- On Linux, a window that was closed maximized goes back to its earlier size and place when you restore it. Under X11, a window that was closed on a screen you've since unplugged opens on one that's connected.
-- On Linux, opening a menu on a folder on a network share, or on one that holds a link to a share, no longer freezes the window while the share is slow or unreachable.
-- On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
-- On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
-- On Linux, the film grain covers the whole window on displays scaled above 100%, instead of showing in patches.
-- On Linux, About shows the release date and the publisher, and its text names Linux as well as Windows.
-- On Linux, headings in languages such as Russian and Greek are the same size as on Windows, instead of smaller, and KillerShot's name is level with the file name in the title bar and no longer sits too high in dialogs.
-- In the dialog for files that already exist, Skip and Keep both match the other buttons. The checkbox label on the What's new card is level with its box.
-- In right-to-left languages, shortcuts on menu tiles such as Ctrl+, and Ctrl+Alt+Shift+Left, and drive names in the file picker, keep their symbols in the right order.
-- The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one. The title bar of the shortcuts card no longer covers its List and Keyboard buttons, and that title and About's are in your language.
-- The online guide link on the shortcuts card opens the shortcuts on the help page, instead of the top of the Technical page.
-- Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
-- In the Trash Polka theme on Windows, the artwork behind buttons, the footer and other parts stays lined up with the rest of the window when they move, such as when a card scrolls or you resize the window.
-- Under a Windows contrast theme, the line under the tab you point at in the Files view is in the theme's text color instead of a dimmed gray.
+- Updating from this version on asks about unsaved edits and saves a running recording first, instead of closing KillerShot and losing the edits. About says when the update check fails, and the check still works when your network has used up GitHub's hourly limit.
+- On Linux, clicking in the window no longer freezes KillerShot. It also keeps responding when its window hides with a tooltip open under GNOME and Wayland, and when you open the menu of a folder that is on, or links to, a slow or unreachable network share.
+- On Linux, an unexpected error no longer closes KillerShot with your unsaved edits. Opening the color picker, choosing 98SE, opening a folder with files that aren't pictures, and the first start after a font is installed no longer crash it.
+- On Windows with monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
+- On Linux, pictures with marks, redactions or inserted pictures can be saved and copied, and Print and Resize work. The eyedropper works on X11, and on Wayland desktops that have one.
+- On Linux, the keyboard shortcuts work, the name in the title bar drags the window and its edges resize it. The window opens where you closed it, and under X11 no longer on a screen you've since unplugged.
+- On Linux, Rename, New folder, Cut, Copy, Paste and Delete work in the Files view, and Delete uses the desktop's trash. Dragging files to another disk copies them instead of moving them, and names that differ only in capitals count as two files.
+- On Linux under Wayland, recording a display scaled to 150% or 200% gets the area you picked at full size, and stopping from the desktop's own button saves the recording. The recording bar is no longer in the video, so the tray menu has Stop, Pause and Discard.
+- On Linux, MP4 recordings show their length and real frame size, and they record without GStreamer's "bad" plugins. When GStreamer can't write one with sound, KillerShot says why instead of freezing.
+- On Linux under Wayland, a window in a scene fills its place, the bar with Done and Cancel stays out of scrolling captures, and a recording asks again when you share the wrong screen. Window capture is no longer offered there, because it took the whole screen.
+- On Linux, captures reach the clipboard when KillerShot was started in the tray or by a desktop shortcut, and they can open in the programs you pick or in a new email. Make PDF shows when KillerPDF is installed.
+- On GNOME, Print Screen works right after you give it to KillerShot, and goes back to GNOME right after you turn that off. Under Wayland, Settings no longer lists a key another program has as KillerShot's.
+- On Linux, the language menu lists all 28 languages instead of only English, and menus and messages say file manager and Trash instead of Explorer and Recycle Bin. The slider under the library's carousel moves through the pictures.
+- In right-to-left languages, file names keep their beginning, and sizes, dates and shortcuts such as Ctrl+, read in the right order. On Linux, Arabic, Persian, Urdu and Hebrew text no longer goes blank when Segoe UI or Courier New is installed.
+- In the file picker, long names end in "..." instead of being cut off, pictures are sharp on scaled displays and phone photos are upright. It no longer downloads online-only OneDrive pictures just to show them.
+- The 98SE theme shows Chinese text in a Chinese font, and the shortcuts card's title bar no longer covers its buttons. Trash Polka's artwork stays lined up on Windows when a card scrolls, and film grain on Linux has no gaps on displays scaled above 100%.
 
 ### Changed
-- On Windows, updating from this version on no longer uses PowerShell. The new version puts itself in place, and KillerShot closes only once it's running and ready. If the update fails, the old version reopens and tells you.
-- Updated the encrypted album engine to SQLCipher 4.22.0 (SQLite 3.55.0). Existing albums open unchanged.
-- On Windows, uninstalling a copy installed just for you removes its empty install folder too, and leaves its last temporary file in Temp instead of in `%LOCALAPPDATA%\KillerShot`.
-- On the Light theme, the shadow at the top and bottom of a scrolling list or card is softer.
-- Empty checkboxes and option circles are darker than the surface around them, and dialogs have slightly shorter buttons and their icon closer to the corner.
-- On Windows, Chinese, Japanese and Korean titles and headings are a little smaller, to match the text around them.
-- The keyboard focus ring is an accent ring with thin black and white edges, as in Windows 11. A mouse click hides it, and it shows on Linux too.
+- On Windows, updating from this version on no longer uses PowerShell. If an update fails, the old version reopens and tells you.
+- The encrypted album engine is updated to SQLCipher 4.22.0 (SQLite 3.55.0). Existing albums open unchanged.
+- On Windows, uninstalling a copy installed just for you removes its empty install folder too.
+- The keyboard focus ring is an accent ring with thin black and white edges, and a mouse click hides it. It shows on Linux too.
+- Empty checkboxes and option circles are darker, and the shadow in a scrolling list is softer in Light. On Windows, Chinese, Japanese and Korean headings are a little smaller, to match the text around them.
 
 ### Added
-- Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%, like the mouse wheel over the name in the title bar. Without Shift, the same keys still zoom the picture.
-- The command line works on Linux as `killershot`, with the same commands, JSON output and exit codes as on Windows. Commands that only work with files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
-- On Linux, Trash Polka's artwork shows in dialogs, message boxes and menus, and dialogs have the theme's round corners.
-- On Linux, Alt+drag moves any of KillerShot's windows from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
-- On Linux, the tray menu has the same captures as on Windows, with saved regions, the repeat and interval captures, Save last, Print last and the captures folder. Each row has the icon it has on Windows, in a color that suits the desktop's light or dark setting. Under Wayland, where the desktop doesn't show KillerShot other programs' windows, Window is left out there and in the capture bar, the Capture menu, the shortcuts and the settings, because it took the whole screen.
-- On Linux, right-clicking KillerShot's icon on the dock or taskbar lists Capture, Monitor, All monitors and Record video, in your language. They work with KillerShot open, in the tray or closed, and also on a desktop with no tray, such as plain GNOME. Record video stops a recording that is running. A copy run from a folder or an AppImage has the list after its first start, and its icon no longer goes missing from Plasma's taskbar.
-- On Linux, the file picker shows the desktop's own file icons and disk names, and KillerShot follows the desktop's settings for wheel speed, drag distance and animations.
-- On Linux, screen readers work under Wayland too and read the icon buttons by name. They can go through the captures in the carousel, select one and open it, read and select the marks on a picture, and open a collection's menu, as on Windows.
-- On Linux, while the desktop asks for high contrast, KillerShot shows the Black theme with no film grain or Trash Polka ink, and goes back to your own theme when it stops. Your theme choice isn't changed.
-- A Linux AppImage, KillerShot-x86_64.AppImage, that runs without installing and updates itself, taking only releases signed with the Killer Tools package key.
+- A Linux AppImage, KillerShot-x86_64.AppImage, that runs without installing. It updates itself, taking only releases signed with the Killer Tools package key.
+- The command line works on Linux as `killershot`, and commands that only use files, settings or the library also run without a desktop, such as over SSH. Under Wayland, commands can't capture a window or use the clipboard.
 - On Linux, KillerShot checks for a new release as on Windows. A copy installed from the .deb or .rpm gives the command that updates it, and one unpacked from the .tar.gz opens the release page.
+- On Linux, screen readers work under Wayland too. They can go through the captures in the carousel and open one, and read and select the marks on a picture.
+- On Linux, right-clicking KillerShot's icon on the dock or taskbar offers Capture, Monitor, All monitors and Record video, even while the app is closed. The AppImage and the .tar.gz have the list once they have been started.
+- On Linux, the tray menu has saved regions, repeat and interval captures, Save last, Print last and the captures folder, with an icon on each row.
+- Ctrl+Shift+Plus and Ctrl+Shift+Minus make the whole app bigger or smaller, and Ctrl+Shift+0 puts it back to 100%.
+- On Linux, KillerShot shows the Black theme while the desktop asks for high contrast, then goes back to your own theme. Alt+drag moves a window from anywhere inside it, and Alt+right-drag sizes it, as on Windows.
+- On Linux, the file picker shows the desktop's own file icons and disk names, KillerShot follows the desktop's wheel speed, drag distance and animation settings, and Trash Polka's artwork shows in dialogs and menus.
 
 ## [2.0.0] - 2026-12-18
 
