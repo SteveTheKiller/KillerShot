@@ -950,4 +950,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Kunci akun album ini tidak dapat dibaca. Buka dengan akun pengguna yang membuatnya, atau gunakan salinan yang dilindungi kata sandi.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Diblokir oleh sistem</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Mulai saat saya masuk</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">File dipindahkan ke Tong Sampah.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Folder ini tidak memiliki Tong Sampah, jadi file dihapus secara permanen.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Hapus tangkapan yang dipilih; file folder dipindahkan ke Tong Sampah</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Pindahkan {0} item ke Tong Sampah? Pilihan ini mencakup folder, dan semua isinya ikut dipindahkan.</sys:String>
 </ResourceDictionary>

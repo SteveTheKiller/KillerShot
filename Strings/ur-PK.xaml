@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">اس البم کی اکاؤنٹ کلید نہیں پڑھی جا سکی۔ اسے اسی صارف اکاؤنٹ سے کھولیں جس نے اسے بنایا تھا، یا پاس ورڈ سے محفوظ نقل استعمال کریں۔</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">سسٹم نے بلاک کیا ہے</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">سائن ان کرنے پر شروع کریں</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">فائل ردی میں چلی جاتی ہے۔</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">اس فولڈر کے لیے ردی دستیاب نہیں ہے، اس لیے فائل ہمیشہ کے لیے حذف ہو جاتی ہے۔</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">منتخب کیپچر حذف کریں؛ فولڈر کی فائل ردی میں چلی جاتی ہے</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">کیا {0} آئٹم(ز) ردی میں بھیج دیں؟ انتخاب میں ایک فولڈر شامل ہے، اور اس کے اندر موجود سب کچھ بھی چلا جائے گا۔</sys:String>
 </ResourceDictionary>

@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Az album fiókkulcsa nem olvasható. Nyissa meg az albumot az azt létrehozó felhasználói fiókban, vagy használjon jelszóval védett másolatot.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">A rendszer letiltotta</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Indítás bejelentkezéskor</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">A fájl a Kukába kerül.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ehhez a mappához nincs Kuka, ezért a fájl véglegesen törlődik.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">A kijelölt felvétel törlése; a mappában lévő fájl a Kukába kerül</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Áthelyez {0} elemet a Kukába? A kiválasztás tartalmaz egy mappát, és a benne lévő összes elem is oda kerül.</sys:String>
 </ResourceDictionary>

@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Не вдалося прочитати ключ облікового запису цього альбому. Відкрийте його в обліковому записі користувача, у якому його створено, або використайте копію, захищену паролем.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Заблоковано системою</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Запускати під час входу в систему</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Файл буде переміщено у смітник.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">У цієї папки немає смітника, тому файл буде видалено назавжди.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Видалити вибраний знімок; файл із папки переміщується у смітник</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Перемістити у смітник елементів: {0}? Вибране містить папку, і все всередині неї теж буде переміщено.</sys:String>
 </ResourceDictionary>

@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">לא ניתן היה לקרוא את מפתח החשבון של האלבום הזה. פתחו אותו עם חשבון המשתמש שיצר אותו, או השתמשו בעותק מוגן בסיסמה.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">חסום על ידי המערכת</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">הפעלה בעת הכניסה למערכת</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">הקובץ יועבר לאשפה.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">האשפה אינה זמינה לתיקייה הזו, ולכן הקובץ יימחק לצמיתות.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">מחיקת הצילום שנבחר; קובץ בתיקייה עובר לאשפה</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">להעביר {0} פריטים לאשפה? הבחירה כוללת תיקייה, וכל מה שבתוכה יועבר גם כן.</sys:String>
 </ResourceDictionary>

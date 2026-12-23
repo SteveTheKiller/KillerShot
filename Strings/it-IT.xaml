@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Impossibile leggere la chiave dell’account di questo album. Aprilo con l’account utente che lo ha creato oppure usa una copia protetta da password.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Bloccato dal sistema</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Avvia all'accesso</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Il file viene spostato nel cestino.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Questa cartella non ha un cestino, quindi il file viene eliminato definitivamente.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Elimina l'acquisizione selezionata; un file di cartella va nel cestino</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Spostare {0} elemento/i nel cestino? La selezione include una cartella, e va anche tutto ciò che contiene.</sys:String>
 </ResourceDictionary>

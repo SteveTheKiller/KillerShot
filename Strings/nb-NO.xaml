@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Kontonøkkelen til dette albumet kunne ikke leses. Åpne det med brukerkontoen som opprettet det, eller bruk en passordbeskyttet kopi.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Blokkert av systemet</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Start når jeg logger på</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Filen flyttes til papirkurven.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Denne mappen har ingen papirkurv, så filen slettes for godt.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Slett det valgte opptaket; en mappefil flyttes til papirkurven</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Flytte {0} element(er) til papirkurven? Utvalget inneholder en mappe, og alt i den følger med.</sys:String>
 </ResourceDictionary>

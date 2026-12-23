@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">এই অ্যালবামের অ্যাকাউন্ট কী পড়া যায়নি। যে ব্যবহারকারী অ্যাকাউন্ট দিয়ে এটি তৈরি করা হয়েছে তা দিয়ে খুলুন, অথবা পাসওয়ার্ড দিয়ে সুরক্ষিত একটি কপি ব্যবহার করুন।</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">সিস্টেম ব্লক করেছে</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">সাইন ইন করলে চালু করুন</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">ফাইলটি আবর্জনায় যাবে।</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">এই ফোল্ডারের জন্য কোনো আবর্জনা ফোল্ডার নেই, তাই ফাইলটি স্থায়ীভাবে মুছে যাবে।</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">নির্বাচিত ক্যাপচার মুছুন; ফোল্ডারের ফাইল আবর্জনায় যায়</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} টি আইটেম আবর্জনায় পাঠাবেন? নির্বাচনে একটি ফোল্ডার রয়েছে, এবং তার ভেতরের সবকিছুও যাবে।</sys:String>
 </ResourceDictionary>

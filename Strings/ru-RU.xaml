@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Не удалось прочитать ключ учётной записи этого альбома. Откройте его в учётной записи пользователя, в которой он был создан, или используйте копию, защищённую паролем.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Заблокировано системой</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Запускать при входе в систему</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Файл будет перемещён в корзину.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">У этой папки нет корзины, поэтому файл будет удалён навсегда.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Удалить выбранный снимок; файл из папки перемещается в корзину</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Отправить в корзину элементов: {0}? В выделении есть папка, и всё её содержимое отправится тоже.</sys:String>
 </ResourceDictionary>

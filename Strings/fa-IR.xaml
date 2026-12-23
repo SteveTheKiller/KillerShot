@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">کلید حساب این آلبوم خوانده نشد. آن را با حساب کاربری که ساخته است باز کنید، یا از نسخه‌ای با گذرواژه استفاده کنید.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">سیستم آن را مسدود کرده است</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">اجرا هنگام ورود به سیستم</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">فایل به زباله‌دان منتقل می‌شود.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">این پوشه زباله‌دان ندارد، بنابراین فایل برای همیشه حذف می‌شود.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">حذف عکس انتخاب‌شده؛ پرونده‌ای که در پوشه است به زباله‌دان می‌رود</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} مورد به زباله‌دان منتقل شود؟ انتخاب شامل یک پوشه است و همه چیزهای داخل آن هم منتقل می‌شوند.</sys:String>
 </ResourceDictionary>

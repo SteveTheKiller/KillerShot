@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Der Kontoschlüssel dieses Albums konnte nicht gelesen werden. Öffne es mit dem Benutzerkonto, mit dem es erstellt wurde, oder verwende eine passwortgeschützte Kopie.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Vom System blockiert</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Beim Anmelden starten</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Die Datei wird in den Papierkorb verschoben.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Dieser Ordner hat keinen Papierkorb, die Datei wird also endgültig gelöscht.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Ausgewählte Aufnahme löschen; eine Ordnerdatei wird in den Papierkorb verschoben</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} Element(e) in den Papierkorb verschieben? Die Auswahl enthält einen Ordner, und alles darin geht mit.</sys:String>
 </ResourceDictionary>

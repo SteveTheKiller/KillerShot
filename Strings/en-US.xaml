@@ -952,4 +952,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">This album's account key could not be read. Open it with the user account that created it, or use a password-protected copy.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Blocked by the system</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Start when I sign in</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">The file goes to the Trash.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">This folder has no Trash, so the file is deleted for good.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Delete the selected capture; a folder file goes to the Trash</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Move {0} item(s) to the Trash? The selection includes a folder, and everything inside it goes too.</sys:String>
 </ResourceDictionary>

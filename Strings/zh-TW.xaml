@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">無法讀取此相簿的帳戶金鑰。請使用建立該相簿的使用者帳戶開啟，或使用受密碼保護的副本。</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">已被系統封鎖</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">登入時啟動</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">檔案將移至垃圾桶。</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">此資料夾沒有垃圾桶，檔案將被永久刪除。</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">刪除所選擷取；資料夾中的檔案會移至垃圾桶</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">要將 {0} 個項目移到垃圾桶嗎？所選內容包含資料夾，其中的所有內容也會一併移除。</sys:String>
 </ResourceDictionary>

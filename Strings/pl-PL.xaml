@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Nie można odczytać klucza konta tego albumu. Otwórz go na koncie użytkownika, na którym został utworzony, albo użyj kopii chronionej hasłem.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Zablokowane przez system</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Uruchamiaj po zalogowaniu</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Plik trafi do kosza.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ten folder nie ma kosza, więc plik zostanie usunięty na zawsze.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Usuń zaznaczone zrzuty; plik z folderu trafia do kosza</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Przenieść {0} elementów do kosza? Zaznaczenie obejmuje folder i całą jego zawartość.</sys:String>
 </ResourceDictionary>

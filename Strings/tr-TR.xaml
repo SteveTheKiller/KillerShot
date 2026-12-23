@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Bu albümün hesap anahtarı okunamadı. Albümü oluşturan kullanıcı hesabıyla açın veya parola korumalı bir kopya kullanın.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Sistem tarafından engellendi</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Oturum açtığımda başlat</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Dosya çöpe taşınır.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Bu klasör için çöp kullanılamıyor, bu yüzden dosya kalıcı olarak silinir.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Seçili yakalamayı sil; klasördeki dosya çöpe gider</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} öğe çöpe taşınsın mı? Seçim bir klasör içeriyor ve içindeki her şey de taşınacak.</sys:String>
 </ResourceDictionary>

@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Det här albumets kontonyckel kunde inte läsas. Öppna det med användarkontot som skapade det, eller använd en lösenordsskyddad kopia.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Blockerad av systemet</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Starta när jag loggar in</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Filen flyttas till papperskorgen.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Den här mappen har ingen papperskorg, så filen tas bort för gott.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Ta bort den markerade skärmbilden; en fil från en mapp hamnar i papperskorgen</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Vill du flytta {0} objekt till papperskorgen? Markeringen innehåller en mapp, och allt i den flyttas också.</sys:String>
 </ResourceDictionary>

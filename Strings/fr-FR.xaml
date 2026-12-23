@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">La clé de compte de cet album n’a pas pu être lue. Ouvrez-le avec le compte utilisateur qui l’a créé ou utilisez une copie protégée par mot de passe.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Bloqué par le système</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Lancer à l'ouverture de session</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Le fichier est placé dans la corbeille.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ce dossier n'a pas de corbeille : le fichier sera supprimé définitivement.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Supprimer la capture sélectionnée ; un fichier de dossier va dans la corbeille</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Envoyer {0} élément(s) à la corbeille ? La sélection contient un dossier, et tout son contenu part avec.</sys:String>
 </ResourceDictionary>

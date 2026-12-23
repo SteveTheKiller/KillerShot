@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Não foi possível ler a chave da conta deste álbum. Abra-o com a conta de usuário que o criou ou use uma cópia protegida por senha.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Bloqueada pelo sistema</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Iniciar ao entrar na sessão</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">O arquivo vai para a lixeira.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Esta pasta não tem lixeira, então o arquivo será excluído para sempre.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Excluir a captura selecionada; um arquivo de pasta vai para a lixeira</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Mover {0} item(ns) para a lixeira? A seleção inclui uma pasta, e tudo dentro dela também será movido.</sys:String>
 </ResourceDictionary>

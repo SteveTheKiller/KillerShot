@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Klíč účtu tohoto alba nelze přečíst. Otevřete je pod uživatelským účtem, který je vytvořil, nebo použijte kopii chráněnou heslem.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Zablokováno systémem</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Spouštět po přihlášení</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Soubor se přesune do koše.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Tato složka nemá koš, takže se soubor odstraní natrvalo.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Odstranit vybraný snímek; soubor ze složky se přesune do koše</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Přesunout {0} položek do koše? Výběr obsahuje složku a půjde i vše, co je v ní.</sys:String>
 </ResourceDictionary>

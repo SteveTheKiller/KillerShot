@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Бұл альбомның тіркелгі кілтін оқу мүмкін болмады. Оны жасаған пайдаланушы тіркелгісімен ашыңыз немесе құпиясөзбен қорғалған көшірмені пайдаланыңыз.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Жүйе бөгеген</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Жүйеге кіргенде іске қосу</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Файл қоқыс шелегіне жіберіледі.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Бұл қалтада қоқыс шелегі жоқ, сондықтан файл біржола жойылады.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Таңдалған түсірілімді жою; қалтадағы файл қоқыс шелегіне жіберіледі</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} элемент қоқыс шелегіне жіберілсін бе? Таңдауда қалта бар, оның ішіндегінің бәрі де кетеді.</sys:String>
 </ResourceDictionary>

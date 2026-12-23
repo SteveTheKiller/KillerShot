@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">无法读取此相册的账户密钥。请使用创建该相册的用户账户打开，或使用受密码保护的副本。</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">已被系统阻止</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">登录时启动</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">文件将移到回收站。</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">此文件夹没有回收站，文件将被永久删除。</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">删除所选截图；文件夹中的文件会移到回收站</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">要将 {0} 个项目移到回收站吗？所选内容包含文件夹，其中的所有内容也会一并移除。</sys:String>
 </ResourceDictionary>

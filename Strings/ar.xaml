@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">تعذرت قراءة مفتاح حساب هذا الألبوم. افتحه بحساب المستخدم الذي أنشأه، أو استخدم نسخة محمية بكلمة مرور.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">محظور من قبل النظام</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">التشغيل عند تسجيل الدخول</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">سينتقل الملف إلى المهملات.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">لا تتوفر المهملات لهذا المجلد، لذلك سيُحذف الملف نهائيًا.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">حذف اللقطة المحددة؛ ينتقل ملف المجلد إلى المهملات</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">هل تريد نقل {0} عنصر إلى المهملات؟ يتضمن التحديد مجلدًا، وسيُنقل كل ما بداخله أيضًا.</sys:String>
 </ResourceDictionary>

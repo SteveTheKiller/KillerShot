@@ -940,4 +940,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">Ključa računa za ta album ni bilo mogoče prebrati. Odpri ga z uporabniškim računom, s katerim je bil ustvarjen, ali uporabi kopijo, zaščiteno z geslom.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Blokiral je sistem</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Zaženi ob prijavi</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">Datoteka bo premaknjena v smeti.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Za to mapo smeti niso na voljo, zato bo datoteka trajno izbrisana.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Izbriši izbrani posnetek; datoteka iz mape gre v smeti</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Premaknem {0} elementov v smeti? Izbor vključuje mapo, zato bo premaknjena tudi vsa njena vsebina.</sys:String>
 </ResourceDictionary>

@@ -458,7 +458,9 @@ internal static partial class CaptureLibrary
 
     /// <summary>Albums use SQLite's write-ahead log, so a long read such as a recording export never
     /// blocks a write. The log's shared-memory file does not work over a network share, so an
-    /// album folder there is refused with a plain message instead of risking the album.</summary>
+    /// album folder there is refused with a plain message instead of risking the album. On Linux nothing is
+    /// refused: the album is always in the person's own home folder, and refusing would lock out
+    /// everyone whose home is on a server.</summary>
     private static void RequireLocalAlbumFolder(string path)
     {
         string full = Path.GetFullPath(path);

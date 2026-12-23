@@ -947,4 +947,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">No se pudo leer la clave de cuenta de este álbum. Ábrelo con la cuenta de usuario que lo creó o usa una copia protegida por contraseña.</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">Bloqueado por el sistema</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">Iniciar al iniciar sesión</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">El archivo se envía a la papelera.</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">Esta carpeta no tiene papelera, así que el archivo se elimina para siempre.</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">Eliminar la captura seleccionada; un archivo de carpeta va a la papelera</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">¿Enviar {0} elemento(s) a la papelera? La selección incluye una carpeta, y todo su contenido va también.</sys:String>
 </ResourceDictionary>

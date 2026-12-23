@@ -950,4 +950,8 @@
     <sys:String x:Key="Str_Album_KeyUnavailableLinux">इस एल्बम की खाता कुंजी पढ़ी नहीं जा सकी। इसे उसी उपयोगकर्ता खाते से खोलें जिसने इसे बनाया था, या पासवर्ड से सुरक्षित प्रति इस्तेमाल करें।</sys:String>
     <sys:String x:Key="Str_Scene_BlockedLinux">सिस्टम ने अवरुद्ध किया है</sys:String>
     <sys:String x:Key="Str_About_StartWithWindowsLinux">साइन इन करने पर शुरू करें</sys:String>
+    <sys:String x:Key="Str_Lib_RecycleDetailLinux">फ़ाइल रद्दी में चली जाती है।</sys:String>
+    <sys:String x:Key="Str_Lib_PermanentDetailLinux">इस फ़ोल्डर के लिए रद्दी उपलब्ध नहीं है, इसलिए फ़ाइल हमेशा के लिए हटा दी जाती है।</sys:String>
+    <sys:String x:Key="Str_KS_DeleteCaptureLinux">चुना गया कैप्चर हटाएँ; फ़ोल्डर की फ़ाइल रद्दी में जाती है</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} आइटम रद्दी में भेजें? चयन में एक फ़ोल्डर शामिल है, और उसके अंदर का सब कुछ भी चला जाएगा।</sys:String>
 </ResourceDictionary>
