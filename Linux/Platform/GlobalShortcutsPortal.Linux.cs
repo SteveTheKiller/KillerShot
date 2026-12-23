@@ -42,10 +42,12 @@ internal sealed class GlobalShortcutsPortal : IDisposable
                 // Only the portal's own presses: without Sender any program on the session bus could fake one.
                 new MatchRule { Type = MessageType.Signal, Sender = Portal.Bus, Path = Portal.Path, Interface = Interface, Member = "Activated" },
                 static (m, _) => { var r = m.GetBodyReader(); return (r.ReadObjectPathAsString(), r.ReadString()); },
-                (Exception? lost, (string Session, string Id) press, object? _, object? _) =>
+                got =>
                 {
-                    if (lost == null && press.Session == session && Enum.TryParse<ShortcutAction>(press.Id, out var action)) pressed(action);
-                }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+                    if (!got.HasValue) return;
+                    var (on, id) = got.Value;
+                    if (on == session && Enum.TryParse<ShortcutAction>(id, out var action)) pressed(action);
+                }, emitOnCapturedContext: false).ConfigureAwait(false);
             // The person can give KillerShot a key, or take one away, in the desktop's own settings at any time.
             portal._changes = await bus.AddMatchAsync(
                 new MatchRule { Type = MessageType.Signal, Sender = Portal.Bus, Path = Portal.Path, Interface = Interface, Member = "ShortcutsChanged" },
@@ -63,12 +65,12 @@ internal sealed class GlobalShortcutsPortal : IDisposable
                     }
                     return (on, keys);
                 },
-                (Exception? lost, (string Session, Dictionary<ShortcutAction, string> Keys) now, object? _, object? _) =>
+                now =>
                 {
-                    if (lost != null || now.Session != session) return;
-                    portal.Bound = now.Keys;
+                    if (!now.HasValue || now.Value.on != session) return;
+                    portal.Bound = now.Value.keys;
                     changed();
-                }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+                }, emitOnCapturedContext: false).ConfigureAwait(false);
             token = Portal.Token();
             // The desktop's binding dialog waits on the person, so give it time.
             var bound = await Portal.RequestAsync(bus, token, BindShortcuts(bus, session, token, wanted), TimeSpan.FromMinutes(5)).ConfigureAwait(false);

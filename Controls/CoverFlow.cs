@@ -113,14 +113,10 @@ internal sealed partial class CoverFlow :
         nameof(MaximumIndex), typeof(int), typeof(CoverFlow), new PropertyMetadata(0));
 #else
     // Avalonia's own typed property coerces and binds both ways; the kit's WPF-shaped registration does neither.
-    public static readonly Avalonia.StyledProperty<int> SelectedIndexProperty = Watched(Avalonia.AvaloniaProperty.Register<CoverFlow, int>(
-        nameof(SelectedIndex), 0, defaultBindingMode: Avalonia.Data.BindingMode.TwoWay, coerce: (d, value) => (int)CoerceSelectedIndex(d, value)));
+    public static readonly Avalonia.StyledProperty<int> SelectedIndexProperty = Avalonia.AvaloniaProperty.Register<CoverFlow, int>(
+        nameof(SelectedIndex), 0, defaultBindingMode: Avalonia.Data.BindingMode.TwoWay, coerce: (d, value) => (int)CoerceSelectedIndex(d, value));
 
-    private static Avalonia.StyledProperty<int> Watched(Avalonia.StyledProperty<int> property)
-    {
-        property.Changed.AddClassHandler<CoverFlow>((d, e) => OnSelectedIndexChanged(d, new(e.Property, e.OldValue, e.NewValue)));
-        return property;
-    }
+    static CoverFlow() => SelectedIndexProperty.Changed.AddClassHandler<CoverFlow>((d, e) => OnSelectedIndexChanged(d, new(e.Property, e.OldValue, e.NewValue)));
 
     // Typed too: a binding finds a property by its plain name, which the kit's registration does not keep.
     public static readonly Avalonia.StyledProperty<int> MaximumIndexProperty = Avalonia.AvaloniaProperty.Register<CoverFlow, int>(nameof(MaximumIndex));

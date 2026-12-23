@@ -31,11 +31,7 @@ internal static class Portal
         using var watch = await bus.AddMatchAsync(
             new MatchRule { Type = MessageType.Signal, Path = request, Interface = RequestInterface, Member = "Response" },
             static (m, _) => { var r = m.GetBodyReader(); return (r.ReadUInt32(), r.ReadDictionaryOfStringToVariantValue()); },
-            (Exception? lost, (uint Code, Dictionary<string, VariantValue> Results) answer, object? _, object? _) =>
-            {
-                if (lost != null) done.TrySetException(lost);
-                else done.TrySetResult(answer);
-            }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+            answer => { if (answer.HasValue) done.TrySetResult(answer.Value); }, emitOnCapturedContext: false).ConfigureAwait(false);
         await bus.CallMethodAsync(call).ConfigureAwait(false);
         var finished = await Task.WhenAny(done.Task, Task.Delay(wait)).ConfigureAwait(false);
         if (finished != done.Task) throw new InvalidOperationException("The desktop did not answer.");

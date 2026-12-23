@@ -114,7 +114,7 @@ internal sealed class ScreenCastStream : IDisposable
             // Stopping from the desktop's own sharing button closes the session and leaves pipewiresrc running.
             var over = new TaskCompletionSource();
             await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Path = session, Interface = "org.freedesktop.portal.Session", Member = "Closed" },
-                static (_, _) => true, (Exception? _, bool _, object? _, object? _) => over.TrySetResult(), null, null, false, ObserverFlags.None).ConfigureAwait(false);
+                _ => { over.TrySetResult(); }, emitOnCapturedContext: false).ConfigureAwait(false);
             token = Portal.Token();
             await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor, types, tokenKey), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             token = Portal.Token();

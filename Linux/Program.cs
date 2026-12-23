@@ -123,7 +123,7 @@ public partial class App : Application
         KillerFamily.Accessibility.DesktopMotion.Watch();
         CursorTheme.PlaceTips();
         IconTheme.Watch();   // the desktop's icon theme for the file picker, which GNOME gives only through the portal
-        var life = (IClassicDesktopStyleApplicationLifetime)ApplicationLifetime!;
+        var life = ApplicationLifetime as IClassicDesktopStyleApplicationLifetime ?? throw new InvalidOperationException("KillerShot runs as a desktop app only.");
         // Quitting is RequestExit's call, as on Windows: a capture overlay closing while the editor is
         // hidden, or a capture started from the command line with no editor, must not end the app.
         life.ShutdownMode = ShutdownMode.OnExplicitShutdown;

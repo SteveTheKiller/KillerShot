@@ -66,7 +66,7 @@ internal static class Program
         type.GetField("Args", All)!.SetValue(null, new[] { "--theme", "Dark" });
         // No desktop lifetime here, so the app's own start stops at its last step; the kit is loaded below.
         try { builder.SetupWithoutStarting(); }
-        catch (NullReferenceException) { }
+        catch (InvalidOperationException) { }
         type.GetMethod("InitializeKit", All)!.Invoke(null, null);
         if (keys)
         {

@@ -143,12 +143,13 @@ internal static class SecretStore
         using var watch = await bus.AddMatchAsync(
             new MatchRule { Type = MessageType.Signal, Path = prompt.ToString(), Interface = PromptInterface, Member = "Completed" },
             static (m, _) => { var r = m.GetBodyReader(); return (r.ReadBool(), r.ReadVariantValue()); },
-            (Exception? lost, (bool Dismissed, VariantValue Result) answer, object? _, object? _) =>
+            answer =>
             {
-                if (lost != null) done.TrySetException(lost);
-                else if (answer.Dismissed) done.TrySetException(new CryptographicException("The keyring prompt was dismissed."));
-                else done.TrySetResult(answer.Result);
-            }, null, null, false, ObserverFlags.None).ConfigureAwait(false);
+                if (!answer.HasValue) return;
+                var (dismissed, result) = answer.Value;
+                if (dismissed) done.TrySetException(new CryptographicException("The keyring prompt was dismissed."));
+                else done.TrySetResult(result);
+            }, emitOnCapturedContext: false).ConfigureAwait(false);
         await bus.CallMethodAsync(Call(bus, prompt.ToString(), PromptInterface, "Prompt", "s", (ref MessageWriter w) => w.WriteString(""))).ConfigureAwait(false);
         return await done.Task.ConfigureAwait(false);
     }

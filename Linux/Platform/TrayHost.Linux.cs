@@ -404,8 +404,8 @@ internal sealed class TrayHost : IDisposable
                 _listening = true;
                 await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Interface = Service, Path = Root, Member = "ActionInvoked" },
                     static (m, _) => m.GetBodyReader().ReadUInt32(),
-                    (Exception? lost, uint id, object? _, object? _) => { if (lost == null && id == _shown) Avalonia.Threading.Dispatcher.UIThread.Post(Clicked); },
-                    null, null, false, ObserverFlags.None);
+                    chosen => { if (chosen.HasValue && chosen.Value == _shown) Avalonia.Threading.Dispatcher.UIThread.Post(Clicked); },
+                    emitOnCapturedContext: false);
                 _markup = (await bus.CallMethodAsync(Capabilities(bus), static (m, _) => m.GetBodyReader().ReadArrayOfString(), null)).Contains("body-markup");
             }
             // Where the body may hold markup, a file name's own < and & are text.

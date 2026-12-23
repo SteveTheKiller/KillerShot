@@ -75,15 +75,15 @@ internal sealed partial class CollectionBrowser
         item.PropertyChanged += (_, e) =>
         {
             if (e.Property == AvListBoxItem.IsSelectedProperty || e.Property == IsPointerOverProperty || e.Property == DropHighlight.IsActiveProperty) Paint();
-            else if (e.Property == DataContextProperty) Name(item);
+            else if (e.Property == DataContextProperty) NameRow(item);
         };
         Paint();
-        Name(item);
+        NameRow(item);
         return new Avalonia.Controls.Grid { Children = { row, grain, content } };
     }
 
     /// <summary>Screen readers hear the collection's name and count, as the Windows row's binding gives them.</summary>
-    private static void Name(AvListBoxItem item)
+    private static void NameRow(AvListBoxItem item)
     {
         if (item.DataContext is CollectionChoice choice) AutomationProperties.SetName(item, choice.AccessibleName);
     }
