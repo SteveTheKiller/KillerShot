@@ -15,11 +15,11 @@ public partial class MainWindow
     {
         if (WindowState != WindowState.Normal || Height <= OpeningHeight) return;
         if (Screens.ScreenFromWindow(this) is not { } screen) return;
-        double scale = screen.Scaling;
-        double areaTop = screen.WorkingArea.Y / scale, areaHeight = screen.WorkingArea.Height / scale;
+        // Height is in the app's units, and Top in pixels.
+        double areaHeight = screen.WorkingArea.Height / screen.Scaling;
         if (Height < areaHeight * 0.85) return;
         Height = OpeningHeight;
-        Top = areaTop + (areaHeight - OpeningHeight) / 2;
+        Top = screen.WorkingArea.Y + (areaHeight - OpeningHeight) / 2 * screen.Scaling;
     }
 #else
     partial void BeforeWorkAreaFit()

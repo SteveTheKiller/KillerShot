@@ -31,7 +31,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - On Linux under Wayland with more than one screen, a recording checks that the screen you shared is the one with the area you picked, and asks again when it isn't. A recording there covers one screen. If KillerShot is closed by force, nothing goes on reading the screen.
 - On Linux, MP4 recordings show their length and real frame size, as on Windows. MP4s record without GStreamer's "bad" plugins installed, and when GStreamer can't write a recording with sound, KillerShot says why instead of freezing.
 - On Linux under GNOME and Wayland, KillerShot no longer stops responding when its window hides with a tooltip open, and a click on its dock icon opens the window while KillerShot is in the tray.
-- On Linux, a window that was closed maximized goes back to its earlier size and place when you restore it.
+- On Linux, a window that was closed maximized goes back to its earlier size and place when you restore it. Under X11, a window that was closed on a screen you've since unplugged opens on one that's connected.
 - On Linux, opening a menu on a folder on a network share no longer freezes the window while the share is slow or unreachable.
 - On Linux, the slider under the library's carousel moves through the pictures, its handle follows, and a click on its track goes to that picture.
 - On Linux under Wayland, `killershot record` stops on Ctrl+C while the desktop asks for permission, and saying no there returns exit code 3, as the help says.
