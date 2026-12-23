@@ -14,12 +14,17 @@ public partial class MainWindow
     partial void BeforeWorkAreaFit()
     {
         if (WindowState != WindowState.Normal || Height <= OpeningHeight) return;
-        if (Screens.ScreenFromWindow(this) is not { } screen) return;
+        // A window saved on a screen that is gone is on none, and WorkAreaFit brings it back onto the nearest under X11.
+        bool x11 = TryGetPlatformHandle()?.HandleDescriptor == "XID";
+        var nearest = x11 ? Screens.All.MinBy(s => Math.Pow(s.Bounds.Center.X - Left, 2) + Math.Pow(s.Bounds.Center.Y - Top, 2)) : null;
+        if ((Screens.ScreenFromWindow(this) ?? nearest) is not { } screen) return;
         // Height is in the app's units, and Top in pixels.
         double areaHeight = screen.WorkingArea.Height / screen.Scaling;
         if (Height < areaHeight * 0.85) return;
         Height = OpeningHeight;
-        Top = screen.WorkingArea.Y + (areaHeight - OpeningHeight) / 2 * screen.Scaling;
+        // After the new height is in place: a desktop pushes a window that is still tall back up.
+        double top = screen.WorkingArea.Y + (areaHeight - OpeningHeight) / 2 * screen.Scaling;
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => Top = top, Avalonia.Threading.DispatcherPriority.Background);
     }
 #else
     partial void BeforeWorkAreaFit()

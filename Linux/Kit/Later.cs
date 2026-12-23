@@ -183,19 +183,38 @@ namespace KillerFamily.Windowing
         internal static Func<Window, IReadOnlyList<Monitor>> Monitors = window => window.TryGetPlatformHandle()?.HandleDescriptor == "XID"
             ? [.. window.Screens.All.Select(s => new Monitor(s.Bounds, s.WorkingArea, s.Scaling))] : [];
 
-        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Window, object> Watched = new();
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Window, Avalonia.Threading.DispatcherTimer> Waiting = new();
 
+        /// <summary>
+        /// A desktop that brings windows back itself gets the time to do it, so the two don't both move one: the window has
+        /// to be still for half a second first, counted from when the app is done starting. After that it is left alone.
+        /// </summary>
         internal static void Fit(Window window, bool keepMargin = true)
         {
-            // One that opened maximized shows its own place only when it is restored.
-            if (Watched.TryAdd(window, window))
-                window.PropertyChanged += (_, e) => { if (e.Property == Window.WindowStateProperty) Later(window); };
-            Later(window);
-        }
+            if (!Waiting.TryGetValue(window, out var timer))
+            {
+                // Background, so that a move the desktop already made is known before this looks.
+                timer = new(Avalonia.Threading.DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(500) };
+                Waiting.Add(window, timer);
+                timer.Tick += (_, _) => { timer.Stop(); BringBack(window); };
+                window.PositionChanged += (_, _) => Again();
+                window.PropertyChanged += (_, e) =>
+                {
+                    if (e.Property == TopLevel.ClientSizeProperty) Again();
+                    // One that opened maximized shows its own place only when it is restored.
+                    else if (e.Property == Window.WindowStateProperty) Start();
+                };
+            }
+            Start();
 
-        /// <summary>A desktop that brings windows back itself gets the time to do it, so the two don't both move one.</summary>
-        private static void Later(Window window) =>
-            Avalonia.Threading.DispatcherTimer.RunOnce(() => BringBack(window), TimeSpan.FromMilliseconds(300));
+            void Again() { if (timer.IsEnabled) Start(); }
+            void Start()
+            {
+                timer.Stop();
+                timer.Start();
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (timer.IsEnabled) { timer.Stop(); timer.Start(); } }, Avalonia.Threading.DispatcherPriority.Background);
+            }
+        }
 
         private static void BringBack(Window window)
         {
