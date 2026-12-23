@@ -61,11 +61,11 @@ internal static class MenuEntry
                     if (!File.Exists(picture))
                     {
                         Directory.CreateDirectory(pictures);
-                        File.WriteAllBytes(picture, icon);
+                        Put(picture, icon);
                     }
                     else if (Wrote(picture, written, icon) && !(there = File.ReadAllBytes(picture)).AsSpan().SequenceEqual(icon))
                     {
-                        File.WriteAllBytes(picture, icon);
+                        Put(picture, icon);
                         there = icon;
                     }
                 }
@@ -76,6 +76,18 @@ internal static class MenuEntry
                 File.WriteAllText(own, entry);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+    }
+
+    // A disk that fills up leaves no half-written icon, which a later start would take for the person's own.
+    private static void Put(string picture, byte[] icon)
+    {
+        string part = picture + ".part";
+        try
+        {
+            File.WriteAllBytes(part, icon);
+            File.Move(part, picture, overwrite: true);
+        }
+        catch { File.Delete(part); throw; }
     }
 
     // Whether the icon is one KillerShot put there: this version's, or the one the entry was written with.

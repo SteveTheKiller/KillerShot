@@ -102,14 +102,27 @@ internal static class Program
             Keep("/new/KillerShot");
             byte[] first = icon;
             icon = [6, 7, 8];
-            Keep("/new/KillerShot");
+            // Written over, it would be left broken by a full disk, and then taken for the person's own at every later start.
+            // Windows doesn't let an open file be swapped, so there this only checks the outcome.
+            using (var open = OperatingSystem.IsWindows() ? null : File.OpenRead(picture))
+            {
+                Keep("/new/KillerShot");
+                byte[] before = new byte[8];
+                if (open != null) Say("the older icon is swapped for a finished one, never written over", before[..open.ReadAtLeast(before, 8, false)].SequenceEqual(first));
+            }
             Say("another version brings its icon", Has(icon));
+            Say("and leaves nothing else beside it", Directory.GetFileSystemEntries(Path.GetDirectoryName(picture)!).Length == 1);
             byte[] second = icon;
             icon = [10, 11];
-            File.SetAttributes(picture, FileAttributes.ReadOnly);
+            void Locked(bool locked)
+            {
+                if (OperatingSystem.IsWindows()) File.SetAttributes(picture, locked ? FileAttributes.ReadOnly : FileAttributes.Normal);
+                else File.SetUnixFileMode(Path.GetDirectoryName(picture)!, UnixFileMode.UserRead | UnixFileMode.UserExecute | (locked ? 0 : UnixFileMode.UserWrite));
+            }
+            Locked(true);
             Keep("/new/KillerShot");
             bool kept = Has(second);
-            File.SetAttributes(picture, FileAttributes.Normal);
+            Locked(false);
             Keep("/new/KillerShot");
             Say("one that couldn't be replaced is replaced at a later start", kept && Has(icon));
             File.WriteAllBytes(picture, other);
