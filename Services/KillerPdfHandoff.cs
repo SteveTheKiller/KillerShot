@@ -80,7 +80,6 @@ internal static class KillerPdfHandoff
     /// big Screenshots folder costs no more than an empty one.</summary>
     internal static bool HasImages(string folder)
     {
-        static bool IsImage(string file) => ImageExtensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase);
         try
         {
 #if WINDOWS
