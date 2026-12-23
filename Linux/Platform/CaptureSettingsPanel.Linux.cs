@@ -81,12 +81,22 @@ public partial class MainWindow
 
     private void TogglePrintScreenOwner()
     {
-        if (Services.GnomeScreenshotKeys.HandedOver) Services.GnomeScreenshotKeys.GiveBack();
+        StopRecording(apply: null);
+        if (Services.GnomeScreenshotKeys.HandedOver)
+        {
+            // On X11 GNOME takes a key back a moment after its setting changes, and only if nobody holds it then.
+            _shortcutHost?.Suspend();
+            Services.GnomeScreenshotKeys.GiveBack();
+            if (!DesktopSession.IsWayland) Thread.Sleep(300);
+            _shortcutHost?.Resume();
+        }
         else
         {
             Services.GnomeScreenshotKeys.HandOver();
             _shortcutHost?.ClaimFreedKeys();
         }
-        UpdatePrintScreenOwner();
+        // On X11 the rows name the keys another program holds.
+        if (DesktopSession.IsWayland) UpdatePrintScreenOwner();
+        else BuildShortcutRows();
     }
 }

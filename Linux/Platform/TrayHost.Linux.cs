@@ -238,25 +238,26 @@ internal sealed class TrayHost : IDisposable
     /// </summary>
     public void RegisterShortcuts()
     {
-        ClaimShortcuts();
+        ClaimShortcuts(false);
         Relocalize();   // the menu shows the keys that work
     }
 
-    /// <summary>Asks for the same keys again after GNOME let go of some. It refuses a key it still holds without saying so,
-    /// and never tries that key again by itself.</summary>
+    /// <summary>Asks for the same keys again after GNOME let go of some. Its portal refuses a key GNOME still holds without
+    /// saying so, and never tries that key again by itself.</summary>
     internal void ClaimFreedKeys()
     {
         _portalKeys = null;
-        RegisterShortcuts();
+        ClaimShortcuts(true);
+        Relocalize();
     }
 
-    private void ClaimShortcuts()
+    private void ClaimShortcuts(bool freed)
     {
         _hotkeys?.Dispose();
         _hotkeys = null;
         _failed.Clear();
         _failedActions.Clear();
-        bool freed = GnomeScreenshotKeys.MatchSession();
+        freed |= GnomeScreenshotKeys.MatchSession();
         if (DesktopSession.IsWayland) { RegisterPortalShortcuts(); return; }
         if (_suspended) return;
         var wanted = new Dictionary<ShortcutAction, Shortcut>();
@@ -275,8 +276,8 @@ internal sealed class TrayHost : IDisposable
             Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, front));
         }, out refused);
         _hotkeys = Grab(out var taken);
-        // GNOME lets go of its window key a moment after the setting changes.
-        for (int tries = 0; freed && tries < 5 && taken.Contains(ShortcutAction.Window); tries++)
+        // GNOME lets go of a key a moment after its setting changes.
+        for (int tries = 0; freed && tries < 5 && taken.Count > 0; tries++)
         {
             _hotkeys.Dispose();
             Thread.Sleep(50);

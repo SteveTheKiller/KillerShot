@@ -371,7 +371,11 @@ internal static class Program
         Say($"at the next start it {(offered ? "goes with the rest" : "stays there")}", Are("[]", "[]", taken));
         Call("GiveBack");
         Say("and giving back works after that", Are(own));
-        if (offered && Environment.GetEnvironmentVariable("KEYS_DISPLAY") is { Length: > 0 } display && display == Environment.GetEnvironmentVariable("DISPLAY")) SlowRelease();
+        if (offered && Environment.GetEnvironmentVariable("KEYS_DISPLAY") is { Length: > 0 } display && display == Environment.GetEnvironmentVariable("DISPLAY"))
+        {
+            SlowRelease();
+            Button();
+        }
         Directory.Delete(folder, true);
 
         void WindowKeyLeft()
@@ -386,14 +390,8 @@ internal static class Program
         {
             WindowKeyLeft();
             T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [Action("Window"), "Alt+Print Screen"]);
-            object?[] key = ["Alt+Print Screen", null];
-            T("Services.Shortcut").GetMethod("TryParse", All)!.Invoke(null, key);
-            var held = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(int), key[1]!.GetType()))!;
-            held.Add(0, key[1]);
-            object?[] hold = [held, (Action<int>)(_ => { }), null];
-            var gnome = (IDisposable)T("Capture.X11Hotkeys").GetConstructors(All)
-                .Single(c => c.GetParameters().ElementAtOrDefault(1)?.ParameterType == typeof(Action<int>)).Invoke(hold);
-            Say("the stand-in for GNOME holds the window key", ((IReadOnlyList<int>)hold[2]!).Count == 0);
+            var gnome = Hold("Alt+Print Screen", out bool has);
+            Say("the stand-in for GNOME holds the window key", has);
             var release = Task.Run(() =>
             {
                 while (File.ReadAllText(Path.Combine(folder, "screenshot-window")) != "[]") Thread.Sleep(5);
@@ -403,8 +401,68 @@ internal static class Program
             host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
             release.Wait();
             Say("a window key GNOME is still letting go of isn't reported as another program's",
-                ((IReadOnlyList<string>)host.GetType().GetProperty("FailedShortcuts", All)!.GetValue(host)!).Count == 0);
+                Refused(host) == 0);
             ((IDisposable)host).Dispose();
+        }
+
+        // The button in Settings, where KillerShot grabs Print itself. GNOME follows its setting a moment later, and tries
+        // only once to take a key back.
+        void Button()
+        {
+            Put("['Print']", "['<Shift>Print']", "['<Alt>Print']");
+            for (int i = 0; i < 3; i++) Kept(i, null);
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [Action("Window"), ""]);
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [Action("LastMode"), "Print Screen"]);
+            string setting = Path.Combine(folder, "show-screenshot-ui");
+            IDisposable? held = Hold("Print Screen", out bool has);
+            bool done = false;
+            var gnome = Task.Run(() =>
+            {
+                while (!Volatile.Read(ref done))
+                {
+                    Thread.Sleep(5);
+                    bool wants = File.ReadAllText(setting) is { Length: > 2 };
+                    if (wants == (held != null)) continue;
+                    Thread.Sleep(100);
+                    if (wants) held = Hold("Print Screen", out has);
+                    else { held!.Dispose(); held = null; has = false; }
+                }
+                held?.Dispose();
+            });
+            var tray = Activator.CreateInstance(T("Shell.TrayHost"), true)!;
+            tray.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(tray, null);
+            var window = (Window)T("Shell.MainWindow").GetConstructors(All).Single(c => c.GetParameters().Length == 1).Invoke([tray]);
+            window.Show();
+            window.GetType().GetMethod("ShowCaptureSettings", All, [])!.Invoke(window, null);
+            Pump();
+            bool InUse() => ((Control)window.GetType().GetField("ShortcutConflictText", All)!.GetValue(window)!).IsVisible;
+            void Click() { window.GetType().GetMethod("PrintScreenOwner_Click", All)!.Invoke(window, [null, null]); Pump(); Thread.Sleep(300); }
+            Say("under X11, Print is GNOME's at first", has && Refused(tray) == 1 && InUse());
+            Click();
+            Say("under X11, Print is KillerShot's once GNOME gave it up", !has && Refused(tray) == 0 && !InUse());
+            Click();
+            Say("under X11, GNOME can take Print back", has && Refused(tray) == 1 && InUse());
+            Click();
+            Say("under X11, Print can change hands again", !has && Refused(tray) == 0 && !InUse());
+            window.Close();
+            ((IDisposable)tray).Dispose();
+            Volatile.Write(ref done, true);
+            gnome.Wait();
+        }
+
+        int Refused(object tray) => ((IReadOnlyList<string>)tray.GetType().GetProperty("FailedShortcuts", All)!.GetValue(tray)!).Count;
+
+        IDisposable Hold(string text, out bool has)
+        {
+            object?[] key = [text, null];
+            T("Services.Shortcut").GetMethod("TryParse", All)!.Invoke(null, key);
+            var keys = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(int), key[1]!.GetType()))!;
+            keys.Add(0, key[1]);
+            object?[] hold = [keys, (Action<int>)(_ => { }), null];
+            var grab = (IDisposable)T("Capture.X11Hotkeys").GetConstructors(All)
+                .Single(c => c.GetParameters().ElementAtOrDefault(1)?.ParameterType == typeof(Action<int>)).Invoke(hold);
+            has = ((IReadOnlyList<int>)hold[2]!).Count == 0;
+            return grab;
         }
     }
 
