@@ -531,10 +531,13 @@ try {
         Write-Host "Retry only this step with: & '$packageRepo' -Repo KillerShot -Tag $Tag -Deb '$deb' -Rpm '$rpm'" -ForegroundColor Yellow
     }
 
+    # The release is already public, so a Store failure is reported with the exact retry command
+    # instead of skipping the landing page update below.
     Write-Host "`n==> Submitting $Tag to Microsoft Store..." -ForegroundColor Cyan
     try { & $storeScript @storeArgs }
     catch {
-        throw "GitHub release is published, but Microsoft Store submission failed: $($_.Exception.Message). Retry with: & '$storeScript' -ProductId $($storeArgs.ProductId) -PackageUrl $($storeArgs.PackageUrl)"
+        Write-Host "WARNING: The Microsoft Store submission did not finish: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "Retry only the Store step with: & '$storeScript' -ProductId $($storeArgs.ProductId) -PackageUrl $($storeArgs.PackageUrl)" -ForegroundColor Yellow
     }
 
     # --- 13. Landing page release facts ---
