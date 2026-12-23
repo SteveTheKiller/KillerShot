@@ -248,9 +248,14 @@ public partial class App
 #endif
         }
         _editor.CancelHideToTray();
-        if (_editor.WindowState == WindowState.Minimized) _editor.WindowState = WindowState.Normal;
+#if WINDOWS
+        if (_editor.WindowState == WindowState.Minimized) _editor.WindowState = WindowState.Normal;   // Chrome.Extras.cs maximizes it again
         if (!_editor.IsVisible) _editor.Show();
         _editor.Activate();
+#else
+        _editor.ComeBack();
+        if (_editor.WindowState == WindowState.Minimized) return;   // X11 is bringing it back, and the nudge would undo that
+#endif
         _editor.Topmost = true;
         _editor.Topmost = false;   // foreground nudge past the focus rules
     }

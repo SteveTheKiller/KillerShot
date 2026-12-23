@@ -11,6 +11,7 @@ KillerShot 2.0.2 records a window without what covers it, lets Linux screen read
 - On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.
 - On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider. It used to resize a hidden column instead.
 - On Linux, a settings window that closes no longer takes the keyboard from the text box you're typing in, in another KillerShot window.
+- On Linux, a maximized window that was minimized comes back maximized when you open KillerShot again from its tray icon or the app menu. Under Wayland it also comes to the front.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open beside their buttons instead of further into the window.
 - Every theme's name is translated in all 28 languages. Trash Polka was in English everywhere, and so were other names in twelve languages, such as German and Persian.

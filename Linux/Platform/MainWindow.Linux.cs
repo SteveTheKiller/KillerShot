@@ -117,6 +117,28 @@ public partial class MainWindow
         base.Hide();
     }
 
+    /// <summary>Brings the window to the front, maximized if it was. An X11 desktop restores a minimized window itself once it is
+    /// activated, and one told to be Normal first loses its maximizing. A Wayland desktop has no request for an app to raise its own
+    /// window and never says that one was minimized, so there a window that isn't in front is put away and shown again.</summary>
+    internal void ComeBack()
+    {
+        bool wayland = Capture.DesktopSession.IsWayland, away = !IsVisible, behind = wayland && !away && !IsActive;
+        var state = WindowPlacement.IsMaximized(this) ? WindowState.Maximized : WindowState.Normal;
+        if (away) Show();
+        if (wayland || away) Restore();
+        if (behind && !OwnedWindows.Any(dialog => dialog.IsVisible))   // a dialog would lose the window it belongs to
+        {
+            base.Hide();
+            Show();
+            if (WindowState != state) WindowState = state;
+        }
+        Activate();
+        // A desktop can refuse, and then the app does it after all.
+        if (WindowState == WindowState.Minimized) Avalonia.Threading.DispatcherTimer.RunOnce(Restore, TimeSpan.FromSeconds(0.5));
+
+        void Restore() { if (IsVisible && WindowState == WindowState.Minimized) WindowState = state; }
+    }
+
     private void SavePlacement()
     {
         bool savePlacement = true;
