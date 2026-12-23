@@ -41,6 +41,7 @@ KillerShot 2.0.1 fixes the window freezing on Linux after almost any click, gets
 - In the dialog for files that already exist, Skip and Keep both match the other buttons. The checkbox label on the What's new card is level with its box.
 - In right-to-left languages, shortcuts on menu tiles such as Ctrl+, and Ctrl+Alt+Shift+Left, and drive names in the file picker, keep their symbols in the right order.
 - The 98SE theme shows Chinese text in a Chinese font instead of a Japanese one. The title bar of the shortcuts card no longer covers its List and Keyboard buttons, and that title and About's are in your language.
+- The online guide link on the shortcuts card opens the shortcuts on the help page, instead of the top of the Technical page.
 - Switching to the Light theme with the yellow or orange accent outlines the colored text already on screen, so it's easy to read right away.
 
 ### Changed

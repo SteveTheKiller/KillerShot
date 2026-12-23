@@ -64,6 +64,7 @@ try {
     Check 'QR copy' { & (Join-Path $PSScriptRoot 'Tests\Test-QrCopy.ps1') }
     Check 'App Settings' { & (Join-Path $PSScriptRoot 'Tests\Test-AppSettings.ps1') }
     Check 'Right-to-left pins' { & (Join-Path $PSScriptRoot 'Tests\Test-RightToLeftPins.ps1') }
+    Check 'Site links' { & (Join-Path $PSScriptRoot 'Tests\Test-SiteLinks.ps1') }
 
     Step "Running the style probes"
     Check 'Culture writes' { & (Join-Path $PSScriptRoot 'Tests\CultureWrites\Test-CultureWrites.ps1') -WorkDirectory (Join-Path $work 'culture') -AppDll $appDll }
