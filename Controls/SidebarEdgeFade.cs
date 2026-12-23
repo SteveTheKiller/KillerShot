@@ -31,7 +31,7 @@ namespace KillerShot.Controls
             var scroll = host as ScrollViewer ?? Find<ScrollViewer>(host);
             if (scroll?.Template?.FindName("PART_ScrollContentPresenter", scroll)
                     is not ScrollContentPresenter viewport) return;
-            double strength = Math.Max(0, Math.Min(1, (double)host.GetValue(StrengthProperty)));
+            double strength = Math.Max(0, Math.Min(1, (double)host.GetValue(StrengthProperty)!));
             bool top = scroll.VerticalOffset > 0.5;
             bool bottom = scroll.ScrollableHeight - scroll.VerticalOffset > 0.5;
             double height = viewport.ActualHeight;

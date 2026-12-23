@@ -17,7 +17,7 @@ public static class DropHighlight
     // The element had no local background of its own.
     private static readonly object NoLocalValue = new();
 
-    public static bool GetIsActive(DependencyObject element) => (bool)element.GetValue(IsActiveProperty);
+    public static bool GetIsActive(DependencyObject element) => element.GetValue(IsActiveProperty) is true;
     public static void SetIsActive(DependencyObject element, bool value) => element.SetValue(IsActiveProperty, value);
 
     private static void OnIsActiveChanged(DependencyObject element, DependencyPropertyChangedEventArgs e)
@@ -31,15 +31,15 @@ public static class DropHighlight
             _ => null,
         };
         if (background == null) return;
-        if ((bool)e.NewValue)
+        if (e.NewValue is true)
         {
-            object local = element.ReadLocalValue(background);
+            object? local = element.ReadLocalValue(background);
             element.SetValue(SavedBackgroundProperty, local == DependencyProperty.UnsetValue ? NoLocalValue : local);
             ((FrameworkElement)element).SetResourceReference(background, "RowHoverBrush");
         }
         else
         {
-            object saved = element.GetValue(SavedBackgroundProperty);
+            object? saved = element.GetValue(SavedBackgroundProperty);
             element.ClearValue(SavedBackgroundProperty);
             if (saved == null) return;
             if (saved == NoLocalValue) element.ClearValue(background);

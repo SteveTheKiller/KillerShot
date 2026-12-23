@@ -538,7 +538,7 @@ public sealed partial class EditorCanvas :
         if (tb == null) return;
         _textBox = null;
         Children.Remove(tb);
-        var text = tb.Text.TrimEnd();
+        var text = (tb.Text ?? "").TrimEnd();
         var edited = _editing;
         _editing = null;
         RestoreToolAfterEdit();

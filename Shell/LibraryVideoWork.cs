@@ -31,7 +31,7 @@ public partial class MainWindow
         LibrarySettingsButton.IsEnabled = !busy;
         if (busy)
         {
-            _videoPreviousStatus = StatusText.Text;
+            _videoPreviousStatus = StatusText.Text ?? "";
             _videoPreviousCursor = (Cursor?)ScaleHost.Cursor;
             StatusText.Text = Loc("Str_Album_Working");
             ScaleHost.Cursor = Cursors.Wait;

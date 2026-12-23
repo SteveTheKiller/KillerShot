@@ -48,7 +48,7 @@ public sealed partial class EditorCanvas
 
     private void DrawQrOutlines(DrawingContext drawing)
     {
-        var pen = new Pen((Brush)GetValue(QrOutlineBrushProperty), 1);
+        var pen = new Pen((Brush)GetValue(QrOutlineBrushProperty)!, 1);
         foreach (var code in _qrResults)
         {
             if (code.Corners.Count != 4) continue;

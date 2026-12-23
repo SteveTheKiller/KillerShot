@@ -58,12 +58,12 @@ namespace KillerShot.Files
     /// <summary>A group's int key to its heading in the current interface language.</summary>
     public sealed class DateGroupNameConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             => value is int key
                 ? Application.Current?.TryFindResource(DateGroups.ResourceKey(key)) as string ?? string.Empty
                 : string.Empty;
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             => Binding.DoNothing;
     }
 }

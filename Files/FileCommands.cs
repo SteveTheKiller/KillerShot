@@ -24,8 +24,8 @@ public partial class FilesView
     // The typed name whose commit just failed; leaving the box again with it unchanged does not retry.
     private string? _failedRenameText;
     public bool CanRename => !IsFileOperationBusy && !Browser.IsThisPc(Navigation.CurrentFolder)
-        && ResultsList.SelectedItems.Count == 1 && ResultsList.SelectedItem is FileEntry entry && MutableEntry(entry);
-    public bool CanCut => !Browser.IsThisPc(Navigation.CurrentFolder) && ResultsList.SelectedItems.Count > 0
+        && ResultsList.SelectedItems!.Count == 1 && ResultsList.SelectedItem is FileEntry entry && MutableEntry(entry);
+    public bool CanCut => !Browser.IsThisPc(Navigation.CurrentFolder) && ResultsList.SelectedItems!.Count > 0
         && ResultsList.SelectedItems.OfType<FileEntry>().All(MutableEntry);
     public bool CanRecycle => !IsFileOperationBusy && CanCut;
     public bool CanPaste => !IsFileOperationBusy && !Browser.IsThisPc(Navigation.CurrentFolder) && Navigation.CurrentFolder.Length > 0;
@@ -158,7 +158,7 @@ public partial class FilesView
         _committingRename = true;
         try
         {
-            string name = RenameBox.Text;
+            string name = RenameBox.Text ?? "";
             string? error = await Task.Run(() => FileOps.Rename(entry.FilePath, name));
             if (error != null)
             {
@@ -231,7 +231,7 @@ public partial class FilesView
         SetCommandError(error);
     }
 
-    public IReadOnlyList<string> SelectedPaths => ResultsList.SelectedItems.OfType<FileEntry>()
+    public IReadOnlyList<string> SelectedPaths => ResultsList.SelectedItems!.OfType<FileEntry>()
         .Select(entry => entry.FilePath).ToArray();
 
     public bool CopySelection(bool cut = false)
@@ -361,7 +361,7 @@ public partial class FilesView
         if (!string.Equals(Navigation.CurrentFolder, target, FileOps.PathComparison)) return;
         var hits = Navigation.Results.Where(entry => paths.Contains(entry.FilePath, FileOps.PathComparer)).ToArray();
         if (hits.Length == 0) return;
-        ResultsList.SelectedItems.Clear();
+        ResultsList.SelectedItems!.Clear();
         foreach (var hit in hits) ResultsList.SelectedItems.Add(hit);
         ResultsList.ScrollIntoView(hits[0]);
     }

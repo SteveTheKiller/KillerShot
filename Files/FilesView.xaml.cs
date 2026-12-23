@@ -23,7 +23,7 @@ public partial class FilesView : UserControl, IDisposable
         // A watched row that moves to a new sort place or date group keeps its selection.
         Browser.RepositionEntry = (entry, update) =>
         {
-            bool selected = ResultsList.SelectedItems.Contains(entry);
+            bool selected = ResultsList.SelectedItems!.Contains(entry);
             update();
             if (selected && !ResultsList.SelectedItems.Contains(entry)) ResultsList.SelectedItems.Add(entry);
         };

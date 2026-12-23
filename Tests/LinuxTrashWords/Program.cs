@@ -200,7 +200,7 @@ internal static class Program
         AvaloniaHeadlessPlatform.ForceRenderTimerTick(40);
         Pump();
         using var frame = top.CaptureRenderedFrame();
-        frame?.Save(Path.Combine(Environment.GetCommandLineArgs()[2], path + ".png"));
+        frame?.Save(Path.Combine(Environment.GetCommandLineArgs()[2], path + ".png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
     }
 
     private static void Say(string what, bool ok)

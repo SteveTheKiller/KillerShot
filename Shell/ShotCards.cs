@@ -85,7 +85,7 @@ internal static class ShotCards
             button.Click += (_, _) => { card.IsOpen = false; run(); };
             deleteButton = button;
             card.SetValue(DeleteButtonProperty, button);
-            if (!(bool)card.GetValue(WatchedProperty))
+            if (card.GetValue(WatchedProperty) is not true)
             {
                 // A card opened from the keyboard starts on its first tile, never on Delete: Enter there would delete.
                 card.SetValue(WatchedProperty, true);
@@ -221,7 +221,7 @@ internal static class ShotCards
         var byName = new Dictionary<string, CardTile>();
         foreach (var tile in tiles) byName.TryAdd(Trimmed(tile.Caption), tile);
         card.SetValue(TilesProperty, byName);
-        if (!(bool)card.GetValue(FlyoutWatchedProperty))
+        if (card.GetValue(FlyoutWatchedProperty) is not true)
         {
             card.SetValue(FlyoutWatchedProperty, true);
             card.Opened += (_, _) => NameTiles(card);

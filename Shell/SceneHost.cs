@@ -73,7 +73,7 @@ public partial class MainWindow
 
     /// <summary>The open picture's name in the title bar, which is not what the Scenes page shows.</summary>
     private void SyncTitleFile() => TitleFileLabel.Visibility = PlainTitleFileLabel.Visibility =
-        TitleFileLabel.Text.Length > 0 && !_scenesShown ? Visibility.Visible : Visibility.Collapsed;
+        !string.IsNullOrEmpty(TitleFileLabel.Text) && !_scenesShown ? Visibility.Visible : Visibility.Collapsed;
 
     private void BuildScenes()
     {

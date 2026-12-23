@@ -70,7 +70,7 @@ public partial class MainWindow
 
     private void CopyRecognizedText()
     {
-        if (_textBox == null || _textBox.Text.Length == 0 || !IsCurrentRecognition(_textSnapshot)) return;
+        if (_textBox == null || string.IsNullOrEmpty(_textBox.Text) || !IsCurrentRecognition(_textSnapshot)) return;
         string text = _textBox.SelectionLength > 0 ? _textBox.SelectedText : _textBox.Text;
         for (int attempt = 0; attempt < 5; attempt++)
         {

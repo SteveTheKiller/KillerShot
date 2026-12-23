@@ -419,12 +419,12 @@ namespace KillerShot.Files
 
             BitmapSource? Load()
             {
-                var loaded = shil == SHIL_LARGE ? LoadSmallPath(target, real)
-                                                : LoadFromImageList(target, real, shil);
+#if WINDOWS
+                if (shil != SHIL_LARGE && LoadFromImageList(target, real, shil) is { } large) return large;
+#endif
                 // The image list can legitimately come up empty on a locked-down or unusual shell.
                 // Falling back to the 32px path is better than a blank tile.
-                if (loaded == null && shil != SHIL_LARGE) loaded = LoadSmallPath(target, real);
-                return loaded;
+                return LoadSmallPath(target, real);
             }
 
             // Several workers asking for the same type icon at once (a folder of timed-out
@@ -588,7 +588,7 @@ namespace KillerShot.Files
                 if (Cache.TryGetValue(key, out var hit)) return hit;
 
             ImageSource? img = null;
-            var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf(typeof(SHSTOCKICONINFO)) };
+            var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf<SHSTOCKICONINFO>() };
             try
             {
                 uint size = px <= 16 ? SHGSI_SMALLICON : SHGSI_LARGEICON;
@@ -691,10 +691,10 @@ namespace KillerShot.Files
             finally { DestroyIcon(info.hIcon); }
         }
 
+#if WINDOWS
         // ── 48px / 256px path (system image list) ────────────────
         // SHGFI_SYSICONINDEX gives the file type's index into the system image list; the image
         // list for the requested size then hands back that entry as an icon we own.
-        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
         private static BitmapSource? LoadFromImageList(string pathOrName, bool real, int shil)
         {
             var info = new SHFILEINFO();
@@ -724,6 +724,7 @@ namespace KillerShot.Files
                 if (list != null) Marshal.ReleaseComObject(list);
             }
         }
+#endif
 
         private static BitmapSource? FromHIcon(IntPtr hIcon, bool crop)
         {
@@ -805,10 +806,6 @@ namespace KillerShot.Files
 
         private const int ILD_TRANSPARENT = 1;
 
-        // readonly is safe here: the one caller copies it into a local before passing it by ref
-        // (a readonly static cannot itself be a ref argument).
-        private static readonly Guid IID_IImageList = new("46EB5926-582E-4017-9FDF-E8998DAA0950");
-
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHFILEINFO
         {
@@ -818,6 +815,18 @@ namespace KillerShot.Files
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string szDisplayName;
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)]  public string szTypeName;
         }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr SHGetFileInfo(string pszPath, uint dwFileAttributes,
+            ref SHFILEINFO psfi, uint cbFileInfo, uint uFlags);
+
+        [DllImport("user32.dll")]
+        private static extern bool DestroyIcon(IntPtr hIcon);
+
+#if WINDOWS
+        // readonly is safe here: the one caller copies it into a local before passing it by ref
+        // (a readonly static cannot itself be a ref argument).
+        private static readonly Guid IID_IImageList = new("46EB5926-582E-4017-9FDF-E8998DAA0950");
 
         // Only GetIcon is ever called, but every method above it in the vtable has to be declared
         // for the slots to line up. Draw's parameter is a struct we never build, so it is left as
@@ -836,14 +845,8 @@ namespace KillerShot.Files
             [PreserveSig] int GetIcon(int i, int flags, ref IntPtr picon);
         }
 
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        private static extern IntPtr SHGetFileInfo(string pszPath, uint dwFileAttributes,
-            ref SHFILEINFO psfi, uint cbFileInfo, uint uFlags);
-
         [DllImport("shell32.dll")]
         private static extern int SHGetImageList(int iImageList, ref Guid riid, out IImageList? ppv);
-
-        [DllImport("user32.dll")]
-        private static extern bool DestroyIcon(IntPtr hIcon);
+#endif
     }
 }

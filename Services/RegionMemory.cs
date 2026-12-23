@@ -125,7 +125,7 @@ internal static class RegionMemory
         var list = new JsonArray();
         foreach (var p in presets)
         {
-            var node = new JsonObject { ["n"] = p.Name, ["w"] = p.Width, ["h"] = p.Height };
+            JsonNode node = new JsonObject { ["n"] = p.Name, ["w"] = p.Width, ["h"] = p.Height };
             if (p.Place is { } place) { node["x"] = place.Left; node["y"] = place.Top; }
             list.Add(node);
         }

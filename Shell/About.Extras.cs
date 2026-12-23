@@ -98,7 +98,7 @@ namespace KillerShot.Shell
 
         private bool _syncingOptionsPrintScreen;
 
-        private void PrintScreenKey_Click(object sender, RoutedEventArgs e) => SetPrintScreenKey(PrintScreenKeyToggle.IsChecked == true);
+        private void PrintScreenKey_Click(object? sender, RoutedEventArgs e) => SetPrintScreenKey(PrintScreenKeyToggle.IsChecked == true);
 
         /// <summary>The tray menu changed it: App Settings shows the new state if it is open.</summary>
         internal void PrintScreenKeyChangedElsewhere() => SyncPrintScreenKey();
@@ -142,7 +142,7 @@ namespace KillerShot.Shell
 
         /// <summary>Writes the Run value with the tray argument, then shows what the registry
         /// actually holds, so a refused write unchecks the box again.</summary>
-        private void AboutStartWithWindows_Click(object sender, RoutedEventArgs e)
+        private void AboutStartWithWindows_Click(object? sender, RoutedEventArgs e)
         {
             KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName,
                 AboutStartWithWindows.IsChecked == true, AboutController.StartArgument);
@@ -168,11 +168,11 @@ namespace KillerShot.Shell
             _syncingRenderMode = true;
             string mode = Services.RenderModeService.Choice.ToString();
             RenderModeCombo.SelectedItem = RenderModeCombo.Items.OfType<ComboBoxItem>()
-                .FirstOrDefault(item => (string)item.Tag == mode);
+                .FirstOrDefault(item => (string?)item.Tag == mode);
             _syncingRenderMode = false;
         }
 
-        private void RenderMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void RenderMode_SelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (_syncingRenderMode || RenderModeCombo.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
             if (System.Enum.TryParse<Services.RenderChoice>(tag, out var choice))

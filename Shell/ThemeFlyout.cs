@@ -16,7 +16,7 @@ namespace KillerShot.Shell
             _themePicker = new Controls.ThemePicker(this, ThemeMenu, ThemeButton, FlyoutCorner);
             // Trash Polka composes a new accent's ink on worker threads (Controls/ThemeMotif.cs); the crossfade's
             // incoming snapshot waits for those pieces, so it never shows the old accent's ink or none at all.
-            Action<Action> crossFade = apply => Controls.ThemeTransition.CrossFade((FrameworkElement)Content, () =>
+            Action<Action> crossFade = apply => Controls.ThemeTransition.CrossFade((FrameworkElement)Content!, () =>
             {
                 apply();
                 Controls.ThemeMotif.FinishComposes();

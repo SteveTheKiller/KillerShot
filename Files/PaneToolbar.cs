@@ -185,7 +185,7 @@ public partial class FilesView
             double margins = ToolStrip.Margin.Left + ToolStrip.Margin.Right;
             double fullTools = ToolStrip.Children.OfType<FrameworkElement>().Where(el => el != OverflowBtn)
                 .Concat(OverflowPanel.Children.OfType<FrameworkElement>()).Sum(MeasuredWidth);
-            var address = (Border)((Grid)ScopePathLabel.Parent).Parent;
+            var address = (Border)((Grid)ScopePathLabel.Parent!).Parent!;
             double path = MinFilenameWidth + MeasuredWidth(ScopePrefixText) + MeasuredWidth(RecentsBtn)
                 + address.Padding.Left + address.Padding.Right;
             double avail = MenuBars.ActualWidth - nav - margins - path;

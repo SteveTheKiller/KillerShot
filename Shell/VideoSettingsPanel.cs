@@ -117,17 +117,17 @@ namespace KillerShot.Shell
             else if (box == VideoShowRecordingsToggle) FolderCaptures.RecordingsEnabled = on;
         }
 
-        private void VideoFileNameBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void VideoFileNameBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_syncingVideo) return;
-            var text = VideoFileNameBox.Text.Trim();
+            var text = (VideoFileNameBox.Text ?? "").Trim();
             VideoSettings.FileNamePattern = text.Length > 0 ? text : CaptureSettings.DefaultFileNamePattern;
             RefreshVideoFormatUi();
         }
 
         private void VideoFolderBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
-            var text = VideoFolderBox.Text.Trim().Trim('"');
+            var text = (VideoFolderBox.Text ?? "").Trim().Trim('"');
             if (text.Length == 0) { VideoDefaultFolder_Click(sender, e); return; }
             try { VideoSettings.OutputFolder = System.IO.Path.GetFullPath(Environment.ExpandEnvironmentVariables(text)); }
             catch { }

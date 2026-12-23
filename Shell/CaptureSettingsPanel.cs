@@ -108,17 +108,17 @@ namespace KillerShot.Shell
             FileNameExampleText.Text = string.Format(Loc("Str_CS_Example"), name);
         }
 
-        private void FileNamePatternBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void FileNamePatternBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
             if (_syncingOptions) return;
-            var text = FileNamePatternBox.Text.Trim();
+            var text = (FileNamePatternBox.Text ?? "").Trim();
             CaptureSettings.FileNamePattern = text.Length > 0 ? text : CaptureSettings.DefaultFileNamePattern;
             RefreshFileNameExample();
         }
 
         private void OutputFolderBox_LostFocus(object sender, KeyboardFocusChangedEventArgs e)
         {
-            var text = OutputFolderBox.Text.Trim().Trim('"');
+            var text = (OutputFolderBox.Text ?? "").Trim().Trim('"');
             if (text.Length == 0) { DefaultFolder_Click(sender, e); return; }
             try { CaptureSettings.OutputFolder = System.IO.Path.GetFullPath(Environment.ExpandEnvironmentVariables(text)); }
             catch { }
@@ -359,7 +359,7 @@ namespace KillerShot.Shell
             var b = _recording;
             if (b == null) return;
             _recording = null;
-            var action = (ShortcutAction)b.Tag;
+            var action = (ShortcutAction)b.Tag!;
             if (apply != null) CaptureSettings.SetShortcutText(action, apply);
             b.ClearValue(ForegroundProperty);
             _shortcutHost?.Resume();

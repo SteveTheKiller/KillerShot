@@ -7,7 +7,16 @@ namespace KillerShot.Scenes;
 /// <summary>All of the user's scenes, kept in one JSON file.</summary>
 internal sealed class SceneSet
 {
-    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
+    // Every choice a scene saves is written as its name. Each is listed, because a native build can't look them up.
+    private static readonly JsonSerializerOptions Json = new()
+    {
+        WriteIndented = true,
+        Converters =
+        {
+            new JsonStringEnumConverter<SourceKind>(), new JsonStringEnumConverter<SourceFit>(), new JsonStringEnumConverter<SourceShape>(),
+            new JsonStringEnumConverter<TextFace>(), new JsonStringEnumConverter<TextAlign>(), new JsonStringEnumConverter<SceneTransition>(),
+        },
+    };
 
     public List<Scene> Scenes { get; set; } = [];
     public string CurrentId { get; set; } = "";

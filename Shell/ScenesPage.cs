@@ -197,16 +197,16 @@ internal sealed class ScenesPage : Grid
     {
         double wide = ColumnDefinitions[0].ActualWidth;
         bool fresh = Scene == null || at is not { } p || (p.X > wide / 2 && p.X <= wide);
-        ((TextBlock)_dropAdd.Tag).Text = string.Format(Loc("Str_Scene_Add"), Loc("Str_Scene_Picture"));
-        ((TextBlock)_dropNew.Tag).Text = Loc("Str_Scene_New");
+        ((TextBlock)_dropAdd.Tag!).Text = string.Format(Loc("Str_Scene_Add"), Loc("Str_Scene_Picture"));
+        ((TextBlock)_dropNew.Tag!).Text = Loc("Str_Scene_New");
         _dropAdd.Visibility = Scene == null ? Visibility.Collapsed : Visibility.Visible;
         SetColumn(_dropNew, Scene == null ? 0 : 1);
         SetColumnSpan(_dropNew, Scene == null ? 2 : 1);
         _dropAdd.SetResourceReference(Border.BorderBrushProperty, fresh ? "CardBorderBrush" : "PrimaryBrush");
         _dropNew.SetResourceReference(Border.BorderBrushProperty, fresh ? "PrimaryBrush" : "CardBorderBrush");
         // The tile itself stays solid: the live picture would show through it.
-        _dropAdd.Child.Opacity = fresh ? .6 : 1;
-        _dropNew.Child.Opacity = fresh ? 1 : .6;
+        _dropAdd.Child!.Opacity = fresh ? .6 : 1;
+        _dropNew.Child!.Opacity = fresh ? 1 : .6;
         _drop.Visibility = Visibility.Visible;
         return fresh;
     }
@@ -279,7 +279,7 @@ internal sealed class ScenesPage : Grid
     private void ShowSelection()
     {
         _syncing = true;
-        _rows.SelectedItem = _rows.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == _selected);
+        _rows.SelectedItem = _rows.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string?)r.Tag == _selected);
         _syncing = false;
         _stage.Show(Scene, _selected);
     }
@@ -295,8 +295,7 @@ internal sealed class ScenesPage : Grid
 #if WINDOWS
         eye.SetBinding(Control.ForegroundProperty,new System.Windows.Data.Binding("Foreground") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(ListBoxItem), 1) });
 #else
-        eye.Bind(Control.ForegroundProperty, new Avalonia.Data.Binding("Foreground")
-            { RelativeSource = new Avalonia.Data.RelativeSource(Avalonia.Data.RelativeSourceMode.FindAncestor) { AncestorType = typeof(ListBoxItem) } });
+        eye.Bind(Control.ForegroundProperty, icon.GetObservable(Avalonia.Controls.Documents.TextElement.ForegroundProperty));   // the row's color, as the icon has it
 #endif
         eye.ToolTip = Loc(source.Visible ? "Str_Scene_Hide" : "Str_Scene_Show");
         eye.Click += (_, _) => ToggleVisible(source);
@@ -393,7 +392,7 @@ internal sealed class ScenesPage : Grid
             if (name.Text != title) name.Text = title;
             if (detail.Text != shown) detail.Text = shown;
             detail.Visibility = shown.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (_rows.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == source.Id) is { } row)
+            if (_rows.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string?)r.Tag == source.Id) is { } row)
                 AutomationProperties.SetName(row, shown.Length > 0 ? title + ", " + shown : title);
         }
         if (messages == _messages) return;

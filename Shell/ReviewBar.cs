@@ -97,7 +97,7 @@ public partial class MainWindow
             _reviewBar.SetResourceReference(StyleProperty, "FlyoutCard");
             _reviewBar.SetResourceReference(AutomationProperties.NameProperty, "Str_Review_Hint");
             Panel.SetZIndex(_reviewBar, 50);
-            ((Panel)ContentPane.Child).Children.Add(_reviewBar);
+            ((Panel)ContentPane.Child!).Children.Add(_reviewBar);
         }
         SyncReview();
         // The bar never changes its text, so a screen reader hears of it only when it is told. Once it is laid out.

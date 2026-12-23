@@ -21,7 +21,7 @@ public static class MarksFormat
     public static string Write(IEnumerable<Annotation> marks)
     {
         var list = new JsonArray();
-        foreach (var mark in marks) if (ToJson(mark) is { } node) list.Add(node);
+        foreach (var mark in marks) if (ToJson(mark) is JsonNode node) list.Add(node);
         return new JsonObject { ["v"] = Version, ["marks"] = list }.ToJsonString();
     }
 

@@ -160,8 +160,9 @@ internal sealed class CaptureBar : Window
         _video.IsChecked = _selector.IsVideo;
         foreach (var item in _modes.Items.OfType<ComboBoxItem>())
         {
-            item.IsEnabled = !_selector.IsVideo || (CaptureMode)item.Tag != CaptureMode.Qr;
-            if ((CaptureMode)item.Tag == _selector.Mode) _modes.SelectedItem = item;
+            var mode = (CaptureMode)item.Tag!;
+            item.IsEnabled = !_selector.IsVideo || mode != CaptureMode.Qr;
+            if (mode == _selector.Mode) _modes.SelectedItem = item;
         }
         _folder.ToolTip = _selector.IsVideo ? VideoSettings.OutputFolder : CaptureSettings.OutputFolder;
         _syncing = false;

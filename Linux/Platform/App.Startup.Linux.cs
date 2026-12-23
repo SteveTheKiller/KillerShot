@@ -89,7 +89,7 @@ public partial class App
         string process = Environment.ProcessPath ?? "dotnet";
         // Run through the shared runtime, the command is the runtime and this app's own file.
         return Path.GetFileNameWithoutExtension(process) == "dotnet"
-            ? Quote(process) + " " + Quote(typeof(App).Assembly.Location)
+            ? Quote(process) + " " + Quote(Path.Combine(AppContext.BaseDirectory, typeof(App).Assembly.GetName().Name + ".dll"))
             : Quote(process);
     }
 

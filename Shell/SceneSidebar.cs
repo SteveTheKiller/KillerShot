@@ -87,7 +87,7 @@ internal sealed class SceneSidebar : Border
                 _marks.Clear();
                 for (int i = 0; i < _studio.Set.Scenes.Count; i++) _list.Items.Add(Row(_studio.Set.Scenes[i], i));
             }
-            _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string)r.Tag == _studio.Set.Current?.Id);
+            _list.SelectedItem = _list.Items.OfType<ListBoxItem>().FirstOrDefault(r => (string?)r.Tag == _studio.Set.Current?.Id);
             // A row that was just added has no place in the list until the next layout.
             if (_list.SelectedItem is ListBoxItem row) Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(row.BringIntoView));
         }
@@ -100,8 +100,9 @@ internal sealed class SceneSidebar : Border
     {
         foreach (var row in _list.Items.OfType<ListBoxItem>())
         {
-            bool live = _onCamera && (string)row.Tag == _studio.Set.Current?.Id;
-            _marks[(string)row.Tag].Visibility = live ? Visibility.Visible : Visibility.Hidden;
+            string id = (string)row.Tag!;
+            bool live = _onCamera && id == _studio.Set.Current?.Id;
+            _marks[id].Visibility = live ? Visibility.Visible : Visibility.Hidden;
             if (live) row.SetResourceReference(AutomationProperties.ItemStatusProperty, "Str_Scene_OnCamera");
             else row.ClearValue(AutomationProperties.ItemStatusProperty);
         }

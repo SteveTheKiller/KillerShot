@@ -7,6 +7,8 @@
     <Version>2.0.2</Version><AssemblyVersion>2.0.2.0</AssemblyVersion><FileVersion>2.0.2.0</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <NoWarn>$(NoWarn);AVALONIA_WAYLAND_FORCE_CSD;CS0067;CS0169;CS0414;CS0649</NoWarn>
+    <!-- A dialog whose constructor takes arguments can't be opened by its XAML path. None is: the code makes them all with new. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <InvariantGlobalization>false</InvariantGlobalization>
     <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
@@ -62,7 +64,7 @@
     <!-- The album change signal is a named event, which .NET has only on Windows; Linux/Platform uses sockets. -->
     <WindowsOnly Include="..\Services\CaptureLibrary.ExternalChanges.cs" />
     <!-- COM: the shell's data object and its recycler. Linux drags paths through Avalonia and uses the desktop's trash. -->
-    <WindowsOnly Include="..\Files\NativeDataObject.cs;..\Files\ShellRecycle.cs" />
+    <WindowsOnly Include="..\Services\ShellDataObject.cs;..\Files\NativeDataObject.cs;..\Files\ShellRecycle.cs" />
     <!-- What setup writes and locks, and OneDrive's folders from the registry. -->
     <WindowsOnly Include="..\Services\InstallationIntegration.cs;..\Services\InstalledImagePublication.cs;..\Services\UninstallWorkflow.cs;..\Services\CommandLinePath.cs;..\Services\InstallerExitCodes.cs;..\Services\OneDriveFolders.cs" />
     <!-- The Windows install and update chain: self-install, signed update helpers, deferred uninstall. A Linux package does that. -->

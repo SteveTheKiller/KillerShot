@@ -90,13 +90,13 @@ namespace KillerShot.Shell
 
         private void CollapseEmptyTitleSearch()
         {
-            if (_titleSearchAutoHide && _titleSearchExpanded && SearchBox.Text.Length == 0)
+            if (_titleSearchAutoHide && _titleSearchExpanded && string.IsNullOrEmpty(SearchBox.Text))
                 SetTitleSearchExpanded(false);
         }
 
         private void QueueTitleSearchAutoHide()
         {
-            if (!_titleSearchAutoHide || !_titleSearchExpanded || SearchBox.Text.Length != 0) return;
+            if (!_titleSearchAutoHide || !_titleSearchExpanded || !string.IsNullOrEmpty(SearchBox.Text)) return;
             // Wait for focus to reach another search control or its card before deciding.
             Dispatcher.BeginInvoke(new Action(() =>
             {
@@ -119,7 +119,7 @@ namespace KillerShot.Shell
         private void TitleSearchIcon_Click(object sender, RoutedEventArgs e)
         {
             // An open, empty field folds back on a second click, as KillerPDF's magnifier closes its box.
-            if (_titleSearchAutoHide && _titleSearchExpanded && SearchBox.Text.Length == 0 && SearchBox.IsKeyboardFocusWithin)
+            if (_titleSearchAutoHide && _titleSearchExpanded && string.IsNullOrEmpty(SearchBox.Text) && SearchBox.IsKeyboardFocusWithin)
             {
                 SetTitleSearchExpanded(false);
                 return;

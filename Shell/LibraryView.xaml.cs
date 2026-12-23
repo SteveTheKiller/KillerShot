@@ -149,7 +149,7 @@ namespace KillerShot.Shell
         /// incoming one brings back its collection and search, and a folder tab brings its filter.</summary>
         private void OnActiveTabChanged(Files.FilesTab? previous)
         {
-            if (previous is { IsCollection: true }) previous.Search = SearchBox.Text;
+            if (previous is { IsCollection: true }) previous.Search = SearchBox.Text ?? "";
             var tab = FileBrowser.ActiveTab;
             _searchDelay.Stop();
             _syncingSearch = true;
@@ -188,7 +188,7 @@ namespace KillerShot.Shell
         public LibraryView()
         {
             InitializeComponent();
-            ((Panel)CollectionPage.Parent).Children.Remove(CollectionPage);
+            ((Panel)CollectionPage.Parent!).Children.Remove(CollectionPage);
             Grid.SetRow(CollectionPage, 0);
             FileBrowser.CollectionContent = CollectionPage;
             // Files used to be a fifth view. It is a kind of tab now, so a stored "files" view
@@ -324,12 +324,12 @@ namespace KillerShot.Shell
                 return;
             }
             LockPanel.Visibility = Visibility.Collapsed;
-            string search = SearchBox.Text.Trim();
+            string search = Typed;
             string source = _source;
             var reader = ListingReader;
             ListingTask = _listingWork.RunAsync(_ => reader(source, search), (listing, token) =>
             {
-                if (!FilesActive && CaptureLibrary.Session == session && source == _source && search == SearchBox.Text.Trim())
+                if (!FilesActive && CaptureLibrary.Session == session && source == _source && search == Typed)
                     ApplyListing(listing, search);
                 return Task.CompletedTask;
             }, error => StatusMessage?.Invoke(error.Message));
@@ -443,7 +443,7 @@ namespace KillerShot.Shell
             var groups = new List<Group>();
             if (byCollection)
             {
-                bool searching = SearchBox.Text.Trim().Length > 0;
+                bool searching = Typed.Length > 0;
                 if (FolderCaptures.IsSource(_source))
                 {
                     if (_items.Count > 0 || !searching)
@@ -838,7 +838,9 @@ namespace KillerShot.Shell
 
         /// <summary>The box the album and Files search type into.</summary>
         internal TextBox SearchField => SearchBox;
-        internal string SearchHintText => SearchHint.Text;
+        internal string SearchHintText => SearchHint.Text ?? "";
+        /// <summary>What is typed there, without the spaces around it.</summary>
+        private string Typed => (SearchBox.Text ?? "").Trim();
 
         /// <summary>Takes over the title bar's search field: its text filters this view.</summary>
         internal void AttachSearch(TextBox box, TextBlock hint, TextBlock count, FrameworkElement field)
@@ -861,11 +863,11 @@ namespace KillerShot.Shell
             _searchCount.Text = matches?.ToString("N0", CultureInfo.CurrentCulture) ?? "";
         }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void SearchBox_TextChanged(object? sender, TextChangedEventArgs e)
         {
-            if (SearchBox.Text.Trim().Length == 0) ShowSearchCount(null);
+            if (Typed.Length == 0) ShowSearchCount(null);
             if (_syncingSearch) return;
-            if (FilesActive) { Files.SetFilter(SearchBox.Text); return; }
+            if (FilesActive) { Files.SetFilter(SearchBox.Text ?? ""); return; }
             _searchDelay.Stop();
             _searchDelay.Start();
         }
@@ -878,7 +880,7 @@ namespace KillerShot.Shell
                 if (entry.IsDirectory) folders++; else files++;
             CountText.Text = string.Format(CultureInfo.CurrentCulture, Loc("Str_Sum_Counts"), folders, files);
             CountChanged?.Invoke(CountText.Text);
-            ShowSearchCount(SearchBox.Text.Trim().Length > 0 ? folders + files : null);
+            ShowSearchCount(Typed.Length > 0 ? folders + files : null);
         }
 
         private void SyncSearchPresentation()
@@ -893,7 +895,7 @@ namespace KillerShot.Shell
 
         private void SearchBox_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key == Key.Escape && SearchBox.Text.Length > 0)
+            if (e.Key == Key.Escape && !string.IsNullOrEmpty(SearchBox.Text))
             {
                 SearchBox.Clear();
                 e.Handled = true;
@@ -1017,7 +1019,7 @@ namespace KillerShot.Shell
             if (_busy == null) return;
             if (_busy.Child is StackPanel { Children: [Ellipse { RenderTransform: RotateTransform rotation }, ..] })
                 rotation.BeginAnimation(RotateTransform.AngleProperty, null);
-            ((Grid)Content).Children.Remove(_busy);
+            ((Grid)Content!).Children.Remove(_busy);
             _busy = null;
         }
 

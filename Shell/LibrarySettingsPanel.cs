@@ -35,7 +35,7 @@ namespace KillerShot.Shell
 
         /// <summary>Each album row's detail line, as shown.</summary>
         internal IReadOnlyList<string> TestAlbumManagerDetails() => AlbumList.Items.OfType<ListBoxItem>()
-            .Select(row => row.Content is StackPanel { Children.Count: > 1 } panel && panel.Children[1] is TextBlock details ? details.Text : "")
+            .Select(row => row.Content is StackPanel { Children.Count: > 1 } panel && panel.Children[1] is TextBlock details ? details.Text ?? "" : "")
             .ToList();
 
         /// <summary>How the album manager is shown: modal for the user, modeless for self-tests,
@@ -58,7 +58,7 @@ namespace KillerShot.Shell
         {
             if (_albumsDialog != null) { _albumsDialog.Activate(); return; }
             RefreshAlbumManager();
-            var home = (Panel)LibrarySettingsScroll.Parent;
+            var home = (Panel)LibrarySettingsScroll.Parent!;
             int index = home.Children.IndexOf(LibrarySettingsScroll);
             home.Children.Remove(LibrarySettingsScroll);
             // The window grows to fit the controls and scrolls only on a screen too short for them.

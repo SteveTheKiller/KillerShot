@@ -421,7 +421,7 @@ namespace KillerShot.Controls
 
         private void RebuildSavedRow()
         {
-            int focused = _savedRow.Children.IndexOf(Keyboard.FocusedElement as UIElement);
+            int focused = _savedRow.Children.IndexOf((Keyboard.FocusedElement as UIElement)!);   // -1 when nothing in the row has the keyboard
             _savedRow.Children.Clear();
             var saved = LoadSaved().Take(SwatchMax).ToList();
             for (int i = 0; i < saved.Count; i++)
@@ -553,10 +553,10 @@ namespace KillerShot.Controls
                 shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
                     new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
 #else
+            // The button's text color reaches everything inside the button.
             foreach (var shape in new Avalonia.Controls.Shapes.Shape[] { vertical, horizontal, ring })
                 shape.Bind(shape is Ellipse ? Avalonia.Controls.Shapes.Shape.StrokeProperty : Avalonia.Controls.Shapes.Shape.FillProperty,
-                    new Avalonia.Data.Binding("Foreground")
-                    { RelativeSource = new Avalonia.Data.RelativeSource(Avalonia.Data.RelativeSourceMode.FindAncestor) { AncestorType = typeof(Button) } });
+                    shape.GetObservable(Avalonia.Controls.Documents.TextElement.ForegroundProperty));
 #endif
             g.Children.Add(vertical);
             g.Children.Add(horizontal);

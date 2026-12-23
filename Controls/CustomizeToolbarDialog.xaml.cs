@@ -174,7 +174,7 @@ namespace KillerShot.Controls
             list.Drop += (_, e) =>
             {
                 if (e.Data.GetData(typeof(ListBoxItem)) is not ListBoxItem dragged || !CanDrop(dragged, list)) return;
-                var source = (ListBox)ItemsControl.ItemsControlFromItemContainer(dragged);
+                var source = (ListBox)ItemsControl.ItemsControlFromItemContainer(dragged)!;
                 ListBoxItem? target = ItemUnder(list, e.OriginalSource);
                 int index = target is null ? list.Items.Count : list.Items.IndexOf(target);
                 if (target is not null && e.GetPosition(target).Y > target.ActualHeight / 2) index++;
@@ -214,7 +214,7 @@ namespace KillerShot.Controls
         private bool CanDrop(ListBoxItem dragged, ListBox target) =>
             ReferenceEquals(target, _bar) || (dragged.Tag is Entry { Kind: EntryKind.Button });
 
-        private static ListBoxItem? ItemUnder(ListBox list, object source)
+        private static ListBoxItem? ItemUnder(ListBox list, object? source)
         {
             for (var node = source as DependencyObject; node is not null && !ReferenceEquals(node, list);
                  node = VisualTreeHelper.GetParent(node) ?? LogicalTreeHelper.GetParent(node))
@@ -404,7 +404,7 @@ namespace KillerShot.Controls
             var left = new List<string>();
             var right = new List<string>();
             List<string> current = left;
-            foreach (ListBoxItem row in _bar.Items)
+            foreach (var row in _bar.Items.OfType<ListBoxItem>())
             {
                 switch (row.Tag)
                 {

@@ -106,7 +106,7 @@ public partial class FilesView
     private async void AddressBox_KeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape) { EndEditAddress(); e.Handled = true; }
-        if (e.Key == Key.Enter) { e.Handled = true; await NavigateAddress(AddressBox.Text); }
+        if (e.Key == Key.Enter) { e.Handled = true; await NavigateAddress(AddressBox.Text ?? ""); }
     }
     private void AddressBox_LostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => EndEditAddress();
     private async void Place_Changed(object sender, SelectionChangedEventArgs e)

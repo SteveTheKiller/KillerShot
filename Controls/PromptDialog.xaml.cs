@@ -16,7 +16,7 @@ namespace KillerShot.Controls
     {
         private readonly PromptKind _kind;
 
-        public string Text => InputText.Text;
+        public string Text => InputText.Text ?? "";
         public string Password => PwBox.Password;
 
         internal PromptDialog(string heading, string detail, string confirmText, string initialText = "", PromptKind kind = PromptKind.Text)

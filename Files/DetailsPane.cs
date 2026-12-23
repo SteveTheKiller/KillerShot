@@ -164,7 +164,7 @@ public partial class FilesView
         ApplyDetailsPreviewWidth(height);
     }
 
-    private void DetailsPaneGrip_DragDelta(object sender, DragDeltaEventArgs e)
+    private void DetailsPaneGrip_DragDelta(object? sender, DragDeltaEventArgs e)
     {
         if (DetailsPosition == 2)
         {
@@ -178,7 +178,7 @@ public partial class FilesView
         ApplyDetailsPreviewWidth(_detailsHeight);
     }
 
-    private void DetailsPaneGrip_DragCompleted(object sender, DragCompletedEventArgs e)
+    private void DetailsPaneGrip_DragCompleted(object? sender, DragCompletedEventArgs e)
     {
         if (DetailsPosition == 2) Settings.Set("Files.DetailsPaneWidth", _detailsWidth.ToString("0.##", CultureInfo.InvariantCulture));
         else if (DetailsPosition == 1) Settings.Set("Files.DetailsPaneHeight", _detailsHeight.ToString("0.##", CultureInfo.InvariantCulture));
@@ -188,7 +188,7 @@ public partial class FilesView
     {
         if (DetailsPosition == 0) return;
         int gen = ++_detailsGen;
-        int count = ResultsList.SelectedItems.Count;
+        int count = ResultsList.SelectedItems!.Count;
         DetailsMetadataRows.Children.Clear();
         DetailsPreviewImage.Source = null;
         DetailsPreviewImage.Visibility = Visibility.Collapsed;
@@ -207,7 +207,7 @@ public partial class FilesView
         if (width <= 2 || string.IsNullOrEmpty(name.Text)) return;
         var typeface = new Typeface(name.FontFamily, name.FontStyle, name.FontWeight, name.FontStretch);
         var measured = new FormattedText(name.Text, CultureInfo.CurrentUICulture, name.FlowDirection, typeface,
-            20, name.Foreground, VisualTreeHelper.GetDpi(name).PixelsPerDip);
+            20, name.Foreground!, VisualTreeHelper.GetDpi(name).PixelsPerDip);
         double size = Math.Max(12, Math.Min(20, 20 * (width - 2) / Math.Max(1, measured.WidthIncludingTrailingWhitespace)));
         if (Math.Abs(name.FontSize - size) > 0.01) name.FontSize = size;
     }
