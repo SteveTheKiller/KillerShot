@@ -44,7 +44,7 @@ I18N["he"] = {
  "ui_theme_sepulchre": "קבר",
  "ui_theme_delirium": "הזיה",
  "ui_theme_mourning": "אבל",
- "ui_theme_trashpolka": "Trash Polka",
+ "ui_theme_trashpolka": "פולקת אשפה",
  "ui_accent_red": "אדום",
  "ui_accent_orange": "כתום",
  "ui_accent_green": "ירוק",

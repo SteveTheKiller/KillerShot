@@ -44,7 +44,7 @@ I18N["ar"] = {
  "ui_theme_sepulchre": "الضريح",
  "ui_theme_delirium": "الهذيان",
  "ui_theme_mourning": "الحداد",
- "ui_theme_trashpolka": "Trash Polka",
+ "ui_theme_trashpolka": "بولكا القمامة",
  "ui_accent_red": "أحمر",
  "ui_accent_orange": "برتقالي",
  "ui_accent_green": "أخضر",

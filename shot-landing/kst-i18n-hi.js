@@ -44,7 +44,7 @@ I18N["hi"] = {
  "ui_theme_sepulchre": "समाधि",
  "ui_theme_delirium": "प्रलाप",
  "ui_theme_mourning": "शोक",
- "ui_theme_trashpolka": "Trash Polka",
+ "ui_theme_trashpolka": "कचरा पोल्का",
  "ui_accent_red": "लाल",
  "ui_accent_orange": "नारंगी",
  "ui_accent_green": "हरा",

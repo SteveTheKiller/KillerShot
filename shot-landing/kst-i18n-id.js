@@ -44,7 +44,7 @@ I18N["id"] = {
  "ui_theme_sepulchre": "Makam",
  "ui_theme_delirium": "Delirium",
  "ui_theme_mourning": "Berkabung",
- "ui_theme_trashpolka": "Trash Polka",
+ "ui_theme_trashpolka": "Polka Sampah",
  "ui_accent_red": "Merah",
  "ui_accent_orange": "Oranye",
  "ui_accent_green": "Hijau",
