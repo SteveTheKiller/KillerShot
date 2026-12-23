@@ -93,8 +93,10 @@ public partial class MainWindow
     /// exit goes through RequestExit, which asks about unsaved edits and flushes the marks first,
     /// and the window closes for real once the app is on its way out. Any other main window
     /// (the self-tests make their own) closes as it does on Windows: for real, unless Close to system
-    /// tray is off, which makes every close an exit there too.</summary>
-    protected override void OnClosing(Avalonia.Controls.WindowClosingEventArgs e)
+    /// tray is off, which makes every close an exit there too.
+    /// It takes WPF's argument, not Avalonia's. An override with Avalonia's would replace the kit's own close
+    /// step, and its base.OnClosing(e) would call an empty method, so an open menu or tooltip would outlive the window.</summary>
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
         if (!App.Instance.IsExiting && (!App.CloseToTray || ReferenceEquals(App.Instance.EditorWindow, this)))
         {
