@@ -247,7 +247,7 @@ internal sealed class TrayHost : IDisposable
         _hotkeys = null;
         _failed.Clear();
         _failedActions.Clear();
-        GnomeScreenshotKeys.MatchSession();
+        bool freed = GnomeScreenshotKeys.MatchSession();
         if (DesktopSession.IsWayland) { RegisterPortalShortcuts(); return; }
         if (_suspended) return;
         var wanted = new Dictionary<ShortcutAction, Shortcut>();
@@ -259,12 +259,20 @@ internal sealed class TrayHost : IDisposable
             else { _failed.Add(text); _failedActions.Add(action); }
         }
         if (wanted.Count == 0) return;
-        _hotkeys = new X11Hotkeys(wanted, action =>
+        X11Hotkeys Grab(out IReadOnlyList<ShortcutAction> refused) => new(wanted, action =>
         {
             // On the shortcut thread: read the window in front now, then capture on the UI thread.
             var front = X11.ActiveWindow();
             Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, front));
-        }, out var taken);
+        }, out refused);
+        _hotkeys = Grab(out var taken);
+        // GNOME lets go of its window key a moment after the setting changes.
+        for (int tries = 0; freed && tries < 5 && taken.Contains(ShortcutAction.Window); tries++)
+        {
+            _hotkeys.Dispose();
+            Thread.Sleep(50);
+            _hotkeys = Grab(out taken);
+        }
         foreach (var action in taken)
         {
             _failed.Add(wanted[action].Short);

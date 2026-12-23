@@ -39,11 +39,13 @@ internal static class GnomeScreenshotKeys
 
     /// <summary>Keys handed over in another session, or to 2.0.0, which took the window key under Wayland too: the window
     /// key goes with the rest where KillerShot captures windows, and back to GNOME where it doesn't.</summary>
-    public static void MatchSession()
+    /// <returns>True when GNOME just gave up its window key.</returns>
+    public static bool MatchSession()
     {
-        if (!HandedOver || Settings.Get(KeptPrefix + WindowKey) != null == TakesWindow) return;
-        if (TakesWindow) Take(WindowKey);
-        else Return(WindowKey);
+        if (!HandedOver || Settings.Get(KeptPrefix + WindowKey) != null == TakesWindow) return false;
+        if (TakesWindow) return Take(WindowKey);
+        Return(WindowKey);
+        return false;
     }
 
     private const string WindowKey = "screenshot-window";
@@ -52,8 +54,12 @@ internal static class GnomeScreenshotKeys
     private static bool Take(string key)
     {
         if (Get(key) is not { } value) return false;
-        if (Settings.Get(KeptPrefix + key) == null) Settings.Set(KeptPrefix + key, value);
-        return Set(key, "[]");
+        bool first = Settings.Get(KeptPrefix + key) == null;
+        if (first) Settings.Set(KeptPrefix + key, value);
+        if (Set(key, "[]")) return true;
+        // A key GNOME still has isn't KillerShot's, so a later try asks for it again.
+        try { if (first && Get(key) == value) Settings.SetRequired(KeptPrefix + key, null); } catch (IOException) { }
+        return false;
     }
 
     private static bool Return(string key)

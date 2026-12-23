@@ -291,7 +291,53 @@ internal static class Program
         File.Delete(Path.Combine(folder, "busy"));
         host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
         Say("a key GNOME didn't take back at one start is still known at the next", Are("[]", "[]", taken));
+
+        // The other way round: an X11 session after a Wayland one asks for the window key, and GNOME refuses it once.
+        Call("GiveBack");
+        WindowKeyLeft();
+        File.WriteAllText(Path.Combine(folder, "busy"), "");
+        host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+        File.Delete(Path.Combine(folder, "busy"));
+        Say("a window key GNOME didn't give up is still its own", Are("[]", "[]", own[2]));
+        host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+        Say($"at the next start it {(offered ? "goes with the rest" : "stays there")}", Are("[]", "[]", taken));
+        Call("GiveBack");
+        Say("and giving back works after that", Are(own));
+        if (offered && Environment.GetEnvironmentVariable("KEYS_DISPLAY") is { Length: > 0 } display && display == Environment.GetEnvironmentVariable("DISPLAY")) SlowRelease();
         Directory.Delete(folder, true);
+
+        void WindowKeyLeft()
+        {
+            Put("[]", "[]", own[2]);
+            for (int i = 0; i < 3; i++) Kept(i, i < 2 ? own[i] : null);
+        }
+
+        // GNOME lets go of the key a moment after the setting changes. KillerShot's own class stands in for GNOME's hold on
+        // it, on an X server of the test's own: DISPLAY=:7 KEYS_DISPLAY=:7 with "Xvfb :7" or "Xwayland :7" running.
+        void SlowRelease()
+        {
+            WindowKeyLeft();
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [Action("Window"), "Alt+Print Screen"]);
+            object?[] key = ["Alt+Print Screen", null];
+            T("Services.Shortcut").GetMethod("TryParse", All)!.Invoke(null, key);
+            var held = (System.Collections.IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(int), key[1]!.GetType()))!;
+            held.Add(0, key[1]);
+            object?[] hold = [held, (Action<int>)(_ => { }), null];
+            var gnome = (IDisposable)T("Capture.X11Hotkeys").GetConstructors(All)
+                .Single(c => c.GetParameters().ElementAtOrDefault(1)?.ParameterType == typeof(Action<int>)).Invoke(hold);
+            Say("the stand-in for GNOME holds the window key", ((IReadOnlyList<int>)hold[2]!).Count == 0);
+            var release = Task.Run(() =>
+            {
+                while (File.ReadAllText(Path.Combine(folder, "screenshot-window")) != "[]") Thread.Sleep(5);
+                Thread.Sleep(100);
+                gnome.Dispose();
+            });
+            host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+            release.Wait();
+            Say("a window key GNOME is still letting go of isn't reported as another program's",
+                ((IReadOnlyList<string>)host.GetType().GetProperty("FailedShortcuts", All)!.GetValue(host)!).Count == 0);
+            ((IDisposable)host).Dispose();
+        }
     }
 
     private static List<string> Texts(Visual root) =>
