@@ -1,5 +1,5 @@
-// KillerShot 2.0.1: the note under the Linux downloads, which now has the AppImage and the update check, in every language.
-// The English text is in index.html. Load after kst-i18n-linux.js, whose older text it replaces, and before kst.js.
+// KillerShot 2.0.1, in every language: the note under the Linux downloads, which now has the AppImage and the update check,
+// and the guide's line about window capture on Linux. The English text is in index.html and help.html. Load after kst-i18n-linux.js, whose older text it replaces, and before kst.js.
 (function () {
   var note = {
     "es": "De 64 bits, para Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 y posteriores, sin necesidad de instalar .NET. El .deb y el .rpm se instalan en /opt/KillerShot con una entrada de menú y el comando <code>killershot</code>; el AppImage y el .tar.gz se ejecutan desde donde los pongas. KillerShot comprueba si hay versiones nuevas y el AppImage se actualiza solo. Los demás se actualizan a mano: instala un .deb o .rpm más reciente sobre el anterior, o descomprime un .tar.gz más reciente sobre la carpeta anterior.",
@@ -32,5 +32,37 @@
   };
   Object.keys(note).forEach(function (locale) {
     if (I18N[locale]) I18N[locale].lin_dl_note = note[locale];
+  });
+  var windows = {
+    "es": "En Linux, la captura de ventana funciona solo en X11. En Wayland, el escritorio no muestra a KillerShot las ventanas de otros programas, así que allí no aparece Ventana.",
+    "fr": "Sous Linux, la capture de fenêtre fonctionne uniquement sous X11. Sous Wayland, le bureau ne montre pas à KillerShot les fenêtres des autres programmes, donc Fenêtre n'y est pas proposé.",
+    "de": "Unter Linux funktioniert die Fensteraufnahme nur unter X11. Unter Wayland zeigt der Desktop KillerShot die Fenster anderer Programme nicht, deshalb fehlt Fenster dort.",
+    "it": "Su Linux, la cattura di finestra funziona solo su X11. Su Wayland il desktop non mostra a KillerShot le finestre degli altri programmi, quindi lì Finestra non compare.",
+    "pt": "No Linux, a captura de janela funciona somente no X11. No Wayland, o desktop não mostra ao KillerShot as janelas de outros programas, então Janela não aparece lá.",
+    "ru": "В Linux захват окна работает только в X11. В Wayland рабочий стол не показывает KillerShot окна других программ, поэтому режима «Окно» там нет.",
+    "pl": "W Linuksie przechwytywanie okna działa tylko w X11. W Waylandzie pulpit nie pokazuje KillerShot okien innych programów, więc trybu Okno tam nie ma.",
+    "cs": "V Linuxu funguje snímání okna jen v X11. Ve Waylandu desktop neukazuje KillerShotu okna jiných programů, takže tam režim Okno není.",
+    "tr": "Linux'ta pencere yakalama yalnızca X11'de çalışır. Wayland'de masaüstü, diğer programların pencerelerini KillerShot'a göstermez, bu yüzden orada Pencere seçeneği yoktur.",
+    "uk": "У Linux захоплення вікна працює лише в X11. У Wayland робочий стіл не показує KillerShot вікна інших програм, тому режиму «Вікно» там немає.",
+    "sv": "I Linux fungerar fönsterbilder bara i X11. I Wayland visar skrivbordet inte andra programs fönster för KillerShot, så Fönster finns inte där.",
+    "nb": "På Linux fungerer vindusopptak bare under X11. På Wayland viser ikke skrivebordet andre programmers vinduer til KillerShot, så Vindu finnes ikke der.",
+    "hu": "Linuxon az ablakrögzítés csak X11 alatt működik. Waylanden az asztali környezet nem mutatja meg a KillerShotnak más programok ablakait, ezért ott nincs Ablak mód.",
+    "ja": "Linux では、ウィンドウのキャプチャは X11 でのみ利用できます。Wayland ではデスクトップがほかのプログラムのウィンドウを KillerShot に見せないため、「ウィンドウ」は表示されません。",
+    "ko": "Linux에서 창 캡처는 X11에서만 쓸 수 있습니다. Wayland에서는 데스크톱이 다른 프로그램의 창을 KillerShot에 보여 주지 않으므로 창 모드가 나오지 않습니다.",
+    "vi": "Trên Linux, chụp cửa sổ chỉ hoạt động trên X11. Trên Wayland, môi trường desktop không cho KillerShot thấy cửa sổ của chương trình khác, nên ở đó không có chế độ Cửa sổ.",
+    "id": "Di Linux, tangkapan jendela hanya bekerja di X11. Di Wayland, desktop tidak memperlihatkan jendela program lain kepada KillerShot, jadi Jendela tidak ada di sana.",
+    "bn": "Linux-এ উইন্ডো ক্যাপচার শুধু X11-এ কাজ করে। Wayland-এ ডেস্কটপ অন্য প্রোগ্রামের উইন্ডো KillerShot-কে দেখায় না, তাই সেখানে উইন্ডো মোড থাকে না।",
+    "kk": "Linux жүйесінде терезені түсіру тек X11 жүйесінде жұмыс істейді. Wayland жүйесінде жұмыс үстелі басқа бағдарламалардың терезелерін KillerShot-қа көрсетпейді, сондықтан онда Терезе режимі жоқ.",
+    "sl": "V Linuxu zajem okna deluje samo v X11. V Waylandu namizje programu KillerShot ne pokaže oken drugih programov, zato tam načina Okno ni.",
+    "hi": "Linux पर विंडो कैप्चर सिर्फ़ X11 में काम करता है। Wayland में डेस्कटॉप दूसरे प्रोग्रामों की विंडो KillerShot को नहीं दिखाता, इसलिए वहाँ विंडो मोड नहीं मिलता।",
+    "zh-cn": "在 Linux 上，窗口截取仅在 X11 下可用。在 Wayland 下，桌面不会让 KillerShot 看到其他程序的窗口，因此那里不提供“窗口”。",
+    "zh": "在 Linux 上，視窗擷取僅在 X11 下可用。在 Wayland 下，桌面不會讓 KillerShot 看到其他程式的視窗，因此那裡不提供「視窗」。",
+    "ar": "على Linux، يعمل التقاط النافذة تحت X11 فقط. أما تحت Wayland فلا يُظهر سطح المكتب نوافذ البرامج الأخرى لبرنامج KillerShot، لذلك لا يظهر خيار النافذة هناك.",
+    "he": "ב-Linux, צילום חלון פועל רק תחת X11. תחת Wayland שולחן העבודה לא מציג ל-KillerShot חלונות של תוכניות אחרות, ולכן האפשרות חלון לא מופיעה שם.",
+    "fa": "در Linux، عکس‌برداری از پنجره فقط در X11 کار می‌کند. در Wayland دسکتاپ پنجره‌های برنامه‌های دیگر را به KillerShot نشان نمی‌دهد، پس گزینه پنجره آنجا نیست.",
+    "ur": "Linux پر ونڈو کیپچر صرف X11 میں کام کرتا ہے۔ Wayland میں ڈیسک ٹاپ دوسرے پروگراموں کی ونڈوز KillerShot کو نہیں دکھاتا، اس لیے وہاں ونڈو کا آپشن نہیں ہوتا۔"
+  };
+  Object.keys(windows).forEach(function (locale) {
+    if (I18N[locale]) I18N[locale].h_window_linux = windows[locale];
   });
 }());
