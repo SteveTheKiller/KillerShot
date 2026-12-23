@@ -23,6 +23,10 @@ internal static class GnomeScreenshotKeys
     /// <summary>True when KillerShot holds the keys: it emptied them and kept the old values.</summary>
     public static bool HandedOver => Settings.Get(KeptPrefix + Keys[0]) != null;
 
+    /// <summary>The keys GNOME's own screenshot tool has now, in GNOME's words, such as &lt;Shift&gt;Print.</summary>
+    public static IReadOnlyList<string> Held() => !Available ? []
+        : [.. Keys.SelectMany(key => System.Text.RegularExpressions.Regex.Matches(Get(key) ?? "", "'([^']+)'").Select(m => m.Groups[1].Value))];
+
     /// <summary>Empties GNOME's screenshot bindings, keeping their values to give back.</summary>
     public static bool HandOver()
     {

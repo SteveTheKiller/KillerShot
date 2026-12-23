@@ -44,7 +44,9 @@ internal sealed class TrayHost : IDisposable
     private CancellationTokenSource? _portalAsk;   // the latest request for one; a newer one calls it off
 
     /// <summary>The keys the desktop bound through the shortcuts portal on Wayland, by action.</summary>
-    internal IReadOnlyDictionary<ShortcutAction, string> PortalBound => _portal?.Bound ?? new Dictionary<ShortcutAction, string>();
+    internal IReadOnlyDictionary<ShortcutAction, string> PortalBound { get; private set; } = new Dictionary<ShortcutAction, string>();
+    /// <summary>Runs when <see cref="PortalBound"/> has been read again, for an open Settings card.</summary>
+    internal Action? KeysChanged { get; set; }
     private bool _suspended, _recording, _listening, _markup;
     private uint _shown;
     private Action? _balloonAction;
@@ -266,6 +268,20 @@ internal sealed class TrayHost : IDisposable
         _portalAsk?.Cancel();
         _portal?.Dispose();
         _portal = null;
+        PortalBound = new Dictionary<ShortcutAction, string>();
+    }
+
+    /// <summary>Reads which keys the desktop gave KillerShot. GNOME's portal also lists a key GNOME's own screenshot tool
+    /// kept, so those are left out. Not for the UI thread, because it asks gsettings.</summary>
+    private void ReadPortalKeys()
+    {
+        var gnomes = GnomeScreenshotKeys.Held().Select(GlobalShortcutsPortal.Readable).ToHashSet();
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (_portal != null) PortalBound = _portal.Bound.Where(b => !gnomes.Contains(b.Value)).ToDictionary();
+            Relocalize();
+            KeysChanged?.Invoke();
+        });
     }
 
     private void ClaimShortcuts(bool freed)
@@ -326,15 +342,14 @@ internal sealed class TrayHost : IDisposable
         {
             var portal = await GlobalShortcutsPortal.StartAsync(wanted, action =>
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => CaptureRequested?.Invoke(action, null, IntPtr.Zero)),
-                () => Avalonia.Threading.Dispatcher.UIThread.Post(Relocalize), ask.Token);
+                () => Task.Run(ReadPortalKeys), ask.Token);
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
                 // A later change or exit may have replaced this request while the desktop was asking.
-                if (portal == null) return;
-                if (ask.IsCancellationRequested) { portal.Dispose(); return; }
-                _portal = portal;
-                Relocalize();
+                if (ask.IsCancellationRequested) portal?.Dispose();
+                else _portal = portal;
             });
+            ReadPortalKeys();
         });
     }
 
