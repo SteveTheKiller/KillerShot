@@ -12,7 +12,7 @@ namespace KillerShot.Controls
     /// confirmation (NewPassword). DialogResult is true on OK. A new password must be typed the
     /// same twice before OK closes the dialog.
     /// </summary>
-    public partial class PromptDialog : Window
+    internal partial class PromptDialog : Window
     {
         private readonly PromptKind _kind;
 

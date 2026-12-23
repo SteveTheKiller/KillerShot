@@ -31,11 +31,12 @@ internal sealed class ScrollCaptureSession
     private TextBlock? _status;
 #if WINDOWS
     private HwndSource? _keys;
+    private bool _doneRegistered, _cancelRegistered;
 #else
     private X11Hotkeys? _x11Keys;
     private bool _keysOnCard;   // Wayland: the keys work from the card, and nothing else has them
 #endif
-    private bool _doneRegistered, _cancelRegistered, _keysUnavailable;
+    private bool _keysUnavailable;
     private bool _cardIsBack;   // Wayland: the minimized card was opened again, so the capture is over
     // Stitching runs on a worker, one frame at a time, so a large region never stalls the
     // interface; a finish asked for meanwhile waits for that frame.

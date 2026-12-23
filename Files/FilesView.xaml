@@ -315,7 +315,7 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-                    <Border Padding="6,6,8,4" MinHeight="22" Background="Transparent" VerticalAlignment="Center">
+                    <Border x:Name="AddressBorder" Padding="6,6,8,4" MinHeight="22" Background="Transparent" VerticalAlignment="Center">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />

@@ -27,7 +27,7 @@ namespace KillerShot.Shell
             (ShortcutAction.Interval, "Str_Region_IntervalToggle"),
         ];
 
-        private Button? _recording;
+        private (Button Button, ShortcutAction Action)? _recording;
         private bool _syncingOptions;
 
         private void CaptureSettingsButton_Click(object sender, RoutedEventArgs e) => ShowCaptureSettings();
@@ -311,7 +311,7 @@ namespace KillerShot.Shell
                     HorizontalContentAlignment = HorizontalAlignment.Left,
                 };
                 SetRecorderText(button, action, tray?.IsFailed(action) == true);
-                button.Click += (_, _) => StartRecording(button);
+                button.Click += (_, _) => StartRecording(button, action);
                 Grid.SetRow(button, row);
                 Grid.SetColumn(button, 1);
                 grid.Children.Add(button);
@@ -342,10 +342,10 @@ namespace KillerShot.Shell
             if (any) ShortcutConflictRun.Text = string.Format(Loc("Str_Tray_ShortcutTaken"), string.Join(", ", tray!.FailedShortcuts));
         }
 
-        private void StartRecording(Button b)
+        private void StartRecording(Button b, ShortcutAction action)
         {
             StopRecording(apply: null);
-            _recording = b;
+            _recording = (b, action);
             _shortcutHost?.Suspend();
             b.Content = new TextBlock { Text = Loc("Str_CS_Listening"), FontSize = 12 };
             b.SetResourceReference(ForegroundProperty, "PrimaryBrush");
@@ -356,10 +356,8 @@ namespace KillerShot.Shell
         /// string to turn the shortcut off, or null to leave it unchanged.</summary>
         private void StopRecording(string? apply)
         {
-            var b = _recording;
-            if (b == null) return;
+            if (_recording is not var (b, action)) return;
             _recording = null;
-            var action = (ShortcutAction)b.Tag!;
             if (apply != null) CaptureSettings.SetShortcutText(action, apply);
             b.ClearValue(ForegroundProperty);
             _shortcutHost?.Resume();
@@ -407,7 +405,7 @@ namespace KillerShot.Shell
                 // Windows owns this chord; keep listening and say so the way a taken shortcut does.
                 var refused = new TextBlock { Text = shortcut.Short + "  " + Loc("Str_CS_InUse"), FontFamily = new FontFamily("Consolas"), FontSize = 12 };
                 refused.SetResourceReference(TextBlock.ForegroundProperty, "DangerRed");
-                if (_recording != null) _recording.Content = refused;
+                if (_recording is { } listening) listening.Button.Content = refused;
                 return;
             }
             StopRecording(apply: chord);

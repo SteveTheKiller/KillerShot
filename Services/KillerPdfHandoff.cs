@@ -16,15 +16,15 @@ internal static class KillerPdfHandoff
     internal const int MaxCommandLine = 32000;
 
     /// <summary>Test seam: replaces the registry lookup.</summary>
-    internal static Func<string?>? FindOverride;
+    internal static Func<string?>? FindOverride { get; set; }
 
     /// <summary>Test seam: replaces Process.Start.</summary>
-    internal static Action<ProcessStartInfo>? StartOverride;
+    internal static Action<ProcessStartInfo>? StartOverride { get; set; }
 
     /// <summary>Test seam for the decrypting export: called as ("before-load", file) once the
     /// album session is checked and before that picture is read, and as ("after-write", file)
     /// once the plaintext file is on disk.</summary>
-    internal static Action<string, string>? ExportHook;
+    internal static Action<string, string>? ExportHook { get; set; }
 
     /// <summary>The KillerPDF exe, per user first, or null when it is not installed.</summary>
     internal static string? FindKillerPdf()

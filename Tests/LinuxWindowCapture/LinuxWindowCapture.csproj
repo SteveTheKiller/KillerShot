@@ -17,6 +17,6 @@
     <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
+    <Compile Include="Program.cs;..\LinuxParts.cs" />
   </ItemGroup>
 </Project>

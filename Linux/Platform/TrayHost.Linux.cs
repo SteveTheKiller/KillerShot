@@ -23,9 +23,6 @@ internal sealed class TrayHost : IDisposable
     public event Action? DiscardRecordingRequested;
     public event Action? SaveLastRequested;
     public event Action? PrintLastRequested;
-#pragma warning disable CS0067   // only the Windows menu has the Print Screen switch
-    public event Action? PrintScreenKeyChanged;
-#pragma warning restore CS0067
     public Func<bool>? RecordingPaused { get; set; }
     public event Action? BalloonClicked;
     public Func<bool>? HasLastCapture { get; set; }
@@ -203,7 +200,9 @@ internal sealed class TrayHost : IDisposable
     public void Relocalize()
     {
         if (_icon == null || _disposed) return;
-        _regions = RegionItems?.Invoke(a => KeyOf(a) ?? "").SelectMany(g => g).ToDictionary(t => t.Id!) ?? [];
+        _regions = [];
+        foreach (var tile in RegionItems?.Invoke(a => KeyOf(a) ?? "").SelectMany(g => g) ?? [])
+            if (tile.Id is { } name) _regions.Add(name, tile);   // the rows find their tile by this name
         if (!_icon.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"))) return;
         if (Avalonia.Controls.TrayIcon.GetIcons(Avalonia.Application.Current!) is not [{ Menu: { } menu }, ..]) return;
         foreach (var (i, row) in _rows.Index())

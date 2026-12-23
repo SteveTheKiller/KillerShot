@@ -459,7 +459,7 @@
                     <Border.Effect>
                         <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
                     </Border.Effect>
-                    <Grid>
+                    <Grid x:Name="ContentPaneGrid">
                         <Border x:Name="ContentPaneGrain" IsHitTestVisible="False" Opacity="0.20" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource PanelCornerRadius}">
                             <Border.Background>
                                 <ImageBrush x:Name="GrainBrush" TileMode="Tile" ViewportUnits="Absolute"
@@ -1651,7 +1651,7 @@
                Placement="Bottom" AllowsTransparency="True" StaysOpen="False"
                HorizontalOffset="-16" VerticalOffset="-14" Closed="LibrarySettingsPopup_Closed">
             <Border x:Name="LibrarySettingsCard" Width="460" Style="{StaticResource FlyoutCard}" PreviewKeyDown="LibrarySettingsPopup_PreviewKeyDown">
-                <Grid>
+                <Grid x:Name="LibrarySettingsHome">
                     <ScrollViewer x:Name="LibrarySettingsScroll" Style="{StaticResource OverlayScrollViewer}"
                                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="14">
                     <StackPanel x:Name="LibrarySettingsContent"

@@ -58,9 +58,8 @@ namespace KillerShot.Shell
         {
             if (_albumsDialog != null) { _albumsDialog.Activate(); return; }
             RefreshAlbumManager();
-            var home = (Panel)LibrarySettingsScroll.Parent!;
-            int index = home.Children.IndexOf(LibrarySettingsScroll);
-            home.Children.Remove(LibrarySettingsScroll);
+            int index = LibrarySettingsHome.Children.IndexOf(LibrarySettingsScroll);
+            LibrarySettingsHome.Children.Remove(LibrarySettingsScroll);
             // The window grows to fit the controls and scrolls only on a screen too short for them.
             LibrarySettingsScroll.MaxHeight = Math.Max(240, SystemParameters.WorkArea.Height - 120);
             AlbumsHeading.Visibility = Visibility.Collapsed;   // the caption carries "Albums"
@@ -73,7 +72,7 @@ namespace KillerShot.Shell
             {
                 dialog.Release();
                 LibrarySettingsScroll.Padding = padding;
-                home.Children.Insert(index, LibrarySettingsScroll);
+                LibrarySettingsHome.Children.Insert(index, LibrarySettingsScroll);
                 AlbumsHeading.Visibility = Visibility.Visible;
                 _albumsDialog = null;
                 if (IsActive) LibrarySettingsButton.Focus();

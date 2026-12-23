@@ -139,7 +139,6 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // The tabs find their foot shade on the strip, not on this control, so it still reaches them when the
         // band sits in the title bar outside this control's tree.
         TabStrip.Tag = TabBandShadow;
-        _tabBandHome = (Panel)TabBar.Parent!;
         _saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         _saveTimer.Tick += (_, _) => { _saveTimer.Stop(); SaveSession(); };
         Restore(collectionFirst: false);
@@ -284,7 +283,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
             try
             {
                 foreach (var entry in navigation.Results.Where(entry => selected.Contains(entry.FilePath)))
-                    view.ResultsList.SelectedItems!.Add(entry);
+                    view.SelectedRows.Add(entry);
             }
             finally { _holdSave = false; }
             await Dispatcher.InvokeAsync(() =>
@@ -424,15 +423,12 @@ public partial class FilesWorkspace : UserControl, IDisposable
     /// <summary>The open tabs, Files folders only.</summary>
     internal int TabCount => _tabs.Count;
 
-    // The band's own row, above the pages, that the window takes it from and gives it back to.
-    private readonly Panel _tabBandHome;
-
-    /// <summary>Puts the band back in its own row above the pages, when the window gives it back.</summary>
+    /// <summary>Puts the band back in its own row above the pages (TabBandHome), when the window gives it back.</summary>
     internal void ReturnTabBand()
     {
-        if (ReferenceEquals(TabBar.Parent, _tabBandHome)) return;
+        if (ReferenceEquals(TabBar.Parent, TabBandHome)) return;
         (TabBar.Parent as Panel)?.Children.Remove(TabBar);
-        _tabBandHome.Children.Insert(0, TabBar);
+        TabBandHome.Children.Insert(0, TabBar);
         Grid.SetRow(TabBar, 0);
         Panel.SetZIndex(TabBar, 20);
         Grid.SetColumnSpan(TabBar, 1);

@@ -1,7 +1,7 @@
 <!-- Themed prompt: the shared dialog frame around one text box (a name or a note) or
      password boxes (unlock, set and change the library password). Ported from Killendar's
      PasswordDialog, with the text box added. -->
-<Window x:Class="KillerShot.Controls.PromptDialog"
+<Window x:Class="KillerShot.Controls.PromptDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:KillerShot.Controls"

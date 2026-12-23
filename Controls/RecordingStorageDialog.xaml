@@ -1,7 +1,7 @@
 <!-- Asked once, after the first recording: plain files in the recording folder, or the
      encrypted library. The frame is ConfirmDialog's (surface, grain, shadow, bevel, wordmark
      caption); only the body differs. -->
-<Window x:Class="KillerShot.Controls.RecordingStorageDialog"
+<Window x:Class="KillerShot.Controls.RecordingStorageDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"

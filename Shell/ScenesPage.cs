@@ -35,7 +35,7 @@ internal sealed class ScenesPage : Grid
     private readonly Border _list = new();
     // Never hit by the mouse, so showing it does not change what a drag is over.
     private readonly Grid _drop = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed, Margin = new Thickness(18) };
-    private readonly Border _dropAdd, _dropNew;
+    private readonly (Border Card, StackPanel Inside, TextBlock Text) _dropAdd, _dropNew;
     private readonly DispatcherTimer _poll;
     private readonly List<(SceneSource Source, TextBlock Name, TextBlock Detail)> _lines = [];
     private static IReadOnlyList<Webcam> _webcams = [];
@@ -95,11 +95,11 @@ internal sealed class ScenesPage : Grid
         Children.Add(left);
         _dropAdd = DropTile(0xE81E);
         _dropNew = DropTile(0xE710);
-        SetColumn(_dropNew, 1);
+        SetColumn(_dropNew.Card, 1);
         _drop.ColumnDefinitions.Add(new ColumnDefinition());
         _drop.ColumnDefinitions.Add(new ColumnDefinition());
-        _drop.Children.Add(_dropAdd);
-        _drop.Children.Add(_dropNew);
+        _drop.Children.Add(_dropAdd.Card);
+        _drop.Children.Add(_dropNew.Card);
         Panel.SetZIndex(_drop, 1);
         Children.Add(_drop);
 
@@ -174,21 +174,21 @@ internal sealed class ScenesPage : Grid
 
     // ---- pictures dragged in ----
 
-    private static Border DropTile(int glyph)
+    private static (Border Card, StackPanel Inside, TextBlock Text) DropTile(int glyph)
     {
         var icon = new TextBlock { Text = ((char)glyph).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 28, HorizontalAlignment = HorizontalAlignment.Center };
         icon.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
         var text = new TextBlock { TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 14, Margin = new Thickness(0, 10, 0, 0) };
         text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
         text.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
+        var inside = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { icon, text } };
         var tile = new Border
         {
-            Child = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { icon, text } }, Tag = text,
-            Height = 150, MaxWidth = 280, Margin = new Thickness(6), Padding = new Thickness(12), BorderThickness = new Thickness(2),
+            Child = inside, Height = 150, MaxWidth = 280, Margin = new Thickness(6), Padding = new Thickness(12), BorderThickness = new Thickness(2),
         };
         tile.SetResourceReference(Border.BackgroundProperty, "MenuBackgroundBrush");
         tile.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
-        return tile;
+        return (tile, inside, text);
     }
 
     /// <summary>Shows where a dragged picture would go, and says whether that is a scene of its own.</summary>
@@ -197,16 +197,16 @@ internal sealed class ScenesPage : Grid
     {
         double wide = ColumnDefinitions[0].ActualWidth;
         bool fresh = Scene == null || at is not { } p || (p.X > wide / 2 && p.X <= wide);
-        ((TextBlock)_dropAdd.Tag!).Text = string.Format(Loc("Str_Scene_Add"), Loc("Str_Scene_Picture"));
-        ((TextBlock)_dropNew.Tag!).Text = Loc("Str_Scene_New");
-        _dropAdd.Visibility = Scene == null ? Visibility.Collapsed : Visibility.Visible;
-        SetColumn(_dropNew, Scene == null ? 0 : 1);
-        SetColumnSpan(_dropNew, Scene == null ? 2 : 1);
-        _dropAdd.SetResourceReference(Border.BorderBrushProperty, fresh ? "CardBorderBrush" : "PrimaryBrush");
-        _dropNew.SetResourceReference(Border.BorderBrushProperty, fresh ? "PrimaryBrush" : "CardBorderBrush");
+        _dropAdd.Text.Text = string.Format(Loc("Str_Scene_Add"), Loc("Str_Scene_Picture"));
+        _dropNew.Text.Text = Loc("Str_Scene_New");
+        _dropAdd.Card.Visibility = Scene == null ? Visibility.Collapsed : Visibility.Visible;
+        SetColumn(_dropNew.Card, Scene == null ? 0 : 1);
+        SetColumnSpan(_dropNew.Card, Scene == null ? 2 : 1);
+        _dropAdd.Card.SetResourceReference(Border.BorderBrushProperty, fresh ? "CardBorderBrush" : "PrimaryBrush");
+        _dropNew.Card.SetResourceReference(Border.BorderBrushProperty, fresh ? "PrimaryBrush" : "CardBorderBrush");
         // The tile itself stays solid: the live picture would show through it.
-        _dropAdd.Child!.Opacity = fresh ? .6 : 1;
-        _dropNew.Child!.Opacity = fresh ? 1 : .6;
+        _dropAdd.Inside.Opacity = fresh ? .6 : 1;
+        _dropNew.Inside.Opacity = fresh ? 1 : .6;
         _drop.Visibility = Visibility.Visible;
         return fresh;
     }

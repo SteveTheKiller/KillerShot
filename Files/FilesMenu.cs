@@ -25,24 +25,24 @@ public partial class FilesView
     public ContextMenu BuildFilesMenu(FileEntry? seed = null, bool background = false)
     {
         Dispatcher.VerifyAccess();
-        if (!background && seed != null && !ResultsList.SelectedItems!.Contains(seed))
+        if (!background && seed != null && !SelectedRows.Contains(seed))
         {
-            ResultsList.SelectedItems.Clear();
-            ResultsList.SelectedItems.Add(seed);
+            SelectedRows.Clear();
+            SelectedRows.Add(seed);
         }
         // The file card, the family tile card: what was clicked, with Delete (to the Recycle Bin) at
         // the right end of the header, then full rows of three, most used first. A tile that does not
         // apply to this selection stays in its place, dimmed. ShellContextMenu stays the native menu,
         // opened from its own tile. The card for a file is customizable; the folder background's is small.
         var menu = KillerShot.Shell.ShotCards.Menu();
-        bool onItem = !background && (seed != null || ResultsList.SelectedItems!.Count > 0);
+        bool onItem = !background && (seed != null || SelectedRows.Count > 0);
         // Each tile's Id is its command name: the drawer keeps it, and the self-tests read it as the tile's Uid.
         CardTile Tile(string tag, string glyph, string key, Action action, string? keys = null, bool enabled = true)
             => new(glyph, Loc(key), keys, Guarded(action), false, enabled) { Id = tag };
         var groups = new List<IEnumerable<CardTile>>();
         if (onItem)
         {
-            int count = ResultsList.SelectedItems!.Count;
+            int count = SelectedRows.Count;
             var first = ResultsList.SelectedItem as FileEntry;
             string title = count > 1 ? string.Format(System.Globalization.CultureInfo.CurrentCulture, Loc("Str_Files_SelectedCount"), count) : first?.FileName ?? "";
             string? meta = count > 1 ? Navigation.CurrentFolder
@@ -159,7 +159,7 @@ public partial class FilesView
     /// <summary>The selection's paths in list order when every picked item is a picture, else null.</summary>
     internal List<string>? PickedPictures()
     {
-        var picked = ResultsList.SelectedItems!.OfType<FileEntry>().ToHashSet();
+        var picked = SelectedRows.OfType<FileEntry>().ToHashSet();
         if (picked.Count == 0 || picked.Any(e => e.IsDirectory)) return null;
         var paths = ResultsList.Items.OfType<FileEntry>().Where(picked.Contains).Select(e => e.FilePath).ToList();
         return KillerPdfHandoff.AllImages(paths) ? paths : null;
@@ -185,10 +185,10 @@ public partial class FilesView
         ResultsList.PreviewMouseRightButtonDown += (_, e) =>
         {
             if (ItemUnder(e.OriginalSource as DependencyObject) is { } row && DataFor(row) is { } entry
-                && !ResultsList.SelectedItems!.Contains(entry))
+                && !SelectedRows.Contains(entry))
             {
-                ResultsList.SelectedItems.Clear();
-                ResultsList.SelectedItems.Add(entry);
+                SelectedRows.Clear();
+                SelectedRows.Add(entry);
             }
         };
     }

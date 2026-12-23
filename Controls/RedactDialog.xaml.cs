@@ -15,7 +15,7 @@ namespace KillerShot.Controls
     /// unable to read text here. The dialog closes once boxes are added and stays open to explain
     /// when none were.
     /// </summary>
-    public partial class RedactDialog : Window
+    internal partial class RedactDialog : Window
     {
         private readonly Func<Task<MainWindow.RedactionScan>> _scan;
         private readonly (CheckBox Box, RedactKinds Kind)[] _kinds;

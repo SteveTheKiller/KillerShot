@@ -4,7 +4,7 @@
      stands for every time the window opens and sends each click to the existing handler.
      It is a plain window: the body sits 8px in from the window's sides, headings sit above their
      settings with no boxes, the columns are 16px apart and rows are 6px apart. -->
-<Window x:Class="KillerShot.Controls.AppSettingsDialog"
+<Window x:Class="KillerShot.Controls.AppSettingsDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:kl="clr-namespace:KillerFamily.Layout"

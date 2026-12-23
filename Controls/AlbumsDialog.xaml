@@ -2,7 +2,7 @@
      The frame is the shared DialogCard style and the caption the shared DialogTitleBar; neither is
      ever copied in here. The album controls live in MainWindow.xaml and are lent to BodyHost while
      it is open. -->
-<Window x:Class="KillerShot.Controls.AlbumsDialog"
+<Window x:Class="KillerShot.Controls.AlbumsDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:KillerShot.Controls"

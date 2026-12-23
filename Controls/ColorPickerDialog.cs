@@ -421,7 +421,7 @@ namespace KillerShot.Controls
 
         private void RebuildSavedRow()
         {
-            int focused = _savedRow.Children.IndexOf((Keyboard.FocusedElement as UIElement)!);   // -1 when nothing in the row has the keyboard
+            int focused = Keyboard.FocusedElement is UIElement held ? _savedRow.Children.IndexOf(held) : -1;   // -1 when nothing in the row has the keyboard
             _savedRow.Children.Clear();
             var saved = LoadSaved().Take(SwatchMax).ToList();
             for (int i = 0; i < saved.Count; i++)

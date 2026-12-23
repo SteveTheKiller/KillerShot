@@ -281,15 +281,20 @@ namespace KillerShot.Shell
             {
                 var collections = CaptureLibrary.Collections();
                 _picker.Items.Clear();
-                void Add(string tag, string text) => _picker.Items.Add(new ComboBoxItem { Content = text, Tag = tag });
-                Add("all", Loc("Str_Strip_All"));
+                ComboBoxItem Add(string tag, string text)
+                {
+                    var item = new ComboBoxItem { Content = text, Tag = tag };
+                    _picker.Items.Add(item);
+                    return item;
+                }
+                var everything = Add("all", Loc("Str_Strip_All"));
                 if (FolderCaptures.Enabled) Add("folder", FolderCaptures.Name);
                 var folders = FolderCaptures.LinkedCollections();
                 foreach (var folder in folders) Add(folder.Source, folder.Name);
                 foreach (var c in collections) Add("c" + c.Id.ToString(CultureInfo.InvariantCulture), c.Name);
                 Add("c0", Loc("Str_Lib_Unfiled"));
                 var chosen = _picker.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string?)i.Tag == _source);
-                if (chosen == null) { _source = "all"; chosen = (ComboBoxItem)_picker.Items[0]!; }
+                if (chosen == null) { _source = "all"; chosen = everything; }
                 _picker.SelectedItem = chosen;
                 _caption.Text = chosen.Content?.ToString() ?? "";
 
@@ -396,7 +401,7 @@ namespace KillerShot.Shell
             var menu = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Top };
             foreach (var choice in _picker.Items.OfType<ComboBoxItem>())
             {
-                string tag = (string)choice.Tag!;
+                if (choice.Tag is not string tag) continue;
                 var item = new MenuItem { Header = choice.Content, IsCheckable = true, IsChecked = tag == _source };
                 item.Click += (_, _) => { _followFolderPath = null; _source = tag; Load(keepCurrent: true); };
                 menu.Items.Add(item);

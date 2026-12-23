@@ -9,7 +9,7 @@ public partial class FilesView
 {
     private void DetailsHeader_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        var menu = DetailsHeader.ContextMenu!;
+        if (DetailsHeader.ContextMenu is not { } menu) return;
         menu.PlacementTarget = e.OriginalSource as FrameworkElement ?? DetailsHeader;
         menu.Items.Clear();
         foreach (var (key, get, set) in new (string, Func<bool>, Action<bool>)[]

@@ -11,7 +11,7 @@ namespace KillerShot.Shell;
 /// The Linux side of the window chrome. Shell/Chrome.cs and Chrome.Extras.cs drive WPF's
 /// WindowChrome and the Win32 caption, so the Linux build leaves them out, as Killendar's does, and
 /// this file gives the shared window files the same hooks: placement, grain, the fade-in, the
-/// caption buttons, the toolbar drag, the resize grip and the system menu's commands.
+/// caption buttons, the toolbar drag and the resize grip.
 /// </summary>
 public partial class MainWindow
 {
@@ -202,18 +202,5 @@ public partial class MainWindow
         try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { }
         e.Handled = true;
-    }
-
-    /// <summary>The system menu's commands. Move and Size start Windows' keyboard loops, which Linux
-    /// window managers keep for themselves (Alt+F7 and Alt+F8), so those two do nothing here.</summary>
-    private void SendSysCommand(int cmd)
-    {
-        switch (cmd)
-        {
-            case SC_RESTORE: WindowState = WindowState.Normal; break;
-            case SC_MINIMIZE: WindowState = WindowState.Minimized; break;
-            case SC_MAXIMIZE: WindowState = WindowState.Maximized; break;
-            case SC_CLOSE: Close(); break;
-        }
     }
 }

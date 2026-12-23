@@ -44,17 +44,15 @@ namespace KillerShot.Controls
             BindingOperations.SetBinding(element, shown, new Binding(nameof(FrameworkElement.FlowDirection))
             {
                 RelativeSource = RelativeSource.Self,
-                Converter = Facing.Instance,
-                ConverterParameter = glyph,
+                Converter = new Facing(glyph),
             });
         }
 
-        private sealed class Facing : IValueConverter
+        /// <summary>One arrow, turned for the direction it is shown in.</summary>
+        private sealed class Facing(string glyph) : IValueConverter
         {
-            internal static readonly Facing Instance = new();
-
             public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-                For((string)parameter!, (FlowDirection)value!);
+                value is FlowDirection flow ? For(glyph, flow) : glyph;
 
             public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
                 throw new NotSupportedException();

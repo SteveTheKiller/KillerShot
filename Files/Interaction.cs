@@ -72,12 +72,12 @@ public partial class FilesView
             // Snapshot before ListBox mouse-down collapses a multi-selection.
             _dragSeedItem = item;
             _dragSeed = DataFor(item);
-            _dragSelection = ResultsList.SelectedItems!.OfType<FileEntry>().ToList();
+            _dragSelection = SelectedRows.OfType<FileEntry>().ToList();
             _dragArmed = true;
             return false;
         }
         _marqueeAdditive = (modifiers & ModifierKeys.Control) != 0;
-        if (!_marqueeAdditive) ResultsList.SelectedItems!.Clear();
+        if (!_marqueeAdditive) SelectedRows.Clear();
         _marqueeOn = true;
         MarqueeRect.Visibility = Visibility.Visible;
         PlaceMarquee(new Rect(position, position));
@@ -149,7 +149,7 @@ public partial class FilesView
         // Windows only. Moves stay allowed only when every row can be moved, as on Windows.
         _dragSeed ??= _dragSeedItem == null ? null : DataFor(_dragSeedItem);
         var rows = _dragSeed != null && _dragSelection.Contains(_dragSeed) ? _dragSelection
-            : _dragSeed != null ? [_dragSeed] : ResultsList.SelectedItems!.OfType<FileEntry>().ToList();
+            : _dragSeed != null ? [_dragSeed] : SelectedRows.OfType<FileEntry>().ToList();
         string[] paths = rows.Select(entry => entry.FilePath).Where(path => System.IO.File.Exists(path)
             || System.IO.Directory.Exists(path)).ToArray();
         if (paths.Length == 0) return;

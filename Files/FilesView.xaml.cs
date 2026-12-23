@@ -9,6 +9,9 @@ public partial class FilesView : UserControl, IDisposable
     public Browser Browser { get; } = new();
     public ResultsViewState ViewState { get; } = new();
     public event Action? ResultsChanged;
+    /// <summary>The selected rows, to read or change. A list that takes only one selection has none on Linux; this one takes many.</summary>
+    internal System.Collections.IList SelectedRows =>
+        ResultsList.SelectedItems ?? throw new InvalidOperationException("The file list has no list of selected rows.");
     public int VisibleCount => CollectionViewSource.GetDefaultView(Navigation.Results).Cast<object>().Count();
     public void SetFilter(string text)
     {
@@ -23,9 +26,9 @@ public partial class FilesView : UserControl, IDisposable
         // A watched row that moves to a new sort place or date group keeps its selection.
         Browser.RepositionEntry = (entry, update) =>
         {
-            bool selected = ResultsList.SelectedItems!.Contains(entry);
+            bool selected = SelectedRows.Contains(entry);
             update();
-            if (selected && !ResultsList.SelectedItems.Contains(entry)) ResultsList.SelectedItems.Add(entry);
+            if (selected && !SelectedRows.Contains(entry)) SelectedRows.Add(entry);
         };
         ((System.Collections.Specialized.INotifyCollectionChanged)CollectionViewSource.GetDefaultView(Navigation.Results))
             .CollectionChanged += (_, _) => ResultsChanged?.Invoke();

@@ -188,14 +188,14 @@ public partial class FilesView
     {
         if (DetailsPosition == 0) return;
         int gen = ++_detailsGen;
-        int count = ResultsList.SelectedItems!.Count;
+        int count = SelectedRows.Count;
         DetailsMetadataRows.Children.Clear();
         DetailsPreviewImage.Source = null;
         DetailsPreviewImage.Visibility = Visibility.Collapsed;
         DetailsPreviewIcon.Source = null;
         DetailsPreviewIcon.Visibility = Visibility.Collapsed;
         if (count == 1 && ResultsList.SelectedItem is FileEntry one && !one.IsDirectory) ShowDetailsSingle(one, gen);
-        else if (count > 1) ShowDetailsMulti([.. ResultsList.SelectedItems.OfType<FileEntry>()]);
+        else if (count > 1) ShowDetailsMulti([.. SelectedRows.OfType<FileEntry>()]);
         else ShowDetailsEmpty();
         CorrectDetailsPaneSize();
     }
@@ -207,7 +207,7 @@ public partial class FilesView
         if (width <= 2 || string.IsNullOrEmpty(name.Text)) return;
         var typeface = new Typeface(name.FontFamily, name.FontStyle, name.FontWeight, name.FontStretch);
         var measured = new FormattedText(name.Text, CultureInfo.CurrentUICulture, name.FlowDirection, typeface,
-            20, name.Foreground!, VisualTreeHelper.GetDpi(name).PixelsPerDip);
+            20, Brushes.Black, VisualTreeHelper.GetDpi(name).PixelsPerDip);   // measured, never drawn
         double size = Math.Max(12, Math.Min(20, 20 * (width - 2) / Math.Max(1, measured.WidthIncludingTrailingWhitespace)));
         if (Math.Abs(name.FontSize - size) > 0.01) name.FontSize = size;
     }

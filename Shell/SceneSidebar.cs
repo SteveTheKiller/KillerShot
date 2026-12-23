@@ -100,7 +100,7 @@ internal sealed class SceneSidebar : Border
     {
         foreach (var row in _list.Items.OfType<ListBoxItem>())
         {
-            string id = (string)row.Tag!;
+            if (row.Tag is not string id) continue;
             bool live = _onCamera && id == _studio.Set.Current?.Id;
             _marks[id].Visibility = live ? Visibility.Visible : Visibility.Hidden;
             if (live) row.SetResourceReference(AutomationProperties.ItemStatusProperty, "Str_Scene_OnCamera");

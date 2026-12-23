@@ -160,7 +160,7 @@ internal sealed class CaptureBar : Window
         _video.IsChecked = _selector.IsVideo;
         foreach (var item in _modes.Items.OfType<ComboBoxItem>())
         {
-            var mode = (CaptureMode)item.Tag!;
+            if (item.Tag is not CaptureMode mode) continue;
             item.IsEnabled = !_selector.IsVideo || mode != CaptureMode.Qr;
             if (mode == _selector.Mode) _modes.SelectedItem = item;
         }

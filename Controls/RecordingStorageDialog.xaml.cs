@@ -11,7 +11,7 @@ namespace KillerShot.Controls
     /// with, so Continue alone keeps the simple behavior. Closing with the X answers nothing, and
     /// the next recording asks again.
     /// </summary>
-    public partial class RecordingStorageDialog : Window
+    internal partial class RecordingStorageDialog : Window
     {
         /// <summary>RecordingStorage.Folder or RecordingStorage.Library, or null when closed unanswered.</summary>
         public string? Choice { get; private set; }

@@ -13,7 +13,7 @@ namespace KillerShot.Controls;
 /// with the main window. The window only lays the boxes out; Shell/AppSettings.cs binds them to the
 /// values they stand for and sends every click to the existing handler.
 /// </summary>
-public partial class AppSettingsDialog : Window
+internal partial class AppSettingsDialog : Window
 {
     public AppSettingsDialog(Window owner)
     {

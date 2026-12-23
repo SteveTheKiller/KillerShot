@@ -9,7 +9,7 @@ public partial class FilesView
 {
     public int CurrentMode { get; private set; }
     /// <summary>Self-test seam for the keyboard modifiers a wheel event sees; null reads the real keyboard.</summary>
-    internal static Func<ModifierKeys>? ModifierSource;
+    internal static Func<ModifierKeys>? ModifierSource { get; set; }
     private static ModifierKeys CurrentModifiers => ModifierSource?.Invoke() ?? Keyboard.Modifiers;
     public BrowseState Navigation => Browser.State;
     private bool _syncingOptions;

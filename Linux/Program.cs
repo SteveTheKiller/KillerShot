@@ -46,7 +46,7 @@ public partial class App : Application
         KillerFamily.Compat.TreeExtensions.TrackInput();
         SelectedText.Track();
         foreach (string sheet in new[] { "Controls/Controls.xaml", "Controls/FilesStyles.xaml", "AppStyles.xaml" })
-            Resources.MergedDictionaries.Add(StyleSheet(sheet));
+            Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load(sheet));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         LocaleManager.Initialize();
         LayoutDirection.Install();
@@ -61,10 +61,6 @@ public partial class App : Application
         };
         KillerFamily.Accessibility.DesktopContrast.Watch();
     }
-
-    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2026",
-        Justification = "The style sheets are compiled into the app, and a native build keeps the app's own assembly whole.")]
-    private static IResourceProvider StyleSheet(string path) => (IResourceProvider)AvaloniaXamlLoader.Load(new Uri("avares://KillerShot/" + path));
 
     /// <summary>Starts a command, or the copy that keeps the clipboard for one. Neither claims the single
     /// instance, opens the library or wipes the running app's playback copies, as in App.xaml.cs.</summary>

@@ -15,7 +15,7 @@ namespace KillerShot.Controls
     // left side ends and the right side begins, beside the More menu (the chevron at the end of
     // the bar). Buttons move between the two lists and up and down by button, double-click or
     // drag, and separators can be added and removed. Nothing changes until OK.
-    public partial class CustomizeToolbarDialog : Window
+    internal partial class CustomizeToolbarDialog : Window
     {
         private enum EntryKind { Button, Separator, Space }
 
@@ -173,8 +173,8 @@ namespace KillerShot.Controls
             };
             list.Drop += (_, e) =>
             {
-                if (e.Data.GetData(typeof(ListBoxItem)) is not ListBoxItem dragged || !CanDrop(dragged, list)) return;
-                var source = (ListBox)ItemsControl.ItemsControlFromItemContainer(dragged)!;
+                if (e.Data.GetData(typeof(ListBoxItem)) is not ListBoxItem dragged || !CanDrop(dragged, list)
+                    || ItemsControl.ItemsControlFromItemContainer(dragged) is not ListBox source) return;
                 ListBoxItem? target = ItemUnder(list, e.OriginalSource);
                 int index = target is null ? list.Items.Count : list.Items.IndexOf(target);
                 if (target is not null && e.GetPosition(target).Y > target.ActualHeight / 2) index++;

@@ -40,14 +40,14 @@ namespace KillerFamily.Layout
             nameof(ShowPane), typeof(bool), typeof(DockHost), new PropertyMetadata(true, (d, _) => ((DockHost)d).Relayout()));
 
         /// <summary>The side the pane is docked to.</summary>
-        public DockSide Side { get => (DockSide)GetValue(SideProperty)!; set => SetValue(SideProperty, value); }
+        public DockSide Side { get => GetValue(SideProperty) is DockSide side ? side : DockSide.Left; set => SetValue(SideProperty, value); }
 
         /// <summary>The pane is folded to a thin bar along its edge.</summary>
-        public bool IsMinimized { get => (bool)GetValue(IsMinimizedProperty)!; set => SetValue(IsMinimizedProperty, value); }
+        public bool IsMinimized { get => GetValue(IsMinimizedProperty) is true; set => SetValue(IsMinimizedProperty, value); }
 
         /// <summary>False hides the pane, its bar and its splitter entirely, for states with
         /// nothing to show in it. Docking and minimizing are kept for when it comes back.</summary>
-        public bool ShowPane { get => (bool)GetValue(ShowPaneProperty)!; set => SetValue(ShowPaneProperty, value); }
+        public bool ShowPane { get => GetValue(ShowPaneProperty) is not false; set => SetValue(ShowPaneProperty, value); }
 
         /// <summary>The pane's width when docked left or right, in device-independent pixels.</summary>
         public double PaneWidth { get; set; } = 220;
@@ -283,7 +283,7 @@ namespace KillerFamily.Layout
 
         /// <summary>The pane's current size: the slide's value while one runs, else its track.</summary>
         private double CurrentExtent() =>
-            _sliding ? (double)GetValue(ExtentProperty)!
+            _sliding && GetValue(ExtentProperty) is double extent ? extent
           : _paneTrack is ColumnDefinition column ? column.ActualWidth : _paneTrack is RowDefinition row ? row.ActualHeight : 0;
 
         private double OpenSize() => Math.Max(MinPaneSize, IsHorizontal ? PaneHeight : PaneWidth);
@@ -299,7 +299,7 @@ namespace KillerFamily.Layout
         private const int SlideMs = 180;
 
         private static readonly DependencyProperty ExtentProperty = DependencyProperty.Register(
-            "Extent", typeof(double), typeof(DockHost), new PropertyMetadata(0.0, (d, e) => ((DockHost)d).ApplyExtent((double)e.NewValue!)));
+            "Extent", typeof(double), typeof(DockHost), new PropertyMetadata(0.0, (d, e) => { if (e.NewValue is double extent) ((DockHost)d).ApplyExtent(extent); }));
 
         /// <summary>The pane's track in the current layout, or null when the pane is not open.</summary>
         private DefinitionBase? _paneTrack;

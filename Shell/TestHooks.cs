@@ -152,7 +152,7 @@ namespace KillerShot.Shell
             if (Find() == null) BuildShortcutRows();
             var recorder = Find();
             if (recorder == null) return false;
-            StartRecording(recorder);
+            StartRecording(recorder, action);
             return true;
         }
 

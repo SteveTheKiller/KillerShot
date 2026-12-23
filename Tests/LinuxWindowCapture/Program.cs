@@ -280,7 +280,7 @@ internal static class Program
             ("Strg+Druck", "Strg+Druck"), ("Maj+Impr. écran", "Maj+Impr. écran"), ("Ctrl+Page Up", "Ctrl+Page Up"), ("", ""),
         })
         {
-            string read = T("Capture.GlobalShortcutsPortal").GetMethod("Readable", All)!.Invoke(null, [said]) + "";
+            string read = Parts.RunStatic(T("Capture.GlobalShortcutsPortal"), "Readable", said) + "";
             Say($"the desktop's \"{said}\" is shown as \"{shown}\"" + (read == shown ? "" : $", not \"{read}\""), read == shown);
         }
     }
@@ -321,7 +321,7 @@ internal static class Program
         Say("and not the one it doesn't have", !CaptureMenu().Contains("Shift+PrtScn"));
         Say("the F1 list shows the key KillerShot has", ShortcutList().Contains("CTRL+PrtScn"));
         Say("and not the one it doesn't have", !ShortcutList().Contains("Shift+PrtScn"));
-        Field("Library").GetType().GetMethod("ShowEmpty", All)!.Invoke(Field("Library"), [false, null]);
+        Parts.Run(Parts.Get(window, "Library"), "ShowEmpty", false, null);
         Say("the empty library names no key while GNOME has Print", Hint() == "Capture a region now. Captures go straight to the clipboard.");
         // GNOME's portal lists Print as KillerShot's although GNOME kept it.
         bool Command() => Row("Region") is TextBox own && own.Text!.EndsWith("--capture", StringComparison.Ordinal);
@@ -371,14 +371,15 @@ internal static class Program
         portal.Kill();
         Directory.Delete(folder, true);
 
-        IEnumerable<string?> Rows() => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().Select(r => r.Header);
-        KeyGesture? Gesture(string name) => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().SingleOrDefault(r => r.Header == name)?.Gesture;
-        object Field(string name) => window.GetType().GetField(name, All)!.GetValue(window)!;
-        string Hint() => ((TextBlock)Field("Library").GetType().GetField("EmptyHint", All)!.GetValue(Field("Library"))!).Text + "";
+        IEnumerable<NativeMenuItem> Tray() => TrayIcon.GetIcons(Parts.Need(Application.Current)) is [{ Menu: { } menu }, ..]
+            ? menu.Items.OfType<NativeMenuItem>() : throw new InvalidOperationException("The tray icon has no menu.");
+        IEnumerable<string?> Rows() => Tray().Select(r => r.Header);
+        KeyGesture? Gesture(string name) => Tray().SingleOrDefault(r => r.Header == name)?.Gesture;
+        string Hint() => ((TextBlock)Parts.Get(Parts.Get(window, "Library"), "EmptyHint")).Text + "";
         List<string> CaptureMenu()
         {
-            window.GetType().GetMethod("CaptureBtn_Click", All)!.Invoke(window, [Field("CaptureBtn"), null]);
-            var menu = (ContextMenu)Field("CaptureMenu");
+            Parts.Run(window, "CaptureBtn_Click", Parts.Get(window, "CaptureBtn"), null);
+            var menu = (ContextMenu)Parts.Get(window, "CaptureMenu");
             for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
             var texts = TopLevel.GetTopLevel(menu) is { } card ? Texts(card).Select(t => t.Trim('(', ')')).ToList() : [];   // a tile's key is in brackets
             menu.Close();
@@ -387,8 +388,8 @@ internal static class Program
         }
         List<string> ShortcutList()
         {
-            window.GetType().GetMethod("BuildShortcutsList", All)!.Invoke(window, null);
-            return ((Control)Field("KsListHost")).GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+            Parts.Run(window, "BuildShortcutsList");
+            return ((Control)Parts.Get(window, "KsListHost")).GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
         }
         Control Row(string name)
         {

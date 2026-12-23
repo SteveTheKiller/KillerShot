@@ -1,0 +1,30 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+/// <summary>Reaches into the built app for the Linux tests. A part the app no longer has stops the test, which names it.</summary>
+internal static class Parts
+{
+    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+
+    public static T Need<T>(T? value, [CallerArgumentExpression(nameof(value))] string what = "") where T : class =>
+        value ?? throw new InvalidOperationException("The test needs this and didn't find it: " + what);
+
+    /// <summary>Runs a method of an object.</summary>
+    public static object? Run(object on, string name, params object?[] with) => Method(on.GetType(), name).Invoke(on, with);
+    /// <summary>Runs a static method.</summary>
+    public static object? RunStatic(Type type, string name, params object?[] with) => Method(type, name).Invoke(null, with);
+    /// <summary>What a property or a field holds.</summary>
+    public static object Get(object on, string name) => Read(on.GetType(), name, on);
+    public static object GetStatic(Type type, string name) => Read(type, name, null);
+    public static void Set(object on, string name, object? value) => Write(on.GetType(), name, on, value);
+    public static void SetStatic(Type type, string name, object? value) => Write(type, name, null, value);
+
+    private static MethodInfo Method(Type type, string name) => Need(type.GetMethod(name, All), $"{type.Name}.{name}");
+    private static object Read(Type type, string name, object? on) =>
+        Need(type.GetProperty(name, All) is { } property ? property.GetValue(on) : Need(type.GetField(name, All), $"{type.Name}.{name}").GetValue(on), $"the value of {type.Name}.{name}");
+    private static void Write(Type type, string name, object? on, object? value)
+    {
+        if (type.GetProperty(name, All) is { } property) property.SetValue(on, value);
+        else Need(type.GetField(name, All), $"{type.Name}.{name}").SetValue(on, value);
+    }
+}

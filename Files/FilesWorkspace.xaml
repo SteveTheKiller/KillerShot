@@ -10,7 +10,7 @@
    <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
   </Style>
  </UserControl.Resources>
- <Grid>
+ <Grid x:Name="TabBandHome">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
   <!-- Files folder tabs only. The strip is KillerShell's (Controls/FilePane.xaml): transparent
        inactive tabs split by a fading divider on the window's chrome, and an opaque active tab

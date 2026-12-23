@@ -19,16 +19,16 @@ internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
     private static readonly ConcurrentQueue<string> Messages = new();
-    private static Assembly _app = null!;
+    private static Assembly? _app;
     private static int _failed;
 
     private static int Main(string[] args)
     {
         string folder = Path.GetFullPath(args[0]), home = Directory.CreateTempSubdirectory("kst-spoken").FullName;
-        using var bus = Process.Start(new ProcessStartInfo("dbus-daemon", "--session --nofork --print-address=1 --address=unix:tmpdir=/tmp") { RedirectStandardOutput = true })!;
+        using var bus = Parts.Need(Process.Start(new ProcessStartInfo("dbus-daemon", "--session --nofork --print-address=1 --address=unix:tmpdir=/tmp") { RedirectStandardOutput = true }), "dbus-daemon");
         try
         {
-            string address = bus.StandardOutput.ReadLine()!;
+            string address = Parts.Need(bus.StandardOutput.ReadLine(), "the address of dbus-daemon");
             Start(folder, home, address);
             using var listener = new DBusConnection(address);
             Finish(Listen(listener));
@@ -55,55 +55,55 @@ internal static class Program
         _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(folder, "KillerShot.dll"));
         UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
 
-        Settings.GetMethod("UseFolder", All)!.Invoke(null, [Directory.CreateDirectory(Path.Combine(home, "settings")).FullName]);
-        T("Services.CaptureLibrary").GetMethod("UseFolder", All)!.Invoke(null, [Path.Combine(home, "library")]);
+        Parts.RunStatic(_app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null), "UseFolder", Directory.CreateDirectory(Path.Combine(home, "settings")).FullName);
+        Parts.RunStatic(T("Services.CaptureLibrary"), "UseFolder", Path.Combine(home, "library"));
         foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
-            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [action, ""]);   // nothing to grab
+            Parts.RunStatic(T("Services.CaptureSettings"), "SetShortcutText", action, "");   // nothing to grab
         var type = T("App");
-        type.GetProperty("OnWayland", All)!.SetValue(null, true);   // the app's own Main reads it from the session
-        type.GetField("Args", All)!.SetValue(null, new[] { "--theme", "Dark" });
-        var builder = ((AppBuilder)typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0)
-            .MakeGenericMethod(type).Invoke(null, null)!).UseSkia().UseHarfBuzz()
-            .With((Avalonia.Media.FontManagerOptions)_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null).GetProperty("Fonts", All)!.GetValue(null)!)
+        Parts.SetStatic(type, "OnWayland", true);   // the app's own Main reads it from the session
+        Parts.SetStatic(type, "Args", new[] { "--theme", "Dark" });
+        var configure = typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0);
+        var builder = ((AppBuilder)Parts.Need(configure.MakeGenericMethod(type).Invoke(null, null))).UseSkia().UseHarfBuzz()
+            .With((Avalonia.Media.FontManagerOptions)Parts.GetStatic(_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null), "Fonts"))
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
         builder.SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime());
     }
 
     private static void Check(string home)
     {
-        var app = Application.Current!;
-        var window = (Window)app.GetType().GetProperty("EditorWindow", All)!.GetValue(app)!;
+        var app = Parts.Need(Application.Current);
+        var window = (Window)Parts.Get(app, "EditorWindow");
         string picture = Path.Combine(home, "picture.png");
         using (var image = new RenderTargetBitmap(new PixelSize(400, 300))) image.Save(picture, new PngBitmapEncoderOptions());
         Call(app, "OpenImage", picture);
         Wait(300);
 
         // A capture held for review, and the next one.
-        object document = Field(window, "_doc");
+        object document = Parts.Get(window, "_doc");
         void Review() => Call(window, "BeginReview", document, DateTime.Now, Enum.Parse(T("Capture.CaptureMode"), "Region"));
         Expect("the review bar says a capture waits", Hear(Review), Loc("Str_Review_Hint"));
         Call(window, "TestDiscardReview");
         Call(app, "OpenImage", picture);
-        document = Field(window, "_doc");
+        document = Parts.Get(window, "_doc");
         Expect("and says it again for the next one", Hear(Review), Loc("Str_Review_Hint"));
-        window.GetType().GetField("_review", All)!.SetValue(window, null);
+        Parts.Set(window, "_review", null);
         Call(window, "SyncReview");
 
         // Text in picture.
         const string text = "Hello from the picture";
-        var recognize = window.GetType().GetProperty("RecognizeTextAsync", All)!;
+        var recognize = Parts.Need(window.GetType().GetProperty("RecognizeTextAsync", All));
         recognize.SetValue(window, Expression.Lambda(recognize.PropertyType, Expression.Constant(Task.FromResult<string?>(text)), Expression.Parameter(recognize.PropertyType.GetGenericArguments()[0])).Compile());
-        window.GetType().GetProperty("CopyTextToClipboard", All)!.SetValue(window, (Action<string>)(_ => { }));
+        Parts.Set(window, "CopyTextToClipboard", (Action<string>)(_ => { }));
         Expect("reading the picture's text says what was copied", Hear(() => Call(window, "ReadPictureTextAsync", null, true)), string.Format(Loc("Str_Ocr_Copied"), text.Length));
-        ((Avalonia.Controls.Primitives.Popup)Field(window, "_textPopup")).IsOpen = false;
+        ((Avalonia.Controls.Primitives.Popup)Parts.Get(window, "_textPopup")).IsOpen = false;
 
         // A crop placed and moved with the keyboard.
-        object canvas = Field(window, "Editor");
+        object canvas = Parts.Get(window, "Editor");
         Call(canvas, "SetTool", Enum.Parse(T("Editor.ToolKind"), "Crop"));
-        string? Region() => canvas.GetType().GetProperty("KeyboardRegionName", All)!.GetValue(canvas) as string;
+        string? Region() => Parts.Need(canvas.GetType().GetProperty("KeyboardRegionName", All)).GetValue(canvas) as string;
         void Press(string key)
         {
-            var handle = canvas.GetType().GetMethod("HandleRegionKey", All)!;
+            var handle = Parts.Need(canvas.GetType().GetMethod("HandleRegionKey", All));
             handle.Invoke(canvas, [Enum.Parse(handle.GetParameters()[0].ParameterType, key), Enum.ToObject(handle.GetParameters()[1].ParameterType, 0)]);
         }
         var heard = Hear(() => Press("Enter"));
@@ -113,7 +113,7 @@ internal static class Program
         Press("Escape");
 
         // The recording bar.
-        var area = Activator.CreateInstance(T("Native.Win32+RECT"), 0, 0, 400, 300)!;
+        object area = Parts.Need(Activator.CreateInstance(T("Native.Win32+RECT"), 0, 0, 400, 300));
         var recording = T("Video.RecordingChrome").GetConstructors(All).Single(c => !c.IsStatic).Invoke([area, true]);
         Call(recording, "Show");
         Wait(200);
@@ -179,15 +179,13 @@ internal static class Program
 
     private static object? Call(object on, string name, params object?[] with) =>
         on.GetType().GetMethods(All).Single(m => m.Name == name && m.GetParameters().Length == with.Length).Invoke(on, with);
-    private static object Field(object on, string name) => on.GetType().GetField(name, All)!.GetValue(on)!;
-    private static string Loc(string key) => (string)T("Services.LocaleManager").GetMethod("Loc", All)!.Invoke(null, [key])!;
-    private static Type T(string name) => _app.GetType("KillerShot." + name, true)!;
-    private static Type Settings => _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null);
+    private static string Loc(string key) => (string)Parts.Need(Parts.RunStatic(T("Services.LocaleManager"), "Loc", key), key);
+    private static Type T(string name) => Parts.Need(_app?.GetType("KillerShot." + name), name);
 }
 
 /// <summary>Stands in for the screen grabber.</summary>
 public class NoFrames : DispatchProxy
 {
     protected override object? Invoke(MethodInfo? method, object?[]? args) =>
-        method!.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null;
+        method?.ReturnType is { IsValueType: true } type && type != typeof(void) ? Activator.CreateInstance(type) : null;
 }

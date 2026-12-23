@@ -10,7 +10,7 @@ namespace KillerShot.Controls;
 /// themselves stay in MainWindow, where their handlers live; the window lends them to this card
 /// while it is open and takes them back when it closes.
 /// </summary>
-public partial class AlbumsDialog : Window
+internal partial class AlbumsDialog : Window
 {
     public AlbumsDialog(Window owner, FrameworkElement body)
     {

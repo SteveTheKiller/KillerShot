@@ -188,7 +188,7 @@ namespace KillerShot.Shell
         public LibraryView()
         {
             InitializeComponent();
-            ((Panel)CollectionPage.Parent!).Children.Remove(CollectionPage);
+            PageRoot.Children.Remove(CollectionPage);
             Grid.SetRow(CollectionPage, 0);
             FileBrowser.CollectionContent = CollectionPage;
             // Files used to be a fifth view. It is a kind of tab now, so a stored "files" view
@@ -978,7 +978,7 @@ namespace KillerShot.Shell
 
         private void ShowBusy()
         {
-            if (_busy != null || Content is not Grid root) return;
+            if (_busy != null) return;
             var rotation = new RotateTransform();
             var spinner = new Ellipse
             {
@@ -1008,10 +1008,10 @@ namespace KillerShot.Shell
                 Background = new SolidColorBrush(Color.FromArgb(190, 0x12, 0x12, 0x12)),
                 Child = panel, Cursor = Cursors.Wait,
             };
-            Grid.SetRowSpan(_busy, Math.Max(1, root.RowDefinitions.Count));
-            Grid.SetColumnSpan(_busy, Math.Max(1, root.ColumnDefinitions.Count));
+            Grid.SetRowSpan(_busy, Math.Max(1, PageRoot.RowDefinitions.Count));
+            Grid.SetColumnSpan(_busy, Math.Max(1, PageRoot.ColumnDefinitions.Count));
             Panel.SetZIndex(_busy, 10050);
-            root.Children.Add(_busy);
+            PageRoot.Children.Add(_busy);
         }
 
         private void HideBusy()
@@ -1019,7 +1019,7 @@ namespace KillerShot.Shell
             if (_busy == null) return;
             if (_busy.Child is StackPanel { Children: [Ellipse { RenderTransform: RotateTransform rotation }, ..] })
                 rotation.BeginAnimation(RotateTransform.AngleProperty, null);
-            ((Grid)Content!).Children.Remove(_busy);
+            PageRoot.Children.Remove(_busy);
             _busy = null;
         }
 

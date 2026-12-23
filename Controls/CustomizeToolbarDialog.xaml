@@ -1,6 +1,6 @@
 <!-- Customize toolbar: the shared dialog frame around the two lists KillerPDF's Customize toolbar
      shows. The body is built in CustomizeToolbarDialog.xaml.cs. -->
-<Window x:Class="KillerShot.Controls.CustomizeToolbarDialog"
+<Window x:Class="KillerShot.Controls.CustomizeToolbarDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:KillerShot.Controls"

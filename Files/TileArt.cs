@@ -11,7 +11,7 @@ public static class TileArt
     public static readonly DependencyProperty IsDirectoryProperty = DependencyProperty.RegisterAttached("IsDirectory", typeof(bool), typeof(TileArt), new PropertyMetadata(false, Changed));
     public static string? GetPath(DependencyObject target) => (string?)target.GetValue(PathProperty);
     public static void SetPath(DependencyObject target, string? value) => target.SetValue(PathProperty, value);
-    public static int GetSize(DependencyObject target) => (int)target.GetValue(SizeProperty)!;
+    public static int GetSize(DependencyObject target) => target.GetValue(SizeProperty) is int size ? size : 0;
     public static void SetSize(DependencyObject target, int value) => target.SetValue(SizeProperty, value);
     public static bool GetIsDirectory(DependencyObject target) => target.GetValue(IsDirectoryProperty) is true;
     public static void SetIsDirectory(DependencyObject target, bool value) => target.SetValue(IsDirectoryProperty, value);
