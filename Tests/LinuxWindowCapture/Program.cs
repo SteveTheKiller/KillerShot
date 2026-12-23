@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 
@@ -84,6 +85,7 @@ internal static class Program
         TrayMenu(offered);
         MainWindow(offered);
         GnomeKeys(offered);
+        Words();
         Say("the saved mode is still the one the person used", SavedMode() == "Window");
 
         Directory.Delete(settings, true);
@@ -267,6 +269,22 @@ internal static class Program
         return folder;
     }
 
+    // What the shortcuts portal says a key is, in the words of each desktop and language, and what KillerShot shows.
+    private static void Words()
+    {
+        foreach (var (said, shown) in new[]
+        {
+            ("Press <Control><Alt>Print", "Ctrl+Alt+PrtScn"), ("Press Print", "PrtScn"), ("Press <Super><Shift>s", "Shift+Super+S"),
+            ("Appuyer sur <Control>Print", "Ctrl+PrtScn"), ("<Shift>Print drücken", "Shift+PrtScn"), ("Appuyer sur Print", "PrtScn"),
+            ("Ctrl+Alt+Print", "Ctrl+Alt+PrtScn"), ("Meta+Print", "Meta+PrtScn"), ("Ctrl+F9", "Ctrl+F9"),
+            ("Strg+Druck", "Strg+Druck"), ("Maj+Impr. écran", "Maj+Impr. écran"), ("Ctrl+Page Up", "Ctrl+Page Up"), ("", ""),
+        })
+        {
+            string read = T("Capture.GlobalShortcutsPortal").GetMethod("Readable", All)!.Invoke(null, [said]) + "";
+            Say($"the desktop's \"{said}\" is shown as \"{shown}\"" + (read == shown ? "" : $", not \"{read}\""), read == shown);
+        }
+    }
+
     // "Use KillerShot for Print Screen" in Settings, then the key itself, in a KillerShot that started while GNOME had it.
     private static void PrintScreen(string script)
     {
@@ -296,8 +314,15 @@ internal static class Program
         Pump();
         Say("a key the desktop gave KillerShot shows in Settings", Row("Monitor") is TextBlock { Text: "CTRL+PrtScn" });
         Say("a key another program has shows the command to set up instead", Row("All monitors") is TextBox box && box.Text!.EndsWith("--capture all", StringComparison.Ordinal));
-        Say("the tray menu shows the key KillerShot has", Gesture("Monitor") != null);
+        // Avalonia sends the desktop the key's name, and Print is the one Plasma and GTK know.
+        Say("the tray menu shows the key KillerShot has", Gesture("Monitor") is { KeyModifiers: KeyModifiers.Control } shown && shown.Key.ToString() == "Print");
         Say("the tray menu doesn't show the one it doesn't have", Gesture("All monitors") == null);
+        Say("the editor's Capture menu shows the key KillerShot has", CaptureMenu().Contains("CTRL+PrtScn"));
+        Say("and not the one it doesn't have", !CaptureMenu().Contains("Shift+PrtScn"));
+        Say("the F1 list shows the key KillerShot has", ShortcutList().Contains("CTRL+PrtScn"));
+        Say("and not the one it doesn't have", !ShortcutList().Contains("Shift+PrtScn"));
+        Field("Library").GetType().GetMethod("ShowEmpty", All)!.Invoke(Field("Library"), [false, null]);
+        Say("the empty library names no key while GNOME has Print", Hint() == "Capture a region now. Captures go straight to the clipboard.");
         // GNOME's portal lists Print as KillerShot's although GNOME kept it.
         bool Command() => Row("Region") is TextBox own && own.Text!.EndsWith("--capture", StringComparison.Ordinal);
         Say("Settings doesn't show Print as KillerShot's while GNOME has it", Command());
@@ -305,6 +330,18 @@ internal static class Program
         Settle();
         Say("a key given to KillerShot later shows in the open Settings", Row("All monitors") is TextBlock { Text: "Ctrl+F9" });
         Say("and in the tray menu", Gesture("All monitors") is { Key: Key.F9, KeyModifiers: KeyModifiers.Control });
+        Say("and in the editor's Capture menu", CaptureMenu().Contains("Ctrl+F9"));
+        Say("and in the F1 list", ShortcutList().Contains("Ctrl+F9"));
+        File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print=Meta+Print");
+        Settle();
+        Say("a key with Meta shows in the tray menu", Gesture("All monitors") is { Key: Key.Print, KeyModifiers: KeyModifiers.Meta });
+        foreach (string words in new[] { "Maj+Impr. écran", "Ctrl+1" })
+        {
+            File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print=" + words);
+            Settle();
+            Say($"\"{words}\", which the desktop's menu can't draw as a key, is behind the row's name", Rows().Contains($"All monitors  ({words})"));
+            Say("and it's in the F1 list", ShortcutList().Contains(words));
+        }
         File.WriteAllText(Path.Combine(folder, "held"), "SHIFT+Print=Press <Shift>Print");   // GNOME's words, for a key GNOME still has
         Settle();
         Say("the tray menu doesn't show a key GNOME has", Gesture("All monitors") == null);
@@ -313,11 +350,13 @@ internal static class Program
         Settle();
         Say("Print is KillerShot's once GNOME gave it up", Shells(() => Press() == 1) == 0);
         Say("Settings shows it then", Row("Region") is TextBlock { Text: "PrtScn" });
-        Say("and the tray menu shows the other one", Gesture("All monitors") is { Key: Key.PrintScreen, KeyModifiers: KeyModifiers.Shift });
+        Say("and the tray menu shows the other one", Gesture("All monitors") is { Key: Key.Print, KeyModifiers: KeyModifiers.Shift });
+        Say("and the empty library names it", Hint() == "Press PrtScn anywhere on your desktop, or capture a region now. Captures go straight to the clipboard.");
         Click();
         Settle();
         Say("Print is GNOME's again after giving it back", Shells(() => Press() == 0) == 1);
         Say("and Settings stops showing it", Command());
+        Say("and so does the empty library", !Hint().Contains("PrtScn"));
         Say("and so does the tray menu", Gesture("All monitors") == null);
         for (int i = 0; i < 3; i++) Click();   // each asks while the last answer is still on its way
         Settle();
@@ -332,7 +371,25 @@ internal static class Program
         portal.Kill();
         Directory.Delete(folder, true);
 
-        KeyGesture? Gesture(string name) => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().Single(r => r.Header == name).Gesture;
+        IEnumerable<string?> Rows() => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().Select(r => r.Header);
+        KeyGesture? Gesture(string name) => TrayIcon.GetIcons(Application.Current!)![0].Menu!.Items.OfType<NativeMenuItem>().SingleOrDefault(r => r.Header == name)?.Gesture;
+        object Field(string name) => window.GetType().GetField(name, All)!.GetValue(window)!;
+        string Hint() => ((TextBlock)Field("Library").GetType().GetField("EmptyHint", All)!.GetValue(Field("Library"))!).Text + "";
+        List<string> CaptureMenu()
+        {
+            window.GetType().GetMethod("CaptureBtn_Click", All)!.Invoke(window, [Field("CaptureBtn"), null]);
+            var menu = (ContextMenu)Field("CaptureMenu");
+            for (int i = 0; i < 20; i++) { Thread.Sleep(20); Pump(); }
+            var texts = TopLevel.GetTopLevel(menu) is { } card ? Texts(card).Select(t => t.Trim('(', ')')).ToList() : [];   // a tile's key is in brackets
+            menu.Close();
+            Pump();
+            return texts;
+        }
+        List<string> ShortcutList()
+        {
+            window.GetType().GetMethod("BuildShortcutsList", All)!.Invoke(window, null);
+            return ((Control)Field("KsListHost")).GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+        }
         Control Row(string name)
         {
             var rows = (Grid)window.GetType().GetField("ShortcutRows", All)!.GetValue(window)!;
@@ -518,7 +575,7 @@ internal static class Program
         AvaloniaHeadlessPlatform.ForceRenderTimerTick(40);
         Pump();
         using var frame = top.CaptureRenderedFrame();
-        frame?.Save(Path.Combine(_pictures, $"{name}-{_session}.png"));
+        frame?.Save(Path.Combine(_pictures, $"{name}-{_session}.png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
     }
 
     private static void Say(string where, bool wanted, bool seen) => Say(where + (wanted ? " offers Window" : " leaves Window out"), wanted == seen);

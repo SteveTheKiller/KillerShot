@@ -70,6 +70,10 @@ internal static class CaptureSettings
         return stored ?? Defaults[action];
     }
 
+    /// <summary>The set shortcut as menus show it, for example "Alt+PrtScn", or null when it is off. Another program can
+    /// have that key; TrayHost.KeyOf knows.</summary>
+    public static string? ShortKey(ShortcutAction action) => Shortcut.TryParse(ShortcutText(action), out var shortcut) ? shortcut.Short : null;
+
     /// <summary>Stores the shortcut; a chord Windows owns (Shortcut.IsReserved) is refused.</summary>
     public static void SetShortcutText(ShortcutAction action, string text)
     {

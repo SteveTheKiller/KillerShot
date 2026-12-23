@@ -155,9 +155,9 @@ namespace KillerShot.Shell
             new("Esc",      "Str_KS_Close",    KsCat.Help, false, "Esc"),
         ];
 
-        /// <summary>The fixed bindings plus the four global capture shortcuts as currently set.
+        /// <summary>The fixed bindings plus the global capture shortcuts that work now.
         /// A shortcut the map cannot show (Shift, Win, or another key) still appears on the list.</summary>
-        private static IEnumerable<KsBinding> KsAll
+        private IEnumerable<KsBinding> KsAll
         {
             get
             {
@@ -174,8 +174,9 @@ namespace KillerShot.Shell
                 })
                 {
                     if (!KillerShot.Capture.CaptureChoices.Offered(action)) continue;
-                    var text = CaptureSettings.ShortcutText(action);
-                    if (!Shortcut.TryParse(text, out var sc)) continue;
+                    if (KeyOf(action) is not { } text) continue;
+                    // A Wayland desktop names its key in its own words, which the map can't always place.
+                    if (!Shortcut.TryParse(text, out var sc)) { yield return new KsBinding(text, key, KsCat.File, false); continue; }
                     var mods = sc.Modifiers & ~KillerShot.Native.Win32.MOD_NOREPEAT;
                     bool mappable = sc.Key == KillerShot.Native.Win32.VK_SNAPSHOT &&
                         (mods == 0 || mods == KillerShot.Native.Win32.MOD_CONTROL || mods == KillerShot.Native.Win32.MOD_ALT ||

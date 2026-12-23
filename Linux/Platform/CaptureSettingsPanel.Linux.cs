@@ -12,6 +12,11 @@ namespace KillerShot.Shell;
 /// </summary>
 public partial class MainWindow
 {
+    partial void ShowWaylandKeys()
+    {
+        if (DesktopSession.IsWayland && (CaptureSettingsOpen || VideoSettingsOpen)) BuildShortcutRows();
+    }
+
     private void LinuxShortcutRows()
     {
         ShortcutConflictText.Inlines?.Clear();
@@ -24,7 +29,6 @@ public partial class MainWindow
         var commands = App.ShortcutCommands().ToDictionary(c => c.Action, c => c.Command);
         // Keys the desktop bound through its shortcuts portal show as keys; the rest show a command.
         var bound = _shortcutHost?.PortalBound ?? new Dictionary<ShortcutAction, string>();
-        if (_shortcutHost != null) _shortcutHost.KeysChanged = () => { if (CaptureSettingsOpen || VideoSettingsOpen) BuildShortcutRows(); };
         foreach (var grid in new[] { ShortcutRows, VideoShortcutRows })
             foreach (var button in grid.Children.OfType<Button>().Where(b => b.Tag is ShortcutAction).ToList())
             {

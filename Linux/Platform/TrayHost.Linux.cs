@@ -45,8 +45,14 @@ internal sealed class TrayHost : IDisposable
 
     /// <summary>The keys the desktop bound through the shortcuts portal on Wayland, by action.</summary>
     internal IReadOnlyDictionary<ShortcutAction, string> PortalBound { get; private set; } = new Dictionary<ShortcutAction, string>();
-    /// <summary>Runs when <see cref="PortalBound"/> has been read again, for an open Settings card.</summary>
-    internal Action? KeysChanged { get; set; }
+    /// <summary>The key that runs an action now, or null when it is off or another program has it. Under Wayland that is the
+    /// key the desktop gave, which can be another one than KillerShot asked for. Until the keys are claimed, as in the demo,
+    /// it is the one set.</summary>
+    internal string? KeyOf(ShortcutAction action) => _claimed && DesktopSession.IsWayland ? PortalBound.GetValueOrDefault(action)
+        : _failedActions.Contains(action) ? null : CaptureSettings.ShortKey(action);
+    /// <summary>Raised when <see cref="KeyOf"/> can answer differently.</summary>
+    internal event Action? KeysChanged;
+    private bool _claimed;
     private bool _suspended, _recording, _listening, _markup;
     private uint _shown;
     private Action? _balloonAction;
@@ -120,9 +126,9 @@ internal sealed class TrayHost : IDisposable
     private List<Row> MenuRows()
     {
         Row Capture(string glyph, string text, CaptureMode? mode, ShortcutAction? keys = null) =>
-            new(() => glyph, () => Loc(text), () => AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero)), null, keys is { } k ? () => Keys(k) : null);
+            new(() => glyph, () => Loc(text) + Behind(keys), () => AfterMenu(() => CaptureRequested?.Invoke(null, mode, IntPtr.Zero)), null, keys is { } k ? () => Keys(k) : null);
         Row Region(string id, string text, ShortcutAction? keys = null) =>
-            new(() => _regions.GetValueOrDefault(id)?.Glyph, () => Loc(text), () => _regions.GetValueOrDefault(id)?.Run?.Invoke(), () => _regions.GetValueOrDefault(id)?.Enabled == true,
+            new(() => _regions.GetValueOrDefault(id)?.Glyph, () => Loc(text) + Behind(keys), () => _regions.GetValueOrDefault(id)?.Run?.Invoke(), () => _regions.GetValueOrDefault(id)?.Enabled == true,
                 keys is { } k ? () => Keys(k) : null, id);
         bool recording() => _recording;
         bool paused() => _recording && RecordingPaused?.Invoke() == true;
@@ -138,7 +144,7 @@ internal sealed class TrayHost : IDisposable
             Region("scrolling", "Str_Scroll_Title"),
             Region("interval", "Str_Region_Interval", ShortcutAction.Interval),
             Capture("\uED14", "Str_Mode_Qr", CaptureMode.Qr),
-            new(() => _recording ? "\uE71A" : "\uE714", () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
+            new(() => _recording ? "\uE71A" : "\uE714", () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record") + Behind(ShortcutAction.Video), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
             new(() => paused() ? "\uE768" : "\uE769", () => Loc(paused() ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
             new(() => "\uE711", () => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),
             new(() => "\uE74E", () => Loc("Str_Tray_SaveLast"), () => SaveLastRequested?.Invoke(), last),
@@ -150,15 +156,17 @@ internal sealed class TrayHost : IDisposable
         return rows;
     }
 
-    /// <summary>A shortcut that works now, as the menu's key text, or null. Under Wayland that is the key the
-    /// desktop gave, which can be another one than KillerShot asked for.</summary>
-    private string? Keys(ShortcutAction action)
-    {
-        string? works = DesktopSession.IsWayland ? PortalBound.GetValueOrDefault(action) : _failedActions.Contains(action) ? null : CaptureSettings.ShortcutText(action);
-        if (!Shortcut.TryParse(works, out var shortcut)) return null;
-        string text = shortcut.Text.Replace(" ", "").Replace("PrtScn", "PrintScreen");
-        return text.Length > 1 && text[^2] == '+' && char.IsAsciiDigit(text[^1]) ? text[..^1] + "D" + text[^1] : text;   // the digit keys are D0 to D9
-    }
+    /// <summary>A shortcut that works now, for the desktop to draw beside its row, or null. Avalonia passes a key on only with
+    /// Ctrl, Alt, Shift or the Windows key, and under its own name for it. The desktops know those of the letters and the
+    /// F keys, and Print, but not PrintScreen or the D1 it calls the 1 key.</summary>
+    private string? Keys(ShortcutAction action) =>
+        KeyOf(action)?.Replace("Meta+", "Win+").Replace("Super+", "Win+") is { } text && Shortcut.TryParse(text, out var key) && key.Modifiers != 0
+            && key.Key is KillerShot.Native.Win32.VK_SNAPSHOT or (>= 'A' and <= 'Z') or (>= 0x70 and <= 0x87)
+            ? text.Replace(" ", "").Replace("PrtScn", "Print") : null;
+
+    /// <summary>What follows a row's name: a shortcut the desktop can't draw, such as one in the words of its language.</summary>
+    private string Behind(ShortcutAction? action) =>
+        action is { } a && Keys(a) == null && KeyOf(a) is { } key ? $"  ({key.Replace("_", "__")})" : "";
 
     /// <summary>The desktop's menu fades first, so it is not in the picture.</summary>
     private static async void AfterMenu(Action action)
@@ -195,7 +203,7 @@ internal sealed class TrayHost : IDisposable
     public void Relocalize()
     {
         if (_icon == null || _disposed) return;
-        _regions = RegionItems?.Invoke(a => Keys(a) ?? "").SelectMany(g => g).ToDictionary(t => t.Id!) ?? [];
+        _regions = RegionItems?.Invoke(a => KeyOf(a) ?? "").SelectMany(g => g).ToDictionary(t => t.Id!) ?? [];
         if (!_icon.Show(Loc("Str_Tray_Open"), Loc("Str_Tray_Exit"))) return;
         if (Avalonia.Controls.TrayIcon.GetIcons(Avalonia.Application.Current!) is not [{ Menu: { } menu }, ..]) return;
         foreach (var (i, row) in _rows.Index())
@@ -242,7 +250,14 @@ internal sealed class TrayHost : IDisposable
     public void RegisterShortcuts()
     {
         ClaimShortcuts(false);
-        Relocalize();   // the menu shows the keys that work
+        ShowKeys();
+    }
+
+    /// <summary>The menu and the open window show the keys that work.</summary>
+    private void ShowKeys()
+    {
+        Relocalize();
+        KeysChanged?.Invoke();
     }
 
     /// <summary>Asks for the same keys again after GNOME let go of some. Its portal refuses a key GNOME still holds without
@@ -251,7 +266,7 @@ internal sealed class TrayHost : IDisposable
     {
         _portalKeys = null;
         ClaimShortcuts(true);
-        Relocalize();
+        ShowKeys();
     }
 
     /// <summary>Lets go of every key until <see cref="Resume"/>, so GNOME can take its own back. Suspend alone keeps the
@@ -279,13 +294,13 @@ internal sealed class TrayHost : IDisposable
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             if (_portal != null) PortalBound = _portal.Bound.Where(b => !gnomes.Contains(b.Value)).ToDictionary();
-            Relocalize();
-            KeysChanged?.Invoke();
+            ShowKeys();
         });
     }
 
     private void ClaimShortcuts(bool freed)
     {
+        _claimed = true;
         _hotkeys?.Dispose();
         _hotkeys = null;
         _failed.Clear();

@@ -113,12 +113,13 @@ internal sealed class GlobalShortcutsPortal : IDisposable
     /// <summary>
     /// The desktop's description of a trigger in KillerShot's own words: GNOME says "Press
     /// &lt;Control&gt;&lt;Alt&gt;Print" and Plasma "Ctrl+Alt+Print", Settings shows "Ctrl+Alt+PrtScn".
-    /// Anything it does not recognize is shown as the desktop wrote it.
+    /// GNOME's sentence can be in any language, so the key is looked for anywhere in it. Anything it does not
+    /// recognize, such as Plasma's own name for a key in another language, is shown as the desktop wrote it.
     /// </summary>
     internal static string Readable(string description)
     {
         string text = description.Trim();
-        var match = System.Text.RegularExpressions.Regex.Match(text, @"^(?:\S+\s+)?((?:<\w+>)*)([^<>\s]+)$");
+        var match = System.Text.RegularExpressions.Regex.Match(text, @"((?:<\w+>)+)([^<>\s]+)|(?<!\S)()((?:\S+\+)?(?:Print|F\d{1,2}))(?!\S)");
         if (!match.Success) return text;
         string mods = match.Groups[1].Value.ToLowerInvariant();
         var parts = new List<string>();
@@ -126,7 +127,7 @@ internal sealed class GlobalShortcutsPortal : IDisposable
         if (mods.Contains("<alt>")) parts.Add("Alt");
         if (mods.Contains("<shift>")) parts.Add("Shift");
         if (mods.Contains("<super>") || mods.Contains("<meta>")) parts.Add("Super");
-        string key = match.Groups[2].Value;
+        string key = match.Groups[2].Value + match.Groups[4].Value;   // only one of them matched
         parts.Add(key == "Print" || key.EndsWith("+Print", StringComparison.Ordinal) ? key[..^5] + "PrtScn" : key.Length == 1 ? key.ToUpperInvariant() : key);
         return string.Join("+", parts);
     }

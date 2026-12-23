@@ -65,6 +65,14 @@ internal sealed class TrayHost : IDisposable
     public IReadOnlyList<string> FailedShortcuts => _failed;
     public bool IsFailed(ShortcutAction action) => _failedActions.Contains(action);
 
+    /// <summary>The key that runs an action now, or null when it is off or another program has it. Until the keys are
+    /// claimed, as in the demo, it is the one set.</summary>
+    internal string? KeyOf(ShortcutAction action) =>
+        !_claimed ? CaptureSettings.ShortKey(action) : _active.TryGetValue(action, out var sc) ? sc.Short : null;
+    /// <summary>Raised when <see cref="KeyOf"/> can answer differently.</summary>
+    internal event Action? KeysChanged;
+    private bool _claimed;
+
     private static string Loc(string key) => LocaleManager.Loc(key);
     public IntPtr Handle => _source.Handle;
 
@@ -127,6 +135,7 @@ internal sealed class TrayHost : IDisposable
 
     public void RegisterShortcuts()
     {
+        _claimed = true;
         foreach (var id in _hotkeyIds.Keys) Win32.UnregisterHotKey(Handle, id);
         _hotkeyIds.Clear();
         _active.Clear();
@@ -164,6 +173,7 @@ internal sealed class TrayHost : IDisposable
                 _active[action] = sc;
             }
         UpdateTip();
+        KeysChanged?.Invoke();
     }
 
     /// <summary>The Print Screen hook, on while the switch is on, the shortcuts are claimed (not
@@ -296,7 +306,7 @@ internal sealed class TrayHost : IDisposable
         timer.Start();
     }
 
-    private string Gesture(ShortcutAction action) => _active.TryGetValue(action, out var sc) ? sc.Short : "";
+    private string Gesture(ShortcutAction action) => KeyOf(action) ?? "";
     internal string TestGesture(ShortcutAction action) => Gesture(action);
 
     /// <summary>Test seam: opens the tray card the way a right-click on the icon does and returns it.</summary>

@@ -62,6 +62,15 @@ internal static class SelfTestTray
                     throw new InvalidOperationException("The hook serves Alt+Print Screen, so it is not a lost shortcut.");
                 if (hint != "Alt+PrtScn")
                     throw new InvalidOperationException("The tray menu lost the Print Screen hint for a shortcut the hook serves.");
+
+                // With the switch off that key is the other program's, so nothing in KillerShot may name it.
+                int changes = 0;
+                tray.KeysChanged += () => changes++;
+                PrintScreenKey.Enabled = false;
+                tray.RegisterShortcuts();
+                report.Add($"Window key with the switch off: \"{tray.KeyOf(ShortcutAction.Window)}\", told {changes} times");
+                if (tray.KeyOf(ShortcutAction.Window) != null || changes != 1)
+                    throw new InvalidOperationException("KillerShot still names a key another program has.");
             }
             finally
             {

@@ -4,6 +4,8 @@
 
 ### Fixed
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording or where a keyboard crop is. On Windows too, a capture that waits for review, text copied from a picture and the state of a scrolling capture are now announced.
+- The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot.
+- On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
 

@@ -82,6 +82,9 @@ namespace KillerShot.Shell
         /// <summary>The empty library's Capture a region button was clicked.</summary>
         public event Action? CaptureRequested;
 
+        /// <summary>The key that runs a capture now, or null. The window answers for the tray host, which claims the keys.</summary>
+        internal Func<ShortcutAction, string?> KeyOf { get; set; } = CaptureSettings.ShortKey;
+
         /// <summary>A line for the status bar.</summary>
         public event Action<string>? StatusMessage;
         public event Action<string>? CountChanged;
@@ -415,8 +418,17 @@ namespace KillerShot.Shell
             EmptyTitle.Text = Loc(folderStatus ?? (searching ? "Str_Lib_NoMatches" : "Str_Empty_Title"));
             EmptyHint.Text = folderStatus != null ? (FolderCaptures.IsSource(_source) ? FolderCaptures.PathForSource(_source) : "") : searching
                 ? Loc("Str_Lib_NoMatchesHint")
-                : string.Format(Loc(OperatingSystem.IsWindows() ? "Str_Empty_Hint" : "Str_Empty_HintLinux"), Shortcut.TryParse(CaptureSettings.ShortcutText(ShortcutAction.LastMode), out var sc) ? sc.Short : "PrtScn");
+                : CaptureHint();
             EmptyCaptureBtn.Visibility = searching || folderStatus != null ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private string CaptureHint() => KeyOf(ShortcutAction.LastMode) is { } key
+            ? string.Format(Loc(OperatingSystem.IsWindows() ? "Str_Empty_Hint" : "Str_Empty_HintLinux"), key) : Loc("Str_Empty_HintNoKey");
+
+        /// <summary>A key was given or lost, which the empty library names.</summary>
+        internal void KeysChanged()
+        {
+            if (EmptyPanel.Visibility == Visibility.Visible && EmptyCaptureBtn.Visibility == Visibility.Visible) EmptyHint.Text = CaptureHint();
         }
 
 

@@ -400,8 +400,7 @@ namespace KillerShot.Shell
             // filled, then the region and interval tiles the tray card shows too.
             ShotCards.Prepare(CaptureMenu);
             CaptureMenu.Items.Add(ShotCards.Header(CaptureMenu, Loc("Str_Btn_Capture")));
-            static string? Keys(ShortcutAction? action) =>
-                action is { } a && Shortcut.TryParse(CaptureSettings.ShortcutText(a), out var sc) && sc.Short.Length > 0 ? sc.Short : null;
+            string? Keys(ShortcutAction? action) => action is { } a ? KeyOf(a) : null;
             var selected = CaptureController.Resolve(null, null);
             var modes = new List<CardTile> { new("\uE722", Loc("Str_Btn_Capture"), "Ctrl+N", () => StartCapture()) { Id = "capture" } };
             foreach (var (mode, glyph, key, action) in new (CaptureMode, string, string, ShortcutAction?)[]
@@ -456,6 +455,7 @@ namespace KillerShot.Shell
         private void InitLibrary()
         {
             InitLibraryVideoWork();
+            Library.KeyOf = KeyOf;
             Closed += (_, _) => Library.FilesWorkspace.Dispose();
             Library.AttachSearch(SearchBox, SearchHint, SearchCount, TitleSearch);
             InitTitleSearch();   // TitleSearch.cs: the magnifier that grows into the field

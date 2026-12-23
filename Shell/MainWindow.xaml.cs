@@ -14,10 +14,25 @@ namespace KillerShot.Shell
 
         public MainWindow() : this(App.Instance.Tray) { }
 
+        /// <summary>The key that runs a capture now, or null when it is off or another program has it.</summary>
+        private string? KeyOf(Capture.ShortcutAction action) => _shortcutHost != null ? _shortcutHost.KeyOf(action) : Services.CaptureSettings.ShortKey(action);
+
+        private void OnKeysChanged()
+        {
+            Library.KeysChanged();
+            ShowWaylandKeys();
+        }
+        partial void ShowWaylandKeys();
+
         internal MainWindow(TrayHost? shortcutHost)
         {
             _shortcutHost = shortcutHost;
             InitializeComponent();
+            if (shortcutHost != null)
+            {
+                shortcutHost.KeysChanged += OnKeysChanged;
+                Closed += (_, _) => shortcutHost.KeysChanged -= OnKeysChanged;
+            }
             InitAppSettingsValues();
             InitChromeExtras();
             new KillerFamily.Accessibility.OverlayFocus(this)
