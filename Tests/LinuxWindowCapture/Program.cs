@@ -33,7 +33,7 @@ internal static class Program
         UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
 
         string settings = Directory.CreateTempSubdirectory("kst-window").FullName;
-        _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null).GetMethod("UseFolder", All)!.Invoke(null, [settings]);
+        Settings.GetMethod("UseFolder", All)!.Invoke(null, [settings]);
         T("Services.CaptureLibrary").GetMethod("UseFolder", All)!.Invoke(null, [Path.Combine(settings, "library")]);
         var type = T("App");
         type.GetField("Args", All)!.SetValue(null, new[] { "--theme", "Dark" });
@@ -56,6 +56,8 @@ internal static class Program
         Requests(offered);
         TrayMenu(offered);
         MainWindow(offered);
+        GnomeKeys(offered);
+        Say("the saved mode is still the one the person used", Settings.GetMethod("Get", All, [typeof(string)])!.Invoke(null, ["LastMode"]) + "" == "Window");
 
         Directory.Delete(settings, true);
         Console.WriteLine(_failed == 0 ? $"PASS {_session}" : $"{_failed} FAILED {_session}");
@@ -170,10 +172,57 @@ internal static class Program
         Picture(window, "shortcuts");
     }
 
+    // "Use KillerShot for Print Screen" on GNOME, with a stand-in for gsettings that keeps each key in a file. GNOME keeps
+    // its own window screenshot where KillerShot has none to put in its place.
+    private static void GnomeKeys(bool offered)
+    {
+        string folder = Directory.CreateTempSubdirectory("kst-gsettings").FullName, tool = Path.Combine(folder, "gsettings");
+        File.WriteAllText(tool, $"#!/bin/sh\ncase $1 in\nget) cat \"{folder}/$3\";;\nset) [ ! -e \"{folder}/busy\" ] && printf %s \"$4\" > \"{folder}/$3\";;\nreset) printf %s default > \"{folder}/$3\";;\nesac\n");
+        if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(tool, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        Environment.SetEnvironmentVariable("PATH", folder + ":" + Environment.GetEnvironmentVariable("PATH"));
+        string[] keys = ["show-screenshot-ui", "screenshot", "screenshot-window"];
+        string[] own = ["['Print']", "['<Shift>Print']", "['<Super>w']"];
+        void Put(params string[] values) { foreach (var (i, key) in keys.Index()) File.WriteAllText(Path.Combine(folder, key), values[i]); }
+        bool Are(params string[] values) => keys.Index().All(k => File.ReadAllText(Path.Combine(folder, k.Item)) == values[k.Index]);
+        void Call(string name) => T("Services.GnomeScreenshotKeys").GetMethod(name, All)!.Invoke(null, null);
+        void Kept(int i, string? value) => Settings.GetMethod("SetRequired", All)!.Invoke(null, ["GnomeScreenshotKeys." + keys[i], value]);
+        string taken = offered ? "[]" : own[2];
+
+        Put(own);
+        Call("HandOver");
+        Say(offered ? "GNOME gives up all three keys" : "GNOME keeps its window screenshot key", Are("[]", "[]", taken));
+        Call("GiveBack");
+        Say("and gets back what it had", Are(own));
+
+        // 2.0.0 took all three on Wayland too, and an X11 session may follow a Wayland one.
+        var host = Activator.CreateInstance(T("Shell.TrayHost"), true)!;
+        foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
+            T("Services.CaptureSettings").GetMethod("SetShortcutText", All)!.Invoke(null, [action, ""]);   // nothing to grab
+        foreach (bool all in new[] { true, false })
+        {
+            Put("[]", "[]", all ? "[]" : own[2]);
+            for (int i = 0; i < 3; i++) Kept(i, i < 2 || all ? own[i] : null);
+            host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+            Say($"a start after {(all ? "all three were" : "two were")} taken leaves the window key {(offered ? "taken" : "with GNOME")}", Are("[]", "[]", taken));
+            Call("GiveBack");
+            Say("and giving back still works", Are(own));
+        }
+
+        Put("[]", "[]", "[]");
+        for (int i = 0; i < 3; i++) Kept(i, own[i]);
+        File.WriteAllText(Path.Combine(folder, "busy"), "");
+        host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+        File.Delete(Path.Combine(folder, "busy"));
+        host.GetType().GetMethod("RegisterShortcuts", All)!.Invoke(host, null);
+        Say("a key GNOME didn't take back at one start is still known at the next", Are("[]", "[]", taken));
+        Directory.Delete(folder, true);
+    }
+
     private static List<string> Texts(Visual root) =>
         root.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
 
     private static Type T(string name) => _app.GetType("KillerShot." + name, true)!;
+    private static Type Settings => _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null);
     private static object Mode(string name) => Enum.Parse(T("Capture.CaptureMode"), name);
     private static object Action(string name) => Enum.Parse(T("Capture.ShortcutAction"), name);
     private static void Pump() { for (int i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs(); }

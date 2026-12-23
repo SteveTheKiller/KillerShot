@@ -247,6 +247,7 @@ internal sealed class TrayHost : IDisposable
         _hotkeys = null;
         _failed.Clear();
         _failedActions.Clear();
+        GnomeScreenshotKeys.MatchSession();
         if (DesktopSession.IsWayland) { RegisterPortalShortcuts(); return; }
         if (_suspended) return;
         var wanted = new Dictionary<ShortcutAction, Shortcut>();
