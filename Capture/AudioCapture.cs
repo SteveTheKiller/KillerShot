@@ -141,6 +141,7 @@ internal sealed class AudioCapture : IDisposable
     }
 
     /// <summary>One WASAPI shared-mode capture stream, converted to 48 kHz stereo float into a buffer.</summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private sealed class WasapiSource : IAudioCaptureSource
     {
         private readonly bool _loopback;

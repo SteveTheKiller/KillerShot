@@ -12,5 +12,4 @@ namespace KillerFamily.Compat;
 [JsonSerializable(typeof(CaptureLibrary.RenameJournal))]
 [JsonSerializable(typeof(QrResult[]))]
 [JsonSerializable(typeof(IReadOnlyList<QrResult>))]
-[JsonSerializable(typeof(UninstallWorkflow.Receipt))]
 internal sealed partial class SavedTypes : JsonSerializerContext;

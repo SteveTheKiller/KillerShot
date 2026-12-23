@@ -23,6 +23,8 @@
   </PropertyGroup>
   <ItemGroup>
     <AssemblyMetadata Include="ReleaseDate" Value="$(ReleaseDate)" />
+    <!-- So file modes and the like need no check for Windows, and a call only Windows has is still warned about. -->
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute"><_Parameter1>linux</_Parameter1></AssemblyAttribute>
   </ItemGroup>
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="KillerShot" />
@@ -59,6 +61,10 @@
     <WindowsOnly Include="..\Services\SqlCipherBootstrap.cs" />
     <!-- The album change signal is a named event, which .NET has only on Windows; Linux/Platform uses sockets. -->
     <WindowsOnly Include="..\Services\CaptureLibrary.ExternalChanges.cs" />
+    <!-- COM: the shell's data object and its recycler. Linux drags paths through Avalonia and uses the desktop's trash. -->
+    <WindowsOnly Include="..\Files\NativeDataObject.cs;..\Files\ShellRecycle.cs" />
+    <!-- What setup writes and locks, and OneDrive's folders from the registry. -->
+    <WindowsOnly Include="..\Services\InstallationIntegration.cs;..\Services\InstalledImagePublication.cs;..\Services\UninstallWorkflow.cs;..\Services\CommandLinePath.cs;..\Services\InstallerExitCodes.cs;..\Services\OneDriveFolders.cs" />
     <!-- The Windows install and update chain: self-install, signed update helpers, deferred uninstall. A Linux package does that. -->
     <WindowsOnly Include="..\App.Installation.cs;..\Shell\Install.cs;..\Shell\Install.Extras.cs;..\Services\ExecutableDeployment.cs;..\Services\UpdateImagePublication.cs;..\Services\ReleaseIdentity.cs;..\Services\DeferredUninstall.cs;..\Services\CameraSetup.cs" />
   </ItemGroup>

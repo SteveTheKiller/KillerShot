@@ -694,6 +694,7 @@ namespace KillerShot.Files
         // ── 48px / 256px path (system image list) ────────────────
         // SHGFI_SYSICONINDEX gives the file type's index into the system image list; the image
         // list for the requested size then hands back that entry as an icon we own.
+        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
         private static BitmapSource? LoadFromImageList(string pathOrName, bool real, int shil)
         {
             var info = new SHFILEINFO();

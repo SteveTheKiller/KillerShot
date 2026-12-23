@@ -37,6 +37,7 @@ namespace KillerShot.Services
         /// nothing to undo.
         /// </summary>
         /// <param name="keyPath">Self-tests use a scratch key in place of the real one.</param>
+        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
         internal static void RestoreLegacy(string keyPath = KeyboardKey)
         {
             string? previous = Settings.Get(LegacyPreviousSetting);
