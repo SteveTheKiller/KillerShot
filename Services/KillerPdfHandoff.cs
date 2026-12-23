@@ -80,10 +80,15 @@ internal static class KillerPdfHandoff
     /// big Screenshots folder costs no more than an empty one.</summary>
     internal static bool HasImages(string folder)
     {
+        static bool IsImage(string file) => ImageExtensions.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase);
         try
         {
-            return Directory.EnumerateFiles(folder)
-                .Any(f => ImageExtensions.Contains(Path.GetExtension(f), StringComparer.OrdinalIgnoreCase));
+#if WINDOWS
+            return Directory.EnumerateFiles(folder).Any(IsImage);
+#else
+            // .NET's own list follows every link, and one can lead to a share that is gone.
+            return FolderCaptures.HasFile(folder, IsImage);
+#endif
         }
         catch (Exception) { return false; }
     }

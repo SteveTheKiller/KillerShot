@@ -46,6 +46,28 @@ internal static partial class FolderCaptures
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException) { return false; }
     }
 
+    /// <summary>Whether a local folder has a file with a wanted name, without touching a network mount a link in it leads
+    /// to. Such a link counts as a file, since only the share knows. The folder's own entries say what each one is.</summary>
+    internal static bool HasFile(string folder, Func<string, bool> wanted)
+    {
+        IntPtr open = OpenDir(folder);
+        if (open == IntPtr.Zero) return false;
+        try
+        {
+            // struct dirent on 64-bit Linux: the type is the byte at 18, and the name follows it.
+            for (IntPtr entry; (entry = ReadDir(open)) != IntPtr.Zero;)
+            {
+                const byte Unknown = 0, Regular = 8, Link = 10;
+                byte type = Marshal.ReadByte(entry, 18);
+                if (type is not (Unknown or Regular or Link) || Marshal.PtrToStringUTF8(entry + 19) is not { } name || !wanted(name)) continue;
+                string path = Path.Combine(folder, name);
+                if (type == Regular || IsNetworkPath(path) || File.Exists(path)) return true;
+            }
+            return false;
+        }
+        finally { CloseDir(open); }
+    }
+
     private sealed record Trash(string Root, string? TopDir)
     {
         public string Files => Path.Combine(Root, "files");
@@ -197,7 +219,10 @@ internal static partial class FolderCaptures
             string[] fields = line.Split(' ');
             int dash = Array.IndexOf(fields, "-");
             if (fields.Length < 5 || dash < 0 || dash + 1 >= fields.Length) continue;
-            mounts.Add(new Mount(Unescape(fields[4]), fields[dash + 1]));
+            string type = fields[dash + 1];
+            // davfs2 mounts a web address as plain "fuse", as a local disk's driver can.
+            if (type == "fuse" && dash + 2 < fields.Length && fields[dash + 2].Contains("://", StringComparison.Ordinal)) type = "davfs";
+            mounts.Add(new Mount(Unescape(fields[4]), type));
         }
         return mounts;
     }
@@ -222,6 +247,15 @@ internal static partial class FolderCaptures
     private static string Escape(string path) => string.Join('/', path.Split('/').Select(Uri.EscapeDataString));
 
     private const int WriteOk = 2, ExecuteOk = 1;
+
+    [LibraryImport("libc", EntryPoint = "opendir", StringMarshalling = StringMarshalling.Utf8)]
+    private static partial IntPtr OpenDir(string path);
+
+    [LibraryImport("libc", EntryPoint = "readdir")]
+    private static partial IntPtr ReadDir(IntPtr folder);
+
+    [LibraryImport("libc", EntryPoint = "closedir")]
+    private static partial int CloseDir(IntPtr folder);
 
     [LibraryImport("libc", EntryPoint = "getuid")]
     private static partial uint GetUid();
