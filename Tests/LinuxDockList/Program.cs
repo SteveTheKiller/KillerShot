@@ -104,6 +104,14 @@ internal static class Program
             icon = [6, 7, 8];
             Keep("/new/KillerShot");
             Say("another version brings its icon", Has(icon));
+            byte[] second = icon;
+            icon = [10, 11];
+            File.SetAttributes(picture, FileAttributes.ReadOnly);
+            Keep("/new/KillerShot");
+            bool kept = Has(second);
+            File.SetAttributes(picture, FileAttributes.Normal);
+            Keep("/new/KillerShot");
+            Say("one that couldn't be replaced is replaced at a later start", kept && Has(icon));
             File.WriteAllBytes(picture, other);
             icon = [9];
             Keep("/new/KillerShot");

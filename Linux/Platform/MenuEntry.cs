@@ -55,16 +55,22 @@ internal static class MenuEntry
                     return;
                 }
                 // The icon goes first, so it's there when the desktop reads the entry.
+                byte[] there = icon;   // the entry names an older icon that can't be replaced, so a later start still knows it
                 try
                 {
-                    if (!File.Exists(picture) || (Wrote(picture, written, icon) && !File.ReadAllBytes(picture).AsSpan().SequenceEqual(icon)))
+                    if (!File.Exists(picture))
                     {
                         Directory.CreateDirectory(pictures);
                         File.WriteAllBytes(picture, icon);
                     }
+                    else if (Wrote(picture, written, icon) && !(there = File.ReadAllBytes(picture)).AsSpan().SequenceEqual(icon))
+                    {
+                        File.WriteAllBytes(picture, icon);
+                        there = icon;
+                    }
                 }
                 catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* The list and the portals work without it. */ }
-                string entry = Text(packaged, command, icon);
+                string entry = Text(packaged, command, there);
                 if (written == entry) return;
                 Directory.CreateDirectory(folder);
                 File.WriteAllText(own, entry);
