@@ -735,7 +735,7 @@
     <sys:String x:Key="Str_Portable">قابل حمل</sys:String>
     <sys:String x:Key="Str_Btn_Install">نصب KillerShot</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">KillerShot روی این رایانه نصب شود؟</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">KillerShot در پوشه برنامه‌های شما کپی می‌شود و یک ورودی در منوی Start افزوده می‌شود.&#x0a;آلبوم‌ها و تنظیمات شما دست‌نخورده می‌مانند و این نسخه از فایل اجرایی در جای خود باقی می‌ماند.&#x0a;KillerShot از مکان نصب‌شده دوباره راه‌اندازی می‌شود.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">KillerShot در پوشه برنامه‌های شما کپی می‌شود و یک ورودی در منوی Start افزوده می‌شود.&#x0a;آلبوم‌ها و تنظیمات شما دست‌نخورده می‌مانند و این نسخه از فایل اجرایی در جای خود باقی می‌ماند.&#x0a;KillerShot از مکان نصب‌شده دوباره راه‌اندازی می‌شود.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">نصب</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">افزودن میان‌بر روی دسکتاپ</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">نصب برای همه کاربران این رایانه (نیاز به مدیر دارد)</sys:String>

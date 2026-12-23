@@ -738,7 +738,7 @@
     <sys:String x:Key="Str_Portable">पोर्टेबल</sys:String>
     <sys:String x:Key="Str_Btn_Install">KillerShot इंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">KillerShot को इस कंप्यूटर पर इंस्टॉल करें?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">KillerShot आपके प्रोग्राम फ़ोल्डर में कॉपी हो जाता है और Start मेनू में एक प्रविष्टि जुड़ जाती है।&#x0a;आपके एल्बम और सेटिंग को छुआ नहीं जाता, और exe की यह प्रति जहाँ है वहीं रहती है।&#x0a;KillerShot इंस्टॉल की गई जगह से फिर शुरू होता है।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">KillerShot आपके प्रोग्राम फ़ोल्डर में कॉपी हो जाता है और Start मेनू में एक प्रविष्टि जुड़ जाती है।&#x0a;आपके एल्बम और सेटिंग को छुआ नहीं जाता, और exe की यह प्रति जहाँ है वहीं रहती है।&#x0a;KillerShot इंस्टॉल की गई जगह से फिर शुरू होता है।</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">इंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">डेस्कटॉप शॉर्टकट जोड़ें</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">इस कंप्यूटर के सभी उपयोगकर्ताओं के लिए इंस्टॉल करें (व्यवस्थापक अनुमति चाहिए)</sys:String>

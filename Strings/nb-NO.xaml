@@ -734,7 +734,7 @@
     <sys:String x:Key="Str_Portable">PORTABEL</sys:String>
     <sys:String x:Key="Str_Btn_Install">Installer KillerShot</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">Installere KillerShot på denne datamaskinen?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">KillerShot kopieres til programmappen din, og en oppføring i Start-menyen legges til.&#x0a;Albumene og innstillingene dine berøres ikke, og denne kopien av exe-filen blir liggende der den er.&#x0a;KillerShot starter på nytt fra den installerte plasseringen.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">KillerShot kopieres til programmappen din, og en oppføring i Start-menyen legges til.&#x0a;Albumene og innstillingene dine berøres ikke, og denne kopien av exe-filen blir liggende der den er.&#x0a;KillerShot starter på nytt fra den installerte plasseringen.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">Installer</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Legg til en snarvei på skrivebordet</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Installer for alle på denne datamaskinen (krever administrator)</sys:String>

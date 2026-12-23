@@ -735,7 +735,7 @@
     <sys:String x:Key="Str_Portable">포터블</sys:String>
     <sys:String x:Key="Str_Btn_Install">KillerShot 설치</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">이 컴퓨터에 KillerShot을 설치하시겠습니까?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">KillerShot이 프로그램 폴더에 복사되고 시작 메뉴 항목이 추가됩니다.&#x0a;앨범과 설정은 건드리지 않으며, 이 exe 사본은 그대로 남습니다.&#x0a;KillerShot이 설치된 위치에서 다시 시작됩니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">KillerShot이 프로그램 폴더에 복사되고 시작 메뉴 항목이 추가됩니다.&#x0a;앨범과 설정은 건드리지 않으며, 이 exe 사본은 그대로 남습니다.&#x0a;KillerShot이 설치된 위치에서 다시 시작됩니다.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">설치</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">바탕 화면 바로 가기 추가</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">이 컴퓨터의 모든 사용자용으로 설치 (관리자 권한 필요)</sys:String>

@@ -734,7 +734,7 @@
     <sys:String x:Key="Str_Portable">ПОРТАТИВТІ</sys:String>
     <sys:String x:Key="Str_Btn_Install">KillerShot орнату</sys:String>
     <sys:String x:Key="Str_Dlg_InstallMsg">KillerShot осы компьютерге орнатылсын ба?</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallBullets">KillerShot бағдарламалар қалтасына көшіріліп, Бастау мәзіріне жазба қосылады.&#x0a;Альбомдарыңыз бен параметрлеріңіз өзгермейді, ал exe файлының осы көшірмесі тұрған жерінде қалады.&#x0a;KillerShot орнатылған орыннан қайта іске қосылады.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets" xml:space="preserve">KillerShot бағдарламалар қалтасына көшіріліп, Бастау мәзіріне жазба қосылады.&#x0a;Альбомдарыңыз бен параметрлеріңіз өзгермейді, ал exe файлының осы көшірмесі тұрған жерінде қалады.&#x0a;KillerShot орнатылған орыннан қайта іске қосылады.</sys:String>
     <sys:String x:Key="Str_Btn_DoInstall">Орнату</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Жұмыс үстеліне таңбаша қосу</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Осы компьютердегі барлығына орнату (әкімші құқығы керек)</sys:String>

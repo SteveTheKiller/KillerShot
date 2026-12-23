@@ -13,6 +13,7 @@ KillerShot 2.0.2 records a window without what covers it, lets Linux screen read
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
 - Under X11 on Xfce, a window that draws its own title bar is captured without a strip of the desktop around it.
+- On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
 ## [2.0.1] - 2026-12-23
 
