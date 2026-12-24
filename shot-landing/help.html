@@ -14,6 +14,7 @@
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="kst.css?v=12">
 <link rel="stylesheet" href="landing-scale.css?v=1">
+<link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
 .help-hero { text-align: center; padding: 44px 16px 6px; }
@@ -157,7 +158,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <div class="shell">
 <aside class="sidebar">
 <div class="sb-tabs"><span class="on" data-i18n="nav_help">Help</span></div>
-<nav class="outline">
+<details class="contents"><summary>Contents</summary></details><nav class="outline">
 <a href="#getting-started" class="on" data-i18n="help_start">Getting started</a>
 <a href="#modes" data-i18n="h_modes">Capture modes</a>
 <a href="#after" data-i18n="h_after">After a capture</a>
@@ -658,7 +659,7 @@ window.addEventListener('resize', fit);
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
 <script src="kst-i18n-scenes.js?v=1"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=2"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="kst.js?v=8"></script>
+<script src="kst.js?v=9"></script>
 <script>
 (function(){
   var items=[].slice.call(document.querySelectorAll('.acc-item'));
