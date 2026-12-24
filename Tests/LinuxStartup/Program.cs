@@ -126,6 +126,18 @@ internal static class Program
         Click();
         Say($"and goes back afterwards ({icon.ToolTipText})", icon.ToolTipText == "KillerShot" && (opened, stopped) == (2, 1));
 
+        // A scene's source that the system keeps from KillerShot, such as a camera, says so on the Scenes page.
+        object studio = Parts.Get(running, "Studio"), scenes = Parts.Get(studio, "Set");
+        object source = Parts.Need(Parts.Run(scenes, "AddPicture", Path.Combine(home, "gone.png"), true));
+        Parts.Run(window, "BuildScenes");
+        Parts.Run(studio, "Watch", scenes, true);
+        object feed = Parts.Need(Parts.Run(studio, "FeedOf", source));
+        for (int i = 0; i < 100 && Parts.Get(feed, "State").ToString() != "Failed"; i++) Thread.Sleep(20);
+        Parts.Set(feed, "Problem", Enum.Parse(T("KillerShot.Scenes.FeedProblem"), "Blocked"));
+        string? message = (string?)Parts.Run(Parts.Get(window, "_scenesPage"), "MessageOf", source);
+        Say($"a source the system blocks says so ({message})", message == Loc("Str_Scene_BlockedLinux"));
+        Parts.Run(studio, "Watch", scenes, false);
+
         // Quitting saves a scene that was just changed, and takes the decrypted copies along.
         string playback = Directory.CreateDirectory((string)Parts.GetStatic(T("KillerShot.Services.VideoCaptures"), "PlaybackFolder")).FullName;
         File.WriteAllText(Path.Combine(playback, "clip.mp4"), "a decrypted recording");

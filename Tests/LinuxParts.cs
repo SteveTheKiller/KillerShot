@@ -24,7 +24,8 @@ internal static class Parts
         Need(type.GetProperty(name, All) is { } property ? property.GetValue(on) : Need(type.GetField(name, All), $"{type.Name}.{name}").GetValue(on), $"the value of {type.Name}.{name}");
     private static void Write(Type type, string name, object? on, object? value)
     {
-        if (type.GetProperty(name, All) is { } property) property.SetValue(on, value);
+        // A private setter is only there on the type that has it, not on the ones made from it.
+        if (type.GetProperty(name, All) is { } property) (property.CanWrite ? property : Need(property.DeclaringType?.GetProperty(name, All), name)).SetValue(on, value);
         else Need(type.GetField(name, All), $"{type.Name}.{name}").SetValue(on, value);
     }
 }

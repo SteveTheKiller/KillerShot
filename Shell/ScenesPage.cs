@@ -373,9 +373,7 @@ internal sealed class ScenesPage : Grid
         {
             FeedProblem.Missing => "Str_Scene_Missing",
             FeedProblem.InUse => "Str_Scene_InUse",
-#if WINDOWS
-            FeedProblem.Blocked => "Str_Scene_Blocked",   // names Windows' privacy settings
-#endif
+            FeedProblem.Blocked => OperatingSystem.IsWindows() ? "Str_Scene_Blocked" : "Str_Scene_BlockedLinux",   // the first names Windows' privacy settings
             _ => "Str_Scene_NotWorking",
         });
     }
