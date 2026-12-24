@@ -8,10 +8,10 @@ KillerShot 2.0.2 records a window without what covers it, lets Linux screen read
 - Recording a window records the window itself, so windows lying over it stay out of the video. It follows the window when you move it, keeps the last picture while it's minimized, and ends with the video saved when you close it. On Linux this works under X11 on desktops with a compositor, and leaves out the title bar KDE Plasma draws.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording or where a keyboard crop is. On Windows too, a capture that waits for review, text copied from a picture and the state of a scrolling capture are now announced.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot.
+- On Linux, a maximized window is maximized again after a capture, and when you open KillerShot from its tray icon or the app menu. A tall window keeps its height after a capture. Under Wayland, opening KillerShot again also brings its window to the front.
 - On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.
 - On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider. It used to resize a hidden column instead.
 - On Linux, a settings window that closes no longer takes the keyboard from the text box you're typing in, in another KillerShot window.
-- On Linux, a maximized window that was minimized comes back maximized when you open KillerShot again from its tray icon or the app menu. Under Wayland it also comes to the front.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - On Linux in Arabic, Hebrew, Persian and Urdu, the sidebar's menus open beside their buttons instead of further into the window.
 - Every theme's name is translated in all 28 languages. Trash Polka was in English everywhere, and so were other names in twelve languages, such as German and Persian.

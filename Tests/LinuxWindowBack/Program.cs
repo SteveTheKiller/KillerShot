@@ -51,6 +51,11 @@ internal static class Program
         bool touched = false;
         window.PropertyChanged += (_, e) => touched |= e.Property == Window.TopmostProperty && window.WindowState == WindowState.Minimized;
 
+        // A window without a display keeps its state. An X11 desktop takes it away as the window hides, and one shown again under
+        // Wayland starts out Normal.
+        window.PropertyChanged += (_, e) => { if (!wayland && e.Property == Visual.IsVisibleProperty && !window.IsVisible) window.WindowState = WindowState.Normal; };
+        window.Opened += (_, _) => { if (wayland) window.WindowState = WindowState.Normal; };
+
         foreach (var before in new[] { WindowState.Maximized, WindowState.Normal })
         {
             window.WindowState = before;
@@ -62,6 +67,37 @@ internal static class Program
             Say($"minimized while {before}, it comes back {before} (it is {window.WindowState})", window.IsVisible && window.WindowState == before);
             Say("and it isn't put on top while it is still minimized", !touched);
         }
+
+        foreach (string away in new[] { "a capture", "the tray" })
+            foreach (var before in new[] { WindowState.Maximized, WindowState.Normal })
+            {
+                window.WindowState = WindowState.Normal;
+                (window.Width, window.Height) = (1000, 1200);   // nearly as tall as the screen
+                Pump();
+                string place = FormattableString.Invariant($"{window.Position.X},{window.Position.Y},1000,1200,{(before == WindowState.Maximized ? 1 : 0)}");
+                window.WindowState = before;
+                if (before == WindowState.Maximized) (window.Width, window.Height) = (1920, 1280);   // as the desktop does
+                Pump();
+                if (away == "a capture")
+                {
+                    var hidden = (Task<Action?>)Parts.Need(Parts.Run(running, "HideEditorForCapture"));
+                    Until(() => hidden.IsCompleted);
+                    Say($"{away} hides it", !window.IsVisible);
+                    hidden.Result!();
+                    Pump();
+                }
+                else { window.Hide(); Pump(); Open(); }
+                Say($"hidden for {away} while {before}, it comes back {before} (it is {window.WindowState})", window.IsVisible && window.WindowState == before);
+                Parts.Run(window, "SavePlacement");
+                var saved = ((Func<string, string?>)Parts.GetStatic(T("Services.ThemeManager"), "GetSetting"))("WindowPlacement");
+                Say($"and it still saves {place} as its place (it saves {saved})", Equals(saved, place));
+                if (before == WindowState.Normal) continue;
+                // Asked for another size as it appears, an X11 window would be drawn smaller than the desktop makes it.
+                if (!wayland) Say($"it asks for no other size meanwhile (it is {window.Width} wide)", window.Width == 1920);
+                window.WindowState = WindowState.Normal;
+                Pump();
+                Say($"no longer maximized, it has that size ({window.Width} by {window.Height})", (window.Width, window.Height) == (1000, 1200));
+            }
 
         // Wayland has no request for an app to raise its own window and never says that one was minimized. One shown afresh comes up.
         window.WindowState = WindowState.Maximized;

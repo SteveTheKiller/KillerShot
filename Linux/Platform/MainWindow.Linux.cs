@@ -42,7 +42,12 @@ public partial class MainWindow
             else BeginMoveDrag(e);
         };
         Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
-        PropertyChanged += (_, e) => { if (e.Property == WindowStateProperty) UpdateCaptionGlyphs(); };
+        PropertyChanged += (_, e) =>
+        {
+            if (e.Property != WindowStateProperty) return;
+            UpdateCaptionGlyphs();
+            TakeNormalPlace();
+        };
         Opened += (_, _) => UpdateCaptionGlyphs();
         // A shortcut recorder suspends every global shortcut while it listens, so leaving the
         // window ends the recording instead of leaving Print Screen dead until the user returns.
@@ -113,8 +118,43 @@ public partial class MainWindow
     /// <summary>Hidden to the tray or for a capture, the window can be closed without showing again.</summary>
     public override void Hide()
     {
-        if (IsVisible) SavePlacement();
+        if (IsVisible)
+        {
+            SavePlacement();
+            _normalPlace = WindowPlacement.IsMaximized(this) ? _normalPlace ?? RestoreBounds : null;
+        }
         base.Hide();
+    }
+
+    /// <summary>The place a window that hid while it was maximized goes back to once it isn't maximized anymore.</summary>
+    private Rect? _normalPlace;
+
+    /// <summary>Shown again, the window is maximized if it was. An X11 desktop forgets that as the window hides, and reads it again as
+    /// the window appears. Under Wayland the window that appears is a new one, which can only ask once it is there.</summary>
+    public override void Show()
+    {
+        if (IsVisible || _normalPlace is not { } normal) { base.Show(); return; }
+        if (!Capture.DesktopSession.IsWayland)
+        {
+            // It keeps the size it hid with. One that asks for its normal size just then is drawn smaller than the desktop makes it.
+            WindowState = WindowState.Maximized;
+            base.Show();
+            return;
+        }
+        _normalPlace = null;
+        (Width, Height) = (normal.Width, normal.Height);
+        base.Show();
+        WindowState = WindowState.Maximized;
+    }
+
+    /// <summary>Puts the window in its normal place, which an X11 desktop no longer knows once it was hidden. It moves while it is
+    /// hidden, and gets its size back when it stops being maximized.</summary>
+    private void TakeNormalPlace()
+    {
+        if (WindowState != WindowState.Normal || _normalPlace is not { } normal) return;
+        if (!IsVisible) { Position = new((int)normal.X, (int)normal.Y); return; }
+        _normalPlace = null;
+        (Width, Height) = (normal.Width, normal.Height);
     }
 
     /// <summary>Brings the window to the front, maximized if it was. An X11 desktop restores a minimized window itself once it is
@@ -123,14 +163,13 @@ public partial class MainWindow
     internal void ComeBack()
     {
         bool wayland = Capture.DesktopSession.IsWayland, away = !IsVisible, behind = wayland && !away && !IsActive;
-        var state = WindowPlacement.IsMaximized(this) ? WindowState.Maximized : WindowState.Normal;
+        var state = WindowPlacement.IsMaximized(this) || _normalPlace != null ? WindowState.Maximized : WindowState.Normal;
         if (away) Show();
         if (wayland || away) Restore();
         if (behind && !OwnedWindows.Any(dialog => dialog.IsVisible))   // a dialog would lose the window it belongs to
         {
-            base.Hide();
+            Hide();
             Show();
-            if (WindowState != state) WindowState = state;
         }
         Activate();
         // A desktop can refuse, and then the app does it after all.
@@ -141,7 +180,8 @@ public partial class MainWindow
 
     private void SavePlacement()
     {
-        bool savePlacement = true;
+        // Maximized ever since it hid, the window still has the place that was saved then.
+        bool savePlacement = _normalPlace == null;
         AdjustSaveWindowPlacement(ref savePlacement);
         if (savePlacement) WindowPlacement.Save(this, Services.ThemeManager.SetSetting);
     }
@@ -178,10 +218,13 @@ public partial class MainWindow
     }
 
     partial void BeforeWorkAreaFit();
+    private bool _opened;
 
     private void MainWindow_SourceInitialized(object? sender, EventArgs e)
     {
-        BeforeWorkAreaFit();
+        // Every Show comes here, not only the first as on Windows, and a tall window keeps its height after that.
+        if (!_opened) BeforeWorkAreaFit();
+        _opened = true;
         // A default or saved size larger than this monitor's work area is shrunk and moved onto it.
         KillerFamily.Windowing.WorkAreaFit.Fit(this);
         foreach (var grip in new[] { ResizeGripDots, ResizeGripLines })
