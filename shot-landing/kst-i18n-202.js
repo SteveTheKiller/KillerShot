@@ -1,6 +1,6 @@
 // KillerShot 2.0.2, in every language: how a recording in Window mode reads the window itself, in the guide and on
-// the technical page. The English text is in help.html and technical.html. Load after the other kst-i18n files, whose
-// older text for the technical page's table it replaces, and before kst.js.
+// the technical page, the landing page's lines on window recording, and closing on Linux. The English text is in the
+// pages. Load after the other kst-i18n files, whose older text for the technical page's table it replaces, and before kst.js.
 (function () {
   // The guide's paragraph, the technical page's paragraph, and its table row.
   var text = {
@@ -86,10 +86,97 @@
       "ونڈو موڈ میں ریکارڈنگ خود ونڈو کو پڑھتی ہے، اس لیے جو چیز اسے ڈھانپتی ہے وہ باہر رہتی ہے۔ اس کے مینو اور ڈائیلاگ الگ ونڈوز ہیں، اس لیے انہیں الگ پڑھ کر اوپر بنایا جاتا ہے۔ ویڈیو اپنا ابتدائی سائز برقرار رکھتی ہے: چھوٹی ونڈو سیاہ پس منظر کے بیچ میں رہتی ہے اور بڑی کو چھوٹا کر دیا جاتا ہے۔ Linux پر X11 میں اس کے لیے کمپوزیٹر والا ڈیسک ٹاپ درکار ہے۔ اس کے بغیر جو چیز ونڈو کو ڈھانپتی ہے وہ بھی ریکارڈ ہوتی ہے۔ KDE Plasma ٹائٹل بار خود بناتا ہے، اس لیے وہاں وہ ویڈیو میں نہیں ہوتی۔",
       "چنی ہوئی ونڈو کا یا ریکارڈنگ جن مانیٹرز کو ڈھانپے ان میں سے ہر ایک کا Windows Graphics Capture، دستیاب نہ ہونے پر متبادل کے طور پر GDI کے ساتھ"]
   };
+  // The landing page's recording card and Linux card, and the guide's line on closing the window on Linux.
+  var more = {
+    "es": ["Una ventana se graba sola, sin las ventanas que la tapan.",
+      "La grabación de ventana también funciona en X11, y el lector de pantalla Orca lee en voz alta los mensajes de KillerShot.",
+      "En Linux, al cerrar la ventana se cierra KillerShot. Minimízala para que siga funcionando."],
+    "fr": ["Une fenêtre est enregistrée seule, sans les fenêtres qui la recouvrent.",
+      "L'enregistrement de fenêtre fonctionne aussi sous X11, et le lecteur d'écran Orca énonce les messages de KillerShot.",
+      "Sous Linux, fermer la fenêtre quitte KillerShot. Réduisez-la pour qu'il continue de tourner."],
+    "de": ["Ein Fenster wird für sich aufgezeichnet, ohne die Fenster, die es verdecken.",
+      "Die Fensteraufzeichnung funktioniert ebenfalls unter X11, und der Screenreader Orca spricht die Meldungen von KillerShot.",
+      "Unter Linux beendet das Schließen des Fensters KillerShot. Minimieren Sie es, damit KillerShot weiterläuft."],
+    "it": ["Una finestra viene registrata da sola, senza le finestre che la coprono.",
+      "Anche la registrazione di finestra funziona su X11, e lo screen reader Orca legge i messaggi di KillerShot.",
+      "Su Linux, chiudere la finestra chiude KillerShot. Riducila a icona per lasciarlo in funzione."],
+    "pt": ["Uma janela é gravada sozinha, sem as janelas que a cobrem.",
+      "A gravação de janela também funciona no X11, e o leitor de tela Orca fala as mensagens do KillerShot.",
+      "No Linux, fechar a janela encerra o KillerShot. Minimize-a para que ele continue rodando."],
+    "sv": ["Ett fönster spelas in för sig, utan fönstren som täcker det.",
+      "Fönsterinspelning fungerar också i X11, och skärmläsaren Orca läser upp KillerShots meddelanden.",
+      "I Linux avslutas KillerShot när du stänger fönstret. Minimera det i stället så fortsätter KillerShot att köras."],
+    "nb": ["Et vindu tas opp for seg, uten vinduene som dekker det.",
+      "Videoopptak av et vindu fungerer også under X11, og skjermleseren Orca leser opp meldingene fra KillerShot.",
+      "På Linux avsluttes KillerShot når du lukker vinduet. Minimer det i stedet, så fortsetter KillerShot å kjøre."],
+    "pl": ["Okno jest nagrywane samo, bez okien, które je zasłaniają.",
+      "Nagrywanie okna też działa w X11, a czytnik ekranu Orca odczytuje komunikaty KillerShot.",
+      "W Linuksie zamknięcie okna kończy działanie KillerShot. Zminimalizuj je, aby program działał dalej."],
+    "cs": ["Okno se nahrává samotné, bez oken, která ho zakrývají.",
+      "V X11 funguje i nahrávání okna a čtečka obrazovky Orca předčítá zprávy KillerShotu.",
+      "V Linuxu zavření okna KillerShot ukončí. Pokud má běžet dál, okno minimalizujte."],
+    "sl": ["Okno se posname samo, brez oken, ki ga prekrivajo.",
+      "V X11 deluje tudi snemanje okna, bralnik zaslona Orca pa prebira sporočila programa KillerShot.",
+      "V Linuxu se KillerShot ob zaprtju okna konča. Če naj teče naprej, okno pomanjšajte."],
+    "hu": ["Az ablakot önmagában rögzíti, az azt takaró ablakok nélkül.",
+      "X11 alatt az ablak videófelvétele is működik, az Orca képernyőolvasó pedig felolvassa a KillerShot üzeneteit.",
+      "Linuxon az ablak bezárása kilép a KillerShotból. Ha azt szeretné, hogy tovább fusson, inkább kis méretre állítsa az ablakot."],
+    "tr": ["Bir pencere, onu örten pencereler olmadan tek başına kaydedilir.",
+      "Pencere kaydı da X11 altında çalışır ve Orca ekran okuyucusu KillerShot'ın iletilerini seslendirir.",
+      "Linux'ta pencereyi kapatmak KillerShot'tan çıkar. Çalışmaya devam etmesi için pencereyi simge durumuna küçültün."],
+    "ru": ["Окно записывается само по себе, без окон, которые его перекрывают.",
+      "Запись окна тоже работает в X11, а программа чтения с экрана Orca озвучивает сообщения KillerShot.",
+      "В Linux закрытие окна завершает KillerShot. Чтобы программа продолжала работать, сверните окно."],
+    "uk": ["Вікно записується саме по собі, без вікон, які його перекривають.",
+      "Запис вікна також працює в X11, а програма зчитування з екрана Orca озвучує повідомлення KillerShot.",
+      "У Linux закриття вікна завершує KillerShot. Щоб програма працювала далі, згорніть вікно."],
+    "kk": ["Терезе оны жауып тұрған терезелерсіз, жеке жазылады.",
+      "Терезені жазу да X11 жүйесінде жұмыс істейді, ал Orca экран оқу құралы KillerShot хабарларын дауыстап оқиды.",
+      "Linux жүйесінде терезені жапсаңыз, KillerShot жабылады. Ол жұмысын жалғастыруы үшін терезені кішірейтіңіз."],
+    "vi": ["Cửa sổ được quay riêng, không kèm các cửa sổ đang che nó.",
+      "Quay cửa sổ cũng hoạt động trên X11, và trình đọc màn hình Orca đọc các thông báo của KillerShot.",
+      "Trên Linux, đóng cửa sổ sẽ thoát KillerShot. Hãy thu nhỏ cửa sổ để ứng dụng tiếp tục chạy."],
+    "id": ["Jendela direkam sendiri, tanpa jendela lain yang menutupinya.",
+      "Perekaman jendela juga berfungsi di X11, dan pembaca layar Orca membacakan pesan KillerShot.",
+      "Di Linux, menutup jendela akan mengakhiri KillerShot. Minimalkan jendelanya agar KillerShot tetap berjalan."],
+    "zh": ["錄製視窗時只會錄下該視窗，不包含遮住它的視窗。",
+      "視窗錄影同樣可在 X11 下使用，Orca 螢幕閱讀器也會讀出 KillerShot 的訊息。",
+      "在 Linux 上，關閉視窗就會結束 KillerShot。若要讓它繼續執行，請改為將視窗最小化。"],
+    "zh-cn": ["录制窗口时只会录下该窗口，不包含遮住它的窗口。",
+      "窗口录制同样可在 X11 下使用，Orca 屏幕阅读器也会读出 KillerShot 的消息。",
+      "在 Linux 上，关闭窗口就会退出 KillerShot。若要让它继续运行，请改为将窗口最小化。"],
+    "ja": ["ウィンドウは単独で録画され、手前に重なっているウィンドウは映りません。",
+      "ウィンドウの録画も X11 で利用でき、スクリーンリーダーの Orca が KillerShot のメッセージを読み上げます。",
+      "Linux では、ウィンドウを閉じると KillerShot が終了します。動かし続けるには、閉じずに最小化してください。"],
+    "ko": ["창은 가리고 있는 다른 창 없이 그 창만 녹화됩니다.",
+      "창 녹화도 X11에서 쓸 수 있고, Orca 화면 읽기 프로그램이 KillerShot의 메시지를 읽어 줍니다.",
+      "Linux에서는 창을 닫으면 KillerShot이 종료됩니다. 계속 실행하려면 창을 최소화하세요."],
+    "bn": ["উইন্ডোটি একাই রেকর্ড হয়, সেটিকে ঢেকে রাখা উইন্ডোগুলো ছাড়া।",
+      "উইন্ডো রেকর্ডিংও X11-এ কাজ করে, আর Orca স্ক্রিন রিডার KillerShot-এর বার্তাগুলো পড়ে শোনায়।",
+      "Linux-এ উইন্ডো বন্ধ করলে KillerShot বন্ধ হয়ে যায়। চালু রাখতে চাইলে উইন্ডোটি মিনিমাইজ করুন।"],
+    "hi": ["विंडो अकेले रिकॉर्ड होती है, उसे ढकने वाली विंडो के बिना।",
+      "विंडो रिकॉर्डिंग भी X11 पर काम करती है, और Orca स्क्रीन रीडर KillerShot के संदेश पढ़कर सुनाता है।",
+      "Linux पर विंडो बंद करने से KillerShot बंद हो जाता है। इसे चालू रखने के लिए विंडो को मिनिमाइज़ करें।"],
+    "ar": ["تُسجَّل النافذة وحدها، دون النوافذ التي تغطيها.",
+      "يعمل تسجيل النافذة أيضًا تحت X11، وينطق قارئ الشاشة Orca رسائل KillerShot.",
+      "على Linux، يؤدي إغلاق النافذة إلى إنهاء KillerShot. صغّرها بدلًا من ذلك ليبقى قيد التشغيل."],
+    "he": ["חלון מוקלט לבדו, בלי החלונות שמכסים אותו.",
+      "גם הקלטת חלון פועלת תחת X11, וקורא המסך Orca מקריא את ההודעות של KillerShot.",
+      "ב-Linux, סגירת החלון סוגרת את KillerShot. מזערו אותו במקום זאת כדי שימשיך לפעול."],
+    "fa": ["پنجره به‌تنهایی ضبط می‌شود، بدون پنجره‌هایی که آن را می‌پوشانند.",
+      "ضبط پنجره هم در X11 کار می‌کند و صفحه‌خوان Orca پیام‌های KillerShot را می‌خواند.",
+      "در Linux، بستن پنجره از KillerShot خارج می‌شود. برای اینکه به کار ادامه دهد، پنجره را کوچک کنید."],
+    "ur": ["ونڈو اکیلی ریکارڈ ہوتی ہے، اسے ڈھانپنے والی ونڈوز کے بغیر۔",
+      "ونڈو ریکارڈنگ بھی X11 پر کام کرتی ہے، اور Orca اسکرین ریڈر KillerShot کے پیغامات پڑھ کر سناتا ہے۔",
+      "Linux پر ونڈو بند کرنے سے KillerShot بند ہو جاتا ہے۔ اسے چلتا رکھنے کے لیے ونڈو کو منیمائز کریں۔"]
+  };
   Object.keys(text).forEach(function (locale) {
     if (!I18N[locale]) return;
     I18N[locale].h_rec_win = text[locale][0];
     I18N[locale].t_rec_win = text[locale][1];
     I18N[locale].t_rec_wgc = text[locale][2];
+    I18N[locale].f_record_win = more[locale][0];
+    I18N[locale].f_lin_rec = more[locale][1];
+    I18N[locale].h_lin_close = more[locale][2];
   });
 }());
