@@ -8,8 +8,8 @@ using Avalonia.Threading;
 
 // On Linux, every box and list in Capture Settings and Video Settings still has what was picked after the window was closed
 // and opened again. It starts the whole built Linux app without a display, on settings of its own, and opens no window.
-// Run it on Linux:
-//   dotnet LinuxSettingsSave.dll <folder with KillerShot.dll>
+// Run it on Linux, a second time with "wayland" for the windows a Wayland desktop gets:
+//   dotnet LinuxSettingsSave.dll <folder with KillerShot.dll> [wayland]
 internal static class Program
 {
     private static int _failed;
@@ -22,7 +22,8 @@ internal static class Program
         foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR" })
             Environment.SetEnvironmentVariable(name, Directory.CreateDirectory(Path.Combine(home, name)).FullName);
         Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", null);
-        Environment.SetEnvironmentVariable("XDG_SESSION_TYPE", "x11");
+        bool wayland = args is [_, "wayland"];
+        Environment.SetEnvironmentVariable("XDG_SESSION_TYPE", wayland ? "wayland" : "x11");
         Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
         AssemblyLoadContext.Default.Resolving += (context, name) =>
             File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
@@ -51,6 +52,9 @@ internal static class Program
             var ticks = shown.OfType<CheckBox>().Where(b => b.Name != "OpenWithToggle").ToDictionary(b => Parts.Need(b.Name));
             var picks = shown.OfType<ComboBox>().Where(b => b.ItemCount > 1).ToDictionary(b => Parts.Need(b.Name));
             Say($"{card} has {ticks.Count} boxes and {picks.Count} lists to try", ticks.Count == (show == "ShowCaptureSettings" ? boxes - 1 : boxes) && picks.Count == lists);
+            // Wayland's screenshot service leaves the pointer out and has no choice for it. A recording can have it.
+            if (ticks.GetValueOrDefault("CursorToggle") is { } pointer) Say("the pointer's box is there only when a picture can have one", pointer.IsVisible == !wayland);
+            if (ticks.GetValueOrDefault("VideoCursorToggle") is { } recorded) Say("and always for a recording", recorded.IsVisible);
 
             var ticked = ticks.ToDictionary(p => p.Key, p => p.Value.IsChecked != true);
             foreach (var (name, box) in ticks) { box.IsChecked = ticked[name]; Run(2); }

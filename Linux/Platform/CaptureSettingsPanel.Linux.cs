@@ -24,6 +24,8 @@ public partial class MainWindow
         UpdatePrintScreenOwner();
         // Both are about capturing a window.
         PickWindowToggle.IsVisible = WindowDialogsToggle.IsVisible = CaptureChoices.Offered(CaptureMode.Window);
+        // Wayland's screenshot service leaves the pointer out and has no choice for it.
+        CursorToggle.IsVisible = !DesktopSession.IsWayland;
         if (!DesktopSession.IsWayland) return;
 
         var commands = App.ShortcutCommands().ToDictionary(c => c.Action, c => c.Command);

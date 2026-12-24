@@ -32,6 +32,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 
 ### Changed
 - The app icon is redrawn, a little larger and with a softer shadow.
+- Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 
 ### Added
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, and the mouse's Back and Forward buttons work.
