@@ -82,7 +82,7 @@ namespace KillerShot.Shell
             lent.Window = null;
             window.Release();
             lent.Home.Children.Add(lent.Card);
-            if (IsActive) lent.Button.Focus();
+            if (IsActive && !TypingInField()) lent.Button.Focus();   // a text box somebody is typing in keeps the keyboard
         }
 
         /// <summary>The main window hides for a capture and when it goes to the tray. An owned

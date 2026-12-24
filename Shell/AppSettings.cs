@@ -83,7 +83,7 @@ namespace KillerShot.Shell
             {
                 if (_appSettings != dialog) return;
                 _appSettings = null;
-                if (IsActive) SettingsButton.Focus();
+                if (IsActive && !TypingInField()) SettingsButton.Focus();   // a text box somebody is typing in keeps the keyboard
             };
             _appSettings = dialog;
             dialog.Show();
