@@ -10,6 +10,7 @@ KillerShot 2.0.2 records a window without what covers it, lets Linux screen read
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot.
 - On Linux, a maximized window is maximized again after a capture, and when you open KillerShot from its tray icon or the app menu. A tall window keeps its height after a capture. Under Wayland, opening KillerShot again also brings its window to the front.
 - On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.
+- On Linux, a right-click on a collection opens its own menu, without the sidebar's menu behind it.
 - On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider. It used to resize a hidden column instead.
 - On Linux, a settings window that closes no longer takes the keyboard from the text box you're typing in, in another KillerShot window.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.

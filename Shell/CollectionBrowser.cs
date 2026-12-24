@@ -84,6 +84,17 @@ internal sealed partial class CollectionBrowser : ListBox
     // once the reload has settled, at the pointer, the way a right-click card does.
     private (string Source, string StoredName)? _pendingCard;
 
+    // Letting go of the button can find the list without its rows, and the sidebar's own menu opened there as well.
+    // The press has the card already, so its release asks for nothing. CursorLeft is -1 for the menu key.
+    private bool _pressHasCard;
+
+    private void List_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (!_pressHasCard || e.CursorLeft < 0) return;
+        _pressHasCard = false;
+        e.Handled = true;
+    }
+
 #if WINDOWS
     protected override void OnPreviewMouseRightButtonDown(System.Windows.Input.MouseButtonEventArgs e)
     {
@@ -101,7 +112,9 @@ internal sealed partial class CollectionBrowser : ListBox
 
     private void NoteRightPress(object? container)
     {
+        _pressHasCard = false;
         if (container is not ListBoxItem { IsSelected: false, DataContext: CollectionChoice choice, ContextMenu: not null }) return;
+        _pressHasCard = true;
         _pendingCard = (choice.Source, choice.StoredName);
         Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, OpenPendingCard);
     }
@@ -117,7 +130,8 @@ internal sealed partial class CollectionBrowser : ListBox
 #else
         var container = item == null ? null : ContainerFromItem(item);
 #endif
-        if (item == null || container is not ListBoxItem { ContextMenu: ContextMenu card } row || card.IsOpen) return;
+        if (item == null || container is not ListBoxItem { ContextMenu: ContextMenu card } row) { _pressHasCard = false; return; }
+        if (card.IsOpen) return;
         fill(item, card);
         HoldToolTips(row, card);
         card.PlacementTarget = row;
@@ -131,6 +145,7 @@ internal sealed partial class CollectionBrowser : ListBox
         BorderThickness = new Thickness(0);
         Padding = new Thickness(0);
         Controls.SidebarEdgeFade.Attach(this);
+        this.ContextMenuOpening += List_ContextMenuOpening;
 #if !WINDOWS
         AddHandler(PointerPressedEvent, RightPressPreview, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 #endif
