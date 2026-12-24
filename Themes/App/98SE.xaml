@@ -31,6 +31,8 @@
     <SolidColorBrush x:Key="InputFieldBrush" Color="#ffffff" po:Freeze="True"/>
     <!-- A white client pane, and the file name in light text on the active caption gradient. -->
     <SolidColorBrush x:Key="ContentPaneBrush" Color="#ffffff" po:Freeze="True"/>
+    <!-- The pane's own grain layer is off: here the grain is in the white brush itself (FieldGrainOpacity in Themes/98SE.xaml). -->
+    <sys:Double x:Key="PageGrainOpacity">0</sys:Double>
     <SolidColorBrush x:Key="FilenameBrush" Color="#e8e8e8" po:Freeze="True"/>
     <Thickness x:Key="ContentPaneMargin">0</Thickness>
     <Thickness x:Key="TitleLogoMargin">4,2,0,0</Thickness>
