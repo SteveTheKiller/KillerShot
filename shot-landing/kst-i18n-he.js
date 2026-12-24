@@ -148,7 +148,7 @@ I18N["he"] = {
  "contact_issue_card": "דיווח על בעיה<span class=\"sub\">github issues</span>",
  "ak_3": "עורך PDF בקוד פתוח ל-Windows, ל-Linux ול-Android",
  "ak_ks": "סורק רשת בקוד פתוח ל-Windows ול-Linux",
- "ak_kf": "מעטפת Windows בקוד פתוח למשתמשי מתקדמים",
+ "ak_kf": "מעטפת Windows בקוד פתוח למשתמשים מתקדמים",
  "ak_kn": "פנקס מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android",
  "ak_kd": "לוח שנה מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android",
  "ak_kb": "שולחן עבודה לאבחון ותיקון בקוד פתוח ל-Windows",
