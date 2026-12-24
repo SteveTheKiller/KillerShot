@@ -228,11 +228,16 @@ static class Program
         // About's rendering choice: software unless Hardware was picked, which tries OpenGL first.
         bool software = KillerShot.Services.RenderModeService.UsesSoftware(KillerShot.Services.RenderModeService.Choice);
         App.OnWayland = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") is { Length: > 0 } && !args.Contains("--x11");
-        if (OperatingSystem.IsLinux())
-            app = App.OnWayland
-                // The app id names the menu entry, so the dock groups the window under KillerShot's icon.
-                ? app.With(software ? new WaylandPlatformOptions { GlProfiles = [], ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId } : new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId }).UseWayland()
-                : app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });
+        if (App.OnWayland)
+        {
+            // The app id names the menu entry, so the dock groups the window under KillerShot's icon. The desktop must not be asked for
+            // title bars here: a window's own setting isn't passed on when it is shown, so KWin would draw a second one over ours.
+            var wayland = new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId };
+            if (software) wayland.GlProfiles = [];
+            app = app.With(wayland).UseWayland();
+        }
+        else if (OperatingSystem.IsLinux())
+            app = app.With(new X11PlatformOptions { RenderingMode = software ? [X11RenderingMode.Software] : [X11RenderingMode.Glx, X11RenderingMode.Software] });
         return app;
     }
 }
