@@ -2,22 +2,20 @@
 
 ## [2.0.2] - Unreleased
 
-KillerShot 2.0.2 records a window without what covers it, lets Linux screen readers speak its messages, and shows only the shortcut keys it really has.
+KillerShot 2.0.2 records a window without the windows covering it, shows only the shortcut keys it really has, and on Linux stays maximized after a capture.
 
 ### Fixed
-- Recording a window records the window itself, so windows lying over it stay out of the video. It follows the window when you move it, keeps the last picture while it's minimized, and ends with the video saved when you close it. On Linux this works under X11 on desktops with a compositor, and leaves out the title bar KDE Plasma draws.
-- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording or where a keyboard crop is. On Windows too, a capture that waits for review, text copied from a picture and the state of a scrolling capture are now announced.
-- The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot.
-- On Linux, a maximized window is maximized again after a capture, and when you open KillerShot from its tray icon or the app menu. A tall window keeps its height after a capture. Under Wayland, opening KillerShot again also brings its window to the front.
-- On Linux, the tray menu shows the Print Screen shortcuts on KDE Plasma. Under Wayland it also shows keys your desktop names in another language, and Settings no longer cuts those names short.
-- On Linux, a right-click on a collection opens its own menu, without the sidebar's menu behind it.
-- On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider. It used to resize a hidden column instead.
-- On Linux, a settings window that closes no longer takes the keyboard from the text box you're typing in, in another KillerShot window.
+- Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
+- The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
+- On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
+- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
+- On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
+- On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button.
+- On Linux, dragging the edge of the Name column in Files, or of the last column shown, makes that column wider instead of a hidden one.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
-- On Linux in Arabic, Hebrew, Persian and Urdu, menus open right at the pointer or beside their button.
-- Every theme's name is translated in all 28 languages. Trash Polka was in English everywhere, and so were other names in twelve languages, such as German and Persian.
-- On KDE Plasma, the tray menu's icons keep their contrast when the desktop switches from dark to light, instead of turning gray until KillerShot restarts.
 - Under X11 on Xfce, a window that draws its own title bar is captured without a strip of the desktop around it.
+- Every theme's name is translated in all 28 languages, Trash Polka included.
+- On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
 ## [2.0.1] - 2026-12-23
