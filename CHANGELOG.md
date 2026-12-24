@@ -24,6 +24,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button.
+- On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows. It moved them less than half as far.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.

@@ -33,6 +33,7 @@ public partial class App : Application
         AppTheme.Configure();
         KillerFamily.Accessibility.AccessibleControls.Initialize();   // the focus ring, and names for the icon buttons, as in App.xaml.cs
         KillerFamily.Theming.AccentShadow.Initialize();   // the outline of yellow text in Light
+        KillerFamily.Controls.WheelNotch.Register();   // a notch of the wheel goes as far as on Windows
         KillerShot.Controls.AltDrag.Register();   // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
         KillerShot.Controls.TextFieldCard.Register();   // every text box's right-click tile card
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
