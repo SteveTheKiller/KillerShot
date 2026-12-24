@@ -14,7 +14,7 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 - **A frozen desktop.** Region capture works over a still copy of the whole desktop, so open menus and tooltips stay in the picture and the selection overlay never does. Covered windows come out whole through Windows Graphics Capture.
 - **An encrypted album.** Every capture goes into a SQLCipher (AES-256) library that opens with your Windows account or a password you set. Browse it as shelves of carousels, a grid or a timeline, by collection or by date, and search window titles, program names, notes and the text inside each picture.
 - **Files (F6).** Browse folders in tabs with list, icons and details views, the way KillerShell does. Rename, copy, move and recycle files, star your folders, export a listing as CSV or HTML, and open images in the editor.
-- **Recordings in the library.** Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. Keep recordings as plain video files or move them into the encrypted album.
+- **Recordings in the library.** Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. A window is recorded on its own, without the windows covering it. Keep recordings as plain video files or move them into the encrypted album.
 - **Scenes (F10) and a virtual camera.** Put your screen, a window, a region, your webcam, pictures and text together in one live picture, starting from a ready-made layout, and switch scenes with Ctrl+Alt+1 to 9. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot, and Record scene (Ctrl+R) saves it as an MP4, scene changes included.
 - **An editor built for screenshots.** It has pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, with 50 steps of undo. Exports keep the capture's exact pixel size.
 - **Redaction that sticks.** Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and can cover them on every new capture before it is saved or copied.
@@ -34,7 +34,7 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 
 ## Install on Linux
 
-KillerShot also runs on Linux, 64-bit only, under Wayland and X11. It has the album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes on both, and window capture under X11.
+KillerShot also runs on Linux, 64-bit only, under Wayland and X11. It has the album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes on both, and window capture and recording under X11. The Orca screen reader speaks its messages.
 
 Add the Killer Tools repository once, and KillerShot installs and updates with the rest of your system.
 
