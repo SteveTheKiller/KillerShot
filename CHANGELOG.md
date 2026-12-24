@@ -16,7 +16,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
-- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
+- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, and reads a button by its caption instead of its tooltip. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs.
 - On Linux, starting KillerShot again says so when the copy that is running doesn't answer, instead of doing nothing.
 - On Linux, Properties in Files no longer freezes the window while your file manager starts, and KillerShot says so when no file manager can be found.
