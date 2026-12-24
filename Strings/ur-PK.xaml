@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">اس فولڈر کے لیے ردی دستیاب نہیں ہے، اس لیے فائل ہمیشہ کے لیے حذف ہو جاتی ہے۔</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">منتخب کیپچر حذف کریں؛ فولڈر کی فائل ردی میں چلی جاتی ہے</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">کیا {0} آئٹم(ز) ردی میں بھیج دیں؟ انتخاب میں ایک فولڈر شامل ہے، اور اس کے اندر موجود سب کچھ بھی چلا جائے گا۔</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">خودکار اور سافٹ ویئر موڈ میں پروسیسر ونڈو بناتا ہے، اور ہارڈویئر موڈ گرافکس کارڈ استعمال کرتا ہے۔ تبدیلیاں KillerShot اگلی بار شروع ہونے پر لاگو ہوتی ہیں۔</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback لوڈ ہے، لیکن اس میں کیمرا شامل کرنے کے لیے اس کا v4l2loopback-ctl ٹول چاہیے۔ اپنی ڈسٹری بیوشن سے v4l2loopback-utils انسٹال کریں اور کیمرا دوبارہ شروع کریں۔</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">اس کے لیے GStreamer کا ایک حصہ چاہیے جو انسٹال نہیں ہے۔ پیکیج مینیجر سے {0} انسٹال کریں اور دوبارہ کوشش کریں۔</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland ڈیسک ٹاپ ایک وقت میں ایک ہی مانیٹر شیئر کرتا ہے، اس لیے ایک ریکارڈنگ میں ایک سے زیادہ مانیٹر نہیں آ سکتے۔</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">آپ نے جو مانیٹر شیئر کیا ہے وہ ریکارڈ کرنے والا مانیٹر نہیں ہے۔ وہ مانیٹر منتخب کریں جس پر منتخب کردہ حصہ ہے۔</sys:String>
 </ResourceDictionary>

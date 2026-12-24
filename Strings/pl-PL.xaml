@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ten folder nie ma kosza, więc plik zostanie usunięty na zawsze.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Usuń zaznaczone zrzuty; plik z folderu trafia do kosza</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Przenieść {0} elementów do kosza? Zaznaczenie obejmuje folder i całą jego zawartość.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">W trybach Automatycznie i Programowe okno rysuje procesor, a tryb Sprzętowe używa karty graficznej. Zmiany działają od następnego uruchomienia KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">Moduł v4l2loopback jest załadowany, ale dodanie do niego kamery wymaga narzędzia v4l2loopback-ctl. Zainstaluj v4l2loopback-utils ze swojej dystrybucji i uruchom kamerę ponownie.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Potrzebna jest część GStreamera, która nie jest zainstalowana. Zainstaluj {0} za pomocą menedżera pakietów i spróbuj ponownie.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Pulpit Wayland udostępnia jeden ekran naraz, więc nagranie nie może objąć więcej niż jednego.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Udostępniony ekran nie jest tym, który ma być nagrany. Wybierz ekran, na którym znajduje się zaznaczony obszar.</sys:String>
 </ResourceDictionary>

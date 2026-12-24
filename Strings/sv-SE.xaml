@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Den här mappen har ingen papperskorg, så filen tas bort för gott.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Ta bort den markerade skärmbilden; en fil från en mapp hamnar i papperskorgen</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Vill du flytta {0} objekt till papperskorgen? Markeringen innehåller en mapp, och allt i den flyttas också.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Automatisk och Programvara ritar fönstret med processorn, och Maskinvara använder grafikkortet. Ändringarna gäller nästa gång KillerShot startas.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback är laddad, men för att lägga till en kamera behövs dess verktyg v4l2loopback-ctl. Installera v4l2loopback-utils från din distribution och starta kameran igen.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Det här behöver en del av GStreamer som inte är installerad. Installera {0} med pakethanteraren och försök igen.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Ett Wayland-skrivbord delar en skärm i taget, så en inspelning kan inte omfatta flera.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Skärmen du delade är inte den som ska spelas in. Välj skärmen där det valda området finns.</sys:String>
 </ResourceDictionary>

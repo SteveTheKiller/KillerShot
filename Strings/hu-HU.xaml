@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ehhez a mappához nincs Kuka, ezért a fájl véglegesen törlődik.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">A kijelölt felvétel törlése; a mappában lévő fájl a Kukába kerül</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Áthelyez {0} elemet a Kukába? A kiválasztás tartalmaz egy mappát, és a benne lévő összes elem is oda kerül.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Az Automatikus és a Szoftveres mód a processzorral rajzolja az ablakot, a Hardveres a videokártyát használja. A változás a KillerShot következő indításakor lép életbe.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">A v4l2loopback be van töltve, de a kamera hozzáadásához a v4l2loopback-ctl eszköze is kell. Telepítse a v4l2loopback-utils csomagot a disztribúciójából, majd indítsa újra a kamerát.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Ehhez a GStreamer egy olyan része kell, amely nincs telepítve. Telepítse a csomagkezelővel a következőt, majd próbálja újra: {0}.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">A Wayland asztal egyszerre egy képernyőt oszt meg, ezért egy felvétel nem terjedhet ki többre.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Nem azt a képernyőt osztotta meg, amelyet rögzíteni kell. Válassza azt a képernyőt, amelyen a kijelölt terület van.</sys:String>
 </ResourceDictionary>

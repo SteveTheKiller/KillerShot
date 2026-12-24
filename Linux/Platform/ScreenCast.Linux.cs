@@ -81,10 +81,10 @@ internal sealed class ScreenCastStream : IDisposable
         Win32.RECT? on = screens.FirstOrDefault(m => Holds(m.Bounds, rect))?.Bounds;
         string key = TokenKey + (on is { } at ? $".{at.Left},{at.Top},{at.Width},{at.Height}" : ".all");
         if (OpenAsync(rect, cursor, 1, key, on, check: true).GetAwaiter().GetResult() is { } stream) return stream;
-        if (on == null) throw new WrongScreenException("A Wayland desktop shares one screen at a time, so a recording can't cover more than one.");
+        if (on == null) throw new WrongScreenException(Services.LocaleManager.Loc("Str_Cast_OneScreen"));
         // The permission that was kept brought the wrong screen back, or the person chose it. Ask once more.
         return OpenAsync(rect, cursor, 1, key, on, check: true).GetAwaiter().GetResult()
-            ?? throw new WrongScreenException("The screen you shared isn't the one to record. Choose the screen the picked area is on.");
+            ?? throw new WrongScreenException(Services.LocaleManager.Loc("Str_Cast_WrongScreen"));
     }
 
     /// <summary>Whether a screen holds all of an area, give or take the rounding a scaled screen brings.</summary>
@@ -397,7 +397,10 @@ internal sealed class WrongScreenException(string message) : InvalidOperationExc
 /// <summary>Finds GStreamer's command and elements, and names the package when one is missing.</summary>
 internal static class Gst
 {
-    public const string Missing = "Recording on Linux needs GStreamer. Install gstreamer1.0-tools and gstreamer1.0-plugins-good.";
+    public static string Missing => Needs("gstreamer1.0-tools, gstreamer1.0-plugins-good");
+
+    /// <summary>What to tell the person when a part isn't installed: the packages it is in on Debian and Ubuntu. Any thread may ask.</summary>
+    public static string Needs(string packages) => string.Format(Services.LocaleManager.Loc("Str_Gst_Missing"), packages);
 
     /// <summary>Starts gst-launch-1.0 in a session of its own. A terminal's Ctrl+C goes to every program in its group, and
     /// the encoder must not stop before KillerShot has written the last frames and closed its input. setsid becomes the
@@ -429,9 +432,7 @@ internal static class Gst
 
     public static void Require(string element)
     {
-        if (!Has(element)) throw new InvalidOperationException(element == "pipewiresrc"
-            ? "Recording on Wayland needs GStreamer's PipeWire plugin. Install gstreamer1.0-pipewire."
-            : Missing);
+        if (!Has(element)) throw new InvalidOperationException(element == "pipewiresrc" ? Needs("gstreamer1.0-pipewire") : Missing);
     }
 
     /// <summary>The first H.264 encoder this system has, with its settings for a target bitrate in kbit/s, and the parser
@@ -444,6 +445,6 @@ internal static class Gst
         if (parser && Has("openh264enc")) return ["openh264enc", $"bitrate={kbps * 1000}", "complexity=low", .. parse];
         if (parser && Has("vah264enc")) return ["vah264enc", $"bitrate={kbps}", .. parse];
         if (parser && Has("vaapih264enc")) return ["vaapih264enc", $"bitrate={kbps}", .. parse];
-        throw new InvalidOperationException("Recording an MP4 on Linux needs an H.264 encoder for GStreamer. Install gstreamer1.0-plugins-ugly, which has x264.");
+        throw new InvalidOperationException(Needs("gstreamer1.0-plugins-ugly (H.264)"));
     }
 }

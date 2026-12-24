@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Questa cartella non ha un cestino, quindi il file viene eliminato definitivamente.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Elimina l'acquisizione selezionata; un file di cartella va nel cestino</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Spostare {0} elemento/i nel cestino? La selezione include una cartella, e va anche tutto ciò che contiene.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Automatico e Software disegnano la finestra con il processore, mentre Hardware usa la scheda grafica. Le modifiche valgono dal prossimo avvio di KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback è caricato, ma per aggiungervi una fotocamera serve il suo strumento v4l2loopback-ctl. Installa v4l2loopback-utils dalla tua distribuzione e avvia di nuovo la fotocamera.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Serve una parte di GStreamer che non è installata. Installa {0} con il gestore di pacchetti e riprova.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Un desktop Wayland condivide uno schermo alla volta, quindi una registrazione non può coprirne più di uno.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Lo schermo condiviso non è quello da registrare. Scegli lo schermo su cui si trova l'area selezionata.</sys:String>
 </ResourceDictionary>

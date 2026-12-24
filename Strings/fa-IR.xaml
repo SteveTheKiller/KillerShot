@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">این پوشه زباله‌دان ندارد، بنابراین فایل برای همیشه حذف می‌شود.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">حذف عکس انتخاب‌شده؛ پرونده‌ای که در پوشه است به زباله‌دان می‌رود</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} مورد به زباله‌دان منتقل شود؟ انتخاب شامل یک پوشه است و همه چیزهای داخل آن هم منتقل می‌شوند.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">حالت‌های خودکار و نرم‌افزاری پنجره را با پردازنده رسم می‌کنند و حالت سخت‌افزاری از کارت گرافیک استفاده می‌کند. تغییرات دفعه بعد که KillerShot اجرا شود اعمال می‌شوند.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">ماژول v4l2loopback بارگذاری شده است، اما افزودن دوربین به آن به ابزار v4l2loopback-ctl نیاز دارد. v4l2loopback-utils را از توزیع خود نصب کنید و دوباره دوربین را روشن کنید.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">این کار به بخشی از GStreamer نیاز دارد که نصب نیست. {0} را با مدیر بسته نصب کنید و دوباره امتحان کنید.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">میزکار Wayland هر بار فقط یک نمایشگر را به اشتراک می‌گذارد، بنابراین یک ضبط نمی‌تواند بیش از یک نمایشگر را در بر بگیرد.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">نمایشگری که به اشتراک گذاشتید همانی نیست که باید ضبط شود. نمایشگری را انتخاب کنید که ناحیه انتخاب‌شده روی آن است.</sys:String>
 </ResourceDictionary>

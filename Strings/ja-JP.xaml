@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">このフォルダーにはゴミ箱がないため、ファイルは完全に削除されます。</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">選択したキャプチャを削除。フォルダーのファイルはゴミ箱へ移動</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} 件をゴミ箱に移動しますか? 選択にフォルダーが含まれており、その中身もすべて移動します。</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">自動とソフトウェアではプロセッサがウィンドウを描画し、ハードウェアではグラフィックス カードを使います。変更は次に KillerShot を起動したときに反映されます。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback は読み込まれていますが、カメラを追加するには付属の v4l2loopback-ctl が必要です。ディストリビューションから v4l2loopback-utils をインストールし、もう一度カメラを開始してください。</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">必要な GStreamer の一部がインストールされていません。パッケージマネージャーで {0} をインストールして、もう一度お試しください。</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland のデスクトップで一度に共有できる画面は 1 つだけなので、複数の画面にまたがる録画はできません。</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">共有された画面は、録画する画面ではありません。選択した範囲がある画面を選んでください。</sys:String>
 </ResourceDictionary>

@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">此文件夹没有回收站，文件将被永久删除。</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">删除所选截图；文件夹中的文件会移到回收站</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">要将 {0} 个项目移到回收站吗？所选内容包含文件夹，其中的所有内容也会一并移除。</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">“自动”和“软件”用处理器绘制窗口，“硬件”使用显卡。更改会在下次启动 KillerShot 时生效。</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback 已加载，但添加摄像头需要它的 v4l2loopback-ctl 工具。请从发行版安装 v4l2loopback-utils，然后再次启动摄像头。</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">所需的 GStreamer 组件尚未安装。请用软件包管理器安装 {0}，然后重试。</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland 桌面一次只能共享一个屏幕，因此一段录制不能覆盖多个屏幕。</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">你共享的屏幕不是要录制的屏幕。请选择所选区域所在的屏幕。</sys:String>
 </ResourceDictionary>

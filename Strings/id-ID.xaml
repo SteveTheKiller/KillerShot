@@ -956,4 +956,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Folder ini tidak memiliki Tong Sampah, jadi file dihapus secara permanen.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Hapus tangkapan yang dipilih; file folder dipindahkan ke Tong Sampah</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Pindahkan {0} item ke Tong Sampah? Pilihan ini mencakup folder, dan semua isinya ikut dipindahkan.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Otomatis dan Perangkat lunak menggambar jendela dengan prosesor, sedangkan Perangkat keras memakai kartu grafis. Perubahan berlaku saat KillerShot dijalankan berikutnya.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback sudah dimuat, tetapi menambahkan kamera ke dalamnya butuh alat v4l2loopback-ctl. Pasang v4l2loopback-utils dari distribusi Anda, lalu nyalakan kamera lagi.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Ini butuh bagian GStreamer yang belum terinstal. Instal {0} dengan pengelola paket, lalu coba lagi.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Desktop Wayland hanya membagikan satu layar pada satu waktu, jadi satu rekaman tidak bisa mencakup lebih dari satu layar.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Layar yang Anda bagikan bukan layar yang akan direkam. Pilih layar tempat area yang dipilih berada.</sys:String>
 </ResourceDictionary>

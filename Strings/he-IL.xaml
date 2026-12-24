@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">האשפה אינה זמינה לתיקייה הזו, ולכן הקובץ יימחק לצמיתות.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">מחיקת הצילום שנבחר; קובץ בתיקייה עובר לאשפה</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">להעביר {0} פריטים לאשפה? הבחירה כוללת תיקייה, וכל מה שבתוכה יועבר גם כן.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">במצבים אוטומטי ותוכנה המעבד מצייר את החלון, ובמצב חומרה נעשה שימוש בכרטיס המסך. השינויים יחולו בפעם הבאה ש-KillerShot יופעל.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">המודול v4l2loopback נטען, אבל כדי להוסיף לו מצלמה צריך את הכלי v4l2loopback-ctl. יש להתקין את v4l2loopback-utils מההפצה ולהפעיל את המצלמה שוב.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">לשם כך נדרש חלק של GStreamer שאינו מותקן. התקינו את {0} בעזרת מנהל החבילות ונסו שוב.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">שולחן עבודה של Wayland משתף מסך אחד בכל פעם, ולכן הקלטה לא יכולה לכלול יותר ממסך אחד.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">המסך ששיתפתם אינו המסך שיש להקליט. בחרו את המסך שבו נמצא האזור שנבחר.</sys:String>
 </ResourceDictionary>

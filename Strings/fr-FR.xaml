@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Ce dossier n'a pas de corbeille : le fichier sera supprimé définitivement.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Supprimer la capture sélectionnée ; un fichier de dossier va dans la corbeille</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Envoyer {0} élément(s) à la corbeille ? La sélection contient un dossier, et tout son contenu part avec.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Automatique et Logiciel dessinent la fenêtre avec le processeur, et Matériel utilise la carte graphique. Les changements s'appliquent au prochain démarrage de KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback est chargé, mais il faut son outil v4l2loopback-ctl pour y ajouter une caméra. Installez v4l2loopback-utils depuis votre distribution, puis relancez la caméra.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Il manque un élément de GStreamer pour cela. Installez {0} avec votre gestionnaire de paquets, puis réessayez.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Un bureau Wayland ne partage qu'un écran à la fois, un enregistrement ne peut donc pas en couvrir plusieurs.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">L'écran que vous avez partagé n'est pas celui à enregistrer. Choisissez l'écran où se trouve la zone sélectionnée.</sys:String>
 </ResourceDictionary>

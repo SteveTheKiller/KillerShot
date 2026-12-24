@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">এই ফোল্ডারের জন্য কোনো আবর্জনা ফোল্ডার নেই, তাই ফাইলটি স্থায়ীভাবে মুছে যাবে।</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">নির্বাচিত ক্যাপচার মুছুন; ফোল্ডারের ফাইল আবর্জনায় যায়</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} টি আইটেম আবর্জনায় পাঠাবেন? নির্বাচনে একটি ফোল্ডার রয়েছে, এবং তার ভেতরের সবকিছুও যাবে।</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">স্বয়ংক্রিয় ও সফটওয়্যার মোডে প্রসেসর উইন্ডো আঁকে, আর হার্ডওয়্যার মোডে গ্রাফিক্স কার্ড ব্যবহার হয়। পরিবর্তন পরের বার KillerShot চালু হলে কার্যকর হবে।</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback লোড করা আছে, কিন্তু এতে ক্যামেরা যোগ করতে এর v4l2loopback-ctl টুল দরকার। আপনার ডিস্ট্রিবিউশন থেকে v4l2loopback-utils ইনস্টল করে আবার ক্যামেরা চালু করুন।</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">এর জন্য GStreamer-এর এমন একটি অংশ দরকার যা ইনস্টল করা নেই। প্যাকেজ ম্যানেজার দিয়ে {0} ইনস্টল করে আবার চেষ্টা করুন।</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland ডেস্কটপ একবারে একটি মনিটর শেয়ার করে, তাই একটি রেকর্ডিংয়ে একাধিক মনিটর রাখা যায় না।</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">আপনি যে মনিটর শেয়ার করেছেন সেটি রেকর্ড করার মনিটর নয়। বেছে নেওয়া এলাকাটি যে মনিটরে আছে সেটি বেছে নিন।</sys:String>
 </ResourceDictionary>

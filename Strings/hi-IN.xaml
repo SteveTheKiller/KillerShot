@@ -956,4 +956,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">इस फ़ोल्डर के लिए रद्दी उपलब्ध नहीं है, इसलिए फ़ाइल हमेशा के लिए हटा दी जाती है।</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">चुना गया कैप्चर हटाएँ; फ़ोल्डर की फ़ाइल रद्दी में जाती है</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} आइटम रद्दी में भेजें? चयन में एक फ़ोल्डर शामिल है, और उसके अंदर का सब कुछ भी चला जाएगा।</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">स्वचालित और सॉफ़्टवेयर मोड में प्रोसेसर विंडो बनाता है, और हार्डवेयर मोड में ग्राफ़िक्स कार्ड इस्तेमाल होता है। बदलाव अगली बार KillerShot शुरू होने पर लागू होते हैं।</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback लोड है, लेकिन इसमें कैमरा जोड़ने के लिए इसका v4l2loopback-ctl टूल चाहिए। अपने डिस्ट्रीब्यूशन से v4l2loopback-utils इंस्टॉल करें और कैमरा फिर से चालू करें।</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">इसके लिए GStreamer का एक हिस्सा चाहिए जो इंस्टॉल नहीं है। पैकेज मैनेजर से {0} इंस्टॉल करें और फिर कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland डेस्कटॉप एक बार में एक ही मॉनिटर साझा करता है, इसलिए एक रिकॉर्डिंग में एक से ज़्यादा मॉनिटर नहीं आ सकते।</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">आपने जो मॉनिटर साझा किया है, रिकॉर्ड उसे नहीं करना है। वह मॉनिटर चुनें जिस पर चुना गया क्षेत्र है।</sys:String>
 </ResourceDictionary>

@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">У цієї папки немає смітника, тому файл буде видалено назавжди.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Видалити вибраний знімок; файл із папки переміщується у смітник</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Перемістити у смітник елементів: {0}? Вибране містить папку, і все всередині неї теж буде переміщено.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">У режимах «Автоматично» і «Програмне» вікно малює процесор, а в режимі «Апаратне» використовується відеокарта. Зміни діють з наступного запуску KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">Модуль v4l2loopback завантажено, але щоб додати до нього камеру, потрібна його утиліта v4l2loopback-ctl. Установіть v4l2loopback-utils зі свого дистрибутива й запустіть камеру знову.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Для цього потрібна частина GStreamer, якої не встановлено. Установіть {0} через менеджер пакетів і спробуйте ще раз.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Робочий стіл Wayland надає доступ лише до одного екрана за раз, тому запис не може охоплювати кілька.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Ви надали доступ не до того екрана, який треба записати. Виберіть екран, на якому розташована вибрана область.</sys:String>
 </ResourceDictionary>

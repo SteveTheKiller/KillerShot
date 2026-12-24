@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Бұл қалтада қоқыс шелегі жоқ, сондықтан файл біржола жойылады.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Таңдалған түсірілімді жою; қалтадағы файл қоқыс шелегіне жіберіледі</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} элемент қоқыс шелегіне жіберілсін бе? Таңдауда қалта бар, оның ішіндегінің бәрі де кетеді.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Автоматты және Бағдарламалық режимде терезені процессор салады, ал Аппараттық режим видеокартаны қолданады. Өзгерістер KillerShot келесі іске қосылғанда күшіне енеді.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback жүктелген, бірақ оған камера қосу үшін v4l2loopback-ctl құралы керек. Дистрибутивіңізден v4l2loopback-utils орнатып, камераны қайта қосыңыз.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Бұл үшін GStreamer бағдарламасының орнатылмаған бөлігі керек. Пакет менеджері арқылы {0} орнатып, қайталап көріңіз.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland жұмыс үстелі бір уақытта тек бір мониторды бөліседі, сондықтан жазба бірнеше мониторды қамти алмайды.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Сіз бөліскен монитор жазылатын монитор емес. Таңдалған аймақ орналасқан мониторды таңдаңыз.</sys:String>
 </ResourceDictionary>

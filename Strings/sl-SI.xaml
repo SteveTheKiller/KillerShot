@@ -946,4 +946,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Za to mapo smeti niso na voljo, zato bo datoteka trajno izbrisana.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Izbriši izbrani posnetek; datoteka iz mape gre v smeti</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Premaknem {0} elementov v smeti? Izbor vključuje mapo, zato bo premaknjena tudi vsa njena vsebina.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Samodejno in Programsko rišeta okno s procesorjem, Strojno pa uporablja grafično kartico. Spremembe začnejo veljati ob naslednjem zagonu programa KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">Modul v4l2loopback je naložen, a za dodajanje kamere potrebuje svoje orodje v4l2loopback-ctl. Namestite v4l2loopback-utils iz svoje distribucije in znova zaženite kamero.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Za to je potreben del programa GStreamer, ki ni nameščen. Namesti {0} z upraviteljem paketov in poskusi znova.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Namizje Wayland deli po en zaslon naenkrat, zato posnetek ne more zajeti več zaslonov.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Zaslon v skupni rabi ni tisti, ki ga je treba posneti. Izberi zaslon, na katerem je izbrano območje.</sys:String>
 </ResourceDictionary>

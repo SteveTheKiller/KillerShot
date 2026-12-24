@@ -314,7 +314,7 @@ internal sealed class Mp4Encoder : IVideoSink
         if (Gst.Has("avenc_aac")) return ["avenc_aac", $"bitrate={bitrate}"];
         if (Gst.Has("fdkaacenc")) return ["fdkaacenc", $"bitrate={bitrate}"];
         if (Gst.Has("voaacenc")) return ["voaacenc", $"bitrate={bitrate}"];
-        throw new InvalidOperationException("Recording sound on Linux needs an AAC encoder for GStreamer. Install gstreamer1.0-libav.");
+        throw new InvalidOperationException(Gst.Needs("gstreamer1.0-libav (AAC)"));
     }
 
     public void Dispose()

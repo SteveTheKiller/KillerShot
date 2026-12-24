@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Bu klasör için çöp kullanılamıyor, bu yüzden dosya kalıcı olarak silinir.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Seçili yakalamayı sil; klasördeki dosya çöpe gider</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">{0} öğe çöpe taşınsın mı? Seçim bir klasör içeriyor ve içindeki her şey de taşınacak.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Otomatik ve Yazılım pencereyi işlemciyle çizer, Donanım ise ekran kartını kullanır. Değişiklikler KillerShot bir sonraki açılışında geçerli olur.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback yüklü, ancak ona kamera eklemek için v4l2loopback-ctl aracı gerekiyor. Dağıtımınızdan v4l2loopback-utils paketini kurun ve kamerayı yeniden başlatın.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Bunun için GStreamer'ın yüklü olmayan bir parçası gerekiyor. Paket yöneticisiyle {0} yükleyin ve yeniden deneyin.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Wayland masaüstü aynı anda yalnızca bir ekran paylaşır, bu yüzden bir kayıt birden fazla ekranı kapsayamaz.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Paylaştığınız ekran, kaydedilecek ekran değil. Seçilen alanın bulunduğu ekranı seçin.</sys:String>
 </ResourceDictionary>

@@ -20,6 +20,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs.
 - On Linux, starting KillerShot again says so when the copy that is running doesn't answer, instead of doing nothing.
 - On Linux, Properties in Files no longer freezes the window while your file manager starts, and KillerShot says so when no file manager can be found.
+- On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start. Stop works while the camera waits for your password.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.

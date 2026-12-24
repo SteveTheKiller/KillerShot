@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">Denne mappen har ingen papirkurv, så filen slettes for godt.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Slett det valgte opptaket; en mappefil flyttes til papirkurven</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Flytte {0} element(er) til papirkurven? Utvalget inneholder en mappe, og alt i den følger med.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">Automatisk og Programvare tegner vinduet med prosessoren, og Maskinvare bruker skjermkortet. Endringer gjelder neste gang KillerShot starter.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback er lastet inn, men for å legge til et kamera trengs verktøyet v4l2loopback-ctl. Installer v4l2loopback-utils fra distribusjonen din og start kameraet igjen.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Dette trenger en del av GStreamer som ikke er installert. Installer {0} med pakkebehandleren og prøv igjen.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Et Wayland-skrivebord deler én skjerm om gangen, så et opptak kan ikke dekke flere.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Skjermen du delte, er ikke den som skal tas opp. Velg skjermen der det valgte området er.</sys:String>
 </ResourceDictionary>

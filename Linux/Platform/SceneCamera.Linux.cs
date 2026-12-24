@@ -17,7 +17,7 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
 {
     private Thread? _thread;
     private volatile bool _stop;
-    private string _needsLoopback = "", _declined = "";
+    private string _needsLoopback = "", _needsTool = "", _declined = "";
 
     internal CameraState State { get; private set; }
     /// <summary>Why the last start failed, or null.</summary>
@@ -32,7 +32,8 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
         Problem = null;
         Sent = 0;
         _stop = false;
-        _needsLoopback = LocaleManager.Loc("Str_Scene_CameraNeedsLoopback");
+        _needsLoopback = LocaleManager.Loc(Needs(loaded: false));
+        _needsTool = LocaleManager.Loc(Needs(loaded: true));
         _declined = LocaleManager.Loc("Str_Scene_CameraDeclined");
         // The scene stays live for the camera while the Scenes page is closed.
         studio.Watch(this, true);
@@ -68,9 +69,13 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
         Exception? problem = null;
         try
         {
-            string device = Device() ?? Load() ?? throw new InvalidOperationException(_needsLoopback);
-            Gst.Require("v4l2sink");
-            Send(device);
+            if ((Device() ?? Load()) is { } device)
+            {
+                Gst.Require("v4l2sink");
+                Send(device);
+            }
+            // Stopping it before there is a device is no problem to report.
+            else if (!_stop) throw new InvalidOperationException(Loaded ? _needsTool : _needsLoopback);
         }
         catch (Exception error) { problem = error; }
         Dispatcher.UIThread.Post(() =>
@@ -98,6 +103,12 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
         return null;
     }
 
+    private static bool Loaded => Directory.Exists("/sys/module/v4l2loopback");
+
+    /// <summary>What to install when there is no device: the module, or for one that is loaded already, perhaps by OBS, only the
+    /// tool that adds a device to it.</summary>
+    private static string Needs(bool loaded) => loaded ? "Str_Scene_CameraNeedsTool" : "Str_Scene_CameraNeedsLoopback";
+
     /// <summary>
     /// Makes the KillerShot device, asking for the password the desktop's polkit agent wants. A loaded
     /// module, perhaps OBS's, gets one more device through v4l2loopback-ctl; without the module or
@@ -105,7 +116,7 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
     /// </summary>
     private string? Load()
     {
-        bool loaded = Directory.Exists("/sys/module/v4l2loopback");
+        bool loaded = Loaded;
         string[] command;
         if (!loaded && Succeeds("modinfo", "v4l2loopback"))
             command = ["modprobe", "v4l2loopback", "exclusive_caps=1", "card_label=" + WebcamFeed.OwnCameraName];
@@ -119,10 +130,16 @@ internal sealed class SceneCamera(SceneStudio studio) : IDisposable
         try
         {
             using var p = Process.Start(start)!;
-            p.StandardOutput.ReadToEnd();
-            p.StandardError.ReadToEnd();
-            // Long enough to type a password, not so long that a lost prompt hangs the camera forever.
-            if (!p.WaitForExit(120_000)) { try { p.Kill(); } catch (InvalidOperationException) { } return null; }
+            var clock = Stopwatch.StartNew();
+            while (!p.WaitForExit(200))
+            {
+                // Long enough to type a password, not so long that a lost prompt holds the camera forever.
+                if (!_stop && clock.Elapsed < TimeSpan.FromMinutes(2)) continue;
+                // pkexec runs as root, which may keep it from being ended here. The prompt then stays until it is answered.
+                try { p.Kill(); }
+                catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { }
+                return _stop ? null : throw new InvalidOperationException(_declined);
+            }
             exit = p.ExitCode;
         }
         catch (System.ComponentModel.Win32Exception) { return null; }

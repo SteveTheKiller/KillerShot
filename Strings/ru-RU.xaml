@@ -953,4 +953,9 @@
     <sys:String x:Key="Str_Lib_PermanentDetailLinux">У этой папки нет корзины, поэтому файл будет удалён навсегда.</sys:String>
     <sys:String x:Key="Str_KS_DeleteCaptureLinux">Удалить выбранный снимок; файл из папки перемещается в корзину</sys:String>
     <sys:String x:Key="Str_Dlg_RecycleFolderMsgLinux">Отправить в корзину элементов: {0}? В выделении есть папка, и всё её содержимое отправится тоже.</sys:String>
+    <sys:String x:Key="Str_About_RenderHintLinux">В режимах «Автоматически» и «Программная» окно рисует процессор, а в режиме «Аппаратная» используется видеокарта. Изменения вступают в силу при следующем запуске KillerShot.</sys:String>
+    <sys:String x:Key="Str_Scene_CameraNeedsTool">Модуль v4l2loopback загружен, но чтобы добавить к нему камеру, нужна его утилита v4l2loopback-ctl. Установите v4l2loopback-utils из своего дистрибутива и запустите камеру снова.</sys:String>
+    <sys:String x:Key="Str_Gst_Missing">Для этого нужен компонент GStreamer, который не установлен. Установите {0} через менеджер пакетов и повторите попытку.</sys:String>
+    <sys:String x:Key="Str_Cast_OneScreen">Рабочий стол Wayland даёт доступ только к одному экрану за раз, поэтому запись не может охватывать несколько.</sys:String>
+    <sys:String x:Key="Str_Cast_WrongScreen">Вы открыли доступ не к тому экрану, который нужно записать. Выберите экран, на котором находится выбранная область.</sys:String>
 </ResourceDictionary>
