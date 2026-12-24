@@ -11,6 +11,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. This PC lists your disks, not every mount of the system. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
 - On Linux, a scene you changed just before quitting is saved, hiding shortcuts in menus lasts after a restart, and starting at sign-in still works after you move the AppImage or its folder and open it once.
+- On Linux, a photo with a wide-gamut color profile opens in its real colors and is saved that way. It looked dull and stayed so.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.

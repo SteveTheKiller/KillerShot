@@ -202,10 +202,13 @@ internal static class ImageOutput
         return Decode(stream, pixelLimit);
     }
 
+    // Windows reads the stored colors and converts them in ToSrgb. Linux's decoder converts them itself.
+    private static readonly BitmapCreateOptions StoredColors = OperatingSystem.IsWindows() ? BitmapCreateOptions.IgnoreColorProfile : BitmapCreateOptions.None;
+
     private static BitmapSource Decode(Stream stream, long pixelLimit)
     {
         var frame = BitmapDecoder.Create(stream, BitmapCreateOptions.IgnoreImageCache | BitmapCreateOptions.PreservePixelFormat
-            | BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.None).Frames[0];
+            | StoredColors, BitmapCacheOption.None).Frames[0];
         CheckSize(frame.PixelWidth, frame.PixelHeight, pixelLimit);
         BitmapSource src = ToSrgb(frame);
         if (Orientation(frame) is { } turn) src = new TransformedBitmap(src, turn);
@@ -223,7 +226,6 @@ internal static class ImageOutput
     {
         var bgra = System.Windows.Media.PixelFormats.Bgra32;
 #if WINDOWS
-        // Linux has no color-managed decoder here: the stored values are used as they are.
         System.Windows.Media.ColorContext? profile = null;
         try { profile = frame.ColorContexts is { Count: > 0 } contexts ? contexts[0] : null; }
         catch (Exception) { }
