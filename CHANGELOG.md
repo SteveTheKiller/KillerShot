@@ -29,7 +29,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
 ### Changed
-- The app icon is redrawn, a little larger and with a softer shadow.
+- The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 
