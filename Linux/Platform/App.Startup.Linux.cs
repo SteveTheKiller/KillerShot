@@ -208,12 +208,23 @@ public partial class App
         Video.StateChanged += Tray.Relocalize;   // Stop, Pause and Discard follow the recording
         Tray.OpenEditorRequested += ShowEditor;
         Tray.BalloonClicked += ShowEditor;
-        if (!demo) Tray.Start();
+        if (!demo)
+        {
+            Tray.Start();
+            // Start when I sign in: the entry follows an AppImage or a folder that was moved.
+            KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName, KillerShot.Features.About.AboutController.StartArgument);
+        }
         System.Printing.LocalPrintServer.Warm();   // the printers, asked for in the background before Print needs them
     }
 
-    private void ReleaseInstance()
+    /// <summary>What quitting ends, saves and deletes, as in App.xaml.cs. Only the copy that runs gets here: a command and a
+    /// second launch quit without it, and must not delete a clip the running copy is playing.</summary>
+    private void ReleaseOnExit(bool demo)
     {
+        _camera?.Dispose();
+        _studio?.Dispose();
+        VideoCaptures.WipePlayback();
+        if (demo) return;   // the instance and its socket belong to the real KillerShot
         _wake?.Dispose();
         try { File.Delete(ImageOpenRequests.WakeSocketPath(WakeName)); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }

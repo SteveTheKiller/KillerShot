@@ -32,7 +32,10 @@ public partial class App : Application
     {
         AppTheme.Configure();
         KillerFamily.Accessibility.AccessibleControls.Initialize();   // the focus ring, and names for the icon buttons, as in App.xaml.cs
+        KillerFamily.Theming.AccentShadow.Initialize();   // the outline of yellow text in Light
         KillerShot.Controls.AltDrag.Register();   // Alt+drag moves and Alt+right-drag sizes any window, as on Windows
+        KillerShot.Controls.TextFieldCard.Register();   // every text box's right-click tile card
+        KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
         // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
         LinuxUpdate.AppImageAsset = "KillerShot-x86_64.AppImage";
         ThemeManager.Initialize();
@@ -49,6 +52,7 @@ public partial class App : Application
             Resources.MergedDictionaries.Add(System.Windows.ResourceDictionary.Load(sheet));
         Resources.MergedDictionaries.Add(new System.Windows.ResourceDictionary { Source = new Uri("pack://application:,,,/Strings/en-US.xaml") });
         LocaleManager.Initialize();
+        KillerShot.Controls.MenuIcons.Install();
         LayoutDirection.Install();
         FilmGrain.Initialize();
         GrainTexture.Publish();
@@ -132,10 +136,10 @@ public partial class App : Application
             base.OnFrameworkInitializationCompleted();
             return;
         }
+        life.Exit += (_, _) => ReleaseOnExit(demo);
         if (!demo)
         {
             ListenForWake();
-            life.Exit += (_, _) => ReleaseInstance();
             Task.Run(KillerShot.Capture.Portal.EnsureDesktopFile);
         }
         if (OnWayland) { KillerFamily.Accessibility.ScreenReader.StartOnWayland(); WaylandKeyRepeat.Start(); WaylandPointer.Start(); }

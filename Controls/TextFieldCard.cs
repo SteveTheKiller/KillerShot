@@ -87,6 +87,11 @@ internal static class TextFieldCard
             ("selectall", ApplicationCommands.SelectAll) })
             commands[id] = (() => command.Execute(null, box), command.CanExecute(null, box));
 #else
+        // A menu looks colors up through its box here. The search box hides its own edge with see-through ones, and the
+        // card's icons went with it, so the card takes the app's color for each one its box has replaced.
+        menu.Resources.Clear();
+        foreach (object key in box.Resources.Keys)
+            if (Application.Current?.TryFindResource(key) is { } color) menu.Resources[key] = color;
         // Avalonia's box does the edits itself and says which can run.
         var text = (TextBox)box;
         var commands = new System.Collections.Generic.Dictionary<string, (Action Run, bool Can)>
