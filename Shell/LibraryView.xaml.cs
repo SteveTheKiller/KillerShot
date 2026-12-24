@@ -1391,8 +1391,13 @@ namespace KillerShot.Shell
                     : "\"" + FolderCaptures.PathForSource(source ?? (FolderCaptures.IsSource(_source) ? _source : "folder")) + "\"";
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", args) { UseShellExecute = true });
 #else
-                KillerShot.Files.ShellContextMenu.ShowInFolder((item != null ? FolderCaptures.PathOf(item.Id) : null)
+                _ = Show((item != null ? FolderCaptures.PathOf(item.Id) : null)
                     ?? FolderCaptures.PathForSource(source ?? (FolderCaptures.IsSource(_source) ? _source : "folder")));
+
+                async Task Show(string path)
+                {
+                    if (!await KillerShot.Files.ShellContextMenu.ShowInFolder(path)) StatusMessage?.Invoke(KillerShot.Files.ShellContextMenu.Missing);
+                }
 #endif
             }
             catch (Exception ex) { StatusMessage?.Invoke(ex.Message); }

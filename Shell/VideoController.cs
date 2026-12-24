@@ -429,12 +429,15 @@ internal sealed class VideoController
     }
 
     /// <summary>Opens Explorer, or the Linux desktop's file manager, with the file selected.</summary>
+#if NET48 || WINDOWS
     public static void ShowInFolder(string path)
     {
-#if NET48 || WINDOWS
         try { System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\""); } catch { }
-#else
-        try { Files.ShellContextMenu.ShowInFolder(path); } catch { }
-#endif
     }
+#else
+    public static async void ShowInFolder(string path)
+    {
+        if (!await Files.ShellContextMenu.ShowInFolder(path)) App.Instance.Tray?.ShowWarning(Files.ShellContextMenu.Missing, path);
+    }
+#endif
 }

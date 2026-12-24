@@ -63,15 +63,18 @@ public partial class FilesView
                     if (ResultsList.SelectedItem is FileEntry entry) StartCommand(Browser.ActivateEntry(entry));
                 }, "Enter"),
                 Tile("host", "\uE70F", "Str_Files_OpenInShot", () => StartCommand(OpenSelectionInHost()), enabled: host),
-                Tile("explorer", "\uE838", OperatingSystem.IsWindows() ? "Str_Menu_ShowExplorer" : "Str_Lib_ShowInExplorer", () =>
+#if NET48 || WINDOWS
+                Tile("explorer", "\uE838", "Str_Menu_ShowExplorer", () =>
                 {
                     if (SelectedPaths.FirstOrDefault() is { } path)
-#if NET48 || WINDOWS
                         Process.Start(new ProcessStartInfo("explorer.exe") { UseShellExecute = true, Arguments = "/select,\"" + path + "\"" });
-#else
-                        KillerShot.Shell.VideoController.ShowInFolder(path);
-#endif
                 }),
+#else
+                Tile("explorer", "\uE838", "Str_Lib_ShowInExplorer", async () =>
+                {
+                    if (SelectedPaths.FirstOrDefault() is { } path && !await ShellContextMenu.ShowInFolder(path)) SetCommandError(ShellContextMenu.Missing);
+                }),
+#endif
             ]);
             groups.Add(
             [
@@ -106,12 +109,18 @@ public partial class FilesView
                     else if (owner == null || !ShellContextMenu.Show(owner, paths)) SetCommandError(Loc("Str_Status_ShellFailed"));
                 }), "Shift+F10"),
 #endif
+#if NET48 || WINDOWS
                 Tile("properties", "\uE946", "Str_Menu_Properties", () => AfterMenu(() =>
                 {
-                    // On Linux the file manager shows them, and this fails only when there is none.
-                    if (paths.FirstOrDefault() is { } path && !ShellContextMenu.ShowProperties(path))
-                        SetCommandError(OperatingSystem.IsWindows() ? Loc("Str_Status_ShellFailed") : string.Format(Loc("Str_Handoff_AppMissing"), Loc("Str_Tab_Explorer")));
+                    if (paths.FirstOrDefault() is { } path && !ShellContextMenu.ShowProperties(path)) SetCommandError(Loc("Str_Status_ShellFailed"));
                 }), "Alt+Enter"),
+#else
+                // On Linux the file manager shows them, and this fails only when there is none.
+                Tile("properties", "\uE946", "Str_Menu_Properties", () => AfterMenu(async () =>
+                {
+                    if (paths.FirstOrDefault() is { } path && !await ShellContextMenu.ShowProperties(path)) SetCommandError(ShellContextMenu.Missing);
+                }), "Alt+Enter"),
+#endif
                 Tile("refresh", "\uE72C", "Str_Btn_Reload", () => StartCommand(NavigateTo(Navigation.CurrentFolder)), "F5"),
             ]);
         }

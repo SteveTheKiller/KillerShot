@@ -9,38 +9,45 @@ namespace KillerShot.Files;
 /// </summary>
 public static class ShellContextMenu
 {
+    /// <summary>What to say when one of these comes back false.</summary>
+    internal static string Missing => string.Format(Services.LocaleManager.Loc("Str_Handoff_AppMissing"), Services.LocaleManager.Loc("Str_Tab_Explorer"));
+
     /// <summary>True when the file manager took the request; false with no file manager on the bus.</summary>
-    public static bool ShowProperties(string path) => Ask("ShowItemProperties", path);
+    public static Task<bool> ShowProperties(string path) => Task.Run(() => Ask("ShowItemProperties", path));
 
     /// <summary>Opens a folder, or the folder a file is in with the file selected. With no file
     /// manager on the bus, the desktop's own program for folders opens it without the selection.
-    /// The window does not wait: a file manager can take seconds to start.</summary>
-    public static void ShowInFolder(string path) => Task.Run(() =>
+    /// False when nothing on this desktop opens folders.</summary>
+    public static Task<bool> ShowInFolder(string path) => Task.Run(async () =>
     {
         try
         {
             bool folder = Directory.Exists(path);
-            if (Ask(folder ? "ShowFolders" : "ShowItems", path)) return;
+            if (await Ask(folder ? "ShowFolders" : "ShowItems", path).ConfigureAwait(false)) return true;
             string open = folder ? path : Path.GetDirectoryName(Path.GetFullPath(path)) ?? "/";
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(open) { UseShellExecute = true })?.Dispose();
+            return true;
         }
-        catch { }   // nothing on this desktop opens folders
+        catch { return false; }
     });
 
-    private static bool Ask(string method, string path)
+    private static async Task<bool> Ask(string method, string path)
     {
         try
         {
             string uri = new Uri(Path.GetFullPath(path)).AbsoluteUri;
-            // One that has not answered yet is still starting and has the request. One that is not there answers with an error at once.
-            Task.Run(async () =>
+            await Send().WaitAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(false);
+            return true;
+
+            async Task Send()
             {
                 var bus = DBusConnection.Session;
                 await bus.ConnectAsync().ConfigureAwait(false);
                 await bus.CallMethodAsync(Request(bus, method, uri)).ConfigureAwait(false);
-            }).Wait(TimeSpan.FromSeconds(3));
-            return true;
+            }
         }
+        // One that has not answered yet is still starting and has the request. One that is not there answers with an error at once.
+        catch (TimeoutException) { return true; }
         catch { return false; }
     }
 
