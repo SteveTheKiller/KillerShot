@@ -24,7 +24,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
-- On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button.
+- On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows. It moved them less than half as far.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
