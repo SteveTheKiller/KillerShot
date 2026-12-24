@@ -143,6 +143,9 @@ public partial class App
         {
             code = 1;
             Console.Error.WriteLine(error.Message);
+            InitializeKit();
+            new KillerShot.Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_FailedTitle"), error.Message,
+                LocaleManager.Loc("Str_Btn_OK"), LocaleManager.Loc("Str_Btn_Cancel")).ShowDialog();
         }
         (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown(code);
     }

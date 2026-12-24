@@ -17,6 +17,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs.
+- On Linux, starting KillerShot again says so when the copy that is running doesn't answer, instead of doing nothing.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
