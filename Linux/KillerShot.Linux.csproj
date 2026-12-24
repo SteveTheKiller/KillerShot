@@ -49,8 +49,6 @@
     <WindowsOnly Include="..\Services\TextRecognition.cs;..\Services\UpdateService.Extras.cs;..\Services\StartupRegistration.cs;..\Services\CodeSignature.cs" />
     <WindowsOnly Include="..\Capture\WindowCapture.cs;..\Capture\FrozenDesktop.Windows.cs;..\Capture\Mp4Encoder.cs;..\Capture\MonitorGrabber.cs;..\Capture\ScreenGrabber.cs;..\Capture\CaptureChromeWindows.cs" />
     <WindowsOnly Include="..\Shell\CloseToTray.cs;..\Shell\TrayHost.cs" />
-    <!-- The window card (Alt+Space, or a right-click on the title bar). Nothing opens it on Linux yet. -->
-    <WindowsOnly Include="..\Shell\SystemMenu.cs;..\Shell\SystemMenu.Extras.cs" />
     <WindowsOnly Include="..\Editor\EditorCanvas.Automation.cs;..\Controls\CoverFlow.Windows.cs;..\Controls\VirtualizingWrapPanel.cs;..\Controls\ThemeTransition.cs;..\Shell\CollectionBrowser.Windows.cs" />
     <WindowsOnly Include="..\Controls\HighContrastResources.cs;..\Controls\WorkAreaFit.cs;..\Controls\CursorTooltipPlacement.cs;..\Controls\AltDrag.cs;..\Controls\UnclippedGrid.cs" />
     <WindowsOnly Include="..\Services\DragImage.cs;..\Services\TrustedUpdate.cs;..\Shell\Chrome.cs;..\Shell\Chrome.Extras.cs" />

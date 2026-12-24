@@ -28,6 +28,9 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 ### Changed
 - The app icon is redrawn, a little larger and with a softer shadow.
 
+### Added
+- On Linux, a right-click on the title bar or Alt+Space opens the window menu, and the mouse's Back and Forward buttons work.
+
 ## [2.0.1] - 2026-12-23
 
 KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Linux after almost any click, and adds a Linux AppImage and command line.

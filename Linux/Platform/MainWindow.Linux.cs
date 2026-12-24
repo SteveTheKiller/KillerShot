@@ -41,6 +41,14 @@ public partial class MainWindow
             if (e.ClickCount == 2) MaximizeBtn_Click(this, new RoutedEventArgs());
             else BeginMoveDrag(e);
         };
+        InitializeSystemMenu();   // a right-click on the title bar, or Alt+Space
+        // The mouse's back and forward buttons (Shell/MouseHistory.cs), one step as the button comes up, as on Windows.
+        AddHandler(PointerReleasedEvent, (_, e) =>
+        {
+            if (e.InitialPressMouseButton is not (Avalonia.Input.MouseButton.XButton1 or Avalonia.Input.MouseButton.XButton2)) return;
+            e.Handled = true;
+            HistoryStep(e.InitialPressMouseButton == Avalonia.Input.MouseButton.XButton1 ? -1 : 1);
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
         PropertyChanged += (_, e) =>
         {
