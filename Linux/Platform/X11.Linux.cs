@@ -141,6 +141,19 @@ internal static unsafe class X11
 
     internal enum WindowRead { Read, NotNow, Gone }
 
+    /// <summary>Whether a compositor runs, which keeps a whole picture of every window, covered or not.</summary>
+    public static bool KeepsPictures
+    {
+        get
+        {
+            using var c = new Connection();
+            return Composited(c);
+        }
+    }
+
+    private static bool Composited(Connection c) =>
+        XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0;
+
     /// <summary>
     /// A program's window with its frame. With a compositor, which every current desktop runs, the
     /// server keeps the picture of each window whole, so it is read from the window itself: whatever
@@ -157,7 +170,7 @@ internal static unsafe class X11
         if (XGetWindowAttributes(c.Display, client, out var a) == 0) return WindowRead.Gone;
         // Some window managers keep a minimized window mapped, and it says so itself. 3 is IconicState.
         if (a.MapState != IsViewable || Cardinals(c.Display, client, XInternAtom(c.Display, "WM_STATE", 1), 1) is [3]) return WindowRead.NotNow;
-        bool composited = XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0;
+        bool composited = Composited(c);
         if (Shown(c, client, a, composited, out nuint frame, out var f) is not { } bounds) return WindowRead.NotNow;
         place = bounds;
 
@@ -196,8 +209,7 @@ internal static unsafe class X11
     public static Win32.RECT? ShownFrame(IntPtr window)
     {
         using var c = new Connection();
-        bool composited = XGetSelectionOwner(c.Display, XInternAtom(c.Display, "_NET_WM_CM_S" + XDefaultScreen(c.Display), 0)) != 0;
-        return XGetWindowAttributes(c.Display, (nuint)window, out var a) != 0 && a.MapState == IsViewable ? Shown(c, (nuint)window, a, composited, out _, out _) : null;
+        return XGetWindowAttributes(c.Display, (nuint)window, out var a) != 0 && a.MapState == IsViewable ? Shown(c, (nuint)window, a, Composited(c), out _, out _) : null;
     }
 
     /// <summary>
@@ -221,13 +233,14 @@ internal static unsafe class X11
         if (a.Width == f.Width && a.Height == f.Height)
             bounds = WithoutShadow(c.Display, client, XInternAtom(c.Display, "_GTK_FRAME_EXTENTS", 1), bounds);
         else
-        {
-            var sides = composited && ManagedByKWin(c) ? [0, 0, 0, 0] : Cardinals(c.Display, client, XInternAtom(c.Display, "_NET_FRAME_EXTENTS", 1), 4);
-            if (sides is [var l, var r, var t, var b] && XTranslateCoordinates(c.Display, client, c.Root, 0, 0, out int x, out int y, out _) != 0)
-                bounds = Win32.RECT.Intersect(bounds, new Win32.RECT(x - (int)l, y - (int)t, x + a.Width + (int)r, y + a.Height + (int)b));
-        }
+            bounds = WithoutBorder(c, client, a, composited && ManagedByKWin(c) ? [0, 0, 0, 0] : Cardinals(c.Display, client, XInternAtom(c.Display, "_NET_FRAME_EXTENTS", 1), 4), bounds);
         return bounds.IsEmpty ? null : bounds;
     }
+
+    /// <summary>The window with these sides around it, as far as its frame reaches.</summary>
+    private static Win32.RECT WithoutBorder(Connection c, nuint client, in WindowAttributes a, nuint[]? sides, Win32.RECT frame) =>
+        sides is [var l, var r, var t, var b] && XTranslateCoordinates(c.Display, client, c.Root, 0, 0, out int x, out int y, out _) != 0
+            ? Win32.RECT.Intersect(frame, new Win32.RECT(x - (int)l, y - (int)t, x + a.Width + (int)r, y + a.Height + (int)b)) : frame;
 
     /// <summary>The window manager says its name on a window that the root window names.</summary>
     private static bool ManagedByKWin(Connection c) =>
@@ -444,9 +457,14 @@ internal static unsafe class X11
                 // program's class is that program's window then. A manager's own frames name none.
                 if (client == 0 && HasProperty(c.Display, frame, atoms.WmClass)) client = frame;
                 if (client == 0) continue;
-                bounds = WithoutShadow(c.Display, client, atoms.GtkFrameExtents, bounds);
+                bounds = XGetWindowAttributes(c.Display, client, out var inner) == 0 || inner.Width == a.Width && inner.Height == a.Height
+                    ? WithoutShadow(c.Display, client, atoms.GtkFrameExtents, bounds)
+                    : WithoutBorder(c, client, inner, Cardinals(c.Display, client, atoms.FrameExtents, 4), bounds);
+                if (bounds.IsEmpty) continue;
                 var types = Cardinals(c.Display, client, atoms.WindowType, 32) ?? [];
-                if (types.Contains(atoms.TypeDesktop) || types.Contains(atoms.TypeDock)) continue;
+                if (types.Contains(atoms.TypeDesktop)) continue;
+                // A panel can lie over a window. It is no program's window to capture, so it is listed as a menu is.
+                if (types.Contains(atoms.TypeDock)) { list.Add(new TopWindow((IntPtr)client, Cardinal(c.Display, client, atoms.Pid), bounds, Popup: true)); continue; }
                 var owners = Owners(c.Display, client);
                 bool popup = types.Any(t => atoms.PopupTypes.Contains(t));
                 bool dialog = !popup && (owners.Count > 0 || types.Contains(atoms.TypeDialog));
@@ -535,7 +553,7 @@ internal static unsafe class X11
 
     private sealed class Atoms
     {
-        public readonly nuint WmState, WmClass, Pid, WindowType, GtkFrameExtents, TypeDesktop, TypeDock, TypeDialog;
+        public readonly nuint WmState, WmClass, Pid, WindowType, GtkFrameExtents, FrameExtents, TypeDesktop, TypeDock, TypeDialog;
         public readonly HashSet<nuint> PopupTypes;
 
         public Atoms(IntPtr d)
@@ -545,6 +563,7 @@ internal static unsafe class X11
             Pid = XInternAtom(d, "_NET_WM_PID", 1);
             WindowType = XInternAtom(d, "_NET_WM_WINDOW_TYPE", 1);
             GtkFrameExtents = XInternAtom(d, "_GTK_FRAME_EXTENTS", 1);
+            FrameExtents = XInternAtom(d, "_NET_FRAME_EXTENTS", 1);
             TypeDesktop = XInternAtom(d, "_NET_WM_WINDOW_TYPE_DESKTOP", 1);
             TypeDock = XInternAtom(d, "_NET_WM_WINDOW_TYPE_DOCK", 1);
             TypeDialog = XInternAtom(d, "_NET_WM_WINDOW_TYPE_DIALOG", 1);

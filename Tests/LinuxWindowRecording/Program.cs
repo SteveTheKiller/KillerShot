@@ -2,8 +2,8 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 
-// Recording a window on X11, read by the built Linux app from windows this test makes: a red one, a green one of another
-// program over it, a menu and a dialog of its own. Run it against an X server of its own, never the desktop's, because
+// Recording a window on X11 and taking a picture of one, read by the built Linux app from windows this test makes: a red one,
+// a green one of another program over it, a menu and a dialog of its own. Run it against an X server of its own, never the desktop's, because
 // the windows show there:
 //   Xvfb :77 & DISPLAY=:77 dotnet LinuxWindowRecording.dll <folder with KillerShot.dll> <compositor or bare>
 // "compositor" keeps every window's picture whole, as the current desktops do. "bare" has only the screen to read.
@@ -135,6 +135,30 @@ internal static class Program
         return readable?.GetType().GetProperty("Area", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(readable)?.ToString();
     }
 
+    /// <summary>A picture of the window, as a Window capture takes it: what the desktop showed as it froze, or the window's own.</summary>
+    private sealed class Picture
+    {
+        private readonly byte[] _pixels = [];
+        public string? Place { get; }
+
+        public Picture(nuint window, bool dialogs = true)
+        {
+            Parts.RunStatic(Settings, "SetBool", "WindowDialogs", dialogs);
+            object frozen = Parts.Need(Parts.RunStatic(T("Capture.FrozenDesktop"), "Capture", false));
+            if (Parts.RunStatic(T("Capture.WindowCapture"), "Take", (IntPtr)window, frozen, false) is not { } taken) return;
+            (_pixels, Place) = ((byte[])Parts.Get(taken, "Item1"), Parts.Get(taken, "Item2").ToString());
+        }
+
+        public int Of(uint color)
+        {
+            int found = 0;
+            for (int i = 0; i < _pixels.Length; i += 4) if (BitConverter.ToUInt32(_pixels, i) == (color | 0xFF000000)) found++;
+            return found;
+        }
+        public string Seen => $"red={Of(Red)} green={Of(Green)} blue={Of(Blue)} yellow={Of(Yellow)} black={Of(0)}, at {Place ?? "nowhere"}";
+    }
+    private static Type Settings => _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", (BindingFlags)60) != null);
+
     private static int Main(string[] args)
     {
         string folder = Path.GetFullPath(args[0]);
@@ -151,7 +175,7 @@ internal static class Program
         _root = XDefaultRootWindow(D);
         if (compositor)
         {
-            XCompositeRedirectSubwindows(D, _root, 1);
+            XCompositeRedirectSubwindows(D, _root, 0);   // 0 keeps each picture and still paints the screen, as a desktop's compositor does
             XSetSelectionOwner(D, XInternAtom(D, "_NET_WM_CM_S0", 0), XCreateSimpleWindow(D, _root, -10, -10, 1, 1, 0, 0, 0), 0);
         }
         XWarpPointer(D, 0, _root, 0, 0, 0, 0, 1, 1);
@@ -205,6 +229,37 @@ internal static class Program
             Say("and gone once closed too", video.Until(() => video.Of(Red) == All), video.Seen);
         }
 
+        // Pictures of the same window, from here to the next heading.
+        string settings = Directory.CreateTempSubdirectory("kst-picture").FullName;
+        Parts.RunStatic(Settings, "UseFolder", settings);
+        const int Whole = 200 * 100;
+        var picture = new Picture(window);
+        if (compositor) Say("the window over it stays out of a picture", picture.Of(Red) == All && picture.Place == $"100,100 {W}x{H}", picture.Seen);
+        else Say("without a compositor it is in the picture too", picture.Of(Red) == All - 250 * 180 && picture.Of(Green) == 250 * 180, picture.Seen);
+        if (compositor)
+        {
+            nuint dialog = Window(Blue, 300, 180, 200, 100, Mine, owner: window), pop = Window(Yellow, 120, 130, 60, 40, Mine, popup: true);
+            XMapRaised(D, cover);
+            XSync(D, 0);
+            picture = new Picture(window);
+            Say("its dialog is whole in the picture", picture.Of(Blue) == Whole && picture.Place == "100,100 400x200", picture.Seen);
+            picture = new Picture(window, dialogs: false);
+            Say("and not there when windows are captured without their dialogs", picture.Of(Blue) == 0 && picture.Of(Green) == 0 && picture.Place == $"100,100 {W}x{H}", picture.Seen);
+            XUnmapWindow(D, cover);
+            XSync(D, 0);
+            picture = new Picture(window, dialogs: false);
+            Say("nor when nothing else is over the window, but its menu is", picture.Of(Blue) == 0 && picture.Of(Yellow) == 60 * 40 && picture.Of(Red) == All - 60 * 40, picture.Seen);
+            XDestroyWindow(D, dialog);
+            XDestroyWindow(D, pop);
+            XMoveResizeWindow(D, window, -100, 100, W, H);
+            XSync(D, 0);
+            picture = new Picture(window);
+            Say("past the edge of the screen a picture is whole too", picture.Of(Red) == All, picture.Seen);
+            XMoveResizeWindow(D, window, 100, 100, W, H);
+            XMapRaised(D, cover);
+            XSync(D, 0);
+        }
+
         // Minimized: off the screen, and its last picture stays.
         XUnmapWindow(D, cover);
         XSync(D, 0);
@@ -254,6 +309,24 @@ internal static class Program
         var under = compositor ? new Recording(own, 200, 100) : new Recording(own, 210, 125);
         Say("and the video is the same", under.Until(() => under.Place == inside && under.Of(Blue) == 200 * 100), under.Seen);
         under.Stop();
+        if (compositor)
+        {
+            // As a window manager has it: a frame that isn't a menu, around a window that says it is shown.
+            var frame = new Attributes();
+            XChangeWindowAttributes(D, holder, 1 << 9, ref frame);
+            XChangeProperty(D, own, XInternAtom(D, "WM_STATE", 0), XInternAtom(D, "WM_STATE", 0), 32, 0, new[] { 1L, 0L }.SelectMany(BitConverter.GetBytes).ToArray(), 2);
+            nuint low = Window(Yellow, 760, 560, 40, 40, Other), high = Window(Yellow, 730, 505, 40, 40, Other);
+            XUnmapWindow(D, high);
+            XSync(D, 0);
+            picture = new Picture(own);
+            Say("a picture has KWin's title bar from the screen", picture.Place == "715,510 210x125" && picture.Of(Yellow) == 0 && picture.Of(Blue) == Whole, picture.Seen);
+            XMapRaised(D, high);
+            XSync(D, 0);
+            picture = new Picture(own);
+            Say("and goes without it while something covers that", picture.Place == "720,530 200x100" && picture.Of(Yellow) == 0 && picture.Of(Blue) == Whole, picture.Seen);
+            XDestroyWindow(D, low);
+            XDestroyWindow(D, high);
+        }
         XDeleteProperty(D, _root, XInternAtom(D, "_NET_SUPPORTING_WM_CHECK", 0));
         XDestroyWindow(D, holder);
 
@@ -272,6 +345,7 @@ internal static class Program
         catch (Exception e) { ended = e.GetType().Name; }
         Say("closed, the recording ends", ended == "WindowClosedException", ended);
         video.Stop();
+        Directory.Delete(settings, true);
         Console.WriteLine(_failed == 0 ? "PASS all" : $"FAIL {_failed}");
         return _failed == 0 ? 0 : 1;
     }

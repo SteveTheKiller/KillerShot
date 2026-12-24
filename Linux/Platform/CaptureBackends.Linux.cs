@@ -43,10 +43,10 @@ internal sealed class MonitorGrabber : IFrameGrabber
 }
 
 /// <summary>
-/// Window capture on Linux is the window's frame cut from the frozen desktop, as on Windows when
-/// graphics capture is unavailable. X11 keeps no picture of a covered window without a compositor,
-/// and Wayland shows a program no other window at all, so the frozen desktop is the honest source.
-/// It counts as the normal path here, so the Windows fallback warning never shows.
+/// Window capture on Linux is the window's frame cut from the frozen desktop while nothing covers it.
+/// Something over it stays out as on Windows: under X11 a compositor keeps every window's own picture.
+/// Without one, X11 has nothing to show of a covered window, and Wayland shows a program no other
+/// window at all. Both count as the normal path here, so the Windows fallback warning never shows.
 /// </summary>
 internal static class WindowCapture
 {
@@ -64,8 +64,68 @@ internal static class WindowCapture
 
     public static Task<(BitmapSource? Bitmap, bool UsedGraphicsCapture)> CaptureAsync(IntPtr hwnd, FrozenDesktop frozen, int timeoutMs = 1500, bool? includeCursor = null)
     {
-        var frame = frozen.Windows.FirstOrDefault(w => w.Handle == hwnd)?.Bounds;
-        if (frame is not { } r) return Task.FromResult<(BitmapSource?, bool)>((null, true));
-        return Task.FromResult<(BitmapSource?, bool)>((frozen.Crop(r), true));
+        var taken = Take(hwnd, frozen, includeCursor ?? Services.CaptureSettings.IncludeCursor);
+        return Task.FromResult<(BitmapSource?, bool)>((taken is { Rect.IsEmpty: false } t ? FrozenDesktop.ToBitmap(t.Pixels, t.Rect.Width, t.Rect.Height) : null, true));
+    }
+
+    /// <summary>The window's picture and its place on the desktop, or null when it wasn't there as the desktop froze.</summary>
+    internal static (byte[] Pixels, Win32.RECT Rect)? Take(IntPtr hwnd, FrozenDesktop frozen, bool cursor)
+    {
+        if (frozen.Windows.FirstOrDefault(w => w.Handle == hwnd)?.Bounds is not { } joined
+            || frozen.TopWindows.FirstOrDefault(t => t.Handle == hwnd) is not { } window) return null;
+        // What belongs to it: its menus, and its dialogs when they are captured with their window.
+        var kept = frozen.KeptOver(hwnd).Where(t => frozen.JoinsDialogs || !t.Dialog).ToList();
+        // Everything else above it. A compositor can have a window of its own over the whole screen, which says nothing of itself.
+        var over = frozen.TopWindows.TakeWhile(t => t.Handle != hwnd)
+            .Where(t => !kept.Contains(t) && !(t is { Popup: true, ProcessId: 0 } && Within(frozen.Bounds, t.Bounds)))
+            .Select(t => t.Bounds).Where(r => !Win32.RECT.Intersect(r, joined).IsEmpty).ToList();
+        if (over.Count == 0 && Within(joined, frozen.Bounds) || !X11.KeepsPictures || Own(window, frozen, over, cursor) is not { } own) return frozen.CopyPixels(joined);
+
+        // Bottom first. A menu has usually closed by now, so it comes from the desktop's picture unless something covers it, and is
+        // cut to the windows it was over.
+        var place = own.Rect;
+        List<(byte[] Pixels, Win32.RECT Rect)> layers = [own];
+        foreach (var t in Enumerable.Reverse(kept))
+        {
+            bool covered = over.Any(r => !Win32.RECT.Intersect(r, t.Bounds).IsEmpty);
+            var layer = (t.Dialog || covered) && Own(t, frozen, over, cursor) is { } whole ? whole : frozen.CopyPixels(t.Bounds);
+            if (t.Dialog) place = Win32.RECT.Union(place, layer.Rect);
+            layers.Add(layer);
+        }
+        var picture = new byte[place.Width * place.Height * 4];
+        for (int i = 3; i < picture.Length; i += 4) picture[i] = 0xFF;
+        Lay(picture, place, frozen.CopyPixels(place));
+        foreach (var layer in layers) Lay(picture, place, layer);
+        return (picture, place);
+    }
+
+    /// <summary>What the compositor keeps of one window, or null when it is gone, minimized or hidden by now.</summary>
+    private static (byte[] Pixels, Win32.RECT Rect)? Own(TopWindow window, FrozenDesktop frozen, List<Win32.RECT> over, bool cursor)
+    {
+        byte[] pixels = [];
+        if (X11.GrabWindow(window.Handle, cursor, out var place, (w, h) => pixels = new byte[w * h * 4]) != X11.WindowRead.Read || place is not { } at) return null;
+        // KWin leaves its title bar out of the window's picture, so that comes from the desktop's, unless something is over it there.
+        if (at.Equals(window.Bounds) || !Within(at, window.Bounds) || !Within(window.Bounds, frozen.Bounds)
+            || !over.All(r => Within(Win32.RECT.Intersect(r, window.Bounds), at))) return (pixels, at);
+        var whole = frozen.CopyPixels(window.Bounds);
+        Lay(whole.Pixels, whole.Rect, (pixels, at));
+        return whole;
+    }
+
+    private static bool Within(Win32.RECT inner, Win32.RECT outer) => inner.IsEmpty || Win32.RECT.Union(inner, outer).Equals(outer);
+
+    /// <summary>Lays a picture over another where they meet. A window's clear corners show what is under them.</summary>
+    private static void Lay(byte[] onto, Win32.RECT place, (byte[] Pixels, Win32.RECT Rect) layer)
+    {
+        var both = Win32.RECT.Intersect(place, layer.Rect);
+        for (int y = both.Top; y < both.Bottom; y++)
+        {
+            int to = ((y - place.Top) * place.Width + both.Left - place.Left) * 4, from = ((y - layer.Rect.Top) * layer.Rect.Width + both.Left - layer.Rect.Left) * 4;
+            for (int end = from + both.Width * 4; from < end; from += 4, to += 4)
+            {
+                int clear = 255 - layer.Pixels[from + 3];
+                for (int c = 0; c < 3; c++) onto[to + c] = (byte)Math.Min(255, layer.Pixels[from + c] + (onto[to + c] * clear + 127) / 255);
+            }
+        }
     }
 }

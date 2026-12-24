@@ -12,6 +12,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
 - On Linux, a scene you changed just before quitting is saved, hiding shortcuts in menus lasts after a restart, and starting at sign-in still works after you move the AppImage or its folder and open it once.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
+- Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
@@ -20,7 +21,6 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button.
 - On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
-- Under X11 on Xfce, a window that draws its own title bar is captured without a strip of the desktop around it.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.

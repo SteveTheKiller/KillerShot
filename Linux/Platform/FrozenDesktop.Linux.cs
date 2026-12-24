@@ -62,7 +62,7 @@ internal sealed partial class FrozenDesktop
         }
         var top = X11.TopWindows();
         var (screen, bgra) = X11.GrabScreen(includeCursor);
-        return new FrozenDesktop(screen, bgra, X11.Monitors(), Capturable(top), top);
+        return new FrozenDesktop(screen, bgra, X11.Monitors(), Capturable(top), top, Services.CaptureSettings.WindowDialogs);
     }
 
     /// <summary>KillerShot's open windows. A command line capture has only its own, which is never shown.</summary>
