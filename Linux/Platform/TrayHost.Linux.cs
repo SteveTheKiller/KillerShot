@@ -61,7 +61,9 @@ internal sealed class TrayHost : IDisposable
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
             () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit(),
             [.. _rows.Select(r => (r.Text, r.Run))], row => _rows[row].Enabled?.Invoke() != false, null, [.. _rows.Select(r => r.Keys)],
-            "\uE8A7", "\uF3B1", [.. _rows.Select(r => r.Glyph)]);
+            "\uE8A7", "\uF3B1", [.. _rows.Select(r => r.Glyph)],
+            () => _recording ? "KillerShot: " + Loc("Str_Tray_Recording") : KeyOf(ShortcutAction.LastMode) is { Length: > 0 } key ? $"KillerShot ({key})" : "KillerShot",
+            () => (_recording ? RecordRequested : OpenEditorRequested)?.Invoke());   // a click on the icon stops a recording
         Relocalize();
         RegisterShortcuts();
         WarnIfFailed();

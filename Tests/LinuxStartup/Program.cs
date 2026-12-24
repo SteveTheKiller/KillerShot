@@ -9,8 +9,8 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 // On Linux, KillerShot sets up at its start and clears away at its end what the Windows app does in App.xaml.cs: the menu shortcuts
-// setting, the sign-in entry, the icons in menus, the text boxes' card, the outline of yellow text in Light, the scenes' last change and
-// the decrypted copies. It starts the whole built Linux app without a display, on settings of its own, and opens no window.
+// setting, the sign-in entry, the icons in menus, the text boxes' card, the outline of yellow text in Light, the tray icon, the scenes'
+// last change and the decrypted copies. It starts the whole built Linux app without a display, on settings of its own, and opens no window.
 // Run it on Linux:
 //   dotnet LinuxStartup.dll <folder with KillerShot.dll>
 internal static class Program
@@ -103,6 +103,28 @@ internal static class Program
         Card(dialog, Parts.Need(dialog.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(b => b.Name == "FileNamePatternBox")), "the file name in Capture Settings");
         dialog.Close();
         Run(5);
+
+        // The tray icon says that a recording runs, and a click on it stops that instead of opening the window.
+        object tray = Parts.Get(running, "Tray");
+        var icon = Parts.Need(TrayIcon.GetIcons(running))[0];
+        int opened = 0, stopped = 0;
+        Parts.Set(tray, "OpenEditorRequested", () => { opened++; });
+        Parts.Set(tray, "RecordRequested", () => { stopped++; });
+        void Click() => ((EventHandler)Parts.Get(icon, "Clicked")).Invoke(icon, EventArgs.Empty);
+        object last = Enum.Parse(T("KillerShot.Capture.ShortcutAction"), "LastMode");
+        Parts.RunStatic(T("KillerShot.Services.CaptureSettings"), "SetShortcutText", last, "Ctrl+Shift+F9");
+        Parts.Run(tray, "Relocalize");
+        Click();
+        Say($"the tray icon names the capture key and a click opens the window ({icon.ToolTipText})", icon.ToolTipText == "KillerShot (Ctrl+Shift+F9)" && (opened, stopped) == (1, 0));
+        Parts.Run(tray, "SetRecording", true);
+        Parts.Run(tray, "Relocalize");   // the recording's own change of state asks for this
+        Click();
+        Say($"while recording it says so and a click stops that ({icon.ToolTipText})", icon.ToolTipText == "KillerShot: " + Loc("Str_Tray_Recording") && (opened, stopped) == (1, 1));
+        Parts.Run(tray, "SetRecording", false);
+        Parts.RunStatic(T("KillerShot.Services.CaptureSettings"), "SetShortcutText", last, "");
+        Parts.Run(tray, "Relocalize");
+        Click();
+        Say($"and goes back afterwards ({icon.ToolTipText})", icon.ToolTipText == "KillerShot" && (opened, stopped) == (2, 1));
 
         // Quitting saves a scene that was just changed, and takes the decrypted copies along.
         string playback = Directory.CreateDirectory((string)Parts.GetStatic(T("KillerShot.Services.VideoCaptures"), "PlaybackFolder")).FullName;
