@@ -6,7 +6,7 @@ using Avalonia.Headless;
 using Avalonia.Threading;
 
 // On Linux, Files shows its rows in the order that was picked and only the ones the filter lets through, and a file that
-// changes on disk moves to its new place. It drives the built Linux app without a display and opens no window. Run it on Linux:
+// changes on disk moves to its new place. This PC lists the disks people use. It drives the built Linux app without a display and opens no window. Run it on Linux:
 //   dotnet LinuxFileSorting.dll <folder with KillerShot.dll>
 internal static class Program
 {
@@ -82,6 +82,8 @@ internal static class Program
         File.WriteAllBytes(Path.Combine(files, "date.gif"), new byte[250]);
         Shows("size, up, once a file was added", "zoo banana.jpg date.gif apple.txt cherry.png", 25);
 
+        Disks();
+
         window.Close();
         Directory.Delete(work, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
@@ -91,6 +93,16 @@ internal static class Program
         {
             Parts.Run(view, "SetSort", column, up);
             Shows(what, expected);
+        }
+        void Disks()
+        {
+            var there = (Task)Parts.Need(Parts.Run(view, "NavigateTo", ":ThisPC:"));
+            for (int i = 0; i < 40 && !there.IsCompleted; i++) Settle();
+            Settle();
+            var rows = list.Items.Cast<object>().Select(row => (Path: (string)Parts.Get(row, "FilePath"), Name: (string)Parts.Get(row, "FileName"))).ToArray();
+            string[] other = [.. rows.Select(r => r.Path).Where(p => p != "/" && !new[] { "/mnt", "/media/", "/run/media/" }.Any(p.StartsWith))];
+            Say($"This PC has the system's disk by name ({rows.FirstOrDefault(r => r.Path == "/").Name})", rows.Count(r => r.Path == "/" && r.Name != "/") == 1);
+            Say($"and none of the kernel's own mounts ({rows.Length} rows, {other.Length} of those: {string.Join(' ', other.Take(4))})", other.Length == 0);
         }
         void Selected(string when)
         {

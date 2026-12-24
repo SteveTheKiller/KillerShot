@@ -91,9 +91,10 @@ public sealed partial class Browser : IDisposable
             string resolved = IsThisPc(folder) ? ThisPc : Path.GetFullPath(folder);
             string full = IsThisPc(resolved) ? ThisPc : Path.TrimEndingDirectorySeparator(resolved);
             bool showHidden = State.ShowHidden;
+            string localDisk = Services.LocaleManager.Loc("Str_QA_LocalDisk");
             var listed = await Task.Run(() =>
             {
-                if (IsThisPc(full)) return (Entries: ListDrives(), Error: (Exception?)null, IsFile: false);
+                if (IsThisPc(full)) return (Entries: ListDrives(localDisk), Error: (Exception?)null, IsFile: false);
                 if (activateFile && _fileExists(resolved)) return (Entries: new List<FileEntry>(), Error: (Exception?)null, IsFile: true);
                 var entries = ListFolder(full, showHidden, token, out var error);
                 return (Entries: entries, Error: error, IsFile: false);
@@ -193,25 +194,34 @@ public sealed partial class Browser : IDisposable
     private static DateTime SafeWriteTime(FileSystemInfo info) { try { return info.LastWriteTime; } catch { return default; } }
     private static DateTime SafeCreateTime(FileSystemInfo info) { try { return info.CreationTime; } catch { return default; } }
 
-    private static List<FileEntry> ListDrives()
+    private static List<FileEntry> ListDrives(string localDisk)
     {
         var entries = new List<FileEntry>();
+#if WINDOWS
         foreach (var drive in DriveInfo.GetDrives())
         {
             string label = drive.Name.TrimEnd('\\');
             try
             {
-                // A ready network mapping can still block on its optional volume label. On Linux the label is only
-                // the mount's path again, and asking for its type already touches the share.
-                if (OperatingSystem.IsWindows() && drive.DriveType != DriveType.Network && drive.IsReady && !string.IsNullOrWhiteSpace(drive.VolumeLabel))
+                // A ready network mapping can still block on its optional volume label.
+                if (drive.DriveType != DriveType.Network && drive.IsReady && !string.IsNullOrWhiteSpace(drive.VolumeLabel))
                     label = drive.VolumeLabel + " (" + label + ")";
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
-            var entry = new FileEntry { FilePath = drive.Name, FileName = label, IsDirectory = true, Seq = entries.Count };
+            Add(drive.Name, label);
+        }
+#else
+        // Linux calls every mount a drive, the kernel's own too, so these are the disks of the file picker's folder tree.
+        foreach (var disk in Controls.FileDialog.MountedRoots(localDisk)) Add(disk.Path, disk.Name);
+#endif
+        return entries;
+
+        void Add(string path, string name)
+        {
+            var entry = new FileEntry { FilePath = path, FileName = name, IsDirectory = true, Seq = entries.Count };
             entry.PrimeTypeName();
             entries.Add(entry);
         }
-        return entries;
     }
 
     internal static bool ShouldHide(string name, FileAttributes attributes, bool showHidden)
