@@ -214,8 +214,11 @@ public sealed partial class Browser
                     row.ApplyMetadata(fresh.SizeBytes, fresh.Modified, fresh.Created);
                     if (editing) editable!.CommitEdit();
 #else
-                    // The Linux list view re-sorts on the row's own change notice; there is no edit transaction.
+                    var rows = CollectionViewSource.GetDefaultView(State.Results).View;
+                    bool editing = !rows.IsAddingNew && !rows.IsEditingItem;
+                    if (editing) rows.EditItem(row);
                     row.ApplyMetadata(fresh.SizeBytes, fresh.Modified, fresh.Created);
+                    if (editing) rows.CommitEdit();
 #endif
                 }
                 if (RepositionEntry is { } reposition) reposition(row, Update);

@@ -1,0 +1,126 @@
+using System.Reflection;
+using System.Runtime.Loader;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+
+// On Linux, Files shows its rows in the order that was picked and only the ones the filter lets through, and a file that
+// changes on disk moves to its new place. It drives the built Linux app without a display and opens no window. Run it on Linux:
+//   dotnet LinuxFileSorting.dll <folder with KillerShot.dll>
+internal static class Program
+{
+    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    private static Assembly? _app;
+    private static int _failed;
+
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        string folder = Path.GetFullPath(args[0]);
+        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
+        _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(folder, "KillerShot.dll"));
+        UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+
+        string work = Directory.CreateTempSubdirectory("kst-sorting").FullName;
+        Parts.RunStatic(_app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", All) != null), "UseFolder", work);
+        Parts.RunStatic(T("Services.CaptureLibrary"), "UseFolder", Path.Combine(work, "library"));
+        var type = T("App");
+        var configure = typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0);
+        var builder = ((AppBuilder)Parts.Need(configure.MakeGenericMethod(type).Invoke(null, null))).UseSkia().UseHarfBuzz()
+            .With((Avalonia.Media.FontManagerOptions)Parts.GetStatic(_app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null), "Fonts"))
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        Parts.SetStatic(type, "Args", new[] { "--theme", "Dark" });
+        // No desktop lifetime here, so the app's own start stops at its last step; the kit is loaded below.
+        try { builder.SetupWithoutStarting(); }
+        catch (InvalidOperationException) { }
+        Parts.RunStatic(type, "InitializeKit");
+
+        // The order on disk, by name, by size and by date all differ.
+        string files = Directory.CreateDirectory(Path.Combine(work, "files")).FullName;
+        Directory.CreateDirectory(Path.Combine(files, "zoo"));
+        foreach (var (name, size, day) in new[] { ("cherry.png", 100, 2), ("apple.txt", 300, 3), ("banana.jpg", 200, 1) })
+        {
+            File.WriteAllBytes(Path.Combine(files, name), new byte[size]);
+            File.SetLastWriteTime(Path.Combine(files, name), new DateTime(2026, 5, day, 12, 0, 0));
+        }
+        var view = (Control)Parts.Need(Activator.CreateInstance(T("Files.FilesView")));
+        var window = (Window)Parts.Need(Activator.CreateInstance(Parts.Need(T("Shell.MainWindow").BaseType)));
+        (window.Width, window.Height, window.Content) = (1200, 500, view);
+        window.Show();
+        var open = (Task)Parts.Need(Parts.Run(view, "NavigateTo", files));
+        for (int i = 0; i < 40 && !open.IsCompleted; i++) Settle();
+        Parts.Run(view, "SetView", 2);
+        Settle();
+        var list = (ListBox)Parts.Get(view, "ResultsList");
+
+        Sorted("name, up", 1, true, "zoo apple.txt banana.jpg cherry.png");
+        Sorted("name, down", 1, false, "zoo cherry.png banana.jpg apple.txt");
+        Sorted("size, up", 3, true, "zoo cherry.png banana.jpg apple.txt");
+        Sorted("date, newest first", 4, false, "zoo apple.txt cherry.png banana.jpg");
+        Parts.Run(view, "SetFoldersFirst", false);
+        Sorted("name, up, with folders among the files", 1, true, "apple.txt banana.jpg cherry.png zoo");
+        Parts.Run(view, "SetFoldersFirst", true);
+
+        Parts.Run(view, "SetFilter", "an");
+        Shows("the filter \"an\"", "banana.jpg");
+        Parts.Run(view, "SetFilter", "");
+        Shows("no filter again", "zoo apple.txt banana.jpg cherry.png");
+
+        // What is selected stays selected, wherever its row goes.
+        list.SelectedItem = list.Items.Cast<object>().Single(row => (string)Parts.Get(row, "FileName") == "cherry.png");
+        Sorted("name, down, with cherry.png selected", 1, false, "zoo cherry.png banana.jpg apple.txt");
+        Selected("after sorting");
+
+        // The folder is watched, so what happens on disk shows in its place.
+        Sorted("size, up, before a file grows", 3, true, "zoo cherry.png banana.jpg apple.txt");
+        File.WriteAllBytes(Path.Combine(files, "cherry.png"), new byte[900]);
+        Shows("size, up, once a file grew", "zoo banana.jpg apple.txt cherry.png", 25);
+        Selected("after it grew");
+        File.WriteAllBytes(Path.Combine(files, "date.gif"), new byte[250]);
+        Shows("size, up, once a file was added", "zoo banana.jpg date.gif apple.txt cherry.png", 25);
+
+        window.Close();
+        Directory.Delete(work, true);
+        Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
+        return _failed == 0 ? 0 : 1;
+
+        void Sorted(string what, int column, bool up, string expected)
+        {
+            Parts.Run(view, "SetSort", column, up);
+            Shows(what, expected);
+        }
+        void Selected(string when)
+        {
+            string picked = string.Join(' ', ((System.Collections.IList)Parts.Get(view, "SelectedRows")).Cast<object>().Select(row => (string)Parts.Get(row, "FileName")));
+            Say($"cherry.png is selected {when} ({picked})", picked == "cherry.png");
+        }
+        void Shows(string what, string expected, int tries = 1)
+        {
+            string shown = "";
+            for (int i = 0; i < tries && shown != expected; i++)
+            {
+                Settle();
+                shown = string.Join(' ', list.GetRealizedContainers().Where(c => c.IsVisible).OrderBy(c => c.Bounds.Y).Select(c => (string)Parts.Get(Parts.Need(c.DataContext), "FileName")));
+            }
+            Say($"{what}: {shown}" + (shown == expected ? "" : $", not {expected}"), shown == expected);
+        }
+    }
+
+    private static Type T(string name) => Parts.Need(_app?.GetType("KillerShot." + name), name);
+
+    private static void Settle()
+    {
+        var frame = new DispatcherFrame();
+        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(200));
+        Dispatcher.UIThread.PushFrame(frame);
+    }
+
+    private static void Say(string what, bool good)
+    {
+        Console.WriteLine($"{(good ? "PASS" : "FAIL")} {what}");
+        if (!good) _failed++;
+    }
+}

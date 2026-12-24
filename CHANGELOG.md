@@ -5,6 +5,8 @@
 KillerShot 2.0.2 records a window without the windows covering it, shows only the shortcut keys it really has, and on Linux stays maximized after a capture.
 
 ### Fixed
+- On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
+- On Linux, Files sorts by the column you click and its filter works. Both did nothing.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.

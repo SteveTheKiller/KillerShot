@@ -22,7 +22,12 @@ public partial class FilesView : UserControl, IDisposable
     public FilesView()
     {
         InitializeComponent();
+#if WINDOWS
         ResultsList.ItemsSource = Browser.State.Results;
+#else
+        // WPF shows any collection through its sorted and filtered view. Avalonia shows what it is given, so it is given the view.
+        ResultsList.ItemsSource = CollectionViewSource.GetDefaultView(Browser.State.Results).View;
+#endif
         // A watched row that moves to a new sort place or date group keeps its selection.
         Browser.RepositionEntry = (entry, update) =>
         {
