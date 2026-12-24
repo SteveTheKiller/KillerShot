@@ -128,16 +128,15 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
 }
 
 /// <summary>
-/// One window, live, followed as it moves and resizes. X11 keeps no picture of a covered window
-/// without a compositor, so this is the window's place cut from the live screen, the same honest
-/// source window capture uses on Linux: whatever covers it shows. Wayland lists no other program's
+/// One window, live, followed as it moves and resizes. X11 keeps a picture of a covered window when
+/// a compositor runs, so what covers it stays out. Without one, the window's place is cut from the
+/// screen with whatever covers it. Wayland lists no other program's
 /// windows, so there the source's target is only a name for its portal permission: the desktop's own
 /// dialog picks the window when the source first starts, and its restore token brings the same window
 /// back after that. A refused dialog or a closed window is not asked about again until the window is
 /// added again, because a feed that fails starts over on its own.
 /// </summary>
-/// <param name="only">For a recording on X11: this very window, read from its own picture where the
-/// desktop keeps one, so what covers it stays out.</param>
+/// <param name="only">For a recording on X11: this very window and never another one like it.</param>
 internal sealed class WindowFeed(string target, IntPtr only = default, bool cursor = true) : SceneFeed
 {
     /// <summary>How often a recording looks for menus and dialogs that opened, in milliseconds. Listing
@@ -149,8 +148,7 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
     private static readonly HashSet<string> Refused = [], Gone = [];
 
     private IntPtr _window;
-    private Win32.RECT _place;
-    private long _placeChecked, _published;
+    private long _published, _read;
     private ScreenCastStream? _cast;
     // The stream's size is worked out from the screens, which Avalonia reads only on the interface thread.
     private readonly int _screens = DesktopSession.IsWayland ? FrozenDesktop.EnumerateMonitors().Count : 0;
@@ -204,7 +202,7 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
 
     protected override void Open()
     {
-        if (only != IntPtr.Zero) return;
+        if (only != IntPtr.Zero) { _window = only; return; }
         if (DesktopSession.IsWayland)
         {
             // A window picked on X11 has no portal permission; it is a different window here.
@@ -226,33 +224,12 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
         }
         if (WindowTarget.Parse(target) is not { } wanted) throw new SceneFeedException(FeedProblem.Other);
         _window = wanted.Find(OpenWindows().ToList()) is { } found ? (IntPtr)found.Handle : throw new SceneFeedException(FeedProblem.Missing);
-        _place = PlaceOnScreen() ?? throw new SceneFeedException(FeedProblem.Missing);
-        _placeChecked = Environment.TickCount64;
-    }
-
-    /// <summary>The window's frame, kept to the screen: X refuses a grab that reaches past its edge.</summary>
-    private Win32.RECT? PlaceOnScreen()
-    {
-        if (X11.FrameOf(_window) is not { } frame) return null;
-        var screen = X11.Monitors().Select(m => m.Bounds).Aggregate(Win32.RECT.Union);
-        var inside = Win32.RECT.Intersect(frame, screen);
-        return inside.IsEmpty ? null : inside;
+        _read = Environment.TickCount64;
     }
 
     protected override bool Read()
     {
         long now = Environment.TickCount64;
-        if (only != IntPtr.Zero)
-        {
-            if (now - _published < LeastBetweenRecorded) return false;
-            _published = now;
-            var read = X11.GrabWindow(only, cursor, out var place, (w, h) => Begin(w, h).Pixels);
-            lock (_placeGate) _seenAt = place;
-            if (read == X11.WindowRead.Gone) throw new SceneFeedException(FeedProblem.Missing);
-            if (read != X11.WindowRead.Read) return false;
-            Publish();
-            return true;
-        }
         if (_cast != null)
         {
             if (_cast.Ended)
@@ -268,19 +245,24 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
             Publish();
             return true;
         }
-        if (now - _placeChecked > 500)
-        {
-            _placeChecked = now;
-            // A closed or minimized window is no longer on the screen, and the scene says so.
-            _place = PlaceOnScreen() ?? throw new SceneFeedException(FeedProblem.Missing);
-        }
-        if (now - _published < LeastBetween) return false;
+        bool recorded = only != IntPtr.Zero;
+        if (now - _published < (recorded ? LeastBetweenRecorded : LeastBetween)) return false;
         _published = now;
-        var frame = Begin(_place.Width, _place.Height);
-        if (!X11.GrabInto(_place, includeCursor: false, frame.Pixels)) return false;
-        FeedPixels.MakeOpaque(frame.Pixels);
-        Publish();
-        return true;
+        byte[] pixels = [];
+        var read = X11.GrabWindow(_window, cursor, out var place, (w, h) => pixels = Begin(w, h).Pixels);
+        lock (_placeGate) _seenAt = place;
+        if (read == X11.WindowRead.Read && place is { } at)
+        {
+            _read = now;
+            // A recording lays its window over others and needs the corners and shadows as they are.
+            if (!recorded) FeedPixels.MakeOpaqueInside(pixels, at.Width, at.Height);
+            Publish();
+            return true;
+        }
+        // A window that changes its size has nothing to read for a moment. A minimized one keeps its last picture in a
+        // recording, and a scene says that it is missing.
+        if (read == X11.WindowRead.Gone || !recorded && now - _read > 500) throw new SceneFeedException(FeedProblem.Missing);
+        return false;
     }
 
     protected override void Close()

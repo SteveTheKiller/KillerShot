@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 
-// Recording a window on X11 and taking a picture of one, read by the built Linux app from windows this test makes: a red one,
+// Recording a window on X11, taking a picture of one and showing one in a scene, read by the built Linux app from windows this test makes: a red one,
 // a green one of another program over it, a menu and a dialog of its own. Run it against an X server of its own, never the desktop's, because
 // the windows show there:
 //   Xvfb :77 & DISPLAY=:77 dotnet LinuxWindowRecording.dll <folder with KillerShot.dll> <compositor or bare>
@@ -157,6 +157,46 @@ internal static class Program
         }
         public string Seen => $"red={Of(Red)} green={Of(Green)} blue={Of(Blue)} yellow={Of(Yellow)} black={Of(0)}, at {Place ?? "nowhere"}";
     }
+    /// <summary>The window as a source in a scene, live, found by its program as a saved scene finds it.</summary>
+    private sealed class InScene
+    {
+        private readonly object _feed;
+        private object? _frame;
+
+        public InScene(nuint window)
+        {
+            var open = (System.Collections.IEnumerable)Parts.Need(Parts.RunStatic(T("Scenes.WindowFeed"), "OpenWindows"));
+            object target = open.Cast<object>().Single(w => (long)Parts.Get(w, "Handle") == (long)window);
+            _feed = New("Scenes.WindowFeed", target.ToString(), IntPtr.Zero, true);
+            Parts.Run(_feed, "Start");
+        }
+
+        public string State => $"{Parts.Get(_feed, "State")}, {Parts.Get(_feed, "Problem")}";
+        public string Size => _frame == null ? "none" : $"{Parts.Get(_frame, "Width")}x{Parts.Get(_frame, "Height")}";
+        public string Seen => $"red={Of(Red)} green={Of(Green)} black={Of(0)}, {Size}, {State}";
+
+        public int Of(uint color)
+        {
+            if (_frame == null) return 0;
+            var pixels = (byte[])Parts.Get(_frame, "Pixels");
+            int found = 0;
+            for (int i = 0; i < pixels.Length; i += 4) if (BitConverter.ToUInt32(pixels, i) == (color | 0xFF000000)) found++;
+            return found;
+        }
+
+        public bool Until(Func<bool> so)
+        {
+            for (int i = 0; i < 200; i++, Thread.Sleep(20))
+            {
+                _frame = Parts.Run(_feed, "Latest");
+                if (so()) return true;
+            }
+            return false;
+        }
+
+        public void Stop() => ((IDisposable)_feed).Dispose();
+    }
+
     private static Type Settings => _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", (BindingFlags)60) != null);
 
     private static int Main(string[] args)
@@ -345,6 +385,39 @@ internal static class Program
         catch (Exception e) { ended = e.GetType().Name; }
         Say("closed, the recording ends", ended == "WindowClosedException", ended);
         video.Stop();
+
+        // A window in a scene. A scene knows it by its program, so there has to be one.
+        using var program = System.Diagnostics.Process.Start("sleep", "120");
+        XWarpPointer(D, 0, _root, 0, 0, 0, 0, 1, 1);
+        nuint shown = Window(Red, 100, 100, W, H, program.Id);
+        byte[] name = "In a scene"u8.ToArray();
+        XChangeProperty(D, shown, XInternAtom(D, "WM_NAME", 0), 31, 8, 0, name, name.Length);
+        XMoveResizeWindow(D, cover, 150, 120, 400, 300);
+        XMapRaised(D, cover);
+        XSync(D, 0);
+        var scene = new InScene(shown);
+        if (compositor) Say("the window over it stays out of a scene", scene.Until(() => scene.Of(Red) == All), scene.Seen);
+        else Say("without a compositor it is in the scene too", scene.Until(() => scene.Of(Red) == All - 250 * 180 && scene.Of(Green) == 250 * 180), scene.Seen);
+        XUnmapWindow(D, cover);
+        XMoveResizeWindow(D, shown, -100, 40, W, H);
+        XSync(D, 0);
+        Say("past the edge of the screen a scene keeps its size", scene.Until(() => scene.Size == $"{W}x{H}" && scene.Of(Red) == (compositor ? All : All - 100 * H)), scene.Seen);
+        XMoveResizeWindow(D, shown, 100, 100, W, H);
+        XWarpPointer(D, 0, _root, 0, 0, 0, 0, 220, 180);
+        XSync(D, 0);
+        Say("the pointer is in a scene, as on Windows", scene.Until(() => scene.Size == $"{W}x{H}" && scene.Of(Red) is > All - 2000 and < All), scene.Seen);
+        XWarpPointer(D, 0, _root, 0, 0, 0, 0, 1, 1);
+        XUnmapWindow(D, shown);
+        XSync(D, 0);
+        Say("minimized, the scene says that it is missing", scene.Until(() => scene.State == "Failed, Missing"), scene.Seen);
+        XMapRaised(D, shown);
+        XSync(D, 0);
+        Say("restored, it is back in the scene", scene.Until(() => scene.Of(Red) == All), scene.Seen);
+        XDestroyWindow(D, shown);
+        XSync(D, 0);
+        Say("closed, it is missing for good", scene.Until(() => scene.State == "Failed, Missing"), scene.Seen);
+        scene.Stop();
+        program.Kill();
         Directory.Delete(settings, true);
         Console.WriteLine(_failed == 0 ? "PASS all" : $"FAIL {_failed}");
         return _failed == 0 ? 0 : 1;
