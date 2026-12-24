@@ -13,20 +13,17 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, a scene you changed just before quitting is saved, hiding shortcuts in menus lasts after a restart, and starting at sign-in still works after you move the AppImage or its folder and open it once.
 - On Linux, TIFF pictures open, scans and faxes included. None of them did. A photo with a wide-gamut color profile opens in its real colors and is saved that way instead of dull.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
-- Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows.
+- Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows. A window in a scene is whole in the same way and has the mouse pointer.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, and reads a button by its caption instead of its tooltip. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
-- On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs.
-- On Linux, starting KillerShot again says so when the copy that is running doesn't answer, instead of doing nothing.
-- On Linux, Properties in Files no longer freezes the window while your file manager starts, and KillerShot says so when no file manager can be found.
-- On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start. Stop works while the camera waits for your password.
+- On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start. It also says so when no file manager can be found, or when you start it again and the running copy doesn't answer.
+- On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs. Stop works while the camera waits for your password, and Properties in Files no longer freezes the window.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
-- On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows. It moved them less than half as far.
-- On Windows, a turn of the mouse wheel is no longer lost when the row under the pointer has just scrolled out of the list.
+- On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
