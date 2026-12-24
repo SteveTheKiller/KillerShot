@@ -4,7 +4,7 @@
 
 The copy describes the current app and keeps album encryption separate from exported files and clipboard storage. The Store package includes its .NET runtime and supports Windows 11 x64.
 
-`StoreLogo.png` is an unchanged copy of `Resources/app-icon-master.png` at 1063 x 1063 pixels. The five screenshots are 2160 x 1350 PNGs rendered from the current app with the isolated demo fixtures used by `Shell/DemoMode.cs`:
+`StoreLogo.png` is the picture in `Resources/app-icon-master.png`, drawn at 1080 x 1080 pixels. The five screenshots are 2160 x 1350 PNGs rendered from the current app with the isolated demo fixtures used by `Shell/DemoMode.cs`:
 
 1. `screenshots/01.png`: selected capture in the editor.
 2. `screenshots/02.png`: grid grouped by collection.

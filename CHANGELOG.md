@@ -18,6 +18,9 @@ KillerShot 2.0.2 records a window without the windows covering it, shows only th
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
+### Changed
+- The app icon is redrawn, a little larger and with a softer shadow.
+
 ## [2.0.1] - 2026-12-23
 
 KillerShot 2.0.1 asks about unsaved edits before updating, fixes a freeze on Linux after almost any click, and adds a Linux AppImage and command line.
