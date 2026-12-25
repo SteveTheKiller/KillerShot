@@ -32,6 +32,7 @@ internal static class Program
             foreach (string kind in new[] { "Screen", "Window", "Region", "Webcam", "Picture" })
                 foreach (string shape in new[] { "Rectangle", "Rounded", "Circle" })
                     Scene(T, home, kind, shape);
+            Scene(T, home, "Screen", "Rounded", pickedLater: true);
             Monitors(T);
         }
         finally { Directory.Delete(home, true); }
@@ -39,7 +40,7 @@ internal static class Program
         return _failed;
     }
 
-    private static void Scene(Func<string, Type> T, string home, string missing, string shape)
+    private static void Scene(Func<string, Type> T, string home, string missing, string shape, bool pickedLater = false)
     {
         string red = Path.Combine(home, "red.png"), set = Path.Combine(home, "scenes.json");
         Save(red, Colors.Red);
@@ -47,7 +48,7 @@ internal static class Program
         string Source(string id, string kind, string target, string how, string place) =>
             $$"""{"Id":"{{id}}","Kind":"{{kind}}","Target":{{System.Text.Json.JsonSerializer.Serialize(target)}},"Shape":"{{how}}","Place":{{place}}}""";
         const string all = """{"X":0,"Y":0,"Width":1,"Height":1}""", corner = """{"X":0.6,"Y":0.5,"Width":0.3,"Height":0.4}""";
-        File.WriteAllText(set, $$"""{"Scenes":[{"Id":"one","Name":"One","Sources":[{{Source("back", missing, gone, "Rectangle", all)}},{{Source("front", "Picture", red, shape, corner)}}]}],"CurrentId":"one"}""");
+        File.WriteAllText(set, $$"""{"Scenes":[{"Id":"one","Name":"One","Sources":[{{Source("back", missing, gone, "Rectangle", all)}},{{Source("front", "Picture", pickedLater ? red + ".none" : red, shape, corner)}}]}],"CurrentId":"one"}""");
 
         using var studio = (IDisposable)Parts.Need(Activator.CreateInstance(T("KillerShot.Scenes.SceneStudio"), BindingFlags.Instance | BindingFlags.NonPublic, null, [set], null));
         var scene = Parts.Get(Parts.Get(studio, "Set"), "Current");
@@ -57,7 +58,16 @@ internal static class Program
         Parts.Run(studio, "Watch", me, true);
         try
         {
-            string what = $"{missing} missing, {shape} in front";
+            string what = $"{missing} missing, {shape} in front" + (pickedLater ? ", picked while the other still has nothing" : "");
+            if (pickedLater)
+            {
+                Wait(3, () => State(sources[0]) == "Failed" && State(sources[1]) == "Failed");
+                Say(what + ": neither shows at first", State(sources[0]) == "Failed" && State(sources[1]) == "Failed", State(sources[0]) + ", " + State(sources[1]));
+                Parts.Run(studio, "ThumbOf", scene);
+                // What the page's Change button does.
+                Parts.Set(sources[1], "Target", red);
+                Parts.Run(studio, "Edited");
+            }
             Wait(3, () => State(sources[0]) == "Failed" && State(sources[1]) == "Live");
             Say($"{what}: the one in front runs", State(sources[0]) == "Failed" && State(sources[1]) == "Live", State(sources[0]) + ", " + State(sources[1]));
 
