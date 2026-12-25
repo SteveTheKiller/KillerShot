@@ -39,8 +39,8 @@ public partial class MainWindow
                 filled = false;
             };
         }
-        RailStack.Background = Brushes.Transparent;
-        Attach(RailStack, FillSidebarMenu, card: true);
+        // All of the rail, the chevron and the empty stretch included, not only the icons at its foot.
+        Attach(NavigationDock.RailArea, FillSidebarMenu, card: true);
         if (_navigationStrip != null) Attach(_navigationStrip, FillSidebarMenu, card: true);
         if (_strip != null) Attach(_strip, FillCarouselMenu, card: true);
         Attach(Library, FillContentMenu, card: true);
@@ -94,7 +94,8 @@ public partial class MainWindow
     private CardTile SidebarPreviewTile(CollectionStrip strip)
         => ShotCards.Flyout("", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu()));
 
-    /// <summary>The collections sidebar's card: which side and how compact, then which collection and how it looks.</summary>
+    /// <summary>The collections sidebar's card: which side and whether its rail hides, then how compact, which collection
+    /// and how it looks.</summary>
     private void FillSidebarMenu(ContextMenu menu)
     {
         // The rail's right-click lands here too, whichever sidebar is beside it.
@@ -105,14 +106,16 @@ public partial class MainWindow
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Sidebar_Title")));
         var look = new List<CardTile>
         {
+            new("\uE8FD", Loc("Str_Sidebar_Compact"), null, () => strip.Compact = !strip.Compact) { Checked = strip.Compact, KeepsOpen = true },
             ShotCards.Flyout("\uE8B7", Loc("Str_Strip_Collection"), null, ShotCards.RowsOf(strip.SourceMenu(CollectionPickerBtn))),
             SidebarPreviewTile(strip),
-            new("\uE8FD", Loc("Str_Sidebar_Compact"), null, () => strip.Compact = !strip.Compact) { Checked = strip.Compact, KeepsOpen = true },
         };
-        var sides = StripSides.Where(s => s.Side is DockSide.Left or DockSide.Right)
-            .Select(s => SideTile(s.Side, s.Key, NavigationDock));
-        menu.Items.Add(ShotCards.Grid(menu, sides.Append(look[2]), look.Take(2)));
+        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu), look));
     }
+
+    /// <summary>The first row of the sidebar's card, on every page: its two sides and Autohide rail.</summary>
+    private IEnumerable<CardTile> SidebarSideTiles(ContextMenu menu) =>
+        StripSides.Where(s => s.Side is DockSide.Left or DockSide.Right).Select(s => SideTile(s.Side, s.Key, NavigationDock)).Append(RailAutohideTile(menu));
 
     /// <summary>The photo carousel's card, which only exists over an open picture: where it sits, Minimize,
     /// and the cards under its pictures. The rail's Strip position button used to carry Minimize.</summary>

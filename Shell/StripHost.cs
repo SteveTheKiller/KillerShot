@@ -27,6 +27,7 @@ namespace KillerShot.Shell
             // carousel standing on end beside the collections would make three columns.
             NavigationDock.AllowedSides = [DockSide.Left, DockSide.Right];
             StripDock.AllowedSides = [DockSide.Top, DockSide.Bottom];
+            InitRailAutohide();
             NavigationDock.Side = Settings.Get("CollectionSidebarSide") == "Right" ? DockSide.Right : DockSide.Left;
             NavigationDock.IsMinimized = Settings.GetBool("AlbumStripMinimized", false);
             NavigationDock.PaneWidth = double.TryParse(Settings.Get("AlbumStripWidth"), NumberStyles.Float, CultureInfo.InvariantCulture, out double w)
@@ -82,6 +83,7 @@ namespace KillerShot.Shell
             {
                 Settings.Set("CollectionSidebarSide", NavigationDock.Side.ToString());
                 Settings.SetBool("AlbumStripMinimized", NavigationDock.IsMinimized);
+                Settings.SetBool(RailAutohideSetting, NavigationDock.AutohideRail);
                 Settings.Set("AlbumStripWidth", NavigationDock.PaneWidth.ToString("0", CultureInfo.InvariantCulture));
                 _navigationStrip.RefreshDockText();
                 SyncEditorPaneMargin();
@@ -142,14 +144,15 @@ namespace KillerShot.Shell
         private void SyncEditorPaneMargin()
         {
             var margin = (Thickness)FindResource("ContentPaneMargin");
+            // Without the rail beside it, that side is a window edge like the other one.
+            if (_railAutohide?.Away == true) margin = new Thickness(margin.Right, margin.Top, margin.Right, margin.Bottom);
             ContentPane.Margin = NavigationDock.Side switch
             {
                 DockSide.Right => new Thickness(margin.Right, margin.Top, margin.Left, margin.Bottom),
                 _ => margin,
             };
             // The rail's flyouts open in the pane's corner on the rail's side, so they follow it too.
-            FlyoutPlacement.UsePane(FlyoutCorner,
-                NavigationDock.Side == DockSide.Right ? SidebarSide.Right : SidebarSide.Left);
+            FlyoutPlacement.UsePane(FlyoutCorner, NavigationSide);
             SyncFlyoutCorner();
         }
 

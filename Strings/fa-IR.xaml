@@ -607,6 +607,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">کوچک کردن مجموعه‌ها</sys:String>
     <sys:String x:Key="Str_Dock_Restore">نمایش نوار مجموعه‌ها</sys:String>
     <sys:String x:Key="Str_Dock_Menu">جایگاه نوار</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">نوار کناری</sys:String>
     <sys:String x:Key="Str_Carousel_Title">چرخ‌فلک</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">سمت</sys:String>

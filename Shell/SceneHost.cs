@@ -596,12 +596,12 @@ public partial class MainWindow
         Studio.Edited();
     }
 
-    /// <summary>The sidebar's own card on the Scenes page: which side it is on.</summary>
+    /// <summary>The sidebar's own card on the Scenes page: which side it is on, and whether its rail hides.</summary>
     private void FillScenesSidebarMenu(ContextMenu menu)
     {
         ShotCards.Prepare(menu);
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Sidebar_Title")));
-        menu.Items.Add(ShotCards.Grid(menu, StripSides.Where(s => s.Side is DockSide.Left or DockSide.Right).Select(s => SideTile(s.Side, s.Key, NavigationDock))));
+        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu)));
     }
 
     // ---- keys ----

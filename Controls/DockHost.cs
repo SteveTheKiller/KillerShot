@@ -73,6 +73,33 @@ namespace KillerFamily.Layout
         /// margin turns with it, so a gap below a button becomes a gap to its right.</summary>
         public UIElement? Rail { get => _rail; set { _rail = value; Relayout(); } }
 
+        /// <summary>All of the rail: the chevron, the app's buttons and the empty stretch between them. The place for
+        /// the rail's right-click menu.</summary>
+        public FrameworkElement RailArea => _railArea;
+
+        /// <summary>The grid that holds the rail and the body side by side.</summary>
+        public Grid RailHost => _inner;
+
+        /// <summary>The rail of a minimized pane gives its room to the body, and the app takes it from there: it moves
+        /// the rail in <see cref="RailLeft"/> and puts it back in <see cref="RailReturns"/>.</summary>
+        public bool AutohideRail
+        {
+            get => _autohideRail;
+            set
+            {
+                if (_autohideRail == value) return;
+                _autohideRail = value;
+                Relayout();
+                LayoutChanged?.Invoke();
+            }
+        }
+
+        /// <summary>The rail has no room of its own any more. Raised after each layout that leaves it so.</summary>
+        public event Action? RailLeft;
+
+        /// <summary>The tracks are about to be laid out again, so the rail has to be back in its place.</summary>
+        public event Action? RailReturns;
+
         /// <summary>Tooltip and screen reader name of the chevron while the pane is minimized. Apps
         /// pass their localized string; the default is English.</summary>
         public string RestoreText { get => _restoreText; set { _restoreText = value; UpdateToggle(); } }
@@ -99,7 +126,9 @@ namespace KillerFamily.Layout
         private UIElement? _pane, _body, _rail;
         private readonly GridSplitter _splitter;
         private readonly Grid _inner = new();
-        private readonly Grid _railGrid = new() { Background = Brushes.Transparent };
+        // The rail's grid has a margin, and the area around it is the rail's full thickness.
+        private readonly Grid _railGrid = new(), _railArea = new() { Background = Brushes.Transparent };
+        private bool _autohideRail;
         private readonly Button _toggle;
         private bool _railAcross;   // the rail's children are laid out across (a top or bottom rail)
         private string _restoreText = "Show the panel", _collapseText = "Minimize the panel";
@@ -170,6 +199,7 @@ namespace KillerFamily.Layout
             _splitter.DragCompleted += (_, _) => { RememberSize(); LayoutChanged?.Invoke(); };
             _splitter.KeyUp += (_, e) => { if (e.Key is Key.Left or Key.Right or Key.Up or Key.Down) { RememberSize(); LayoutChanged?.Invoke(); } };
 
+            _railArea.Children.Add(_railGrid);
             // The collapse chevron, styled like the rail's other buttons, at the rail's start.
             _toggle = new Button { FontSize = 16 };
             _toggle.SetResourceReference(Control.StyleProperty, "RailButton");
@@ -388,12 +418,13 @@ namespace KillerFamily.Layout
         /// and body.</summary>
         private void Relayout()
         {
+            RailReturns?.Invoke();
             // Keep the body attached while folding or moving a pane. Nested hosts otherwise
             // unload the editor and its popups during a layout-only change.
             foreach (var child in Children.Cast<UIElement>().Where(child => child != _inner).ToArray()) Children.Remove(child);
             RowDefinitions.Clear();
             ColumnDefinitions.Clear();
-            foreach (var child in _inner.Children.Cast<UIElement>().Where(child => child != _body && child != _railGrid).ToArray())
+            foreach (var child in _inner.Children.Cast<UIElement>().Where(child => child != _body && child != _railArea).ToArray())
                 _inner.Children.Remove(child);
             _inner.RowDefinitions.Clear();
             _inner.ColumnDefinitions.Clear();
@@ -403,6 +434,7 @@ namespace KillerFamily.Layout
             bool horizontal = IsHorizontal;
             bool atStart = Side is DockSide.Left or DockSide.Top;
             bool paneOpen = _pane != null && ShowPane && !IsMinimized;
+            bool railLeaves = _autohideRail && _pane != null && ShowPane && IsMinimized;
 
             LayoutRail(horizontal);
             // The rail and body share one track, so the splitter resizes the pane against both.
@@ -410,7 +442,7 @@ namespace KillerFamily.Layout
             {
                 // A rail with no buttons and no pane to fold has nothing to show; an empty 24px
                 // band under the toolbar read as a gap.
-                (new GridLength(_rail == null && (_pane == null || !ShowPane) ? 0 : RailSize), _railGrid),
+                (new GridLength(railLeaves || _rail == null && (_pane == null || !ShowPane) ? 0 : RailSize), _railArea),
                 (new GridLength(1, GridUnitType.Star), _body),
             };
             if (!atStart) inner.Reverse();
@@ -427,6 +459,7 @@ namespace KillerFamily.Layout
             if (!paneOpen)
             {
                 if (!Children.Contains(_inner)) Children.Add(_inner);
+                if (railLeaves) RailLeft?.Invoke();
                 return;
             }
 

@@ -611,6 +611,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">Minimize collections</sys:String>
     <sys:String x:Key="Str_Dock_Restore">Show the collection strip</sys:String>
     <sys:String x:Key="Str_Dock_Menu">Strip position</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Autohide rail</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Sidebar</sys:String>
     <sys:String x:Key="Str_Carousel_Title">Carousel</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Side</sys:String>

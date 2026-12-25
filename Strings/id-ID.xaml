@@ -610,6 +610,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">Minimalkan koleksi</sys:String>
     <sys:String x:Key="Str_Dock_Restore">Tampilkan bilah koleksi</sys:String>
     <sys:String x:Key="Str_Dock_Menu">Posisi bilah</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Sembunyikan ikon otomatis</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Bilah samping</sys:String>
     <sys:String x:Key="Str_Carousel_Title">Karusel</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Sisi</sys:String>

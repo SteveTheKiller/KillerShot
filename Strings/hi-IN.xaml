@@ -610,6 +610,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">संग्रह छोटे करें</sys:String>
     <sys:String x:Key="Str_Dock_Restore">संग्रह पट्टी दिखाएँ</sys:String>
     <sys:String x:Key="Str_Dock_Menu">पट्टी की स्थिति</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">आइकन अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">साइडबार</sys:String>
     <sys:String x:Key="Str_Carousel_Title">कैरोसेल</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">ओर</sys:String>

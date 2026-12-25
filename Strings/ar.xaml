@@ -607,6 +607,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">تصغير المجموعات</sys:String>
     <sys:String x:Key="Str_Dock_Restore">إظهار شريط المجموعات</sys:String>
     <sys:String x:Key="Str_Dock_Menu">موضع الشريط</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">إخفاء الأيقونات تلقائيًا</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">الشريط الجانبي</sys:String>
     <sys:String x:Key="Str_Carousel_Title">الشريط الدوّار</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">الجانب</sys:String>

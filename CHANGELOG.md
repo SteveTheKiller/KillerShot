@@ -44,6 +44,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 
 ### Added
 - In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
+- On Windows and Linux, the sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the page when the mouse rests at that edge. The card opens anywhere on that strip, not only on the icons.
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, and the mouse's Back and Forward buttons work.
 
 ## [2.0.1] - 2026-12-23

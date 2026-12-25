@@ -344,7 +344,7 @@
         <!-- Chrome tier behind the content row so the side margins carry the grain. -->
         <!-- Trash Polka ink shows here behind the toolbar row, the sidebars and the margins; the editor card on
              top keeps its own plain surface. -->
-        <Border Grid.Row="1" Background="{DynamicResource BackgroundBrush}"
+        <Border x:Name="ContentGround" Grid.Row="1" Background="{DynamicResource BackgroundBrush}"
                 icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="BackgroundBrush">
             <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}"
                     Background="{DynamicResource GrainTileBrush}"/>

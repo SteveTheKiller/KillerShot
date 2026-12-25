@@ -607,6 +607,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">מזעור אוספים</sys:String>
     <sys:String x:Key="Str_Dock_Restore">הצגת סרגל האוספים</sys:String>
     <sys:String x:Key="Str_Dock_Menu">מיקום הסרגל</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">הסתרה אוטומטית של הסמלים</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">סרגל צד</sys:String>
     <sys:String x:Key="Str_Carousel_Title">קרוסלה</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">צד</sys:String>

@@ -395,7 +395,7 @@ internal static class SelfTestShellReview
 
     private static async Task CheckMenuFills(MainWindow window)
     {
-        var rail = window.RailStack;
+        var rail = window.TestNavigationDock.RailArea;
         var menu = rail.ContextMenu ?? throw new InvalidOperationException("The sidebar has no menu.");
         int fills = 0, opened = 0;
         menu.Opened += (_, _) => opened++;

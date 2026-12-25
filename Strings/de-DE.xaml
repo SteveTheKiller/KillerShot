@@ -604,6 +604,7 @@
     <sys:String x:Key="Str_Dock_Bottom">Unten</sys:String>
     <sys:String x:Key="Str_Dock_Minimize">Minimieren</sys:String>
     <sys:String x:Key="Str_Sidebar_Compact">Sammlungen minimieren</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Symbole automatisch ausblenden</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">Seitenleiste</sys:String>
     <sys:String x:Key="Str_Carousel_Title">Karussell</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">Seite</sys:String>

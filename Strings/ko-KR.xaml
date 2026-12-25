@@ -607,6 +607,7 @@
     <sys:String x:Key="Str_Sidebar_Compact">컬렉션 최소화</sys:String>
     <sys:String x:Key="Str_Dock_Restore">컬렉션 막대 표시</sys:String>
     <sys:String x:Key="Str_Dock_Menu">막대 위치</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">아이콘 자동 숨기기</sys:String>
     <sys:String x:Key="Str_Sidebar_Title">사이드바</sys:String>
     <sys:String x:Key="Str_Carousel_Title">캐러셀</sys:String>
     <sys:String x:Key="Str_Sidebar_Side">위치</sys:String>
