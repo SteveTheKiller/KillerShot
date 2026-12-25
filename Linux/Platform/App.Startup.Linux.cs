@@ -216,6 +216,8 @@ public partial class App
         if (!demo)
         {
             Tray.Start();
+            DesktopTray.Watch();
+            DesktopTray.Gone += () => { if (_editor?.InTray == true) ShowEditor(); };   // nothing else could bring it back
             // Start when I sign in: the entry follows an AppImage or a folder that was moved.
             KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName, KillerShot.Features.About.AboutController.StartArgument);
         }

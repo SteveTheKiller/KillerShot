@@ -86,8 +86,12 @@ namespace KillerShot.Shell
                 if (IsActive && !TypingInField()) SettingsButton.Focus();   // a text box somebody is typing in keeps the keyboard
             };
             _appSettings = dialog;
+            AppSettingsOpening(dialog);
             dialog.Show();
         }
+
+        /// <summary>Linux takes out what its desktop can't do.</summary>
+        partial void AppSettingsOpening(AppSettingsDialog dialog);
 
         /// <summary>A shown box follows the value control both ways, so a click lands on the value
         /// before its handler reads it, and a change made elsewhere (the tray menu, the What's new

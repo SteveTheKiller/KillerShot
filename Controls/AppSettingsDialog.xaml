@@ -69,7 +69,7 @@
                                 <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                     <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <TextBlock Text="{DynamicResource Str_About_CloseToTrayHint}" Style="{StaticResource SettingsNote}"/>
+                                <TextBlock x:Name="CloseToTrayNote" Text="{DynamicResource Str_About_CloseToTrayHint}" Style="{StaticResource SettingsNote}"/>
                                 <!-- Use KillerShot for Print Screen (Services/PrintScreenKey.cs): while KillerShot
                                      runs, a keyboard hook takes the Print Screen shortcuts ahead of Snipping Tool,
                                      and Windows' own setting is never changed. The same switch is a tick item in

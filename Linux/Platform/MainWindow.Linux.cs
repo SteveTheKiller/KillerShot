@@ -99,22 +99,23 @@ public partial class MainWindow
     /// <summary>App hook: set <paramref name="save"/> to false to keep the saved bounds as they are.</summary>
     partial void AdjustSaveWindowPlacement(ref bool save);
 
-    /// <summary>Closing the editor is an exit on Linux whatever Close to system tray says. The tray
-    /// icon is there (TrayHost.Linux.cs), but a second launch does not yet hand off to the running
-    /// copy as it does on Windows (App.xaml.cs), and not every desktop shows a tray at all, so a
-    /// hidden copy would leave the next launch opening a second process on the same library. The
-    /// exit goes through RequestExit, which asks about unsaved edits and flushes the marks first,
-    /// and the window closes for real once the app is on its way out. Any other main window
-    /// (the self-tests make their own) closes as it does on Windows: for real, unless Close to system
-    /// tray is off, which makes every close an exit there too.
+    /// <summary>Closing the editor puts it in the tray, as on Windows, while Close to system tray is on and the desktop has a
+    /// tray (DesktopTray). Everywhere else it is an exit, and so is a logout, which must not find a window that stays. The exit
+    /// goes through RequestExit, which asks about unsaved edits and flushes the marks first, and the window closes for real
+    /// once the app is on its way out. Any other main window (the self-tests make their own) closes as it does on Windows: for
+    /// real, unless Close to system tray is off, which makes every close an exit there too.
     /// It takes WPF's argument, not Avalonia's. An override with Avalonia's would replace the kit's own close
     /// step, and its base.OnClosing(e) would call an empty method, so an open menu or tooltip would outlive the window.</summary>
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
     {
-        if (!App.Instance.IsExiting && (!App.CloseToTray || ReferenceEquals(App.Instance.EditorWindow, this)))
+        bool editor = ReferenceEquals(App.Instance.EditorWindow, this);
+        if (!App.Instance.IsExiting && (editor || !App.CloseToTray))
         {
             e.Cancel = true;
-            Dispatcher.BeginInvoke(new Action(App.Instance.RequestExit));
+            bool asked = e is Avalonia.Controls.WindowClosingEventArgs { CloseReason: Avalonia.Controls.WindowCloseReason.WindowClosing };
+            if (!editor || !asked || !App.CloseToTray || !DesktopTray.Available) Dispatcher.BeginInvoke(new Action(App.Instance.RequestExit));
+            // A dialog that waits for an answer would be out of reach. Windows doesn't let the window behind one close either.
+            else if (!OwnedWindows.Any(w => w.IsDialog && w.IsVisible)) HideToTray();
             return;
         }
         base.OnClosing(e);
@@ -141,6 +142,7 @@ public partial class MainWindow
     /// the window appears. Under Wayland the window that appears is a new one, which can only ask once it is there.</summary>
     public override void Show()
     {
+        InTray = false;
         if (IsVisible || _normalPlace is not { } normal) { base.Show(); return; }
         if (!Capture.DesktopSession.IsWayland)
         {
@@ -197,6 +199,9 @@ public partial class MainWindow
     private bool _hidingToTray;
     private int _hideGeneration;
 
+    /// <summary>Whether closing put the window away. One that hides for a capture comes back by itself.</summary>
+    internal bool InTray { get; private set; }
+
     /// <summary>Fades the window out and hides it, keeping everything in it. It fades back in when
     /// shown again.</summary>
     private void HideToTray()
@@ -212,6 +217,7 @@ public partial class MainWindow
             if (generation != _hideGeneration || App.Instance.IsExiting) return;
             Hide();
             _hidingToTray = false;
+            InTray = true;
         });
     }
 
@@ -224,6 +230,10 @@ public partial class MainWindow
         _hideGeneration++;
         FadeInContent();
     }
+
+    /// <summary>Without a tray, closing always quits, so App Settings doesn't offer the choice there.</summary>
+    partial void AppSettingsOpening(AppSettingsDialog dialog) =>
+        dialog.CloseToTrayBox.IsVisible = dialog.CloseToTrayNote.IsVisible = DesktopTray.Available;
 
     partial void BeforeWorkAreaFit();
     private bool _opened;
