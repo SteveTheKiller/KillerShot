@@ -29,6 +29,13 @@ internal sealed class TiffReader
         catch (Exception error) when (IsBroken(error)) { return (0, 0); }
     }
 
+    /// <summary>Which way up the picture is stored, numbered as Exif does: 1 is upright.</summary>
+    internal static int Way(byte[] file)
+    {
+        try { return new TiffReader(file).Number(274, 1); }
+        catch (Exception error) when (IsBroken(error)) { return 1; }
+    }
+
     internal static Pixels? Read(byte[] file)
     {
         try { return new TiffReader(file).Read(); }

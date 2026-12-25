@@ -144,11 +144,18 @@ public partial class FilesWorkspace : UserControl, IDisposable
         Restore(collectionFirst: false);
         Loaded += (_, _) =>
         {
-            Services.ThemeManager.ThemeChanged -= UpdateTabLayout;
+            StopUpdatingTabs();
             Services.ThemeManager.ThemeChanged += UpdateTabLayout;
+            Services.KillerIcons.Changed += UpdateTabLayout;
             UpdateTabLayout();
         };
-        Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= UpdateTabLayout;
+        Unloaded += (_, _) => StopUpdatingTabs();
+    }
+
+    private void StopUpdatingTabs()
+    {
+        Services.ThemeManager.ThemeChanged -= UpdateTabLayout;
+        Services.KillerIcons.Changed -= UpdateTabLayout;
     }
 
     /// <summary>Reads the saved tabs again. The library calls this once with what it showed last:
@@ -727,7 +734,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         SaveSession();
         _disposed = true;
         _saveTimer.Stop();
-        Services.ThemeManager.ThemeChanged -= UpdateTabLayout;
+        StopUpdatingTabs();
         foreach (var tab in _tabs) tab.View?.Dispose();
     }
 }

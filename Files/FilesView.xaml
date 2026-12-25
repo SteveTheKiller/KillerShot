@@ -51,7 +51,7 @@
                 <Grid>
                 <Border Style="{StaticResource RowHoverGrain}" CornerRadius="3" />
                 <StackPanel Margin="{Binding Tag.TilePad, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                    <Image HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                    <local:PixelImage HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                     <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource TileResultText}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="30" Margin="{Binding Tag.TileNamePad, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                 </StackPanel>
                 </Grid>
@@ -75,7 +75,7 @@
                 <Grid>
                 <Border Style="{StaticResource RowHoverGrain}" />
                 <StackPanel Orientation="Horizontal" Margin="4,2">
-                    <Image Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
+                    <local:PixelImage Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                     <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 </Grid>
@@ -110,7 +110,7 @@
                         <ColumnDefinition Width="{Binding Tag.CreatedWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Image Grid.Column="0" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" HorizontalAlignment="Left" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <local:PixelImage Grid.Column="0" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" HorizontalAlignment="Left" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
                     <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}" FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
                     <TextBlock Grid.Column="2" Text="{Binding Folder}" Style="{StaticResource ResultDim}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
                     <TextBlock Grid.Column="3" Text="{Binding SizeLabel}" Style="{StaticResource ResultMuted}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,10,0" />
@@ -227,7 +227,7 @@
                             <Border x:Name="DetailsDivider" Grid.Column="1" Width="{DynamicResource DetailsDividerWidth}" HorizontalAlignment="Center" Margin="0,2" Background="{DynamicResource PaneBorderBrush}" />
                             <Grid x:Name="DetailsPreviewHost" Grid.Column="2">
                                 <Image x:Name="DetailsPreviewImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" SnapsToDevicePixels="True" />
-                                <Image x:Name="DetailsPreviewIcon" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" SnapsToDevicePixels="True" />
+                                <local:PixelImage x:Name="DetailsPreviewIcon" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" SnapsToDevicePixels="True" />
                             </Grid>
                         </Grid>
                     </ScrollViewer>
@@ -324,7 +324,7 @@
                             </Grid.ColumnDefinitions>
                             <!-- KillerShell's recents button (Recents.cs) on the right edge of the address. -->
                             <Button x:Name="RecentsBtn" Grid.Column="2" Style="{StaticResource ViewToggleBtn}" Width="20" Height="20" Padding="0" Margin="4,0,0,0" VerticalAlignment="Center" ToolTip="{DynamicResource Str_TT_Recents}" Click="Recents_Click">
-                                <Image Width="18" Height="18" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{x:Static files:IconCache.RecentsArt}" />
+                                <local:PixelImage x:Name="RecentsIcon" Width="18" Height="18" Stretch="Uniform" />
                                 <Button.ContextMenu>
                                     <ContextMenu x:Name="RecentsMenu" />
                                 </Button.ContextMenu>

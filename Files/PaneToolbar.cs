@@ -128,7 +128,7 @@ public partial class FilesView
                 };
                 Grid.SetColumn(remove, 1);
                 head.Children.Add(remove);
-                item.Icon = new Image
+                item.Icon = new PixelImage
                 {
                     Width = 20, Height = 20,
                     Margin = new Thickness(-2, 0, -2, 0),

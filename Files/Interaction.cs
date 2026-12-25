@@ -162,7 +162,7 @@ public partial class FilesView
 #else
         using var transfer = CreateDragData();
         if (transfer == null) return;
-        transfer.AttachImage(await IconCache.ForAsync(transfer.FirstPath, 48));
+        transfer.AttachImage(await IconCache.ForAsync(transfer.FirstPath, 48, System.IO.Directory.Exists(transfer.FirstPath)));
         if (Mouse.LeftButton != MouseButtonState.Pressed) return;
         NativeDragDrop.DoDragDrop(transfer.Data, new SimpleDropSource(), (int)transfer.AllowedEffects, out _);
 #endif

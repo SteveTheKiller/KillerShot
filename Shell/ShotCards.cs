@@ -113,7 +113,7 @@ internal static class ShotCards
     /// </summary>
     public static FrameworkElement HeaderPicture(Func<Task<ImageSource?>> load)
     {
-        var image = new Image { Width = 48, Height = 32, Stretch = Stretch.Uniform, IsHitTestVisible = false };
+        var image = new KillerShot.Controls.PixelImage { Width = 48, Height = 32, Stretch = Stretch.Uniform, IsHitTestVisible = false };
         RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
         Fill();
         return image;

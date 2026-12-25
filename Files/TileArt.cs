@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using KillerShot.Controls;
 
 namespace KillerShot.Files;
 
@@ -18,9 +19,9 @@ public static class TileArt
 
     private static void Changed(DependencyObject target, DependencyPropertyChangedEventArgs args)
     {
-        if (target is Image image) Refresh(image);
+        if (target is PixelImage image) Refresh(image);
     }
-    public static async void Refresh(Image image)
+    public static async void Refresh(PixelImage image)
     {
         string? path = GetPath(image);
         int size = GetSize(image);
@@ -32,12 +33,12 @@ public static class TileArt
         Show(image, art.Image, art.IsThumbnail);
         if (art.Late == null) return;
         var late = await art.Late;
-        if (late != null && Same()) Show(image, late, true);
+        if (late != null && Same()) Show(image, late, IconCache.IsPhoto(path, directory));
     }
 
     // Only a real picture casts the shadow; a type icon (a video with no thumbnail handler, or one
     // still decoding) sits flat like every other file's.
-    private static void Show(Image image, ImageSource? art, bool picture)
+    private static void Show(PixelImage image, ImageSource? art, bool picture)
     {
         image.Source = art;
         if (picture) image.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");

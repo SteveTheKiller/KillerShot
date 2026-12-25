@@ -154,6 +154,25 @@ internal static class SelfTestFilesTabs
                 File.Delete(brokenClip);
                 await first.View.NavigateTo(child);
                 await first.View.NavigateTo(firstFolder);
+                // The rows load their icons on another thread, so a change shows a moment later.
+                async Task<bool> Shows(params string?[] icons)
+                {
+                    for (int i = 0; i < 100; i++)
+                    {
+                        var shown = Descendants<KillerShot.Controls.PixelImage>(first.View.ResultsList)
+                            .Where(image => TileArt.GetPath(image) != null && image.Source != null)
+                            .Select(image => KillerShot.Controls.PixelArt.NameOf(image.Source)).Distinct().Order();
+                        if (shown.SequenceEqual(icons)) return true;
+                        await Task.Delay(20);
+                    }
+                    return false;
+                }
+                string? TabIcon() => KillerShot.Controls.PixelArt.NameOf(first.Icon);
+                Check(await Shows("folder_icon", "text_document_icon") && TabIcon() == "folder_icon", "the rows and the tab show the Killer icons");
+                KillerIcons.Set(false);
+                Check(await Shows([null]) && TabIcon() == null && first.Icon != null, "with the Killer icons turned off they show Windows' own at once");
+                KillerIcons.Set(true);
+                Check(await Shows("folder_icon", "text_document_icon") && TabIcon() == "folder_icon", "turned on again, the Killer icons are back at once");
                 first.View.SetView(2);
                 first.View.SetDensity(3);
                 first.View.SetSort(1, true);

@@ -67,159 +67,39 @@ namespace KillerShot.Files
         public static bool IsPhoto(string filePath, bool isDirectory)
             => !isDirectory && HasThumbnail(System.IO.Path.GetExtension(filePath));
 
-        // ── Brand icon pack (brand\icons, normalized into Resources\icons) ───────────────
+        // ── The Killer icons (Icons\KillerIcons.cs) ───────────────
         //
-        // Every directory in the app is drawn from here rather than from the shell, so the tree,
-        // the bookmarks, the listing, the tab strip, recents and the overflow list all agree.
-        // Loaded once and FROZEN: one bitmap is shared by every row, and a frozen ImageSource is
-        // safe to hand to the background threads the listing decodes on.
-        //
-        // A missing or unloadable resource yields null, and the caller falls through to the real
-        // shell icon rather than drawing a blank row.
+        // The rows, tiles, tabs and menus all ask here, so they agree. With the Killer icons turned off in the theme menu, the
+        // system's own take their place.
+
+        /// <summary>The recents button's picture. The system has none for it, so it stays either way.</summary>
+        public static ImageSource? RecentsArt => Services.KillerIcons.Picture("recents_icon", 18);
+
+        /// <summary>The icon of This PC, which has no path to ask about.</summary>
+        public static ImageSource? ForComputer(int px)
+#if WINDOWS
+            => Services.KillerIcons.Named("my_pc_icon", px) ?? Stock(SIID_DESKTOPPC, px);
 
         /// <summary>
-        /// A named icon from the brand pack (Resources\icons), loaded once and frozen. Public so
-        /// the tab strip can ask for a specific one by name - TabFolderIconConverter maps a tab's
-        /// kind to its art. Null if the resource is missing, so callers fall back rather than
-        /// drawing blank.
+        /// Windows' own icon for a directory, or null for one to be asked about by its path: a drive, and a special folder on a
+        /// drive of this PC. Any other gets the same for its kind. Its own could be named by a desktop.ini, which can point to
+        /// another computer, and a server may not answer for a long time.
         /// </summary>
-        private static readonly Dictionary<string, ImageSource?> ArtCache =
-            new(StringComparer.OrdinalIgnoreCase);
-
-        /// <summary>
-        /// The icon pack the active theme draws from: the period Chicago95 art under
-        /// Resources\icons\98 on a flat theme, the brand pack at Resources\icons everywhere else.
-        /// Read from the live UseDialogCaption palette token rather than the theme
-        /// name, the same way the rounded-corner suppression does, so any future flat theme gets
-        /// it for free.
-        ///
-        /// The two packs carry the SAME 24 filenames at the same 160px canvas, so this is a
-        /// prefix and nothing else - no per-name table to keep in sync, and a name that only the
-        /// brand pack has still resolves, because a miss under 98\ falls back below.
-        /// </summary>
-        private static string Pack => Application.Current?.TryFindResource("UseDialogCaption") is true ? "98/" : string.Empty;
-
-        public static ImageSource? Art(string name, int pixels = 16)
+        private static ImageSource? StockFolderFor(string path, int px) => Services.IconNames.OfFolder(path) switch
         {
-            Application.Current?.Dispatcher.VerifyAccess();
-            string pack = Pack;
-            bool small = pack.Length > 0 && pixels < 32;
+            Services.IconNames.UsbDrive => Stock(SIID_DRIVEREMOVE, px),
+            Services.IconNames.NetworkDrive => Stock(SIID_DRIVENET, px),
+            Services.IconNames.OpticalDrive => Stock(SIID_DRIVECD, px),
+            Services.IconNames.Drive => null,
+            Services.IconNames.Folder => Stock(SIID_FOLDER, px),
+            _ => OnDriveOfThisPc(path) ? null : Stock(SIID_FOLDER, px),
+        };
 
-            // Cached by PACK AND name, not name alone. The tab strip asks per tab per repaint, and
-            // without this every repaint would decode the PNG again; a null is cached too, so a
-            // missing resource costs one failed load rather than one per frame. Keying the pack in
-            // lets both sets sit in the cache at once, so switching theme and back does not redecode
-            // and cannot hand back the other theme's art.
-            string key = pack + (small ? "small_" : string.Empty) + name;
-
-            lock (ArtCache)
-            {
-                if (ArtCache.TryGetValue(key, out var hit)) return hit;
-
-                // Native small artwork retains details lost by shrinking dithered 32px art.
-                var img = small ? Load(pack + "small_" + name) : null;
-                img ??= Load(pack + name);
-
-                // A 98 pack that is missing one of the names falls back to the brand art rather
-                // than drawing blank. Nothing is missing today; this is so adding a 25th brand icon
-                // cannot silently break the flat theme before its period version is drawn.
-                if (img == null && pack.Length > 0) img = Load(name);
-
-                ArtCache[key] = img;
-                return img;
-            }
-        }
-
-        private static BitmapImage? Load(string relative)
-        {
-            try
-            {
-                var bmp = new BitmapImage();
-                bmp.BeginInit();
-                bmp.UriSource = new Uri($"pack://application:,,,/Resources/icons/{relative}.png");
-                bmp.CacheOption = BitmapCacheOption.OnLoad;
-                bmp.EndInit();
-                bmp.Freeze();          // frozen, so the listing's background threads can use it
-                return bmp;
-            }
-            catch { return null; }     // missing or unreadable - the caller caches the null
-        }
-
-        /// <summary>The recents button's art, bound straight from FilePane.xaml.</summary>
-        public static ImageSource? RecentsArt => Art("recents_icon");
-
-        // Properties, NOT static readonly fields. A field would resolve the pack once at type
-        // initialization and pin every folder in the app to whichever theme happened to be active
-        // at startup; Art() is cached, so asking per call costs a dictionary hit.
-        private static ImageSource? GenericFolder => Art("folder_icon");
-        private static ImageSource? DriveArt      => Art("drive_icon");
-        private static ImageSource? ThisPcArt     => Art("my_pc_icon");
-
-        /// <summary>
-        /// Special folders mapped to their art's NAME, by real path. Built once - each
-        /// GetFolderPath is a registry read and this is asked per row.
-        ///
-        /// It holds names rather than resolved ImageSources on purpose: a map of bitmaps is built
-        /// at type initialization and would pin every special folder to the icon pack that was
-        /// active at startup, so switching to or from the flat theme would leave Documents,
-        /// Downloads and the rest drawing the other theme's art. The name is resolved through the
-        /// cached Art() at draw time instead.
-        /// </summary>
-        private static readonly Dictionary<string, string> FolderArt = BuildFolderArt();
-
-        private static Dictionary<string, string> BuildFolderArt()
-        {
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            void Add(Environment.SpecialFolder f, string art)
-            {
-                try
-                {
-                    string p = Environment.GetFolderPath(f);
-                    if (!string.IsNullOrEmpty(p)) map[p.TrimEnd('\\')] = art;
-                }
-                catch { }
-            }
-            Add(Environment.SpecialFolder.UserProfile,  "home_folder_icon");
-            Add(Environment.SpecialFolder.Desktop,      "desktop_folder_icon");
-            Add(Environment.SpecialFolder.MyDocuments,  "documents_folder_icon");
-            Add(Environment.SpecialFolder.MyPictures,   "pictures_folder_icon");
-            Add(Environment.SpecialFolder.MyMusic,      "music_folder_icon");
-            Add(Environment.SpecialFolder.MyVideos,     "videos_folder_icon");
-            Add(Environment.SpecialFolder.Favorites,    "favorites_folder_icon");
-            Add(Environment.SpecialFolder.ProgramFiles, "program_files_icon");
-            Add(Environment.SpecialFolder.Windows,      "windows_folder_icon");
-
-            // Downloads has no SpecialFolder member on net48 - it is a KNOWNFOLDERID only - and
-            // it is the folder people pick out by its icon more than any other.
-            try
-            {
-                string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-                if (!string.IsNullOrEmpty(home))
-                    map[Path.Combine(home, "Downloads").TrimEnd('\\')] = "downloads_folder_icon";
-            }
-            catch { }
-
-            // NOTE: SpecialFolder.Recent has no art yet, so it is deliberately absent and falls
-            // through to the generic folder. Add "recent_folder_icon" here when it exists.
-            return map;
-        }
-
-        /// <summary>
-        /// The brand art for a directory: its own if it is a special folder, the drive or This PC
-        /// art for those, and the generic folder for everything else. Null only when the resource
-        /// failed to load, which sends the caller back to the shell icon.
-        /// </summary>
-        private static ImageSource? FolderArtFor(string path, int pixels)
-        {
-            if (string.IsNullOrEmpty(path)) return null;
-            if (Browser.IsThisPc(path)) return Art("my_pc_icon", pixels);
-            if (path.Length <= 3) return Art("drive_icon", pixels);
-            var generic = Art("folder_icon", pixels);
-
-            return FolderArt.TryGetValue(path.TrimEnd('\\'), out var name)
-                 ? Art(name, pixels) ?? generic
-                 : generic;
-        }
+        private static bool OnDriveOfThisPc(string path)
+            => path.Length > 1 && path[1] == ':' && new DriveInfo(path[..2]).DriveType == DriveType.Fixed;
+#else
+            => Services.KillerIcons.Named("my_pc_icon", px) ?? Services.IconTheme.Icon(["computer"], px);
+#endif
 
         /// <summary>The 32px icon. Kept as the default so existing callers are unaffected.</summary>
         public static ImageSource? For(string filePath) => For(filePath, 32);
@@ -229,8 +109,8 @@ namespace KillerShot.Files
             => (await ForTileAsync(path, pixels, isDirectory, token)).Image;
 
         /// <summary>What a tile draws right now, whether it is a real picture (which casts the tile
-        /// shadow), and, when the picture took longer than the wait, the still-running decode that
-        /// delivers it later. The tile shows the file-type icon meanwhile, never a blank square.</summary>
+        /// shadow), and, when that took longer than the wait, the work still running that delivers it
+        /// later. While a picture decodes, the tile shows the file-type icon, never a blank square.</summary>
         public readonly record struct TileImage(ImageSource? Image, bool IsThumbnail, Task<ImageSource?>? Late);
 
         // Video posters come from the shell's thumbnail handler, which can take seconds per file.
@@ -242,14 +122,16 @@ namespace KillerShot.Files
             CancellationToken token = default)
         {
             Application.Current?.Dispatcher.VerifyAccess();
-            // Capture theme resources before the worker touches the shell or decodes file bytes.
-            var folderArt = isDirectory ? FolderArtFor(path, pixels) : null;
-            var documentArt = Art("text_document_icon", pixels);
             string? full = null;
             try { if (!isDirectory && HasThumbnail(Path.GetExtension(path))) full = Path.GetFullPath(path); }
             catch { }
             if (full == null)
-                return new(await Bounded(Task.Run(() => ForCore(path, pixels, isDirectory, folderArt, documentArt), token), token), false, null);
+            {
+                // An icon can take long too, such as the first one a desktop reads from a cold disk.
+                var work = Task.Run(() => ForCore(path, pixels, isDirectory), token);
+                var ready = await Bounded(work, token);
+                return new(ready, false, ready == null ? Quiet(work) : null);
+            }
 
             Task<ImageSource?>? thumbnail = null;
             try
@@ -280,7 +162,7 @@ namespace KillerShot.Files
             catch (TimeoutException) { }
             // No picture in time, or none at all (a video type with no thumbnail handler): the
             // type icon. A decode still running hands its result over when it lands.
-            var icon = await Bounded(Task.Run(() => ForCore(path, pixels, false, null, documentArt, skipThumbnail: true), token), token);
+            var icon = await Bounded(Task.Run(() => ForCore(path, pixels, false, skipThumbnail: true), token), token);
             return new(icon, false, thumbnail is { IsCompleted: false } ? Quiet(thumbnail) : null);
         }
 
@@ -341,21 +223,14 @@ namespace KillerShot.Files
         public static ImageSource? For(string filePath, int px, bool isDirectory = false)
         {
             Application.Current?.Dispatcher.VerifyAccess();
-            return ForCore(filePath, px, isDirectory, isDirectory ? FolderArtFor(filePath, px) : null,
-                Art("text_document_icon", px));
+            return ForCore(filePath, px, isDirectory);
         }
 
-        private static ImageSource? ForCore(string filePath, int px, bool isDirectory,
-            ImageSource? folderArt, ImageSource? documentArt, bool skipThumbnail = false)
+        private static ImageSource? ForCore(string filePath, int px, bool isDirectory, bool skipThumbnail = false)
         {
-            // Directories are drawn from the brand pack, never the shell: its own art for a
-            // special folder, drive or This PC art for those, the generic folder for the rest.
-            if (isDirectory)
-            {
-                var art = folderArt;
-                if (art != null) return art;
-            }
-
+#if WINDOWS
+            if (isDirectory && (Services.KillerIcons.For(filePath, true, px) ?? StockFolderFor(filePath, px)) is { } folder) return folder;
+#endif
             string ext;
             try { ext = Path.GetExtension(filePath); } catch { ext = string.Empty; }
             if (string.IsNullOrEmpty(ext)) ext = ".";
@@ -363,10 +238,10 @@ namespace KillerShot.Files
             // Per-file: types whose icon is baked into the file itself rather than shared by
             // every file of that type. Folders can carry a custom icon too (desktop.ini), so a
             // browsed directory is resolved by path rather than as one shared folder glyph.
-            bool perFile = isDirectory
-                        || ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
+            bool ownIcon = ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
                         || ext.Equals(".ico", StringComparison.OrdinalIgnoreCase)
                         || ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase);
+            bool perFile = isDirectory || ownIcon;
 
             int shil = ShilFor(px);
 
@@ -384,16 +259,15 @@ namespace KillerShot.Files
             }
 
 #if !(NET48 || WINDOWS)
-            // Linux has no shell to ask for a type icon, so the file dialog's drawn page and picture stand in.
-            return Services.ShellIcons.Small(filePath, isDirectory);
+            // As in the file picker: a Killer icon, or the one of the desktop's icon theme.
+            return Services.ShellIcons.Sized(filePath, isDirectory, px);
 #else
-            // Keep the document artwork when this app is the registered handler. Real image
-            // thumbnails take precedence so assigning an image association never hides its contents.
-            if (!isDirectory && HandledByThisApp(ext))
-            {
-                var doc = documentArt;
-                if (doc != null) return doc;
-            }
+            // A program, an icon file and a shortcut keep the icon they bring along.
+            if (!isDirectory && !ownIcon && Services.KillerIcons.For(filePath, false, px) is { } page) return page;
+
+            // Windows gives a file KillerShot's own icon when KillerShot opens its type, and that says nothing about the file.
+            // A picture's thumbnail comes before this, so opening a type never hides what is in it.
+            if (!isDirectory && HandledByThisApp(ext) && Services.KillerIcons.Named(Services.IconNames.Text, px) is { } text) return text;
 
             string key = (perFile ? filePath : ext) + "|" + shil + (isDirectory ? "|d" : string.Empty);
             if (perFile)
@@ -535,80 +409,29 @@ namespace KillerShot.Files
                         : SHIL_JUMBO;
 
         // ── 32px path (SHGetFileInfo) ────────────────────────────
-        /// <summary>
-        /// The "This PC" icon: the brand pack's my_pc art, falling back to imageres.dll (where
-        /// Explorer's own copy lives, index 104) only if that resource failed to load. This PC
-        /// has no path for the shell to resolve, which is why it needs its own entry point at
-        /// all - Bookmarks.cs calls straight into here rather than through For().
-        /// </summary>
-        public static ImageSource? ForComputer(int px)
+#if WINDOWS
+        /// <summary>One of the icons Windows keeps for a kind of thing, such as a plain folder, without asking about a real one.</summary>
+        private static ImageSource? Stock(uint id, int px)
         {
-            if (ThisPcArt != null) return ThisPcArt;
-
-            string key = ":computer:|" + px;
-            lock (Cache)
-                if (Cache.TryGetValue(key, out var hit)) return hit;
-
-            ImageSource? img = null;
-            IntPtr large = IntPtr.Zero, small = IntPtr.Zero;
-            try
+            int shil = ShilFor(px);
+            string key = ":stock:" + id + "|" + shil;
+            lock (ShellGate)
             {
-                string res = System.IO.Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.System), "imageres.dll");
-
-                if (ExtractIconEx(res, 104, out large, out small, 1) > 0)
-                {
-                    IntPtr use = px <= 16 && small != IntPtr.Zero ? small : large;
-                    if (use != IntPtr.Zero) img = FromHIcon(use, crop: false);
-                }
+                lock (Cache)
+                    if (Cache.TryGetValue(key, out var hit)) return hit;
+                var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf<SHSTOCKICONINFO>() };
+                if (SHGetStockIconInfo(id, SHGSI_SYSICONINDEX, ref info) != 0 || FromImageList(info.iSysImageIndex, shil) is not { } img) return null;
+                lock (Cache) Cache[key] = img;
+                return img;
             }
-            catch { /* an unusual or locked-down shell: no icon rather than a wrong one */ }
-            finally
-            {
-                if (large != IntPtr.Zero) DestroyIcon(large);
-                if (small != IntPtr.Zero) DestroyIcon(small);
-            }
-
-            lock (Cache) Cache[key] = img;
-            return img;
         }
 
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        private static extern int ExtractIconEx(string file, int index,
-                                                out IntPtr large, out IntPtr small, int count);
-
-        /// <summary>The Recycle Bin's themed art, with the Windows icon as a missing-resource fallback.</summary>
-        public static ImageSource? ForRecycleBin(int px)
-        {
-            var art = Art("dead_shell_icon", px);
-            if (art != null) return art;
-
-            string key = ":recyclebin:|" + px;
-            lock (Cache)
-                if (Cache.TryGetValue(key, out var hit)) return hit;
-
-            ImageSource? img = null;
-            var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf<SHSTOCKICONINFO>() };
-            try
-            {
-                uint size = px <= 16 ? SHGSI_SMALLICON : SHGSI_LARGEICON;
-                if (SHGetStockIconInfo(SIID_RECYCLER, SHGSI_ICON | size, ref info) == 0 && info.hIcon != IntPtr.Zero)
-                    img = FromHIcon(info.hIcon, crop: false);
-            }
-            catch { /* an unusual or locked-down shell: no icon rather than a wrong one */ }
-            finally
-            {
-                if (info.hIcon != IntPtr.Zero) DestroyIcon(info.hIcon);
-            }
-
-            lock (Cache) Cache[key] = img;
-            return img;
-        }
-
-        private const uint SIID_RECYCLER   = 31;
-        private const uint SHGSI_ICON      = 0x000000100;
-        private const uint SHGSI_LARGEICON = 0x000000000;
-        private const uint SHGSI_SMALLICON = 0x000000001;
+        private const uint SIID_FOLDER        = 3;
+        private const uint SIID_DRIVEREMOVE   = 7;
+        private const uint SIID_DRIVENET      = 9;
+        private const uint SIID_DRIVECD       = 11;
+        private const uint SIID_DESKTOPPC     = 94;
+        private const uint SHGSI_SYSICONINDEX = 0x000004000;
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHSTOCKICONINFO
@@ -623,6 +446,7 @@ namespace KillerShot.Files
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHGetStockIconInfo(uint siid, uint uFlags, ref SHSTOCKICONINFO psii);
+#endif
 
         // ── "does this app handle that type?" ────────────────────
         //
@@ -703,15 +527,18 @@ namespace KillerShot.Files
 
             IntPtr r = SHGetFileInfo(pathOrName, FILE_ATTRIBUTE_NORMAL, ref info,
                                      (uint)Marshal.SizeOf<SHFILEINFO>(), flags);
-            if (r == IntPtr.Zero) return null;
+            return r == IntPtr.Zero ? null : FromImageList(info.iIcon, shil);
+        }
 
+        private static BitmapSource? FromImageList(int index, int shil)
+        {
             IImageList? list = null;
             IntPtr hIcon = IntPtr.Zero;
             try
             {
                 var iid = IID_IImageList;
                 if (SHGetImageList(shil, ref iid, out list) != 0 || list == null) return null;
-                if (list.GetIcon(info.iIcon, ILD_TRANSPARENT, ref hIcon) != 0 || hIcon == IntPtr.Zero)
+                if (list.GetIcon(index, ILD_TRANSPARENT, ref hIcon) != 0 || hIcon == IntPtr.Zero)
                     return null;
 
                 // Jumbo only: see TrimCanvas for why.

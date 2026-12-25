@@ -263,6 +263,12 @@ public partial class FilesView
         });
     }
 
+    // Another theme, or the Killer icons turned on or off, has another icon for the file shown.
+    private void RefreshDetailsIcon()
+    {
+        if (DetailsPreviewIcon.Visibility == Visibility.Visible && DetailsPathText.Text is { } path) _ = ShowDetailsIcon(path, _detailsGen);
+    }
+
     private async Task ShowDetailsIcon(string path, int gen)
     {
         var art = await IconCache.ForTileAsync(path, 128);

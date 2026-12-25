@@ -1,6 +1,7 @@
 using System.Windows.Controls;
 using System.Windows;
 using System.Windows.Data;
+using KillerShot.Controls;
 
 namespace KillerShot.Files;
 
@@ -50,11 +51,12 @@ public partial class FilesView : UserControl, IDisposable
         InitStatusLine();
         Loaded += (_, _) =>
         {
-            Services.ThemeManager.ThemeChanged -= RefreshArt;
+            StopRefreshingArt();
             Services.ThemeManager.ThemeChanged += RefreshArt;
+            Services.KillerIcons.Changed += RefreshArt;
             RefreshArt();
         };
-        Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= RefreshArt;
+        Unloaded += (_, _) => StopRefreshingArt();
         ResultsList.MouseDoubleClick += async (_, e) =>
         {
             if (e.OriginalSource is DependencyObject source)
@@ -82,10 +84,20 @@ public partial class FilesView : UserControl, IDisposable
         ScrollViewer.SetHorizontalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled);
         ScrollViewer.SetVerticalScrollBarVisibility(ResultsList, mode == 0 ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto);
     }
-    private void RefreshArt() => RefreshArt(ResultsList);
+    private void StopRefreshingArt()
+    {
+        Services.ThemeManager.ThemeChanged -= RefreshArt;
+        Services.KillerIcons.Changed -= RefreshArt;
+    }
+    private void RefreshArt()
+    {
+        RefreshArt(ResultsList);
+        RecentsIcon.Source = IconCache.RecentsArt;
+        RefreshDetailsIcon();
+    }
     private static void RefreshArt(DependencyObject root)
     {
-        if (root is Image image && TileArt.GetPath(image) != null) TileArt.Refresh(image);
+        if (root is PixelImage image && TileArt.GetPath(image) != null) TileArt.Refresh(image);
         for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
             RefreshArt(System.Windows.Media.VisualTreeHelper.GetChild(root, i));
     }
@@ -95,7 +107,7 @@ public partial class FilesView : UserControl, IDisposable
         EndPointer();
         ReleaseDropImage();
         CancelRename();
-        Services.ThemeManager.ThemeChanged -= RefreshArt;
+        StopRefreshingArt();
         Browser.Dispose();
     }
 }
