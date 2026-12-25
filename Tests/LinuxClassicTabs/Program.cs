@@ -71,6 +71,7 @@ internal static class Program
             Say($"on the window's gray, also after the theme changed ({behind:x6})", behind == 0xc0c0c0);
         }
         Edges("in their own row", Tabs().Closed[0], 1);
+        Say("and the + there is flat, as the page's other buttons", !Bevel(Named("NewTabButton"), 1).SequenceEqual(Bevel(Named("MinimizeBtn"), 1)));
         foreach (double scale in new[] { 1.25, 1.5 })
         {
             window.SetRenderScaling(scale);
@@ -92,9 +93,11 @@ internal static class Program
             Picture($"title-bar-{scale * 100}");
             var (open, closed, edge) = Tabs();
             Joined($"at {scale * 100}%", open, closed, edge, scale);
+            Raised($"at {scale * 100}%", "NewTabButton", scale);
         }
         window.SetRenderScaling(1);
         Run(30);
+        Raised("three tabs", "NewTabButton", 1);
         Wait((Task)Parts.Need(Parts.Run(files, "SelectTab", ((System.Collections.IEnumerable)Parts.Get(files, "Tabs")).Cast<object>()
             .First(t => t != Parts.Get(files, "ActiveTab") && (bool)Parts.Get(t, "IsFolder")))));
         Run(20);
@@ -184,6 +187,26 @@ internal static class Program
             Say($"{when}: \"{Label(tab).Text}\" ends in gray and black ({Hex(side)})",
                 string.Join("", side.Select(c => c == 0x808080 ? 'g' : c == 0 ? 'b' : '.')).Contains("gb"));
         }
+        // A button beside the tabs is one of the bar's own raised buttons: as tall as minimize, level with it, the same edges.
+        void Raised(string when, string name, double scale)
+        {
+            var (button, like) = (In(Named(name)), In(Named("MinimizeBtn")));
+            Say($"{when}: {name} stands as minimize does ({button.Top}, {button.Height}; {like.Top}, {like.Height})", button.Top == like.Top && button.Height == like.Height);
+            var (mine, its) = (Bevel(Named(name), scale), Bevel(Named("MinimizeBtn"), scale));
+            Say($"{when}: {name} is raised ({Hex(mine)}; {Hex(its)})", mine.SequenceEqual(its));
+        }
+        // Three pixels in from each side of a button, a little under its top.
+        uint[] Bevel(Control button, double scale)
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            var at = In(button);
+            int left = (int)Math.Round(at.Left * scale), right = (int)Math.Round(at.Right * scale), top = (int)Math.Round(at.Top * scale), foot = (int)Math.Round(at.Bottom * scale);
+            return [.. Enumerable.Range(0, 3).SelectMany(i => new[]
+            {
+                Pixel(frame, left + i, top + 4), Pixel(frame, right - 1 - i, top + 4), Pixel(frame, left + 4, top + i), Pixel(frame, left + 4, foot - 1 - i),
+            })];
+        }
+        Control Named(string name) => window.GetVisualDescendants().OfType<Control>().Single(c => c.Name == name);
         static TextBlock Label(Control tab) => tab.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "tabLbl");
         static string Hex(uint[] row) => string.Join(" ", row.Select(c => c.ToString("x6")));
         Rect In(Visual v) => new(v.TranslatePoint(default, window) ?? throw new InvalidOperationException("not in the window"), v.Bounds.Size);
