@@ -11,7 +11,7 @@ TYPES={**{'sys:'+t:'x:'+t for t in('Int32','Single','Byte','Char','Int64','Decim
  'DropShadowEffect':'DropShadowDirectionEffect','a11y:Glyph':'TextBlock','ContextMenu':'c:ContextMenu','MenuItem':'c:MenuItem','Popup':'c:Popup','Control':'TemplatedControl','Grid':'c:Grid','kl:UnclippedGrid':'c:Grid','controls:PickerBorder':'controls:PickerBorder','icons:AppIcon':'controls:AppIcon','BitmapImage':'c:PackagedPicture'}
 DROP_ATTR={'HasDropShadow','OverridesDefaultStyle','PopupAnimation','RenderOptions.EdgeMode','RecognizesAccessKey','po:Freeze','ColorInterpolationMode','SnapsToDevicePixels','AlternationCount','VirtualizingPanel.ScrollUnit','TextOptions.TextFormattingMode','TextOptions.TextRenderingMode',
  'ToolTipService.ShowDuration','SelectionOpacity','CanContentScroll','ScrollViewer.CanContentScroll','KeyboardNavigation.DirectionalNavigation','FocusVisualStyle',
- 'Stretch@ImageBrush','ViewportUnits','ViewboxUnits','KeyboardNavigation.TabIndex','WindowStyle','ResizeMode','mc:Ignorable','RenderOptions.BitmapScalingMode','HorizontalContentAlignment@ListBox','HorizontalContentAlignment@TreeViewItem','VerticalContentAlignment@TreeViewItem','LineStackingStrategy','QueryCursor','RenderingBias','RenderOptions.ClearTypeHint','PanningMode',
+ 'Stretch@ImageBrush','ViewportUnits','ViewboxUnits','WindowStyle','ResizeMode','mc:Ignorable','RenderOptions.BitmapScalingMode','HorizontalContentAlignment@ListBox','HorizontalContentAlignment@TreeViewItem','VerticalContentAlignment@TreeViewItem','LineStackingStrategy','QueryCursor','RenderingBias','RenderOptions.ClearTypeHint','PanningMode',
  'VirtualizingPanel.IsVirtualizing','VirtualizingPanel.VirtualizationMode','KeyboardNavigation.ControlTabNavigation',
  'VirtualizingStackPanel.IsVirtualizing','IsMoveToPointEnabled'}   # Avalonia's lists virtualize and its slider moves to the click on their own
 # WPF events Avalonia has no match for: hooked up in a generated C# file, so the handlers keep their signatures.
@@ -267,7 +267,13 @@ def style(e,key=None,classes=None):
             if x: ch.append(x)
         elif k.tagName=='Style.Triggers':
             for tr in kids(k):
-                if tr.tagName=='DataTrigger' and t=='DataGridCell': dropped['cell name for screen readers']+=1; continue
+                if tr.tagName=='DataTrigger' and t=='DataGridCell':
+                    # A blank cell's own look or name. No element carries a cell's classes, so the style binds what it watches.
+                    if tr.getAttribute('Value') not in('','{x:Null}'): dropped['cell data trigger']+=1; continue
+                    blank=El('Setter',{'Property':'c:Wpf.Blank','Value':tr.getAttribute('Binding')}); told=[x.a['Value'] for x in ch if x.a.get('Property')=='c:Wpf.Blank']
+                    if told and told!=[blank.a['Value']]: raise SystemExit('wpf2ava: a cell style watches two things for being blank')
+                    if not told: ch.append(blank); st.append(El('Style',{'Selector':'^.blank'},[x for x in(setter(s,t) for s in kids(tr) if s.tagName=='Setter') if x])); auto['triggers']+=1
+                    continue
                 st+=[El('Style',{'Selector':x.a['Selector'].replace(':selected','.t-on') if t=='DataGridCell' else x.a['Selector']},x.ch) for x in trigger(tr,'^',{},classes)]
         elif k.tagName=='EventSetter':
             if e.getAttribute('x:Key') not in hooked: dropped['EventSetter '+k.getAttribute('Event')]+=1

@@ -27,6 +27,9 @@ public static class WheelNotch
         // On the way down each view's place is noted, and on the way up, once Avalonia is done, the one that moved goes on.
         InputElement.PointerWheelChangedEvent.AddClassHandler<ScrollContentPresenter>((view, _) => Before.GetOrCreateValue(view).Value = view.Offset, RoutingStrategies.Tunnel, true);
         InputElement.PointerWheelChangedEvent.AddClassHandler<ScrollContentPresenter>(GoOn, RoutingStrategies.Bubble, true);
+#if !NO_TABLES
+        KillerFamily.Compat.SharedDataGrid.WheelStep = Step;   // a table scrolls its rows itself, in no ScrollContentPresenter
+#endif
     }
 
     private static void GoOn(ScrollContentPresenter view, Avalonia.Input.PointerWheelEventArgs e)
