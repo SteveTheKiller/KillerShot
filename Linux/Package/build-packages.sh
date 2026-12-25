@@ -87,7 +87,7 @@ Installed-Size: $(du -sk "$root/opt" "$root/usr" | awk '{ total += $1 } END { pr
 Depends: libc6 (>= $glibc), libgcc-s1, libstdc++6, ca-certificates, libfontconfig1, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libssl3t64 | libssl3, libx11-6, libice6, libsm6, libxcursor1, libxext6, libxfixes3, libxi6, libxrandr2, libxkbcommon0, libwayland-client0, libwayland-cursor0, gstreamer1.0-tools, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good
 Recommends: gstreamer1.0-pipewire, gstreamer1.0-plugins-ugly | gstreamer1.0-plugins-bad, gstreamer1.0-libav, xdg-desktop-portal, libtesseract5, tesseract-ocr-eng, fonts-liberation, xdg-utils
 Suggests: v4l2loopback-dkms, v4l2loopback-utils, pkexec | policykit-1
-Description: Screenshots, screen recording and an image editor
+Description: Encrypted screenshot album and virtual camera
  KillerShot captures a region, a window or the whole screen, records the
  screen to MP4 or GIF, stitches scrolling captures and annotates pictures in
  its editor. Captures go in an encrypted library with collections and search.
@@ -112,7 +112,7 @@ cat > "$rpmtop/SPECS/killershot.spec" <<EOF
 Name: killershot
 Version: $version
 Release: 1
-Summary: Screenshots, screen recording and an image editor
+Summary: Encrypted screenshot album and virtual camera
 License: GPL-3.0-only
 URL: https://killershot.net
 ExclusiveArch: x86_64
