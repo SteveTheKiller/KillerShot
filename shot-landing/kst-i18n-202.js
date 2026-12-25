@@ -1,6 +1,6 @@
 // KillerShot 2.0.2, in every language: how a recording in Window mode reads the window itself, in the guide and on
-// the technical page, the landing page's lines on window recording, and closing on Linux. The English text is in the
-// pages. Load after the other kst-i18n files, whose older text for the technical page's table it replaces, and before kst.js.
+// the technical page, the landing page's lines on window recording, closing on Linux, and the technical page's row on the
+// webcam's background. The English text is in the pages. Load after the other kst-i18n files, whose older text for the technical page's table it replaces, and before kst.js.
 (function () {
   // The guide's paragraph, the technical page's paragraph, and its table row.
   var text = {
@@ -170,8 +170,40 @@
       "ونڈو ریکارڈنگ بھی X11 پر کام کرتی ہے، اور Orca اسکرین ریڈر KillerShot کے پیغامات پڑھ کر سناتا ہے۔",
       "Linux پر اگر ڈیسک ٹاپ ٹرے آئیکن دکھاتا ہے تو ونڈو بند کرنے کے بعد بھی KillerShot ٹرے میں چلتا رہتا ہے۔ بغیر ایکسٹینشن والا GNOME یہ آئیکن نہیں دکھاتا، اس لیے وہاں ونڈو بند کرنے سے KillerShot بند ہو جاتا ہے۔ اسے چلتا رکھنے کے لیے ونڈو کو منیمائز کریں۔"]
   };
+  // The technical page's row on the webcam's background: its name and its text.
+  var person = {
+    "es": ["Fondo de la cámara web", "Selfie Segmenter de Google (Apache 2.0) te distingue de la habitación cuando una escena desenfoca o quita el fondo. Forma parte de KillerShot y se ejecuta en tu propio procesador, así que ninguna imagen sale de tu equipo"],
+    "fr": ["Arrière-plan de la webcam", "Selfie Segmenter de Google (Apache 2.0) vous distingue de la pièce quand une scène floute ou supprime l'arrière-plan. Il fait partie de KillerShot et tourne sur votre propre processeur : aucune image ne quitte votre ordinateur"],
+    "de": ["Webcam-Hintergrund", "Googles Selfie Segmenter (Apache 2.0) unterscheidet Sie vom Raum, wenn eine Szene den Hintergrund weichzeichnet oder entfernt. Er ist Teil von KillerShot und läuft auf Ihrem eigenen Prozessor, daher verlässt kein Bild Ihren Computer"],
+    "it": ["Sfondo della webcam", "Selfie Segmenter di Google (Apache 2.0) ti distingue dalla stanza quando una scena sfoca o rimuove lo sfondo. Fa parte di KillerShot e gira sul tuo processore, quindi nessuna immagine lascia il computer"],
+    "pt": ["Fundo da webcam", "O Selfie Segmenter do Google (Apache 2.0) distingue você do ambiente quando uma cena desfoca ou remove o fundo. Ele faz parte do KillerShot e roda no seu próprio processador, então nenhuma imagem sai do seu computador"],
+    "sv": ["Webbkamerans bakgrund", "Googles Selfie Segmenter (Apache 2.0) skiljer dig från rummet när en scen gör bakgrunden oskarp eller tar bort den. Den ingår i KillerShot och körs på din egen processor, så ingen bild lämnar datorn"],
+    "nb": ["Webkameraets bakgrunn", "Googles Selfie Segmenter (Apache 2.0) skiller deg fra rommet når en scene gjør bakgrunnen uskarp eller fjerner den. Den er en del av KillerShot og kjører på din egen prosessor, så ingen bilder forlater datamaskinen"],
+    "pl": ["Tło kamery", "Selfie Segmenter firmy Google (Apache 2.0) odróżnia Cię od pokoju, gdy scena rozmywa lub usuwa tło. Jest częścią KillerShot i działa na Twoim procesorze, więc żaden obraz nie opuszcza komputera"],
+    "cs": ["Pozadí webkamery", "Selfie Segmenter od Googlu (Apache 2.0) vás odliší od místnosti, když scéna rozostří nebo odstraní pozadí. Je součástí KillerShot a běží na vašem vlastním procesoru, takže žádný obrázek neopustí počítač"],
+    "sl": ["Ozadje spletne kamere", "Googlov Selfie Segmenter (Apache 2.0) vas loči od prostora, ko prizor zamegli ali odstrani ozadje. Je del programa KillerShot in teče na vašem procesorju, zato nobena slika ne zapusti računalnika"],
+    "hu": ["A webkamera háttere", "A Google Selfie Segmenter (Apache 2.0) különbözteti meg Önt a szobától, amikor egy jelenet elmossa vagy eltávolítja a hátteret. A KillerShot része, és az Ön saját processzorán fut, így egyetlen kép sem hagyja el a számítógépet"],
+    "tr": ["Web kamerası arka planı", "Bir sahne arka planı bulanıklaştırdığında veya kaldırdığında sizi odadan Google'ın Selfie Segmenter modeli (Apache 2.0) ayırır. KillerShot'ın parçasıdır ve kendi işlemcinizde çalışır, bu yüzden hiçbir görüntü bilgisayarınızdan çıkmaz"],
+    "ru": ["Фон веб-камеры", "Selfie Segmenter от Google (Apache 2.0) отличает вас от комнаты, когда сцена размывает или убирает фон. Он входит в KillerShot и работает на вашем процессоре, поэтому ни одно изображение не покидает компьютер"],
+    "uk": ["Фон веб-камери", "Selfie Segmenter від Google (Apache 2.0) відрізняє вас від кімнати, коли сцена розмиває або прибирає фон. Він входить до KillerShot і працює на вашому процесорі, тому жодне зображення не залишає комп'ютер"],
+    "kk": ["Веб-камера фоны", "Көрініс фонды бұлыңғырлағанда немесе алып тастағанда, сізді бөлмеден Google-дың Selfie Segmenter моделі (Apache 2.0) ажыратады. Ол KillerShot құрамында және өз процессорыңызда жұмыс істейді, сондықтан ешбір сурет компьютерден шықпайды"],
+    "vi": ["Nền webcam", "Selfie Segmenter của Google (Apache 2.0) phân biệt bạn với căn phòng khi một cảnh làm mờ hoặc xóa nền. Nó nằm trong KillerShot và chạy trên bộ xử lý của chính bạn, nên không hình ảnh nào rời khỏi máy tính"],
+    "id": ["Latar belakang webcam", "Selfie Segmenter dari Google (Apache 2.0) membedakan Anda dari ruangan saat adegan memburamkan atau menghapus latar belakang. Model ini bagian dari KillerShot dan berjalan di prosesor Anda sendiri, jadi tidak ada gambar yang keluar dari komputer"],
+    "zh": ["網路攝影機背景", "場景模糊或移除背景時，由 Google 的 Selfie Segmenter（Apache 2.0）分辨您和房間。它是 KillerShot 的一部分，在您自己的處理器上執行，因此沒有任何影像會離開您的電腦"],
+    "zh-cn": ["摄像头背景", "场景模糊或移除背景时，由 Google 的 Selfie Segmenter（Apache 2.0）区分你和房间。它是 KillerShot 的一部分，在你自己的处理器上运行，因此没有任何图像会离开你的电脑"],
+    "ja": ["Web カメラの背景", "シーンが背景をぼかしたり削除したりするとき、Google の Selfie Segmenter（Apache 2.0）が人と部屋を見分けます。KillerShot に組み込まれ、お使いのプロセッサで動くので、画像がコンピューターの外に出ることはありません"],
+    "ko": ["웹캠 배경", "장면이 배경을 흐리게 하거나 제거할 때 Google의 Selfie Segmenter(Apache 2.0)가 사람과 방을 구분합니다. KillerShot에 포함되어 사용자의 프로세서에서 실행되므로 어떤 이미지도 컴퓨터 밖으로 나가지 않습니다"],
+    "bn": ["ওয়েবক্যামের পটভূমি", "কোনো দৃশ্য পটভূমি ঝাপসা করলে বা মুছে ফেললে Google-এর Selfie Segmenter (Apache 2.0) আপনাকে ঘর থেকে আলাদা করে চেনে। এটি KillerShot-এর অংশ এবং আপনার নিজের প্রসেসরে চলে, তাই কোনো ছবি আপনার কম্পিউটারের বাইরে যায় না"],
+    "hi": ["वेबकैम की पृष्ठभूमि", "जब कोई दृश्य पृष्ठभूमि धुंधली करता या हटाता है, तो Google का Selfie Segmenter (Apache 2.0) आपको कमरे से अलग पहचानता है। यह KillerShot का हिस्सा है और आपके अपने प्रोसेसर पर चलता है, इसलिए कोई चित्र आपके कंप्यूटर से बाहर नहीं जाता"],
+    "ar": ["خلفية كاميرا الويب", "يميّزك Selfie Segmenter من Google (Apache 2.0) عن الغرفة عندما يموّه المشهد الخلفية أو يزيلها. وهو جزء من KillerShot ويعمل على معالج جهازك، فلا تغادر أي صورة حاسوبك"],
+    "he": ["הרקע של מצלמת הרשת", "Selfie Segmenter של Google (Apache 2.0) מבחין ביניכם לבין החדר כשסצנה מטשטשת או מסירה את הרקע. הוא חלק מ-KillerShot ופועל על המעבד שלכם, ולכן אף תמונה לא יוצאת מהמחשב"],
+    "fa": ["پس‌زمینه وب‌کم", "وقتی صحنه‌ای پس‌زمینه را تار یا حذف می‌کند، Selfie Segmenter گوگل (Apache 2.0) شما را از اتاق تشخیص می‌دهد. این مدل بخشی از KillerShot است و روی پردازنده خودتان اجرا می‌شود، پس هیچ تصویری از رایانه شما بیرون نمی‌رود"],
+    "ur": ["ویب کیم کا پس منظر", "جب کوئی منظر پس منظر دھندلا کرتا یا ہٹاتا ہے تو Google کا Selfie Segmenter (Apache 2.0) آپ کو کمرے سے الگ پہچانتا ہے۔ یہ KillerShot کا حصہ ہے اور آپ کے اپنے پروسیسر پر چلتا ہے، اس لیے کوئی تصویر آپ کے کمپیوٹر سے باہر نہیں جاتی"]
+  };
   Object.keys(text).forEach(function (locale) {
     if (!I18N[locale]) return;
+    I18N[locale].t_row_person = person[locale][0];
+    I18N[locale].t_person = person[locale][1];
     I18N[locale].h_rec_win = text[locale][0];
     I18N[locale].t_rec_win = text[locale][1];
     I18N[locale].t_rec_wgc = text[locale][2];
