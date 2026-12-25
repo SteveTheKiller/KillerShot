@@ -58,14 +58,14 @@
     <sys:String x:Key="Str_Dlg_InvalidPath">Adjon meg érvényes fájlnevet vagy elérési utat.</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Előnézet</sys:String>
     <sys:String x:Key="Str_Dlg_OverwriteMsg">Lecseréli a következőt: {0}?</sys:String>
-    <sys:String x:Key="Str_KS_About">A kártyáról</sys:String>
+    <sys:String x:Key="Str_KS_About">Névjegy</sys:String>
     <sys:String x:Key="Str_KS_GrpFile">FÁJL</sys:String>
     <sys:String x:Key="Str_KS_GrpHelp">SEGÍTSÉG</sys:String>
     <sys:String x:Key="Str_KS_Hint">Az egybillentyűs parancsok gépelés közben szünetelnek</sys:String>
     <sys:String x:Key="Str_KS_OnlineHelp">Teljes útmutató és leírás online</sys:String>
-    <sys:String x:Key="Str_KS_ThisList">Ez a parancsikon lista</sys:String>
+    <sys:String x:Key="Str_KS_ThisList">Ez a billentyűparancs-lista</sys:String>
     <sys:String x:Key="Str_KS_Title">Billentyűparancsok</sys:String>
-    <sys:String x:Key="Str_KS_ViewList">LIST</sys:String>
+    <sys:String x:Key="Str_KS_ViewList">LISTA</sys:String>
     <sys:String x:Key="Str_KS_ViewMap">BILLENTYŰZET</sys:String>
     <sys:String x:Key="Str_Menu_PinPlace">Rögzítés helyekre</sys:String>
     <sys:String x:Key="Str_Menu_UnpinPlace">Távolítsa el a helyekről</sys:String>
