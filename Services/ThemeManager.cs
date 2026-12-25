@@ -485,7 +485,7 @@ namespace KillerShot.Services
             // The caption buttons fill the main title bar, so they follow its height.
             SetIfAbsent("CaptionButtonHeight", combined["TitleBarHeight"] is double captionBar ? captionBar : 29.0);
             // The close button's red hover stops one row short of the bar's foot, so it never touches the page
-            // or the title bar tabs under it (Steve 2026-11-30). 98SE's bevelled 18px button is already shorter.
+            // or the title bar tabs under it. 98SE's bevelled 18px button is already shorter.
             double closeFull = combined["CaptionButtonHeight"] is double closeH ? closeH : 29.0;
             double closeRoom = (combined["TitleBarHeight"] is double closeBar ? closeBar : 29.0) - 1;
             SetIfAbsent("CaptionCloseHeight", Math.Min(closeFull, closeRoom));
@@ -586,7 +586,7 @@ namespace KillerShot.Services
             // The two-column language lists (the locale picker and any other language list) share one
             // row spacing: the gap under a row and the top and bottom padding inside it. On the card
             // themes it is the flyout rows' spacing; 98SE sets its own, between its 18px menu rows and
-            // the card themes' (Steve 2026-11-26).
+            // the card themes'.
             SetIfAbsent("LanguageRowMargin", new Thickness(0, 0, 0, 8));
             SetIfAbsent("LanguageRowPadding", new Thickness(0, 4, 0, 4));
             // The icon rail column. 98SE narrows it to hug the 20px rail buttons.
@@ -637,7 +637,7 @@ namespace KillerShot.Services
             //
             // That is exactly what happened: ConfirmDialog.xaml bound its caption row to
             // DialogTitleBarHeight, so clicking Install (or any other confirm) killed the app on
-            // every theme, and it read as "the installer just closes the app" (2026-08-10).
+            // every theme, and it looked as if the installer only closed the app.
             // Derived here rather than declared per theme so 98SE's own 20 is picked up too, and
             // so no palette file has to carry the same number twice in two types.
             combined["DialogTitleBarRowHeight"] = new GridLength(
@@ -1127,7 +1127,7 @@ namespace KillerShot.Services
             SetIfAbsent("DialogCloseHeight", pickerCaption ? bar - 4 : 26.0);
             // Without a caption the bare X sits as far in from the card's right edge as its centre
             // sits below the card's top, the same corner as the overlay cards' X (AboutCloseMargin).
-            // Flush right it sat 2px closer to the side than to the top (Steve 2026-11-26).
+            // Flush right it sat 2px closer to the side than to the top.
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
                 !pickerCaption ? 2 : combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
             SetIfAbsent("TitleLogoMargin", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fc && fc
@@ -1165,7 +1165,7 @@ namespace KillerShot.Services
             if (!combined.Contains("FileNameTransform"))
             {
                 // 0 puts the name's baseline on the wordmark's in KillerShot's title bar. KillerPDF takes 1 (#490);
-                // the same 1 here left the name 1px low in Steve's screenshot of the running app.
+                // the same 1 here left the name 1px low in the running app.
                 var fileNameShift = new TranslateTransform(0, 0);
                 fileNameShift.Freeze();
                 combined["FileNameTransform"] = fileNameShift;

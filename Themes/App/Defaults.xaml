@@ -8,7 +8,7 @@
          panes against the window edge; on a card of loose labels and checkboxes it left the text touching the
          card's edge. -->
     <Thickness x:Key="AboutBodyMargin">16,10,16,18</Thickness>
-    <!-- The About card: 8 in from the card's sides with an 18px chin, as KillerPDF's About (Steve 2026-11-29). -->
+    <!-- The About card: 8 in from the card's sides with an 18px chin, as KillerPDF's About. -->
     <Thickness x:Key="AboutCardBodyMargin">8,10,8,18</Thickness>
     <Thickness x:Key="AboutCaptionCloseMargin">0</Thickness>
     <Visibility x:Key="AboutCaptionVisibility">Collapsed</Visibility>

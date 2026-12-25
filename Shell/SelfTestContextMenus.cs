@@ -73,7 +73,7 @@ internal static class SelfTestContextMenus
             Check(content.Contains(L("Str_Lib_ViewGrid")) && content.Contains(L("Str_Lib_ViewTimeline"))
                 && !content.Any(row => row == L("Str_Dock_Left") || row == L("Str_Dock_Top") || row == L("Str_Sidebar_Compact")),
                 "The content menu must hold the views and nothing from the sidebar or carousel.");
-            // The card's header names what moves, so a side tile names only the side, as in KillerPDF (Steve 2026-11-30).
+            // The card's header names what moves, so a side tile names only the side, as in KillerPDF.
             Check(L("Str_Dock_Left") == "Left" && L("Str_Dock_Top") == "Top", "The dock options must name the side, under a header naming what moves.");
             // Every workspace menu is a KillerUI card: the card style, and a header naming the area.
             foreach (var (area, owner, title) in new (string, FrameworkElement, string)[]

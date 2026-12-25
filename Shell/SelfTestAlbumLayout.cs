@@ -287,7 +287,7 @@ internal static class SelfTestAlbumLayout
             }
             {
                 // The sidebar's first card starts level with the Files tabs beside it, not a few px
-                // lower (Steve 2026-11-28).
+                // lower.
                 library.SetView("files");
                 await library.FilesNavigation;
                 // The strip shows from the second tab on.

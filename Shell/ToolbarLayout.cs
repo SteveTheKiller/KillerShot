@@ -396,7 +396,7 @@ namespace KillerShot.Shell
         {
             _toolbarHidden = hidden;
             // Startup restores the saved state instantly; a toggle from the user glides, as in KillerPDF,
-            // which slides whatever Windows' animation-effects setting says (Steve 2026-11-30).
+            // which slides whatever Windows' animation-effects setting says.
             if (announce && IsLoaded) AnimateToolbarRow(hidden);
             else
             {

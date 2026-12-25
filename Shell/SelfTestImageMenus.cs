@@ -143,7 +143,7 @@ internal static class SelfTestImageMenus
             report.Add("Resize handles: hit target and working pane resize on all four edges PASS");
             var rail = (StackPanel)window.FindName("RailStack");
             // Placement lives on the sidebar's and the carousel's own right-click cards, as in KillerPDF and
-            // KillerNotes; a rail button for it was a second home (Steve 2026-11-30).
+            // KillerNotes; a rail button for it was a second home.
             if (rail.Children.OfType<Button>().Any(button =>
                 System.Windows.Automation.AutomationProperties.GetName(button) == LocaleManager.Loc("Str_Dock_Menu")))
                 throw new InvalidOperationException("Strip position belongs to the sidebar and carousel cards, not a rail button.");

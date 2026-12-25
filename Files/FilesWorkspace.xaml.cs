@@ -492,8 +492,8 @@ public partial class FilesWorkspace : UserControl, IDisposable
         }
         UpdateRetroPage(show, retroTabs);
         // The page tucks 1px under the strip, and one stroke more off whole device rows, by app size and
-        // Windows scaling together, or its border shows as a line under the active tab (KillerUI TabTuck,
-        // Steve 2026-11-28). Checked again on Loaded, on DPI change and after an app size step.
+        // Windows scaling together, or its border shows as a line under the active tab (KillerUI
+        // TabTuck). Checked again on Loaded, on DPI change and after an app size step.
         double tuck = 1 + KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(TabBar),
             ActiveTab.View?.PaneFrame.BorderThickness.Top ?? 0);
         // In the title bar the band's own bottom margin does the tuck (TitleBarTabs.cs), so the page stays put.

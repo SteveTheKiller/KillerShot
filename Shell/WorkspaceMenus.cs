@@ -66,7 +66,7 @@ public partial class MainWindow
     };
 
     /// <summary>A dock side's tile, filled while the dock is on that side. The card's header names what
-    /// moves, so the tile only names the side, as in KillerPDF and KillerNotes (Steve 2026-11-30).
+    /// moves, so the tile only names the side, as in KillerPDF and KillerNotes.
     /// The icon and the keys go by the side you see; the right-to-left strings files already name
     /// Str_Dock_Left as the right.</summary>
     private CardTile SideTile(DockSide side, string key, DockHost host)

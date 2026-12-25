@@ -1,5 +1,5 @@
 param([string]$Root = (Split-Path -Parent $PSScriptRoot))
-# Steve's rule: no shadow anywhere on a button, under the face, behind the caption or behind an
+# The family's rule: no shadow anywhere on a button, under the face, behind the caption or behind an
 # icon. KillerUI checks its own Controls.xaml; this covers every XAML file in the app, so a button
 # style, template or inline button in a window cannot carry a DropShadowEffect, BlurEffect or
 # TextStroke either. Reads the XAML only.

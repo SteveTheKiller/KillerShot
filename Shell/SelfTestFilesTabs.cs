@@ -289,7 +289,7 @@ internal static class SelfTestFilesTabs
                 inkedEncoder.Frames.Add(BitmapFrame.Create(inked));
                 using (var inkedOutput = File.Create(Path.Combine(folder, "tabs-TrashPolka.png"))) inkedEncoder.Save(inkedOutput);
                 DumpTabs("TrashPolka");
-                // Steve's path: switch tabs under Trash Polka, so each face goes active and back.
+                // Switch tabs under Trash Polka, so each face goes active and back.
                 await workspace.SelectTab(second);
                 await Idle();
                 await workspace.SelectTab(first);
