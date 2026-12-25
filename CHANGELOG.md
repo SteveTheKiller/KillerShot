@@ -33,7 +33,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 ### Changed
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.
 - On Windows and Linux, Files and the file picker show Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
-- The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too.
+- The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 

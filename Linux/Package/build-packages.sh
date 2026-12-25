@@ -37,7 +37,19 @@ ln -s KillerShot "$app/KillerShot.Cli"
 ln -s /opt/KillerShot/KillerShot "$root/usr/bin/killershot"
 # The screenshot and screen cast portals accept the app only under its id, so the menu entry carries that name.
 install -D -m 644 "$source/Linux/Package/KillerShot.desktop" "$root/usr/share/applications/net.thekiller.KillerShot.desktop"
-install -D -m 644 "$source/Resources/kst-icon.png" "$root/usr/share/icons/hicolor/256x256/apps/killershot.png"
+# The app's icon has a picture for each of these sizes but 22, which only Linux panels use. They are PNGs in there already.
+icons=$root/usr/share/icons/hicolor
+for size in 16 22 24 32 48 64 128 256; do mkdir -p "$icons/${size}x$size/apps"; done
+python3 - "$source/Resources/kst-icon.ico" "$icons" 16 24 32 48 64 128 256 <<'EOF'
+import struct, sys
+ico = open(sys.argv[1], "rb").read()
+entries = [struct.unpack_from("<BBBBHHII", ico, 6 + 16 * i) for i in range(struct.unpack_from("<H", ico, 4)[0])]
+pictures = {entry[0] or 256: ico[entry[7]:entry[7] + entry[6]] for entry in entries}
+for size in sys.argv[3:]:
+    open(f"{sys.argv[2]}/{size}x{size}/apps/killershot.png", "wb").write(pictures[int(size)])
+EOF
+cp "$source/Linux/Package/killershot-22.png" "$icons/22x22/apps/killershot.png"
+chmod 644 "$icons"/*/apps/killershot.png
 
 install -m 644 "$source/LICENSE.txt" "$doc/copyright"
 install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$source"/third_party/sqlcipher/LICENSE-*.txt "$doc/"
@@ -142,7 +154,7 @@ cp -a "$root/opt" "$root/usr" %{buildroot}/
 /opt/KillerShot
 /usr/bin/killershot
 /usr/share/applications/net.thekiller.KillerShot.desktop
-/usr/share/icons/hicolor/256x256/apps/killershot.png
+/usr/share/icons/hicolor/*/apps/killershot.png
 %doc /usr/share/doc/killershot
 EOF
 rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "_build_id_links none" "$rpmtop/SPECS/killershot.spec" > "$work/rpm.log" 2>&1 \
