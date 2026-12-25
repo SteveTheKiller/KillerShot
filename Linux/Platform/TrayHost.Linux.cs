@@ -391,10 +391,30 @@ internal sealed class TrayHost : IDisposable
     {
         WarningShown?.Invoke(title, text);
         _balloonAction = null;
-        _ = Send(title, text, "dialog-warning");
+        _ = SendWarning();
+
+        // In the background, so an editor that hid for a capture is back before the window looks for it.
+        async Task SendWarning()
+        {
+            if (!await Send(title, text, "dialog-warning"))
+                Avalonia.Threading.Dispatcher.UIThread.Post(() => ShowOwn(title, text), Avalonia.Threading.DispatcherPriority.Background);
+        }
     }
 
-    private async Task Send(string title, string text, string icon)
+    private Controls.ConfirmDialog? _own;
+
+    /// <summary>A warning in KillerShot's own window, for a desktop that shows no notifications. Nothing waits for it, because
+    /// a warning can come in the middle of a capture, and the next one takes its place as a notification does.</summary>
+    private void ShowOwn(string title, string text)
+    {
+        if (_disposed || App.Instance.IsExiting) return;
+        _own?.Close();
+        _own = new Controls.ConfirmDialog(title, text, Loc("Str_Btn_OK"), notice: true);
+        if (App.Instance.EditorWindow is { IsVisible: true } editor) _own.Show(editor); else _own.Show();
+    }
+
+    /// <summary>Whether the desktop took the message.</summary>
+    private async Task<bool> Send(string title, string text, string icon)
     {
         try
         {
@@ -412,8 +432,9 @@ internal sealed class TrayHost : IDisposable
             // Where the body may hold markup, a file name's own < and & are text.
             string body = _markup ? text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;") : text;
             _shown = await bus.CallMethodAsync(Message(bus, title, body, icon), static (m, _) => m.GetBodyReader().ReadUInt32(), null);
+            return true;
         }
-        catch { }   // no session bus, or nothing on the desktop shows notifications
+        catch { return false; }   // no session bus, or nothing on the desktop shows notifications
 
         static MessageBuffer Capabilities(DBusConnection bus)
         {
