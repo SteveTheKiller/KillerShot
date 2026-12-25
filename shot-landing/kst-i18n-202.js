@@ -1,6 +1,6 @@
 // KillerShot 2.0.2, in every language: how a recording in Window mode reads the window itself, in the guide and on
-// the technical page, the landing page's lines on window recording, closing on Linux, and the technical page's row on the
-// webcam's background. The English text is in the pages. Load after the other kst-i18n files, whose older text for the technical page's table it replaces, and before kst.js.
+// the technical page, the landing page's lines on window recording, closing on Linux, Autohide rail in the guide, and the
+// technical page's row on the webcam's background. The English text is in the pages. Load after the other kst-i18n files, whose older text for the technical page's table it replaces, and before kst.js.
 (function () {
   // The guide's paragraph, the technical page's paragraph, and its table row.
   var text = {
@@ -170,6 +170,36 @@
       "ونڈو ریکارڈنگ بھی X11 پر کام کرتی ہے، اور Orca اسکرین ریڈر KillerShot کے پیغامات پڑھ کر سناتا ہے۔",
       "Linux پر اگر ڈیسک ٹاپ ٹرے آئیکن دکھاتا ہے تو ونڈو بند کرنے کے بعد بھی KillerShot ٹرے میں چلتا رہتا ہے۔ بغیر ایکسٹینشن والا GNOME یہ آئیکن نہیں دکھاتا، اس لیے وہاں ونڈو بند کرنے سے KillerShot بند ہو جاتا ہے۔ اسے چلتا رکھنے کے لیے ونڈو کو منیمائز کریں۔"]
   };
+  // The guide's paragraph on Autohide rail. The name in bold is the app's own.
+  var rail = {
+    "es": "<b>Ocultar iconos automáticamente</b>, en la misma tarjeta, saca de la ventana los iconos de una barra lateral contraída. Deja el puntero en ese borde y vuelven a aparecer sobre la página.",
+    "de": "<b>Symbole automatisch ausblenden</b> auf derselben Karte schiebt die Symbole einer eingeklappten Seitenleiste aus dem Fenster. Lassen Sie die Maus an diesem Rand ruhen, kommen sie über der Seite zurück.",
+    "fr": "<b>Masquer automatiquement les icônes</b>, sur la même carte, fait sortir de la fenêtre les icônes d'un panneau latéral réduit. Laissez la souris sur ce bord et elles reviennent par-dessus la page.",
+    "it": "<b>Nascondi icone automaticamente</b>, nella stessa scheda, fa uscire dalla finestra le icone di una barra laterale compressa. Lascia il mouse su quel bordo e tornano sopra la pagina.",
+    "pt": "<b>Ocultar ícones automaticamente</b>, no mesmo cartão, tira da janela os ícones de uma barra lateral recolhida. Deixe o mouse nessa borda e eles voltam sobre a página.",
+    "cs": "<b>Automaticky skrývat ikony</b> na téže kartě vysune ikony sbaleného postranního panelu z okna. Nechte myš u tohoto okraje a ikony se vrátí nad stránku.",
+    "hu": "Az <b>Ikonok automatikus elrejtése</b> ugyanazon a kártyán kicsúsztatja az ablakból az összecsukott oldalsáv ikonjait. Hagyja az egeret annál a szélnél, és az ikonok visszatérnek az oldal fölé.",
+    "pl": "<b>Automatycznie ukrywaj ikony</b> na tej samej karcie wysuwa z okna ikony zwiniętego panelu bocznego. Zatrzymaj mysz przy tej krawędzi, a wrócą nad stronę.",
+    "sl": "<b>Samodejno skrij ikone</b> na isti kartici potisne ikone strnjene stranske vrstice iz okna. Miško pustite ob tem robu in ikone se vrnejo nad stran.",
+    "ru": "<b>Автоматически скрывать значки</b> на той же карточке убирает значки свёрнутой боковой панели за край окна. Задержите мышь у этого края, и они вернутся поверх страницы.",
+    "uk": "<b>Автоматично ховати піктограми</b> на тій самій картці прибирає піктограми згорнутої бічної панелі за край вікна. Затримайте мишу біля цього краю, і вони повернуться поверх сторінки.",
+    "kk": "Сол карточкадағы <b>Белгішелерді автоматты жасыру</b> жиналған бүйірлік панельдің белгішелерін терезеден шығарады. Тінтуірді сол шетте ұстап тұрсаңыз, олар беттің үстіне қайтады.",
+    "tr": "Aynı karttaki <b>Simgeleri otomatik gizle</b>, daraltılmış kenar çubuğunun simgelerini pencerenin dışına kaydırır. Fareyi o kenarda bekletin, simgeler sayfanın üzerine geri gelir.",
+    "vi": "<b>Tự động ẩn biểu tượng</b> trên cùng thẻ đó trượt các biểu tượng của thanh bên đã thu gọn ra khỏi cửa sổ. Để chuột ở cạnh đó và chúng trở lại phía trên trang.",
+    "id": "<b>Sembunyikan ikon otomatis</b>, di kartu yang sama, menggeser ikon bilah samping yang diciutkan ke luar jendela. Diamkan mouse di tepi itu dan ikon kembali di atas halaman.",
+    "nb": "<b>Skjul ikonene automatisk</b> på samme kort skyver ikonene til et sammenslått sidepanel ut av vinduet. La musen hvile ved den kanten, så kommer de tilbake over siden.",
+    "sv": "<b>Dölj ikonerna automatiskt</b> på samma kort skjuter ut ikonerna från ett hopfällt sidofält ur fönstret. Låt musen vila vid den kanten så kommer de tillbaka över sidan.",
+    "ja": "同じカードの<b>アイコンを自動的に隠す</b>をオンにすると、折りたたんだサイドバーのアイコンがウィンドウの外に隠れます。その端にマウスを置くと、ページの上に戻ってきます。",
+    "ko": "같은 카드의 <b>아이콘 자동 숨기기</b>를 켜면 접은 사이드바의 아이콘이 창 밖으로 사라집니다. 그 가장자리에 마우스를 잠시 두면 페이지 위로 다시 나타납니다.",
+    "zh-cn": "同一张卡片上的<b>自动隐藏图标</b>会将折叠后侧边栏的图标滑出窗口。将鼠标停在该边缘，图标就会重新显示在页面上方。",
+    "zh": "同一張卡片上的<b>自動隱藏圖示</b>會將收合後側邊欄的圖示滑出視窗。將滑鼠停在該邊緣，圖示就會重新顯示在頁面上方。",
+    "bn": "একই কার্ডের <b>আইকন আপনাআপনি লুকান</b> গুটিয়ে রাখা সাইডবারের আইকনগুলো উইন্ডোর বাইরে সরিয়ে দেয়। সেই প্রান্তে মাউস একটু রাখলে সেগুলো পৃষ্ঠার উপরে ফিরে আসে।",
+    "hi": "उसी कार्ड पर <b>आइकन अपने आप छिपाएँ</b> सिमटे हुए साइडबार के आइकन विंडो से बाहर खिसका देता है। उस किनारे पर माउस थोड़ी देर रखें और वे पृष्ठ के ऊपर लौट आते हैं।",
+    "ar": "الخيار <b>إخفاء الأيقونات تلقائيًا</b> على البطاقة نفسها يزيح أيقونات الشريط الجانبي المطوي خارج النافذة. أبقِ الماوس عند تلك الحافة فتعود فوق الصفحة.",
+    "he": "<b>הסתרה אוטומטית של הסמלים</b>, באותו כרטיס, מחליקה את הסמלים של סרגל צד מכווץ אל מחוץ לחלון. השאירו את העכבר בקצה הזה והם חוזרים מעל העמוד.",
+    "fa": "<b>پنهان کردن خودکار نمادها</b> در همان کارت، نمادهای نوار کناری جمع‌شده را از پنجره بیرون می‌برد. ماوس را در آن لبه نگه دارید تا روی صفحه برگردند.",
+    "ur": "اسی کارڈ پر <b>آئیکنز خودکار طور پر چھپائیں</b> سمٹی ہوئی سائیڈ بار کے آئیکنز کو ونڈو سے باہر سرکا دیتا ہے۔ ماؤس کو اس کنارے پر ذرا روکیں تو وہ صفحے کے اوپر واپس آ جاتے ہیں۔"
+  };
   // The technical page's row on the webcam's background: its name and its text.
   var person = {
     "es": ["Fondo de la cámara web", "Selfie Segmenter de Google (Apache 2.0) te distingue de la habitación cuando una escena desenfoca o quita el fondo. Forma parte de KillerShot y se ejecuta en tu propio procesador, así que ninguna imagen sale de tu equipo"],
@@ -210,5 +240,6 @@
     I18N[locale].f_record_win = more[locale][0];
     I18N[locale].f_lin_rec = more[locale][1];
     I18N[locale].h_lin_close = more[locale][2];
+    I18N[locale].h_strip_rail = rail[locale];
   });
 }());
