@@ -92,15 +92,20 @@ internal sealed class RegionSelector
         _showBar = showBar;
     }
 
+    /// <summary>One overlay with every monitor in its picture, instead of one on each. Under Wayland the desktop picks the
+    /// monitor a window fills, so two overlays can come up on the same one.</summary>
+    internal bool WholeDesktop { get; init; }
+
     public Task<Win32.RECT?> RunAsync()
     {
         try
         {
-            foreach (var mon in _frozen.Monitors)
+            IEnumerable<Win32.RECT> parts = WholeDesktop ? [_frozen.Bounds] : _frozen.Monitors.Select(m => m.Bounds);
+            foreach (var part in parts)
             {
-                var slice = _frozen.Crop(mon.Bounds);
+                var slice = _frozen.Crop(part);
                 if (slice == null) continue;
-                _overlays.Add(new RegionOverlay(this, mon.Bounds, slice));
+                _overlays.Add(new RegionOverlay(this, part, slice));
             }
             if (_overlays.Count == 0) { Finish(null); return _result.Task; }
 
@@ -350,6 +355,7 @@ internal sealed class RegionOverlay : Window
     private readonly Border _label;
     private readonly TextBlock _labelText;
     private readonly TextBlock _hint;
+    private readonly Grid _picture = new();
 
     public Win32.RECT Monitor { get; }
 
@@ -372,7 +378,7 @@ internal sealed class RegionOverlay : Window
         Left = -32000; Top = -32000; Width = 64; Height = 64;
 
         var image = new Image { Source = slice, Stretch = Stretch.Fill };
-        RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.NearestNeighbor);
+        RenderOptions.SetBitmapScalingMode(image, owner.WholeDesktop ? BitmapScalingMode.HighQuality : BitmapScalingMode.NearestNeighbor);
 
         _shade = new Path { Fill = Shade, IsHitTestVisible = false };
         _box = new Rectangle { Stroke = Accent, StrokeThickness = 1, Visibility = Visibility.Collapsed, IsHitTestVisible = false, SnapsToDevicePixels = true };
@@ -388,8 +394,10 @@ internal sealed class RegionOverlay : Window
         // The frozen desktop, the selection and its size label sit where they are on screen, whatever
         // way the interface reads (Services/LayoutDirection.cs). Only the hint reads in the language's direction.
         root.FlowDirection = FlowDirection.LeftToRight;
-        root.Children.Add(image);
-        root.Children.Add(canvas);
+        _picture.Children.Add(image);
+        _picture.Children.Add(canvas);
+        _picture.Children.Add(new Border { BorderBrush = Accent, BorderThickness = new Thickness(3), IsHitTestVisible = false });
+        root.Children.Add(_picture);
         _hint = new TextBlock
         {
             Text = Services.LocaleManager.Loc("Str_Capture_Keyboard"), Foreground = Brushes.White,
@@ -400,14 +408,17 @@ internal sealed class RegionOverlay : Window
         };
         AutomationProperties.SetLiveSetting(_hint, AutomationLiveSetting.Polite);
         root.Children.Add(_hint);
-        root.Children.Add(new Border { BorderBrush = Accent, BorderThickness = new Thickness(3), IsHitTestVisible = false });
         Content = root;
 
         SourceInitialized += (_, _) => PlaceOnMonitor();
         // A move onto a monitor with different scaling makes WPF apply a DPI-scaled size, so
         // place the window again once it lives on its own monitor.
         Loaded += (_, _) => { PlaceOnMonitor(); Redraw(_owner.CurrentSelection); };
-        SizeChanged += (_, _) => Redraw(_owner.CurrentSelection);
+        SizeChanged += (_, _) =>
+        {
+            if (_owner.WholeDesktop) (_picture.Width, _picture.Height) = (PictureSize.Width, PictureSize.Height);
+            Redraw(_owner.CurrentSelection);
+        };
         Closed += (_, _) => _owner.Cancel();
 
 #if WINDOWS
@@ -426,13 +437,26 @@ internal sealed class RegionOverlay : Window
 
     private static Brush Freeze(Brush b) { b.Freeze(); return b; }
 
+    /// <summary>How large the frozen desktop is drawn: over the whole window, or as large as fits when it holds more than the
+    /// one monitor.</summary>
+    private Size PictureSize
+    {
+        get
+        {
+            if (!_owner.WholeDesktop) return new Size(ActualWidth, ActualHeight);
+            double fit = Math.Min(ActualWidth / Monitor.Width, ActualHeight / Monitor.Height);
+            return new Size(Monitor.Width * fit, Monitor.Height * fit);
+        }
+    }
+
 #if !WINDOWS
     /// <summary>The desktop pixel under a pointer event: this monitor's corner plus the event's place in
-    /// the window, scaled from layout units to the monitor's pixels.</summary>
+    /// the picture, scaled from layout units to the monitor's pixels.</summary>
     private Win32.POINT DesktopPoint(MouseEventArgs e)
     {
-        var at = e.GetPosition(this);
-        double sx = ActualWidth > 0 ? Monitor.Width / ActualWidth : 1, sy = ActualHeight > 0 ? Monitor.Height / ActualHeight : 1;
+        var at = e.GetPosition(_picture);
+        var size = PictureSize;
+        double sx = size.Width > 0 ? Monitor.Width / size.Width : 1, sy = size.Height > 0 ? Monitor.Height / size.Height : 1;
         return new Win32.POINT
         {
             X = Monitor.Left + (int)Math.Clamp(Math.Floor(at.X * sx), 0, Monitor.Width - 1),
@@ -454,7 +478,7 @@ internal sealed class RegionOverlay : Window
 
     /// <summary>Draws this monitor's part of the shared selection. Selection coordinates are
     /// physical; this window's layout is in device-independent units, so scale by the ratio of
-    /// its actual size to the monitor's pixel size.</summary>
+    /// the picture's drawn size to the monitor's pixel size.</summary>
     public void Redraw(Win32.RECT? selection)
     {
         bool targetMode = _owner.Mode is CaptureMode.Window or CaptureMode.Monitor;
@@ -468,7 +492,7 @@ internal sealed class RegionOverlay : Window
         }
         _hint.Visibility = _owner.Mode is CaptureMode.Region or CaptureMode.Qr or CaptureMode.Window or CaptureMode.Monitor
             ? Visibility.Visible : Visibility.Collapsed;
-        double w = ActualWidth, h = ActualHeight;
+        double w = PictureSize.Width, h = PictureSize.Height;
         if (w <= 0 || h <= 0) return;
         double sx = w / Monitor.Width, sy = h / Monitor.Height;
         var full = new RectangleGeometry(new Rect(0, 0, w, h));

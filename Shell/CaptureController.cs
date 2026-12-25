@@ -165,6 +165,15 @@ internal sealed partial class CaptureController
                     }
                     break;
                 case CaptureMode.Monitor:
+#if !WINDOWS
+                    // Wayland doesn't say which monitor the pointer is on, so a click picks one.
+                    if (DesktopSession.IsWayland && frozen.Monitors.Count > 1)
+                    {
+                        if (await new RegionSelector(frozen, mode: mode) { WholeDesktop = true }.RunAsync() is not { } clicked) return;
+                        result = frozen.Crop(clicked);
+                        break;
+                    }
+#endif
                     Win32.GetCursorPos(out var p);
                     result = frozen.Crop(frozen.MonitorAt(p).Bounds);
                     source = frozen.WindowAt(p)?.Handle ?? IntPtr.Zero;
