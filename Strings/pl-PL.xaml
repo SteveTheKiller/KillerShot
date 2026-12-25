@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">W trybach Automatycznie i Programowe okno rysuje procesor, a tryb Sprzętowe używa karty graficznej. Zmiany działają od następnego uruchomienia KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">Moduł v4l2loopback jest załadowany, ale dodanie do niego kamery wymaga narzędzia v4l2loopback-ctl. Zainstaluj v4l2loopback-utils ze swojej dystrybucji i uruchom kamerę ponownie.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Potrzebna jest część GStreamera, która nie jest zainstalowana. Zainstaluj {0} za pomocą menedżera pakietów i spróbuj ponownie.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer nie mógł zapisać nagrania.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Pulpit odmówił lub nie odpowiedział. Sprawdź w jego ustawieniach, czy KillerShot może przechwytywać ekran, i spróbuj ponownie.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Okno udostępniania pulpitu zostało zamknięte, więc nic nie przechwycono.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot nie odpowiada</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot jest już uruchomiony. Poczekaj chwilę i spróbuj ponownie.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Pulpit Wayland udostępnia jeden ekran naraz, więc nagranie nie może objąć więcej niż jednego.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Udostępniony ekran nie jest tym, który ma być nagrany. Wybierz ekran, na którym znajduje się zaznaczony obszar.</sys:String>
 </ResourceDictionary>

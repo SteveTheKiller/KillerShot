@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automatisk och Programvara ritar fönstret med processorn, och Maskinvara använder grafikkortet. Ändringarna gäller nästa gång KillerShot startas.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback är laddad, men för att lägga till en kamera behövs dess verktyg v4l2loopback-ctl. Installera v4l2loopback-utils från din distribution och starta kameran igen.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Det här behöver en del av GStreamer som inte är installerad. Installera {0} med pakethanteraren och försök igen.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer kunde inte skriva inspelningen.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Skrivbordet nekade eller svarade inte. Kontrollera i skrivbordets inställningar att KillerShot får spela in skärmen och försök igen.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Skrivbordets delningsfönster stängdes, så ingenting spelades in.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot svarar inte</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot körs redan. Vänta en stund och försök igen.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Ett Wayland-skrivbord delar en skärm i taget, så en inspelning kan inte omfatta flera.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Skärmen du delade är inte den som ska spelas in. Välj skärmen där det valda området finns.</sys:String>
 </ResourceDictionary>

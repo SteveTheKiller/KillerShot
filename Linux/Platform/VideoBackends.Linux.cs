@@ -306,7 +306,7 @@ internal sealed class Mp4Encoder : IVideoSink
     {
         string detail;
         lock (_log) detail = _log.ToString().Trim();
-        return new InvalidOperationException("GStreamer could not write the recording." + (detail.Length > 0 ? " " + detail : ""), inner);
+        return new InvalidOperationException(Services.LocaleManager.Loc("Str_Gst_Failed") + (detail.Length > 0 ? " " + detail : ""), inner);
     }
 
     private static string[] Aac(int bitrate)

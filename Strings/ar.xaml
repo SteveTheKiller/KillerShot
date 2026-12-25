@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">يرسم الخياران «تلقائي» و«البرمجيات» النافذة بالمعالج، ويستخدم خيار «الأجهزة» بطاقة الرسوميات. تُطبَّق التغييرات عند تشغيل KillerShot في المرة التالية.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">وحدة v4l2loopback محمّلة، لكن إضافة كاميرا إليها تحتاج إلى أداتها v4l2loopback-ctl. ثبّت v4l2loopback-utils من توزيعتك ثم شغّل الكاميرا مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">يتطلب هذا جزءًا غير مثبت من GStreamer. ثبّت {0} باستخدام مدير الحزم ثم حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">تعذّر على GStreamer كتابة التسجيل.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">رفض سطح المكتب الطلب أو لم يستجب. تحقق في إعداداته من السماح لـ KillerShot بالتقاط الشاشة، ثم حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">أُغلقت نافذة المشاركة الخاصة بسطح المكتب، لذلك لم يُلتقط شيء.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot لا يستجيب</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot قيد التشغيل بالفعل. انتظر لحظة ثم حاول مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">يشارك سطح مكتب Wayland شاشة واحدة في كل مرة، لذلك لا يمكن أن يشمل التسجيل أكثر من شاشة.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">الشاشة التي شاركتها ليست الشاشة المطلوب تسجيلها. اختر الشاشة التي تقع عليها المنطقة المحددة.</sys:String>
 </ResourceDictionary>

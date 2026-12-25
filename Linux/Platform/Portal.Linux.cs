@@ -3,7 +3,10 @@ using Tmds.DBus.Protocol;
 namespace KillerShot.Capture;
 
 /// <summary>The person said no in the desktop's own dialog.</summary>
-internal sealed class PortalCancelledException() : InvalidOperationException("Cancelled on the desktop.");
+internal sealed class PortalCancelledException(string message = "Cancelled on the desktop.") : InvalidOperationException(message);
+
+/// <summary>The desktop said no by itself, or nothing in time.</summary>
+internal sealed class PortalRefusedException(string message) : InvalidOperationException(message);
 
 /// <summary>
 /// One desktop portal request (org.freedesktop.portal.Request): the portal answers a call through a
@@ -34,11 +37,19 @@ internal static class Portal
             answer => { if (answer.HasValue) done.TrySetResult(answer.Value); }, emitOnCapturedContext: false).ConfigureAwait(false);
         await bus.CallMethodAsync(call).ConfigureAwait(false);
         var finished = await Task.WhenAny(done.Task, Task.Delay(wait)).ConfigureAwait(false);
-        if (finished != done.Task) throw new InvalidOperationException("The desktop did not answer.");
+        if (finished != done.Task) throw new PortalRefusedException("The desktop did not answer.");
         var (code, results) = await done.Task.ConfigureAwait(false);
         if (code == 1) throw new PortalCancelledException();
-        if (code != 0) throw new InvalidOperationException("The desktop refused.");
+        if (code != 0) throw new PortalRefusedException("The desktop refused.");
         return results;
+    }
+
+    /// <summary>The same for a request to see the screen. The person reads why it failed, so that is in the app's language.</summary>
+    public static async Task<Dictionary<string, VariantValue>> RequestScreenAsync(DBusConnection bus, string token, MessageBuffer call, TimeSpan wait)
+    {
+        try { return await RequestAsync(bus, token, call, wait).ConfigureAwait(false); }
+        catch (PortalCancelledException) { throw new PortalCancelledException(Services.LocaleManager.Loc("Str_Cap_PortalCancelled")); }
+        catch (PortalRefusedException error) { throw new InvalidOperationException(Services.LocaleManager.Loc("Str_Cap_PortalRefused"), error); }
     }
 
     /// <summary>KillerShot's app id, which is also its desktop file's name.</summary>

@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">במצבים אוטומטי ותוכנה המעבד מצייר את החלון, ובמצב חומרה נעשה שימוש בכרטיס המסך. השינויים יחולו בפעם הבאה ש-KillerShot יופעל.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">המודול v4l2loopback נטען, אבל כדי להוסיף לו מצלמה צריך את הכלי v4l2loopback-ctl. יש להתקין את v4l2loopback-utils מההפצה ולהפעיל את המצלמה שוב.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">לשם כך נדרש חלק של GStreamer שאינו מותקן. התקינו את {0} בעזרת מנהל החבילות ונסו שוב.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">הכתיבה של ההקלטה ב-GStreamer נכשלה.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">שולחן העבודה סירב או לא הגיב. בדקו בהגדרות שלו ש-KillerShot מורשה לצלם את המסך ונסו שוב.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">חלון השיתוף של שולחן העבודה נסגר, ולכן שום דבר לא צולם.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot אינו מגיב</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot כבר פועל. המתינו רגע ונסו שוב.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">שולחן עבודה של Wayland משתף מסך אחד בכל פעם, ולכן הקלטה לא יכולה לכלול יותר ממסך אחד.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">המסך ששיתפתם אינו המסך שיש להקליט. בחרו את המסך שבו נמצא האזור שנבחר.</sys:String>
 </ResourceDictionary>

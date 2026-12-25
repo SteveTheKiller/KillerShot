@@ -952,6 +952,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Samodejno in Programsko rišeta okno s procesorjem, Strojno pa uporablja grafično kartico. Spremembe začnejo veljati ob naslednjem zagonu programa KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">Modul v4l2loopback je naložen, a za dodajanje kamere potrebuje svoje orodje v4l2loopback-ctl. Namestite v4l2loopback-utils iz svoje distribucije in znova zaženite kamero.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Za to je potreben del programa GStreamer, ki ni nameščen. Namesti {0} z upraviteljem paketov in poskusi znova.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">Programu GStreamer ni uspelo zapisati videoposnetka.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Namizje je zavrnilo zahtevo ali se ni odzvalo. V njegovih nastavitvah preveri, ali sme KillerShot zajemati zaslon, in poskusi znova.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Okno namizja za skupno rabo je bilo zaprto, zato ni bilo nič zajeto.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot se ne odziva</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot se že izvaja. Počakaj trenutek in poskusi znova.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Namizje Wayland deli po en zaslon naenkrat, zato posnetek ne more zajeti več zaslonov.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Zaslon v skupni rabi ni tisti, ki ga je treba posneti. Izberi zaslon, na katerem je izbrano območje.</sys:String>
 </ResourceDictionary>

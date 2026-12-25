@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Možnosti Automaticky a Software vykreslují okno procesorem, Hardware používá grafickou kartu. Změny platí při příštím spuštění KillerShotu.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">Modul v4l2loopback je načtený, ale k přidání kamery je potřeba jeho nástroj v4l2loopback-ctl. Nainstalujte v4l2loopback-utils ze své distribuce a spusťte kameru znovu.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">K tomu je potřeba část GStreameru, která není nainstalovaná. Nainstalujte {0} pomocí správce balíčků a zkuste to znovu.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreameru se nepodařilo zapsat nahrávku.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Vaše prostředí žádost odmítlo nebo neodpovědělo. Zkontrolujte v jeho nastavení, že KillerShot smí snímat obrazovku, a zkuste to znovu.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Okno prostředí pro sdílení bylo zavřeno, takže se nic nezachytilo.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot neodpovídá</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot už běží. Chvíli počkejte a zkuste to znovu.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Plocha Wayland sdílí vždy jen jednu obrazovku, takže nahrávka nemůže zabírat víc než jednu.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Sdílená obrazovka není ta, která se má nahrávat. Vyberte obrazovku, na které je zvolená oblast.</sys:String>
 </ResourceDictionary>

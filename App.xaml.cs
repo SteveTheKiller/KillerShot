@@ -337,7 +337,9 @@ public partial class App : Application
         {
             code = 1;
             InitializeKit();
-            new Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_FailedTitle"), ex.Message,
+            bool silent = ex is TimeoutException;
+            new Controls.ConfirmDialog(LocaleManager.Loc(silent ? "Str_Tray_NotAnsweringTitle" : "Str_Tray_FailedTitle"),
+                silent ? LocaleManager.Loc("Str_Tray_NotAnswering") : ex.Message,
                 LocaleManager.Loc("Str_Btn_OK"), LocaleManager.Loc("Str_Btn_Cancel")).ShowDialog();
         }
         Shutdown(code);

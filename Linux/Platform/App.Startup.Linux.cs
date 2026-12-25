@@ -144,7 +144,9 @@ public partial class App
             code = 1;
             Console.Error.WriteLine(error.Message);
             InitializeKit();
-            new KillerShot.Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_FailedTitle"), error.Message,
+            bool silent = error is TimeoutException;
+            new KillerShot.Controls.ConfirmDialog(LocaleManager.Loc(silent ? "Str_Tray_NotAnsweringTitle" : "Str_Tray_FailedTitle"),
+                silent ? LocaleManager.Loc("Str_Tray_NotAnswering") : error.Message,
                 LocaleManager.Loc("Str_Btn_OK"), LocaleManager.Loc("Str_Btn_Cancel")).ShowDialog();
         }
         (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown(code);

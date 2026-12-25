@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Tự động và Phần mềm vẽ cửa sổ bằng bộ xử lý, còn Phần cứng dùng card đồ họa. Thay đổi có hiệu lực ở lần khởi động KillerShot tiếp theo.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback đã được nạp, nhưng để thêm camera vào đó cần công cụ v4l2loopback-ctl. Hãy cài v4l2loopback-utils từ bản phân phối của bạn rồi bật lại camera.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Việc này cần một phần của GStreamer chưa được cài. Hãy cài {0} bằng trình quản lý gói rồi thử lại.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer không ghi được bản quay.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Màn hình nền của bạn đã từ chối hoặc không phản hồi. Hãy kiểm tra trong cài đặt của màn hình nền xem KillerShot có được phép chụp màn hình không rồi thử lại.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Cửa sổ chia sẻ của màn hình nền đã bị đóng, nên không chụp được gì.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot không phản hồi</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot đang chạy rồi. Hãy đợi một lát rồi thử lại.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Màn hình nền Wayland mỗi lần chỉ chia sẻ một màn hình, nên một bản quay không thể gồm nhiều màn hình.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Màn hình bạn đã chia sẻ không phải là màn hình cần quay. Hãy chọn màn hình có vùng đã chọn.</sys:String>
 </ResourceDictionary>

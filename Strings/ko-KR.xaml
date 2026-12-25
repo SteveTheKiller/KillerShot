@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">자동과 소프트웨어는 프로세서로 창을 그리고, 하드웨어는 그래픽 카드를 사용합니다. 변경 사항은 다음에 KillerShot을 시작할 때 적용됩니다.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback이 로드되어 있지만 카메라를 추가하려면 v4l2loopback-ctl 도구가 필요합니다. 배포판에서 v4l2loopback-utils를 설치한 다음 카메라를 다시 시작하세요.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">여기에 필요한 GStreamer 구성 요소가 설치되어 있지 않습니다. 패키지 관리자로 {0}을(를) 설치한 다음 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer가 녹화를 저장하지 못했습니다.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">데스크톱이 요청을 거부했거나 응답하지 않았습니다. 데스크톱 설정에서 KillerShot의 화면 캡처가 허용되어 있는지 확인한 다음 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">데스크톱의 공유 창이 닫혀서 아무것도 캡처하지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot이 응답하지 않습니다</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot이 이미 실행 중입니다. 잠시 기다린 다음 다시 시도하세요.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Wayland 데스크톱은 한 번에 화면 하나만 공유하므로 여러 화면을 함께 녹화할 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">공유한 화면이 녹화할 화면이 아닙니다. 선택한 영역이 있는 화면을 고르세요.</sys:String>
 </ResourceDictionary>

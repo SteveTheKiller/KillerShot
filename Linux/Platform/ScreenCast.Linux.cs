@@ -108,7 +108,7 @@ internal sealed class ScreenCastStream : IDisposable
         try
         {
             string token = Portal.Token();
-            var created = await Portal.RequestAsync(bus, token, CreateSession(bus, token), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            var created = await Portal.RequestScreenAsync(bus, token, CreateSession(bus, token), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             string session = created.TryGetValue("session_handle", out var h) ? Portal.Text(h) ?? "" : "";
             if (session.Length == 0) throw new InvalidOperationException("The desktop opened no screen sharing session.");
             // Stopping from the desktop's own sharing button closes the session and leaves pipewiresrc running.
@@ -116,10 +116,10 @@ internal sealed class ScreenCastStream : IDisposable
             await bus.AddMatchAsync(new MatchRule { Type = MessageType.Signal, Path = session, Interface = "org.freedesktop.portal.Session", Member = "Closed" },
                 _ => { over.TrySetResult(); }, emitOnCapturedContext: false).ConfigureAwait(false);
             token = Portal.Token();
-            await Portal.RequestAsync(bus, token, SelectSources(bus, session, token, cursor, types, tokenKey), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+            await Portal.RequestScreenAsync(bus, token, SelectSources(bus, session, token, cursor, types, tokenKey), TimeSpan.FromSeconds(30)).ConfigureAwait(false);
             token = Portal.Token();
             // The sharing dialog waits on the person, the first time.
-            var started = await Portal.RequestAsync(bus, token, Start(bus, session, token), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
+            var started = await Portal.RequestScreenAsync(bus, token, Start(bus, session, token), TimeSpan.FromMinutes(5)).ConfigureAwait(false);
             var (node, w, hgt, position) = FirstStream(started);
             bool told = position != null && w > 0 && hgt > 0;
             var (x, y) = position ?? (0, 0);

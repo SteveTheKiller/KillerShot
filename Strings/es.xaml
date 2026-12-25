@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automático y Software dibujan la ventana con el procesador, y Hardware usa la tarjeta gráfica. Los cambios se aplican la próxima vez que se inicie KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback está cargado, pero para añadirle una cámara hace falta su herramienta v4l2loopback-ctl. Instala v4l2loopback-utils desde tu distribución e inicia la cámara de nuevo.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Esto necesita una parte de GStreamer que no está instalada. Instala {0} con tu gestor de paquetes e inténtalo de nuevo.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer no pudo escribir la grabación.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Tu escritorio se negó o no respondió. Comprueba en su configuración que KillerShot puede capturar la pantalla e inténtalo de nuevo.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Se cerró la ventana para compartir del escritorio, así que no se capturó nada.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot no responde</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot ya se está ejecutando. Espera un momento e inténtalo de nuevo.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Un escritorio Wayland comparte una sola pantalla a la vez, así que una grabación no puede abarcar más de una.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">La pantalla que compartiste no es la que se va a grabar. Elige la pantalla donde está el área seleccionada.</sys:String>
 </ResourceDictionary>

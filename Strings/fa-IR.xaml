@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">حالت‌های خودکار و نرم‌افزاری پنجره را با پردازنده رسم می‌کنند و حالت سخت‌افزاری از کارت گرافیک استفاده می‌کند. تغییرات دفعه بعد که KillerShot اجرا شود اعمال می‌شوند.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">ماژول v4l2loopback بارگذاری شده است، اما افزودن دوربین به آن به ابزار v4l2loopback-ctl نیاز دارد. v4l2loopback-utils را از توزیع خود نصب کنید و دوباره دوربین را روشن کنید.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">این کار به بخشی از GStreamer نیاز دارد که نصب نیست. {0} را با مدیر بسته نصب کنید و دوباره امتحان کنید.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer نتوانست ضبط را ذخیره کند.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">میزکار شما درخواست را رد کرد یا پاسخ نداد. در تنظیمات آن بررسی کنید که KillerShot اجازه گرفتن تصویر صفحه را داشته باشد و دوباره امتحان کنید.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">پنجره اشتراک‌گذاری میزکار بسته شد، بنابراین چیزی گرفته نشد.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot پاسخ نمی‌دهد</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot از قبل در حال اجراست. کمی صبر کنید و دوباره امتحان کنید.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">میزکار Wayland هر بار فقط یک نمایشگر را به اشتراک می‌گذارد، بنابراین یک ضبط نمی‌تواند بیش از یک نمایشگر را در بر بگیرد.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">نمایشگری که به اشتراک گذاشتید همانی نیست که باید ضبط شود. نمایشگری را انتخاب کنید که ناحیه انتخاب‌شده روی آن است.</sys:String>
 </ResourceDictionary>

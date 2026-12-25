@@ -964,6 +964,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automatic and Software draw the window with the processor, and Hardware uses the graphics card. Changes apply the next time KillerShot starts.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback is loaded, but adding a camera to it needs its v4l2loopback-ctl tool. Install v4l2loopback-utils from your distribution and start the camera again.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">This needs a part of GStreamer that isn't installed. Install {0} with your package manager and try again.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer couldn't write the recording.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Your desktop refused or didn't answer. Check in its settings that KillerShot may capture the screen, and try again.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">The desktop's sharing window was closed, so nothing was captured.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot isn't answering</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot is already running. Wait a moment and try again.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">A Wayland desktop shares one screen at a time, so a recording can't cover more than one.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">The screen you shared isn't the one to record. Choose the screen the picked area is on.</sys:String>
 </ResourceDictionary>

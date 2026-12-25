@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Az Automatikus és a Szoftveres mód a processzorral rajzolja az ablakot, a Hardveres a videokártyát használja. A változás a KillerShot következő indításakor lép életbe.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">A v4l2loopback be van töltve, de a kamera hozzáadásához a v4l2loopback-ctl eszköze is kell. Telepítse a v4l2loopback-utils csomagot a disztribúciójából, majd indítsa újra a kamerát.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Ehhez a GStreamer egy olyan része kell, amely nincs telepítve. Telepítse a csomagkezelővel a következőt, majd próbálja újra: {0}.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">A GStreamer nem tudta kiírni a felvételt.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Az asztali környezet elutasította a kérést, vagy nem válaszolt. Ellenőrizze a beállításaiban, hogy a KillerShot rögzítheti-e a képernyőt, majd próbálja újra.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Az asztali környezet megosztási ablakát bezárták, ezért semmi sem lett rögzítve.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">A KillerShot nem válaszol</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">A KillerShot már fut. Várjon egy kicsit, majd próbálja újra.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">A Wayland asztal egyszerre egy képernyőt oszt meg, ezért egy felvétel nem terjedhet ki többre.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Nem azt a képernyőt osztotta meg, amelyet rögzíteni kell. Válassza azt a képernyőt, amelyen a kijelölt terület van.</sys:String>
 </ResourceDictionary>

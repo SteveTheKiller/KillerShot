@@ -1,12 +1,17 @@
+using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
+using System.Text;
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
+using Tmds.DBus.Protocol;
 
-// What KillerShot says on Linux when a recording, a scene or the camera can't start: in the app's language, from the threads
-// that find it out, and with the name of what to install. Stopping the camera works while its password is asked for. It drives
-// the built Linux app without a display and without GStreamer, and opens no window. Run it on Linux:
+// What KillerShot says on Linux when a picture, a recording, a scene or the camera fails: in the app's language, from the
+// threads that find it out, and with the name of what to install. Stopping the camera works while its password is asked for.
+// It drives the built Linux app without a display and without GStreamer, on a session bus of its own with a stand-in for the
+// desktop, and opens no window. Run it on Linux with dbus-daemon installed:
 //   dotnet LinuxMessages.dll <folder with KillerShot.dll>
 internal static class Program
 {
@@ -16,7 +21,15 @@ internal static class Program
     private static int Main(string[] args)
     {
         string folder = Path.GetFullPath(args[0]), work = Directory.CreateTempSubdirectory("kst-messages").FullName;
-        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
+        using var daemon = Parts.Need(Process.Start(new ProcessStartInfo("dbus-daemon", "--session --nofork --print-address=1 --address=unix:tmpdir=/tmp") { RedirectStandardOutput = true }), "dbus-daemon");
+        try { return Run(folder, work, Parts.Need(daemon.StandardOutput.ReadLine(), "the address of dbus-daemon")); }
+        finally { daemon.Kill(); }
+    }
+
+    private static int Run(string folder, string work, string address)
+    {
+        Environment.SetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS", address);
+        Environment.SetEnvironmentVariable("XDG_DATA_HOME", work);   // a program that asks the desktop leaves a menu entry there
         Environment.SetEnvironmentVariable("PATH", work);   // no GStreamer, whatever this computer has
         AssemblyLoadContext.Default.Resolving += (context, name) =>
             File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
@@ -38,6 +51,17 @@ internal static class Program
         var locales = T("LocaleManager");
         Type gst = T("Gst"), encoder = T("Mp4Encoder"), camera = T("SceneCamera");
         string Text(string key) => (string)Parts.Need(Parts.RunStatic(locales, "Loc", key));
+        using var bus = new DBusConnection(address);
+        var desktop = new Desktop();
+        Task.Run(async () =>
+        {
+            await bus.ConnectAsync();
+            bus.AddMethodHandler(desktop);
+            await bus.RequestNameAsync("org.freedesktop.portal.Desktop", RequestNameOptions.None);
+        }).GetAwaiter().GetResult();
+        string Picture(uint answer) { desktop.Answer = answer; return Refusal(() => Parts.RunStatic(T("ScreenshotPortal"), "Grab")); }
+        object writer = RuntimeHelpers.GetUninitializedObject(encoder);
+        Parts.Set(writer, "_log", new StringBuilder("No space left on device"));
         // Each message, and what has to be in it in every language.
         var messages = new (string What, string Names, Func<string> Say)[]
         {
@@ -48,6 +72,11 @@ internal static class Program
             ("no sound plugin", "gstreamer1.0-pulseaudio", () => Refusal(() => Parts.Run(Parts.Need(Activator.CreateInstance(T("PulseSource"), [(object)true])), "Start"))),
             ("no v4l2loopback","v4l2loopback-dkms", () => Text((string)Parts.Need(Parts.RunStatic(camera, "Needs", false)))),
             ("v4l2loopback without its tool", "v4l2loopback-utils", () => Text((string)Parts.Need(Parts.RunStatic(camera, "Needs", true)))),
+            ("the desktop refused a picture", "KillerShot", () => Picture(2)),
+            ("the person closed the desktop's prompt", "", () => Picture(1)),
+            ("GStreamer couldn't write the recording", "GStreamer", () => ((Exception)Parts.Need(Parts.Run(writer, "Failed", [null]))).Message.Replace(" No space left on device", "")),
+            ("the running copy doesn't answer", "KillerShot", () => Text("Str_Tray_NotAnsweringTitle")),
+            ("and what to do about it", "KillerShot", () => Text("Str_Tray_NotAnswering")),
             ("no screenshot portal", "xdg-desktop-portal", () => Text("Str_Cap_PortalMissing")),
             ("more than one screen on Wayland", "Wayland", () => Text("Str_Cast_OneScreen")),
             ("another screen was shared", "", () => Text("Str_Cast_WrongScreen")),
@@ -114,6 +143,32 @@ internal static class Program
         Directory.Delete(work, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
+    }
+
+    /// <summary>Takes a picture's request as the desktop does, and answers 1 when the person closed the prompt, 2 when it refuses.</summary>
+    private sealed class Desktop : IPathMethodHandler
+    {
+        internal volatile uint Answer;
+        public string Path => "/org/freedesktop/portal/desktop";
+        public bool HandlesChildPaths => false;
+
+        public ValueTask HandleMethodAsync(MethodContext context)
+        {
+            if (context.Request.MemberAsString != "Screenshot") { context.ReplyUnknownMethodError(); return default; }
+            var asked = context.Request.GetBodyReader();
+            asked.ReadString();
+            string token = asked.ReadDictionaryOfStringToVariantValue()["handle_token"].GetString();
+            string request = $"{Path}/request/{Parts.Need(context.Request.SenderAsString).TrimStart(':').Replace('.', '_')}/{token}";
+            using var reply = context.CreateReplyWriter("o");
+            reply.WriteObjectPath(request);
+            context.Reply(reply.CreateMessage());
+            using var signal = context.Connection.GetMessageWriter();
+            signal.WriteSignalHeader(null, request, "org.freedesktop.portal.Request", "Response", "ua{sv}");
+            signal.WriteUInt32(Answer);
+            signal.WriteDictionaryEnd(signal.WriteDictionaryStart());
+            context.Connection.TrySendMessage(signal.CreateMessage());
+            return default;
+        }
     }
 
     /// <summary>The sentence a refused start gives.</summary>

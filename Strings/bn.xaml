@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">স্বয়ংক্রিয় ও সফটওয়্যার মোডে প্রসেসর উইন্ডো আঁকে, আর হার্ডওয়্যার মোডে গ্রাফিক্স কার্ড ব্যবহার হয়। পরিবর্তন পরের বার KillerShot চালু হলে কার্যকর হবে।</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback লোড করা আছে, কিন্তু এতে ক্যামেরা যোগ করতে এর v4l2loopback-ctl টুল দরকার। আপনার ডিস্ট্রিবিউশন থেকে v4l2loopback-utils ইনস্টল করে আবার ক্যামেরা চালু করুন।</sys:String>
     <sys:String x:Key="Str_Gst_Missing">এর জন্য GStreamer-এর এমন একটি অংশ দরকার যা ইনস্টল করা নেই। প্যাকেজ ম্যানেজার দিয়ে {0} ইনস্টল করে আবার চেষ্টা করুন।</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer রেকর্ডিংটি লিখতে পারেনি।</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">আপনার ডেস্কটপ অনুরোধটি প্রত্যাখ্যান করেছে বা সাড়া দেয়নি। এর সেটিংসে দেখুন KillerShot-এর স্ক্রিন ক্যাপচার করার অনুমতি আছে কি না, তারপর আবার চেষ্টা করুন।</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">ডেস্কটপের শেয়ার করার উইন্ডোটি বন্ধ করা হয়েছে, তাই কিছুই ক্যাপচার হয়নি।</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot সাড়া দিচ্ছে না</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot আগে থেকেই চলছে। একটু অপেক্ষা করে আবার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Wayland ডেস্কটপ একবারে একটি মনিটর শেয়ার করে, তাই একটি রেকর্ডিংয়ে একাধিক মনিটর রাখা যায় না।</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">আপনি যে মনিটর শেয়ার করেছেন সেটি রেকর্ড করার মনিটর নয়। বেছে নেওয়া এলাকাটি যে মনিটরে আছে সেটি বেছে নিন।</sys:String>
 </ResourceDictionary>

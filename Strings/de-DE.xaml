@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automatisch und Software zeichnen das Fenster mit dem Prozessor, Hardware nutzt die Grafikkarte. Änderungen gelten ab dem nächsten Start von KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback ist geladen, aber um eine Kamera hinzuzufügen, wird dessen Programm v4l2loopback-ctl gebraucht. Installieren Sie v4l2loopback-utils aus Ihrer Distribution und starten Sie die Kamera erneut.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Dafür fehlt ein Teil von GStreamer. Installieren Sie {0} über die Paketverwaltung und versuchen Sie es erneut.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer konnte die Aufnahme nicht schreiben.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Ihr Desktop hat abgelehnt oder nicht geantwortet. Prüfen Sie in seinen Einstellungen, ob KillerShot den Bildschirm aufnehmen darf, und versuchen Sie es erneut.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Das Freigabefenster des Desktops wurde geschlossen, daher wurde nichts aufgenommen.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot antwortet nicht</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot läuft bereits. Warten Sie einen Moment und versuchen Sie es erneut.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Ein Wayland-Desktop gibt immer nur einen Bildschirm frei, eine Aufnahme kann also nicht mehrere umfassen.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Der freigegebene Bildschirm ist nicht der, der aufgenommen werden soll. Wählen Sie den Bildschirm, auf dem der ausgewählte Bereich liegt.</sys:String>
 </ResourceDictionary>

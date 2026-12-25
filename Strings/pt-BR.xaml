@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automático e Software desenham a janela com o processador, e Hardware usa a placa de vídeo. As mudanças valem na próxima vez que o KillerShot iniciar.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">O v4l2loopback está carregado, mas adicionar uma câmera a ele exige a ferramenta v4l2loopback-ctl. Instale o v4l2loopback-utils da sua distribuição e inicie a câmera de novo.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Isso precisa de uma parte do GStreamer que não está instalada. Instale {0} pelo gerenciador de pacotes e tente de novo.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">O GStreamer não conseguiu gravar o arquivo de vídeo.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Sua área de trabalho recusou ou não respondeu. Verifique nas configurações dela se o KillerShot pode capturar a tela e tente de novo.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">A janela de compartilhamento da área de trabalho foi fechada, então nada foi capturado.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">O KillerShot não responde</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">O KillerShot já está em execução. Aguarde um momento e tente de novo.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Uma área de trabalho Wayland compartilha uma tela por vez, então uma gravação não pode cobrir mais de uma.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">A tela que você compartilhou não é a que será gravada. Escolha a tela onde está a área selecionada.</sys:String>
 </ResourceDictionary>

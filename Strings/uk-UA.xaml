@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">У режимах «Автоматично» і «Програмне» вікно малює процесор, а в режимі «Апаратне» використовується відеокарта. Зміни діють з наступного запуску KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">Модуль v4l2loopback завантажено, але щоб додати до нього камеру, потрібна його утиліта v4l2loopback-ctl. Установіть v4l2loopback-utils зі свого дистрибутива й запустіть камеру знову.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Для цього потрібна частина GStreamer, якої не встановлено. Установіть {0} через менеджер пакетів і спробуйте ще раз.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer не вдалося зберегти запис.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Робочий стіл відмовив або не відповів. Перевірте в його налаштуваннях, чи дозволено KillerShot знімати екран, і спробуйте ще раз.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">Вікно спільного доступу робочого столу закрили, тому нічого не знято.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot не відповідає</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot уже запущено. Зачекайте трохи і спробуйте ще раз.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Робочий стіл Wayland надає доступ лише до одного екрана за раз, тому запис не може охоплювати кілька.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">Ви надали доступ не до того екрана, який треба записати. Виберіть екран, на якому розташована вибрана область.</sys:String>
 </ResourceDictionary>

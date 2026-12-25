@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">Automatique et Logiciel dessinent la fenêtre avec le processeur, et Matériel utilise la carte graphique. Les changements s'appliquent au prochain démarrage de KillerShot.</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback est chargé, mais il faut son outil v4l2loopback-ctl pour y ajouter une caméra. Installez v4l2loopback-utils depuis votre distribution, puis relancez la caméra.</sys:String>
     <sys:String x:Key="Str_Gst_Missing">Il manque un élément de GStreamer pour cela. Installez {0} avec votre gestionnaire de paquets, puis réessayez.</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer n'a pas pu écrire l'enregistrement.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">Votre bureau a refusé ou n'a pas répondu. Vérifiez dans ses paramètres que KillerShot peut capturer l'écran, puis réessayez.</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">La fenêtre de partage du bureau a été fermée, rien n'a donc été capturé.</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot ne répond pas</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot est déjà en cours d'exécution. Attendez un instant, puis réessayez.</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Un bureau Wayland ne partage qu'un écran à la fois, un enregistrement ne peut donc pas en couvrir plusieurs.</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">L'écran que vous avez partagé n'est pas celui à enregistrer. Choisissez l'écran où se trouve la zone sélectionnée.</sys:String>
 </ResourceDictionary>

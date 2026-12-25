@@ -61,7 +61,8 @@ internal static class Program
         look.Start();
         while (ended == null && clock.Elapsed < TimeSpan.FromSeconds(30)) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(10); }
 
-        Say($"it says that the running KillerShot didn't answer ({said})", shown == 1 && said.Contains("running KillerShot"));
+        string Loc(string key) => (string)Parts.Need(Parts.RunStatic(T("KillerShot.Services.LocaleManager"), "Loc", key));
+        Say($"it says that the running KillerShot didn't answer ({said})", shown == 1 && said.Contains(Loc("Str_Tray_NotAnsweringTitle")) && said.Contains(Loc("Str_Tray_NotAnswering")));
         Say($"and then quits with an error code ({ended?.ToString() ?? "still running"})", ended == 1);
         Say("nothing is left in the queue for later", !Directory.EnumerateFiles(Path.Combine(local, "OpenRequests")).Any());
 

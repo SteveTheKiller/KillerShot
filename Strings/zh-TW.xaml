@@ -959,6 +959,11 @@
     <sys:String x:Key="Str_About_RenderHintLinux">「自動」和「軟體」用處理器繪製視窗，「硬體」使用顯示卡。變更會在下次啟動 KillerShot 時生效。</sys:String>
     <sys:String x:Key="Str_Scene_CameraNeedsTool">v4l2loopback 已載入，但新增攝影機需要它的 v4l2loopback-ctl 工具。請從發行版安裝 v4l2loopback-utils，然後再次啟動攝影機。</sys:String>
     <sys:String x:Key="Str_Gst_Missing">所需的 GStreamer 元件尚未安裝。請用套件管理員安裝 {0}，然後再試一次。</sys:String>
+    <sys:String x:Key="Str_Gst_Failed">GStreamer 無法寫入錄影。</sys:String>
+    <sys:String x:Key="Str_Cap_PortalRefused">桌面拒絕了要求或沒有回應。請在桌面設定中確認允許 KillerShot 擷取螢幕，然後再試一次。</sys:String>
+    <sys:String x:Key="Str_Cap_PortalCancelled">桌面的分享視窗已關閉，因此沒有擷取任何內容。</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnsweringTitle">KillerShot 沒有回應</sys:String>
+    <sys:String x:Key="Str_Tray_NotAnswering">KillerShot 已在執行。請稍候片刻，然後再試一次。</sys:String>
     <sys:String x:Key="Str_Cast_OneScreen">Wayland 桌面一次只能分享一個螢幕，因此一段錄影不能涵蓋多個螢幕。</sys:String>
     <sys:String x:Key="Str_Cast_WrongScreen">你分享的螢幕不是要錄製的螢幕。請選擇所選區域所在的螢幕。</sys:String>
 </ResourceDictionary>

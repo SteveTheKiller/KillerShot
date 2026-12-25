@@ -49,7 +49,7 @@ internal static class ScreenshotPortal
         using var bus = await Portal.ConnectAsync().ConfigureAwait(false);
         string token = Portal.Token();
         // A first capture can wait on the desktop's own permission prompt.
-        var results = await Portal.RequestAsync(bus, token, Call(bus, token), TimeSpan.FromSeconds(60)).ConfigureAwait(false);
+        var results = await Portal.RequestScreenAsync(bus, token, Call(bus, token), TimeSpan.FromSeconds(60)).ConfigureAwait(false);
         if (!results.TryGetValue("uri", out var uri) || !Uri.TryCreate(uri.GetString(), UriKind.Absolute, out var address) || !address.IsFile)
             throw new InvalidOperationException("The desktop's screenshot came back without a file.");
         return address.LocalPath;
