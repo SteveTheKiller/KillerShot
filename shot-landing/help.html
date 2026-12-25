@@ -60,8 +60,10 @@ html[dir="rtl"] .kbd-row .k { direction: ltr; text-align: right; }
 @media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } }
 /* Interactive keyboard map, the treatment Killendar's technical page and KillerPDF's help page use,
    driven by the binding table in Shell/ShortcutsOverlay.cs. Neon category colors match the app's
-   KsCat brushes; layer tabs, and hover for the action. */
-.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#8c1eff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 6px 0 30px; }
+   KsCat brushes, and the violet is lighter where a theme's keys are; layer tabs, and hover for the action. */
+.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#c38aff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 6px 0 30px; }
+html:is([data-theme="ectoplasm"], [data-theme="delirium"], [data-theme="sepulchre"], [data-theme="mourning"]) .kbmap { --kc-nav:#d6aeff; }
+html:is([data-theme="decay"], [data-theme="malaise"]) .kbmap { --kc-nav:#dcbcff; }
 html[data-theme="hc"] .kbmap { --kc-nav:#a64dff; }
 html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav:#6a11cc; --kc-appt:#a67c00; --kc-help:#128c07; }
 .kbmap-layers { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
