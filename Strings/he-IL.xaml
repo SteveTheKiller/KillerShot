@@ -148,7 +148,7 @@
     <sys:String x:Key="Str_Btn_OK">אישור</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">צילום, עריכה וארגון של צילומי מסך באלבום מוצפן עבור Windows ו-Linux. כלי שירות בקוד פתוח ברישיון GPLv3 מבית </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">אלבום צילומי מסך מוצפן ומצלמה וירטואלית עבור Windows ו-Linux. כלי שירות בקוד פתוח ברישיון GPLv3 מבית </sys:String>
     <sys:String x:Key="Str_About_Rendering">עיבוד גרפי</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">אוטומטי</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">חומרה</sys:String>

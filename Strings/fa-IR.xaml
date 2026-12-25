@@ -148,7 +148,7 @@
     <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ضبط، ویرایش و سازماندهی تصاویر صفحه در یک آلبوم رمزگذاری‌شده برای Windows و Linux. یک ابزار GPLv3 از </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">یک آلبوم رمزگذاری‌شده برای تصاویر صفحه و یک دوربین مجازی برای Windows و Linux. یک ابزار GPLv3 از </sys:String>
     <sys:String x:Key="Str_About_Rendering">رندرینگ</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">خودکار</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">سخت‌افزاری</sys:String>

@@ -148,7 +148,7 @@
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
 
     <!-- KillerShot -->
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">التقاط لقطات الشاشة وتحريرها وتنظيمها في ألبوم مشفّر لنظامي Windows وLinux. أداة بترخيص GPLv3 من </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">ألبوم لقطات شاشة مشفّر وكاميرا افتراضية لنظامي Windows وLinux. أداة بترخيص GPLv3 من </sys:String>
     <sys:String x:Key="Str_About_Rendering">العرض</sys:String>
     <sys:String x:Key="Str_About_RenderAuto">تلقائي</sys:String>
     <sys:String x:Key="Str_About_RenderHardware">الأجهزة</sys:String>
