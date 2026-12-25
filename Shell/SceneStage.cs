@@ -86,7 +86,16 @@ internal sealed class SceneStage :
         draw.DrawRectangle(Brushes.Transparent, null, new Rect(-HandleSize, -HandleSize, ActualWidth + HandleSize * 2, ActualHeight + HandleSize * 2));
         if (_scene == null) return;
         foreach (var source in _scene.Sources.Where(s => s.Visible))
-            if (MessageOf(source) is { } message) DrawMessage(draw, RectOf(source.Place), source.Kind, message);
+            if (MessageOf(source) is { } message)
+            {
+                // The live picture is under this one, so whatever is in front of the source is left out of its message.
+                Geometry open = new RectangleGeometry(RectOf(source.Place));
+                foreach (var front in _scene.InFrontOf(source).Where(s => MessageOf(s) == null))
+                    open = new CombinedGeometry(GeometryCombineMode.Exclude, open, OutlineOf(front));
+                draw.PushClip(open);
+                DrawMessage(draw, RectOf(source.Place), source.Kind, message);
+                draw.Pop();
+            }
         if (Current is not { } current) return;
         var accent = TryFindResource("SelectionAccent") as Brush ?? Brushes.White;
         var box = RectOf(current.Place);
@@ -95,9 +104,18 @@ internal sealed class SceneStage :
             draw.DrawRectangle(Brushes.White, new Pen(accent, 1.5), Square(HandleAt(box, x, y), HandleSize));
     }
 
+    /// <summary>The shape a source is cut to, as SceneCompositor draws it.</summary>
+    private Geometry OutlineOf(SceneSource source)
+    {
+        var box = RectOf(source.Place);
+        double small = Math.Min(box.Width, box.Height), round = source.Shape == SourceShape.Rounded ? small * SceneCompositor.Rounding : 0;
+        return source.Shape == SourceShape.Circle
+            ? new EllipseGeometry(new Point(box.Left + box.Width / 2, box.Top + box.Height / 2), small / 2, small / 2)
+            : new RectangleGeometry(box, round, round);
+    }
+
     private void DrawMessage(DrawingContext draw, Rect box, SourceKind kind, string message)
     {
-        draw.PushClip(new RectangleGeometry(box));
         draw.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x23, 0x26, 0x2A)), new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), 1) { DashStyle = new DashStyle([4, 3], 0) }, Rect.Inflate(box, -0.5, -0.5));
         double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var ink = new SolidColorBrush(Color.FromRgb(0xE6, 0xE8, 0xEA));
@@ -116,7 +134,6 @@ internal sealed class SceneStage :
             draw.DrawText(text, new Point(box.Left + 6, top + glyph.Height + 6));
         }
         else draw.DrawText(glyph, new Point(box.Left + (box.Width - glyph.Width) / 2, box.Top + (box.Height - glyph.Height) / 2));
-        draw.Pop();
     }
 
     private static IEnumerable<(int X, int Y)> Handles()

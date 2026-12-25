@@ -80,6 +80,9 @@ internal sealed class Scene
     public string Name { get; set; } = "";
     public List<SceneSource> Sources { get; set; } = [];
 
+    /// <summary>The visible sources nearer to the front than this one.</summary>
+    internal IEnumerable<SceneSource> InFrontOf(SceneSource source) => Sources.SkipWhile(s => s != source).Skip(1).Where(s => s.Visible);
+
     internal Scene Copy() => new() { Id = Id, Name = Name, Sources = [.. Sources.Select(s => s.Copy())] };
 
     /// <summary>The same arrangement as a scene of its own.</summary>

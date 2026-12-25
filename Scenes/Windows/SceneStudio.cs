@@ -205,10 +205,35 @@ internal sealed class SceneStudio : IDisposable
         // A webcam that is warming up gets a moment before the thumbnail changes.
         if (waiting.Exists(s => _feeds.FeedOf(s) is null or { State: FeedState.Opening })) return;
         _thumbOwed = false;
-        // Anything unplugged or closed keeps its stand-in, where it is now, over the rest.
+        // Anything unplugged or closed keeps its stand-in, where it is now. What is in front of one goes over it again.
         var whole = new SceneSource();
-        lock (_latestGate) WriteThumb(scene.Id, new Scene { Sources = [whole, .. waiting] }, s => s == whole ? _latest : StandIn(s.Kind));
+        var parts = new Dictionary<SceneSource, SceneFrame> { [whole] = _latest };
+        lock (_latestGate)
+        {
+            bool covered = false;
+            foreach (var source in scene.Sources.Where(s => s.Visible))
+            {
+                if (waiting.Contains(source)) { parts[source] = StandIn(source.Kind); covered = true; }
+                else if (covered && PartOf(_latest, source) is { } part) parts[part.Source] = part.Picture;
+            }
+            WriteThumb(scene.Id, new Scene { Sources = [.. parts.Keys] }, s => parts[s]);
+        }
         _seenLive.Add(scene.Id);
+    }
+
+    /// <summary>What a source shows, cut out of the finished picture: its effects, border and caption are in it already.</summary>
+    private static (SceneSource Source, SceneFrame Picture)? PartOf(SceneFrame whole, SceneSource source)
+    {
+        var place = source.Place;
+        int Pixel(double at, int size) => (int)Math.Round(Math.Clamp(at, 0, 1) * size);
+        int left = Pixel(place.X, whole.Width), right = Pixel(place.X + place.Width, whole.Width);
+        int top = Pixel(place.Y, whole.Height), bottom = Pixel(place.Y + place.Height, whole.Height);
+        if (left >= right || top >= bottom) return null;
+        var picture = new SceneFrame(right - left, bottom - top);
+        for (int y = top; y < bottom; y++)
+            Buffer.BlockCopy(whole.Pixels, (y * whole.Width + left) * 4, picture.Pixels, (y - top) * picture.Width * 4, picture.Width * 4);
+        var at = new SceneRect((double)left / whole.Width, (double)top / whole.Height, (double)picture.Width / whole.Width, (double)picture.Height / whole.Height);
+        return (new SceneSource { Place = at, Shape = source.Shape }, picture);
     }
 
     /// <summary>A small picture of a scene: how it last looked live, or its layout with stand-ins.

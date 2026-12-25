@@ -5,6 +5,9 @@ namespace KillerShot.Scenes;
 /// <summary>Draws a scene's sources into one picture, back to front, over black.</summary>
 internal static unsafe class SceneCompositor
 {
+    /// <summary>How round the corners of a rounded source are, as a part of its short side.</summary>
+    internal const double Rounding = 0.08;
+
     /// <param name="frameOf">The newest picture of a source, or null while it has none.</param>
     internal static void Draw(Scene scene, Func<SceneSource, SceneFrame?> frameOf, SceneFrame target)
     {
@@ -34,7 +37,7 @@ internal static unsafe class SceneCompositor
 
         double radius = source.Shape switch
         {
-            SourceShape.Rounded => Math.Min(w, h) * 0.08,
+            SourceShape.Rounded => Math.Min(w, h) * Rounding,
             SourceShape.Circle => Math.Min(w, h) / 2,
             _ => 0,
         };
