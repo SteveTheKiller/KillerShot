@@ -492,7 +492,7 @@ internal static partial class SelfTestLibrary
             CaptureLibrary.Move(ids.Where((_, k) => k % 6 == 1 || k % 6 == 4), bugs);
             CaptureLibrary.Move(ids.Where((_, k) => k % 6 == 3), design);
             CaptureLibrary.Move(ids.Where((_, k) => k % 6 == 0).Take(4), receipts);
-            CaptureLibrary.SetNote(ids[3], "Hero spacing feedback from Steve");
+            CaptureLibrary.SetNote(ids[3], "Hero spacing feedback");
             log.AppendLine($"count={CaptureLibrary.Count} collections={string.Join(",", CaptureLibrary.Collections().Select(c => c.Name + ":" + c.Count))}");
             if (CaptureLibrary.Count != 38) throw new InvalidOperationException("Not every capture was stored.");
 
