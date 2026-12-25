@@ -5,7 +5,8 @@
 KillerShot 2.0.2 blurs or removes the background behind you without a green screen, records a window without the windows covering it, and on Linux saves every setting and sorts and filters files.
 
 ### Security
-- On Linux, quitting deletes the decrypted copies KillerShot made to play an album's recordings or send its pictures to KillerPDF. They stayed on the disk until the next start.
+- On Linux, pictures you drag or send from the album to another program no longer go through the shared temp folder, where other accounts on the PC could read them. The ones an earlier version left there are deleted once they're a day old.
+- On Linux, quitting deletes every decrypted copy KillerShot made of your album's pictures and recordings, and only your account can open the folders they're in. They stayed on the disk.
 
 ### Fixed
 - On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
@@ -27,11 +28,11 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
-- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. In Light, yellow text on Linux and the yellow and orange links in About on Windows have their gray outline.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
-- On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.
+- On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
 ### Changed

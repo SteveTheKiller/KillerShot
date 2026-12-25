@@ -19,10 +19,11 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (OperatingSystem.IsWindows()) return 2;
         string folder = Path.GetFullPath(args[0]);
         string home = Directory.CreateTempSubdirectory("kst-start").FullName;
         // Before the app reads them: this run's own folders, and no desktop to ask for anything.
-        foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR" })
+        foreach (string name in new[] { "HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR", "TMPDIR" })
             Environment.SetEnvironmentVariable(name, Directory.CreateDirectory(Path.Combine(home, name)).FullName);
         Environment.SetEnvironmentVariable("WAYLAND_DISPLAY", null);
         Environment.SetEnvironmentVariable("XDG_SESSION_TYPE", "x11");
@@ -45,6 +46,13 @@ internal static class Program
         Directory.CreateDirectory(Parts.Need(Path.GetDirectoryName(entry)));
         File.WriteAllText(entry, "[Desktop Entry]\nType=Application\nName=KillerShot\nExec=\"/gone/KillerShot\" --tray\nIcon=killershot\nTerminal=false\n");
 
+        // Pictures from the album that an earlier version left where everybody on the computer can read them.
+        const UnixFileMode everybody = (UnixFileMode)0b111_101_101, owner = (UnixFileMode)0b111_000_000;
+        string shared = Path.Combine(home, "TMPDIR", "KillerShot-Drag"), copies = Path.Combine(home, "XDG_DATA_HOME", "KillerShot");
+        string aged = Left(shared, 48), recent = Left(shared, 1), crashed = Left(Path.Combine(copies, "Drag"), 48);
+        Directory.CreateDirectory(Path.Combine(copies, "Playback"));
+        foreach (string each in new[] { shared, Path.Combine(copies, "Drag"), Path.Combine(copies, "Playback") }) File.SetUnixFileMode(each, everybody);
+
         Parts.SetStatic(T("KillerShot.App"), "Args", new[] { "--theme", "Light", "--accent", "Yellow" });
         var configure = typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0);
         var builder = ((AppBuilder)Parts.Need(configure.MakeGenericMethod(T("KillerShot.App")).Invoke(null, null))).UseSkia().UseHarfBuzz()
@@ -55,6 +63,21 @@ internal static class Program
         var running = Parts.Need(Application.Current);
         var window = (Window)Parts.Get(running, "EditorWindow");
         Run(20);
+
+        // Decrypted copies are for this account only, and old ones go.
+        Say("a picture dragged out two days ago is gone from the temp folder", !Directory.Exists(aged));
+        Say("one from an hour ago is still there, for this account only", File.Exists(recent + "/KillerShot 2026-01-02 030405.png") && File.GetUnixFileMode(shared) == owner);
+        Say("a copy left by a crash is gone", !Directory.Exists(crashed));
+        Say("only this account can open the folder of the decrypted recordings", File.GetUnixFileMode(Path.Combine(copies, "Playback")) == owner);
+        object picture = Parts.Need(Activator.CreateInstance(T("System.Windows.Media.Imaging.WriteableBitmap"), 4, 4, 96.0, 96.0,
+            Parts.GetStatic(T("System.Windows.Media.PixelFormats"), "Bgra32"), null));
+        string sent = (string)Parts.Need(Parts.RunStatic(T("KillerShot.Services.ImageDrag"), "ExportFile", picture));
+        Say($"a picture sent to another program is in KillerShot's own folder ({Path.GetRelativePath(home, sent)})", sent.StartsWith(copies + "/Drag/") && File.Exists(sent));
+        Say("which only this account can open", File.GetUnixFileMode(Path.Combine(copies, "Drag")) == owner);
+        foreach (string old in Directory.GetFiles(Parts.Need(Path.GetDirectoryName(sent)))) File.SetLastWriteTimeUtc(old, DateTime.UtcNow.AddDays(-2));
+        Directory.SetLastWriteTimeUtc(Parts.Need(Path.GetDirectoryName(sent)), DateTime.UtcNow.AddDays(-2));
+        Parts.RunStatic(T("KillerShot.Services.ImageDrag"), "ReclaimAbandoned");
+        Say("and it stays while KillerShot runs, however long that is", File.Exists(sent));
 
         // The menu shortcuts setting is read, and a new choice is saved.
         object hints = Parts.GetStatic(T("KillerFamily.Layout.ShortcutHints"), "Current");
@@ -146,11 +169,21 @@ internal static class Program
         life.Shutdown();
         Say("quitting saves the scene that was just changed", File.Exists(Path.Combine(settings, "scenes.json")));
         Say("quitting deletes the decrypted copies", !Directory.EnumerateFileSystemEntries(playback).Any());
+        Say("and the picture sent to another program", !Directory.Exists(Path.GetDirectoryName(sent)));
 
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
 
+        // A folder of one earlier run with one picture in it.
+        static string Left(string root, int hours)
+        {
+            string run = Directory.CreateDirectory(Path.Combine(root, Guid.NewGuid().ToString("N"))).FullName, file = Path.Combine(run, "KillerShot 2026-01-02 030405.png");
+            File.WriteAllText(file, "a decrypted picture");
+            File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddHours(-hours));
+            Directory.SetLastWriteTimeUtc(run, DateTime.UtcNow.AddHours(-hours));
+            return run;
+        }
         void Card(Window on, TextBox box, string which)
         {
             box.Text = "some words";

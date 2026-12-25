@@ -224,12 +224,22 @@ public partial class App
         System.Printing.LocalPrintServer.Warm();   // the printers, asked for in the background before Print needs them
     }
 
+    /// <summary>Only this account can open the decrypted copies, and those an earlier run left behind go. For the copy that
+    /// runs, because a command and a second launch must not delete what it still uses.</summary>
+    private static void TidyDecryptedCopies()
+    {
+        try { ImageOpenRequests.MakePrivateFolder(VideoCaptures.PlaybackFolder); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+        ImageDrag.Initialize();
+    }
+
     /// <summary>What quitting ends, saves and deletes, as in App.xaml.cs. Only the copy that runs gets here: a command and a
     /// second launch quit without it, and must not delete a clip the running copy is playing.</summary>
     private void ReleaseOnExit(bool demo)
     {
         _camera?.Dispose();
         _studio?.Dispose();
+        ImageDrag.Cleanup();
         VideoCaptures.WipePlayback();
         if (demo) return;   // the instance and its socket belong to the real KillerShot
         _wake?.Dispose();

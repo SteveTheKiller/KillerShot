@@ -12,7 +12,12 @@ namespace KillerShot.Services;
 // and StartFile on Avalonia's drag, and everything else here is shared.
 internal static partial class ImageDrag
 {
+#if WINDOWS
     private static string ExportRoot = Path.Combine(Path.GetTempPath(), "KillerShot-Drag");
+#else
+    // Not the temp folder, which every account on the computer shares.
+    private static string ExportRoot = Path.Combine(CaptureLibrary.DefaultFolder, "Drag");
+#endif
     private static string ExportFolder = Path.Combine(ExportRoot, Guid.NewGuid().ToString("N"));
     private static FileStream? _owner;
     private static System.Windows.Threading.DispatcherTimer? _cleanupTimer;
@@ -44,26 +49,38 @@ internal static partial class ImageDrag
 
     internal static void ReclaimAbandoned()
     {
+        Reclaim(ExportRoot);
+        ReclaimEarlier();
+    }
+
+    private static void Reclaim(string root)
+    {
         try
         {
-            if (!Directory.Exists(ExportRoot) || IsLink(ExportRoot)) return;
-            foreach (string session in Directory.EnumerateDirectories(ExportRoot))
-                DeleteSession(session, DateTime.UtcNow.AddHours(-24));
+            if (!Directory.Exists(root) || IsLink(root)) return;
+            foreach (string session in Directory.EnumerateDirectories(root))
+                // This session's own files stay until KillerShot closes. Its lock file keeps them on Windows only.
+                if (session != ExportFolder) DeleteSession(root, session, DateTime.UtcNow.AddHours(-24));
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
     }
 
+    /// <summary>Closes the export folder to other accounts, where the system doesn't.</summary>
+    static partial void SecureRoot();
+    /// <summary>Clears the folder an earlier version used, where it was another one.</summary>
+    static partial void ReclaimEarlier();
+
     private static bool IsLink(string path) => (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
 
-    private static void DeleteSession(string session, DateTime cutoff)
+    private static void DeleteSession(string root, string session, DateTime cutoff)
     {
         var handles = new List<FileStream>();
         try
         {
             if (!Guid.TryParseExact(Path.GetFileName(session), "N", out _) ||
-                !string.Equals(Path.GetDirectoryName(Path.GetFullPath(session)), Path.GetFullPath(ExportRoot), StringComparison.OrdinalIgnoreCase) ||
-                !Directory.Exists(session) || IsLink(ExportRoot) || IsLink(session) ||
+                !string.Equals(Path.GetDirectoryName(Path.GetFullPath(session)), Path.GetFullPath(root), StringComparison.OrdinalIgnoreCase) ||
+                !Directory.Exists(session) || IsLink(root) || IsLink(session) ||
                 Directory.GetLastWriteTimeUtc(session) > cutoff || Directory.EnumerateDirectories(session).Any()) return;
             string[] files = Directory.GetFiles(session);
             foreach (string file in files)
@@ -79,12 +96,12 @@ internal static partial class ImageDrag
             }
             foreach (string file in files)
             {
-                if (IsLink(ExportRoot) || IsLink(session) || IsLink(file)) return;
+                if (IsLink(root) || IsLink(session) || IsLink(file)) return;
                 File.Delete(file);
             }
             foreach (var handle in handles) handle.Dispose();
             handles.Clear();
-            if (!IsLink(ExportRoot) && !IsLink(session)) Directory.Delete(session, false);
+            if (!IsLink(root) && !IsLink(session)) Directory.Delete(session, false);
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
@@ -97,7 +114,7 @@ internal static partial class ImageDrag
         _cleanupTimer?.Stop();
         _owner?.Dispose();
         _owner = null;
-        DeleteSession(ExportFolder, DateTime.MaxValue);
+        DeleteSession(ExportRoot, ExportFolder, DateTime.MaxValue);
     }
 
 #if WINDOWS
@@ -128,6 +145,7 @@ internal static partial class ImageDrag
     /// is cleaned up with the drag exports when it expires.</summary>
     internal static string ExportFile(BitmapSource image)
     {
+        SecureRoot();
         Directory.CreateDirectory(ExportRoot);
         if (IsLink(ExportRoot)) throw new IOException("The drag export folder cannot be a link.");
         Directory.CreateDirectory(ExportFolder);

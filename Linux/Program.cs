@@ -140,6 +140,7 @@ public partial class App : Application
         life.Exit += (_, _) => ReleaseOnExit(demo);
         if (!demo)
         {
+            TidyDecryptedCopies();
             ListenForWake();
             Task.Run(KillerShot.Capture.Portal.EnsureDesktopFile);
         }

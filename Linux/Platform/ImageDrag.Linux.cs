@@ -15,6 +15,23 @@ namespace KillerShot.Services;
 /// </summary>
 internal static partial class ImageDrag
 {
+    static partial void SecureRoot() => ImageOpenRequests.MakePrivateFolder(ExportRoot);
+
+    /// <summary>2.0.1 and earlier left these pictures in the shared temp folder, open to every account. The folder is closed
+    /// to the others first, which fails if it is another account's or a link, and then what is a day old goes.</summary>
+    static partial void ReclaimEarlier()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShot-Drag");
+        try
+        {
+            if (!Directory.Exists(root)) return;
+            ImageOpenRequests.MakePrivateFolder(root);
+            Reclaim(root);
+            if (!Directory.EnumerateFileSystemEntries(root).Any()) Directory.Delete(root);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
+    }
+
     internal static void Start(BitmapSource image)
     {
         if (Active) return;
