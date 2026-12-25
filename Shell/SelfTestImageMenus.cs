@@ -81,8 +81,9 @@ internal static class SelfTestImageMenus
                         report.Add("Fixed rail ends: " + side + ", minimized=" + minimized + " PASS");
                     }
                 }
-                icons.ContextMenu!.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
-                if (SelfTestCards.Find(icons.ContextMenu, LocaleManager.Loc("Str_Rail_Flip")) != null)
+                var railCard = window.TestNavigationDock.RailArea.ContextMenu ?? throw new InvalidOperationException("The rail has no card.");
+                railCard.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
+                if (SelfTestCards.Find(railCard, LocaleManager.Loc("Str_Rail_Flip")) != null)
                     throw new InvalidOperationException("The rail-flip command is still present.");
                 App.Instance.SetDocument(null);
                 await Task.Delay(100);
