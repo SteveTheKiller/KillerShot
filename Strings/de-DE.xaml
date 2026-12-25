@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Rahmen</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Beschriftung</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Effekte</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Automatische Belichtung</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Belichtung</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Helligkeit</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Unschärfe</sys:String>

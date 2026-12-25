@@ -21,6 +21,9 @@ internal sealed class SceneSet
     public List<Scene> Scenes { get; set; } = [];
     public string CurrentId { get; set; } = "";
     public SceneTransition Transition { get; set; }
+    /// <summary>The webcams with a fixed exposure, by what a source keeps to find them. It belongs to the
+    /// webcam, so every scene that shows it has the same one.</summary>
+    public Dictionary<string, double> Exposures { get; set; } = [];
     private bool _unread;
 
     [JsonIgnore] internal Scene? Current => Scenes.Find(s => s.Id == CurrentId) ?? Scenes.FirstOrDefault();
@@ -98,6 +101,7 @@ internal sealed class SceneSet
         string Fresh(string? id) => !string.IsNullOrEmpty(id) && ids.Add(id) ? id : Add(Guid.NewGuid().ToString("N"));
         string Add(string id) { ids.Add(id); return id; }
         set.CurrentId ??= "";
+        set.Exposures ??= [];
         set.Scenes = [.. (set.Scenes ?? []).Where(s => s != null)];
         foreach (var scene in set.Scenes)
         {

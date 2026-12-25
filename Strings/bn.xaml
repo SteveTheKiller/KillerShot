@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">বর্ডার</sys:String>
     <sys:String x:Key="Str_Scene_Caption">ক্যাপশন</sys:String>
     <sys:String x:Key="Str_Scene_Effects">ইফেক্ট</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">স্বয়ংক্রিয় এক্সপোজার</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">এক্সপোজার</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">উজ্জ্বলতা</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">কনট্রাস্ট</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">ঝাপসা</sys:String>

@@ -917,6 +917,8 @@
     <sys:String x:Key="Str_Scene_Border">Border</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Caption</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Effects</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Automatic exposure</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Exposure</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Brightness</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Blur</sys:String>

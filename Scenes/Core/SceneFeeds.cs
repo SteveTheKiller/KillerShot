@@ -6,6 +6,8 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
 {
     private readonly object _gate = new();
     private readonly Dictionary<(SourceKind, string), SceneFeed> _open = [];
+    // Webcams with a fixed exposure that are closing.
+    private readonly List<Task> _handingBack = [];
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SceneFeed Feed, long Version, long Mask, string Effects, SceneFrame Frame, SceneFrame? Spare)> _changed = [];
     // One for each feed, so sources and scenes that show the same webcam share the work, and a change of scene has its mask at once.
     // It goes when its feed does.
@@ -14,8 +16,11 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
     /// <summary>Opens what these scenes show and closes everything else. A hidden source counts as
     /// not shown, so hiding the webcam turns its light off. During a change from one scene to
     /// another, pass both.</summary>
-    internal void Use(IEnumerable<Scene> scenes)
+    /// <param name="exposures">The webcams with a fixed exposure, by their Target.</param>
+    internal void Use(IEnumerable<Scene> scenes, Dictionary<string, double>? exposures = null)
     {
+        double? ExposureOf(SceneSource source) =>
+            source.Kind == SourceKind.Webcam && exposures?.TryGetValue(source.Target, out double fix) == true ? fix : null;
         var wanted = new Dictionary<(SourceKind, string), SceneSource>();
         foreach (var source in scenes.SelectMany(s => s.Sources).Where(s => s.Visible)) wanted.TryAdd(Key(source), source);
         var closing = new List<SceneFeed>();
@@ -23,20 +28,27 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
         {
             foreach (var key in _open.Keys.Where(k => !wanted.ContainsKey(k)).ToList())
             {
-                closing.Add(_open[key]);
+                var feed = _open[key];
+                closing.Add(feed);
                 _open.Remove(key);
+                // Closing can take a moment, so it happens where nobody waits for it.
+                bool holds = feed.HoldsExposure;
+                var closed = Task.Run(feed.Dispose);
+                if (holds) _handingBack.Add(closed);
             }
+            _handingBack.RemoveAll(t => t.IsCompleted);
             foreach (var (key, source) in wanted)
             {
-                if (_open.ContainsKey(key) || open(source) is not { } feed) continue;
+                if (_open.TryGetValue(key, out var running)) { running.FixedExposure = ExposureOf(source); continue; }
+                if (open(source) is not { } feed) continue;
                 _open[key] = feed;
-                feed.Start();
+                feed.FixedExposure = ExposureOf(source);
+                // The webcam may be the one that is closing, and its exposure goes back to automatic then.
+                feed.Start(source.Kind == SourceKind.Webcam && _handingBack.Count > 0 ? Task.WhenAll(_handingBack) : null);
             }
         }
         foreach (var (id, kept) in _changed)
             if (closing.Contains(kept.Feed)) _changed.TryRemove(id, out _);
-        // Closing can take a moment, so it happens where nobody waits for it.
-        if (closing.Count > 0) Task.Run(() => { foreach (var feed in closing) feed.Dispose(); });
     }
 
     internal SceneFeed? FeedOf(SceneSource source)
@@ -70,5 +82,13 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
 
     private static (SourceKind, string) Key(SceneSource source) => (source.Kind, source.Target);
 
-    public void Dispose() => Use([]);
+    /// <summary>Closes everything. The process often ends right after this, and a webcam would keep a fixed
+    /// exposure for every other program, so that one is waited for.</summary>
+    public void Dispose()
+    {
+        Use([]);
+        Task last;
+        lock (_gate) last = Task.WhenAll(_handingBack);
+        ((IAsyncResult)last).AsyncWaitHandle.WaitOne(2500);
+    }
 }

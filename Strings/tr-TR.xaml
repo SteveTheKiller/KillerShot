@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Kenarlık</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Altyazı</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Efektler</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Otomatik pozlama</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Pozlama</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Parlaklık</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Bulanıklık</sys:String>

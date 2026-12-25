@@ -34,6 +34,9 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
     private static readonly Guid MediaSource = new("279a808d-aec7-40c8-9c6b-a6b492c78a66");
     private static readonly Guid Buffer2D = new("7DC9D5F9-9ED9-44ec-9BBF-0600BB589FBB");
 
+    private static readonly Guid CameraControl = new("C6E13370-30AC-11d0-A18C-00A0C9118956");
+
+    private const int ExposureProperty = 4, Automatic = 1, Manual = 2;
     private const uint FirstVideoStream = 0xFFFFFFFC;
     private const uint ReaderError = 1, ReaderEnd = 2, FormatChanged = 0x20;
     private const int AccessDenied = unchecked((int)0x80070005), StartFailed = unchecked((int)0xC00D3704),
@@ -48,7 +51,7 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
 
     private readonly object _sourceGate = new();
     private IntPtr _source, _reader;
-    private int _width, _height;
+    private int _width, _height, _found;
     private bool _started;
 
     /// <summary>The webcams on this PC, without KillerShot's own camera.</summary>
@@ -166,6 +169,28 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
         (_width, _height) = ((int)(size >> 32), (int)(uint)size);
         if (_width <= 0 || _height <= 0) throw new SceneFeedException(FeedProblem.Other);
     }
+
+    /// <summary>The webcam's own controls. IAMCameraControl: GetRange = 3, Set = 4, Get = 5 (strmif.h).</summary>
+    private T WithControl<T>(T without, Func<IntPtr, T> use)
+    {
+        IntPtr control = WinRt.Query(_source, CameraControl);
+        if (control == IntPtr.Zero) return without;
+        try { return use(control); }
+        finally { Marshal.Release(control); }
+    }
+
+    protected override CameraExposure? ReadExposure() => WithControl<CameraExposure?>(null, control =>
+    {
+        int least, most, step, usual, can, flags;
+        if (((delegate* unmanaged[Stdcall]<IntPtr, int, int*, int*, int*, int*, int*, int>)WinRt.Slot(control, 3))(control, ExposureProperty, &least, &most, &step, &usual, &can) < 0) return null;
+        if ((can & (Automatic | Manual)) != (Automatic | Manual) || most <= least) return null;
+        int found;
+        _found = ((delegate* unmanaged[Stdcall]<IntPtr, int, int*, int*, int>)WinRt.Slot(control, 5))(control, ExposureProperty, &found, &flags) < 0 ? usual : found;
+        return new(least, most, Math.Max(1, step), usual);
+    });
+
+    protected override void SetExposure(double? value) => WithControl(0, control =>
+        ((delegate* unmanaged[Stdcall]<IntPtr, int, int, int, int>)WinRt.Slot(control, 4))(control, ExposureProperty, value is { } fix ? (int)Math.Round(fix) : _found, value == null ? Automatic : Manual));
 
     protected override bool Read()
     {

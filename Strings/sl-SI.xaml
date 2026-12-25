@@ -906,6 +906,8 @@
     <sys:String x:Key="Str_Scene_Border">Obroba</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Napis</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Učinki</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Samodejna osvetlitev</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Osvetlitev</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Svetlost</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Zameglitev</sys:String>

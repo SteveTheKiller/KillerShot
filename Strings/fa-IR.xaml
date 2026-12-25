@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">قاب</sys:String>
     <sys:String x:Key="Str_Scene_Caption">عنوان</sys:String>
     <sys:String x:Key="Str_Scene_Effects">جلوه‌ها</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">نوردهی خودکار</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">نوردهی</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">روشنایی</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">کنتراست</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">تاری</sys:String>

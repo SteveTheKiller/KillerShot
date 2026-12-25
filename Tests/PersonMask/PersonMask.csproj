@@ -10,6 +10,6 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\..\Scenes\Core\PersonM*.cs;..\..\Scenes\Core\Scene.cs;..\..\Scenes\Core\SceneFeed.cs;..\..\Scenes\Core\SceneFeeds.cs;..\..\Scenes\Core\SceneFrame.cs;..\..\Scenes\Core\SourceEffects.cs" Link="App\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Scenes\Core\PersonM*.cs;..\..\Scenes\Core\CameraExposure.cs;..\..\Scenes\Core\Scene.cs;..\..\Scenes\Core\SceneFeed.cs;..\..\Scenes\Core\SceneFeeds.cs;..\..\Scenes\Core\SceneFrame.cs;..\..\Scenes\Core\SourceEffects.cs" Link="App\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\third_party\selfie-segmenter\person-mask.bin" LogicalName="person-mask.bin" />  </ItemGroup>
 </Project>

@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">מסגרת</sys:String>
     <sys:String x:Key="Str_Scene_Caption">כיתוב</sys:String>
     <sys:String x:Key="Str_Scene_Effects">אפקטים</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">חשיפה אוטומטית</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">חשיפה</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">בהירות</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">ניגודיות</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">טשטוש</sys:String>

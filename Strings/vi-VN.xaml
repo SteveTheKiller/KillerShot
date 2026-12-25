@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Viền</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Chú thích</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Hiệu ứng</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Phơi sáng tự động</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Phơi sáng</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Độ sáng</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Tương phản</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Làm mờ</sys:String>

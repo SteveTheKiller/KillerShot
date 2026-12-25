@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Bordo</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Didascalia</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Effetti</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Esposizione automatica</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Esposizione</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Luminosità</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contrasto</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Sfocatura</sys:String>

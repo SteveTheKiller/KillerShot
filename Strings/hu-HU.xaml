@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Keret</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Felirat</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Effektek</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Automatikus expozíció</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Expozíció</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Fényerő</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontraszt</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Elmosás</sys:String>

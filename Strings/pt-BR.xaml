@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Borda</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Legenda</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Efeitos</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Exposição automática</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Exposição</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Brilho</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contraste</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Desfoque</sys:String>

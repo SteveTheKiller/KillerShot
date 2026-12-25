@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">테두리</sys:String>
     <sys:String x:Key="Str_Scene_Caption">캡션</sys:String>
     <sys:String x:Key="Str_Scene_Effects">효과</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">자동 노출</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">노출</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">밝기</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">대비</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">흐림</sys:String>

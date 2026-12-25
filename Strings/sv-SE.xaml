@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Ram</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Bildtext</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Effekter</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Automatisk exponering</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Exponering</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Ljusstyrka</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Oskärpa</sys:String>

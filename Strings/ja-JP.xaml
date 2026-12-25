@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">枠線</sys:String>
     <sys:String x:Key="Str_Scene_Caption">キャプション</sys:String>
     <sys:String x:Key="Str_Scene_Effects">エフェクト</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">自動露出</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">露出</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">明るさ</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">コントラスト</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">ぼかし</sys:String>

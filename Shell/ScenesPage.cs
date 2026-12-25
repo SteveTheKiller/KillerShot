@@ -37,6 +37,7 @@ internal sealed class ScenesPage : Grid
     private readonly Grid _drop = new() { IsHitTestVisible = false, Visibility = Visibility.Collapsed, Margin = new Thickness(18) };
     private readonly (Border Card, StackPanel Inside, TextBlock Text) _dropAdd, _dropNew;
     private readonly DispatcherTimer _poll;
+    private Action? _showExposure;
     private readonly List<(SceneSource Source, TextBlock Name, TextBlock Detail)> _lines = [];
     private static IReadOnlyList<Webcam> _webcams = [];
     private string? _selected;
@@ -380,6 +381,7 @@ internal sealed class ScenesPage : Grid
 
     private void RefreshStates()
     {
+        _showExposure?.Invoke();
         string messages = "";
         foreach (var (source, name, detail) in _lines)
         {
@@ -404,6 +406,7 @@ internal sealed class ScenesPage : Grid
     {
         _settings.Children.Clear();
         _textBox = null;
+        _showExposure = null;
         if (Current is { } source)
         {
             Section(KindName(source.Kind));
@@ -451,6 +454,8 @@ internal sealed class ScenesPage : Grid
         ShowBorder();
         Field("Str_Scene_Caption", source.Caption, lines: false, text => { source.Caption = text; _studio.Moved(); });
 
+        if (source.Kind == SourceKind.Webcam) BuildExposure(source);
+
         // The built-in wallpaper is drawn here, so there is nothing for an effect to change.
         if (SceneStudio.IsDrawn(source)) return;
         Section(Loc("Str_Scene_Effects"));
@@ -471,6 +476,46 @@ internal sealed class ScenesPage : Grid
             slider.MouseDoubleClick += (_, _) => slider.Value = 0;
             Line(key, slider);
         }
+    }
+
+    /// <summary>Only an open webcam can say what its exposure can be, so these two lines stay hidden until it does.</summary>
+    private void BuildExposure(SceneSource source)
+    {
+        var all = _studio.Set.Exposures;
+        CameraExposure? known = null;
+        bool filling = false;
+        var slider = new Slider { Style = _sliderStyle, Width = FieldWidth, IsSnapToTickEnabled = true };
+        slider.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_Exposure");
+        Check("Str_Scene_ExposureAuto", !all.ContainsKey(source.Target), automatic =>
+        {
+            if (automatic) all.Remove(source.Target); else if (known != null) all[source.Target] = slider.Value;
+            _showExposure?.Invoke();
+            _studio.Moved();
+        });
+        var choice = _settings.Children[^1];
+        slider.ValueChanged += (_, e) =>
+        {
+            if (filling) return;
+            all[source.Target] = e.NewValue;
+            _studio.Moved();
+        };
+        slider.MouseDoubleClick += (_, _) => { if (known != null) slider.Value = known.Usual; };
+        var line = Line("Str_Scene_Exposure", slider);
+        _showExposure = () =>
+        {
+            if (_studio.FeedOf(source)?.Exposure is { } now && now != known)
+            {
+                known = now;
+                filling = true;
+                (slider.Minimum, slider.Maximum) = (now.Least, now.Most);
+                slider.TickFrequency = slider.SmallChange = slider.LargeChange = now.Step;
+                slider.Value = now.Nearest(all.GetValueOrDefault(source.Target, now.Usual));
+                filling = false;
+            }
+            choice.Visibility = known != null ? Visibility.Visible : Visibility.Collapsed;
+            line.Visibility = known != null && all.ContainsKey(source.Target) ? Visibility.Visible : Visibility.Collapsed;
+        };
+        _showExposure();
     }
 
     private void Section(string title)

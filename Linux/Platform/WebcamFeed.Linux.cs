@@ -16,6 +16,10 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
 
     private const int ReadOnly = 0, NonBlocking = 0x800;
     private const uint QueryCap = 0x80685600, EnumFormat = 0xC0405602, EnumSizes = 0xC02C564A, EnumIntervals = 0xC034564B;
+    // The controls, from videodev2.h and v4l2-controls.h.
+    private const int ReadWrite = 2, ManualMode = 1;
+    private const uint QueryControl = 0xC0445624, QueryMenu = 0xC02C5625, GetControl = 0xC008561B, SetControl = 0xC008561C;
+    private const uint ExposureMode = 0x009A0901, ExposureTime = 0x009A0902, Disabled = 0x1, ReadOnlyControl = 0x4;
     private const uint CaptureCap = 0x1, DeviceCaps = 0x80000000, Discrete = 1, CaptureType = 1;
     private const uint Yuyv = 0x56595559, Mjpeg = 0x47504A4D, Nv12 = 0x3231564E;
 
@@ -25,7 +29,8 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
 
     private Process? _gst;
     private Stream? _pipe;
-    private int _width, _height;
+    private int _width, _height, _automatic;
+    private string _node = "";
     private readonly StringBuilder _log = new();
 
     internal static bool IsOwn(string name) =>
@@ -136,6 +141,7 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
     {
         string node = target.Length > 0 ? target : Available().FirstOrDefault()?.Target ?? throw new SceneFeedException(FeedProblem.Missing);
         if (!File.Exists(node)) throw new SceneFeedException(FeedProblem.Missing);
+        _node = node;
         Gst.Require("v4l2src");
         var formats = Formats(node);
         int best = WebcamFormat.Best(formats.Select(f => f.Format).ToList());
@@ -161,6 +167,65 @@ internal sealed unsafe class WebcamFeed(string target) : SceneFeed
         _gst.ErrorDataReceived += (_, e) => { if (e.Data is { Length: > 0 } line) lock (_log) _log.AppendLine(line); };
         _gst.BeginErrorReadLine();
         _pipe = _gst.StandardOutput.BaseStream;
+    }
+
+    /// <summary>A control's lowest, highest and usual value, or null when the webcam doesn't have it.</summary>
+    private static (int Least, int Most, int Usual)? Control(int fd, uint id)
+    {
+        var query = stackalloc byte[68];
+        new Span<byte>(query, 68).Clear();
+        *(uint*)query = id;
+        if (ioctl(fd, QueryControl, query) != 0 || (*(uint*)(query + 56) & (Disabled | ReadOnlyControl)) != 0) return null;
+        return (*(int*)(query + 40), *(int*)(query + 44), *(int*)(query + 52));
+    }
+
+    private static bool Offers(int fd, int mode)
+    {
+        var item = stackalloc byte[44];
+        new Span<byte>(item, 44).Clear();
+        *(uint*)item = ExposureMode;
+        *(uint*)(item + 4) = (uint)mode;
+        return ioctl(fd, QueryMenu, item) == 0;
+    }
+
+    private static bool Put(int fd, uint id, int value)
+    {
+        var control = stackalloc int[2] { (int)id, value };
+        return ioctl(fd, SetControl, control) == 0;
+    }
+
+    protected override CameraExposure? ReadExposure()
+    {
+        int fd = open(_node, ReadWrite | NonBlocking);
+        if (fd < 0) return null;
+        try
+        {
+            if (Control(fd, ExposureMode) is not { } modes || Control(fd, ExposureTime) is not { } time || time.Most <= time.Least || !Offers(fd, ManualMode)) return null;
+            // Most webcams call automatic "aperture priority", because their aperture can't change.
+            var now = stackalloc int[2] { (int)ExposureMode, 0 };
+            int found = ioctl(fd, GetControl, now) == 0 ? now[1] : ManualMode;
+            foreach (int mode in new[] { found, modes.Usual, 3, 0 })
+                if (mode != ManualMode && Offers(fd, mode))
+                {
+                    _automatic = mode;
+                    return CameraExposure.FromTenths(time.Least, time.Most, time.Usual);
+                }
+            return null;
+        }
+        finally { close(fd); }
+    }
+
+    protected override void SetExposure(double? value)
+    {
+        int fd = open(_node, ReadWrite | NonBlocking);
+        if (fd < 0) return;
+        try
+        {
+            // The time can only be set once the webcam no longer picks it itself.
+            if (value is not { } fix) Put(fd, ExposureMode, _automatic);
+            else if (Put(fd, ExposureMode, ManualMode)) Put(fd, ExposureTime, CameraExposure.ToTenths(fix));
+        }
+        finally { close(fd); }
     }
 
     protected override bool Read()

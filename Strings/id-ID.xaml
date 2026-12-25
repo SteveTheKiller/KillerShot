@@ -916,6 +916,8 @@
     <sys:String x:Key="Str_Scene_Border">Bingkai</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Keterangan</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Efek</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Eksposur otomatis</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Eksposur</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Kecerahan</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontras</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Buram</sys:String>

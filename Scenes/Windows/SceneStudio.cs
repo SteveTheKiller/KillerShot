@@ -125,7 +125,7 @@ internal sealed class SceneStudio : IDisposable
         Prepare(scene, Width, Height);
         _mixer.Transition = Set.Transition;
         _mixer.Show(scene, _clock.Elapsed);
-        if (_thread != null) _feeds.Use([scene]);
+        if (_thread != null) _feeds.Use([scene], Set.Exposures);
         // Pictures of deleted text are dropped once nothing can be fading from them.
         if (_drawn.Count > 200)
             foreach (string id in _drawn.Keys.Except(Set.Scenes.SelectMany(s => SceneCaptions.Lay(s).Sources).Select(s => s.Id)).ToList())

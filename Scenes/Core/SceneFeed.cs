@@ -38,9 +38,10 @@ internal abstract class SceneFeed : IDisposable
     internal TimeSpan RetryAfter { get; set; } = TimeSpan.FromSeconds(1);
     protected bool Stopping => _stop.IsSet;
 
-    internal void Start()
+    /// <param name="after">What has to end before the device is opened. It is not waited for without end.</param>
+    internal void Start(Task? after = null)
     {
-        _thread = new Thread(Run) { IsBackground = true, Name = "KillerShot " + GetType().Name };
+        _thread = new Thread(() => { ((IAsyncResult?)after)?.AsyncWaitHandle.WaitOne(3000); Run(); }) { IsBackground = true, Name = "KillerShot " + GetType().Name };
         _thread.Start();
     }
 
@@ -53,6 +54,41 @@ internal abstract class SceneFeed : IDisposable
     /// <summary>Lets go of a device whose Read has hung. Runs on the disposing thread, and only then.</summary>
     protected virtual void ForceClose() { }
     protected void Wait(int milliseconds) => _stop.Wait(milliseconds);
+
+    // Not a number stands for automatic.
+    private double _wantedExposure = double.NaN, _setExposure = double.NaN;
+
+    /// <summary>What a webcam's exposure can be fixed at. Null when it can't be, or is not known yet.</summary>
+    internal CameraExposure? Exposure { get; private set; }
+
+    /// <summary>The exposure to keep a webcam at, or null to leave it to the webcam. It can change at any time.</summary>
+    internal double? FixedExposure
+    {
+        set { lock (_gate) _wantedExposure = value is { } fix && double.IsFinite(fix) ? fix : double.NaN; }
+    }
+
+    /// <summary>The webcam has a fixed exposure from here, or is about to get one.</summary>
+    internal bool HoldsExposure { get { lock (_gate) return !double.IsNaN(_wantedExposure) || !double.IsNaN(_setExposure); } }
+
+    /// <summary>Asks the open webcam what it can do. Null when its exposure can't be fixed and handed back.</summary>
+    protected virtual CameraExposure? ReadExposure() => null;
+    /// <summary>Fixes the open webcam's exposure, or hands it back to the webcam for null.</summary>
+    protected virtual void SetExposure(double? value) { }
+
+    /// <summary>Other programs find a webcam as it was left, so what is fixed here is always handed back.</summary>
+    private void KeepExposure(bool closing = false)
+    {
+        double wanted;
+        lock (_gate)
+        {
+            wanted = closing || Exposure == null ? double.NaN : _wantedExposure;
+            if (wanted.Equals(_setExposure)) return;
+        }
+        // A webcam that refuses still has a picture to show.
+        try { SetExposure(double.IsNaN(wanted) ? null : Exposure!.Nearest(wanted)); }
+        catch (Exception error) { System.Diagnostics.Trace.WriteLine($"KillerShot: the webcam's exposure: {error.Message}"); }
+        lock (_gate) _setExposure = wanted;
+    }
 
     /// <summary>A picture of this size to fill. Its old content is whatever was there.</summary>
     protected SceneFrame Begin(int width, int height)
@@ -146,8 +182,12 @@ internal abstract class SceneFeed : IDisposable
             try
             {
                 Open();
+                Exposure = ReadExposure();
                 while (!_stop.IsSet)
+                {
+                    KeepExposure();
                     if (!Read()) _stop.Wait(5);
+                }
             }
             catch (Exception error)
             {
@@ -160,6 +200,7 @@ internal abstract class SceneFeed : IDisposable
                     _hasPicture = _waiting = false;
                 }
             }
+            KeepExposure(closing: true);
             try { Close(); } catch (Exception) { }
             _stop.Wait(RetryAfter);
         }

@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">邊框</sys:String>
     <sys:String x:Key="Str_Scene_Caption">字幕</sys:String>
     <sys:String x:Key="Str_Scene_Effects">效果</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">自動曝光</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">曝光</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">亮度</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">對比</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">模糊</sys:String>

@@ -913,6 +913,8 @@
     <sys:String x:Key="Str_Scene_Border">Okraj</sys:String>
     <sys:String x:Key="Str_Scene_Caption">Titulek</sys:String>
     <sys:String x:Key="Str_Scene_Effects">Efekty</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">Automatická expozice</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">Expozice</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">Jas</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Rozostření</sys:String>

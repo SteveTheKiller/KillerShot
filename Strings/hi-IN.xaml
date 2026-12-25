@@ -916,6 +916,8 @@
     <sys:String x:Key="Str_Scene_Border">बॉर्डर</sys:String>
     <sys:String x:Key="Str_Scene_Caption">कैप्शन</sys:String>
     <sys:String x:Key="Str_Scene_Effects">प्रभाव</sys:String>
+    <sys:String x:Key="Str_Scene_ExposureAuto">स्वचालित एक्सपोज़र</sys:String>
+    <sys:String x:Key="Str_Scene_Exposure">एक्सपोज़र</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Brightness">चमक</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">कंट्रास्ट</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">धुंधलापन</sys:String>
