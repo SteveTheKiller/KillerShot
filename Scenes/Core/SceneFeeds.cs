@@ -6,7 +6,10 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
 {
     private readonly object _gate = new();
     private readonly Dictionary<(SourceKind, string), SceneFeed> _open = [];
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SceneFeed Feed, long Version, string Effects, SceneFrame Frame, SceneFrame? Spare)> _changed = [];
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (SceneFeed Feed, long Version, long Mask, string Effects, SceneFrame Frame, SceneFrame? Spare)> _changed = [];
+    // One for each feed, so sources and scenes that show the same webcam share the work, and a change of scene has its mask at once.
+    // It goes when its feed does.
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<SceneFeed, PersonMask> _people = [];
 
     /// <summary>Opens what these scenes show and closes everything else. A hidden source counts as
     /// not shown, so hiding the webcam turns its light off. During a change from one scene to
@@ -48,12 +51,20 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
         if (source.Effects.Count == 0) return frame;
         // A still monitor sends nothing new, so its effects are worked out once.
         string effects = string.Join('|', source.Effects.OrderBy(e => e.Key, StringComparer.Ordinal).Select(e => FormattableString.Invariant($"{e.Key}={e.Value}")));
-        if (_changed.TryGetValue(source.Id, out var kept) && kept.Feed == feed && kept.Version == feed.Version && kept.Effects == effects) return kept.Frame;
+        PersonMask? people = null;
+        if (SourceEffects.NeedsPeople(source))
+        {
+            people = _people.GetValue(feed, _ => new PersonMask());
+            people.Look(frame, feed.Version);
+        }
+        // A mask comes after its picture, so a still picture is worked out again once it has one.
+        long mask = people?.Version ?? 0;
+        if (_changed.TryGetValue(source.Id, out var kept) && kept.Feed == feed && kept.Version == feed.Version && kept.Mask == mask && kept.Effects == effects) return kept.Frame;
         // Two buffers take turns, because the mixer tells a new picture from the last one by its frame.
-        var result = SourceEffects.Apply(source, frame, kept.Spare);
+        var result = SourceEffects.Apply(source, frame, kept.Spare, people);
         // With every effect at zero the result is the feed's own buffer, which is not ours to keep.
         if (ReferenceEquals(result, frame)) _changed.TryRemove(source.Id, out _);
-        else _changed[source.Id] = (feed, feed.Version, effects, result, kept.Frame);
+        else _changed[source.Id] = (feed, feed.Version, mask, effects, result, kept.Frame);
         return result;
     }
 

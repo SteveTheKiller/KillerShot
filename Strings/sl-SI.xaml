@@ -908,6 +908,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Svetlost</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Zameglitev</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Zamegli ozadje</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Odstrani ozadje</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Zeleni zaslon</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Pisava</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Naslov</sys:String>

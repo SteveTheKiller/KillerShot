@@ -918,6 +918,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">चमक</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">कंट्रास्ट</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">धुंधलापन</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">पृष्ठभूमि धुंधली करें</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">पृष्ठभूमि हटाएँ</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">ग्रीन स्क्रीन</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">अक्षर शैली</sys:String>
     <sys:String x:Key="Str_Scene_Headline">शीर्षक</sys:String>

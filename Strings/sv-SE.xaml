@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Ljusstyrka</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Oskärpa</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Gör bakgrunden oskarp</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Ta bort bakgrunden</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Grön skärm</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Typsnitt</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Rubrik</sys:String>

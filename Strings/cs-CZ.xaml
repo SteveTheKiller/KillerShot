@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Jas</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Rozostření</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Rozostřit pozadí</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Odstranit pozadí</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Zelené plátno</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Písmo</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Nadpis</sys:String>

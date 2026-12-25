@@ -15,7 +15,7 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 - **An encrypted album.** Every capture goes into a SQLCipher (AES-256) library that opens with your Windows account or a password you set. Browse it as shelves of carousels, a grid or a timeline, by collection or by date, and search window titles, program names, notes and the text inside each picture.
 - **Files (F6).** Browse folders in tabs with list, icons and details views, the way KillerShell does. Rename, copy, move and recycle files, star your folders, export a listing as CSV or HTML, and open images in the editor.
 - **Recordings in the library.** Record a region, window or monitor to MP4 with system sound, the microphone or both, or to an animated GIF. A window is recorded on its own, without the windows covering it. Keep recordings as plain video files or move them into the encrypted album.
-- **Scenes (F10) and a virtual camera.** Put your screen, a window, a region, your webcam, pictures and text together in one live picture, starting from a ready-made layout, and switch scenes with Ctrl+Alt+1 to 9. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot, and Record scene (Ctrl+R) saves it as an MP4, scene changes included.
+- **Scenes (F10) and a virtual camera.** Put your screen, a window, a region, your webcam, pictures and text together in one live picture, starting from a ready-made layout, and switch scenes with Ctrl+Alt+1 to 9. Blur or remove the background behind you, with or without a green screen. Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot, and Record scene (Ctrl+R) saves it as an MP4, scene changes included.
 - **An editor built for screenshots.** It has pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, with 50 steps of undo. Exports keep the capture's exact pixel size.
 - **Redaction that sticks.** Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and can cover them on every new capture before it is saved or copied.
 - **Text and QR reading.** Copy the text out of a picture or a dragged region with Windows text recognition, and read QR codes with local checks for disguised links. Nothing is sent anywhere.
@@ -125,6 +125,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 GPLv3. See [LICENSE.txt](LICENSE.txt). If you fork, modify or redistribute KillerShot, your version must also be released under GPLv3 with its source available.
 
 The album uses SQLCipher, built from upstream source as `third_party/sqlcipher/e_sqlcipher.dll` (see the README there), under its BSD-style license.
+
+Scenes tell a person from the background with Google's Selfie Segmenter, carried in a format of KillerShot's own as `third_party/selfie-segmenter/person-mask.bin` (see the README there), under the Apache License 2.0 ([license](third_party/selfie-segmenter/LICENSE-SelfieSegmenter.txt)).
 
 Bundled fonts keep their own licenses:
 

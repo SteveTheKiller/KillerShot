@@ -455,7 +455,7 @@ internal sealed class ScenesPage : Grid
         if (SceneStudio.IsDrawn(source)) return;
         Section(Loc("Str_Scene_Effects"));
         // The page lists sliders before check boxes. The order they run in is the list's own.
-        foreach (var effect in SourceEffects.All.OrderBy(e => e.IsSwitch))
+        foreach (var effect in SourceEffects.All.Where(e => e.Suits(source.Kind)).OrderBy(e => e.IsSwitch))
         {
             string key = "Str_Scene_Fx_" + effect.Name;
             double now = source.Effects.GetValueOrDefault(effect.Name);

@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Helligkeit</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontrast</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Unschärfe</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Hintergrund weichzeichnen</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Hintergrund entfernen</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Greenscreen</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Schrift</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Überschrift</sys:String>

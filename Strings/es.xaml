@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Brillo</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contraste</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Desenfoque</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Desenfocar el fondo</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Quitar el fondo</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Pantalla verde</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Tipografía</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Titular</sys:String>

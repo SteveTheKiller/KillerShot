@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Luminosità</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contrasto</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Sfocatura</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Sfoca lo sfondo</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Rimuovi lo sfondo</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Chroma key</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Stile testo</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Titolo</sys:String>

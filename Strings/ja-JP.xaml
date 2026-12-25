@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">明るさ</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">コントラスト</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">ぼかし</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">背景をぼかす</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">背景を削除</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">グリーンスクリーン</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">文字スタイル</sys:String>
     <sys:String x:Key="Str_Scene_Headline">見出し</sys:String>

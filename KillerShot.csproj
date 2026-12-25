@@ -103,7 +103,9 @@
     <!-- The KillerShot camera that Windows loads (Services/CameraSetup.cs), built from the source
          beside it and signed once per rebuild. See Camera\README.md. -->
     <EmbeddedResource Include="Camera\KillerShot.Camera.dll" LogicalName="KillerShot.Camera.dll" />
-    <Content Include="third_party\sqlcipher\LICENSE-*.txt" CopyToOutputDirectory="PreserveNewest"
+    <!-- Google's model that tells a person from the background (Scenes/Core/PersonModel.cs), in a format of our own. See the README there. -->
+    <EmbeddedResource Include="third_party\selfie-segmenter\person-mask.bin" LogicalName="person-mask.bin" />
+    <Content Include="third_party\sqlcipher\LICENSE-*.txt;third_party\selfie-segmenter\LICENSE-*.txt" CopyToOutputDirectory="PreserveNewest"
              CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 

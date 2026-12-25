@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Жарықтық</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Контраст</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Бұлыңғырлау</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Фонды бұлыңғырлау</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Фонды алып тастау</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Жасыл экран</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Қаріп</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Тақырып</sys:String>

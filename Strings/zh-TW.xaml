@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">亮度</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">對比</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">模糊</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">模糊背景</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">移除背景</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">綠幕</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">字型樣式</sys:String>
     <sys:String x:Key="Str_Scene_Headline">標題</sys:String>

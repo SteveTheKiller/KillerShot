@@ -52,7 +52,7 @@ cp "$source/Linux/Package/killershot-22.png" "$icons/22x22/apps/killershot.png"
 chmod 644 "$icons"/*/apps/killershot.png
 
 install -m 644 "$source/LICENSE.txt" "$doc/copyright"
-install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$source"/third_party/sqlcipher/LICENSE-*.txt "$doc/"
+install -m 644 "$source"/Fonts/*OFL.txt "$source"/Fonts/*LICENSE.txt "$source"/third_party/{sqlcipher,selfie-segmenter}/LICENSE-*.txt "$doc/"
 packages=${NUGET_PACKAGES:-$HOME/.nuget/packages}
 for part in skiasharp.nativeassets.linux harfbuzzsharp.nativeassets.linux runtime.linux-x64.microsoft.dotnet.ilcompiler; do
     used=$(grep -oiP "\"$part/\K[^\"]+(?=\": *\{)" "$source/Linux/obj/project.assets.json" | head -1)

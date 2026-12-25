@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The background effects without the app: the person model against numbers recorded from Google's own program, and what a
+       source looks like before, with and without a mask. It opens no window and needs no webcam, on Windows and on Linux:
+         dotnet run -c Release, project Tests/PersonMask, with an artifacts path in a scratch folder -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Scenes\Core\PersonM*.cs;..\..\Scenes\Core\Scene.cs;..\..\Scenes\Core\SceneFeed.cs;..\..\Scenes\Core\SceneFeeds.cs;..\..\Scenes\Core\SceneFrame.cs;..\..\Scenes\Core\SourceEffects.cs" Link="App\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\third_party\selfie-segmenter\person-mask.bin" LogicalName="person-mask.bin" />  </ItemGroup>
+</Project>

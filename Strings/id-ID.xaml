@@ -918,6 +918,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Kecerahan</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Kontras</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Buram</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Buramkan latar belakang</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Hapus latar belakang</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Layar hijau</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Gaya huruf</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Judul</sys:String>

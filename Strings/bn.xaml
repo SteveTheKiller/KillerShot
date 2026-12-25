@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">উজ্জ্বলতা</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">কনট্রাস্ট</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">ঝাপসা</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">পটভূমি ঝাপসা করুন</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">পটভূমি মুছে ফেলুন</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">গ্রিন স্ক্রিন</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">হরফ</sys:String>
     <sys:String x:Key="Str_Scene_Headline">শিরোনাম</sys:String>

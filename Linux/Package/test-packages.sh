@@ -59,6 +59,7 @@ done
 actions "$entry" "$program" "the packages"   # the RPM's copy is compared with this one below
 [ -f "$app/libe_sqlcipher.so" ] || fail "SQLCipher is missing, so the capture library cannot open"
 [ -s "$root/usr/share/doc/killershot/copyright" ] || fail "the license is missing"
+grep -q "END OF TERMS" "$root/usr/share/doc/killershot/LICENSE-SelfieSegmenter.txt" || fail "the license of the model that finds people is missing"
 for part in skiasharp harfbuzzsharp ilcompiler; do
     ls "$root/usr/share/doc/killershot" | grep -qi "$part.*notices" || fail "the third-party notices for $part are missing"
 done

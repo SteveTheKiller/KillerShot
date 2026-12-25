@@ -7,6 +7,12 @@ namespace KillerShot.Scenes;
 internal sealed record SourceEffect(string Name, double Least, double Most, Action<SceneFrame, double> Apply)
 {
     internal bool IsSwitch => Least == 0 && Most == 1;
+
+    /// <summary>What an effect does that treats the people in the picture differently from the rest. It has no Apply then.</summary>
+    internal Action<PersonMask, SceneFrame>? AroundPeople { get; init; }
+
+    /// <summary>The page offers it for this kind of source. A screen has nobody in it, and all of it would count as background.</summary>
+    internal bool Suits(SourceKind kind) => AroundPeople == null || kind is SourceKind.Webcam or SourceKind.Picture;
 }
 
 /// <summary>
@@ -17,28 +23,41 @@ internal static class SourceEffects
 {
     internal static readonly IReadOnlyList<SourceEffect> All =
     [
+        // These two come first, so the others change the picture that is left.
+        new("BackgroundBlur", 0, 1, Nothing) { AroundPeople = (people, frame) => people.Blur(frame) },
+        new("BackgroundRemove", 0, 1, Nothing) { AroundPeople = (people, frame) => people.Remove(frame) },
         new("GreenScreen", 0, 1, RemoveGreen),
         new("Brightness", -100, 100, (frame, amount) => Recolor(frame, value => value + amount * 2.55)),
         new("Contrast", -100, 100, (frame, amount) => Recolor(frame, value => 128 + (value - 128) * (1 + amount / 100))),
         new("Blur", 0, 100, Blur),
     ];
 
+    /// <summary>One of the source's effects has to know where the people are.</summary>
+    internal static bool NeedsPeople(SceneSource source) => All.Any(e => e.AroundPeople != null && Strength(source, e) != 0);
+
+    private static double Strength(SceneSource source, SourceEffect effect) =>
+        source.Effects.TryGetValue(effect.Name, out double amount) && double.IsFinite(amount) ? Math.Clamp(amount, effect.Least, effect.Most) : 0;
+
+    private static void Nothing(SceneFrame frame, double amount) { }
+
     /// <summary>The source's picture with its effects. Without any it is the same picture, not a copy.</summary>
     /// <param name="reuse">A picture to write the result into when it has the right size.</param>
-    internal static SceneFrame Apply(SceneSource source, SceneFrame frame, SceneFrame? reuse = null)
+    /// <param name="people">Where the people are, for a source that NeedsPeople.</param>
+    internal static SceneFrame Apply(SceneSource source, SceneFrame frame, SceneFrame? reuse = null, PersonMask? people = null)
     {
         SceneFrame? changed = null;
         foreach (var effect in All)
         {
-            if (!source.Effects.TryGetValue(effect.Name, out double amount) || !double.IsFinite(amount)) continue;
-            amount = Math.Clamp(amount, effect.Least, effect.Most);
+            double amount = Strength(source, effect);
             if (amount == 0) continue;
             if (changed == null)
             {
                 changed = reuse?.Width == frame.Width && reuse.Height == frame.Height ? reuse : new SceneFrame(frame.Width, frame.Height);
                 Buffer.BlockCopy(frame.Pixels, 0, changed.Pixels, 0, frame.Pixels.Length);
             }
-            effect.Apply(changed, amount);
+            // Without a mask everything counts as background, which is the safe way to be wrong.
+            if (effect.AroundPeople != null) effect.AroundPeople(people ??= new PersonMask(), changed);
+            else effect.Apply(changed, amount);
         }
         return changed ?? frame;
     }
@@ -88,7 +107,7 @@ internal static class SourceEffects
     }
 
     /// <summary>Three box blurs in a row, which is close to a Gaussian and costs the same at any strength.</summary>
-    private static void Blur(SceneFrame frame, double amount)
+    internal static void Blur(SceneFrame frame, double amount)
     {
         int radius = (int)Math.Round(Math.Min(frame.Width, frame.Height) * amount / 100 * 0.04);
         if (radius < 1) radius = 1;

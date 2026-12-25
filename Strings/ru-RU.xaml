@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Яркость</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Контраст</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Размытие</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Размыть фон</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Убрать фон</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Зелёный экран</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Шрифт</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Заголовок</sys:String>

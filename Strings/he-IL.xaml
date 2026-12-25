@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">בהירות</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">ניגודיות</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">טשטוש</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">טשטוש הרקע</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">הסרת הרקע</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">מסך ירוק</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">גופן</sys:String>
     <sys:String x:Key="Str_Scene_Headline">כותרת</sys:String>

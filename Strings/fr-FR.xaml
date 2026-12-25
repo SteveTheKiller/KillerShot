@@ -915,6 +915,8 @@
     <sys:String x:Key="Str_Scene_Fx_Brightness">Luminosité</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Contrast">Contraste</sys:String>
     <sys:String x:Key="Str_Scene_Fx_Blur">Flou</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundBlur">Flouter l'arrière-plan</sys:String>
+    <sys:String x:Key="Str_Scene_Fx_BackgroundRemove">Supprimer l'arrière-plan</sys:String>
     <sys:String x:Key="Str_Scene_Fx_GreenScreen">Fond vert</sys:String>
     <sys:String x:Key="Str_Scene_Lettering">Typo</sys:String>
     <sys:String x:Key="Str_Scene_Headline">Titre</sys:String>

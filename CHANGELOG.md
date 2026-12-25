@@ -2,7 +2,7 @@
 
 ## [2.0.2] - Unreleased
 
-KillerShot 2.0.2 records a window without the windows covering it, and on Linux it saves every setting, sorts and filters files, and stays maximized after a capture.
+KillerShot 2.0.2 blurs or removes the background behind you without a green screen, records a window without the windows covering it, and on Linux saves every setting and sorts and filters files.
 
 ### Security
 - On Linux, quitting deletes the decrypted copies KillerShot made to play an album's recordings or send its pictures to KillerPDF. They stayed on the disk until the next start.
@@ -38,6 +38,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 
 ### Added
+- In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, and the mouse's Back and Forward buttons work.
 
 ## [2.0.1] - 2026-12-23
