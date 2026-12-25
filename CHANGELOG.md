@@ -15,6 +15,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows. A window in a scene is whole in the same way and has the mouse pointer.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
+- On Windows, the area that drags the window ends where the title bar does. It ran 8 pixels down into the toolbar and the page, so a click there took hold of the window instead.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - Under Wayland with more than one monitor, a Monitor capture from a key or the tray shows them all, and you click the one you want. It always took the one at the top left.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, and reads a button by its caption instead of its tooltip. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
@@ -35,6 +36,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.
 - On Windows and Linux, Files and the file picker show Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
+- In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the open tab overlaps its neighbors the Windows 98 way.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 

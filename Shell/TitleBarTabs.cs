@@ -17,7 +17,8 @@ using KillerShot.Services;
 //     TitleTabGrab of empty bar after the search to drag the window by, as in KillerNotes.
 //   - Toolbar showing: their own row under the toolbar. Tabs after the toolbar's buttons, at the
 //     right end of its row, read as more toolbar, not as the page's tabs.
-//   - 98SE: a navy Win98 caption has no tabs in it, so they always keep their own row.
+//   - 98SE does the same with its own gray tabs, and its caption, which is shorter, grows to them
+//     (KillerUI Controls/TitleTabs.cs, FilesWorkspace.DressClassicTabs).
 // The strip stays inside the page's rounded top corners. When the title bar is too short for
 // TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row; the setting stays on and they
 // come back up once there is room again.
@@ -61,13 +62,29 @@ namespace KillerShot.Shell
             Library.ViewChanged += QueueTitleTabs;
             NavigationDock.LayoutChanged += QueueTitleTabs;
             Loaded += (_, _) => QueueTitleTabs();
-            DpiChanged += (_, _) => QueueTitleTabs();
-            ThemeManager.ThemeChanged += QueueTitleTabsForTheme;
-            Closed += (_, _) => ThemeManager.ThemeChanged -= QueueTitleTabsForTheme;
+            DpiChanged += (_, _) => RefitTitleTabs();
+            ThemeManager.ThemeChanged += RefitTitleTabs;
+            Closed += (_, _) => ThemeManager.ThemeChanged -= RefitTitleTabs;
         }
 
-        private void QueueTitleTabsForTheme() => Dispatcher.BeginInvoke(
-            new Action(() => UpdateTitleTabs(force: true)), DispatcherPriority.Loaded);
+        // A new theme or display scale changes the sizes themselves, so the tabs are placed again even where they are.
+        private void RefitTitleTabs()
+        {
+            SizeTitleBar();   // now, or one frame shows the last theme's height
+            Dispatcher.BeginInvoke(new Action(() => UpdateTitleTabs(force: true)), DispatcherPriority.Loaded);
+        }
+
+        /// <summary>98SE's caption grows to the tabs in it. Otherwise the title bar has the theme's height.</summary>
+        private void SizeTitleBar()
+        {
+            if (ThemeManager.Current == Services.Theme.SE98 && _titleTabRow == TitleTabRow.TitleBar)
+                Resources["TitleBarGridLength"] = new GridLength(TitleTabWorkspace.ClassicTitleBar);
+            else Resources.Remove("TitleBarGridLength");
+            TitleBarSized();
+        }
+
+        /// <summary>Windows drags the window by a strip of its own height, which follows the title bar's (Chrome.Extras.cs).</summary>
+        partial void TitleBarSized();
 
         private void QueueTitleTabs()
         {
@@ -98,6 +115,7 @@ namespace KillerShot.Shell
             _titleTabLeft = left;
             _titleTabWidth = width;
             _titleTabTop = top;
+            SizeTitleBar();
             PlaceTitleTabBand();
             // Moving the band moves the page under it (its own row closes or opens), so fit once more after that
             // layout; the second pass finds nothing moved and stops.
@@ -117,8 +135,8 @@ namespace KillerShot.Shell
             var card = workspace.ActiveTab.FootEdge;
             if (card == null || !card.IsVisible || card.ActualWidth <= 0 || !card.IsDescendantOf(RootGrid)) return TitleTabRow.Own;
 
-            // A showing toolbar keeps the tabs in their own row under it, and a 98SE caption never takes them.
-            if (ToolbarGrid.IsVisible || ThemeManager.Current == Services.Theme.SE98) return TitleTabRow.Own;
+            // A showing toolbar keeps the tabs in their own row under it.
+            if (ToolbarGrid.IsVisible) return TitleTabRow.Own;
 
             var radius = TryFindResource("PanelCornerRadius") is CornerRadius r ? r : new CornerRadius(0);
             double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), RootGrid).X;
@@ -128,11 +146,20 @@ namespace KillerShot.Shell
                 ? caption.TranslatePoint(new Point(0, 0), RootGrid).X : RootGrid.ActualWidth;
             double from = Math.Max(titleEnd + TitleTabGrab, cardLeft);
             double to = Math.Min(buttons - TitleTabGap, cardRight);
-            if (!FitTitleTabs(from, to, workspace.TabCount, out left, out width)) return TitleTabRow.Own;
+            bool classic = ThemeManager.Current == Services.Theme.SE98;
+            double ends = classic ? 2 * workspace.ClassicTabEnd : 0;
+            if (!FitTitleTabs(from + ends, to, workspace.TabCount, out left, out width)) return TitleTabRow.Own;
+            left -= ends;
+            width += ends;
 
             // The band's foot ends one stroke of the page's top border below the page's top edge, and one
             // stroke more off whole device rows (KillerUI TabTuck), as the tab row tucks the page under it.
             Point edge = card.TranslatePoint(new Point(0, 0), RootGrid);
+            if (classic)
+            {
+                top = edge.Y - workspace.ClassicTitleBar;
+                return TitleTabRow.TitleBar;
+            }
             double stroke = card.TranslatePoint(new Point(0, card.BorderThickness.Top), RootGrid).Y - edge.Y;
             bool offRows = KillerFamily.Windowing.TabTuck.OffWholeRows(workspace.TabBand)
                 || KillerFamily.Windowing.TabTuck.OffWholeRows(card);
@@ -210,15 +237,11 @@ namespace KillerShot.Shell
         }
 
         /// <summary>
-        /// The window card's tile, beside the toolbar's (SystemMenu.Extras.cs). It dims on 98SE, where the tabs
-        /// always keep their own row. E737 is KillerScan's glyph for the same tile.
+        /// The window card's tile, beside the toolbar's (SystemMenu.Extras.cs). E737 is KillerScan's glyph for
+        /// the same tile.
         /// </summary>
-        private KillerFamily.Controls.CardTile TabsInTitleTile()
-        {
-            bool enabled = ThemeManager.Current != Services.Theme.SE98;
-            return new KillerFamily.Controls.CardTile(char.ConvertFromUtf32(0xE737), Loc("Str_Sys_TabsInTitle"), null,
-                () => SetTabsInTitleBar(!_tabsInTitleSetting), false, enabled)
+        private KillerFamily.Controls.CardTile TabsInTitleTile() =>
+            new(char.ConvertFromUtf32(0xE737), Loc("Str_Sys_TabsInTitle"), null, () => SetTabsInTitleBar(!_tabsInTitleSetting))
             { Checked = _tabsInTitleSetting, Id = "TabsInTitle" };
-        }
     }
 }

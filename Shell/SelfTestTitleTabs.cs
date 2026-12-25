@@ -9,8 +9,9 @@ namespace KillerShot.Shell;
 
 /// <summary>
 /// The Files tabs go in the title bar while the toolbar is hidden (TitleBarTabs.cs), and keep their own
-/// row under a showing toolbar, on 98SE and with the setting off. Up top, the active tab's foot lands on
-/// the page's top edge and the band stays inside the page's rounded corners.
+/// row under a showing toolbar and with the setting off. Up top, the active tab's foot lands on
+/// the page's top edge and the band stays inside the page's rounded corners. 98SE's gray tabs stand as
+/// KillerUI's TitleTabs says. The strip that drags the window ends where the title bar does in every state.
 /// </summary>
 internal static class SelfTestTitleTabs
 {
@@ -60,6 +61,11 @@ internal static class SelfTestTitleTabs
                 report.Add($"{label}: up={isUp} theme={ThemeManager.Current} vis={band.Visibility}/{band.IsVisible} size={band.ActualWidth:0.#}x{band.ActualHeight:0.#} desired={band.DesiredSize} height={band.Height} margin={band.Margin} row={Grid.GetRow(band)}+{Grid.GetRowSpan(band)} rows={string.Join(",", root.RowDefinitions.Select(d => d.ActualHeight.ToString("0.#")))}");
                 Render(window, Path.Combine(folder, label + ".png"));
                 if (isUp != up) throw new InvalidOperationException($"{label}: the tabs should {(up ? "" : "not ")}be up top.");
+                double barFoot = root.TranslatePoint(new Point(0, root.RowDefinitions[0].ActualHeight), window).Y;
+                // Between the search and the tabs, where the bar has nothing to click.
+                int above = Hit(450, barFoot - 1), below = Hit(450, barFoot + 1);
+                report.Add($"  bar foot {barFoot:0.##}, hit a pixel above {above} and below {below}");
+                if (above != 2 || below != 1) throw new InvalidOperationException($"{label}: the strip that drags the window doesn't end with the title bar.");
                 if (!up) return;
                 var card = workspace.ActiveTab.FootEdge!;
                 var radius = (CornerRadius)window.FindResource("PanelCornerRadius");
@@ -72,13 +78,37 @@ internal static class SelfTestTitleTabs
                 double cardRight = card.TranslatePoint(new Point(card.ActualWidth - radius.TopRight, 0), root).X;
                 double footError = bandFoot - (cardTop + stroke);
                 report.Add($"  band {bandLeft:0.#}-{bandRight:0.#} foot {bandFoot:0.##}, card {cardLeft:0.#}-{cardRight:0.#} top {cardTop:0.##} stroke {stroke:0.##}, foot_error={footError:0.##}");
-                if (footError < -0.5 || footError > stroke + 1.5) throw new InvalidOperationException($"{label}: the tabs' foot misses the page's top edge by {footError:0.##}px.");
+                if (ThemeManager.Current == Theme.SE98) Classic(label, band, cardTop);
+                else if (footError < -0.5 || footError > stroke + 1.5) throw new InvalidOperationException($"{label}: the tabs' foot misses the page's top edge by {footError:0.##}px.");
                 if (bandLeft < cardLeft - 0.5 || bandRight > cardRight + 0.5) throw new InvalidOperationException($"{label}: the tabs run past the page's rounded corners.");
                 double titleBottom = ((FrameworkElement)window.FindName("TitleLead")).TranslatePoint(new Point(), root).Y
                     + ((RowDefinition)root.RowDefinitions[0]).ActualHeight;
                 double captionLeft = ((FrameworkElement)((FrameworkElement)window.FindName("CloseBtn")).Parent).TranslatePoint(new Point(), root).X;
                 if (bandRight > captionLeft - MainWindow.TitleTabGap + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
                 if (bandFoot > titleBottom + 12) throw new InvalidOperationException($"{label}: the tabs are not in the title bar.");
+            }
+
+            // What Windows says is at a point of the window: 2 is the caption, 1 the window's own content.
+            int Hit(double x, double y)
+            {
+                var at = window!.PointToScreen(new Point(x, y));
+                return (int)SendMessage(new System.Windows.Interop.WindowInteropHelper(window).Handle, 0x0084, 0, ((int)at.Y << 16) | ((int)at.X & 0xffff));
+            }
+
+            // 98SE: the open tab from 2 px under the bar's top to 2 px over the page, the closed ones 2 px lower and ending
+            // where the page begins, each with room for its whole text, or the feet of g and y are cut off.
+            void Classic(string label, Border band, double page)
+            {
+                foreach (var tab in Descendants(band).OfType<Controls.TabSurfaceBorder>().Where(t => t.IsVisible))
+                {
+                    bool open = ((Files.FilesTab)tab.DataContext).IsActive;
+                    double top = tab.TranslatePoint(new Point(), root).Y, foot = tab.TranslatePoint(new Point(0, tab.ActualHeight), root).Y - page;
+                    var text = Descendants(tab).OfType<TextBlock>().Single(t => t.Name == "tabLbl");
+                    double room = tab.ActualHeight - tab.Padding.Top - tab.Padding.Bottom;
+                    report.Add($"  {(open ? "open" : "closed")} tab top {top:0.##} foot {foot:0.##}, text {text.ActualHeight:0.##} in {room:0.##}");
+                    if (Math.Abs(top - (open ? 2 : 4)) > 0.6 || Math.Abs(foot - (open ? 2 : 0)) > 0.6 || text.ActualHeight > room + 0.01)
+                        throw new InvalidOperationException($"{label}: the {(open ? "open" : "a closed")} 98SE tab doesn't stand as it should.");
+                }
             }
 
             ThemeManager.Apply(Theme.Dark);
@@ -102,7 +132,7 @@ internal static class SelfTestTitleTabs
             ThemeManager.Apply(Theme.TrashPolka);
             await Expect("trashpolka-titlebar", up: true);
             ThemeManager.Apply(Theme.SE98);
-            await Expect("98se-no-toolbar", up: false);
+            await Expect("98se-titlebar", up: true);
             window.TestSetToolbarHidden(false);
             await Expect("98se-toolbar", up: false);
             ThemeManager.Apply(Theme.Light);
@@ -122,6 +152,19 @@ internal static class SelfTestTitleTabs
             File.WriteAllLines(Path.Combine(folder, "title-tabs-report.txt"), report);
             window?.Close();
             App.Instance.Shutdown(code);
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "SendMessageW")]
+    private static extern nint SendMessage(nint hwnd, int message, nint wParam, nint lParam);
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var below in Descendants(child)) yield return below;
         }
     }
 

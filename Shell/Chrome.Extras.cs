@@ -50,16 +50,19 @@ namespace KillerShot.Shell
             };
         }
 
-        // WindowChrome's drag band is a plain number measured from the top of the window, and a
-        // DynamicResource never reaches it (WindowChrome is not in the visual tree). It follows
-        // TitleBarHeight here, or a band taller than the bar swallows clicks on the toolbar below.
+        // WindowChrome's drag band is a plain number, and a DynamicResource never reaches it (WindowChrome is not in
+        // the visual tree). Windows counts it from the foot of the edge that resizes the window, so that edge comes off
+        // and the frame the title bar stands inside goes on. Without this it ran on into the page, where a click took
+        // hold of the window.
         private void SyncCaptionHeight()
         {
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
-            if (chrome != null && TryFindResource("TitleBarHeight") is double bar && bar > 0)
-                chrome.CaptionHeight = bar;
+            if (chrome != null && TryFindResource("TitleBarGridLength") is GridLength bar)
+                chrome.CaptionHeight = Math.Max(0, RootGrid.Margin.Top + bar.Value - chrome.ResizeBorderThickness.Top);
             UpdateCaptionGlyphs();
         }
+
+        partial void TitleBarSized() => SyncCaptionHeight();
 
         /// <summary>98SE shows Win98's drawn minimize, maximize and restore glyphs; every other
         /// theme keeps the Segoe font glyphs. Copied from KillerShell's Chrome.Extras.cs.</summary>

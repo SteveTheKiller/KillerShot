@@ -145,17 +145,23 @@ public partial class FilesWorkspace : UserControl, IDisposable
         Loaded += (_, _) =>
         {
             StopUpdatingTabs();
-            Services.ThemeManager.ThemeChanged += UpdateTabLayout;
+            Services.ThemeManager.ThemeChanged += UpdateTabsForTheme;
             Services.KillerIcons.Changed += UpdateTabLayout;
-            UpdateTabLayout();
+            UpdateTabsForTheme();
         };
         Unloaded += (_, _) => StopUpdatingTabs();
     }
 
     private void StopUpdatingTabs()
     {
-        Services.ThemeManager.ThemeChanged -= UpdateTabLayout;
+        Services.ThemeManager.ThemeChanged -= UpdateTabsForTheme;
         Services.KillerIcons.Changed -= UpdateTabLayout;
+    }
+
+    private void UpdateTabsForTheme()
+    {
+        DressClassicTabs();
+        UpdateTabLayout();
     }
 
     /// <summary>Reads the saved tabs again. The library calls this once with what it showed last:
@@ -451,8 +457,78 @@ public partial class FilesWorkspace : UserControl, IDisposable
         _tabMin = on ? min : 160;
         _tabMax = on ? max : 165;
         TabBar.Resources["FilesTabMinWidth"] = _tabMin;
-        TabBar.Resources["FilesTabMaxWidth"] = _tabMax;
+        DressClassicTabs();
         UpdateTabLayout(notify: false);
+    }
+
+    /// <summary>How tall 98SE's open tab is: the band's height less what the theme leaves above it.</summary>
+    private double ClassicTabHeight => this.TryFindResource("TabBandHeight") is double band && this.TryFindResource("TabActiveMargin") is Thickness open
+        ? band - open.Top : 25;
+
+    /// <summary>How tall 98SE's title bar is around its tabs.</summary>
+    internal double ClassicTitleBar => WholePixels(KillerFamily.Windowing.TitleTabs.ClassicBar(ClassicTabHeight));
+
+    /// <summary>What 98SE's strip keeps free at an end for the open tab, which is wider than its place there.</summary>
+    internal double ClassicTabEnd => 2 * WholePixels(KillerFamily.Windowing.TitleTabs.ClassicOverhang / 2, up: true);
+
+    // The page's edge lines are whole pixels of the display, so what meets them is too. Off 100% a size of 2 is not.
+    private double WholePixels(double size, bool up = false)
+    {
+        double scale = VisualTreeHelper.GetDpi(TabBar).DpiScaleY;
+        return (up ? Math.Ceiling(size * scale - 0.01) : Math.Round(size * scale)) / scale;
+    }
+
+    // What a 98SE tab has of its own here. The theme's values are for 100% and the band's own row.
+    private static readonly string[] ClassicTabKeys =
+    [
+        "TabBandHeight", "TabMargin", "TabActiveMargin", "TabPadding", "TabActivePadding", "TabBevelMargin", "TabBevelDarkMargin",
+        "TabInactiveOuterOutlineMargin", "TabActiveOuterOutlineMargin", "TabActiveBevelDarkMargin",
+    ];
+
+    /// <summary>
+    /// Sizes 98SE's gray tabs. In the title bar they stand as KillerUI's TitleTabs says. The open one covers the page's two
+    /// edge lines, and its black and gray right edges stop above them in the page's own two steps. A closed one is 4px less
+    /// tall, which comes out of its padding, or its text would lose the feet of its letters.
+    /// </summary>
+    private void DressClassicTabs()
+    {
+        foreach (string key in ClassicTabKeys) TabBar.Resources.Remove(key);
+        bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
+        // The strip's own width already holds a tab to its widest (UpdateTabLayout). 98SE's open tab is wider than its place.
+        TabBar.Resources["FilesTabMaxWidth"] = classic ? double.PositiveInfinity : _tabMax;
+        if (!classic) return;
+
+        // The gray right edge and the black one beside it. Off 100% they stood a pixel apart, or one on the other.
+        double line = WholePixels(1);
+        Right("TabPadding", "TabBevelDarkMargin", "TabInactiveOuterOutlineMargin", 0);
+        Right("TabActivePadding", "TabActiveBevelDarkMargin", "TabActiveOuterOutlineMargin", line);
+        if (!TabsInTitle) return;
+
+        double tab = ClassicTabHeight;
+        var open = KillerFamily.Windowing.TitleTabs.ClassicTab(tab, open: true);
+        var closed = KillerFamily.Windowing.TitleTabs.ClassicTab(tab, open: false);
+        double less = (closed.Top - open.Top + open.Bottom - closed.Bottom) / 2, foot = WholePixels(open.Bottom - closed.Bottom, up: true);
+        Change("TabActiveMargin", m => new Thickness(m.Left * line, WholePixels(open.Top), m.Right * line, 0));
+        Change("TabMargin", m => new Thickness(m.Left, WholePixels(closed.Top), m.Right, foot));
+        Change("TabPadding", m => new Thickness(m.Left, m.Top - less, m.Right, m.Bottom - less));
+        foreach (string edge in new[] { "TabBevelMargin", "TabBevelDarkMargin", "TabInactiveOuterOutlineMargin" })
+            Change(edge, m => new Thickness(m.Left, m.Top + less, m.Right, m.Bottom + less));
+        Change("TabActiveOuterOutlineMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + foot));
+        Change("TabActiveBevelDarkMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + foot / 2));
+        TabBar.Resources["TabBandHeight"] = ClassicTitleBar + foot;
+
+        // A tab's contents end a padding and its 1px border short of its side, and its edges reach back over both.
+        void Right(string padding, string gray, string black, double past)
+        {
+            double inside = 0;
+            Change(padding, m => new Thickness(m.Left, m.Top, inside = WholePixels(m.Right), m.Bottom));
+            Change(gray, m => new Thickness(m.Left, m.Top, -inside - past, m.Bottom));
+            Change(black, m => new Thickness(m.Left, m.Top, -inside - past - line, m.Bottom));
+        }
+        void Change(string key, Func<Thickness, Thickness> to)
+        {
+            if (TabBar.TryFindResource(key) is Thickness now) TabBar.Resources[key] = to(now);
+        }
     }
 
     private void UpdateTabLayout() => UpdateTabLayout(notify: true);
@@ -462,7 +538,12 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // As in KillerShell, the strip shows once a second tab opens, and only over a Files page.
         bool show = TabsShown;
         TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
-        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : this.ActualWidth) - TabButtonRoom);
+        bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
+        // In its own row 98SE's first tab stands on the page's edge, so only the last one needs room beside it.
+        double end = retroTabs ? ClassicTabEnd : 0;
+        var ends = new Thickness(TabsInTitle ? end : 0, 0, end, 0);
+        if (TabStripHost.Margin != ends) TabStripHost.Margin = ends;
+        double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : this.ActualWidth) - TabButtonRoom - ends.Left - ends.Right);
         bool overflow = available / _tabMin < _tabs.Count;
         int count = overflow ? Math.Max(1, (int)((available - TabButtonRoom) / _tabMin)) : _tabs.Count;
         count = Math.Min(count, _tabs.Count);
@@ -477,7 +558,6 @@ public partial class FilesWorkspace : UserControl, IDisposable
         // In the title bar the strip stands clear of the page's rounded corners, so no tab squares one.
         bool fills = !TabsInTitle && !overflow && TabStripHost.Width >= available - 0.5;
         var radius = (CornerRadius)this.FindResource("PanelCornerRadius");
-        bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
         for (int i = 0; i < _tabs.Count; i++)
         {
             var tab = _tabs[i];

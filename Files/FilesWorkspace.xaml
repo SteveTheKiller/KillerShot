@@ -62,7 +62,8 @@
                    Background="Transparent" FocusVisualStyle="{x:Null}" HorizontalContentAlignment="Left"
                    UseLayoutRounding="True" SnapsToDevicePixels="True">
       <Grid x:Name="TabStripHost" HorizontalAlignment="Left" UseLayoutRounding="True" SnapsToDevicePixels="True">
-       <ItemsControl x:Name="TabStrip" Focusable="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
+       <!-- Unclipped: 98SE's open tab draws its black edge past its own place (Avalonia clips an ItemsControl on its own). -->
+       <ItemsControl x:Name="TabStrip" Focusable="False" ClipToBounds="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
         <ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Style.Triggers>
          <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Panel.ZIndex" Value="1"/></DataTrigger>
          <DataTrigger Binding="{Binding IsStripVisible}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
