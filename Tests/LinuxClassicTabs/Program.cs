@@ -119,6 +119,21 @@ internal static class Program
         Toolbar(hidden: false);
         Say($"and with the toolbar back too ({bar.Bounds.Height})", !Up() && bar.Bounds.Height == plain);
 
+        // More tabs than fit: the rest are behind an arrow beside the +.
+        for (int i = 0; i < 12; i++) Wait((Task)Parts.Need(Parts.Run(files, "NewTab", Directory.CreateDirectory(Path.Combine(home, "More " + i)).FullName)));
+        Toolbar(hidden: true);
+        Say("with more tabs than fit there is an arrow in the title bar", Up() && Named("TabOverflowButton").IsEffectivelyVisible);
+        foreach (double scale in new[] { 1, 1.25, 1.5 })
+        {
+            window.SetRenderScaling(scale);
+            Run(30);
+            Raised($"many tabs at {scale * 100}%", "TabOverflowButton", scale);
+            Raised($"many tabs at {scale * 100}%", "NewTabButton", scale);
+            Picture($"many-{scale * 100}");
+        }
+        window.SetRenderScaling(1);
+        Run(30);
+
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;

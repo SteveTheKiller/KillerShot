@@ -496,12 +496,17 @@ public partial class FilesWorkspace : UserControl, IDisposable
         bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
         // The strip's own width already holds a tab to its widest (UpdateTabLayout). 98SE's open tab is wider than its place.
         TabBar.Resources["FilesTabMaxWidth"] = classic ? double.PositiveInfinity : _tabMax;
-        // In 98SE's title bar the + is a raised button like its neighbors there. Everywhere else it is one of the page's.
+        // In 98SE's title bar the + and the arrow for the tabs that don't fit are raised buttons like their neighbors there.
+        // Everywhere else they are flat, as the page's own.
         bool raised = TabsInTitle && classic;
-        NewTabButton.Style = (Style)this.FindResource(raised ? "ChromeButton" : "PaneViewButton");
-        NewTabButton.Width = raised ? (double)this.FindResource("CaptionButtonWidth") : 22;
-        NewTabButton.Height = raised ? (double)this.FindResource("CaptionButtonHeight") : 20;
-        NewTabButton.Margin = new Thickness(2, 4, 2, 3);
+        foreach (var (button, flat) in new[] { (NewTabButton, "PaneViewButton"), (TabOverflowButton, "GrungeCalendarNavButton") })
+        {
+            button.Style = (Style)this.FindResource(raised ? "ChromeButton" : flat);
+            button.Width = raised ? (double)this.FindResource("CaptionButtonWidth") : 22;
+            button.Height = raised ? (double)this.FindResource("CaptionButtonHeight") : 20;
+            button.Margin = new Thickness(2, 4, 2, 3);
+        }
+        TabOverflowButton.SetResourceReference(ForegroundProperty, raised ? "CaptionGlyphBrush" : "MutedTextBrush");
         if (!classic) return;
 
         // The gray right edge and the black one beside it. Off 100% they stood a pixel apart, or one on the other.
@@ -522,7 +527,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         Change("TabActiveOuterOutlineMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + foot));
         Change("TabActiveBevelDarkMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + foot / 2));
         TabBar.Resources["TabBandHeight"] = ClassicTitleBar + foot;
-        NewTabButton.Margin = new Thickness(2, 0, 2, foot);   // the band's foot is over the page, not in the bar
+        NewTabButton.Margin = TabOverflowButton.Margin = new Thickness(2, 0, 2, foot);   // the band's foot is over the page, not in the bar
 
         // A tab's contents end a padding and its 1px border short of its side, and its edges reach back over both.
         void Right(string padding, string gray, string black, double past)
