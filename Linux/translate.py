@@ -34,7 +34,7 @@ linux_wording()
 # The styles KillerShot uses. The kit writes ScrollBar, ToolTip, Separator, the menus, the two scroll viewers and Slider by
 # hand, so their WPF versions stay behind. The calendar styles serve only a Windows self-test.
 CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCaptionWidth','CardLabel','CardMenu','CardQuickButton','CardSegment',
- 'CardSlot','CardToggle','CheckBox','ChromeButton','ChromeCloseButton','ColHeaderBtn','ComboBox','ComboBoxItem','DangerRed','DarkDataGridCell',
+ 'CardSlot','CardToggle','CheckBox','ChromeButton','ChromeCloseButton','ColHeaderBtn','ComboBox','ComboBoxItem','DangerRed',
  'DarkTextBox','DetailsTemplate','DialogCard','DialogPickerTextBox','FlyoutCard','FlyoutGrain','FolderTreeItem','FolderTreeView','GrainTileBrush',
  'GrungeCalendarNavButton','IconTemplate','IsGlyphContent',
  'IsLastChild','KsToggle','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',

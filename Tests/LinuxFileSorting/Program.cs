@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Specialized;
 using System.Reflection;
 using System.Runtime.Loader;
 using Avalonia;
@@ -83,6 +85,8 @@ internal static class Program
         Shows("size, up, once a file was added", "zoo banana.jpg date.gif apple.txt cherry.png", 25);
 
         Disks();
+        Rows();
+        Say("the table control, which nothing here shows, isn't in the app", !File.Exists(Path.Combine(folder, "Avalonia.Controls.DataGrid.dll")));
 
         window.Close();
         Directory.Delete(work, true);
@@ -104,9 +108,85 @@ internal static class Program
             Say($"This PC has the system's disk by name ({rows.FirstOrDefault(r => r.Path == "/").Name})", rows.Count(r => r.Path == "/" && r.Name != "/") == 1);
             Say($"and none of the kernel's own mounts ({rows.Length} rows, {other.Length} of those: {string.Join(' ', other.Take(4))})", other.Length == 0);
         }
+        // Files come, go, change and are filtered at random. After each step the view has to match a list worked out from
+        // nothing, and so does a copy that only follows what the view announces, as the list on screen does.
+        void Rows()
+        {
+            var random = new Random(202);
+            Type entry = T("Files.FileEntry"), sorting = T("Files.Sorting");
+            object browse = Parts.Need(Activator.CreateInstance(T("Files.BrowseState")));
+            var results = (IList)Parts.Get(browse, "Results");
+            var sorted = (IList)Parts.Need(Parts.RunStatic(Parts.Need(_app?.GetType("System.Windows.Data.CollectionViewSource")), "GetDefaultView", results));
+            List<object> copy = [];
+            string wrong = "";
+            ((INotifyCollectionChanged)sorted).CollectionChanged += (_, e) =>
+            {
+                if (e.Action == NotifyCollectionChangedAction.Add) copy.Insert(e.NewStartingIndex, Parts.Need(e.NewItems?[0]));
+                else if (e.Action == NotifyCollectionChangedAction.Remove) copy.RemoveAt(e.OldStartingIndex);
+                else copy = [.. sorted.Cast<object>()];
+            };
+            int column = 0, steps = 0;
+            bool up = true, foldersFirst = false, grouped = false;
+            string filter = "";
+            for (; steps < 3000 && wrong.Length == 0; steps++)
+            {
+                object? some = results.Count > 0 ? results[random.Next(results.Count)] : null;
+                int step = some == null ? 0 : random.Next(20);
+                if (some == null || step < 9)
+                {
+                    object added = Parts.Need(Activator.CreateInstance(entry));
+                    Parts.Set(added, "FileName", "f" + random.Next(10, 60));
+                    Parts.Set(added, "IsDirectory", random.Next(5) == 0);
+                    Parts.Set(added, "Seq", steps);
+                    Change(added);
+                    results.Insert(random.Next(3) == 0 ? random.Next(results.Count + 1) : results.Count, added);
+                }
+                else if (step < 14) results.Remove(some);
+                else if (step < 18)
+                {
+                    Change(some);
+                    Parts.Run(sorted, "Place", some);
+                }
+                else if (step == 18)
+                {
+                    (column, up, foldersFirst, grouped) = (new[] { 0, 1, 3, 4, 6 }[random.Next(5)], random.Next(2) == 0, random.Next(2) == 0, random.Next(3) == 0);
+                    Parts.Set(browse, "SortIndex", column);
+                    Parts.Set(browse, "SortAsc", up);
+                    Parts.Set(browse, "FoldersOnTop", foldersFirst);
+                    Parts.Set(browse, "GroupDates", grouped);
+                    Parts.RunStatic(sorting, "ApplySort", browse);
+                }
+                else
+                {
+                    Parts.Set(browse, "FilterText", filter = new[] { "", "1", "f2" }[random.Next(3)]);
+                    Parts.RunStatic(sorting, "ApplyFilter", browse);
+                }
+                object[] expected = Expected();
+                string now = $"at step {steps}, column {column}, up {up}, folders first {foldersFirst}, grouped {grouped}, filter \"{filter}\"";
+                if (!expected.SequenceEqual(sorted.Cast<object>())) wrong = ", but the order is wrong " + now;
+                else if (!expected.SequenceEqual(copy)) wrong = ", but what the view announced leads to another list " + now;
+            }
+            Say($"files that come, go and change are in order after each of {steps} steps, {results.Count} files at the end{wrong}", wrong.Length == 0 && results.Count > 100);
+
+            void Change(object row)
+            {
+                DateTime Day() => new DateTime(2026, 12, 24).AddDays(-random.Next(30));
+                Parts.Run(row, "ApplyMetadata", (long)random.Next(8), Day(), Day());
+            }
+            object[] Expected()
+            {
+                string? group = grouped ? column switch { 4 => "ModifiedGroup", 6 => "CreatedGroup", _ => null } : null;
+                string? key = column switch { 1 => "FileName", 3 => "SizeBytes", 4 => "Modified", 6 => "Created", _ => up ? null : "Seq" };
+                IComparable Key(object row) => key == null ? 0 : (IComparable)Parts.Get(row, key);
+                var rows = results.Cast<object>().Where(row => ((string)Parts.Get(row, "FileName")).Contains(filter))
+                    .OrderBy(row => foldersFirst && group == null && !(bool)Parts.Get(row, "IsDirectory"));
+                rows = up ? rows.ThenBy(Key) : rows.ThenByDescending(Key);
+                return [.. group == null ? rows : rows.GroupBy(row => (int)Parts.Get(row, group)).SelectMany(day => day)];
+            }
+        }
         void Selected(string when)
         {
-            string picked = string.Join(' ', ((System.Collections.IList)Parts.Get(view, "SelectedRows")).Cast<object>().Select(row => (string)Parts.Get(row, "FileName")));
+            string picked = string.Join(' ', ((IList)Parts.Get(view, "SelectedRows")).Cast<object>().Select(row => (string)Parts.Get(row, "FileName")));
             Say($"cherry.png is selected {when} ({picked})", picked == "cherry.png");
         }
         void Shows(string what, string expected, int tries = 1)

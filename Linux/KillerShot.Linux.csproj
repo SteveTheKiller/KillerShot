@@ -13,6 +13,8 @@
     <!-- SavedTypes.cs lists every saved type; one that is missing from it throws instead of failing on native builds only. -->
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <StripSymbols>true</StripSymbols>
+    <!-- KillerShot shows no table, so the kit leaves out the table control and its package. -->
+    <DefineConstants>$(DefineConstants);NO_TABLES</DefineConstants>
     <!-- The package's native build, from Linux/Package/build-packages.sh. -->
     <PublishAot Condition="'$(KstNative)' == 'true'">true</PublishAot>
     <DefineConstants Condition="'$(KstNative)' == 'true'">$(DefineConstants);KSTNATIVE</DefineConstants>
@@ -35,7 +37,7 @@
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.X11" Version="12.2.2" /><PackageReference Include="Avalonia.Wayland" Version="12.2.2" />
-    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" /><PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
     <PackageReference Include="SQLitePCLRaw.provider.e_sqlcipher" Version="2.1.11" />
   </ItemGroup>
