@@ -50,6 +50,9 @@ public partial class MainWindow
             HistoryStep(e.InitialPressMouseButton == Avalonia.Input.MouseButton.XButton1 ? -1 : 1);
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
+        // Avalonia keeps the page's own binding to a theme color after the code sets another one, so a new theme painted the
+        // editor's pane behind the Files tabs, where SyncContentPane had cleared it.
+        Services.ThemeManager.ThemeChanged += SyncContentPane;
         PropertyChanged += (_, e) =>
         {
             if (e.Property != WindowStateProperty) return;
@@ -63,6 +66,7 @@ public partial class MainWindow
         Closed += (_, _) =>
         {
             Services.ThemeManager.ThemeChanged -= UpdateCaptionGlyphs;
+            Services.ThemeManager.ThemeChanged -= SyncContentPane;
             StopRecording(apply: null);
             DetachDocument();
             _strip?.Dispose();

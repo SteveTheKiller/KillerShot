@@ -29,6 +29,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. On Windows, the yellow and orange links in About have their gray outline in Light.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
+- On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
