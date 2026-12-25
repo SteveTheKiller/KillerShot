@@ -25,6 +25,7 @@ KillerShot 2.0.2 records a window without the windows covering it, and on Linux 
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light. In the Light theme with the Yellow accent, yellow text on Linux has its gray outline.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
