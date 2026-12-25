@@ -346,7 +346,7 @@ internal sealed class ScenesPage : Grid
                 foreach (var monitor in FrozenDesktop.EnumerateMonitors())
                 {
                     number++;
-                    if (source.Target.Length == 0 ? monitor.Primary : ScreenFeed.NameOf(monitor) == source.Target)
+                    if (ScreenFeed.Is(monitor, source.Target))
                         return (kind + " " + number, SizeText(monitor.Bounds.Width, monitor.Bounds.Height));
                 }
                 return (kind, "");

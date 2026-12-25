@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 // One source that has nothing to show must not hide the others. A scene has a screen that is not there and, in front of it, a
 // source that works: a picture file stands in for the webcam, so no camera is turned on and no screen is read. It draws in
-// memory and opens no window. Run it on Windows:
+// memory and opens no window. It also checks how a scene finds its monitor again. Run it on Windows:
 //   dotnet SceneIndependence.dll <folder with KillerShot.dll> [folder for pictures]
 internal static class Program
 {
@@ -32,6 +32,7 @@ internal static class Program
             foreach (string kind in new[] { "Screen", "Window", "Region", "Webcam", "Picture" })
                 foreach (string shape in new[] { "Rectangle", "Rounded", "Circle" })
                     Scene(T, home, kind, shape);
+            Monitors(T);
         }
         finally { Directory.Delete(home, true); }
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
@@ -92,6 +93,32 @@ internal static class Program
         int front = At(picture, 0.75, 0.7), back = At(picture, 0.1, 0.1);
         Say($"{what}: the one in front shows", front == 0xFF0000, $"{front:x6}");
         Say($"{what}: the rest says that it is missing", plate == null ? back != 0 && back != 0xFF0000 : back == plate, $"{back:x6}");
+    }
+
+    /// <summary>A scene keeps the monitor itself. Windows gives out new numbers, so a number can go missing or mean another one.</summary>
+    private static void Monitors(Func<string, Type> T)
+    {
+        var feed = T("KillerShot.Scenes.ScreenFeed");
+        bool Fits(string target, string device, string number) => (bool)Parts.RunStatic(feed, "Fits", target, device, number)!;
+        const string mine = @"\\?\DISPLAY#AAA0001#5&1&0&UID1#{e6f07b5f}", other = @"\\?\DISPLAY#AAA0001#5&1&0&UID2#{e6f07b5f}";
+        Say("a monitor is found again under a new number", Fits(mine, mine, @"\\.\DISPLAY7"), "not found");
+        Say("another of the same model is not taken for it", !Fits(mine, other, @"\\.\DISPLAY1"), "taken");
+        Say("a number saved before still finds its monitor", Fits(@"\\.\DISPLAY7", mine, @"\\.\DISPLAY7"), "not found");
+        Say("and only that one", !Fits(@"\\.\DISPLAY7", mine, @"\\.\DISPLAY8"), "found another");
+
+        // This PC's own monitors, by name and place only.
+        var monitors = ((IEnumerable)Parts.RunStatic(T("KillerShot.Capture.FrozenDesktop"), "EnumerateMonitors")!).Cast<object>().ToList();
+        foreach (var monitor in monitors)
+        {
+            string name = (string)Parts.RunStatic(feed, "NameOf", monitor)!, number = (string)Parts.RunStatic(feed, "NumberOf", monitor)!;
+            Say(number + " is kept as itself, not as its number", name.StartsWith(@"\\?\"), name);
+            foreach (string kept in new[] { name, number })
+                Say(number + " is found by what a scene keeps", monitors.Where(m => (bool)Parts.RunStatic(feed, "Is", m, kept)!).SequenceEqual([monitor]), kept);
+        }
+        Say("a monitor that is gone is not found", !monitors.Exists(m => (bool)Parts.RunStatic(feed, "Is", m, mine)!), "found");
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        for (int i = 0; i < 100; i++) foreach (var monitor in monitors) Parts.RunStatic(feed, "Is", monitor, mine);
+        Say($"looking for one takes {watch.Elapsed.TotalMilliseconds / 100:0.00} ms", watch.ElapsedMilliseconds < 1000, "too slow");
     }
 
     // A Func of the app's own source type, which this test can only name while it runs.

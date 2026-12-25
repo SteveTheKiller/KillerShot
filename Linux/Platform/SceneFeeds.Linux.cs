@@ -51,6 +51,8 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
     internal static string NameOf(MonitorBounds monitor) => !DesktopSession.IsWayland ? X11.MonitorName(monitor.Handle)
         : monitor.Primary ? "" : monitor.Handle.ToString(CultureInfo.InvariantCulture);
 
+    internal static bool Is(MonitorBounds monitor, string target) => target.Length == 0 ? monitor.Primary : NameOf(monitor) == target;
+
     internal static string RegionTarget(Win32.RECT rect) =>
         string.Create(CultureInfo.InvariantCulture, $"{rect.Left},{rect.Top},{rect.Width},{rect.Height}");
 

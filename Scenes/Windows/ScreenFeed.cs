@@ -17,19 +17,53 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
     private long _placeChecked, _published;
     private bool _held;
 
-    /// <summary>The target of a monitor: its Windows name, which stays the same when others are
-    /// plugged in or out. Empty is the main one.</summary>
+    /// <summary>The target of a monitor is what NameOf says. Empty is the main one.</summary>
     internal static ScreenFeed Monitor(string target) => new(() =>
     {
         foreach (var monitor in FrozenDesktop.EnumerateMonitors())
-            if (target.Length == 0 ? monitor.Primary : NameOf(monitor) == target) return monitor.Bounds;
+            if (Is(monitor, target)) return monitor.Bounds;
         return null;
     });
+
+    internal static bool Is(MonitorBounds monitor, string target)
+    {
+        if (target.Length == 0) return monitor.Primary;
+        string number = NumberOf(monitor);
+        return Fits(target, IsNumber(target) ? "" : DeviceOf(number), number);
+    }
+
+    /// <summary>Whether a target means the monitor with this device path and this number. Scenes from
+    /// before 2.0.2 have the number, and so does a monitor Windows gives no path for.</summary>
+    internal static bool Fits(string target, string device, string number) =>
+        string.Equals(target, IsNumber(target) ? number : device, StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsNumber(string target) => target.StartsWith(@"\\.\", StringComparison.Ordinal);
 
     internal static ScreenFeed Region(string target) => new(() =>
         ParseRegion(target) is { } rect && FrozenDesktop.EnumerateMonitors().Any(m => !Win32.RECT.Intersect(m.Bounds, rect).IsEmpty) ? rect : null);
 
+    /// <summary>What a scene keeps to find a monitor again: its device path, which stays the same on the
+    /// same connector. Its number does not, because Windows can give out new ones.</summary>
     internal static string NameOf(MonitorBounds monitor)
+    {
+        string number = NumberOf(monitor);
+        return DeviceOf(number) is { Length: > 0 } device ? device : number;
+    }
+
+    private static string DeviceOf(string number)
+    {
+        if (number.Length == 0) return "";
+        // Two monitors that show the same share a number. The first one in use stands for both.
+        for (uint i = 0; ; i++)
+        {
+            var info = new Win32.DISPLAY_DEVICE { cb = Marshal.SizeOf<Win32.DISPLAY_DEVICE>(), DeviceName = "", DeviceString = "", DeviceID = "", DeviceKey = "" };
+            if (!Win32.EnumDisplayDevices(number, i, ref info, Win32.EDD_GET_DEVICE_INTERFACE_NAME)) return "";
+            if ((info.StateFlags & Win32.DISPLAY_DEVICE_ACTIVE) != 0 && info.DeviceID.Length > 0) return info.DeviceID;
+        }
+    }
+
+    /// <summary>Such as \\.\DISPLAY1.</summary>
+    internal static string NumberOf(MonitorBounds monitor)
     {
         var info = new Win32.MONITORINFOEX { cbSize = Marshal.SizeOf<Win32.MONITORINFOEX>(), szDevice = "" };
         return Win32.GetMonitorInfo(monitor.Handle, ref info) ? info.szDevice : "";
