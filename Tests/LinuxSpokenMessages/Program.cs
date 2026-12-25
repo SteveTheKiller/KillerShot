@@ -32,6 +32,9 @@ internal static class Program
             Start(folder, home, address);
             using var listener = new DBusConnection(address);
             Finish(Listen(listener));
+            // The app gets onto the bus in its own time, which is seconds on a busy computer. What it says before that is lost.
+            var bridge = Parts.Need(_app!.GetTypes().FirstOrDefault(t => t.FullName == "KillerFamily.Accessibility.ScreenReader")?.GetField("_wayland", All));
+            for (int i = 0; i < 300 && bridge.GetValue(null) == null; i++) Wait(100);
             Wait(500);
             Check(home);
         }
