@@ -108,6 +108,9 @@
     <sys:String x:Key="Str_Theme_Decay">Rozklad</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplazma</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Ikony Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">U souborů a složek se zobrazují ikony Killer. Po vypnutí se použijí ikony systému Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">U souborů a složek se zobrazují ikony Killer. Po vypnutí se použijí ikony z motivu plochy.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Filmové zrno</sys:String>
     <sys:String x:Key="Str_Theme_Greed">Chamtivost</sys:String>
     <sys:String x:Key="Str_Theme_Light">Světlý</sys:String>

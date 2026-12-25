@@ -106,6 +106,9 @@
     <sys:String x:Key="Str_Theme_Decay">Razkroj</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Blodnja</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplazma</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Ikone Killer</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">Datoteke in mape imajo ikone Killer. Če to izklopite, imajo ikone sistema Windows.</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">Datoteke in mape imajo ikone Killer. Če to izklopite, imajo ikone iz teme namizja.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Filmsko zrno</sys:String>
     <sys:String x:Key="Str_Theme_Greed">Pohlep</sys:String>
     <sys:String x:Key="Str_Theme_Light">Svetla</sys:String>

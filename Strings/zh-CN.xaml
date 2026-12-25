@@ -108,6 +108,9 @@
     <sys:String x:Key="Str_Theme_Decay">腐朽</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">谵妄</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">灵质</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIcons">Killer 图标</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsWindows">文件和文件夹显示 Killer 图标。关闭后使用 Windows 自带的图标。</sys:String>
+    <sys:String x:Key="Str_Theme_KillerIconsLinux">文件和文件夹显示 Killer 图标。关闭后使用桌面主题的图标。</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">胶片颗粒</sys:String>
     <sys:String x:Key="Str_Theme_Greed">贪婪</sys:String>
     <sys:String x:Key="Str_Theme_Light">浅色</sys:String>
