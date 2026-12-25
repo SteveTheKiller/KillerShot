@@ -441,4 +441,20 @@
     if (!I18N[locale]) return;
     keys.forEach(function (key, i) { I18N[locale][key] = texts[locale][i]; });
   });
+  // The picture captions call a theme what the theme menu calls it.
+  var themes = ["Dark", "Light", "Black", "Blood", "Greed", "Cyanotic", "Ectoplasm", "Decay", "Malaise", "Sepulchre", "Delirium", "Mourning"];
+  Object.keys(I18N).forEach(function (locale) {
+    var text = I18N[locale];
+    Object.keys(text).forEach(function (key) {
+      if (key.indexOf('shot_') !== 0) return;
+      themes.forEach(function (name) {
+        var own = text['ui_theme_' + name.toLowerCase()];
+        if (own) text[key] = text[key].replace(new RegExp('\\b' + name + '\\b', 'g'), own);
+      });
+    });
+    // The same scene in Trash Polka.
+    if (text.shot_scene_walk && text.ui_theme_trashpolka) {
+      text.shot_scene_polka = text.shot_scene_walk.replace(text.ui_theme_decay, text.ui_theme_trashpolka);
+    }
+  });
 }());
