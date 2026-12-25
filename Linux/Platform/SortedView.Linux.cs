@@ -56,7 +56,6 @@ internal sealed class ListCollectionView : ObservableCollection<object>
         if (_waiting > 0 || _group != null) { Refresh(); return; }
         int at = IndexOf(row);
         if (!Shown(row)) { if (at >= 0) RemoveAt(at); return; }
-        Dictionary<object, int>? places = null;
         if (at >= 0)
         {
             if ((at == 0 || Before(this[at - 1], row)) && (at == Count - 1 || Before(row, this[at + 1]))) return;
@@ -75,12 +74,35 @@ internal sealed class ListCollectionView : ObservableCollection<object>
         {
             int order = CustomSort?.Compare(left, right) ?? 0;
             if (order != 0) return order < 0;
-            if (places == null)
+            if (_places == null)
             {
-                places = new(ReferenceEqualityComparer.Instance);
-                foreach (object each in _source) places[each] = places.Count;
+                _places = new(ReferenceEqualityComparer.Instance);
+                _nextPlace = 0;
+                foreach (object each in _source) _places[each] = _nextPlace++;
             }
-            return places[left] < places[right];
+            return _places[left] < _places[right];
+        }
+    }
+
+    // Where each row stands in the source. Kept from one change to the next, or thousands of files with one date that
+    // arrive in a full folder would each count the whole folder again. A row that leaves makes a gap, which harms nothing.
+    private Dictionary<object, int>? _places;
+    private int _nextPlace;
+
+    private void KeepPlaces(NotifyCollectionChangedEventArgs e)
+    {
+        if (_places == null) return;
+        switch (e)
+        {
+            case { Action: NotifyCollectionChangedAction.Add, NewItems: { } added } when e.NewStartingIndex + added.Count == (_source as ICollection)?.Count:
+                foreach (object row in added) _places[row] = _nextPlace++;
+                break;
+            case { Action: NotifyCollectionChangedAction.Remove, OldItems: { } gone }:
+                foreach (object row in gone) _places.Remove(row);
+                break;
+            default:
+                _places = null;
+                break;
         }
     }
 
@@ -90,6 +112,7 @@ internal sealed class ListCollectionView : ObservableCollection<object>
 
     private void SourceChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
+        KeepPlaces(e);
         if (e.Action is not (NotifyCollectionChangedAction.Add or NotifyCollectionChangedAction.Remove)) { Refresh(); return; }
         foreach (object row in e.OldItems ?? Array.Empty<object>()) if (_waiting > 0) Refresh(); else Remove(row);
         foreach (object row in e.NewItems ?? Array.Empty<object>()) Place(row);

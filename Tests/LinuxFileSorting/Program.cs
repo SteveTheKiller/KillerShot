@@ -86,6 +86,7 @@ internal static class Program
 
         Disks();
         Rows();
+        Crowd();
         Say("the table control, which nothing here shows, isn't in the app", !File.Exists(Path.Combine(folder, "Avalonia.Controls.DataGrid.dll")));
 
         window.Close();
@@ -183,6 +184,30 @@ internal static class Program
                 rows = up ? rows.ThenBy(Key) : rows.ThenByDescending(Key);
                 return [.. group == null ? rows : rows.GroupBy(row => (int)Parts.Get(row, group)).SelectMany(day => day)];
             }
+        }
+        // An archive unpacked into a full folder: thousands of files at once, all with one date.
+        void Crowd()
+        {
+            Type entry = T("Files.FileEntry");
+            object browse = Parts.Need(Activator.CreateInstance(T("Files.BrowseState")));
+            var results = (IList)Parts.Get(browse, "Results");
+            var sorted = (IList)Parts.Need(Parts.RunStatic(Parts.Need(_app?.GetType("System.Windows.Data.CollectionViewSource")), "GetDefaultView", results));
+            object[] files = [.. Enumerable.Range(0, 22000).Select(i =>
+            {
+                object row = Parts.Need(Activator.CreateInstance(entry));
+                Parts.Set(row, "FileName", "f" + i);
+                Parts.Run(row, "ApplyMetadata", 1L, new DateTime(2026, 12, 24), new DateTime(2026, 12, 24));
+                return row;
+            })];
+            var there = (IList)Parts.Need(Activator.CreateInstance(typeof(List<>).MakeGenericType(entry)));
+            foreach (object row in files.Take(20000)) there.Add(row);
+            Parts.Run(browse, "ReplaceResults", there);
+            Parts.Set(browse, "SortIndex", 4);
+            Parts.RunStatic(T("Files.Sorting"), "ApplySort", browse);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            foreach (object row in files.Skip(20000)) results.Add(row);
+            long took = clock.ElapsedMilliseconds;
+            Say($"2000 files with one date join 20000 others without a wait ({took} ms)", took < 1500 && files.SequenceEqual(sorted.Cast<object>()));
         }
         void Selected(string when)
         {
