@@ -97,6 +97,9 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
 .shotfade { --shot-ratio: 1380 / 900; }
+/* Pictures that go on under a tab's text, so neither column ends far above the other. */
+.fx-more { display: flow-root; margin-top: 20px; }
+.fx-more .fx-shot { float: none; width: 100%; margin: 0 0 16px; }
 /* Linux tab: the files on the left, the repository on the right. */
 .lin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
 .lin h3 { margin-bottom: 10px; font-family: var(--kt-font-card-title); font-weight: normal; font-size: 17px; letter-spacing: .4px; color: var(--accent); }
@@ -251,11 +254,11 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="hero2-shots">
 <button class="shotfade" type="button">
 <img class="on" src="screenshots/01.jpg" data-idx="3" alt="" width="1240" height="788">
-<img src="screenshots/13.jpg" data-idx="13" alt="" width="1240" height="788">
+<img src="screenshots/14.jpg" data-idx="7" alt="" width="1400" height="790">
 <img src="screenshots/02.jpg" data-idx="4" alt="" width="1230" height="720">
-<img src="screenshots/03.jpg" data-idx="5" alt="" width="996" height="700">
-<img src="screenshots/04.jpg" data-idx="6" alt="" width="1230" height="788">
-<img src="screenshots/05.jpg" data-idx="7" alt="" width="1102" height="750">
+<img src="screenshots/15.jpg" data-idx="8" alt="" width="1400" height="790">
+<img src="screenshots/06.jpg" data-idx="5" alt="" width="1066" height="788">
+<img src="screenshots/17.jpg" data-idx="10" alt="" width="1400" height="790">
 </button>
 <div class="feature-rail" role="tablist">
 <button class="feature-tab" type="button" role="tab" aria-selected="true">1</button>
@@ -293,8 +296,9 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 </div>
 <div class="tabpanel" data-panel="6" id="grp-6" role="tabpanel" aria-labelledby="grp-tab-6">
-<button class="fx-shot" type="button" data-idx="11"><img src="screenshots/11.jpg" alt="" width="1400" height="640" loading="lazy"></button>
-<button class="fx-shot" type="button" data-idx="12"><img src="screenshots/12.jpg" alt="" width="1540" height="790" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/15.jpg" alt="" width="1400" height="790" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="11"><img src="screenshots/18.jpg" alt="" width="1100" height="740" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="12"><img src="screenshots/19.jpg" alt="" width="1000" height="700" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3><span data-i18n="hk_scenes">Scenes</span> (F10)</h3><p data-i18n="f_sc_scenes_d">Put your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, then drag and resize anything in it.</p></div>
 <div class="feature-card"><h3 data-i18n="f_sc_camera_t">Virtual camera for video calls</h3><p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p></div>
@@ -302,6 +306,10 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="feature-card"><h3 data-i18n="f_sc_switch_t">Switch scenes</h3><p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with Ctrl+Alt+1 to 9, with a fade, a slide or a cut.</p></div>
 <div class="feature-card"><h3 data-i18n="f_sc_sources_t">Shapes, borders and effects</h3><p data-i18n="f_sc_sources_d">Give a picture or your webcam rounded corners or a circle, a border in your color, and its own brightness, contrast and blur. Blur or remove the background behind you, with or without a green screen. Give a webcam a fixed exposure when it makes you too bright. Drop a picture in as a layer or as a new scene.</p></div>
 <div class="feature-card"><h3 data-i18n="f_sc_text_t">Text on screen</h3><p data-i18n="f_sc_text_d">Add headlines and smaller lines of text in any font on your PC, with an outline, a drop shadow or a dark background when the picture underneath is busy.</p></div>
+</div>
+<div class="fx-more">
+<button class="fx-shot" type="button" data-idx="9"><img src="screenshots/16.jpg" alt="" width="1400" height="790" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="6"><img src="screenshots/11.jpg" alt="" width="1400" height="640" loading="lazy"></button>
 </div>
 </div>
 <div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
@@ -315,7 +323,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 </div>
 <div class="tabpanel" data-panel="2" id="grp-2" role="tabpanel" aria-labelledby="grp-tab-2">
-<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/06.jpg" alt="" width="1066" height="788" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="5"><img src="screenshots/06.jpg" alt="" width="1066" height="788" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_editor_t">Editor</h3><p data-i18n="f_editor_d">Pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, plus select and move, 50 steps of undo and redo, Fit and 100% zoom. The finished picture exports at the capture's exact pixel size, and the colors you pick are the colors you get.</p></div>
 <div class="feature-card"><h3 data-i18n="f_redact_t">Redaction that holds</h3><p data-i18n="f_redact_d">Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and covers each one with a box you can remove before saving. The saved file and the clipboard copy carry the flattened pixels, so nothing hidden rides along underneath.</p></div>
@@ -373,7 +381,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 </div>
 <div class="tabpanel" data-panel="4" id="grp-4" role="tabpanel" aria-labelledby="grp-tab-4">
-<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/10.jpg" alt="" width="1200" height="780" loading="lazy"></button>
+<button class="fx-shot" type="button" data-idx="3"><img src="screenshots/01.jpg" alt="" width="1240" height="788" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">No account, no analytics and nothing uploaded. Captures stay on your PC unless you paste, save or share them yourself.</p></div>
 <div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fourteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 28 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
@@ -435,17 +443,16 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div hidden id="screenshotDescriptions">
 <span data-i18n="shot_shelves">Dark theme with a red accent: shelves by collection, one carousel per app, with the sidebar on the left.</span>
 <span data-i18n="shot_grid_collection">Cyanotic theme: the grid by collection, with the photo carousel across the top.</span>
-<span data-i18n="shot_docked">Ectoplasm theme: the sidebar docked on the right and the photo carousel along the bottom.</span>
-<span data-i18n="shot_grid">Mourning theme: the grid by date, newest day first, with the sidebar on the right.</span>
-<span data-i18n="shot_timeline">Malaise theme: the timeline, one day per row with each capture's time.</span>
 <span data-i18n="shot_editor">Delirium theme: a KillerShell capture open in the editor, with its collection running along the bottom.</span>
 <span data-i18n="shot_files_icons">Light theme: the Files view in icons, browsing the Screenshots folder.</span>
-<span data-i18n="shot_files_details">Blood theme: the Files view in details, with each file's size, date and type.</span>
 <span data-i18n="shot_settings">Dark theme with a magenta accent: capture settings with global shortcuts, what happens after a capture, and the output file.</span>
-<span data-i18n="shot_classic">98SE theme: shelves by date in the classic look, with the sidebar on the right.</span>
 <span data-i18n="shot_scene_camera">Dark theme with a purple accent: a be right back scene with the camera on, and the scene list on the left.</span>
-<span data-i18n="shot_scene_walk">Decay theme: a walkthrough scene with a picture in the corner, its border and effects open on the right.</span>
-<span data-i18n="shot_scene_polka">Trash Polka theme: a walkthrough scene with a picture in the corner, its border and effects open on the right.</span>
+<span data-i18n="shot_scene_guitar">Trash Polka theme: a guitar player with the background removed, in front of a KillerVST window.</span>
+<span data-i18n="shot_scene_cutout">Dark theme with a teal accent: the webcam with its background removed, in front of a KillerPDF window.</span>
+<span data-i18n="shot_scene_circle">Dark theme with a teal accent: the webcam in a circle with a blurred background, and its shape, border and effects on the right.</span>
+<span data-i18n="shot_scene_headline">Dark theme with a blue accent: a yellow headline over a scene, with the color picker open.</span>
+<span data-i18n="shot_scene_pair">98SE theme: two pictures with borders side by side, under an outlined headline.</span>
+<span data-i18n="shot_scene_layouts">Ectoplasm theme: the New scene card with its six ready-made layouts.</span>
 </div>
 
 <script src="landing-tabs.js?v=7"></script>
@@ -453,7 +460,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <script src="kst-i18n-ar.js?v=6"></script><script src="kst-i18n-he.js?v=6"></script><script src="kst-i18n-fa.js?v=6"></script><script src="kst-i18n-ur.js?v=6"></script><script src="kst-i18n-hi.js?v=6"></script><script src="kst-i18n-id.js?v=6"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-202.js?v=3"></script><script src="kst-i18n-camera.js?v=1"></script>
+<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-202.js?v=3"></script><script src="kst-i18n-camera.js?v=1"></script><script src="kst-i18n-shots.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=9"></script>
 <script src="sums.js?v=1"></script>
@@ -463,9 +470,9 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
   // Each localized description supplies alt text, a tooltip and the lightbox caption.
   // data-idx N on a shown picture names entry N here: a description key and its file in screenshots/.
   var screenshots = [['shot_settings', '09'], ['shot_files_icons', '07'], ['shot_shelves', '01'],
-    ['shot_grid_collection', '02'], ['shot_docked', '03'], ['shot_grid', '04'], ['shot_timeline', '05'],
-    ['shot_editor', '06'], ['shot_files_details', '08'], ['shot_classic', '10'], ['shot_scene_camera', '11'],
-    ['shot_scene_walk', '12'], ['shot_scene_polka', '13']];
+    ['shot_grid_collection', '02'], ['shot_editor', '06'], ['shot_scene_camera', '11'], ['shot_scene_guitar', '14'],
+    ['shot_scene_cutout', '15'], ['shot_scene_circle', '16'], ['shot_scene_headline', '17'],
+    ['shot_scene_pair', '18'], ['shot_scene_layouts', '19']];
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxCaption = document.getElementById('lightboxCaption');
