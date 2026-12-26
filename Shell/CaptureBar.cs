@@ -140,7 +140,7 @@ internal sealed class CaptureBar : Window
 
     private ToggleButton Choice(string key, int glyph, bool video)
     {
-        var button = new ToggleButton { Content = Label(key, glyph), Style = (Style)FindResource("ChipToggle"), Padding = new Thickness(10, 0, 10, 0),
+        var button = new ToggleButton { Content = Label(key, glyph), Style = (Style)FindResource("SurfaceToggle"), FontSize = 11, Padding = new Thickness(10, 0, 10, 0),
             Height = _controlHeight, VerticalContentAlignment = VerticalAlignment.Center, Margin = new Thickness(2, 0, 2, 0) };
         AutomationProperties.SetName(button, LocaleManager.Loc(key));
         button.Click += (_, _) => { _selector.SetVideo(video); Sync(); };

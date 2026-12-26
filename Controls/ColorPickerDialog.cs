@@ -83,7 +83,8 @@ namespace KillerShot.Controls
         ];
 
         // Not Resources[key]: on Linux that leaves out the merged dictionaries, where the theme lives.
-        private static SolidColorBrush R(string key) => (SolidColorBrush)Application.Current.TryFindResource(key)!;
+        // A Brush, because some themes paint their surfaces with gradients.
+        private static Brush R(string key) => Application.Current.TryFindResource(key) as Brush ?? Brushes.Transparent;
         private static string L(string key, string fallback) =>
             Application.Current.TryFindResource(key) as string ?? fallback;
 
@@ -229,11 +230,10 @@ namespace KillerShot.Controls
             topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
             {
+                Style = Application.Current.TryFindResource("SurfaceButton") as Style,
                 Height = SwatchRowHeight, HorizontalAlignment = HorizontalAlignment.Stretch,
-                Background = R("BackgroundBrush"), BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
-                // No Cursor here: the crosshair belongs to the capture window that opens on click.
+                // The crosshair belongs to the capture window that opens on click.
                 Content = CrosshairIcon(), ToolTip = L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"),
-                Template = MakeBtnTemplate()
             };
             AutomationProperties.SetName(eyedrop, L("Str_TT_Eyedropper", "Pick a color from anywhere on screen"));
             eyedrop.Click += (_, _) => RunEyedropper();
@@ -280,10 +280,10 @@ namespace KillerShot.Controls
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
             swActions.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            _replaceBtn = Chip<ToggleButton>(L("Str_Btn_Replace", "Replace"), L("Str_TT_ReplaceSwatch", "Click, then click a swatch to set it to the current color"));
+            _replaceBtn = Chip<ToggleButton>("SurfaceToggle", L("Str_Btn_Replace", "Replace"), L("Str_TT_ReplaceSwatch", "Click, then click a swatch to set it to the current color"));
             _replaceBtn.Checked += (_, _) => SetReplaceArmed(true);
             _replaceBtn.Unchecked += (_, _) => SetReplaceArmed(false);
-            var resetBtn = Chip<Button>(L("Str_Btn_Reset", "Reset"), L("Str_TT_ResetSwatches", "Reset swatches to defaults"));
+            var resetBtn = Chip<Button>("SurfaceButton", L("Str_Btn_Reset", "Reset"), L("Str_TT_ResetSwatches", "Reset swatches to defaults"));
             resetBtn.Click += (_, _) => { StoreSaved([.. DefaultSwatches]); _replaceArmed = false; UpdateReplaceChip(); RebuildSavedRow(); };
             Grid.SetColumn(resetBtn, 2);
             swActions.Children.Add(_replaceBtn);
@@ -407,8 +407,6 @@ namespace KillerShot.Controls
         {
             if (_replaceBtn is null) return;
             _replaceBtn.IsChecked = _replaceArmed;
-            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("ChipFaceBrush");
-            _replaceBtn.SetResourceReference(Control.BorderBrushProperty, _replaceArmed ? "PrimaryBrush" : "InputBorderBrush");
         }
 
         private void SetReplaceArmed(bool armed)
@@ -548,16 +546,9 @@ namespace KillerShot.Controls
             var ring = new Ellipse { Width = 15, Height = 15, StrokeThickness = 2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 Fill = Brushes.Transparent };
-#if WINDOWS
-            foreach (var shape in new Shape[] { vertical, horizontal, ring })
-                shape.SetBinding(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty,
-                    new Binding("Foreground") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
-#else
-            // The button's text color reaches everything inside the button.
-            foreach (var shape in new Avalonia.Controls.Shapes.Shape[] { vertical, horizontal, ring })
-                shape.Bind(shape is Ellipse ? Avalonia.Controls.Shapes.Shape.StrokeProperty : Avalonia.Controls.Shapes.Shape.FillProperty,
-                    shape.GetObservable(Avalonia.Controls.Documents.TextElement.ForegroundProperty));
-#endif
+            // In the accent, as KillerPDF's is, so the eyedropper reads as a tool.
+            foreach (var shape in new FrameworkElement[] { vertical, horizontal, ring })
+                shape.SetResourceReference(shape is Ellipse ? Shape.StrokeProperty : Shape.FillProperty, "PrimaryBrush");
             g.Children.Add(vertical);
             g.Children.Add(horizontal);
             g.Children.Add(ring);
@@ -565,20 +556,15 @@ namespace KillerShot.Controls
         }
 
         /// <summary>A swatch action chip, stretched to its half of the even pair under the
-        /// swatches and as tall as the fields above.</summary>
-        private T Chip<T>(string text, string tip) where T : ButtonBase, new()
+        /// swatches and as tall as the fields above. The style is the kit's, so it looks and hovers
+        /// like every other gray button.</summary>
+        private static T Chip<T>(string style, string text, string tip) where T : ButtonBase, new()
         {
-            var b = new T { Height = FieldHeight, HorizontalAlignment = HorizontalAlignment.Stretch, Cursor = Cursors.Hand,
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("ChipFaceBrush"),
+            var b = new T { Style = Application.Current.TryFindResource(style) as Style,
+                Height = FieldHeight, HorizontalAlignment = HorizontalAlignment.Stretch, FontSize = 11,
                 Padding = new Thickness(6, 0, 6, 0), ToolTip = tip,
-                Template = MakeChoiceTemplate(typeof(T)),
-                Content = new TextBlock { Text = text, Foreground = R("TextBrush"), FontSize = 11,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
-                    HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
+                Content = new TextBlock { Text = text, TextTrimming = TextTrimming.CharacterEllipsis } };
             AutomationProperties.SetName(b, text);
-            // Unified hover, respecting Replace's armed highlight.
-            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("ChipHoverBrush"); };
-            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("ChipFaceBrush"); };
             return b;
         }
 
@@ -600,7 +586,7 @@ namespace KillerShot.Controls
             return face;
         }
 
-        /// <summary>Swatches and chips: the border turns to the text color while focus is inside.</summary>
+        /// <summary>Swatches: the border turns to the text color while focus is inside.</summary>
         private static Avalonia.Controls.Templates.FuncControlTemplate MakeChoiceTemplate(Type targetType) => new((control, _) =>
         {
             var owner = (TemplatedControl)control;
@@ -611,26 +597,6 @@ namespace KillerShot.Controls
                 else face.Bind(Border.BorderBrushProperty, owner.GetObservable(TemplatedControl.BorderBrushProperty));
             }
             owner.PropertyChanged += (_, e) => { if (e.Property == InputElement.IsKeyboardFocusWithinProperty) Sync(); };
-            return face;
-        });
-
-        /// <summary>The eyedropper: the crosshair rests in the accent, and the face lights on hover.</summary>
-        private static Avalonia.Controls.Templates.FuncControlTemplate MakeBtnTemplate() => new((control, _) =>
-        {
-            var owner = (Button)control;
-            var face = Face(owner, "ControlCornerRadius", padding: false);
-            void Sync()
-            {
-                if (owner.IsPressed) owner.ClearValue(TemplatedControl.ForegroundProperty);
-                else owner.SetResourceReference(TemplatedControl.ForegroundProperty, "PrimaryBrush");
-                if (owner.IsPointerOver) face.SetResourceReference(Border.BackgroundProperty, "InputBorderBrush");
-                else face.Bind(Border.BackgroundProperty, owner.GetObservable(TemplatedControl.BackgroundProperty));
-            }
-            owner.PropertyChanged += (_, e) =>
-            {
-                if (e.Property == Button.IsPressedProperty || e.Property == InputElement.IsPointerOverProperty) Sync();
-            };
-            Sync();
             return face;
         });
 
@@ -663,27 +629,6 @@ namespace KillerShot.Controls
             sv.SetValue(ScrollViewer.VerticalAlignmentProperty, VerticalAlignment.Center);
             b.AppendChild(sv);
             return new ControlTemplate(typeof(TextBox)) { VisualTree = b };
-        }
-
-        private static ControlTemplate MakeBtnTemplate()
-        {
-            var bf = new FrameworkElementFactory(typeof(Border), "face");
-            foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"), (Border.BorderThicknessProperty, "BorderThickness") })
-                bf.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });
-            bf.SetResourceReference(Border.CornerRadiusProperty, "ControlCornerRadius");
-            var cp = new FrameworkElementFactory(typeof(ContentPresenter));
-            cp.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
-            cp.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
-            bf.AppendChild(cp);
-            var t = new ControlTemplate(typeof(Button)) { VisualTree = bf };
-            // The crosshair rests in the accent, as KillerPDF's does, so the eyedropper reads as a tool.
-            var normal = new Trigger { Property = ButtonBase.IsPressedProperty, Value = false };
-            normal.Setters.Add(new Setter(Control.ForegroundProperty, new DynamicResourceExtension("PrimaryBrush")));
-            t.Triggers.Add(normal);
-            var hover = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
-            hover.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("InputBorderBrush"), "face"));
-            t.Triggers.Add(hover);
-            return t;
         }
 
 #endif

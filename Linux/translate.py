@@ -40,7 +40,7 @@ CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCapti
  'IsLastChild','KsToggle','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',
  'PickerMeta','PickerName','PickerPlaceRow','PickerRow','PickerRowContent','PickerViewBtn','PrimaryButton','RadioButton','RailButton','RowTemplate',
  'ScrollBottomCue','ScrollBottomCueBrush','ScrollCueBase','ScrollLeftCue','ScrollLeftCueBrush','ScrollRightCue','ScrollTopCue',
- 'SurfaceButton','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',
+ 'SurfaceButton','SurfaceToggle','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',
  'TreeName','ViewToggleBtn','WordmarkAccentFont','WordmarkFont'}
 def rewritten(*pairs):
     """Changes the text of a translated file as it is written; a pair that no longer matches stops the build."""
