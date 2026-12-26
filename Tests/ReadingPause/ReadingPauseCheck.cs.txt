@@ -1,0 +1,56 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.IO;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+// Reads an album full of new pictures with a reader that takes a known time, and checks that the computer gets as
+// much time off after each picture. Windows reads text with every processor at once.
+internal static class ReadingPause
+{
+    private const int Pictures = 5, Reading = 200;
+
+    private static int Main(string[] args)
+    {
+        string folder = Path.GetDirectoryName(args[0])!, work = args[1];
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
+        var app = AssemblyLoadContext.Default.LoadFromAssemblyPath(args[0]);
+        Type T(string name) => app.GetTypes().First(t => t.Name == name);
+        var library = T("CaptureLibrary");
+        Parts.RunStatic(T("Settings"), "UseFolder", Directory.CreateDirectory(Path.Combine(work, "settings")).FullName);
+        Parts.RunStatic(T("SqlCipherBootstrap"), "UseCacheFolderForTests", Path.Combine(work, "native"));
+        Parts.RunStatic(library, "UseFolder", Directory.CreateDirectory(Path.Combine(work, "album")).FullName);
+        Parts.SetStatic(library, "BackgroundWork", false);
+        if (!((Task<bool>)library.GetMethod("BeginOpen", Type.EmptyTypes)!.Invoke(null, null)!).Result) { Console.WriteLine("FAIL: the album didn't open"); return 1; }
+        for (int i = 0; i < Pictures; i++)
+        {
+            var picture = BitmapSource.Create(16, 16, 96, 96, PixelFormats.Bgr32, null, new byte[16 * 16 * 4], 16 * 4);
+            Parts.RunStatic(library, "AddNow", picture, DateTime.Now.AddMinutes(-i), "region", "a picture", null);
+        }
+
+        var clock = Stopwatch.StartNew();
+        var times = new ConcurrentQueue<(double From, double To)>();
+        using var all = new CountdownEvent(Pictures);
+        Func<byte[], Task<string>> read = async _ =>
+        {
+            double from = clock.Elapsed.TotalMilliseconds;
+            await Task.Delay(Reading);
+            times.Enqueue((from, clock.Elapsed.TotalMilliseconds));
+            all.Signal();
+            return "words";
+        };
+        Parts.SetStatic(library, "OcrEngineFactory", (Func<Func<byte[], Task<string>>?>)(() => read));
+        Parts.SetStatic(library, "BackgroundWork", true);
+        Parts.RunStatic(library, "ReindexOcr");
+        bool finished = all.Wait(20000);
+        var order = times.OrderBy(t => t.From).ToList();
+        var pauses = order.Zip(order.Skip(1), (a, b) => b.From - a.To).ToList();
+        bool rested = pauses.Count == Pictures - 1 && pauses.All(p => p >= Reading * 0.9);
+        Console.WriteLine($"{(finished ? "PASS" : "FAIL")}: every picture was read, {order.Count} of {Pictures}");
+        Console.WriteLine($"{(rested ? "PASS" : "FAIL")}: each picture is followed by a pause as long as its reading, {string.Join(", ", pauses.Select(p => $"{p:0}"))} ms after {Reading}");
+        return finished && rested ? 0 : 1;
+    }
+}

@@ -73,6 +73,7 @@ try {
     Check 'Window outline' { & (Join-Path $PSScriptRoot 'Tests\WindowOutline\Test-WindowOutline.ps1') -WorkDirectory (Join-Path $work 'window-outline') -AppDll $appDll }
     Check 'Window recording' { & (Join-Path $PSScriptRoot 'Tests\WindowRecording\Test-WindowRecording.ps1') -WorkDirectory (Join-Path $work 'window-recording') -AppDll $appDll }
     Check 'Selector capture' { & (Join-Path $PSScriptRoot 'Tests\SelectorCapture\Test-SelectorCapture.ps1') -WorkDirectory (Join-Path $work 'selector-capture') -AppDll $appDll }
+    Check 'Reading pause' { & (Join-Path $PSScriptRoot 'Tests\ReadingPause\Test-ReadingPause.ps1') -WorkDirectory (Join-Path $work 'reading-pause') -AppDll $appDll }
     Check 'Scene load' { & (Join-Path $PSScriptRoot 'Tests\SceneLoad\Test-SceneLoad.ps1') -WorkDirectory (Join-Path $work 'scene-load') -AppDll $appDll }
     Check 'Scene effects' { & (Join-Path $PSScriptRoot 'Tests\SceneEffects\Test-SceneEffects.ps1') -WorkDirectory (Join-Path $work 'scene-effects') -AppDll $appDll }
     Check 'Outline button caption' { & (Join-Path $PSScriptRoot 'Tests\OutlineButtonCaption\Test-OutlineButtonCaption.ps1') -WorkDirectory (Join-Path $work 'outline') -AppDll $appDll }

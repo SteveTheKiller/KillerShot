@@ -120,6 +120,7 @@ internal static partial class CaptureLibrary
                         revision = r.GetInt64(2);
                     }
                     string text;
+                    var reading = System.Diagnostics.Stopwatch.StartNew();
                     try { text = await recognize(png); }
                     catch
                     {
@@ -128,7 +129,11 @@ internal static partial class CaptureLibrary
                                 lock (_ocrFailed) _ocrFailed.Add(id);
                         continue;
                     }
+                    reading.Stop();
                     StoreOcr(id, text, database, revision, generation);
+                    // Windows reads with every processor at once. With many new pictures in a row, Print Screen and
+                    // everything else would wait for it, so they get as much time as each picture took.
+                    await Task.Delay(reading.Elapsed);
                 }
             }
             catch { completed = false; /* search still works on titles, programs, notes and collections */ }
