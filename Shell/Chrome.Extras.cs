@@ -146,7 +146,9 @@ namespace KillerShot.Shell
 
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
-            if (!App.CloseToTray && !App.Instance.IsExiting)
+            // Without a tray icon nothing could bring a hidden window back, so closing it quits as well.
+            bool noIcon = ReferenceEquals(App.Instance.EditorWindow, this) && App.Instance.Tray is { } tray && !tray.HasIcon();
+            if ((!App.CloseToTray || noIcon) && !App.Instance.IsExiting)
             {
                 e.Cancel = true;
                 Dispatcher.BeginInvoke(new Action(App.Instance.RequestExit));

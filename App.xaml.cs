@@ -277,13 +277,7 @@ public partial class App : Application
         // an image: show the editor.
         if (openPath != null) OpenImage(openPath);
         if (!demo) OpenRequested();
-        if (demo)
-        {
-            // With no tray icon to come back to, closing the demo window quits.
-            ShowEditor();
-            if (EditorWindow is { } window) window.Closed += (_, _) => Shutdown();
-        }
-        else if (openPath != null || !e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase)))
+        if (demo || openPath != null ||!e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase)))
             ShowEditor();
         // Once the editor is on screen, to have a window to belong to.
         if (update != null)

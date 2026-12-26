@@ -92,8 +92,19 @@ internal sealed class TrayHost : IDisposable
         if (!_ownsIcon) _icon = Win32.LoadIcon(IntPtr.Zero, new IntPtr(32512));
     }
 
+    private bool _started;
+
+    /// <summary>Whether the icon is there to bring a hidden window back. One that Windows refused earlier is tried
+    /// again first. The demo never starts the tray, so it has none.</summary>
+    internal bool HasIcon()
+    {
+        if (_started) AddIcon();
+        return _iconAdded;
+    }
+
     public void Start()
     {
+        _started = true;
         AddIcon();
         RegisterShortcuts();
         WarnIfFailed();
