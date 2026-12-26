@@ -407,7 +407,7 @@ namespace KillerShot.Controls
         {
             if (_replaceBtn is null) return;
             _replaceBtn.IsChecked = _replaceArmed;
-            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("PaneBrush");
+            _replaceBtn.Background = _replaceArmed ? R("RowSelectedBrush") : R("ChipFaceBrush");
             _replaceBtn.SetResourceReference(Control.BorderBrushProperty, _replaceArmed ? "PrimaryBrush" : "InputBorderBrush");
         }
 
@@ -569,7 +569,7 @@ namespace KillerShot.Controls
         private T Chip<T>(string text, string tip) where T : ButtonBase, new()
         {
             var b = new T { Height = FieldHeight, HorizontalAlignment = HorizontalAlignment.Stretch, Cursor = Cursors.Hand,
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("PaneBrush"),
+                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1), Background = R("ChipFaceBrush"),
                 Padding = new Thickness(6, 0, 6, 0), ToolTip = tip,
                 Template = MakeChoiceTemplate(typeof(T)),
                 Content = new TextBlock { Text = text, Foreground = R("TextBrush"), FontSize = 11,
@@ -577,8 +577,8 @@ namespace KillerShot.Controls
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             AutomationProperties.SetName(b, text);
             // Unified hover, respecting Replace's armed highlight.
-            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("InputBorderBrush"); };
-            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("PaneBrush"); };
+            b.MouseEnter += (_, _) => { if (b != _replaceBtn || !_replaceArmed) b.Background = R("ChipHoverBrush"); };
+            b.MouseLeave += (_, _) => { b.Background = (b == _replaceBtn && _replaceArmed) ? R("RowSelectedBrush") : R("ChipFaceBrush"); };
             return b;
         }
 

@@ -23,7 +23,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Windows, the area that drags the window ends where the title bar does. It ran 8 pixels down into the toolbar and the page, so a click there took hold of the window instead.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - Under Wayland with more than one monitor, a Monitor capture from a key or the tray shows them all, and you click the one you want. It always took the one at the top left.
-- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
+- On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
 - On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start, and what to do when the desktop refuses a capture. It also says so when no file manager can be found, or when you start it again and the running copy doesn't answer. On a desktop without notifications, its warnings come in a small window instead of getting lost.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs. Stop works while the camera waits for your password, and Properties in Files no longer freezes the window.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
@@ -40,6 +40,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
+- Gray buttons such as Cancel stand out from the pane, card or window behind them in every theme. In most themes, they had the same color as the pane they were on.
 
 ### Changed
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.

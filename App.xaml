@@ -29,8 +29,8 @@
                  identity (OutlineButton), and a chip wearing it would read as the primary action
                  rather than as a setting that is currently on. -->
             <Style x:Key="ChipToggle" TargetType="ToggleButton">
-                <Setter Property="Background" Value="{DynamicResource PaneBrush}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                <Setter Property="Background" Value="{DynamicResource ChipFaceBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
@@ -52,9 +52,8 @@
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
+                                    <Setter TargetName="border" Property="Background" Value="{DynamicResource ChipHoverBrush}"/>
                                     <Setter TargetName="ChipGrain" Property="Visibility" Value="Visible"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 </Trigger>
                                 <!-- After IsMouseOver so hovering a checked chip does not undo the fill. -->
                                 <Trigger Property="IsChecked" Value="True">
