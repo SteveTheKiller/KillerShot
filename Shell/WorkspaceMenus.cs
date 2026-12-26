@@ -41,6 +41,7 @@ public partial class MainWindow
         }
         // All of the rail, the chevron and the empty stretch included, not only the icons at its foot.
         Attach(NavigationDock.RailArea, FillSidebarMenu, card: true);
+        Controls.FlyoutPlacement.CloseOnSecondRightClick(NavigationDock.RailArea);
         if (_navigationStrip != null) Attach(_navigationStrip, FillSidebarMenu, card: true);
         if (_strip != null) Attach(_strip, FillCarouselMenu, card: true);
         Attach(Library, FillContentMenu, card: true);

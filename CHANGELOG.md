@@ -36,7 +36,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
-- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again.
+- A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. In Light, yellow text on Linux and the yellow and orange links in About on Windows have their gray outline.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
