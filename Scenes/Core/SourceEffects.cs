@@ -11,8 +11,12 @@ internal sealed record SourceEffect(string Name, double Least, double Most, Acti
     /// <summary>What an effect does that treats the people in the picture differently from the rest. It has no Apply then.</summary>
     internal Action<PersonMask, SceneFrame>? AroundPeople { get; init; }
 
-    /// <summary>The page offers it for this kind of source. A screen has nobody in it, and all of it would count as background.</summary>
-    internal bool Suits(SourceKind kind) => AroundPeople == null || kind is SourceKind.Webcam or SourceKind.Picture;
+    /// <summary>It only changes colors, so it also works on what KillerShot draws itself: text and the built-in wallpaper.</summary>
+    internal bool OnlyColors { get; init; }
+
+    /// <summary>The page offers it for this source. A screen has nobody in it, and all of it would count as background.</summary>
+    internal bool Suits(SceneSource source) => source.IsDrawn ? OnlyColors
+        : AroundPeople == null || source.Kind is SourceKind.Webcam or SourceKind.Picture;
 }
 
 /// <summary>
@@ -27,8 +31,8 @@ internal static class SourceEffects
         new("BackgroundBlur", 0, 1, Nothing) { AroundPeople = (people, frame) => people.Blur(frame) },
         new("BackgroundRemove", 0, 1, Nothing) { AroundPeople = (people, frame) => people.Remove(frame) },
         new("GreenScreen", 0, 1, RemoveGreen),
-        new("Brightness", -100, 100, (frame, amount) => Recolor(frame, value => value + amount * 2.55)),
-        new("Contrast", -100, 100, (frame, amount) => Recolor(frame, value => 128 + (value - 128) * (1 + amount / 100))),
+        new("Brightness", -100, 100, (frame, amount) => Recolor(frame, value => value + amount * 2.55)) { OnlyColors = true },
+        new("Contrast", -100, 100, (frame, amount) => Recolor(frame, value => 128 + (value - 128) * (1 + amount / 100))) { OnlyColors = true },
         new("Blur", 0, 100, Blur),
     ];
 
@@ -49,7 +53,8 @@ internal static class SourceEffects
         foreach (var effect in All)
         {
             double amount = Strength(source, effect);
-            if (amount == 0) continue;
+            // One that a source had while it was a picture stays out once the wallpaper is back.
+            if (amount == 0 || source.IsDrawn && !effect.OnlyColors) continue;
             if (changed == null)
             {
                 changed = reuse?.Width == frame.Width && reuse.Height == frame.Height ? reuse : new SceneFrame(frame.Width, frame.Height);

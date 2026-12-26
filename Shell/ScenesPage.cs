@@ -430,6 +430,7 @@ internal sealed class ScenesPage : Grid
         Choice("Str_Scene_Align", [(Scenes.TextAlign.Left, "Str_Dock_Left"), (Scenes.TextAlign.Center, "Str_Scene_Center"), (Scenes.TextAlign.Right, "Str_Dock_Right")], source.Align, align => { source.Align = align; _studio.Moved(); });
         Swatch(() => source.Color, color => source.Color = color);
         Check("Str_Scene_Plate", source.Plate, on => { source.Plate = on; _studio.Moved(); });
+        BuildEffects(source);
     }
 
     private void BuildPictureSettings(SceneSource source)
@@ -456,11 +457,14 @@ internal sealed class ScenesPage : Grid
 
         if (source.Kind == SourceKind.Webcam) BuildExposure(source);
 
-        // The built-in wallpaper is drawn here, so there is nothing for an effect to change.
-        if (SceneStudio.IsDrawn(source)) return;
+        BuildEffects(source);
+    }
+
+    private void BuildEffects(SceneSource source)
+    {
         Section(Loc("Str_Scene_Effects"));
         // The page lists sliders before check boxes. The order they run in is the list's own.
-        foreach (var effect in SourceEffects.All.Where(e => e.Suits(source.Kind)).OrderBy(e => e.IsSwitch))
+        foreach (var effect in SourceEffects.All.Where(e => e.Suits(source)).OrderBy(e => e.IsSwitch))
         {
             string key = "Str_Scene_Fx_" + effect.Name;
             double now = source.Effects.GetValueOrDefault(effect.Name);

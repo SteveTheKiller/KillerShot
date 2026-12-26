@@ -1,0 +1,127 @@
+using System.Collections;
+using System.IO;
+using System.Reflection;
+using System.Runtime.Loader;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Media.Imaging;
+
+internal static class SceneEffects
+{
+    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    private static Assembly _app = null!;
+    private static int _failed;
+
+    private static Type T(string name) => Parts.Need(_app.GetType("KillerShot." + name), name);
+    private static object New(string type, params object?[] with) => Activator.CreateInstance(T(type), All & ~BindingFlags.Static, null, with, null)!;
+
+    private static void Say(string what, bool ok, object? detail = null)
+    {
+        Console.WriteLine((ok ? "PASS: " : "FAIL: ") + what + (ok || detail == null ? "" : ", " + detail));
+        if (!ok) _failed++;
+    }
+
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        string folder = Path.GetDirectoryName(args[0])!, settings = Directory.CreateDirectory(args[1]).FullName;
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
+        _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(args[0]);
+        Parts.RunStatic(T("Settings"), "UseFolder", settings);
+        // The kit's dictionaries load by addresses inside the app, which this program stands in for.
+        typeof(Application).GetField("_resourceAssembly", All)!.SetValue(null, _app);
+        // The app itself never starts here. Only its styles and words are read.
+        var here = (Application)New("App");
+        here.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        Parts.Run(here, "InitializeComponent");
+
+        string file = Path.Combine(settings, "scenes.json");
+        const string whole = """{"X":0,"Y":0,"Width":1,"Height":1}""";
+        File.WriteAllText(file, $$"""
+            {"Scenes":[
+              {"Id":"words","Name":"Words","Sources":[{"Id":"text","Kind":"Text","Text":"Back soon","Color":"#FFFFFF","Place":{{whole}}}]},
+              {"Id":"paper","Name":"Paper","Sources":[{"Id":"wallpaper","Kind":"Picture","Target":"","Place":{{whole}}}]},
+              {"Id":"captioned","Name":"Captioned","Sources":[{"Id":"under","Kind":"Picture","Target":"","Caption":"Me","Place":{{whole}}}]}],
+             "CurrentId":"words"}
+            """);
+        using (var studio = (IDisposable)New("Scenes.SceneStudio", file))
+        {
+            var scenes = ((IList)Parts.Get(Parts.Get(studio, "Set"), "Scenes")).Cast<object>().ToList();
+            foreach (var (scene, name) in new[] { (scenes[0], "text"), (scenes[1], "the wallpaper") })
+            {
+                var effects = EffectsOf(scene);
+                byte[] plain = Picture(studio, scene);
+                effects["Brightness"] = -40;
+                byte[] darker = Picture(studio, scene);
+                Say($"{name} is darker with less brightness", Brightest(darker) < Brightest(plain) - 60, $"{Brightest(plain)} to {Brightest(darker)}");
+                effects["Brightness"] = 40;
+                byte[] lighter = Picture(studio, scene);
+                // White text can't get whiter.
+                if (name != "text") Say($"{name} is lighter with more", Sum(lighter) > Sum(plain) * 1.2, $"{Sum(plain)} to {Sum(lighter)}");
+                effects.Clear();
+                effects["Contrast"] = -50;
+                byte[] flatter = Picture(studio, scene);
+                Say($"{name} changes with contrast", !flatter.AsSpan().SequenceEqual(plain));
+                effects.Clear();
+                Say($"{name} is as it was without either", Picture(studio, scene).AsSpan().SequenceEqual(plain));
+                // Left over from a picture that was there before. The page has no setting for it here, so it must not show.
+                effects["Blur"] = 80;
+                effects["BackgroundRemove"] = 1;
+                Say($"{name} takes no effect the page doesn't offer for it", Picture(studio, scene).AsSpan().SequenceEqual(plain));
+                effects.Clear();
+            }
+            var under = EffectsOf(scenes[2]);
+            byte[] caption = Picture(studio, scenes[2]);
+            under["Brightness"] = -100;
+            byte[] dark = Picture(studio, scenes[2]);
+            // The plate behind a caption is a little see-through, so what is under it shows faintly.
+            Say("a caption keeps its own brightness", Brightest(dark) > Brightest(caption) - 10 && Sum(dark) < Sum(caption) / 2, $"{Brightest(caption)} to {Brightest(dark)}");
+            under.Clear();
+
+            string Word(string key) => (string)Parts.RunStatic(T("Services.LocaleManager"), "Loc", key)!;
+            string[] wanted = [Word("Str_Scene_Fx_Brightness"), Word("Str_Scene_Fx_Contrast")];
+            string[] others = [Word("Str_Scene_Fx_Blur"), Word("Str_Scene_Fx_GreenScreen"), Word("Str_Scene_Fx_BackgroundBlur"), Word("Str_Scene_Fx_BackgroundRemove")];
+            object page = New("Shell.ScenesPage", studio, new Style(typeof(Slider)));
+            foreach (var (scene, source, name) in new[] { ("words", "text", "text"), ("paper", "wallpaper", "the wallpaper") })
+            {
+                Parts.Run(studio, "SwitchTo", scene);
+                Parts.Run(page, "Select", source);
+                var shown = Parts.Get(page, "_settings") as Panel;
+                var sliders = Named<Slider>(shown!).ToDictionary(s => AutomationProperties.GetName(s));
+                Say($"the page has Brightness and Contrast for {name}", wanted.All(sliders.ContainsKey), string.Join(", ", sliders.Keys));
+                Say($"the page has no other effect for {name}", !others.Any(o => sliders.ContainsKey(o) || Named<CheckBox>(shown!).Any(c => AutomationProperties.GetName(c) == o || Equals(c.Content, o))));
+                if (!sliders.TryGetValue(wanted[0], out var slider)) continue;
+                slider.Value = -30;
+                Say($"moving it changes {name}", EffectsOf(scenes.Single(s => (string)Parts.Get(s, "Id") == scene)).TryGetValue("Brightness", out double now) && now == -30);
+            }
+        }
+        here.Shutdown();
+        Console.WriteLine(_failed == 0 ? "Scene effects: PASS" : $"Scene effects: {_failed} FAILED");
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static Dictionary<string, double> EffectsOf(object scene) =>
+        (Dictionary<string, double>)Parts.Get(((IList)Parts.Get(scene, "Sources"))[0]!, "Effects");
+
+    private static byte[] Picture(object studio, object scene)
+    {
+        var picture = (BitmapSource)Parts.Run(studio, "ThumbOf", scene)!;
+        var pixels = new byte[picture.PixelWidth * picture.PixelHeight * 4];
+        picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
+        return pixels;
+    }
+
+    private static int Brightest(byte[] pixels) => pixels.Where((_, i) => i % 4 != 3).Max();
+    private static long Sum(byte[] pixels) => pixels.Where((_, i) => i % 4 != 3).Sum(p => (long)p);
+
+    private static IEnumerable<K> Named<K>(DependencyObject root) where K : DependencyObject
+    {
+        foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
+        {
+            if (child is K found) yield return found;
+            foreach (var deeper in Named<K>(child)) yield return deeper;
+        }
+    }
+}

@@ -56,6 +56,9 @@ internal sealed class SceneSource
     /// <summary>The effects in use and how strong each is, by the name in SourceEffects.All.</summary>
     public Dictionary<string, double> Effects { get; set; } = [];
 
+    /// <summary>KillerShot draws this one itself: text, and a picture nobody has chosen yet.</summary>
+    internal bool IsDrawn => Kind == SourceKind.Text || this is { Kind: SourceKind.Picture, Target: "" };
+
     /// <summary>A copy with the same Id, so one thread can draw it while another edits this one.</summary>
     internal SceneSource Copy()
     {

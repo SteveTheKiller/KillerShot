@@ -142,8 +142,7 @@ internal sealed class SceneStudio : IDisposable
         }
     }
 
-    /// <summary>KillerShot draws these itself: text, and a picture nobody has chosen yet.</summary>
-    internal static bool IsDrawn(SceneSource source) => source.Kind == SourceKind.Text || source is { Kind: SourceKind.Picture, Target: "" };
+    internal static bool IsDrawn(SceneSource source) => source.IsDrawn;
 
     /// <summary>Draws the text and wallpapers of a scene that changed since the last time.</summary>
     private void Prepare(Scene scene, int width, int height)
@@ -153,8 +152,9 @@ internal sealed class SceneStudio : IDisposable
             var accent = (Application.Current?.TryFindResource("PrimaryBrush") as SolidColorBrush)?.Color ?? Colors.Teal;
             string now = source.Kind == SourceKind.Picture ? "wallpaper " + accent
                 : FormattableString.Invariant($"{source.Face} {source.Align} {source.Color} {source.Plate} {source.Place.Width * width:0} {source.Place.Height * height:0} {Services.LocaleManager.Current} {source.Text}");
+            foreach (var (name, amount) in source.Effects.OrderBy(e => e.Key, StringComparer.Ordinal)) now += FormattableString.Invariant($" {name}={amount}");
             if (_drawnAs.GetValueOrDefault(source.Id) == now) continue;
-            _drawn[source.Id] = source.Kind == SourceKind.Picture ? SceneArt.Wallpaper(accent) : SceneArt.Text(source, width, height);
+            _drawn[source.Id] = SourceEffects.Apply(source, source.Kind == SourceKind.Picture ? SceneArt.Wallpaper(accent) : SceneArt.Text(source, width, height));
             _drawnAs[source.Id] = now;
         }
     }
