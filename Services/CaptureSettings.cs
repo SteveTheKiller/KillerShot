@@ -137,10 +137,10 @@ internal static class CaptureSettings
         set => Settings.Set("DelaySeconds", Math.Clamp(value, 0, 30).ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
-    /// <summary>Seconds to count down before a picture of a scene, so there is time to get in front of the webcam.</summary>
+    /// <summary>The self timer: seconds to count down before a picture of a scene, 0 when it is off.</summary>
     public static int SceneDelaySeconds
     {
-        get => int.TryParse(Settings.Get("SceneDelaySeconds"), out int d) ? Math.Clamp(d, 0, 30) : 5;
+        get => int.TryParse(Settings.Get("SceneDelaySeconds"), out int d) ? Math.Clamp(d, 0, 30) : 0;
         set => Settings.Set("SceneDelaySeconds", Math.Clamp(value, 0, 30).ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 

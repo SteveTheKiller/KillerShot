@@ -62,7 +62,8 @@ internal static class Program
         var take = (Button)Parts.Get(window, "_takePicture");
         var record = (Button)Parts.Get(window, "_recordScene");
         string Name() => Avalonia.Automation.AutomationProperties.GetName(take) ?? "";
-        Say("Take picture is beside Record scene", take.Parent is Panel both && both == record.Parent && both.Children.IndexOf(take) == both.Children.IndexOf(record) - 1);
+        var both = (Panel)Parts.Need(take.Parent);
+        Say("the shutter and its timer are beside Record scene", both == record.Parent && both.Children.IndexOf(take) == both.Children.IndexOf(record) - 2);
         Say("without a scene there is nothing to take", !take.IsEnabled && Name() == "Take picture");
 
         // A scene with a picture that is one color on the left and another on the right.
@@ -89,20 +90,34 @@ internal static class Program
         }
         void CtrlT() => Press(Key.T, PhysicalKey.T, RawInputModifiers.Control, "t");
 
-        // The delay is picked in the panel.
-        var delays = ((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<ComboBox>()
-            .SingleOrDefault(c => c.Items.OfType<ComboBoxItem>().Any(i => i.Tag is 10));
-        string[] offered = delays == null ? [] : [.. delays.Items.OfType<ComboBoxItem>().Select(i => i.Content?.ToString() ?? "")];
-        Say($"the panel offers no delay, 3, 5 and 10 seconds ({string.Join(", ", offered)})", offered.SequenceEqual(["None", "3 s", "5 s", "10 s"]));
-        Say("5 seconds at first", delays?.SelectedItem is ComboBoxItem { Tag: 5 } && (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 5);
-        void Delay(int seconds)
+        // The self timer is a button of its own beside the shutter, and nowhere else.
+        var timer = (Button)Parts.Get(window, "_selfTimer");
+        string Shown(Control on) => string.Concat(on.GetVisualDescendants().OfType<TextBlock>().Where(t => t.FontSize == 12).Select(t => t.Text));
+        string TimerName() => Avalonia.Automation.AutomationProperties.GetName(timer) ?? "";
+        Say("the self timer is right after the shutter", both.Children.IndexOf(timer) == both.Children.IndexOf(take) + 1);
+        Say($"it is off at first and says so ({Shown(timer)}, {TimerName()})", Shown(timer) == "Off" && TimerName() == "Self timer, Off" && (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 0);
+        Say("the side panel has no delay", !((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<ComboBox>().Any(c => c.Items.OfType<ComboBoxItem>().Any(i => i.Tag is 10)));
+        MenuItem[] Choices()
         {
-            var combo = ((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<ComboBox>().Single(c => c.Items.OfType<ComboBoxItem>().Any(i => i.Tag is 10));
-            combo.SelectedItem = combo.Items.OfType<ComboBoxItem>().Single(i => Equals(i.Tag, seconds));
-            Wait(50);
+            timer.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Wait(100);
+            return [.. ((ItemsControl)Parts.Get(window, "_timerMenu")).Items.OfType<MenuItem>()];
         }
-        Delay(3);
-        Say("the choice is kept", (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 3);
+        void Delay(int at)
+        {
+            var choices = Choices();
+            string[] offered = [.. choices.Select(c => c.Header?.ToString() ?? "")];
+            if (!offered.SequenceEqual(["Off", "3 s", "5 s", "10 s"])) Say($"it offers Off, 3, 5 and 10 seconds ({string.Join(", ", offered)})", false);
+            choices[at].RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            Parts.Set(Parts.Get(window, "_timerMenu"), "IsOpen", false);   // as a real click does
+            Wait(400);
+        }
+        Delay(1);
+        Say($"it shows what was picked ({Shown(timer)}, {TimerName()})", Shown(timer) == "3 s" && TimerName() == "Self timer, 3 s" && (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 3);
+        var now = Choices();
+        Say("its menu checks the one that is on", now.Select(c => c.IsChecked).SequenceEqual([false, true, false, false]));
+        Parts.Set(Parts.Get(window, "_timerMenu"), "IsOpen", false);
+        Wait(100);
 
         // Called off.
         object modeBefore = Parts.GetStatic(settings, "LastMode");
@@ -110,6 +125,7 @@ internal static class Program
         Wait(300);
         Say($"Ctrl+T starts the count on the stage ({Count()})", Count() == "3");
         Say($"the button calls it off meanwhile ({Name()})", Name() == "Cancel" && take.IsEnabled);
+        Say("the timer can't be changed meanwhile", !timer.IsEnabled);
         var stage = (Control)Parts.Get(page, "Stage");
         var text = (TextBlock)Parts.Need(count.Child);
         Say($"the number is a quarter of the picture's height or more ({text.FontSize:0} of {stage.Bounds.Height:0})", text.FontSize >= stage.Bounds.Height / 4);
@@ -142,12 +158,25 @@ internal static class Program
         Say($"the footer says so ({((TextBlock)Parts.Get(window, "StatusText")).Text})", ((TextBlock)Parts.Get(window, "StatusText")).Text == "Picture taken");
 
         Delay(0);
+        var blink = (Control)Parts.Get(page, "_blink");
+        bool Blinks() => blink.IsEffectivelyVisible && blink.Opacity > 0;
+        // Counted as it happens, because a frame can take longer here than the whole blink.
+        int blinks = 0;
+        blink.PropertyChanged += (_, e) => { if (e.Property == Visual.IsVisibleProperty && Blinks()) blinks++; };
         CtrlT();
         Wait(20);
-        Say("without a delay no count shows", Count() == "");
+        Say($"the stage blinks once like a shutter ({blinks})", blinks == 1);
+        Say("with the timer off no count shows", Count() == "");
         for (int i = 0; i < 40 && InAlbum() == 1; i++) Wait(50);
         Say("and the picture is there at once", InAlbum() == 2);
         Check("that picture");
+        Wait(500);
+        Say("the blink is over", !Blinks());
+        var motion = app.GetTypes().Single(t => t.Name == "DesktopMotion");
+        Parts.SetStatic(motion, "Reduced", true);
+        CtrlT();
+        Wait(200);
+        Say("with animation off in the desktop nothing blinks", blinks == 1);
 
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");

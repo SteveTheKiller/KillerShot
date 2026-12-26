@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">Album / Camera ảo</sys:String>
     <sys:String x:Key="Str_KS_Scene">Chuyển sang cảnh 1 đến 9</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">Chụp ảnh</sys:String>
+    <sys:String x:Key="Str_Scene_Timer">Hẹn giờ chụp</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Đã chụp ảnh</sys:String>
     <sys:String x:Key="Str_Scene_Record">Quay cảnh</sys:String>
     <sys:String x:Key="Str_KS_Camera">Bật hoặc tắt camera</sys:String>

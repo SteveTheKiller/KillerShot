@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">ألبوم / كاميرا افتراضية</sys:String>
     <sys:String x:Key="Str_KS_Scene">التبديل إلى المشهد 1 إلى 9</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">التقاط صورة</sys:String>
+    <sys:String x:Key="Str_Scene_Timer">المؤقت الذاتي</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">تم التقاط الصورة</sys:String>
     <sys:String x:Key="Str_Scene_Record">تسجيل المشهد</sys:String>
     <sys:String x:Key="Str_KS_Camera">تشغيل الكاميرا أو إيقافها</sys:String>

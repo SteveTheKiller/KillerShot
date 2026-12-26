@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">অ্যালবাম / ভার্চুয়াল ক্যামেরা</sys:String>
     <sys:String x:Key="Str_KS_Scene">দৃশ্য 1 থেকে 9-এ যান</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">ছবি তুলুন</sys:String>
+    <sys:String x:Key="Str_Scene_Timer">সেলফ টাইমার</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">ছবি তোলা হয়েছে</sys:String>
     <sys:String x:Key="Str_Scene_Record">দৃশ্য রেকর্ড করুন</sys:String>
     <sys:String x:Key="Str_KS_Camera">ক্যামেরা চালু বা বন্ধ করুন</sys:String>

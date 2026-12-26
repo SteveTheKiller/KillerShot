@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">Albüm / Sanal kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">1 ile 9 arasındaki sahneye geç</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">Fotoğraf çek</sys:String>
+    <sys:String x:Key="Str_Scene_Timer">Otomatik zamanlayıcı</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Fotoğraf çekildi</sys:String>
     <sys:String x:Key="Str_Scene_Record">Sahneyi kaydet</sys:String>
     <sys:String x:Key="Str_KS_Camera">Kamerayı başlat veya durdur</sys:String>

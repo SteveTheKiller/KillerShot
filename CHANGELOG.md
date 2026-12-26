@@ -57,7 +57,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 ### Added
 - In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
 - A switch in the title bar goes between your album and the virtual camera, and F10 now goes both ways too. It replaces the Scenes icon in the sidebar.
-- In Scenes, Take picture (Ctrl+T) counts down 3, 5 or 10 seconds in large numbers over the scene, then puts the scene in your album without the countdown, so you can be in it yourself. Escape cancels it.
+- In Scenes, Take picture (Ctrl+T) puts the scene in your album. The self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene first, so you can be in it yourself. Escape cancels it.
 - In Scenes, a webcam that makes you too bright, or keeps changing, can have a fixed exposure: turn off Automatic exposure and set it yourself. It's there for webcams that allow it, and goes back to automatic when KillerShot closes the webcam.
 - In Scenes, text can have any font on your PC, Bold, an outline in your own color and width, and a drop shadow. When a scene's font isn't installed, its text shows in Plain and the panel says so.
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.

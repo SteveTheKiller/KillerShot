@@ -11,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using KillerFamily.Theming;
 using KillerShot.Capture;
+using KillerShot.Controls;
 using KillerShot.Scenes;
 using KillerShot.Services;
 using System.Windows.Media.Effects;
@@ -37,6 +38,7 @@ internal sealed class ScenesPage : Grid
         HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
     };
     private readonly TextBlock _number = new() { Foreground = Brushes.White, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+    private readonly Border _blink = new() { Background = Brushes.Black, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
     private readonly ListBox _rows = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0) };
     private readonly StackPanel _settings = new();
     private readonly Border _side = new() { BorderThickness = new Thickness(1, 0, 0, 0) };
@@ -100,11 +102,11 @@ internal sealed class ScenesPage : Grid
         var left = new DockPanel { Margin = new Thickness(18) };
         DockPanel.SetDock(Actions, Dock.Bottom);
         left.Children.Add(Actions);
-        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty, _count } } });
+        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty, _count, _blink } } });
         _count.Child = _number;
         _count.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
         _count.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
-        AutomationProperties.SetLiveSetting(_number,AutomationLiveSetting.Assertive);
+        AutomationProperties.SetLiveSetting(_number, AutomationLiveSetting.Assertive);
         _stage.SizeChanged += (_, _) => SizeCount();
         Children.Add(left);
         _dropAdd = DropTile(0xE81E);
@@ -260,6 +262,18 @@ internal sealed class ScenesPage : Grid
         _number.Text = seconds.ToString(CultureInfo.CurrentCulture);
         SizeCount();
         UIElementAutomationPeer.CreatePeerForElement(_number)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+    }
+
+    /// <summary>The stage goes dark for a moment as the picture is taken, unless the desktop asks for no animation.
+    /// False when it does not.</summary>
+    internal bool Blink()
+    {
+        if (!SystemParameters.ClientAreaAnimation) return false;
+        _blink.BeginAnimation(OpacityProperty, null);
+        _blink.Opacity = 1;
+        _blink.Visibility = Visibility.Visible;
+        Anim.FadeOut(_blink, () => _blink.Visibility = Visibility.Collapsed);
+        return true;
     }
 
     /// <summary>As large as reads from across the room, whatever size the stage has.</summary>
@@ -451,9 +465,6 @@ internal sealed class ScenesPage : Grid
         Section(Loc("Str_Scene_Switching"));
         Choice("Str_Scene_ChangeWith", [(SceneTransition.Fade, "Str_Scene_Fade"), (SceneTransition.Slide, "Str_Scene_Slide"), (SceneTransition.Cut, "Str_Scene_Cut")],
             _studio.Set.Transition, how => { _studio.Set.Transition = how; _studio.Moved(); });
-        Section(Loc("Str_Scene_TakePicture"));
-        Pick("Str_CS_Delay", new[] { 0, 3, 5, 10 }.Select(s => (s, s == 0 ? Loc("Str_CS_DelayNone") : string.Format(Loc("Str_CS_Seconds"), s))),
-            CaptureSettings.SceneDelaySeconds, seconds => CaptureSettings.SceneDelaySeconds = seconds);
     }
 
     private void BuildTextSettings(SceneSource source)
@@ -666,13 +677,10 @@ internal sealed class ScenesPage : Grid
         return dock;
     }
 
-    private void Choice<T>(string key, (T Value, string Key)[] choices, T now, Action<T> pick) where T : struct, Enum =>
-        Pick(key, choices.Select(c => (c.Value, Loc(c.Key))), now, pick);
-
-    private void Pick<T>(string key, IEnumerable<(T Value, string Label)> choices, T now, Action<T> pick) where T : struct
+    private void Choice<T>(string key, (T Value, string Key)[] choices, T now, Action<T> pick) where T : struct, Enum
     {
         var combo = new ComboBox { Width = FieldWidth };
-        foreach (var (value, label) in choices) combo.Items.Add(new ComboBoxItem { Content = label, Tag = value, IsSelected = value.Equals(now) });
+        foreach (var (value, label) in choices) combo.Items.Add(new ComboBoxItem { Content = Loc(label), Tag = value, IsSelected = value.Equals(now) });
         combo.SetResourceReference(AutomationProperties.NameProperty, key);
         combo.SelectionChanged += (_, _) => { if (combo.SelectedItem is ComboBoxItem { Tag: T value }) pick(value); };
         Line(key, combo);

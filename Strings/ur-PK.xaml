@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">البم / ورچوئل کیمرہ</sys:String>
     <sys:String x:Key="Str_KS_Scene">منظر 1 سے 9 پر جائیں</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">تصویر لیں</sys:String>
+    <sys:String x:Key="Str_Scene_Timer">سیلف ٹائمر</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">تصویر لے لی گئی</sys:String>
     <sys:String x:Key="Str_Scene_Record">منظر ریکارڈ کریں</sys:String>
     <sys:String x:Key="Str_KS_Camera">کیمرہ شروع یا بند کریں</sys:String>

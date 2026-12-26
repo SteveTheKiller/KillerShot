@@ -25,7 +25,7 @@ public partial class MainWindow
     private ScenesPage? _scenesPage;
     private SceneSidebar? _sceneSidebar;
     private Popup? _newScene;
-    private Button? _takePicture, _recordScene, _cameraButton;
+    private Button? _takePicture, _selfTimer, _recordScene, _cameraButton;
     private readonly List<(Button Button, int Glyph, string Label, string? Keys, SourceKind? Adds)> _sceneButtons = [];
 
     private SceneStudio Studio => App.Instance.Studio;
@@ -157,7 +157,12 @@ public partial class MainWindow
         _takePicture.SetResourceReference(StyleProperty, "OutlineButton");
         _takePicture.Click += (_, _) => TakePicture();
         SceneActions.Children.Add(_takePicture);
-        _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(6, 0, 0, 0) };
+        // A camera has its timer beside the shutter, so these two stand closer together than the rest.
+        _selfTimer = new Button { Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(3, 0, 0, 0) };
+        _selfTimer.SetResourceReference(StyleProperty, "OutlineButton");
+        _selfTimer.Click += (_, _) => OpenSelfTimer();
+        SceneActions.Children.Add(_selfTimer);
+        _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(10, 0, 0, 0) };
         _recordScene.SetResourceReference(StyleProperty, "OutlineButton");
         _recordScene.Click += (_, _) => RecordScene();
         SceneActions.Children.Add(_recordScene);
@@ -222,16 +227,22 @@ public partial class MainWindow
     /// <summary>What the picture, record and camera buttons say, and whether there is anything to show.</summary>
     private void SyncSceneActions(bool text = true)
     {
-        if (_takePicture == null || _recordScene == null || _cameraButton == null) return;
-        void Say(Button button, int glyph, string name, string keys, bool enabled)
+        if (_takePicture == null || _selfTimer == null || _recordScene == null || _cameraButton == null) return;
+        void Say(Button button, int glyph, string name, string keys, bool enabled, Func<double, FrameworkElement>? drawn = null)
         {
-            button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, glyph, name);
+            button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, glyph, name, drawn);
             button.ToolTip = ShortcutHints.WithHint(name, keys);
             AutomationProperties.SetName(button, name);
             button.IsEnabled = enabled;
         }
         bool any = Studio.Set.Current != null;
-        Say(_takePicture, PictureGlyph, PictureLabel, CountingDown ? "Esc" : "Ctrl+T", CountingDown || any);
+        Say(_takePicture, PictureGlyph, PictureLabel, CountingDown ? "Esc" : "Ctrl+T", CountingDown || any,
+            CountingDown ? null : size => ShutterIcon(_takePicture, size));
+        // The time it is set to stays on it in a narrow window too, as on a camera's dial.
+        _selfTimer.Content = BuildToolbarContent(IconSize.Small, LabelMode.Beside, 0xE916, TimerText(CaptureSettings.SceneDelaySeconds));
+        _selfTimer.ToolTip = ShortcutHints.WithHint(Loc("Str_Scene_Timer"), null);
+        AutomationProperties.SetName(_selfTimer, Loc("Str_Scene_Timer") + ", " + TimerText(CaptureSettings.SceneDelaySeconds));
+        _selfTimer.IsEnabled = any && !CountingDown;
         Say(_recordScene, Recording ? 0xE71A : 0xE7C8, Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", Recording || any);
         Say(_cameraButton, 0xE714, CameraLabel, "Ctrl+K", Camera.State is CameraState.On or CameraState.Starting || (Camera.State == CameraState.Off && any));
     }
@@ -241,12 +252,13 @@ public partial class MainWindow
     private void ApplySceneBar()
     {
         if (_sceneButtons.Count == 0) return;
-        // A hidden toolbar leaves these three under the picture, where they can still be seen.
+        // A hidden toolbar leaves these four under the picture, where they can still be seen.
         var place = _toolbarHidden ? _scenesPage!.Actions : SceneActions;
         if (_recordScene!.Parent is Panel from && from != place)
         {
             from.Children.Clear();
             place.Children.Add(_takePicture!);
+            place.Children.Add(_selfTimer!);
             place.Children.Add(_recordScene);
             place.Children.Add(_cameraButton!);
             _scenesPage!.Actions.Margin = new Thickness(0, _toolbarHidden ? 14 : 0, 0, 0);
@@ -299,7 +311,7 @@ public partial class MainWindow
             yield return new CardTile(ToolbarGlyph(glyph), Loc(label), keys, () => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input,
                 new Action(() => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button)))));
         if (Studio.Set.Current != null)
-            yield return new CardTile(ToolbarGlyph(PictureGlyph), PictureLabel, CountingDown ? "Esc" : "Ctrl+T", TakePicture);
+            yield return new CardTile(ToolbarGlyph(PictureGlyph), PictureLabel, CountingDown ? "Esc" : "Ctrl+T", TakePicture) { Id = "take" };
         if (Recording || Studio.Set.Current != null)
             yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene);
         if (Camera.State != CameraState.Off || Studio.Set.Current != null)
