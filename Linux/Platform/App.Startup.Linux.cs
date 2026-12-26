@@ -217,11 +217,22 @@ public partial class App
         {
             Tray.Start();
             DesktopTray.Watch();
-            DesktopTray.Gone += () => { if (_editor?.InTray == true) ShowEditor(); };   // nothing else could bring it back
+            DesktopTray.Gone += ComeIntoSight;
             // Start when I sign in: the entry follows an AppImage or a folder that was moved.
             KillerFamily.Deployment.StartupRegistration.Refresh(AppInfo.DisplayName, KillerShot.Features.About.AboutController.StartArgument);
         }
         System.Printing.LocalPrintServer.Warm();   // the printers, asked for in the background before Print needs them
+    }
+
+    /// <summary>There is no tray to open KillerShot from. One that is out of sight shows its window, or quits when it was
+    /// only started for a capture and nothing came of it.</summary>
+    private async void ComeIntoSight()
+    {
+        // A capture brings the window back itself, and a recording has its own bar.
+        while (Capture?.IsBusy == true || Video?.IsRecording == true) await Task.Delay(1000);
+        if (DesktopTray.Available || IsExiting || _editor?.IsVisible == true) return;
+        if (_editor == null && CommandArgument(Args) != null && Capture?.IntervalRunning != true) RequestExit();
+        else ShowEditor();
     }
 
     /// <summary>Only this account can open the decrypted copies, and those an earlier run left behind go. For the copy that
@@ -237,10 +248,16 @@ public partial class App
     /// second launch quit without it, and must not delete a clip the running copy is playing.</summary>
     private void ReleaseOnExit(bool demo)
     {
-        _camera?.Dispose();
-        _studio?.Dispose();
-        ImageDrag.Cleanup();
-        VideoCaptures.WipePlayback();
+        // One that fails must not keep the others from running.
+        static void Try(Action release)
+        {
+            try { release(); }
+            catch (Exception error) { System.Diagnostics.Trace.WriteLine($"KillerShot: quitting: {error.Message}"); }
+        }
+        Try(() => _camera?.Dispose());
+        Try(() => _studio?.Dispose());
+        Try(ImageDrag.Cleanup);
+        Try(VideoCaptures.WipePlayback);
         if (demo) return;   // the instance and its socket belong to the real KillerShot
         _wake?.Dispose();
         try { File.Delete(ImageOpenRequests.WakeSocketPath(WakeName)); }

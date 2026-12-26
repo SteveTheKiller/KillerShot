@@ -238,6 +238,8 @@ internal sealed class ScrollCaptureSession
     [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern int SetWindowLong(IntPtr handle, int index, int value);
 #endif
 
+    internal void Cancel() => Finish(keep: false);
+
     /// <summary>For the self-test: Done or Cancel without the keyboard.</summary>
     internal void TestFinish(bool keep) => Finish(keep);
 

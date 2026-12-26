@@ -311,12 +311,13 @@ public partial class App
         return result.Started;
     }
 
-    internal async Task<bool> CanExitAsync()
+    /// <param name="marksLost">The marks can't be saved, and the user said to quit without them.</param>
+    internal async Task<bool> CanExitAsync(bool marksLost = false)
     {
         if (Capture?.IsBusy == true) return false;
         _editor?.CommitPendingText();
-        if (!Marks.Flush()) return false;
-        if (Document?.Dirty == true && !(Document.FilePath == null && Marks.CaptureId != null))
+        if (!marksLost && !Marks.Flush()) return false;
+        if (!marksLost && Document?.Dirty == true && !(Document.FilePath == null && Marks.CaptureId != null))
         {
             var expected = Document;
             ShowEditor();
@@ -337,7 +338,7 @@ public partial class App
         if (Video != null && !await Video.PrepareForExitAsync()) return false;
         await CaptureLibrary.RetryPendingAsync();
         if (!ExitApprovalIsCurrent(approval, checkPending: false)) return false;
-        if (!Marks.Flush()) return false;
+        if (!marksLost && !Marks.Flush()) return false;
         int pending = CaptureLibrary.PendingCount;
         if (pending == 0) return true;
         ShowEditor();
@@ -354,12 +355,31 @@ public partial class App
         _exitRequested = true;
         try
         {
-            if (!await CanExitAsync()) return;
+            if (Capture != null) await Capture.EndForExitAsync();
+            _editor?.CommitPendingText();
+            // An album that can't be written must not make Exit do nothing.
+            bool lost = !Marks.Flush();
+            if (lost)
+            {
+                ShowEditor();
+                var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_SaveFailedTitle"),
+                    LocaleManager.Loc("Str_Strip_DiscardDetail"), LocaleManager.Loc("Str_Tray_Exit"),
+                    LocaleManager.Loc("Str_Btn_Cancel")) { Owner = _editor };
+                dialog.ShowDialog();
+                if (!dialog.Confirmed) return;
+            }
+            if (!await CanExitAsync(marksLost: lost)) return;
             IsExiting = true;
+            EndForSure();
             this.Shutdown();
         }
         finally { _exitRequested = false; }
     }
+
+    /// <summary>Everything is saved by now, so a webcam, a driver or another program that doesn't answer while KillerShot
+    /// lets go of it can't keep it running unseen.</summary>
+    private static void EndForSure() =>
+        new Thread(() => { Thread.Sleep(30_000); Environment.Exit(0); }) { IsBackground = true, Name = "KillerShot quitting" }.Start();
 
     /// <summary>What Exit asks and saves, for an update, which closes the app itself. The answer comes back
     /// before anything of the update starts, with the windows still running while it waits.</summary>

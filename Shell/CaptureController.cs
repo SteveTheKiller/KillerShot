@@ -83,6 +83,33 @@ internal sealed partial class CaptureController
         return CaptureChoices.Offered(wanted) ? wanted : CaptureMode.Region;
     }
 
+    private Action? _drop;
+    private bool _leaving;
+
+    /// <summary>Exit ends a capture first. One that still waits for its delay or for the user is dropped, and one that
+    /// is already taken goes where it should. A question it asks, such as where to save, stays open past the wait and Exit
+    /// can be chosen again.</summary>
+    internal async Task EndForExitAsync()
+    {
+        _leaving = true;
+        try
+        {
+            StopInterval();
+            _drop?.Invoke();
+            for (long until = Environment.TickCount64 + 30_000; _busy && Environment.TickCount64 < until;) await Task.Delay(50);
+        }
+        finally { _leaving = false; }
+    }
+
+    /// <summary>Waits for something Exit can call off with <paramref name="drop"/>.</summary>
+    private async Task<T> Waiting<T>(Task<T> answer, Action drop)
+    {
+        _drop = drop;
+        if (_leaving) drop();
+        try { return await answer; }
+        finally { _drop = null; }
+    }
+
     private async Task RunAsync(ShortcutAction? action, CaptureMode? requested, IntPtr foreground, bool video = false,
         Win32.RECT? fixedRegion = null, bool interval = false)
     {
@@ -96,7 +123,11 @@ internal sealed partial class CaptureController
             // Commands started inside the editor hide it before capturing other applications.
             if (action == null && !interval && HideEditor != null) restore = await HideEditor();
             int delay = interval ? 0 : CaptureSettings.DelaySeconds;
-            if (delay > 0) await Task.Delay(delay * 1000);
+            if (delay > 0)
+            {
+                var dropped = new TaskCompletionSource();
+                if (await Waiting(Task.WhenAny(Task.Delay(delay * 1000), dropped.Task), () => dropped.TrySetResult()) == dropped.Task) return;
+            }
             var frozen = Freeze(CaptureSettings.IncludeCursor);
             BitmapSource? result;
             // The window the picture came from, for the library's search: the picked or active
@@ -115,7 +146,7 @@ internal sealed partial class CaptureController
                 || mode == CaptureMode.Window && (CaptureSettings.PickWindow || foreground == IntPtr.Zero))
             {
                 var picker = new RegionSelector(frozen, showBar: true, mode: mode, video: video);
-                var picked = await picker.RunAsync();
+                var picked = await Waiting(picker.RunAsync(), picker.Cancel);
                 if (picked == null) return;
                 mode = picker.Mode;
                 if (picker.IsVideo)
@@ -169,7 +200,8 @@ internal sealed partial class CaptureController
                     // Wayland doesn't say which monitor the pointer is on, so a click picks one.
                     if (DesktopSession.IsWayland && frozen.Monitors.Count > 1)
                     {
-                        if (await new RegionSelector(frozen, mode: mode) { WholeDesktop = true }.RunAsync() is not { } clicked) return;
+                        var monitors = new RegionSelector(frozen, mode: mode) { WholeDesktop = true };
+                        if (await Waiting(monitors.RunAsync(), monitors.Cancel) is not { } clicked) return;
                         result = frozen.Crop(clicked);
                         break;
                     }
@@ -245,7 +277,8 @@ internal sealed partial class CaptureController
         try
         {
             if (HideEditor != null) restore = await HideEditor();
-            return await new RegionSelector(Freeze(false)).RunAsync() is { Width: >= 8, Height: >= 8 } region ? region : null;
+            var picker = new RegionSelector(Freeze(false));
+            return await Waiting(picker.RunAsync(), picker.Cancel) is { Width: >= 8, Height: >= 8 } region ? region : null;
         }
         finally
         {
@@ -266,11 +299,12 @@ internal sealed partial class CaptureController
             if (HideEditor != null) restore = await HideEditor();
             var frozen = FrozenDesktop.Capture(false);
             var picker = new RegionSelector(frozen);
-            if (await picker.RunAsync() is not { } region || region.Width < 8 || region.Height < 8) return;
+            if (await Waiting(picker.RunAsync(), picker.Cancel) is not { } region || region.Width < 8 || region.Height < 8) return;
             var source = frozen.WindowAt(Center(region))?.Handle ?? IntPtr.Zero;
             // Where the desktop can put its windows in the picture, the card gives the steps instead.
             if (!Video.CaptureChromeWindows.BarIsRecorded) _tray.ShowInfo(Loc("Str_Scroll_Title"), Loc("Str_Scroll_Start"));
-            var stitched = await new ScrollCaptureSession(region).RunAsync();
+            var session = new ScrollCaptureSession(region);
+            var stitched = await Waiting(session.RunAsync(), session.Cancel);
             if (stitched != null) await DeliverAsync(stitched, CaptureMode.Region, source, interval: false);
         }
         catch (Exception ex)

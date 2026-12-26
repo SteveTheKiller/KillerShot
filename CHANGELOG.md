@@ -18,7 +18,8 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - In Scenes, a source with nothing to show, such as a screen that's Not found, no longer covers the webcam or anything else in front of it, on the page and in the list of scenes. On Windows, a scene finds its screen again after Windows renumbers your monitors, once you've picked the screen in this version.
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
-- On Windows, closing the window quits KillerShot when its tray icon isn't there. It kept running with nothing to open it again from.
+- KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.
+- Exit works while you pick what to capture. When the album can't be saved, it asks whether to quit anyway. It did nothing in both cases.
 - On Windows, the area that drags the window ends where the title bar does. It ran 8 pixels down into the toolbar and the page, so a click there took hold of the window instead.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - Under Wayland with more than one monitor, a Monitor capture from a key or the tray shows them all, and you click the one you want. It always took the one at the top left.

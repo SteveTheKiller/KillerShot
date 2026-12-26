@@ -13,8 +13,9 @@ using Tmds.DBus.Protocol;
 // back as it was, also when the tray goes away. Elsewhere closing quits, and App Settings doesn't offer the box. It starts the
 // whole built Linux app without a display, on settings and a session bus of its own, and opens no window. Run it on Linux with
 // dbus-daemon installed, once each way:
-//   dotnet LinuxCloseToTray.dll <folder with KillerShot.dll> <tray, off, logout or none>
-// "tray" has a desktop with a tray, "off" has one too but the box isn't ticked, "logout" ends the session, "none" has no tray.
+//   dotnet LinuxCloseToTray.dll <folder with KillerShot.dll> <tray, off, logout, none or start>
+// "tray" has a desktop with a tray, "off" has one too but the box isn't ticked, "logout" ends the session, "none" has no tray,
+// and "start" has none either and starts KillerShot out of sight, as at sign-in.
 internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -40,7 +41,7 @@ internal static class Program
         Task.Run(async () =>
         {
             await tray.ConnectAsync();
-            if (way != "none") await tray.RequestNameAsync("org.kde.StatusNotifierWatcher", RequestNameOptions.None);
+            if (way is not ("none" or "start")) await tray.RequestNameAsync("org.kde.StatusNotifierWatcher", RequestNameOptions.None);
         }).GetAwaiter().GetResult();
 
         AssemblyLoadContext.Default.Resolving += (context, name) =>
@@ -54,7 +55,7 @@ internal static class Program
         foreach (var action in Enum.GetValues(T("Capture.ShortcutAction"))) Parts.RunStatic(T("Services.CaptureSettings"), "SetShortcutText", action, "");   // nothing to grab
         var type = T("App");
         if (way == "off") Parts.SetStatic(type, "CloseToTray", false);
-        Parts.SetStatic(type, "Args", new[] { "--theme", "Dark" });
+        Parts.SetStatic(type, "Args", way == "start" ? new[] { "--theme", "Dark", "--tray" } : new[] { "--theme", "Dark" });
         var configure = typeof(AppBuilder).GetMethods().Single(m => m.Name == "Configure" && m.IsGenericMethod && m.GetParameters().Length == 0);
         var builder = ((AppBuilder)Parts.Need(configure.MakeGenericMethod(type).Invoke(null, null))).UseSkia().UseHarfBuzz()
             .With((Avalonia.Media.FontManagerOptions)Parts.GetStatic(app.GetTypes().Single(t => t.Name == "Program" && t.GetProperty("Fonts", All) != null), "Fonts"))
@@ -66,12 +67,20 @@ internal static class Program
         int exits = 0;
         bool closed = false;
         life.Exit += (_, _) => exits++;
+        if (way == "start")
+        {
+            var editor = Parts.Need(type.GetProperty("EditorWindow", All), "EditorWindow");
+            Say("it starts out of sight", !Until(() => editor.GetValue(running) is Window { IsVisible: true }, 3));
+            Say("without a tray its window comes up", Until(() => editor.GetValue(running) is Window { IsVisible: true }, 45));
+            if (_failed > 0) return _failed;
+        }
         var window = (Window)Parts.Get(running, "EditorWindow");
         window.Closed += (_, _) => closed = true;
         Until(() => window.IsVisible, 10);
         Wait(1);   // the desktop's answer about its tray
 
-        Say(way == "none" ? "App Settings doesn't offer the box" : "App Settings offers the box", Offered() == (way == "none" ? (false, false) : (true, true)));
+        bool none = way is "none" or "start";
+        Say(none ? "App Settings doesn't offer the box" : "App Settings offers the box", Offered() == (none ? (false, false) : (true, true)));
         if (way == "tray")
         {
             var menu = (ContextMenu)Parts.Get(window, "CaptureMenu");

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Interop;
+using System.Windows.Threading;
 using KillerFamily.Controls;
 using KillerShot.Capture;
 using KillerShot.Native;
@@ -94,18 +95,41 @@ internal sealed class TrayHost : IDisposable
 
     private bool _started;
 
-    /// <summary>Whether the icon is there to bring a hidden window back. One that Windows refused earlier is tried
-    /// again first. The demo never starts the tray, so it has none.</summary>
+    /// <summary>Whether the icon is there to bring a hidden window back. One that Windows refused earlier or lost is
+    /// tried again first. The demo never starts the tray, so it has none.</summary>
     internal bool HasIcon()
     {
-        if (_started) AddIcon();
+        if (!_started) return false;
+        // Windows only changes an icon that is there. A new taskbar is told of the old one first, in case it kept it.
+        if (UpdateTip()) return true;
+        var d = NewData(0);
+        Win32.Shell_NotifyIcon(Win32.NIM_DELETE, ref d);
+        _iconAdded = false;
+        AddIcon();
         return _iconAdded;
+    }
+
+    /// <summary>Raised when KillerShot has been out of sight for half a minute with no icon to open it from: Windows
+    /// refused the icon, or the taskbar is gone.</summary>
+    public event Action? IconMissing;
+    /// <summary>Whether a window of KillerShot's can be seen, so the icon isn't needed to reach it.</summary>
+    public Func<bool>? InSight { get; set; }
+    private readonly DispatcherTimer _look = new() { Interval = TimeSpan.FromSeconds(10) };
+    private int _missed;
+
+    private void LookForIcon()
+    {
+        if (InSight?.Invoke() == true) { _missed = 0; return; }
+        if (HasIcon()) _missed = 0;
+        else if (++_missed == 3) IconMissing?.Invoke();
     }
 
     public void Start()
     {
         _started = true;
         AddIcon();
+        _look.Tick += (_, _) => LookForIcon();
+        _look.Start();
         RegisterShortcuts();
         WarnIfFailed();
     }
@@ -473,11 +497,12 @@ internal sealed class TrayHost : IDisposable
         _iconAdded = Win32.Shell_NotifyIcon(Win32.NIM_ADD, ref d);
     }
 
-    private void UpdateTip()
+    /// <summary>False when the icon isn't there.</summary>
+    private bool UpdateTip()
     {
-        if (!_iconAdded) return;
+        if (!_iconAdded) return false;
         var d = NewData(Win32.NIF_TIP);
-        Win32.Shell_NotifyIcon(Win32.NIM_MODIFY, ref d);
+        return Win32.Shell_NotifyIcon(Win32.NIM_MODIFY, ref d);
     }
 
     public void ShowInfo(string title, string text) => ShowInfo(title, text, null);
@@ -511,6 +536,7 @@ internal sealed class TrayHost : IDisposable
 
     public void Dispose()
     {
+        _look.Stop();
         foreach (var id in _hotkeyIds.Keys) Win32.UnregisterHotKey(Handle, id);
         _hotkeyIds.Clear();
         _printScreenHook?.Dispose();

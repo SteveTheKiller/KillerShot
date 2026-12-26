@@ -263,6 +263,9 @@ public partial class App : Application
         Tray.OpenEditorRequested += ShowEditor;
         Tray.PrintScreenKeyChanged += () => _editor?.PrintScreenKeyChangedElsewhere();
         Tray.BalloonClicked += ShowEditor;
+        // A capture hides the window for a while and brings it back itself, and a recording has its own bar.
+        Tray.InSight = () => _editor?.IsVisible == true || Capture.IsBusy || Video.IsRecording;
+        Tray.IconMissing += ShowEditor;
         // The demo leaves the notification area, the global shortcuts and the Run value to the
         // real KillerShot.
         if (!demo)
@@ -368,16 +371,22 @@ public partial class App : Application
 
     internal void ReleaseOnExit()
     {
-        _camera?.Dispose();
-        _studio?.Dispose();
-        ImageDrag.Cleanup();
+        // One that fails must not keep the others from running, or the tray icon would outlive the app.
+        static void Try(Action release)
+        {
+            try { release(); }
+            catch (Exception error) { System.Diagnostics.Trace.WriteLine($"KillerShot: quitting: {error.Message}"); }
+        }
+        Try(() => _camera?.Dispose());
+        Try(() => _studio?.Dispose());
+        Try(ImageDrag.Cleanup);
         // Only the running app owns the playback copies. A command line call, a second launch or a
         // self-test exits here too and must not delete a clip the running app is playing; the
         // startup wipe still clears copies a crashed session left.
-        if (_instance != null || DemoMode.IsDemo) VideoCaptures.WipePlayback();
+        if (_instance != null || DemoMode.IsDemo) Try(VideoCaptures.WipePlayback);
         _wakeWait?.Unregister(null);
         _wake?.Dispose();
-        Tray?.Dispose();
+        Try(() => Tray?.Dispose());
         if (_instance != null)
         {
             try { _instance.ReleaseMutex(); } catch { }

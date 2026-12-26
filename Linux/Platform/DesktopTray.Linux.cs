@@ -15,8 +15,9 @@ internal static class DesktopTray
 
     internal static bool Available { get; private set; }
 
-    /// <summary>Raised on the UI thread when the tray has been away for five seconds. A desktop shell that only restarts is
-    /// back sooner, and Avalonia puts the icon back with it.</summary>
+    /// <summary>Raised on the UI thread when the tray has been away for five seconds, or when none has come half a minute
+    /// after the start. A desktop shell that only restarts is back sooner, and Avalonia puts the icon back with it. At
+    /// sign-in the shell can start after KillerShot.</summary>
     internal static event Action? Gone;
 
     /// <summary>Asks whether a tray is there, and hears of it coming and going. Calling this again does nothing.</summary>
@@ -24,6 +25,7 @@ internal static class DesktopTray
     {
         if (_watching) return;
         _watching = true;
+        DispatcherTimer.RunOnce(() => { if (!Available) Gone?.Invoke(); }, TimeSpan.FromSeconds(30));
         _ = Task.Run(Listen);
     }
 
