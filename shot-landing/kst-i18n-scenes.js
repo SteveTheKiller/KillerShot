@@ -2,7 +2,7 @@
 // The English text is in the page.
 // Load after the other kst-i18n files and before kst.js.
 (function () {
-  var keys = ["grp_scenes", "f_sc_scenes_d", "f_sc_camera_t", "f_sc_camera_d", "f_sc_record_t", "f_sc_record_d", "f_sc_switch_t", "f_sc_switch_d", "f_sc_sources_t", "f_sc_sources_d", "f_sc_text_t", "f_sc_text_d", "shot_scene_camera", "shot_scene_walk"];
+  var keys = ["grp_scenes", "f_sc_scenes_d", "f_sc_camera_t", "f_sc_camera_d", "f_sc_record_t", "f_sc_record_d", "f_sc_switch_t", "f_sc_switch_d", "f_sc_sources_t", "f_sc_sources_d", "f_sc_text_t", "f_sc_text_d", "shot_scene_camera"];
   var texts = {
   "es": [
       "Escenas y cámara",
@@ -17,9 +17,7 @@
       "Dale a una imagen o a tu cámara web esquinas redondeadas o forma de círculo, un borde de tu color y su propio brillo, contraste y desenfoque. Desenfoca o quita el fondo que tienes detrás, con o sin pantalla verde. Fija la exposición de una cámara web que te muestra con demasiada luz. Suelta una imagen como capa o como escena nueva.",
       "Texto en pantalla",
       "Añade titulares y líneas de texto más pequeñas con cualquier fuente de tu PC, y con contorno, sombra o fondo oscuro cuando la imagen de abajo esté muy cargada.",
-      "Tema Oscuro con acento morado: una escena de vuelvo enseguida con la cámara encendida y la lista de escenas a la izquierda.",
-      "Tema Decay: una escena de demostración con una imagen en la esquina, con su borde y sus efectos abiertos a la derecha."
-  ],
+      "Tema Oscuro con acento morado: una escena de vuelvo enseguida con la cámara encendida y la lista de escenas a la izquierda."  ],
   "fr": [
       "Scènes et caméra",
       "Réunissez votre écran, une fenêtre, une zone, votre webcam, des images et du texte dans une seule image en direct. Partez d'une mise en page toute prête, puis déplacez et redimensionnez ce que vous voulez.",
@@ -33,9 +31,7 @@
       "Donnez à une image ou à votre webcam des coins arrondis ou une forme de cercle, une bordure de votre couleur, et leurs propres luminosité, contraste et flou. Floutez ou supprimez l'arrière-plan derrière vous, avec ou sans fond vert. Fixez l'exposition d'une webcam qui vous rend trop clair. Déposez une image comme calque ou comme nouvelle scène.",
       "Du texte à l'écran",
       "Ajoutez des titres et des lignes de texte plus petites dans n'importe quelle police de votre PC, avec un contour, une ombre portée ou un fond sombre quand l'image en dessous est chargée.",
-      "Thème Sombre avec accent violet : une scène « je reviens tout de suite » avec la caméra allumée, et la liste des scènes à gauche.",
-      "Thème Decay : une scène de démonstration avec une image dans le coin, sa bordure et ses effets ouverts à droite."
-  ],
+      "Thème Sombre avec accent violet : une scène « je reviens tout de suite » avec la caméra allumée, et la liste des scènes à gauche."  ],
   "de": [
       "Szenen und Kamera",
       "Bildschirm, Fenster, Bereich, Webcam, Bilder und Text in einem einzigen Livebild. Starten Sie mit einem fertigen Layout und ziehen Sie dann alles an seinen Platz und in die passende Größe.",
@@ -49,9 +45,7 @@
       "Geben Sie einem Bild oder Ihrer Webcam abgerundete Ecken oder eine Kreisform, einen Rahmen in Ihrer Farbe und eigene Helligkeit, Kontrast und Unschärfe. Zeichnen Sie den Hintergrund hinter Ihnen weich oder entfernen Sie ihn, mit oder ohne Greenscreen. Geben Sie einer Webcam, die Sie zu hell zeigt, eine feste Belichtung. Ziehen Sie ein Bild als Ebene oder als neue Szene hinein.",
       "Text im Bild",
       "Fügen Sie Überschriften und kleinere Textzeilen in jeder Schriftart Ihres PCs hinzu, mit Kontur, Schlagschatten oder dunklem Hintergrund, wenn das Bild darunter unruhig ist.",
-      "Dunkles Design mit lila Akzent: eine Szene für eine kurze Pause mit eingeschalteter Kamera, links die Szenenliste.",
-      "Design Decay: eine Vorführszene mit einem Bild in der Ecke, rechts sind sein Rahmen und seine Effekte geöffnet."
-  ],
+      "Dunkles Design mit lila Akzent: eine Szene für eine kurze Pause mit eingeschalteter Kamera, links die Szenenliste."  ],
   "it": [
       "Scene e videocamera",
       "Metti insieme schermo, una finestra, un'area, la webcam, immagini e testo in un'unica immagine dal vivo. Parti da un layout già pronto, poi trascina e ridimensiona quello che vuoi.",
@@ -65,9 +59,7 @@
       "Dai a un'immagine o alla webcam angoli arrotondati o la forma di un cerchio, un bordo del tuo colore e luminosità, contrasto e sfocatura propri. Sfoca o rimuovi lo sfondo alle tue spalle, con o senza green screen. Imposta un'esposizione fissa per una webcam che ti mostra troppo chiaro. Trascina un'immagine come livello o come nuova scena.",
       "Testo sullo schermo",
       "Aggiungi titoli e righe di testo più piccole con qualsiasi carattere del tuo PC, con un contorno, un'ombra o uno sfondo scuro quando l'immagine sotto è troppo carica.",
-      "Tema Scuro con accento viola: una scena torno subito con la videocamera accesa e l'elenco delle scene a sinistra.",
-      "Tema Decay: una scena dimostrativa con un'immagine nell'angolo, con il bordo e gli effetti aperti a destra."
-  ],
+      "Tema Scuro con accento viola: una scena torno subito con la videocamera accesa e l'elenco delle scene a sinistra."  ],
   "pt": [
       "Cenas e câmera",
       "Junte sua tela, uma janela, uma região, sua webcam, imagens e texto em uma única imagem ao vivo. Comece com um layout pronto e depois arraste e redimensione o que quiser.",
@@ -81,9 +73,7 @@
       "Dê a uma imagem ou à sua webcam cantos arredondados ou formato de círculo, uma borda na sua cor e brilho, contraste e desfoque próprios. Desfoque ou remova o fundo atrás de você, com ou sem tela verde. Fixe a exposição de uma webcam que deixa você claro demais. Solte uma imagem como camada ou como nova cena.",
       "Texto na tela",
       "Adicione títulos e linhas de texto menores em qualquer fonte do seu PC, com contorno, sombra ou fundo escuro quando a imagem embaixo estiver carregada.",
-      "Tema Escuro com destaque roxo: uma cena de volto já com a câmera ligada e a lista de cenas à esquerda.",
-      "Tema Decadência: uma cena de demonstração com uma imagem no canto, com a borda e os efeitos abertos à direita."
-  ],
+      "Tema Escuro com destaque roxo: uma cena de volto já com a câmera ligada e a lista de cenas à esquerda."  ],
   "ru": [
       "Сцены и камера",
       "Соберите экран, окно, область, веб-камеру, изображения и текст в одну живую картинку. Начните с готового макета, а затем перетаскивайте и меняйте размер чего угодно.",
@@ -97,9 +87,7 @@
       "Скруглите углы изображения или веб-камеры либо сделайте их круглыми, добавьте рамку своего цвета и настройте яркость, контраст и размытие для каждого слоя. Размойте или уберите фон позади себя, с зелёным экраном или без него. Зафиксируйте экспозицию веб-камеры, если она вас засвечивает. Перетащите изображение как слой или как новую сцену.",
       "Текст на экране",
       "Добавляйте заголовки и строки текста помельче любым шрифтом с вашего ПК, с обводкой, тенью или тёмной подложкой, если картинка под ними слишком пёстрая.",
-      "Тёмная тема с фиолетовым акцентом: сцена «скоро вернусь» с включённой камерой и списком сцен слева.",
-      "Тема «Распад»: демонстрационная сцена с изображением в углу, справа открыты его рамка и эффекты."
-  ],
+      "Тёмная тема с фиолетовым акцентом: сцена «скоро вернусь» с включённой камерой и списком сцен слева."  ],
   "pl": [
       "Sceny i kamera",
       "Połącz ekran, okno, obszar, kamerę, obrazy i tekst w jeden obraz na żywo. Zacznij od gotowego układu, a potem przeciągaj i zmieniaj rozmiar dowolnego elementu.",
@@ -113,9 +101,7 @@
       "Nadaj obrazowi lub kamerze zaokrąglone rogi albo kształt koła, obramowanie w wybranym kolorze oraz własną jasność, kontrast i rozmycie. Rozmyj lub usuń tło za sobą, z zielonym ekranem lub bez niego. Ustaw stałą ekspozycję kamery, która pokazuje Cię zbyt jasno. Upuść obraz jako warstwę lub jako nową scenę.",
       "Tekst na ekranie",
       "Dodawaj nagłówki i mniejsze wiersze tekstu dowolną czcionką z komputera, z konturem, cieniem lub ciemnym tłem, gdy obraz pod nimi jest zbyt pstrokaty.",
-      "Ciemny motyw z fioletowym akcentem: scena „zaraz wracam” z włączoną kamerą i listą scen po lewej.",
-      "Motyw Rozkład: scena z prezentacją i obrazem w rogu, a po prawej otwarte jego obramowanie i efekty."
-  ],
+      "Ciemny motyw z fioletowym akcentem: scena „zaraz wracam” z włączoną kamerą i listą scen po lewej."  ],
   "cs": [
       "Scény a kamera",
       "Spojte obrazovku, okno, oblast, webkameru, obrázky a text do jednoho živého obrazu. Začněte hotovým rozvržením a pak cokoli přetáhněte nebo změňte jeho velikost.",
@@ -129,9 +115,7 @@
       "Dejte obrázku nebo webkameře zaoblené rohy či tvar kruhu, okraj ve vaší barvě a vlastní jas, kontrast a rozmazání. Rozostřete nebo odstraňte pozadí za sebou, se zeleným plátnem i bez něj. Nastavte pevnou expozici webkameře, která vás přesvětluje. Přetáhněte obrázek jako vrstvu nebo jako novou scénu.",
       "Text na obrazovce",
       "Přidejte nadpisy a menší řádky textu libovolným písmem z vašeho počítače, s obrysem, stínem nebo tmavým pozadím, když je obraz pod nimi příliš rušný.",
-      "Tmavý motiv s fialovým zvýrazněním: scéna „hned jsem zpátky“ se zapnutou kamerou a seznamem scén vlevo.",
-      "Motiv Decay: scéna s ukázkou a obrázkem v rohu, vpravo jsou otevřené jeho okraj a efekty."
-  ],
+      "Tmavý motiv s fialovým zvýrazněním: scéna „hned jsem zpátky“ se zapnutou kamerou a seznamem scén vlevo."  ],
   "tr": [
       "Sahneler ve kamera",
       "Ekranınızı, bir pencereyi, bir bölgeyi, web kameranızı, resimleri ve metni tek bir canlı görüntüde birleştirin. Hazır bir düzenle başlayın, sonra içindeki her şeyi sürükleyip yeniden boyutlandırın.",
@@ -145,9 +129,7 @@
       "Bir resme veya web kameranıza yuvarlak köşeler ya da daire şekli, kendi renginizde bir kenarlık ve ayrı parlaklık, kontrast ve bulanıklık verin. Yeşil perdeniz olsun ya da olmasın, arka planı bulanıklaştırın veya kaldırın. Sizi fazla parlak gösteren bir web kamerasının pozlamasını sabitleyin. Bir resmi katman olarak veya yeni bir sahne olarak bırakın.",
       "Ekranda metin",
       "Bilgisayarınızdaki herhangi bir yazı tipiyle başlıklar ve daha küçük metin satırları ekleyin; alttaki görüntü kalabalıksa dış çizgi, gölge veya koyu bir arka plan verin.",
-      "Mor vurgulu Koyu tema: kamerası açık bir hemen dönüyorum sahnesi ve solda sahne listesi.",
-      "Decay teması: köşesinde bir resim olan bir tanıtım sahnesi, sağda resmin kenarlığı ve efektleri açık."
-  ],
+      "Mor vurgulu Koyu tema: kamerası açık bir hemen dönüyorum sahnesi ve solda sahne listesi."  ],
   "uk": [
       "Сцени й камера",
       "Зберіть екран, вікно, область, вебкамеру, зображення й текст в одну живу картинку. Почніть із готового макета, а потім перетягуйте й змінюйте розмір будь-чого.",
@@ -161,9 +143,7 @@
       "Заокругліть кути зображення чи веб-камери або зробіть їх круглими, додайте рамку свого кольору й налаштуйте власну яскравість, контраст і розмиття. Розмийте або приберіть фон позаду себе, із зеленим екраном чи без нього. Зафіксуйте експозицію веб-камери, якщо вона вас засвічує. Перетягніть зображення як шар або як нову сцену.",
       "Текст на екрані",
       "Додавайте заголовки й менші рядки тексту будь-яким шрифтом із вашого ПК, з обведенням, тінню або темною підкладкою, коли картинка під ними надто строката.",
-      "Темна тема з фіолетовим акцентом: сцена «скоро повернуся» з увімкненою камерою і списком сцен ліворуч.",
-      "Тема «Тлін»: демонстраційна сцена із зображенням у куті, праворуч відкриті його рамка й ефекти."
-  ],
+      "Темна тема з фіолетовим акцентом: сцена «скоро повернуся» з увімкненою камерою і списком сцен ліворуч."  ],
   "sv": [
       "Scener och kamera",
       "Sätt ihop skärmen, ett fönster, ett område, webbkameran, bilder och text till en enda livebild. Börja med en färdig layout och dra sedan och ändra storlek på vad du vill.",
@@ -177,9 +157,7 @@
       "Ge en bild eller webbkameran rundade hörn eller en cirkelform, en ram i din färg och egen ljusstyrka, kontrast och oskärpa. Gör bakgrunden bakom dig oskarp eller ta bort den, med eller utan grön skärm. Ge en webbkamera som gör dig för ljus en fast exponering. Släpp en bild som ett lager eller som en ny scen.",
       "Text i bild",
       "Lägg till rubriker och mindre textrader i valfritt teckensnitt på datorn, med kontur, skugga eller mörk bakgrund när bilden under är rörig.",
-      "Mörkt tema med lila accent: en strax tillbaka-scen med kameran på och scenlistan till vänster.",
-      "Temat Förfall: en genomgångsscen med en bild i hörnet, med dess ram och effekter öppna till höger."
-  ],
+      "Mörkt tema med lila accent: en strax tillbaka-scen med kameran på och scenlistan till vänster."  ],
   "nb": [
       "Scener og kamera",
       "Sett sammen skjermen, et vindu, et område, webkameraet, bilder og tekst til ett direktebilde. Start med et ferdig oppsett, og dra og endre størrelse på hva du vil.",
@@ -193,9 +171,7 @@
       "Gi et bilde eller webkameraet avrundede hjørner eller sirkelform, en ramme i din farge og egen lysstyrke, kontrast og uskarphet. Gjør bakgrunnen bak deg uskarp eller fjern den, med eller uten grønn skjerm. Gi et webkamera som gjør deg for lys, en fast eksponering. Slipp et bilde inn som et lag eller som en ny scene.",
       "Tekst på skjermen",
       "Legg til overskrifter og mindre tekstlinjer i hvilken som helst skrift på PC-en, med omriss, skygge eller mørk bakgrunn når bildet under er urolig.",
-      "Mørkt tema med lilla aksent: en straks tilbake-scene med kameraet på og scenelisten til venstre.",
-      "Temaet Forfall: en gjennomgangsscene med et bilde i hjørnet, med rammen og effektene åpne til høyre."
-  ],
+      "Mørkt tema med lilla aksent: en straks tilbake-scene med kameraet på og scenelisten til venstre."  ],
   "hu": [
       "Jelenetek és kamera",
       "Rakja össze a képernyőt, egy ablakot, egy területet, a webkamerát, képeket és szöveget egyetlen élő képpé. Induljon egy kész elrendezésből, aztán húzzon és méretezzen át benne bármit.",
@@ -209,9 +185,7 @@
       "Adjon egy képnek vagy a webkamerának lekerekített sarkokat vagy kör alakot, saját színű keretet és külön fényerőt, kontrasztot és elmosást. Mossa el vagy tüntesse el a hátteret maga mögött, zöld háttérrel vagy anélkül. Rögzítse az expozíciót, ha a webkamera túl világosnak mutatja Önt. Húzzon be egy képet rétegként vagy új jelenetként.",
       "Szöveg a képernyőn",
       "Adjon hozzá címsorokat és kisebb szövegsorokat a gépén lévő bármelyik betűtípussal, körvonallal, árnyékkal vagy sötét háttérrel, ha az alattuk lévő kép túl zsúfolt.",
-      "Sötét téma lila kiemelőszínnel: egy mindjárt jövök jelenet bekapcsolt kamerával, balra a jelenetlista.",
-      "Bomlás téma: bemutató jelenet egy képpel a sarokban, jobbra megnyitva a kerete és az effektusai."
-  ],
+      "Sötét téma lila kiemelőszínnel: egy mindjárt jövök jelenet bekapcsolt kamerával, balra a jelenetlista."  ],
   "ja": [
       "シーンとカメラ",
       "画面、ウィンドウ、領域、Web カメラ、画像、テキストを 1 枚のライブ映像にまとめます。用意されたレイアウトから始めて、中のものを自由にドラッグしてサイズを変えられます。",
@@ -225,9 +199,7 @@
       "画像や Web カメラを角丸や円形にしたり、好きな色の枠線を付けたり、明るさ、コントラスト、ぼかしを個別に調整したりできます。グリーンバックがあってもなくても、背景をぼかしたり消したりできます。明るく映りすぎる Web カメラは、露出を固定できます。画像はレイヤーとしても新しいシーンとしてもドロップできます。",
       "画面上のテキスト",
       "見出しや小さめのテキストを、PC にある好きなフォントで追加できます。下の映像がごちゃごちゃしているときは、縁取りや影、暗い背景を付けられます。",
-      "紫のアクセントのダークテーマ: カメラをオンにした「すぐ戻ります」シーンと、左側のシーン一覧。",
-      "Decay テーマ: 隅に画像を置いた解説用シーンと、右側に開いたその枠線とエフェクト。"
-  ],
+      "紫のアクセントのダークテーマ: カメラをオンにした「すぐ戻ります」シーンと、左側のシーン一覧。"  ],
   "ko": [
       "장면 및 카메라",
       "화면, 창, 영역, 웹캠, 이미지, 텍스트를 하나의 라이브 화면으로 합칩니다. 준비된 레이아웃에서 시작한 다음 무엇이든 끌어서 옮기고 크기를 바꾸세요.",
@@ -241,9 +213,7 @@
       "이미지나 웹캠에 둥근 모서리나 원형 모양, 원하는 색의 테두리, 개별 밝기, 대비, 흐림을 적용할 수 있습니다. 그린 스크린이 있든 없든 뒤의 배경을 흐리게 하거나 없앨 수 있습니다. 웹캠이 너무 밝게 나오면 노출을 고정하세요. 이미지를 레이어나 새 장면으로 끌어다 놓으세요.",
       "화면 위 텍스트",
       "PC에 있는 어떤 글꼴로든 제목과 작은 텍스트 줄을 추가하고, 아래 화면이 복잡할 때는 윤곽선, 그림자 또는 어두운 배경을 넣을 수 있습니다.",
-      "보라 강조색의 어둡게 테마: 카메라를 켠 곧 돌아오겠습니다 장면과 왼쪽의 장면 목록.",
-      "부패 테마: 모서리에 이미지가 있는 안내용 장면과 오른쪽에 열린 테두리 및 효과."
-  ],
+      "보라 강조색의 어둡게 테마: 카메라를 켠 곧 돌아오겠습니다 장면과 왼쪽의 장면 목록."  ],
   "vi": [
       "Cảnh và camera",
       "Ghép màn hình, một cửa sổ, một vùng, webcam, ảnh và chữ thành một khung hình trực tiếp. Bắt đầu từ một bố cục có sẵn, rồi kéo và đổi kích thước bất cứ thứ gì trong đó.",
@@ -257,9 +227,7 @@
       "Bo góc hoặc cắt tròn ảnh hay webcam, thêm viền theo màu bạn chọn, chỉnh độ sáng, độ tương phản và độ mờ riêng. Làm mờ hoặc xóa nền phía sau bạn, dù có phông xanh hay không. Cố định độ phơi sáng khi webcam làm bạn quá sáng. Thả ảnh vào làm một lớp hoặc làm cảnh mới.",
       "Chữ trên màn hình",
       "Thêm tiêu đề và các dòng chữ nhỏ hơn bằng bất kỳ phông chữ nào trên PC, có viền, bóng đổ hoặc nền tối khi hình bên dưới quá rối.",
-      "Chủ đề Tối với màu nhấn tím: một cảnh sẽ quay lại ngay với camera đang bật và danh sách cảnh ở bên trái.",
-      "Chủ đề Mục rữa: một cảnh hướng dẫn có ảnh ở góc, viền và hiệu ứng của ảnh đang mở ở bên phải."
-  ],
+      "Chủ đề Tối với màu nhấn tím: một cảnh sẽ quay lại ngay với camera đang bật và danh sách cảnh ở bên trái."  ],
   "id": [
       "Adegan dan kamera",
       "Gabungkan layar, jendela, wilayah, webcam, gambar, dan teks dalam satu gambar langsung. Mulai dari tata letak siap pakai, lalu seret dan ubah ukuran apa pun di dalamnya.",
@@ -273,9 +241,7 @@
       "Beri gambar atau webcam Anda sudut membulat atau bentuk lingkaran, bingkai dengan warna pilihan Anda, serta kecerahan, kontras, dan blur tersendiri. Buramkan atau hapus latar belakang Anda, dengan atau tanpa layar hijau. Atur eksposur tetap untuk webcam yang membuat Anda terlalu terang. Letakkan gambar sebagai lapisan atau sebagai adegan baru.",
       "Teks di layar",
       "Tambahkan judul dan baris teks yang lebih kecil dengan font apa pun di PC Anda, dengan garis luar, bayangan, atau latar gelap saat gambar di bawahnya ramai.",
-      "Tema Gelap dengan aksen ungu: adegan segera kembali dengan kamera menyala, dan daftar adegan di kiri.",
-      "Tema Pembusukan: adegan panduan dengan gambar di sudut, bingkai dan efeknya terbuka di kanan."
-  ],
+      "Tema Gelap dengan aksen ungu: adegan segera kembali dengan kamera menyala, dan daftar adegan di kiri."  ],
   "bn": [
       "দৃশ্য ও ক্যামেরা",
       "আপনার স্ক্রিন, একটি উইন্ডো, একটি অংশ, ওয়েবক্যাম, ছবি আর লেখা মিলিয়ে একটি লাইভ ছবি বানান। তৈরি একটি লেআউট দিয়ে শুরু করুন, তারপর যেকোনো কিছু টেনে সরান আর আকার বদলান।",
@@ -289,9 +255,7 @@
       "ছবি বা ওয়েবক্যামকে গোল কোণ বা বৃত্তাকার করুন, আপনার পছন্দের রঙে বর্ডার দিন, আলাদা উজ্জ্বলতা, কনট্রাস্ট ও ঝাপসা ভাব দিন। সবুজ পর্দা থাকুক বা না থাকুক, পেছনের পটভূমি ঝাপসা করুন বা মুছে ফেলুন। ওয়েবক্যাম আপনাকে বেশি উজ্জ্বল দেখালে তার এক্সপোজার স্থির করে দিন। একটি ছবি লেয়ার বা নতুন দৃশ্য হিসেবে ছেড়ে দিন।",
       "স্ক্রিনে লেখা",
       "আপনার পিসির যেকোনো ফন্টে শিরোনাম আর ছোট লেখার লাইন যোগ করুন, নিচের ছবি বেশি ভিড় হলে রূপরেখা, ছায়া বা গাঢ় পটভূমি সহ।",
-      "বেগুনি অ্যাকসেন্টসহ অন্ধকার থিম: ক্যামেরা চালু থাকা একটি এখনই ফিরছি দৃশ্য, আর বাঁ দিকে দৃশ্যের তালিকা।",
-      "Decay থিম: কোণে একটি ছবিসহ একটি নির্দেশনামূলক দৃশ্য, ডান দিকে তার বর্ডার ও ইফেক্ট খোলা।"
-  ],
+      "বেগুনি অ্যাকসেন্টসহ অন্ধকার থিম: ক্যামেরা চালু থাকা একটি এখনই ফিরছি দৃশ্য, আর বাঁ দিকে দৃশ্যের তালিকা।"  ],
   "kk": [
       "Көріністер және камера",
       "Экранды, терезені, аймақты, веб-камераны, суреттер мен мәтінді бір тірі кескінге біріктіріңіз. Дайын орналасудан бастаңыз, содан кейін кез келген нәрсені сүйреп, өлшемін өзгертіңіз.",
@@ -305,9 +269,7 @@
       "Суретке немесе веб-камераға дөңгеленген бұрыштар не дөңгелек пішін, өз түсіңіздегі жиек және жеке жарықтық, контраст пен бұлыңғырлық беріңіз. Артыңыздағы фонды жасыл экранмен де, онсыз да бұлыңғырлаңыз немесе алып тастаңыз. Сізді тым жарық көрсететін веб-камераның экспозициясын бекітіңіз. Суретті қабат немесе жаңа көрініс ретінде тастаңыз.",
       "Экрандағы мәтін",
       "Компьютеріңіздегі кез келген қаріппен тақырыптар мен кішірек мәтін жолдарын қосыңыз, астындағы кескін тым шұбар болса, контур, көлеңке немесе күңгірт фон беріңіз.",
-      "Күлгін акцентті Қараңғы тақырып: камерасы қосулы «қазір ораламын» көрінісі және сол жақта көріністер тізімі.",
-      "Ыдырау тақырыбы: бұрышында суреті бар нұсқаулық көрінісі, оң жақта оның жиегі мен әсерлері ашық."
-  ],
+      "Күлгін акцентті Қараңғы тақырып: камерасы қосулы «қазір ораламын» көрінісі және сол жақта көріністер тізімі."  ],
   "sl": [
       "Prizori in kamera",
       "Združite zaslon, okno, območje, spletno kamero, slike in besedilo v eno živo sliko. Začnite s pripravljeno postavitvijo, nato pa karkoli povlecite in mu spremenite velikost.",
@@ -321,9 +283,7 @@
       "Sliki ali spletni kameri dajte zaobljene kote ali obliko kroga, obrobo v vaši barvi ter lastno svetlost, kontrast in zameglitev. Zameglite ali odstranite ozadje za sabo, z zelenim zaslonom ali brez njega. Spletni kameri, ki vas prikaže presvetlo, nastavite stalno osvetlitev. Spustite sliko kot plast ali kot nov prizor.",
       "Besedilo na zaslonu",
       "Dodajte naslove in manjše vrstice besedila v kateri koli pisavi v računalniku, z obrisom, senco ali temnim ozadjem, ko je slika pod njimi preveč pisana.",
-      "Temna tema z vijoličnim poudarkom: prizor takoj se vrnem z vklopljeno kamero in seznamom prizorov na levi.",
-      "Tema Razkroj: predstavitveni prizor s sliko v kotu, desno sta odprta njena obroba in učinki."
-  ],
+      "Temna tema z vijoličnim poudarkom: prizor takoj se vrnem z vklopljeno kamero in seznamom prizorov na levi."  ],
   "hi": [
       "दृश्य और कैमरा",
       "अपनी स्क्रीन, कोई विंडो, कोई क्षेत्र, वेबकैम, चित्र और टेक्स्ट को एक लाइव तस्वीर में जोड़ें। किसी तैयार लेआउट से शुरू करें, फिर उसमें कुछ भी खींचकर हिलाएँ और आकार बदलें।",
@@ -337,9 +297,7 @@
       "किसी चित्र या अपने वेबकैम को गोल कोने या गोला आकार दें, अपने रंग का बॉर्डर दें, और अलग चमक, कंट्रास्ट और धुंधलापन दें। हरी स्क्रीन हो या न हो, अपने पीछे की पृष्ठभूमि धुंधली करें या हटाएँ। वेबकैम आपको बहुत चमकीला दिखाए तो उसका एक्सपोज़र तय कर दें। किसी चित्र को लेयर या नए दृश्य के रूप में छोड़ें।",
       "स्क्रीन पर टेक्स्ट",
       "अपने पीसी के किसी भी फ़ॉन्ट में शीर्षक और छोटी टेक्स्ट पंक्तियाँ जोड़ें, और नीचे की तस्वीर भरी-भरी हो तो रूपरेखा, छाया या गहरी पृष्ठभूमि दें।",
-      "बैंगनी एक्सेंट के साथ गहरी थीम: कैमरा चालू वाला अभी लौटता हूँ दृश्य, और बाईं ओर दृश्यों की सूची।",
-      "क्षय थीम: कोने में एक चित्र वाला मार्गदर्शक दृश्य, दाईं ओर उसका बॉर्डर और इफ़ेक्ट खुले हुए।"
-  ],
+      "बैंगनी एक्सेंट के साथ गहरी थीम: कैमरा चालू वाला अभी लौटता हूँ दृश्य, और बाईं ओर दृश्यों की सूची।"  ],
   "zh-cn": [
       "场景和摄像头",
       "把屏幕、窗口、区域、摄像头、图片和文字组合成一个实时画面。从现成的布局开始，然后随意拖动和调整其中任何内容的大小。",
@@ -353,9 +311,7 @@
       "给图片或摄像头加上圆角或圆形、自选颜色的边框，以及单独的亮度、对比度和模糊。有没有绿幕，都能模糊或移除身后的背景。摄像头把你拍得太亮时，可以固定曝光。把图片拖进来作为图层或新场景。",
       "屏幕文字",
       "用电脑上的任意字体添加标题和较小的文字行，下方画面杂乱时可加描边、阴影或深色背景。",
-      "紫色强调色的深色主题：开着摄像头的马上回来场景，左侧是场景列表。",
-      "Decay 主题：角落有一张图片的讲解场景，右侧打开了它的边框和效果。"
-  ],
+      "紫色强调色的深色主题：开着摄像头的马上回来场景，左侧是场景列表。"  ],
   "zh": [
       "場景和攝影機",
       "把螢幕、視窗、區域、網路攝影機、圖片和文字組合成一個即時畫面。從現成的版面開始，再隨意拖曳和調整其中任何內容的大小。",
@@ -369,9 +325,7 @@
       "為圖片或網路攝影機加上圓角或圓形、自選顏色的邊框，以及個別的亮度、對比和模糊。有沒有綠幕，都能模糊或移除身後的背景。網路攝影機把你拍得太亮時，可以固定曝光。把圖片拖進來當成圖層或新場景。",
       "螢幕文字",
       "用電腦上的任何字型加入標題和較小的文字行，下方畫面雜亂時可加上外框、陰影或深色背景。",
-      "紫色強調色的深色主題：開著攝影機的馬上回來場景，左側是場景清單。",
-      "Decay 主題：角落有一張圖片的解說場景，右側開啟了它的邊框和效果。"
-  ],
+      "紫色強調色的深色主題：開著攝影機的馬上回來場景，左側是場景清單。"  ],
   "ar": [
       "المشاهد والكاميرا",
       "اجمع شاشتك ونافذة ومنطقة وكاميرا الويب والصور والنص في صورة حية واحدة. ابدأ من تخطيط جاهز، ثم اسحب أي عنصر فيه وغيّر حجمه.",
@@ -385,9 +339,7 @@
       "امنح صورة أو كاميرا الويب زوايا مستديرة أو شكل دائرة، وحدًّا بلونك، وسطوعًا وتباينًا وتمويهًا خاصًا بها. موّه الخلفية من ورائك أو أزلها، بشاشة خضراء أو من دونها. ثبّت التعريض الضوئي لكاميرا ويب تُظهرك ساطعًا أكثر من اللازم. أفلت صورة كطبقة أو كمشهد جديد.",
       "نص على الشاشة",
       "أضف عناوين وأسطرًا أصغر من النص بأي خط على حاسوبك، مع حدود للحروف أو ظل أو خلفية داكنة عندما تكون الصورة تحتها مزدحمة.",
-      "السمة الداكنة بلون تمييز أرجواني: مشهد سأعود حالًا والكاميرا قيد التشغيل، وقائمة المشاهد على اليسار.",
-      "سمة التعفن: مشهد شرح مع صورة في الزاوية، وحدودها وتأثيراتها مفتوحة على اليمين."
-  ],
+      "السمة الداكنة بلون تمييز أرجواني: مشهد سأعود حالًا والكاميرا قيد التشغيل، وقائمة المشاهد على اليسار."  ],
   "he": [
       "סצנות ומצלמה",
       "שלבו את המסך, חלון, אזור, מצלמת הרשת, תמונות וטקסט בתמונה חיה אחת. התחילו מפריסה מוכנה, ואז גררו ושנו את הגודל של כל דבר בה.",
@@ -401,9 +353,7 @@
       "תנו לתמונה או למצלמת הרשת פינות מעוגלות או צורת עיגול, מסגרת בצבע שלכם ובהירות, ניגודיות וטשטוש משלה. טשטשו או הסירו את הרקע שמאחוריכם, עם מסך ירוק או בלעדיו. קבעו חשיפה קבועה למצלמת רשת שמציגה אתכם בהירים מדי. גררו תמונה פנימה כשכבה או כסצנה חדשה.",
       "טקסט על המסך",
       "הוסיפו כותרות ושורות טקסט קטנות יותר בכל גופן שבמחשב, עם קו מתאר, צל או רקע כהה כשהתמונה מתחת עמוסה.",
-      "ערכת נושא כהה עם הדגשה בסגול: סצנת תיכף חוזר עם המצלמה פועלת, ורשימת הסצנות משמאל.",
-      "ערכת הנושא ריקבון: סצנת הדרכה עם תמונה בפינה, והמסגרת והאפקטים שלה פתוחים מימין."
-  ],
+      "ערכת נושא כהה עם הדגשה בסגול: סצנת תיכף חוזר עם המצלמה פועלת, ורשימת הסצנות משמאל."  ],
   "fa": [
       "صحنه‌ها و دوربین",
       "صفحه، یک پنجره، یک ناحیه، وب‌کم، تصویرها و متن را در یک تصویر زنده کنار هم بگذارید. با یک چیدمان آماده شروع کنید و بعد هر چیزی را در آن بکشید و اندازه‌اش را تغییر دهید.",
@@ -417,9 +367,7 @@
       "به یک تصویر یا وب‌کم گوشه‌های گرد یا شکل دایره، حاشیه‌ای به رنگ دلخواه و روشنایی، کنتراست و تاری جداگانه بدهید. پس‌زمینه پشت سرتان را با پرده سبز یا بدون آن تار یا حذف کنید. نوردهی وب‌کمی را که شما را بیش از حد روشن نشان می‌دهد ثابت کنید. یک تصویر را به‌عنوان لایه یا صحنه تازه رها کنید.",
       "متن روی صفحه",
       "تیترها و خط‌های کوچک‌تر متن را با هر قلمی که روی رایانه‌تان هست اضافه کنید، با دورخط، سایه یا پس‌زمینه تیره وقتی تصویر زیرشان شلوغ است.",
-      "طرح زمینه تیره با رنگ تأکید بنفش: صحنه الان برمی‌گردم با دوربین روشن، و فهرست صحنه‌ها در سمت چپ.",
-      "طرح زمینه Decay: صحنه آموزشی با تصویری در گوشه، که حاشیه و جلوه‌هایش در سمت راست باز است."
-  ],
+      "طرح زمینه تیره با رنگ تأکید بنفش: صحنه الان برمی‌گردم با دوربین روشن، و فهرست صحنه‌ها در سمت چپ."  ],
   "ur": [
       "مناظر اور کیمرہ",
       "اپنی اسکرین، کوئی ونڈو، کوئی حصہ، ویب کیم، تصاویر اور متن کو ایک لائیو تصویر میں یکجا کریں۔ کسی تیار لے آؤٹ سے شروع کریں، پھر اس میں کسی بھی چیز کو گھسیٹیں اور اس کا سائز بدلیں۔",
@@ -433,9 +381,7 @@
       "کسی تصویر یا اپنے ویب کیم کو گول کونے یا دائرے کی شکل دیں، اپنے رنگ کا بارڈر دیں، اور الگ چمک، کنٹراسٹ اور دھندلاہٹ دیں۔ سبز اسکرین ہو یا نہ ہو، اپنے پیچھے کا پس منظر دھندلا کریں یا ہٹائیں۔ جو ویب کیم آپ کو بہت روشن دکھائے اس کا ایکسپوژر مقرر کر دیں۔ کسی تصویر کو لیئر یا نئے منظر کے طور پر چھوڑیں۔",
       "اسکرین پر متن",
       "اپنے پی سی کے کسی بھی فونٹ میں سرخیاں اور متن کی چھوٹی سطریں شامل کریں، اور نیچے کی تصویر بھری ہوئی ہو تو خاکہ، سایہ یا گہرا پس منظر دیں۔",
-      "جامنی ایکسنٹ کے ساتھ گہرا تھیم: کیمرہ آن کے ساتھ ابھی واپس آتا ہوں والا منظر، اور بائیں طرف مناظر کی فہرست۔",
-      "زوال تھیم: کونے میں ایک تصویر والا رہنمائی کا منظر، دائیں طرف اس کا بارڈر اور اثرات کھلے ہوئے۔"
-  ]
+      "جامنی ایکسنٹ کے ساتھ گہرا تھیم: کیمرہ آن کے ساتھ ابھی واپس آتا ہوں والا منظر، اور بائیں طرف مناظر کی فہرست۔"  ]
   };
   Object.keys(texts).forEach(function (locale) {
     if (!I18N[locale]) return;
@@ -452,9 +398,5 @@
         if (own) text[key] = text[key].replace(new RegExp('\\b' + name + '\\b', 'g'), own);
       });
     });
-    // The same scene in Trash Polka.
-    if (text.shot_scene_walk && text.ui_theme_trashpolka) {
-      text.shot_scene_polka = text.shot_scene_walk.replace(text.ui_theme_decay, text.ui_theme_trashpolka);
-    }
   });
 }());
