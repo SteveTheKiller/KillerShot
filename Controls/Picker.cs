@@ -130,7 +130,8 @@ namespace KillerShot.Controls
             }
             PlaceBelowPictures();
             Changed();
-            asks.AddRange(places.Where(place => !place.IsDrive).Select(place => CheckAsync(place, build)).ToList());
+            // A copy of the list, because an answer that is already there takes its folder out right away.
+            asks.AddRange(places.Where(place => !place.IsDrive).ToList().Select(place => CheckAsync(place, build)));
             asks.Add(ReadShortcutsAsync(build));
             return Task.WhenAll(asks);
         }
