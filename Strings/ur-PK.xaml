@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">سادہ</sys:String>
     <sys:String x:Key="Str_Scene_Align">ترتیب</sys:String>
     <sys:String x:Key="Str_Scene_Center">درمیان</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">جلی</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">حروف کا خاکہ</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">سایہ</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} انسٹال نہیں ہے، اس لیے یہ متن "سادہ" میں دکھایا جا رہا ہے۔</sys:String>
     <sys:String x:Key="Str_Scene_Plate">گہرا پس منظر</sys:String>
     <sys:String x:Key="Str_Scene_Switching">مناظر بدلنا</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">منتقلی</sys:String>

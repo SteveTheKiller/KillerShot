@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">標準</sys:String>
     <sys:String x:Key="Str_Scene_Align">配置</sys:String>
     <sys:String x:Key="Str_Scene_Center">中央</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">太字</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">縁取り</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">影</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} がインストールされていないため、このテキストは「標準」で表示されます。</sys:String>
     <sys:String x:Key="Str_Scene_Plate">暗い背景</sys:String>
     <sys:String x:Key="Str_Scene_Switching">シーンの切り替え</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">切り替え効果</sys:String>

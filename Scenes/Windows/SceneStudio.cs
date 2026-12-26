@@ -151,7 +151,7 @@ internal sealed class SceneStudio : IDisposable
         {
             var accent = (Application.Current?.TryFindResource("PrimaryBrush") as SolidColorBrush)?.Color ?? Colors.Teal;
             string now = source.Kind == SourceKind.Picture ? "wallpaper " + accent
-                : FormattableString.Invariant($"{source.Face} {source.Align} {source.Color} {source.Plate} {source.Place.Width * width:0} {source.Place.Height * height:0} {Services.LocaleManager.Current} {source.Text}");
+                : FormattableString.Invariant($"{source.Face} {source.Font} {source.Bold} {source.Align} {source.Color} {source.Outline} {source.OutlineColor} {source.OutlineWidth} {source.Shadow} {source.Plate}{source.Place.Width * width:0} {source.Place.Height * height:0} {Services.LocaleManager.Current} {source.Text}");
             foreach (var (name, amount) in source.Effects.OrderBy(e => e.Key, StringComparer.Ordinal)) now += FormattableString.Invariant($" {name}={amount}");
             if (_drawnAs.GetValueOrDefault(source.Id) == now) continue;
             _drawn[source.Id] = SourceEffects.Apply(source, source.Kind == SourceKind.Picture ? SceneArt.Wallpaper(accent) : SceneArt.Text(source, width, height));

@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Звичайний</sys:String>
     <sys:String x:Key="Str_Scene_Align">Вирівнювання</sys:String>
     <sys:String x:Key="Str_Scene_Center">По центру</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Жирний</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Обведення</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Тінь</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">Шрифт {0} не встановлено, тому цей текст показано шрифтом «Звичайний».</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Темна підкладка</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Перемикання сцен</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Перехід</sys:String>

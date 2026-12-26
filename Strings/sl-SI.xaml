@@ -922,6 +922,10 @@
     <sys:String x:Key="Str_Scene_Plain">Navadna</sys:String>
     <sys:String x:Key="Str_Scene_Align">Poravnava</sys:String>
     <sys:String x:Key="Str_Scene_Center">Na sredino</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Krepko</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Obris</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Senca</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">Pisava {0} ni nameščena, zato je to besedilo prikazano s pisavo Navadna.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Temno ozadje</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Preklapljanje prizorov</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Prehod</sys:String>

@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Simple</sys:String>
     <sys:String x:Key="Str_Scene_Align">Alignement</sys:String>
     <sys:String x:Key="Str_Scene_Center">Centré</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Gras</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Contour</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Ombre portée</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} n'est pas installée, ce texte s'affiche donc en Simple.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Fond sombre</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Changement de scène</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Transition</sys:String>

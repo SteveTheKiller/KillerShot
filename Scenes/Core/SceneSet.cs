@@ -113,7 +113,9 @@ internal sealed class SceneSet
                 source.Id = Fresh(source.Id);
                 source.Target ??= defaults.Target;
                 source.Text ??= defaults.Text;
+                source.Font ??= defaults.Font;
                 source.Color ??= defaults.Color;
+                source.OutlineColor ??= defaults.OutlineColor;
                 source.Caption ??= defaults.Caption;
                 source.BorderColor ??= defaults.BorderColor;
                 source.Effects ??= [];

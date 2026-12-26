@@ -115,7 +115,12 @@ internal static class SourceEffects
     internal static void Blur(SceneFrame frame, double amount)
     {
         int radius = (int)Math.Round(Math.Min(frame.Width, frame.Height) * amount / 100 * 0.04);
-        if (radius < 1) radius = 1;
+        Soften(frame, Math.Max(1, radius));
+    }
+
+    /// <summary>Blurs by a number of pixels: three passes that each reach this far.</summary>
+    internal static void Soften(SceneFrame frame, int radius)
+    {
         byte[] other = System.Buffers.ArrayPool<byte>.Shared.Rent(frame.Pixels.Length);
         for (int pass = 0; pass < 3; pass++)
         {

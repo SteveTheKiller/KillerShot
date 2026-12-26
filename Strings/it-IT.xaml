@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Normale</sys:String>
     <sys:String x:Key="Str_Scene_Align">Allineamento</sys:String>
     <sys:String x:Key="Str_Scene_Center">Centra</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Grassetto</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Contorno</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Ombra</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} non è installato, quindi questo testo appare in Normale.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Sfondo scuro</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Cambio scena</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Transizione</sys:String>

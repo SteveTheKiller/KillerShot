@@ -933,6 +933,11 @@
     <sys:String x:Key="Str_Scene_Plain">Plain</sys:String>
     <sys:String x:Key="Str_Scene_Align">Alignment</sys:String>
     <sys:String x:Key="Str_Scene_Center">Center</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Bold</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Outline</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Drop shadow</sys:String>
+    <!-- {0} is the name of a font. Plain is the app's plain lettering, Str_Scene_Plain. -->
+    <sys:String x:Key="Str_Scene_FontMissing">{0} isn't installed, so this text shows in Plain.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Dark background</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Switching scenes</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Change with</sys:String>

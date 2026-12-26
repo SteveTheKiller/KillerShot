@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Düz</sys:String>
     <sys:String x:Key="Str_Scene_Align">Hizalama</sys:String>
     <sys:String x:Key="Str_Scene_Center">Ortala</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Kalın</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Dış çizgi</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Gölge</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} yüklü değil, bu yüzden bu metin Düz yazıyla gösteriliyor.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Koyu arka plan</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Sahne geçişi</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Geçiş türü</sys:String>

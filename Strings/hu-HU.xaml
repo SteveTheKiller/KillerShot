@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Egyszerű</sys:String>
     <sys:String x:Key="Str_Scene_Align">Igazítás</sys:String>
     <sys:String x:Key="Str_Scene_Center">Középen</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Félkövér</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Körvonal</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Árnyék</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">A(z) {0} nincs telepítve, ezért ez a szöveg Egyszerű betűkkel jelenik meg.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Sötét háttér</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Jelenetváltás</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Átmenet</sys:String>

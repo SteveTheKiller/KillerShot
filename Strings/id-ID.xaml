@@ -932,6 +932,10 @@
     <sys:String x:Key="Str_Scene_Plain">Polos</sys:String>
     <sys:String x:Key="Str_Scene_Align">Perataan</sys:String>
     <sys:String x:Key="Str_Scene_Center">Tengah</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Tebal</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Garis luar</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Bayangan</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} tidak terpasang, jadi teks ini tampil dengan huruf Polos.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Latar gelap</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Pergantian adegan</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Transisi</sys:String>

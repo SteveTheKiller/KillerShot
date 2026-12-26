@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Thường</sys:String>
     <sys:String x:Key="Str_Scene_Align">Căn lề</sys:String>
     <sys:String x:Key="Str_Scene_Center">Giữa</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Đậm</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Viền chữ</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Đổ bóng</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} chưa được cài đặt nên văn bản này hiển thị bằng kiểu Thường.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Nền tối</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Chuyển cảnh</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Chuyển bằng</sys:String>

@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Zwykły</sys:String>
     <sys:String x:Key="Str_Scene_Align">Wyrównanie</sys:String>
     <sys:String x:Key="Str_Scene_Center">Do środka</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Pogrubienie</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Kontur</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Cień</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">Czcionka {0} nie jest zainstalowana, więc ten tekst ma krój Zwykły.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Ciemne tło</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Przełączanie scen</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Przejście</sys:String>

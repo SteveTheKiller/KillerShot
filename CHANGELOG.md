@@ -17,6 +17,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows. A window in a scene is whole in the same way and has the mouse pointer.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - In Scenes, a source with nothing to show, such as a screen that's Not found, no longer covers the webcam or anything else in front of it, on the page and in the list of scenes. On Windows, a scene finds its screen again after Windows renumbers your monitors, once you've picked the screen in this version.
+- On Linux, Headline text in a scene has its hand-drawn letters instead of the plain ones, and centered or right-aligned text lines up when it has more than one line. On Windows, Left and Right are no longer swapped for lines of Arabic and Hebrew.
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
 - KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.
 - Exit works while you pick what to capture. When the album can't be saved, it asks whether to quit anyway. It did nothing in both cases.
@@ -56,6 +57,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
 - A switch in the title bar goes between your album and the virtual camera, and F10 now goes both ways too. It replaces the Scenes icon in the sidebar.
 - In Scenes, a webcam that makes you too bright, or keeps changing, can have a fixed exposure: turn off Automatic exposure and set it yourself. It's there for webcams that allow it, and goes back to automatic when KillerShot closes the webcam.
+- In Scenes, text can have any font on your PC, Bold, an outline in your own color and width, and a drop shadow. When a scene's font isn't installed, its text shows in Plain and the panel says so.
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.
 - On Windows and Linux, the file picker shows the picture you select beside the list when you open or insert one.
 - On Windows and Linux, the sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the page when the mouse rests at that edge. The card opens anywhere on that strip, not only on the icons.

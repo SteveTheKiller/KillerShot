@@ -34,9 +34,22 @@ internal sealed class SceneSource
     /// <summary>What a text source says. It is drawn as large as fits its place.</summary>
     public string Text { get; set; } = "";
     public TextFace Face { get; set; }
+    /// <summary>Another font than Face: an installed one by its name, or one of the app's own with a # before it. Empty means
+    /// Face. It isn't a value of Face, because an earlier version can't read a scenes file with a face it doesn't know.</summary>
+    public string Font { get; set; } = "";
+    public bool Bold { get; set; }
     public TextAlign Align { get; set; }
     /// <summary>The text's color, as #RRGGBB.</summary>
     public string Color { get; set; } = "#FFFFFF";
+    /// <summary>A line around the letters.</summary>
+    public bool Outline { get; set; }
+    /// <summary>The outline's color, as #RRGGBB.</summary>
+    public string OutlineColor { get; set; } = "#000000";
+    /// <summary>How far the outline reaches past the letters, in lines of a 1080 line picture.</summary>
+    public double OutlineWidth { get; set; } = UsualOutline;
+    internal const double UsualOutline = 6, WidestOutline = 30;
+    /// <summary>A soft shadow below and to the right of the letters.</summary>
+    public bool Shadow { get; set; }
     /// <summary>A dark plate behind the text, so it reads over any picture.</summary>
     public bool Plate { get; set; }
     /// <summary>A line of text along the foot of the source, such as a name under a webcam.</summary>

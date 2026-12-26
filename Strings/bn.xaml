@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">সাদামাটা</sys:String>
     <sys:String x:Key="Str_Scene_Align">সারিবদ্ধতা</sys:String>
     <sys:String x:Key="Str_Scene_Center">মাঝখানে</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">বোল্ড</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">অক্ষরের রূপরেখা</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">ছায়া</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} ইনস্টল করা নেই, তাই এই লেখাটি "সাদামাটা" হরফে দেখানো হচ্ছে।</sys:String>
     <sys:String x:Key="Str_Scene_Plate">গাঢ় পটভূমি</sys:String>
     <sys:String x:Key="Str_Scene_Switching">দৃশ্য বদল</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">বদলের ধরন</sys:String>

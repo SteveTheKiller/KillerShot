@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Қарапайым</sys:String>
     <sys:String x:Key="Str_Scene_Align">Туралау</sys:String>
     <sys:String x:Key="Str_Scene_Center">Ортада</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Қалың</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Әріп контуры</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Көлеңке</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} орнатылмаған, сондықтан бұл мәтін «Қарапайым» қаріппен көрсетіледі.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Күңгірт фон</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Көріністерді ауыстыру</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Ауысу</sys:String>

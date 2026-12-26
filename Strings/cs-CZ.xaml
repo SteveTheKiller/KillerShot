@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Prostý</sys:String>
     <sys:String x:Key="Str_Scene_Align">Zarovnání</sys:String>
     <sys:String x:Key="Str_Scene_Center">Na střed</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Tučné</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Obrys</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Stín</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">Písmo {0} není nainstalované, text se proto zobrazuje písmem Prostý.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Tmavé pozadí</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Přepínání scén</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Přechod</sys:String>

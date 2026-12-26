@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">عادي</sys:String>
     <sys:String x:Key="Str_Scene_Align">المحاذاة</sys:String>
     <sys:String x:Key="Str_Scene_Center">توسيط</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">غامق</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">حدود الحروف</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">ظل</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">الخط {0} غير مثبت، لذلك يظهر هذا النص بالخط "عادي".</sys:String>
     <sys:String x:Key="Str_Scene_Plate">خلفية داكنة</sys:String>
     <sys:String x:Key="Str_Scene_Switching">تبديل المشاهد</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">الانتقال</sys:String>

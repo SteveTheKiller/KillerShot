@@ -426,11 +426,85 @@ internal sealed class ScenesPage : Grid
             _studio.Moved();
             RefreshStates();
         });
-        Choice("Str_Scene_Lettering", [(TextFace.Headline, "Str_Scene_Headline"), (TextFace.Plain, "Str_Scene_Plain")], source.Face, face => { source.Face = face; _studio.Moved(); });
+        BuildFont(source);
+        Check("Str_Scene_Bold", source.Bold, on => { source.Bold = on; _studio.Moved(); });
         Choice("Str_Scene_Align", [(Scenes.TextAlign.Left, "Str_Dock_Left"), (Scenes.TextAlign.Center, "Str_Scene_Center"), (Scenes.TextAlign.Right, "Str_Dock_Right")], source.Align, align => { source.Align = align; _studio.Moved(); });
         Swatch(() => source.Color, color => source.Color = color);
+        FrameworkElement[] outline = [];
+        void ShowOutline() { foreach (var line in outline) line.Visibility = source.Outline ? Visibility.Visible : Visibility.Collapsed; }
+        Check("Str_Scene_Outline", source.Outline, on => { source.Outline = on; ShowOutline(); _studio.Moved(); });
+        outline = [Swatch(() => source.OutlineColor, color => source.OutlineColor = color),
+            WidthLine(source.OutlineWidth, SceneSource.WidestOutline, SceneSource.UsualOutline, width => source.OutlineWidth = width)];
+        ShowOutline();
+        Check("Str_Scene_Shadow", source.Shadow, on => { source.Shadow = on; _studio.Moved(); });
         Check("Str_Scene_Plate", source.Plate, on => { source.Plate = on; _studio.Moved(); });
         BuildEffects(source);
+    }
+
+    /// <summary>The app's own faces and then every installed font, each in its own letters. Typing finds one by its name.</summary>
+    private void BuildFont(SceneSource source)
+    {
+        var own = SceneFonts.Own(Loc("Str_Scene_Headline"), Loc("Str_Scene_Plain"));
+        var combo = new ComboBox { Width = FieldWidth };
+        combo.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_Lettering");
+        combo.SetResourceReference(ItemsControl.ItemTemplateProperty, "SceneFontRow");
+        combo.SetResourceReference(ItemsControl.ItemsPanelProperty, "SceneFontRows");
+#if WINDOWS
+        // The family's list box scrolls by pixels and so makes every row at once. By rows, only the ones on screen are made.
+        combo.DropDownOpened += (_, _) => ScrollByRows();
+        combo.Loaded += (_, _) => ScrollByRows();
+        void ScrollByRows()
+        {
+            if (combo.Template?.FindName("PART_Popup", combo) is Popup { Child: Border { Child: Grid inside } } && inside.Children.OfType<ScrollViewer>().FirstOrDefault() is { } viewer)
+                viewer.CanContentScroll = true;
+        }
+#endif
+        var missing = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4), Visibility = Visibility.Collapsed };
+        missing.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+        bool filling = false;
+        void Fill((string[] Names, HashSet<string> Known)? installed)
+        {
+            bool ours = source.Font.Length == 0 || own.Any(f => f.Font == source.Font), known = ours || installed?.Known.Contains(source.Font) == true;
+            var fonts = new List<SceneFont>(own);
+            // A font this PC lacks stays the one chosen, or opening the scene here would change it for good.
+            if (!known) fonts.Add(new(source.Font, source.Font));
+            if (installed != null) fonts.AddRange(installed.Value.Names.Select(name => new SceneFont(name, name)));
+            filling = true;
+            combo.ItemsSource = fonts;
+            combo.SelectedItem = fonts.First(f => string.Equals(f.Font, source.Font, StringComparison.OrdinalIgnoreCase) && (f.Font.Length > 0 || f.Face == source.Face));
+            filling = false;
+            missing.Text = known || installed == null ? "" : string.Format(CultureInfo.CurrentCulture, Loc("Str_Scene_FontMissing"), source.Font);
+            missing.Visibility = missing.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        combo.SelectionChanged += (_, _) =>
+        {
+            if (filling || combo.SelectedItem is not SceneFont font || (font.Font == source.Font && (font.Font.Length > 0 || font.Face == source.Face))) return;
+            source.Font = font.Font;
+            if (font.Font.Length == 0) source.Face = font.Face;
+            missing.Visibility = Visibility.Collapsed;
+            _studio.Moved();
+        };
+        Line("Str_Scene_Lettering", combo);
+        _settings.Children.Add(missing);
+        var reading = SceneFonts.Installed;
+        if (reading.IsCompletedSuccessfully) { Fill(reading.Result); return; }
+        Fill(null);
+        _ = Later();
+        async Task Later()
+        {
+            try { Fill(await reading); }
+            // The system wouldn't list its fonts. The app's own are still there.
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException) { }
+        }
+    }
+
+    private DockPanel WidthLine(double now, double most, double usual, Action<double> set)
+    {
+        var width = new Slider { Style = _sliderStyle, Minimum = 1, Maximum = most, Value = now, Width = FieldWidth };
+        width.SetResourceReference(AutomationProperties.NameProperty, "Str_Menu_StrokeWidth");
+        width.ValueChanged += (_, e) => { set(e.NewValue); _studio.Moved(); };
+        width.MouseDoubleClick += (_, _) => width.Value = usual;
+        return Line("Str_Menu_StrokeWidth", width);
     }
 
     private void BuildPictureSettings(SceneSource source)
@@ -447,11 +521,8 @@ internal sealed class ScenesPage : Grid
         FrameworkElement[] border = [];
         void ShowBorder() { foreach (var line in border) line.Visibility = source.Border ? Visibility.Visible : Visibility.Collapsed; }
         Check("Str_Scene_Border", source.Border, on => { source.Border = on; ShowBorder(); _studio.Moved(); });
-        var width = new Slider { Style = _sliderStyle, Minimum = 1, Maximum = SceneSource.WidestBorder, Value = source.BorderWidth, Width = FieldWidth };
-        width.SetResourceReference(AutomationProperties.NameProperty, "Str_Menu_StrokeWidth");
-        width.ValueChanged += (_, e) => { source.BorderWidth = e.NewValue; _studio.Moved(); };
-        width.MouseDoubleClick += (_, _) => width.Value = SceneSource.UsualBorder;
-        border = [Swatch(() => source.BorderColor, color => source.BorderColor = color), Line("Str_Menu_StrokeWidth", width)];
+        border = [Swatch(() => source.BorderColor, color => source.BorderColor = color),
+            WidthLine(source.BorderWidth, SceneSource.WidestBorder, SceneSource.UsualBorder, width => source.BorderWidth = width)];
         ShowBorder();
         Field("Str_Scene_Caption", source.Caption, lines: false, text => { source.Caption = text; _studio.Moved(); });
 

@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Vanlig</sys:String>
     <sys:String x:Key="Str_Scene_Align">Justering</sys:String>
     <sys:String x:Key="Str_Scene_Center">Centrera</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Fet</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Kontur</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Skugga</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} är inte installerat, så den här texten visas med Vanlig.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Mörk bakgrund</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Byta scen</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Byt med</sys:String>

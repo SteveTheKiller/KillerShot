@@ -5,7 +5,8 @@ sys.dont_write_bytecode=True
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'Kit'))
 import wpf2ava as w
 w.configure(namespaces='xmlns:editor="using:KillerShot.Editor" xmlns:files="using:KillerShot.Files" xmlns:shellns="using:KillerShot.Files" '
-    'xmlns:models="using:KillerShot.Files" xmlns:kc="using:KillerShot.Controls" xmlns:kui="using:KillerShot.Controls" xmlns:sys="using:System"',
+    'xmlns:models="using:KillerShot.Files" xmlns:kc="using:KillerShot.Controls" xmlns:kui="using:KillerShot.Controls" xmlns:sys="using:System" '
+    'xmlns:scenes="using:KillerShot.Scenes"',
     rows={'TabStrip':'files:FilesTab','ResultsList':'files:FileEntry'})
 def controls_local(f):
     """The header says local: is KillerShot.Shell, as MainWindow and LibraryView mean it; in the files whose local: is

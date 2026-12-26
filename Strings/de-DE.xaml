@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Schlicht</sys:String>
     <sys:String x:Key="Str_Scene_Align">Ausrichtung</sys:String>
     <sys:String x:Key="Str_Scene_Center">Zentriert</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Fett</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Kontur</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Schlagschatten</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} ist nicht installiert, deshalb erscheint dieser Text in „Schlicht“.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Dunkler Hintergrund</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Szenenwechsel</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Übergang</sys:String>

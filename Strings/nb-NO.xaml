@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Vanlig</sys:String>
     <sys:String x:Key="Str_Scene_Align">Justering</sys:String>
     <sys:String x:Key="Str_Scene_Center">Midtstilt</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Fet</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Omriss</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Skygge</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} er ikke installert, så denne teksten vises med Vanlig.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Mørk bakgrunn</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Bytte av scener</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Overgang</sys:String>

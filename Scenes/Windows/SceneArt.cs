@@ -21,36 +21,87 @@ internal static class SceneArt
         if (words.Length == 0) return new SceneFrame(width, height);
 
         const double size = 100;
-        string language = LocaleManager.LanguageTag;
-        var family = new FontFamily(new Uri("pack://application:,,,/KillerShot;component/"),
-            source.Face == TextFace.Headline ? UiFontStack.Heading(language) : UiFontStack.For(language));
-        var fill = new SolidColorBrush(ColorOf(source.Color));
-        var text = new FormattedText(words, CultureInfo.CurrentUICulture, FlowOf(words),
-            new Typeface(family, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), size, fill, 1)
+        bool headline = source.Font.Length == 0 && source.Face == TextFace.Headline;
+        var face = new Typeface(SceneFonts.FamilyOf(source.Font, source.Face), FontStyles.Normal, source.Bold ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal);
+        FormattedText Words(Color color)
         {
-            TextAlignment = source.Align switch { TextAlign.Left => TextAlignment.Left, TextAlign.Right => TextAlignment.Right, _ => TextAlignment.Center },
-        };
-        var ink = text.BuildGeometry(new Point()).Bounds;
+            var made = new FormattedText(words, CultureInfo.CurrentUICulture, FlowOf(words), face, size, new SolidColorBrush(color), 1);
+#if !WINDOWS
+            // Avalonia only centers a line, or puts it on the right, inside a width it is given.
+            made.MaxTextWidth = Math.Ceiling(made.WidthIncludingTrailingWhitespace) + 1;
+#endif
+            var (left, right) = (TextAlignment.Left, TextAlignment.Right);
+#if NET48 || WINDOWS
+            // WPF's Left is where a line begins, which is the right side in Arabic and Hebrew.
+            if (FlowOf(words) == FlowDirection.RightToLeft) (left, right) = (right, left);
+#endif
+            made.TextAlignment = source.Align switch { TextAlign.Left => left, TextAlign.Right => right, _ => TextAlignment.Center };
+            return made;
+        }
+        var text = Words(ColorOf(source.Color));
+        var letters = text.BuildGeometry(new Point());
+        var ink = letters.Bounds;
         if (ink.IsEmpty) return new SceneFrame(width, height);
         // The headline face hangs far below its line, so it is measured by what it draws. Plain text
-        // is measured by its line, or the same caption would change size with every letter.
-        double top = source.Face == TextFace.Headline ? ink.Top : 0, tall = source.Face == TextFace.Headline ? ink.Height : text.Height;
+        // is measured by its line, or the same caption would change size with every letter. Any other
+        // font takes its line and whatever it draws past it.
+        double top = headline ? ink.Top : 0, tall = headline ? ink.Height : text.Height;
+        if (source.Font.Length > 0) { top = Math.Min(0, ink.Top); tall = Math.Max(text.Height, ink.Bottom) - top; }
 
         double padX = source.Plate ? height * 0.36 : 0, padY = source.Plate ? height * 0.14 : 0;
-        double scale = Math.Min(Math.Max(1, width - padX * 2) / ink.Width, Math.Max(1, height - padY * 2) / tall);
-        double plateWidth = Math.Min(width, ink.Width * scale + padX * 2);
+        // The outline keeps its width whatever the size of the letters, and the shadow grows with them. Both get their room
+        // here, so the letters are a little smaller with them and nothing is cut off at the edge of the place.
+        double line = source.Outline ? Math.Min(Math.Clamp(source.OutlineWidth, 0, SceneSource.WidestOutline) * outputHeight / 1080, Math.Min(width, height) / 6.0) : 0;
+        const double drop = size * 0.05, soft = size * 0.05;
+        if (line > 0) { padX += line + 1; padY += line + 1; }
+        double before = source.Shadow ? soft - drop : 0, after = source.Shadow ? soft + drop : 0;
+        double scale = Math.Min(Math.Max(1, width - padX * 2) / (ink.Width + before + after), Math.Max(1, height - padY * 2) / (tall + before + after));
+        double plateWidth = Math.Min(width, (ink.Width + before + after) * scale + padX * 2);
         double left = source.Align switch { TextAlign.Left => 0, TextAlign.Right => width - plateWidth, _ => (width - plateWidth) / 2 };
+        double x = left + padX + before * scale - ink.Left * scale, y = (height - (tall + before + after) * scale) / 2 + before * scale - top * scale;
 
+        void Write(DrawingContext draw, FormattedText what, Color edge, double by)
+        {
+            draw.PushTransform(new MatrixTransform(new Matrix(scale, 0, 0, scale, x + by, y + by)));
+            if (line > 0) draw.DrawGeometry(null, new Pen(new SolidColorBrush(edge), line * 2 / scale) { LineJoin = PenLineJoin.Round }, letters);
+            draw.DrawText(what, new Point());
+        }
+
+        SceneFrame? shadow = null;
+        if (source.Shadow)
+        {
+            var dark = new DrawingVisual();
+            using (var draw = dark.RenderOpen()) Write(draw, Words(Colors.Black), Colors.Black, drop * scale);
+            shadow = Frame(dark, width, height);
+            SourceEffects.Soften(shadow, Math.Max(1, (int)Math.Round(soft * scale / 3)));
+        }
         var visual = new DrawingVisual();
         using (var draw = visual.RenderOpen())
         {
             if (source.Plate)
                 draw.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(0xB8, Ink.R, Ink.G, Ink.B)), null,
                     new Rect(left, 0, plateWidth, height), height * 0.22, height * 0.22);
-            draw.PushTransform(new MatrixTransform(new Matrix(scale, 0, 0, scale, left + padX - ink.Left * scale, (height - tall * scale) / 2 - top * scale)));
-            draw.DrawText(text, new Point());
+            if (shadow == null) Write(draw, text, ColorOf(source.OutlineColor), 0);
         }
-        return Frame(visual, width, height);
+        var frame = Frame(visual, width, height);
+        if (shadow == null) return frame;
+        var over = new DrawingVisual();
+        using (var draw = over.RenderOpen()) Write(draw, text, ColorOf(source.OutlineColor), 0);
+        Lay(frame, shadow, 200);
+        Lay(frame, Frame(over, width, height), 255);
+        return frame;
+    }
+
+    /// <summary>Puts a picture of the same size over another, as strong as amount says out of 255.</summary>
+    private static void Lay(SceneFrame under, SceneFrame over, int amount)
+    {
+        byte[] to = under.Pixels, from = over.Pixels;
+        for (int i = 0; i < to.Length; i += 4)
+        {
+            if (from[i + 3] == 0) continue;
+            int rest = 255 - (from[i + 3] * amount + 127) / 255;
+            for (int c = 0; c < 4; c++) to[i + c] = (byte)Math.Min(255, (from[i + c] * amount + 127) / 255 + (to[i + c] * rest + 127) / 255);
+        }
     }
 
     /// <summary>What a card shows until a wallpaper is chosen: the accent, dark and lit from the middle.</summary>

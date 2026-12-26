@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">רגיל</sys:String>
     <sys:String x:Key="Str_Scene_Align">יישור</sys:String>
     <sys:String x:Key="Str_Scene_Center">מרכוז</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">מודגש</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">קו מתאר</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">צל</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">הגופן {0} לא מותקן, ולכן הטקסט מוצג בגופן "רגיל".</sys:String>
     <sys:String x:Key="Str_Scene_Plate">רקע כהה</sys:String>
     <sys:String x:Key="Str_Scene_Switching">החלפת סצנות</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">מעבר</sys:String>

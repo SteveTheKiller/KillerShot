@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Sencilla</sys:String>
     <sys:String x:Key="Str_Scene_Align">Alineación</sys:String>
     <sys:String x:Key="Str_Scene_Center">Centro</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Negrita</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Contorno</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Sombra</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} no está instalada, así que este texto se muestra con la letra Sencilla.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Fondo oscuro</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Cambio de escena</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Transición</sys:String>

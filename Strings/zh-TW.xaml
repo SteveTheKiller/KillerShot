@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">一般</sys:String>
     <sys:String x:Key="Str_Scene_Align">對齊方式</sys:String>
     <sys:String x:Key="Str_Scene_Center">置中</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">粗體</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">外框</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">陰影</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">未安裝 {0}，因此這段文字以「一般」字型顯示。</sys:String>
     <sys:String x:Key="Str_Scene_Plate">深色背景</sys:String>
     <sys:String x:Key="Str_Scene_Switching">切換場景</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">切換方式</sys:String>

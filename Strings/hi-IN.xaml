@@ -932,6 +932,10 @@
     <sys:String x:Key="Str_Scene_Plain">सादा</sys:String>
     <sys:String x:Key="Str_Scene_Align">संरेखण</sys:String>
     <sys:String x:Key="Str_Scene_Center">मध्य</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">बोल्ड</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">अक्षरों की रूपरेखा</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">छाया</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} इंस्टॉल नहीं है, इसलिए यह टेक्स्ट "सादा" में दिख रहा है।</sys:String>
     <sys:String x:Key="Str_Scene_Plate">गहरी पृष्ठभूमि</sys:String>
     <sys:String x:Key="Str_Scene_Switching">दृश्य बदलना</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">संक्रमण</sys:String>

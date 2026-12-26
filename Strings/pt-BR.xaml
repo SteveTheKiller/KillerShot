@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">Simples</sys:String>
     <sys:String x:Key="Str_Scene_Align">Alinhamento</sys:String>
     <sys:String x:Key="Str_Scene_Center">Centralizar</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">Negrito</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">Contorno</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">Sombra</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} não está instalada, por isso este texto aparece em Simples.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">Fundo escuro</sys:String>
     <sys:String x:Key="Str_Scene_Switching">Troca de cenas</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">Transição</sys:String>

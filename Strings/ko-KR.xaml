@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">일반</sys:String>
     <sys:String x:Key="Str_Scene_Align">정렬</sys:String>
     <sys:String x:Key="Str_Scene_Center">가운데</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">굵게</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">윤곽선</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">그림자</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} 글꼴이 설치되어 있지 않아 이 텍스트는 "일반"으로 표시됩니다.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">어두운 배경</sys:String>
     <sys:String x:Key="Str_Scene_Switching">장면 전환</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">전환 방식</sys:String>

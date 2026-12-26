@@ -929,6 +929,10 @@
     <sys:String x:Key="Str_Scene_Plain">ساده</sys:String>
     <sys:String x:Key="Str_Scene_Align">تراز</sys:String>
     <sys:String x:Key="Str_Scene_Center">وسط‌چین</sys:String>
+    <sys:String x:Key="Str_Scene_Bold">پررنگ</sys:String>
+    <sys:String x:Key="Str_Scene_Outline">دورخط</sys:String>
+    <sys:String x:Key="Str_Scene_Shadow">سایه</sys:String>
+    <sys:String x:Key="Str_Scene_FontMissing">{0} نصب نیست، برای همین این متن با قلم «ساده» نشان داده می‌شود.</sys:String>
     <sys:String x:Key="Str_Scene_Plate">پس‌زمینه تیره</sys:String>
     <sys:String x:Key="Str_Scene_Switching">تعویض صحنه</sys:String>
     <sys:String x:Key="Str_Scene_ChangeWith">انتقال</sys:String>
