@@ -72,6 +72,18 @@ internal static class Program
         }
         Edges("in their own row", Tabs().Closed[0], 1);
         Say("and the + there is flat, as the page's other buttons", !Bevel(Named("NewTabButton"), 1).SequenceEqual(Bevel(Named("MinimizeBtn"), 1)));
+        // The search rests as its magnifier on the blue bar, and opens into a white field.
+        Say($"the magnifier is white on the blue bar ({Ink()})", Ink() > 700);
+        Parts.Run(window, "SetTitleSearchExpanded", true, false, false);
+        Run(30);
+        Say($"in the open field it is dark on white ({Ink()})", Ink() < 300);
+        Parts.Run(window, "SetTitleSearchExpanded", false, false, false);
+        Run(30);
+        Say($"white again once the field closes ({Ink()})", Ink() > 700);
+        Theme("Light");
+        Say($"dark on Light's bar ({Ink()})", Ink() < 400);
+        Theme("SE98");
+        Say($"and white again in 98SE ({Ink()})", Ink() > 700);
         foreach (double scale in new[] { 1.25, 1.5 })
         {
             window.SetRenderScaling(scale);
@@ -220,6 +232,16 @@ internal static class Program
             {
                 Pixel(frame, left + i, top + 4), Pixel(frame, right - 1 - i, top + 4), Pixel(frame, left + 4, top + i), Pixel(frame, left + 4, foot - 1 - i),
             })];
+        }
+        // How bright the magnifier is drawn, red, green and blue added up: its pixel that differs most from what is behind it.
+        int Ink()
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            var at = In(Named("TitleSearchIcon"));
+            static (int R, int G, int B) Split(uint c) => ((int)(c >> 16) & 255, (int)(c >> 8) & 255, (int)c & 255);
+            var behind = Split(Pixel(frame, (int)at.Left + 1, (int)at.Center.Y));
+            return Enumerable.Range((int)at.Left + 2, (int)at.Width - 4).SelectMany(x => Enumerable.Range((int)at.Top + 1, (int)at.Height - 2).Select(y => Split(Pixel(frame, x, y))))
+                .OrderByDescending(c => Math.Abs(c.R - behind.R) + Math.Abs(c.G - behind.G) + Math.Abs(c.B - behind.B)).Select(c => c.R + c.G + c.B).First();
         }
         Control Named(string name) => window.GetVisualDescendants().OfType<Control>().Single(c => c.Name == name);
         static TextBlock Label(Control tab) => tab.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "tabLbl");

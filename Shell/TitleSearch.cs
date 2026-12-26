@@ -32,6 +32,9 @@ namespace KillerShot.Shell
             _titleSearchAutoHide = Settings.Get(TitleSearchSetting) != "0";
             SetTitleSearchExpanded(!_titleSearchAutoHide, animate: false);
             Library.ExpandSearch = () => SetTitleSearchExpanded(true);
+            Loaded += (_, _) => InkSearchIcon();
+            ThemeManager.ThemeChanged += InkSearchIcon;
+            Closed += (_, _) => ThemeManager.ThemeChanged -= InkSearchIcon;
             this.AddHandler(UIElement.PreviewMouseDownEvent, new MouseButtonEventHandler((_, e) =>
             {
                 if (!IsTitleSearchTarget(e.OriginalSource as DependencyObject)) CollapseEmptyTitleSearch();
@@ -63,6 +66,7 @@ namespace KillerShot.Shell
             SearchFieldContent.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
             TitleSearchBevel.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
             TitleSearchField.Tag = expanded ? null : "icon";
+            InkSearchIcon();
             double to = expanded ? TitleSearchFieldWidth : TitleSearchIconWidth;
             TitleSearch.BeginAnimation(WidthProperty, null);
             if (animate && expanded && SystemParameters.ClientAreaAnimation && TitleSearch.IsLoaded)
@@ -86,6 +90,22 @@ namespace KillerShot.Shell
                 Keyboard.ClearFocus();
                 Focus();
             }
+        }
+
+        private void InkSearchIcon() => InkSearchIcon(TitleSearchIcon,
+            ThemeManager.Current == Services.Theme.SE98 && !_titleSearchExpanded ? TryFindResource("ChromeTextBrush") : null);
+
+        /// <summary>
+        /// The magnifier's color, or null for the rail button's own. 98SE's is black and its hover dark blue, which suit the
+        /// white field but not the blue bar the magnifier rests on. Set inside the button, so its card keeps its colors.
+        /// </summary>
+        internal static void InkSearchIcon(Button icon, object? ink)
+        {
+            icon.ApplyTemplate();
+            if (VisualTreeHelper.GetChildrenCount(icon) == 0 || VisualTreeHelper.GetChild(icon, 0) is not FrameworkElement face) return;
+            foreach (string key in new[] { "TextBrush", "PrimaryBrush" })
+                if (ink != null) face.Resources[key] = ink;
+                else face.Resources.Remove(key);
         }
 
         private void CollapseEmptyTitleSearch()
