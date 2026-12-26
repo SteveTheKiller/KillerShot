@@ -1,6 +1,7 @@
 namespace KillerShot.Capture;
 
-internal enum CaptureMode { Region, Window, Monitor, AllMonitors, Qr }
+/// <summary>What a picture is of. Scene is one taken on the Scenes page, which no capture command offers.</summary>
+internal enum CaptureMode { Region, Window, Monitor, AllMonitors, Qr, Scene }
 
 /// <summary>What a global shortcut does. LastMode is the saved key for the Region shortcut.</summary>
 internal enum ShortcutAction { LastMode, Window, Monitor, AllMonitors, Video, RepeatRegion, Interval }
@@ -16,6 +17,6 @@ internal static class CaptureChoices
     private static bool Windows => !DesktopSession.IsWayland;
 #endif
 
-    public static bool Offered(CaptureMode mode) => mode != CaptureMode.Window || Windows;
+    public static bool Offered(CaptureMode mode) => mode != CaptureMode.Scene && (mode != CaptureMode.Window || Windows);
     public static bool Offered(ShortcutAction action) => action != ShortcutAction.Window || Windows;
 }

@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">仮想カメラ</sys:String>
     <sys:String x:Key="Str_KS_Sides">アルバム / 仮想カメラ</sys:String>
     <sys:String x:Key="Str_KS_Scene">シーン 1～9 に切り替え</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">写真を撮影</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">写真を撮影しました</sys:String>
     <sys:String x:Key="Str_Scene_Record">シーンを録画</sys:String>
     <sys:String x:Key="Str_KS_Camera">カメラを開始または停止</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">カメラを開始</sys:String>

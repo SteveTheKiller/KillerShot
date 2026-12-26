@@ -230,8 +230,40 @@
     "fa": ["پس‌زمینه وب‌کم", "وقتی صحنه‌ای پس‌زمینه را تار یا حذف می‌کند، Selfie Segmenter گوگل (Apache 2.0) شما را از اتاق تشخیص می‌دهد. این مدل بخشی از KillerShot است و روی پردازنده خودتان اجرا می‌شود، پس هیچ تصویری از رایانه شما بیرون نمی‌رود"],
     "ur": ["ویب کیم کا پس منظر", "جب کوئی منظر پس منظر دھندلا کرتا یا ہٹاتا ہے تو Google کا Selfie Segmenter (Apache 2.0) آپ کو کمرے سے الگ پہچانتا ہے۔ یہ KillerShot کا حصہ ہے اور آپ کے اپنے پروسیسر پر چلتا ہے، اس لیے کوئی تصویر آپ کے کمپیوٹر سے باہر نہیں جاتی"]
   };
+  // Take picture in Scenes, on the landing page and in the guide: its name and its text. The button is called what the app calls it.
+  var still = {
+    "es": ["Haz una foto de la escena", "Tomar foto (Ctrl+T) hace una cuenta atrás de 3, 5 o 10 segundos en grande sobre la escena, para que te dé tiempo a ponerte delante de la cámara web. La foto va a tu álbum sin la cuenta atrás. Esc la cancela."],
+    "fr": ["Prendre la scène en photo", "Prendre une photo (Ctrl+T) affiche en grand sur la scène un compte à rebours de 3, 5 ou 10 secondes, le temps de vous placer devant la webcam. La photo arrive dans votre album sans le compte à rebours. Échap l'annule."],
+    "de": ["Ein Foto der Szene machen", "Foto machen (Ctrl+T) zählt 3, 5 oder 10 Sekunden groß über der Szene herunter, damit Sie sich vor die Webcam stellen können. Das Foto landet ohne den Countdown in Ihrem Album. Esc bricht ab."],
+    "it": ["Scatta una foto della scena", "Scatta foto (Ctrl+T) fa un conto alla rovescia di 3, 5 o 10 secondi in grande sulla scena, così hai il tempo di metterti davanti alla webcam. La foto finisce nel tuo album senza il conto alla rovescia. Esc lo annulla."],
+    "pt": ["Tire uma foto da cena", "Tirar foto (Ctrl+T) faz uma contagem regressiva de 3, 5 ou 10 segundos em tamanho grande sobre a cena, para dar tempo de você ficar na frente da webcam. A foto vai para o seu álbum sem a contagem. Esc cancela."],
+    "sv": ["Ta en bild av scenen", "Ta bild (Ctrl+T) räknar ner 3, 5 eller 10 sekunder stort över scenen, så att du hinner ställa dig framför webbkameran. Bilden hamnar i ditt album utan nedräkningen. Esc avbryter."],
+    "nb": ["Ta et bilde av scenen", "Ta bilde av scenen (Ctrl+T) teller ned 3, 5 eller 10 sekunder stort over scenen, så du rekker å stille deg foran webkameraet. Bildet havner i albumet ditt uten nedtellingen. Esc avbryter."],
+    "pl": ["Zrób zdjęcie sceny", "Zrób zdjęcie (Ctrl+T) odlicza 3, 5 lub 10 sekund dużą cyfrą na scenie, żeby starczyło czasu na stanięcie przed kamerą. Zdjęcie trafia do albumu bez odliczania. Esc je przerywa."],
+    "cs": ["Vyfoťte scénu", "Pořídit snímek (Ctrl+T) odpočítá 3, 5 nebo 10 sekund velkou číslicí přes scénu, abyste se stihli postavit před webkameru. Snímek se uloží do alba bez odpočtu. Esc ho zruší."],
+    "sl": ["Fotografirajte prizor", "Fotografiraj (Ctrl+T) z veliko številko čez prizor odšteje 3, 5 ali 10 sekund, da se imate čas postaviti pred spletno kamero. Fotografija gre v vaš album brez odštevanja. Esc ga prekliče."],
+    "hu": ["Kép a jelenetről", "A Kép készítése (Ctrl+T) nagy számmal a jeleneten 3, 5 vagy 10 másodpercet számol vissza, hogy legyen ideje a webkamera elé állni. A kép a visszaszámlálás nélkül kerül az albumba. Az Esc megszakítja."],
+    "tr": ["Sahnenin fotoğrafını çekin", "Fotoğraf çek (Ctrl+T), web kamerasının önüne geçecek zamanınız olsun diye sahnenin üzerinde büyük rakamlarla 3, 5 veya 10 saniye geri sayar. Fotoğraf geri sayım olmadan albümünüze eklenir. Esc iptal eder."],
+    "ru": ["Снимите фото сцены", "Кнопка «Сделать фото» (Ctrl+T) отсчитывает 3, 5 или 10 секунд крупной цифрой поверх сцены, чтобы вы успели встать перед веб-камерой. Фото попадает в альбом без отсчёта. Esc отменяет его."],
+    "uk": ["Зробіть фото сцени", "Кнопка «Зробити фото» (Ctrl+T) відлічує 3, 5 або 10 секунд великою цифрою поверх сцени, щоб ви встигли стати перед веб-камерою. Фото потрапляє в альбом без відліку. Esc скасовує його."],
+    "kk": ["Көріністі суретке түсіру", "Суретке түсіру (Ctrl+T) веб-камераның алдына тұрып үлгеруіңіз үшін көріністің үстінде үлкен санмен 3, 5 немесе 10 секунд кері санайды. Сурет альбомыңызға кері санақсыз түседі. Esc оны тоқтатады."],
+    "vi": ["Chụp ảnh cảnh", "Chụp ảnh (Ctrl+T) đếm ngược 3, 5 hoặc 10 giây bằng chữ số lớn trên cảnh để bạn kịp đứng trước webcam. Ảnh vào album của bạn mà không có số đếm ngược. Esc để hủy."],
+    "id": ["Ambil foto adegan", "Ambil foto (Ctrl+T) menghitung mundur 3, 5, atau 10 detik dengan angka besar di atas adegan, supaya Anda sempat berdiri di depan webcam. Fotonya masuk ke album tanpa hitungan mundur. Esc membatalkannya."],
+    "zh": ["為場景拍照", "「拍照」(Ctrl+T) 會在場景上以大字倒數 3、5 或 10 秒，讓您有時間走到網路攝影機前。照片會存入您的相簿，不含倒數數字。按 Esc 可取消。"],
+    "zh-cn": ["为场景拍照", "“拍照”(Ctrl+T) 会在场景上以大字倒数 3、5 或 10 秒，让你有时间走到摄像头前。照片会存入你的相册，不含倒数数字。按 Esc 可取消。"],
+    "ja": ["シーンを写真に撮る", "「写真を撮影」(Ctrl+T) を押すと、シーンの上に大きな数字で 3 秒、5 秒、10 秒のカウントダウンが表示されるので、その間に Web カメラの前に立てます。写真にカウントダウンは写らず、アルバムに入ります。Esc で中止できます。"],
+    "ko": ["장면 사진 찍기", "사진 촬영(Ctrl+T)을 누르면 장면 위에 큰 숫자로 3초, 5초 또는 10초를 세므로 웹캠 앞에 설 시간이 있습니다. 사진은 카운트다운 없이 앨범에 저장됩니다. Esc를 누르면 취소됩니다."],
+    "bn": ["দৃশ্যের ছবি তুলুন", "ছবি তুলুন (Ctrl+T) দৃশ্যের উপর বড় সংখ্যায় ৩, ৫ বা ১০ সেকেন্ড উল্টো গোনে, যাতে আপনি ওয়েবক্যামের সামনে দাঁড়ানোর সময় পান। ছবিটি গণনা ছাড়াই আপনার অ্যালবামে যায়। Esc চাপলে বাতিল হয়।"],
+    "hi": ["दृश्य की फ़ोटो लें", "फ़ोटो लें (Ctrl+T) दृश्य पर बड़े अंकों में 3, 5 या 10 सेकंड की उलटी गिनती करता है, ताकि आपको वेबकैम के सामने आने का समय मिले। फ़ोटो बिना गिनती के आपके एल्बम में जाती है। Esc इसे रद्द करता है।"],
+    "ar": ["التقط صورة للمشهد", "يعدّ زر التقاط صورة (Ctrl+T) تنازليًا 3 أو 5 أو 10 ثوانٍ برقم كبير فوق المشهد، ليتسنى لك الوقوف أمام كاميرا الويب. تُحفظ الصورة في ألبومك دون العد التنازلي. ويلغيه Esc."],
+    "he": ["צלמו תמונה של הסצנה", "צילום תמונה (Ctrl+T) סופר לאחור 3, 5 או 10 שניות במספר גדול מעל הסצנה, כדי שתספיקו לעמוד מול מצלמת הרשת. התמונה נכנסת לאלבום בלי הספירה. Esc מבטל."],
+    "fa": ["از صحنه عکس بگیرید", "گرفتن عکس (Ctrl+T) با عددی بزرگ روی صحنه ۳، ۵ یا ۱۰ ثانیه شمارش معکوس می‌کند تا فرصت کنید جلوی وب‌کم بایستید. عکس بدون شمارش در آلبوم شما ذخیره می‌شود. Esc آن را لغو می‌کند."],
+    "ur": ["منظر کی تصویر لیں", "تصویر لیں (Ctrl+T) منظر پر بڑے ہندسوں میں 3، 5 یا 10 سیکنڈ کی الٹی گنتی کرتا ہے تاکہ آپ کو ویب کیم کے سامنے آنے کا وقت ملے۔ تصویر گنتی کے بغیر آپ کے البم میں جاتی ہے۔ Esc اسے منسوخ کرتا ہے۔"]
+  };
   Object.keys(text).forEach(function (locale) {
     if (!I18N[locale]) return;
+    I18N[locale].f_sc_still_t = still[locale][0];
+    I18N[locale].f_sc_still_d = still[locale][1];
     I18N[locale].t_row_person = person[locale][0];
     I18N[locale].t_person = person[locale][1];
     I18N[locale].h_rec_win = text[locale][0];

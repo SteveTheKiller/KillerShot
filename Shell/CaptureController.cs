@@ -234,13 +234,14 @@ internal sealed partial class CaptureController
     /// With Scan every capture on, the redaction scan runs first and only the redacted picture
     /// reaches the album, folder, clipboard and editor; a scan that finds nothing lets the original
     /// out as before, and one that fails lets it out with a tray warning that it was not checked.</summary>
-    internal async Task DeliverAsync(BitmapSource result, CaptureMode mode, IntPtr source, bool interval)
+    /// <param name="title">What the album files it under, for a picture that comes from no window.</param>
+    internal async Task DeliverAsync(BitmapSource result, CaptureMode mode, IntPtr source, bool interval, string? title = null)
     {
         if (CaptureSettings.PlaySound) ShutterSound.Play();
-        if (mode != CaptureMode.Qr) CaptureSettings.LastMode = mode;
+        if (mode is not (CaptureMode.Qr or CaptureMode.Scene)) CaptureSettings.LastMode = mode;
         var taken = DateTime.Now;
         // The source window can close or retitle during the scan, so its name is read first.
-        string? title = source != IntPtr.Zero ? Win32.WindowTitle(source) : null;
+        if (source != IntPtr.Zero) title = Win32.WindowTitle(source);
         string? process = Win32.ProcessName(source);
         // Every new capture, interval and Review first included, is scanned before the album,
         // folder or clipboard gets it, so nothing goes out until the boxes are in the picture.
@@ -265,6 +266,25 @@ internal sealed partial class CaptureController
             return;
         }
         Publish(result, taken, mode, interval, scanned: scanned);
+    }
+
+    /// <summary>A picture taken on the Scenes page goes where every capture goes. False when it failed, which the tray says.</summary>
+    internal async Task<bool> DeliverSceneAsync(BitmapSource picture, string scene)
+    {
+        // Exit waits for it. A capture that is under way ends that wait itself.
+        bool wasBusy = _busy;
+        _busy = true;
+        try
+        {
+            await DeliverAsync(picture, CaptureMode.Scene, IntPtr.Zero, interval: false, scene);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _tray.ShowWarning(Loc("Str_Tray_FailedTitle"), ex.Message);
+            return false;
+        }
+        finally { if (!wasBusy) _busy = false; }
     }
 
     /// <summary>Lets the user draw a region and returns it, without taking a capture. Null when they
@@ -406,6 +426,7 @@ internal sealed partial class CaptureController
         CaptureMode.Window => "window",
         CaptureMode.Monitor => "monitor",
         CaptureMode.Qr => "qr",
+        CaptureMode.Scene => "scene",
         _ => "all",
     };
 

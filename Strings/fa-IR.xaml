@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">دوربین مجازی</sys:String>
     <sys:String x:Key="Str_KS_Sides">آلبوم / دوربین مجازی</sys:String>
     <sys:String x:Key="Str_KS_Scene">رفتن به صحنه 1 تا 9</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">گرفتن عکس</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">عکس گرفته شد</sys:String>
     <sys:String x:Key="Str_Scene_Record">ضبط صحنه</sys:String>
     <sys:String x:Key="Str_KS_Camera">روشن یا خاموش کردن دوربین</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">روشن کردن دوربین</sys:String>

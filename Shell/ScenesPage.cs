@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
@@ -29,6 +30,13 @@ internal sealed class ScenesPage : Grid
     private readonly StackPanel _empty = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _emptyText = new() { TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, MaxWidth = 360 };
     private readonly Button _emptyNew;
+    // The count before a picture: white on dark over any scene, and in a corner, clear of whoever is in the middle of it.
+    private readonly Border _count = new()
+    {
+        Background = new SolidColorBrush(Color.FromArgb(0xD8, 0x14, 0x16, 0x19)), IsHitTestVisible = false, Visibility = Visibility.Collapsed,
+        HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+    };
+    private readonly TextBlock _number = new() { Foreground = Brushes.White, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
     private readonly ListBox _rows = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent, Padding = new Thickness(0) };
     private readonly StackPanel _settings = new();
     private readonly Border _side = new() { BorderThickness = new Thickness(1, 0, 0, 0) };
@@ -50,7 +58,7 @@ internal sealed class ScenesPage : Grid
     internal event Action<SceneSource, Button>? ChangeRequested;
     /// <summary>The user wants another color: the one it is now, and what to do with each one tried.</summary>
     internal event Action<string, Action<string>>? ColorRequested;
-    /// <summary>Under the picture. The window puts the record and camera buttons here while its toolbar is hidden.</summary>
+    /// <summary>Under the picture. The window puts the picture, record and camera buttons here while its toolbar is hidden.</summary>
     internal StackPanel Actions { get; } = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
     internal Action<SceneSource, ContextMenu>? SourceMenu { get; set; }
 
@@ -92,7 +100,12 @@ internal sealed class ScenesPage : Grid
         var left = new DockPanel { Margin = new Thickness(18) };
         DockPanel.SetDock(Actions, Dock.Bottom);
         left.Children.Add(Actions);
-        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty } } });
+        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty, _count } } });
+        _count.Child = _number;
+        _count.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
+        _count.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
+        AutomationProperties.SetLiveSetting(_number,AutomationLiveSetting.Assertive);
+        _stage.SizeChanged += (_, _) => SizeCount();
         Children.Add(left);
         _dropAdd = DropTile(0xE81E);
         _dropNew = DropTile(0xE710);
@@ -237,6 +250,28 @@ internal sealed class ScenesPage : Grid
             if (found.IsCompletedSuccessfully) _webcams = found.Result;
             RefreshStates();
         }));
+    }
+
+    /// <summary>Shows the seconds left before a picture, or nothing at 0. A screen reader says each one.</summary>
+    internal void ShowCount(int seconds)
+    {
+        _count.Visibility = seconds > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (seconds <= 0) return;
+        _number.Text = seconds.ToString(CultureInfo.CurrentCulture);
+        SizeCount();
+        UIElementAutomationPeer.CreatePeerForElement(_number)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+    }
+
+    /// <summary>As large as reads from across the room, whatever size the stage has.</summary>
+    private void SizeCount()
+    {
+        double tall = _stage.ActualHeight;
+        if (tall <= 0) return;
+        _number.FontSize = tall * .3;
+        _count.MinWidth = tall * .36;
+        _count.Margin = new Thickness(tall * .04);
+        // A number has nothing below the line, so the plate gets that much more there and the number sits in its middle.
+        _count.Padding = new Thickness(tall * .05, 0, tall * .05, tall * .045);
     }
 
     private static string Loc(string key) => LocaleManager.Loc(key);
@@ -416,6 +451,9 @@ internal sealed class ScenesPage : Grid
         Section(Loc("Str_Scene_Switching"));
         Choice("Str_Scene_ChangeWith", [(SceneTransition.Fade, "Str_Scene_Fade"), (SceneTransition.Slide, "Str_Scene_Slide"), (SceneTransition.Cut, "Str_Scene_Cut")],
             _studio.Set.Transition, how => { _studio.Set.Transition = how; _studio.Moved(); });
+        Section(Loc("Str_Scene_TakePicture"));
+        Pick("Str_CS_Delay", new[] { 0, 3, 5, 10 }.Select(s => (s, s == 0 ? Loc("Str_CS_DelayNone") : string.Format(Loc("Str_CS_Seconds"), s))),
+            CaptureSettings.SceneDelaySeconds, seconds => CaptureSettings.SceneDelaySeconds = seconds);
     }
 
     private void BuildTextSettings(SceneSource source)
@@ -628,10 +666,13 @@ internal sealed class ScenesPage : Grid
         return dock;
     }
 
-    private void Choice<T>(string key, (T Value, string Key)[] choices, T now, Action<T> pick) where T : struct, Enum
+    private void Choice<T>(string key, (T Value, string Key)[] choices, T now, Action<T> pick) where T : struct, Enum =>
+        Pick(key, choices.Select(c => (c.Value, Loc(c.Key))), now, pick);
+
+    private void Pick<T>(string key, IEnumerable<(T Value, string Label)> choices, T now, Action<T> pick) where T : struct
     {
         var combo = new ComboBox { Width = FieldWidth };
-        foreach (var (value, label) in choices) combo.Items.Add(new ComboBoxItem { Content = Loc(label), Tag = value, IsSelected = value.Equals(now) });
+        foreach (var (value, label) in choices) combo.Items.Add(new ComboBoxItem { Content = label, Tag = value, IsSelected = value.Equals(now) });
         combo.SetResourceReference(AutomationProperties.NameProperty, key);
         combo.SelectionChanged += (_, _) => { if (combo.SelectedItem is ComboBoxItem { Tag: T value }) pick(value); };
         Line(key, combo);

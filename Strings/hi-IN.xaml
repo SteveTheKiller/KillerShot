@@ -879,6 +879,8 @@
     <sys:String x:Key="Str_Side_Camera">वर्चुअल कैमरा</sys:String>
     <sys:String x:Key="Str_KS_Sides">एल्बम / वर्चुअल कैमरा</sys:String>
     <sys:String x:Key="Str_KS_Scene">दृश्य 1 से 9 पर जाएँ</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">फ़ोटो लें</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">फ़ोटो ले ली गई</sys:String>
     <sys:String x:Key="Str_Scene_Record">दृश्य रिकॉर्ड करें</sys:String>
     <sys:String x:Key="Str_KS_Camera">कैमरा चालू या बंद करें</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">कैमरा चालू करें</sys:String>

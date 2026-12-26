@@ -25,7 +25,7 @@ public partial class MainWindow
     private ScenesPage? _scenesPage;
     private SceneSidebar? _sceneSidebar;
     private Popup? _newScene;
-    private Button? _recordScene, _cameraButton;
+    private Button? _takePicture, _recordScene, _cameraButton;
     private readonly List<(Button Button, int Glyph, string Label, string? Keys, SourceKind? Adds)> _sceneButtons = [];
 
     private SceneStudio Studio => App.Instance.Studio;
@@ -55,11 +55,12 @@ public partial class MainWindow
         return true;
     }
 
-    /// <summary>One thing at a time: a drag, then the text box, then the selection, then the page.</summary>
+    /// <summary>One thing at a time: a drag, then the count before a picture, then the text box, then the selection, then the page.</summary>
     private void EscapeOnScenes()
     {
         if (_scenesPage is not { } page || page.Stage.CancelDrag()) return;
-        if (TypingInField()) page.Stage.Focus();
+        if (CountingDown) CancelPicture();
+        else if (TypingInField()) page.Stage.Focus();
         else if (page.Current != null) page.Select(null);
         else LeaveScenes();
     }
@@ -114,6 +115,7 @@ public partial class MainWindow
     {
         var page = _scenesShown ? Visibility.Visible : Visibility.Collapsed;
         var rest = _scenesShown ? Visibility.Collapsed : Visibility.Visible;
+        if (!_scenesShown) CancelPicture();
         ScenesHost.Visibility = SceneBar.Visibility = page;
         CollectionCountText.Visibility = rest;
         LeftBar.Visibility = RightBar.Visibility = ToolbarCollectionHost.Visibility = rest;
@@ -151,7 +153,11 @@ public partial class MainWindow
             Button? button = null;
             button = Item(SceneArt.GlyphOf(kind), label, null, kind, (_, _) => AddSource(kind, SceneAnchor(button!)));
         }
-        _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4) };
+        _takePicture = new Button { Padding = new Thickness(10, 4, 10, 4) };
+        _takePicture.SetResourceReference(StyleProperty, "OutlineButton");
+        _takePicture.Click += (_, _) => TakePicture();
+        SceneActions.Children.Add(_takePicture);
+        _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(6, 0, 0, 0) };
         _recordScene.SetResourceReference(StyleProperty, "OutlineButton");
         _recordScene.Click += (_, _) => RecordScene();
         SceneActions.Children.Add(_recordScene);
@@ -213,10 +219,10 @@ public partial class MainWindow
 
     private string CameraLabel => Loc(Camera.State == CameraState.Off ? "Str_Scene_StartCamera" : "Str_Scene_StopCamera");
 
-    /// <summary>What the record and camera buttons say, and whether there is anything to show.</summary>
+    /// <summary>What the picture, record and camera buttons say, and whether there is anything to show.</summary>
     private void SyncSceneActions(bool text = true)
     {
-        if (_recordScene == null || _cameraButton == null) return;
+        if (_takePicture == null || _recordScene == null || _cameraButton == null) return;
         void Say(Button button, int glyph, string name, string keys, bool enabled)
         {
             button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, glyph, name);
@@ -225,6 +231,7 @@ public partial class MainWindow
             button.IsEnabled = enabled;
         }
         bool any = Studio.Set.Current != null;
+        Say(_takePicture, PictureGlyph, PictureLabel, CountingDown ? "Esc" : "Ctrl+T", CountingDown || any);
         Say(_recordScene, Recording ? 0xE71A : 0xE7C8, Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", Recording || any);
         Say(_cameraButton, 0xE714, CameraLabel, "Ctrl+K", Camera.State is CameraState.On or CameraState.Starting || (Camera.State == CameraState.Off && any));
     }
@@ -234,11 +241,12 @@ public partial class MainWindow
     private void ApplySceneBar()
     {
         if (_sceneButtons.Count == 0) return;
-        // A hidden toolbar leaves these two under the picture, where they can still be seen.
+        // A hidden toolbar leaves these three under the picture, where they can still be seen.
         var place = _toolbarHidden ? _scenesPage!.Actions : SceneActions;
         if (_recordScene!.Parent is Panel from && from != place)
         {
             from.Children.Clear();
+            place.Children.Add(_takePicture!);
             place.Children.Add(_recordScene);
             place.Children.Add(_cameraButton!);
             _scenesPage!.Actions.Margin = new Thickness(0, _toolbarHidden ? 14 : 0, 0, 0);
@@ -290,6 +298,8 @@ public partial class MainWindow
         foreach (var (button, glyph, label, keys, _) in _sceneButtons)
             yield return new CardTile(ToolbarGlyph(glyph), Loc(label), keys, () => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input,
                 new Action(() => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button)))));
+        if (Studio.Set.Current != null)
+            yield return new CardTile(ToolbarGlyph(PictureGlyph), PictureLabel, CountingDown ? "Esc" : "Ctrl+T", TakePicture);
         if (Recording || Studio.Set.Current != null)
             yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene);
         if (Camera.State != CameraState.Off || Studio.Set.Current != null)
@@ -641,7 +651,7 @@ public partial class MainWindow
     /// opening a picture and the settings.</summary>
     private static bool SceneAllows(Key key, bool shift) => key switch
     {
-        Key.N or Key.O or Key.K => !shift,
+        Key.N or Key.O or Key.K or Key.T => !shift,
         Key.P or Key.X or Key.D => shift,
         Key.V => shift && !TypingInField(),
         Key.Q or Key.OemComma or Key.L or Key.R => true,

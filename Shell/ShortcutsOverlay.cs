@@ -74,6 +74,7 @@ namespace KillerShot.Shell
             new("F10",      "Str_KS_Sides",         KsCat.View, false, "F10"),
             new("Ctrl+Alt+1-9", "Str_KS_Scene",     KsCat.View, false),
             new("Ctrl+K",   "Str_KS_Camera",        KsCat.View, true, "K"),
+            new("Ctrl+T",   "Str_Scene_TakePicture", KsCat.View, true, "T"),
             new("Ctrl+T",   "Str_TT_NewTab", KsCat.File, true, "T"),
             new("Ctrl+W",   "Str_TT_CloseTab", KsCat.File, true, "W"),
             new("Ctrl+Tab", "Str_Ks_NextTab", KsCat.File, true, "Tab"),

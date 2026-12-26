@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">Videocamera virtuale</sys:String>
     <sys:String x:Key="Str_KS_Sides">Album / Videocamera virtuale</sys:String>
     <sys:String x:Key="Str_KS_Scene">Passa alla scena da 1 a 9</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">Scatta foto</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">Foto scattata</sys:String>
     <sys:String x:Key="Str_Scene_Record">Registra scena</sys:String>
     <sys:String x:Key="Str_KS_Camera">Avvia o ferma la videocamera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Avvia videocamera</sys:String>

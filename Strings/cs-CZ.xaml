@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">Virtuální kamera</sys:String>
     <sys:String x:Key="Str_KS_Sides">Album / Virtuální kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">Přepnout na scénu 1 až 9</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">Pořídit snímek</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">Snímek pořízen</sys:String>
     <sys:String x:Key="Str_Scene_Record">Nahrát scénu</sys:String>
     <sys:String x:Key="Str_KS_Camera">Zapnout nebo vypnout kameru</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Zapnout kameru</sys:String>

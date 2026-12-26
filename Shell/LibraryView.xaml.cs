@@ -1345,7 +1345,7 @@ namespace KillerShot.Shell
         internal void SaveAs(CaptureItem item)
         {
             if (VideoCaptures.IsVideo(item)) { SaveVideoAs(item); return; }
-            var mode = item.Mode switch { "window" => CaptureMode.Window, "monitor" => CaptureMode.Monitor, "all" => CaptureMode.AllMonitors, _ => CaptureMode.Region };
+            var mode = item.Mode switch { "window" => CaptureMode.Window, "monitor" => CaptureMode.Monitor, "all" => CaptureMode.AllMonitors, "scene" => CaptureMode.Scene, _ => CaptureMode.Region };
             var dlg = new FileDialog(FileDialogMode.Save)
             {
                 Title = Loc("Str_Dlg_SaveTitle"),

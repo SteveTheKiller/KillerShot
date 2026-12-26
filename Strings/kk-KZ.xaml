@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">Виртуалды камера</sys:String>
     <sys:String x:Key="Str_KS_Sides">Альбом / Виртуалды камера</sys:String>
     <sys:String x:Key="Str_KS_Scene">1-ден 9-ға дейінгі көрініске ауысу</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">Суретке түсіру</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">Суретке түсірілді</sys:String>
     <sys:String x:Key="Str_Scene_Record">Көріністі жазу</sys:String>
     <sys:String x:Key="Str_KS_Camera">Камераны қосу немесе өшіру</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Камераны қосу</sys:String>

@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">מצלמה וירטואלית</sys:String>
     <sys:String x:Key="Str_KS_Sides">אלבום / מצלמה וירטואלית</sys:String>
     <sys:String x:Key="Str_KS_Scene">מעבר לסצנה 1 עד 9</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">צילום תמונה</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">התמונה צולמה</sys:String>
     <sys:String x:Key="Str_Scene_Record">הקלטת הסצנה</sys:String>
     <sys:String x:Key="Str_KS_Camera">הפעלה או עצירה של המצלמה</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">הפעלת המצלמה</sys:String>

@@ -876,6 +876,8 @@
     <sys:String x:Key="Str_Side_Camera">Virtuális kamera</sys:String>
     <sys:String x:Key="Str_KS_Sides">Album / Virtuális kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">Váltás az 1 és 9 közötti számú jelenetre</sys:String>
+    <sys:String x:Key="Str_Scene_TakePicture">Kép készítése</sys:String>
+    <sys:String x:Key="Str_Scene_PictureTaken">A kép elkészült</sys:String>
     <sys:String x:Key="Str_Scene_Record">Jelenet felvétele</sys:String>
     <sys:String x:Key="Str_KS_Camera">Kamera indítása vagy leállítása</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Kamera indítása</sys:String>

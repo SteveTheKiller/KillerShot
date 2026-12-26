@@ -124,6 +124,21 @@ internal static class Program
         Expect("pausing a recording is said", heard, Loc("Str_Rec_Paused") + "  0:05");
         Call(recording, "Close");
 
+        // The count before a picture of a scene: it is said as it starts, and once a second.
+        Call(window, "ShowScenes");
+        object studio = Parts.Get(window, "Studio");
+        Call(Parts.Get(studio, "Set"), "AddPicture", picture, true);
+        Call(studio, "Edited");
+        Wait(1000);
+        Parts.SetStatic(T("Services.CaptureSettings"), "SceneDelaySeconds", 5);
+        heard = Hear(() => Call(window, "TakePicture"));
+        Expect("the count before a picture is said", [.. heard.Take(1)], "5");
+        heard = Hear(() => { });
+        Expect("and each second of it", [.. heard.Take(1)], "4");
+        Call(window, "CancelPicture");
+        Call(window, "LeaveScenes");
+        Wait(300);
+
         // The scrolling capture's card. Its grabber is never asked for a picture here.
         var grabber = typeof(DispatchProxy).GetMethods().Single(m => m.Name == "Create" && !m.IsGenericMethod).Invoke(null, [T("Capture.IFrameGrabber"), typeof(NoFrames)]);
         var session = T("Shell.ScrollCaptureSession").GetConstructors(All).Single(c => !c.IsStatic);
