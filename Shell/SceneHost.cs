@@ -268,10 +268,18 @@ public partial class MainWindow
         SceneActions.Margin = new Thickness(8, 0, Math.Max(0, ToolbarGrid.ActualWidth - room), 0);
         bool Fits()
         {
+            // A panel asked for the same room again answers from memory, whatever has changed inside its buttons.
+            Forget(SceneBar);
+            Forget(SceneActions);
             var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
             SceneBar.Measure(any);
             SceneActions.Measure(any);
             return SceneBar.DesiredSize.Width + SceneActions.DesiredSize.Width - SceneActions.Margin.Right <= room;
+        }
+        static void Forget(DependencyObject part)
+        {
+            (part as UIElement)?.InvalidateMeasure();
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(part); i++) Forget(VisualTreeHelper.GetChild(part, i));
         }
         SyncSceneActions();
         if (!Fits()) SyncSceneActions(text: false);
