@@ -101,28 +101,62 @@ public partial class MainWindow
         SideCaptions.Clip = new RectangleGeometry(new Rect(left, 0, width, SideSwitch.Height));
     }
 
-    /// <summary>98SE has a sunken gray track with a raised gray button in it. Every other theme has the search field's
-    /// track and the selection's color.</summary>
+    /// <summary>98SE has two window buttons side by side, as tall as the ones at the other end of the bar, and the side
+    /// that's on is pressed in with the light checkered face of a pressed taskbar button. Nothing slides there. Every other
+    /// theme has the search field's track and the selection's color.</summary>
     private void DressSideSwitch()
     {
         bool classic = ThemeManager.Current == Services.Theme.SE98;
-        SideSwitch.Height = classic ? 18 : 23;
+        SideSwitch.Height = classic && TryFindResource("CaptionButtonHeight") is double tall ? tall : 23;
         SideSwitch.Margin = new Thickness(classic ? 10 : 14, 0, 4, 0);
-        if (classic) SideSwitch.Background = new SolidColorBrush(Color.FromRgb(0x9f, 0x9f, 0x9f));
-        else SideSwitch.SetResourceReference(Border.BackgroundProperty, "SearchFieldBrush");
-        SideSwitch.SetResourceReference(Border.BorderBrushProperty, classic ? "PaneBevelDarkBrush" : "InputEdgeBrush");
-        SideThumb.SetResourceReference(Border.BackgroundProperty, classic ? "SurfaceBrush" : "SelectionBg");
-        SideThumbGrain.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
+        SideSwitch.BorderThickness = SideInside.Margin = new Thickness(classic ? 0 : 1);
+        SideSwitch.SetResourceReference(Border.BackgroundProperty, "SearchFieldBrush");
+        SideSwitch.SetResourceReference(Border.BorderBrushProperty, "InputEdgeBrush");
+        SideThumb.SetResourceReference(Border.BackgroundProperty, "SelectionBg");
+        SideThumb.Visibility = SideCaptions.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
+        SideSwitch.Resources["SideFace"] = classic && TryFindResource("CaptionButtonBrush") is Brush face ? face : Brushes.Transparent;
+        SideSwitch.Resources["SideOnFace"] = classic && TryFindResource("ScrollTrackBrush") is Brush pressed ? pressed : Brushes.Transparent;
+        SideSwitch.Resources["SideOnShift"] = classic ? new Thickness(1, 1, -1, -1) : new Thickness(0);
         var corner = TryFindResource("ControlCornerRadius") is CornerRadius r ? r : new CornerRadius(0);
         SideSwitch.CornerRadius = corner;
         SideThumb.CornerRadius = SideThumbGrain.CornerRadius = new CornerRadius(Math.Max(0, corner.TopLeft - 1));
         foreach (var text in new[] { AlbumSideGlyphOn, AlbumSideTextOn, CameraSideGlyphOn, CameraSideTextOn })
-            text.SetResourceReference(TextBlock.ForegroundProperty, classic ? "TextBrush" : "SelectionFg");
+            text.SetResourceReference(TextBlock.ForegroundProperty, "SelectionFg");
         foreach (var side in new[] { AlbumSide, CameraSide })
+        {
             if (classic) side.SetResourceReference(ForegroundProperty, "TextBrush");
             else side.ClearValue(ForegroundProperty);
+            RingSide(side, classic);
+        }
         foreach (var words in new[] { AlbumSideText, CameraSideText, AlbumSideTextOn, CameraSideTextOn }) words.FontSize = classic ? 11 : 13;
     }
+
+    // The keyboard's dots go inside the button in 98SE, as Windows 98 has them. Around it they are navy on the navy bar.
+#if NET48 || WINDOWS
+    private static readonly Style SideRing = RingInside();
+
+    private static Style RingInside()
+    {
+        var ring = new FrameworkElementFactory(typeof(KillerFamily.Accessibility.FocusRing));
+        ring.SetValue(MarginProperty, new Thickness(2));
+        var style = new Style(typeof(Control));
+        style.Setters.Add(new Setter(TemplateProperty, new ControlTemplate(typeof(Control)) { VisualTree = ring }));
+        style.Seal();
+        return style;
+    }
+
+    private static void RingSide(RadioButton side, bool inside)
+    {
+        if (inside) side.FocusVisualStyle = SideRing;
+        else if (side.FocusVisualStyle == SideRing)
+        {
+            side.ClearValue(FocusVisualStyleProperty);
+            KillerFamily.Accessibility.AccessibleControls.Prepare(side);
+        }
+    }
+#else
+    private static void RingSide(RadioButton side, bool inside) => KillerFamily.Compat.Wpf.SetRing(side, inside ? new Thickness(2) : null);
+#endif
 
     private void MeasureSideSwitch()
     {

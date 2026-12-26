@@ -180,12 +180,32 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="RadioButton">
-                                        <Border x:Name="Bd" Background="Transparent">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
+                                        <Grid>
+                                            <Border x:Name="Bd" Background="{DynamicResource SideFace}">
+                                                <ContentPresenter x:Name="Words" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <!-- 98SE draws each side as a window button, pressed in while it's on. These lines have no
+                                                 width in any other theme. -->
+                                            <Border x:Name="Light" IsHitTestVisible="False"
+                                                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
+                                            <Border x:Name="Dark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                                                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                                            <Border x:Name="InnerLight" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
+                                                    BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                                            <Border x:Name="OuterDark" IsHitTestVisible="False"
+                                                    BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
+                                        </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SideOnFace}"/>
+                                                <Setter TargetName="Words" Property="Margin" Value="{DynamicResource SideOnShift}"/>
+                                                <Setter TargetName="Light" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
+                                                <Setter TargetName="Dark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
+                                                <Setter TargetName="InnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                                                <Setter TargetName="OuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -193,7 +213,7 @@
                             </Setter>
                         </Style>
                     </Border.Resources>
-                    <Grid Margin="1">
+                    <Grid x:Name="SideInside" Margin="1">
                         <StackPanel x:Name="SideOptions" Orientation="Horizontal">
                             <RadioButton x:Name="AlbumSide" GroupName="Side" Style="{StaticResource SideOption}" Checked="Side_Checked"
                                          AutomationProperties.Name="{DynamicResource Str_Side_Album}">
@@ -213,14 +233,7 @@
                             </RadioButton>
                         </StackPanel>
                         <Border x:Name="SideThumb" HorizontalAlignment="Left" IsHitTestVisible="False">
-                            <Grid>
-                                <Border x:Name="SideThumbGrain" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                <!-- 98SE's raised edge: the search field's four lines with light and dark changed over. -->
-                                <Border BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
-                                <Border BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
-                                <Border Margin="{DynamicResource PaneBevelInnerMargin}"
-                                        BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
-                            </Grid>
+                            <Border x:Name="SideThumbGrain" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                         </Border>
                         <StackPanel x:Name="SideCaptions" Orientation="Horizontal" IsHitTestVisible="False">
                             <StackPanel Orientation="Horizontal" Margin="10,0">
