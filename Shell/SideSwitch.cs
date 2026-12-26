@@ -48,9 +48,15 @@ public partial class MainWindow
         Dispatcher.BeginInvoke(new Action(MeasureSideSwitch), DispatcherPriority.Loaded);
     }
 
-    private void AlbumSide_Click(object sender, RoutedEventArgs e) => LeaveScenes();
-
-    private void CameraSide_Click(object sender, RoutedEventArgs e) => ShowScenes();
+    /// <summary>A side was taken, by a click, a key or a screen reader, which chooses it without a click. The switch also
+    /// follows the page (SyncSideSwitch), and then there is nothing left to do.</summary>
+    private void Side_Checked(object sender, RoutedEventArgs e)
+    {
+        bool camera = sender == CameraSide;
+        if (camera == _scenesShown) return;
+        if (camera) ShowScenes();
+        else LeaveScenes();
+    }
 
     /// <summary>F10.</summary>
     private void SwitchSide()

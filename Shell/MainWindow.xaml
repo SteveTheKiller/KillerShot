@@ -195,7 +195,7 @@
                     </Border.Resources>
                     <Grid Margin="1">
                         <StackPanel x:Name="SideOptions" Orientation="Horizontal">
-                            <RadioButton x:Name="AlbumSide" GroupName="Side" Style="{StaticResource SideOption}" Click="AlbumSide_Click"
+                            <RadioButton x:Name="AlbumSide" GroupName="Side" Style="{StaticResource SideOption}" Checked="Side_Checked"
                                          AutomationProperties.Name="{DynamicResource Str_Side_Album}">
                                 <StackPanel Orientation="Horizontal" Margin="10,0">
                                     <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
@@ -203,7 +203,7 @@
                                                FontFamily="{DynamicResource UiFont}" FontSize="13"/>
                                 </StackPanel>
                             </RadioButton>
-                            <RadioButton x:Name="CameraSide" GroupName="Side" Style="{StaticResource SideOption}" Click="CameraSide_Click"
+                            <RadioButton x:Name="CameraSide" GroupName="Side" Style="{StaticResource SideOption}" Checked="Side_Checked"
                                          AutomationProperties.Name="{DynamicResource Str_Side_Camera}">
                                 <StackPanel Orientation="Horizontal" Margin="10,0">
                                     <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>

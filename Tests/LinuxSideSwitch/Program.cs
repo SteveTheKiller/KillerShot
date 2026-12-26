@@ -98,6 +98,11 @@ internal static class Program
         Say("F10 goes to the virtual camera", Scenes() && On(camera));
         F10(); Run(40);
         Say("F10 again goes back to the album", !Scenes() && On(album));
+        void Select(RadioButton side) => ControlAutomationPeer.CreatePeerForElement(side).GetProvider<ISelectionItemProvider>()!.Select();
+        Select(camera); Run(40);
+        Say("a screen reader that selects Virtual camera gets the scenes", Scenes() && camera.IsChecked == true && On(camera));
+        Select(album); Run(40);
+        Say("a screen reader that selects Album gets the album", !Scenes() && album.IsChecked == true && On(album));
         Parts.Run(window, "ShowScenes"); Run(5);
         Parts.Run(window, "LeaveScenes"); Run(5);
         Parts.Run(window, "ShowScenes"); Run(40);
