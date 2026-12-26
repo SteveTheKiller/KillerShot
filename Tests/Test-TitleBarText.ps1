@@ -49,7 +49,8 @@ foreach ($pair in @(@('TitleBarGridLength', '29'), @('ContentPaneMargin', '0,0,4
     $entry = $defaults.Root.Elements() | Where-Object { $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq $pair[0] }
     if (-not $entry -or $entry.Value -ne $pair[1]) { $failures.Add("Defaults.xaml $($pair[0]) is not $($pair[1])") }
 }
-if (-not (Get-Content -Raw -LiteralPath (Join-Path $Root 'Shell\Chrome.Extras.cs')).Contains('chrome.CaptionHeight = bar;')) { $failures.Add('the drag band does not follow TitleBarHeight') }
+# WPF counts CaptionHeight from the foot of the edge that resizes the window, so that edge comes off the bar.
+if (-not (Get-Content -Raw -LiteralPath (Join-Path $Root 'Shell\Chrome.Extras.cs')).Contains('chrome.CaptionHeight = Math.Max(0, RootGrid.Margin.Top + bar.Value - chrome.ResizeBorderThickness.Top);')) { $failures.Add('the drag band does not follow TitleBarHeight') }
 foreach ($theme in Get-ChildItem -LiteralPath (Join-Path $Root 'Themes') -Filter *.xaml) {
     $m = [regex]::Match((Get-Content -Raw -LiteralPath $theme.FullName), 'x:Key="TitleBarHeight"[^>]*>([0-9.]+)<')
     if ($m.Success -and $theme.Name -ne '98SE.xaml' -and $m.Groups[1].Value -ne '29') { $failures.Add("$($theme.Name) sets TitleBarHeight $($m.Groups[1].Value)") }
