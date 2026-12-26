@@ -33,6 +33,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
+- On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. In Light, yellow text on Linux and the yellow and orange links in About on Windows have their gray outline.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black.
@@ -56,6 +57,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - A switch in the title bar goes between your album and the virtual camera, and F10 now goes both ways too. It replaces the Scenes icon in the sidebar.
 - In Scenes, a webcam that makes you too bright, or keeps changing, can have a fixed exposure: turn off Automatic exposure and set it yourself. It's there for webcams that allow it, and goes back to automatic when KillerShot closes the webcam.
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.
+- On Windows and Linux, the file picker shows the picture you select beside the list when you open or insert one.
 - On Windows and Linux, the sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the page when the mouse rests at that edge. The card opens anywhere on that strip, not only on the icons.
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, and the mouse's Back and Forward buttons work.
 
