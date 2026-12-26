@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Föråldrat</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Visa ändringslogg efter uppdateringar</sys:String>
     <sys:String x:Key="Str_Scenes">Scener</sys:String>
+    <sys:String x:Key="Str_Side_Album">Album</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Virtuell kamera</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Album / Virtuell kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">Växla till scen 1 till 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">Spela in scenen</sys:String>
     <sys:String x:Key="Str_KS_Camera">Starta eller stoppa kameran</sys:String>

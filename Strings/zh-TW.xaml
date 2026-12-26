@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">淘汰</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">更新後顯示更新記錄</sys:String>
     <sys:String x:Key="Str_Scenes">場景</sys:String>
+    <sys:String x:Key="Str_Side_Album">相簿</sys:String>
+    <sys:String x:Key="Str_Side_Camera">虛擬攝影機</sys:String>
+    <sys:String x:Key="Str_KS_Sides">相簿 / 虛擬攝影機</sys:String>
     <sys:String x:Key="Str_KS_Scene">切換到場景 1 至 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">錄製場景</sys:String>
     <sys:String x:Key="Str_KS_Camera">開啟或關閉攝影機</sys:String>

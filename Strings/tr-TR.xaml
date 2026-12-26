@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Kullanımdan kalkıyor</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Güncellemelerden sonra değişiklikleri göster</sys:String>
     <sys:String x:Key="Str_Scenes">Sahneler</sys:String>
+    <sys:String x:Key="Str_Side_Album">Albüm</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Sanal kamera</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Albüm / Sanal kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">1 ile 9 arasındaki sahneye geç</sys:String>
     <sys:String x:Key="Str_Scene_Record">Sahneyi kaydet</sys:String>
     <sys:String x:Key="Str_KS_Camera">Kamerayı başlat veya durdur</sys:String>

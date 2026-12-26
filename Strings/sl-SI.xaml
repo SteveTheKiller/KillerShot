@@ -865,6 +865,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Opuščeno</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Po posodobitvi pokaži seznam sprememb</sys:String>
     <sys:String x:Key="Str_Scenes">Prizori</sys:String>
+    <sys:String x:Key="Str_Side_Album">Album</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Navidezna kamera</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Album / Navidezna kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">Preklopi na prizor od 1 do 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">Posnemi prizor</sys:String>
     <sys:String x:Key="Str_KS_Camera">Vklopi ali izklopi kamero</sys:String>

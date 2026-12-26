@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">사용 중단</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">업데이트 후 변경 내용 표시</sys:String>
     <sys:String x:Key="Str_Scenes">장면</sys:String>
+    <sys:String x:Key="Str_Side_Album">앨범</sys:String>
+    <sys:String x:Key="Str_Side_Camera">가상 카메라</sys:String>
+    <sys:String x:Key="Str_KS_Sides">앨범 / 가상 카메라</sys:String>
     <sys:String x:Key="Str_KS_Scene">장면 1~9로 전환</sys:String>
     <sys:String x:Key="Str_Scene_Record">장면 녹화</sys:String>
     <sys:String x:Key="Str_KS_Camera">카메라 시작 또는 중지</sys:String>

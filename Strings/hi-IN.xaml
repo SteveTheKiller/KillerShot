@@ -875,6 +875,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">अप्रचलित</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">अपडेट के बाद परिवर्तन-सूची दिखाएँ</sys:String>
     <sys:String x:Key="Str_Scenes">दृश्य</sys:String>
+    <sys:String x:Key="Str_Side_Album">एल्बम</sys:String>
+    <sys:String x:Key="Str_Side_Camera">वर्चुअल कैमरा</sys:String>
+    <sys:String x:Key="Str_KS_Sides">एल्बम / वर्चुअल कैमरा</sys:String>
     <sys:String x:Key="Str_KS_Scene">दृश्य 1 से 9 पर जाएँ</sys:String>
     <sys:String x:Key="Str_Scene_Record">दृश्य रिकॉर्ड करें</sys:String>
     <sys:String x:Key="Str_KS_Camera">कैमरा चालू या बंद करें</sys:String>

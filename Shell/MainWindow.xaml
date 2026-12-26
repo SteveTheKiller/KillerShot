@@ -168,8 +168,75 @@
                  instead, as KillerNotes' search bar. LibraryView drives the field (AttachSearch). -->
             <Grid x:Name="TitleSearchSlot" Grid.Column="1">
               <StackPanel x:Name="TitleLead" Orientation="Horizontal" HorizontalAlignment="Left">
+                <!-- The switch between the app's two sides, the album and the virtual camera (SideSwitch.cs): two radio
+                     buttons, the thumb over the one that's on, and the captions once more in the thumb's text color,
+                     cut at its edges while it slides. No shadow anywhere. -->
+                <Border x:Name="SideSwitch" Height="23" Margin="14,0,4,0" VerticalAlignment="Center" BorderThickness="1"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Border.Resources>
+                        <Style x:Key="SideOption" TargetType="RadioButton">
+                            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border x:Name="Bd" Background="Transparent">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Border.Resources>
+                    <Grid Margin="1">
+                        <StackPanel x:Name="SideOptions" Orientation="Horizontal">
+                            <RadioButton x:Name="AlbumSide" GroupName="Side" Style="{StaticResource SideOption}" Click="AlbumSide_Click"
+                                         AutomationProperties.Name="{DynamicResource Str_Side_Album}">
+                                <StackPanel Orientation="Horizontal" Margin="10,0">
+                                    <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="AlbumSideText" Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                               FontFamily="{DynamicResource UiFont}" FontSize="13"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="CameraSide" GroupName="Side" Style="{StaticResource SideOption}" Click="CameraSide_Click"
+                                         AutomationProperties.Name="{DynamicResource Str_Side_Camera}">
+                                <StackPanel Orientation="Horizontal" Margin="10,0">
+                                    <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="CameraSideText" Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                               FontFamily="{DynamicResource UiFont}" FontSize="13"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                        <Border x:Name="SideThumb" HorizontalAlignment="Left" IsHitTestVisible="False">
+                            <Grid>
+                                <Border x:Name="SideThumbGrain" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                <!-- 98SE's raised edge: the search field's four lines with light and dark changed over. -->
+                                <Border BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
+                                <Border BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
+                                <Border Margin="{DynamicResource PaneBevelInnerMargin}"
+                                        BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
+                            </Grid>
+                        </Border>
+                        <StackPanel x:Name="SideCaptions" Orientation="Horizontal" IsHitTestVisible="False">
+                            <StackPanel Orientation="Horizontal" Margin="10,0">
+                                <a11y:Glyph x:Name="AlbumSideGlyphOn" Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <a11y:Glyph x:Name="AlbumSideTextOn" Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            FontFamily="{DynamicResource UiFont}" FontSize="13"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="10,0">
+                                <a11y:Glyph x:Name="CameraSideGlyphOn" Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <a11y:Glyph x:Name="CameraSideTextOn" Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            FontFamily="{DynamicResource UiFont}" FontSize="13"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
                 <Grid x:Name="TitleSearch" Width="308" Height="24"
-                      MaxWidth="{Binding ActualWidth, ElementName=TitleSearchSlot}"
                       HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0"
                       shell:WindowChrome.IsHitTestVisibleInChrome="True">
                     <Border x:Name="TitleSearchField" BorderThickness="1"
@@ -531,9 +598,6 @@
                     <Button x:Name="VideoSettingsButton" Style="{StaticResource RailButton}"
                             Click="VideoSettingsButton_Click" Content="&#xE714;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_VideoSettings}"/>
-                    <!-- Scenes (F10): E7F8, a screen, lit while the Scenes page shows. -->
-                    <Button x:Name="ScenesButton" Style="{StaticResource RailButton}"
-                            Click="ScenesButton_Click" Content="&#xE7F8;" Margin="0,0,0,10"/>
                     <Button x:Name="QrReadingButton" Style="{StaticResource RailButton}"
                             Click="QrReadingButton_Click" Content="&#xED14;" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_QrReading}"/>

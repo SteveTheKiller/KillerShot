@@ -30,13 +30,6 @@ public partial class MainWindow
 
     private SceneStudio Studio => App.Instance.Studio;
 
-    // The rail's Scenes button opens the page, or goes back to what was showing when it is open.
-    private void ScenesButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_scenesShown) ToggleLibrary();
-        else ShowScenes();
-    }
-
     internal void ShowScenes()
     {
         Editor.CommitText();
@@ -125,6 +118,7 @@ public partial class MainWindow
         CollectionCountText.Visibility = rest;
         LeftBar.Visibility = RightBar.Visibility = ToolbarCollectionHost.Visibility = rest;
         if (_scenesShown) MoreBtn.Visibility = Visibility.Collapsed;
+        SyncSideSwitch();
         SyncTitleFile();
         RefreshFooter();
         UIElement? pane = _scenesShown ? _sceneSidebar : _navigationStrip;
@@ -269,21 +263,23 @@ public partial class MainWindow
         bool Fits()
         {
             // A panel asked for the same room again answers from memory, whatever has changed inside its buttons.
-            Forget(SceneBar);
-            Forget(SceneActions);
+            ForgetSize(SceneBar);
+            ForgetSize(SceneActions);
             var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
             SceneBar.Measure(any);
             SceneActions.Measure(any);
             return SceneBar.DesiredSize.Width + SceneActions.DesiredSize.Width - SceneActions.Margin.Right <= room;
         }
-        static void Forget(DependencyObject part)
-        {
-            (part as UIElement)?.InvalidateMeasure();
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(part); i++) Forget(VisualTreeHelper.GetChild(part, i));
-        }
         SyncSceneActions();
         if (!Fits()) SyncSceneActions(text: false);
         if (!Fits()) Lay(LabelMode.None);
+    }
+
+    /// <summary>Has a part and everything in it measured anew.</summary>
+    private static void ForgetSize(DependencyObject part)
+    {
+        (part as UIElement)?.InvalidateMeasure();
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(part); i++) ForgetSize(VisualTreeHelper.GetChild(part, i));
     }
 
     private FrameworkElement SceneAnchor(Button button) => button.IsVisible ? button : ToolbarOverflowButton;

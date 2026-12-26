@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">বাতিলের পথে</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">আপডেটের পরে পরিবর্তনের তালিকা দেখান</sys:String>
     <sys:String x:Key="Str_Scenes">দৃশ্য</sys:String>
+    <sys:String x:Key="Str_Side_Album">অ্যালবাম</sys:String>
+    <sys:String x:Key="Str_Side_Camera">ভার্চুয়াল ক্যামেরা</sys:String>
+    <sys:String x:Key="Str_KS_Sides">অ্যালবাম / ভার্চুয়াল ক্যামেরা</sys:String>
     <sys:String x:Key="Str_KS_Scene">দৃশ্য 1 থেকে 9-এ যান</sys:String>
     <sys:String x:Key="Str_Scene_Record">দৃশ্য রেকর্ড করুন</sys:String>
     <sys:String x:Key="Str_KS_Camera">ক্যামেরা চালু বা বন্ধ করুন</sys:String>

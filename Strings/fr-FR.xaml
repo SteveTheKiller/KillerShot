@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Obsolète</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Afficher les nouveautés après les mises à jour</sys:String>
     <sys:String x:Key="Str_Scenes">Scènes</sys:String>
+    <sys:String x:Key="Str_Side_Album">Album</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Caméra virtuelle</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Album / Caméra virtuelle</sys:String>
     <sys:String x:Key="Str_KS_Scene">Passer à la scène 1 à 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">Enregistrer la scène</sys:String>
     <sys:String x:Key="Str_KS_Camera">Démarrer ou arrêter la caméra</sys:String>

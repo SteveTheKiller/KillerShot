@@ -41,9 +41,6 @@ namespace KillerShot.Shell
                 _footerViews.Add((button, view));
                 FooterLibraryViews.Children.Add(button);
             }
-            ScenesButton.ToolTip = RailTip("Str_Scenes", "F10");
-            ScenesButton.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
-
             Library.ViewChanged += SyncFooterView;
             StripDock.LayoutChanged += SyncFooterView;
             NavigationDock.LayoutChanged += SyncFooterView;
@@ -137,8 +134,6 @@ namespace KillerShot.Shell
                 foreach (var (button, view) in _footerStripViews) button.IsChecked = stripView == view;
                 // Over a picture none is underlined: the library is not what is showing.
                 foreach (var (button, view) in _footerViews) button.IsChecked = library && Library.CurrentView == view;
-                // The rail's Scenes button is lit while the Scenes page shows.
-                ScenesButton.Tag = _scenesShown ? "on" : null;
                 // The timeline is a line of days, so it is always by date.
                 bool grouped = Library.CurrentView != "timeline" && !Library.FilesActive;
                 foreach (var (button, group) in _footerGroups)

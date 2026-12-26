@@ -103,10 +103,11 @@ namespace KillerShot.Shell
                 return;
             }
 
-            // F10 opens the Scenes page. Windows sends it as a system key, for the menu bar there isn't.
+            // F10 goes between the album and the virtual camera, as the title bar's switch does (SideSwitch.cs).
+            // Windows sends it as a system key, for the menu bar there isn't.
             if (!ctrl && !alt && !shift && dockKey == Key.F10)
             {
-                if (!e.IsRepeat) ShowScenes();
+                if (!e.IsRepeat) SwitchSide();
                 e.Handled = true;
                 return;
             }

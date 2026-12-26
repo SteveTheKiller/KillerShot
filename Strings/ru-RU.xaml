@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Устарело</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Показывать список изменений после обновлений</sys:String>
     <sys:String x:Key="Str_Scenes">Сцены</sys:String>
+    <sys:String x:Key="Str_Side_Album">Альбом</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Виртуальная камера</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Альбом / Виртуальная камера</sys:String>
     <sys:String x:Key="Str_KS_Scene">Переключиться на сцену с 1 по 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">Записать сцену</sys:String>
     <sys:String x:Key="Str_KS_Camera">Включить или выключить камеру</sys:String>

@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">Không còn dùng</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">Hiện nhật ký thay đổi sau khi cập nhật</sys:String>
     <sys:String x:Key="Str_Scenes">Cảnh</sys:String>
+    <sys:String x:Key="Str_Side_Album">Album</sys:String>
+    <sys:String x:Key="Str_Side_Camera">Camera ảo</sys:String>
+    <sys:String x:Key="Str_KS_Sides">Album / Camera ảo</sys:String>
     <sys:String x:Key="Str_KS_Scene">Chuyển sang cảnh 1 đến 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">Quay cảnh</sys:String>
     <sys:String x:Key="Str_KS_Camera">Bật hoặc tắt camera</sys:String>

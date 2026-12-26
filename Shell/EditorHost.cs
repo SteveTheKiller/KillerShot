@@ -458,6 +458,7 @@ namespace KillerShot.Shell
             Library.KeyOf = KeyOf;
             Closed += (_, _) => Library.FilesWorkspace.Dispose();
             Library.AttachSearch(SearchBox, SearchHint, SearchCount, TitleSearch);
+            InitSideSwitch();    // SideSwitch.cs: the album and the virtual camera
             InitTitleSearch();   // TitleSearch.cs: the magnifier that grows into the field
             InitTitleBarTabs();  // TitleBarTabs.cs: the Files tabs in the title bar or the toolbar row
             static bool CanOpenFile(string path) => System.IO.Path.GetExtension(path).ToLowerInvariant()

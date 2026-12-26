@@ -67,6 +67,7 @@ namespace KillerShot.Shell
             TitleSearchBevel.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
             TitleSearchField.Tag = expanded ? null : "icon";
             InkSearchIcon();
+            FitSideSwitch();
             double to = expanded ? TitleSearchFieldWidth : TitleSearchIconWidth;
             TitleSearch.BeginAnimation(WidthProperty, null);
             if (animate && expanded && SystemParameters.ClientAreaAnimation && TitleSearch.IsLoaded)

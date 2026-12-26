@@ -273,6 +273,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <h2 class="help-cat" id="scenes" data-i18n="grp_scenes">Scenes &amp; camera</h2>
 <div class="acc-item"><button class="acc-head"><span data-i18n="hk_scenes">Scenes</span><span class="kbd">F10</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_scenes_d">Put your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, then drag and resize anything in it.</p>
+<p data-i18n="h_sides">The switch in the title bar, or F10, goes between the album and the virtual camera.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_camera_t">A camera for video calls</span><span class="kbd">Ctrl + K</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p>
@@ -372,7 +373,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 // The Print Screen keys are the default global shortcuts, which Capture settings can change.
 var KBL = {
 base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['help','Keyboard shortcuts'], F12:['help','About KillerShot'],
-  F5:['view','Shelves'], F6:['view','Files'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Sidebar'], F10:['view','Scenes'],
+  F5:['view','Shelves'], F6:['view','Files'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Sidebar'], F10:['view','Album / Virtual camera'],
   V:['nav','Select and move'], P:['nav','Pen'], H:['nav','Highlighter'], A:['nav','Arrow'], R:['nav','Rectangle'],
   E:['nav','Ellipse'], T:['nav','Text'], X:['nav','Redact'], C:['nav','Crop'],
   L:['nav','Line'], F:['nav','Fill shapes'], N:['nav','Numbered step'], B:['nav','Callout'],
@@ -506,7 +507,7 @@ window.addEventListener('keydown', sync);
 window.addEventListener('keyup', sync);
 window.addEventListener('blur', function(){ layer = 'base'; paint(); });
 document.addEventListener('kshot-languagechange', function(){
-  [['F6','hk_files'],['F9','hk_sidebar'],['F10','hk_scenes']].forEach(function(pair){
+  [['F6','hk_files'],['F9','hk_sidebar'],['F10','hk_sides']].forEach(function(pair){
     var label = document.querySelector('[data-i18n="' + pair[1] + '"]');
     if (label) KBL.base[pair[0]][1] = label.textContent;
   });
@@ -620,7 +621,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">F5 / F7 / F8</span><span class="d" data-i18n="hk_views">Library as shelves, a grid or a timeline</span></div>
 <div class="kbd-row"><span class="k">F6</span><span class="d" data-i18n="hk_files">Files</span></div>
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
-<div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_scenes">Scenes</span></div>
+<div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_sides">Album / Virtual camera</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + 1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
 <div class="kbd-row"><span class="k">Ctrl + K</span><span class="d" data-i18n="hs_camera">Start or stop the camera</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + ,</span><span class="d" data-i18n="hs_capset">Capture settings</span></div>

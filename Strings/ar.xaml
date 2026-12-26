@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">قيد الإيقاف</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">إظهار سجل التغييرات بعد التحديثات</sys:String>
     <sys:String x:Key="Str_Scenes">المشاهد</sys:String>
+    <sys:String x:Key="Str_Side_Album">ألبوم</sys:String>
+    <sys:String x:Key="Str_Side_Camera">كاميرا افتراضية</sys:String>
+    <sys:String x:Key="Str_KS_Sides">ألبوم / كاميرا افتراضية</sys:String>
     <sys:String x:Key="Str_KS_Scene">التبديل إلى المشهد 1 إلى 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">تسجيل المشهد</sys:String>
     <sys:String x:Key="Str_KS_Camera">تشغيل الكاميرا أو إيقافها</sys:String>

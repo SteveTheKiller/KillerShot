@@ -872,6 +872,9 @@
     <sys:String x:Key="Str_WhatsNew_Deprecated">הוצא משימוש</sys:String>
     <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">הצגת יומן שינויים לאחר עדכונים</sys:String>
     <sys:String x:Key="Str_Scenes">סצנות</sys:String>
+    <sys:String x:Key="Str_Side_Album">אלבום</sys:String>
+    <sys:String x:Key="Str_Side_Camera">מצלמה וירטואלית</sys:String>
+    <sys:String x:Key="Str_KS_Sides">אלבום / מצלמה וירטואלית</sys:String>
     <sys:String x:Key="Str_KS_Scene">מעבר לסצנה 1 עד 9</sys:String>
     <sys:String x:Key="Str_Scene_Record">הקלטת הסצנה</sys:String>
     <sys:String x:Key="Str_KS_Camera">הפעלה או עצירה של המצלמה</sys:String>

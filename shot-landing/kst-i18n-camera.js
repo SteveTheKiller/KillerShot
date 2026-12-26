@@ -221,6 +221,41 @@
       "ورچوئل کیمرے والے انکرپٹڈ اسکرین شاٹ البم کے پیچھے کی کہانی، اور وہ فیلڈ ٹیک جس نے اسے بنایا۔",
       "<b>KillerShot</b> Windows اور Linux کے لیے ایک انکرپٹڈ اسکرین شاٹ البم اور ورچوئل کیمرہ ہے، جس میں کیپچر، ترمیم اور اسکرین ریکارڈنگ شامل ہیں۔"]
   };
+  // The switch in the title bar: its two sides as F10's name in the shortcut list, and the guide's sentence on it.
+  var sides = {
+    "es": ["Álbum / Cámara virtual", "El interruptor de la barra de título, o F10, cambia entre el álbum y la cámara virtual."],
+    "fr": ["Album / Caméra virtuelle", "Le sélecteur de la barre de titre, ou F10, passe de l'album à la caméra virtuelle et inversement."],
+    "de": ["Album / Virtuelle Kamera", "Der Umschalter in der Titelleiste oder F10 wechselt zwischen dem Album und der virtuellen Kamera."],
+    "it": ["Album / Videocamera virtuale", "Il selettore nella barra del titolo, o F10, passa dall'album alla videocamera virtuale e viceversa."],
+    "pt": ["Álbum / Câmera virtual", "O seletor na barra de título, ou F10, alterna entre o álbum e a câmera virtual."],
+    "sv": ["Album / Virtuell kamera", "Reglaget i namnlisten, eller F10, växlar mellan albumet och den virtuella kameran."],
+    "nb": ["Album / Virtuelt kamera", "Bryteren i tittellinjen, eller F10, bytter mellom albumet og det virtuelle kameraet."],
+    "pl": ["Album / Wirtualna kamera", "Przełącznik na pasku tytułu lub F10 przełącza między albumem a wirtualną kamerą."],
+    "cs": ["Album / Virtuální kamera", "Přepínač v záhlaví okna nebo F10 přepíná mezi albem a virtuální kamerou."],
+    "sl": ["Album / Navidezna kamera", "Stikalo v naslovni vrstici ali F10 preklaplja med albumom in navidezno kamero."],
+    "hu": ["Album / Virtuális kamera", "A címsorban lévő kapcsoló vagy az F10 vált az album és a virtuális kamera között."],
+    "tr": ["Albüm / Sanal kamera", "Başlık çubuğundaki anahtar veya F10, albüm ile sanal kamera arasında geçiş yapar."],
+    "ru": ["Альбом / Виртуальная камера", "Переключатель в заголовке окна или F10 переключает между альбомом и виртуальной камерой."],
+    "uk": ["Альбом / Віртуальна камера", "Перемикач у заголовку вікна або F10 перемикає між альбомом і віртуальною камерою."],
+    "kk": ["Альбом / Виртуалды камера", "Тақырып жолағындағы ауыстырғыш немесе F10 альбом мен виртуалды камера арасында ауыстырады."],
+    "vi": ["Album / Camera ảo", "Nút gạt trên thanh tiêu đề, hoặc F10, chuyển giữa album và camera ảo."],
+    "id": ["Album / Kamera virtual", "Sakelar di bilah judul, atau F10, berpindah antara album dan kamera virtual."],
+    "zh": ["相簿 / 虛擬攝影機", "標題列上的切換開關或 F10 可在相簿與虛擬攝影機之間切換。"],
+    "zh-cn": ["相册 / 虚拟摄像头", "标题栏上的切换开关或 F10 可在相册与虚拟摄像头之间切换。"],
+    "ja": ["アルバム / 仮想カメラ", "タイトルバーのスイッチまたは F10 で、アルバムと仮想カメラを切り替えます。"],
+    "ko": ["앨범 / 가상 카메라", "제목 표시줄의 스위치나 F10으로 앨범과 가상 카메라 사이를 전환합니다."],
+    "bn": ["অ্যালবাম / ভার্চুয়াল ক্যামেরা", "টাইটেল বারের সুইচ বা F10 অ্যালবাম ও ভার্চুয়াল ক্যামেরার মধ্যে বদল করে।"],
+    "hi": ["एल्बम / वर्चुअल कैमरा", "टाइटल बार का स्विच या F10 एल्बम और वर्चुअल कैमरे के बीच बदलता है।"],
+    "ar": ["ألبوم / كاميرا افتراضية", "ينقلك المفتاح في شريط العنوان، أو F10، بين الألبوم والكاميرا الافتراضية."],
+    "he": ["אלבום / מצלמה וירטואלית", "המתג בשורת הכותרת, או F10, מעביר בין האלבום למצלמה הווירטואלית."],
+    "fa": ["آلبوم / دوربین مجازی", "کلید نوار عنوان یا F10 بین آلبوم و دوربین مجازی جابه‌جا می‌شود."],
+    "ur": ["البم / ورچوئل کیمرہ", "ٹائٹل بار کا سوئچ یا F10 البم اور ورچوئل کیمرے کے درمیان بدلتا ہے۔"]
+  };
+  Object.keys(sides).forEach(function (locale) {
+    if (!I18N[locale]) return;
+    I18N[locale].hk_sides = sides[locale][0];
+    I18N[locale].h_sides = sides[locale][1];
+  });
   Object.keys(text).forEach(function (locale) {
     var t = I18N[locale], n = text[locale];
     if (!t) return;
