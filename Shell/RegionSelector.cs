@@ -96,8 +96,18 @@ internal sealed class RegionSelector
     /// monitor a window fills, so two overlays can come up on the same one.</summary>
     internal bool WholeDesktop { get; init; }
 
+#if WINDOWS
+    /// <summary>Keeps one of the selector's windows out of screen captures, or a scene of the screen, the camera and a
+    /// recording would go dark with its shade. Linux has SelectorCover for that.</summary>
+    internal static void KeepOut(Window window) =>
+        window.SourceInitialized += (_, _) => Win32.SetWindowDisplayAffinity(new WindowInteropHelper(window).Handle, Win32.WDA_EXCLUDEFROMCAPTURE);
+#endif
+
     public Task<Win32.RECT?> RunAsync()
     {
+#if !WINDOWS
+        SelectorCover.Up(_frozen);
+#endif
         try
         {
             IEnumerable<Win32.RECT> parts = WholeDesktop ? [_frozen.Bounds] : _frozen.Monitors.Select(m => m.Bounds);
@@ -339,6 +349,9 @@ internal sealed class RegionSelector
             try { o.Close(); } catch { }
         }
         _overlays.Clear();
+#if !WINDOWS
+        SelectorCover.Down(_frozen);
+#endif
         _result.TrySetResult(rect);
     }
 }
@@ -410,6 +423,9 @@ internal sealed class RegionOverlay : Window
         root.Children.Add(_hint);
         Content = root;
 
+#if WINDOWS
+        RegionSelector.KeepOut(this);
+#endif
         SourceInitialized += (_, _) => PlaceOnMonitor();
         // A move onto a monitor with different scaling makes WPF apply a DPI-scaled size, so
         // place the window again once it lives on its own monitor.

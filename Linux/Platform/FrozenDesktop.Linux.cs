@@ -65,6 +65,16 @@ internal sealed partial class FrozenDesktop
         return new FrozenDesktop(screen, bgra, X11.Monitors(), Capturable(top), top, Services.CaptureSettings.WindowDialogs);
     }
 
+    /// <summary>Fills a picture of <paramref name="place"/>, black where it reaches past the desktop.</summary>
+    internal void CopyTo(Win32.RECT place, byte[] bgra)
+    {
+        var both = Win32.RECT.Intersect(place, Bounds);
+        if (!both.Equals(place)) Array.Clear(bgra);
+        for (int y = both.Top; y < both.Bottom; y++)
+            Buffer.BlockCopy(_pixels, ((y - Bounds.Top) * Bounds.Width + both.Left - Bounds.Left) * 4,
+                bgra, ((y - place.Top) * place.Width + both.Left - place.Left) * 4, both.Width * 4);
+    }
+
     /// <summary>KillerShot's open windows. A command line capture has only its own, which is never shown.</summary>
     private static IReadOnlyList<Avalonia.Controls.Window> OwnWindows =>
         Avalonia.Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime life ? []

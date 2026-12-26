@@ -81,6 +81,7 @@ internal static class Program
         saved.SetValue(null, Mode("Window"));
 
         CaptureBar(offered);
+        if (offered) LiveScreen();
         Requests(offered);
         TrayMenu(offered);
         MainWindow(offered);
@@ -93,14 +94,47 @@ internal static class Program
         return _failed;
     }
 
-    private static object Frozen(out object monitor)
+    // The shade of a capture being picked lies over the screen, and no Linux desktop keeps a window out of a picture. A
+    // scene of the screen and a recording show the desktop from before it until it is gone. There is no X server here, so
+    // reading the real screen throws, which tells the two apart.
+    private static void LiveScreen()
+    {
+        var pixels = new byte[1920 * 1080 * 4];
+        for (int i = 0; i < pixels.Length; i += 4) (pixels[i], pixels[i + 1], pixels[i + 3]) = ((byte)(i / 4 % 1920 / 8), (byte)(i / 4 / 1920 / 8), 255);
+        var place = Activator.CreateInstance(T("Native.Win32+RECT"), 800, 400, 1000, 500)!;
+        var grabber = Activator.CreateInstance(T("Capture.ScreenGrabber"), All, null, [place, false], null)!;
+        var picture = new byte[200 * 100 * 4];
+        string Read()
+        {
+            Array.Clear(picture);
+            try { if (!(bool)Parts.Run(grabber, "Grab", picture)!) return "nothing"; }
+            catch (TargetInvocationException) { return "the screen itself"; }
+            for (int y = 0; y < 100; y++)
+                for (int x = 0; x < 200; x++)
+                    if (picture[(y * 200 + x) * 4] != (800 + x) / 8 || picture[(y * 200 + x) * 4 + 1] != (400 + y) / 8) return $"something else at {x}, {y}";
+            return "the desktop from before";
+        }
+        string before = Read();
+        Say("without a capture, the screen itself is read", before == "the screen itself", before);
+        var selector = Activator.CreateInstance(T("Shell.RegionSelector"), All, null, [Frozen(out _, pixels), false, false, Mode("Region"), false], null)!;
+        Parts.Run(selector, "RunAsync");
+        Pump();
+        string during = Read();
+        Say("while a capture is picked, the picture is the desktop from before", during == "the desktop from before", during);
+        Parts.Run(selector, "Cancel");
+        string closing = Read();
+        Say("it still is while the desktop takes the shade away", closing == "the desktop from before", closing);
+        Say("then the screen itself is read again", Until(() => Read() == "the screen itself"), Read());
+    }
+
+    private static object Frozen(out object monitor, byte[]? pixels = null)
     {
         var rectangle = Activator.CreateInstance(T("Native.Win32+RECT"), 0, 0, 1920, 1080)!;
         monitor = Activator.CreateInstance(T("Capture.MonitorBounds"), IntPtr.Zero, rectangle, true)!;
         var monitors = Array.CreateInstance(monitor.GetType(), 1);
         monitors.SetValue(monitor, 0);
         var frozen = T("Capture.FrozenDesktop").GetConstructors(All).First(c => !c.IsStatic);
-        object?[] values = [rectangle, new byte[1920 * 1080 * 4], monitors, Array.CreateInstance(T("Capture.WindowBounds"), 0), .. frozen.GetParameters().Skip(4).Select(p => p.DefaultValue)];
+        object?[] values = [rectangle, pixels ?? new byte[1920 * 1080 * 4], monitors, Array.CreateInstance(T("Capture.WindowBounds"), 0), .. frozen.GetParameters().Skip(4).Select(p => p.DefaultValue)];
         return frozen.Invoke(values);
     }
 
@@ -580,9 +614,9 @@ internal static class Program
     }
 
     private static void Say(string where, bool wanted, bool seen) => Say(where + (wanted ? " offers Window" : " leaves Window out"), wanted == seen);
-    private static void Say(string what, bool ok)
+    private static void Say(string what, bool ok, string found = "")
     {
-        Console.WriteLine((ok ? "PASS " : "FAIL ") + what);
+        Console.WriteLine((ok ? "PASS " : "FAIL ") + what + (ok || found.Length == 0 ? "" : ": " + found));
         if (!ok) _failed++;
     }
 }

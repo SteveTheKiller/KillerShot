@@ -1,0 +1,69 @@
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Runtime.Loader;
+using System.Windows;
+using System.Windows.Interop;
+
+internal static class SelectorCapture
+{
+    private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+    private const uint ExcludedFromCapture = 0x11;
+    [DllImport("user32.dll")] private static extern bool GetWindowDisplayAffinity(IntPtr window, out uint affinity);
+
+    private static Assembly _app = null!;
+    private static int _failed;
+
+    private static Type T(string name) => Parts.Need(_app.GetType("KillerShot." + name), name);
+    private static object New(string type, params object?[] with) => Activator.CreateInstance(T(type), All & ~BindingFlags.Static, null, with, null)!;
+
+    private static void Say(string what, bool ok, object? detail = null)
+    {
+        Console.WriteLine((ok ? "PASS: " : "FAIL: ") + what + (ok || detail == null ? "" : ", " + detail));
+        if (!ok) _failed++;
+    }
+
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        string folder = Path.GetDirectoryName(args[0])!;
+        AssemblyLoadContext.Default.Resolving += (context, name) =>
+            File.Exists(Path.Combine(folder, name.Name + ".dll")) ? context.LoadFromAssemblyPath(Path.Combine(folder, name.Name + ".dll")) : null;
+        _app = AssemblyLoadContext.Default.LoadFromAssemblyPath(args[0]);
+        Parts.RunStatic(T("Settings"), "UseFolder", Directory.CreateDirectory(args[1]).FullName);
+        // The kit's dictionaries load by addresses inside the app, which this program stands in for.
+        typeof(Application).GetField("_resourceAssembly", All)!.SetValue(null, _app);
+        // The app itself never starts here. Only its styles are read.
+        var here = (Application)New("App");
+        here.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        Parts.Run(here, "InitializeComponent");
+
+        object rect = New("Native.Win32+RECT", 0, 0, 64, 64), monitor = New("Capture.MonitorBounds", IntPtr.Zero, rect, true);
+        var monitors = Array.CreateInstance(monitor.GetType(), 1);
+        monitors.SetValue(monitor, 0);
+        object frozen = New("Capture.FrozenDesktop", rect, new byte[64 * 64 * 4], monitors, Array.CreateInstance(T("Capture.WindowBounds"), 0), null, true);
+        object selector = New("Shell.RegionSelector", frozen, false, true, null, false);
+
+        // The first is a window that belongs in a picture, so the checks can tell the two kinds apart.
+        var windows = new (string Name, Window Window, bool Seen)[]
+        {
+            ("an ordinary window", new Window(), true),
+            ("the shade over a monitor", (Window)New("Shell.RegionOverlay", selector, rect, Parts.Run(frozen, "Crop", rect)), false),
+            ("the bar", (Window)New("Shell.CaptureBar", selector, monitor), false),
+        };
+        foreach (var (name, window, seen) in windows)
+        {
+            IntPtr handle = new WindowInteropHelper(window).EnsureHandle();
+            bool read = GetWindowDisplayAffinity(handle, out uint affinity);
+            Say($"{name} is {(seen ? "in" : "kept out of")} screen captures", read && affinity == (seen ? 0 : ExcludedFromCapture), $"affinity {affinity:x}");
+            // A scene of the screen slows down while only KillerShot's own windows change in it, so one that isn't in the
+            // picture must not count.
+            bool? counts = T("Scenes.ScreenFeed").GetMethod("InPicture", All)?.Invoke(null, [handle]) as bool?;
+            Say($"{name} {(seen ? "counts" : "doesn't count")} as a window in the picture", counts == seen, counts?.ToString() ?? "nothing looks");
+            Say($"{name} never showed", !window.IsVisible);
+        }
+        here.Shutdown();
+        Console.WriteLine(_failed == 0 ? "Selector capture: PASS" : $"Selector capture: {_failed} FAILED");
+        return _failed == 0 ? 0 : 1;
+    }
+}

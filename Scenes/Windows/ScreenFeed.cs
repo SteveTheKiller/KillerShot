@@ -117,13 +117,18 @@ internal sealed class ScreenFeed(Func<Win32.RECT?> find) : SceneFeed
         Win32.EnumWindows((window, _) =>
         {
             Win32.GetWindowThreadProcessId(window, out uint process);
-            if (process == (uint)Environment.ProcessId && Win32.IsWindowVisible(window) && !Win32.IsIconic(window)
+            if (process == (uint)Environment.ProcessId && Win32.IsWindowVisible(window) && !Win32.IsIconic(window) && InPicture(window)
                 && Win32.GetWindowRect(window, out var at) && !Win32.RECT.Intersect(at, _place).IsEmpty)
                 list.Add(new(at.Left - _place.Left, at.Top - _place.Top, at.Right - _place.Left, at.Bottom - _place.Top));
             return true;
         }, IntPtr.Zero);
         return [.. list];
     }
+
+    /// <summary>False for a window kept out of screen captures, such as the shade of a capture being picked. That one
+    /// covers whole monitors, so counting it would slow the source down to one picture a second.</summary>
+    internal static bool InPicture(IntPtr window) =>
+        !Win32.GetWindowDisplayAffinity(window, out uint affinity) || affinity != Win32.WDA_EXCLUDEFROMCAPTURE;
 
     protected override void Close()
     {

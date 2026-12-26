@@ -27,8 +27,34 @@ internal sealed class ScreenGrabber : IFrameGrabber
 
     public int Width => _stream?.Width ?? _rect.Width;
     public int Height => _stream?.Height ?? _rect.Height;
-    public bool Grab(byte[] bgra) => _stream?.Grab(bgra) ?? X11.GrabInto(_rect, _cursor, bgra);
+    public bool Grab(byte[] bgra) => SelectorCover.Fill(_rect, bgra) || (_stream?.Grab(bgra) ?? X11.GrabInto(_rect, _cursor, bgra));
     public void Dispose() => _stream?.Dispose();
+}
+
+/// <summary>
+/// While a capture is being picked, its shade lies over every monitor, and no Linux desktop can keep a window out of a
+/// picture. Whatever reads the screen gets the desktop as it was just before instead, so a scene, the camera and a
+/// recording stand still for that long and never go dark.
+/// </summary>
+internal static class SelectorCover
+{
+    /// <summary>How long a desktop can take to fade a closed window out, in milliseconds.</summary>
+    private const int Fades = 400;
+    private static FrozenDesktop? _before;
+
+    internal static void Up(FrozenDesktop before) => Volatile.Write(ref _before, before);
+
+    /// <summary>The selector has closed. One that opened since keeps its own desktop.</summary>
+    internal static void Down(FrozenDesktop before) =>
+        Task.Delay(Fades).ContinueWith(_ => Interlocked.CompareExchange(ref _before, null, before), TaskScheduler.Default);
+
+    /// <summary>False while nothing covers the screen, and it can be read itself.</summary>
+    internal static bool Fill(Win32.RECT place, byte[] bgra)
+    {
+        if (Volatile.Read(ref _before) is not { } before) return false;
+        before.CopyTo(place, bgra);
+        return true;
+    }
 }
 
 /// <summary>Windows' per-monitor duplication path; X11 has one screen to read, so recording always uses ScreenGrabber.</summary>
