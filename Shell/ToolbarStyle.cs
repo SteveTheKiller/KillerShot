@@ -277,8 +277,8 @@ namespace KillerShot.Shell
         {
             var styles = ToolbarStyleTiles().ToList();
             yield return styles[0].Append(new CardTile("\uE771", Loc("Str_Toolbar_Customize"), null, OpenCustomizeToolbar));
-            yield return styles[1].Append(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
-                { Checked = _toolbarHidden, Drawing = KillerFamily.Controls.IconDrawing.EyeOff });
+            yield return styles[1].Append(new CardTile("\uE73F", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
+                { Checked = _toolbarHidden, Drawing = KillerFamily.Controls.IconDrawing.HideBar });
         }
 
         /// <summary>The icon size and text choice tiles, two groups.</summary>

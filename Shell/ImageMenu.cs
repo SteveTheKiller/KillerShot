@@ -32,7 +32,7 @@ public partial class MainWindow
             new(glyph, Loc(key), keys, () => RunImageCommand(action), mirror, has);
         return
         [
-            [Tile("\uE77F", "Str_Img_Paste", "Ctrl+V", PasteIntoPicture), Tile("\uE8B9", "Str_Img_InsertFile", "Ctrl+Shift+O", InsertImageFile),
+            [Tile("\uE77F", "Str_Img_Paste", "Ctrl+V", PasteIntoPicture), Tile("\uEB9F", "Str_Img_InsertFile", "Ctrl+Shift+O", InsertImageFile),
              ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ResizeRows(), has)],
             [Tile("\uE7AD", "Str_Img_RotateLeft", "Ctrl+G", RotateLeft, mirror: true), Tile("\uE7AD", "Str_Img_RotateRight", "Ctrl+H", RotateRight),
              Tile("\uE7A8", "Str_Img_AutoCrop", "Ctrl+T", TrimBorder)],

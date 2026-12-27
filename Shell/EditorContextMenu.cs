@@ -57,7 +57,7 @@ public partial class MainWindow
         MenuItem ToolRow(string id, bool isChecked)
         {
             var unit = _toolbarUnits.Single(u => u.Id == id);
-            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id),
+            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id, Controls.MenuIcons.Size),
                 InputGestureText = ShortcutFor(unit.Main) ?? "", IsEnabled = unit.Main.IsEnabled, IsCheckable = true, IsChecked = isChecked };
             item.Click += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
             {
@@ -97,7 +97,7 @@ public partial class MainWindow
         foreach (string id in new[] { "fit", "actualsize" })
         {
             var unit = _toolbarUnits.Single(u => u.Id == id);
-            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id), InputGestureText = ShortcutFor(unit.Main) ?? "", IsEnabled = unit.Main.IsEnabled };
+            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id, Controls.MenuIcons.Size), InputGestureText = ShortcutFor(unit.Main) ?? "", IsEnabled = unit.Main.IsEnabled };
             item.Click += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
             {
                 if (unit.Main.IsEnabled) unit.Main.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, unit.Main));

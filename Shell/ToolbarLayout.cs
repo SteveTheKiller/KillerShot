@@ -347,8 +347,8 @@ namespace KillerShot.Shell
             if (_toolbarHidden)
             {
                 bar.Add(ShotCards.Flyout("\uE771", Loc("Str_Toolbar_Header"), null, ToolbarStyleRows()));
-                bar.Add(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
-                    { Checked = true, Drawing = KillerFamily.Controls.IconDrawing.EyeOff });
+                bar.Add(new CardTile("\uE73F", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
+                    { Checked = true, Drawing = KillerFamily.Controls.IconDrawing.HideBar });
             }
             MoreMenu.Items.Add(ShotCards.Grid(MoreMenu, buttons, bar));
         }
@@ -377,14 +377,14 @@ namespace KillerShot.Shell
         };
 
         /// <summary>A unit's icon for a list row: its glyph, or the drawn color and width icons.</summary>
-        private FrameworkElement ToolbarUnitIcon(string id)
+        private FrameworkElement ToolbarUnitIcon(string id, double size = 14)
         {
             ToolbarUnit unit = _toolbarUnits.First(u => u.Id == id);
-            FrameworkElement icon = DrawnIcon(unit.Main) is { } drawn ? drawn(14) : new KillerFamily.Accessibility.Glyph
+            FrameworkElement icon = DrawnIcon(unit.Main) is { } drawn ? drawn(size) : new KillerFamily.Accessibility.Glyph
             {
                 Text = ToolbarGlyph(unit.Glyph),
                 FontFamily = MdlFont,
-                FontSize = 14,
+                FontSize = size,
             };
             icon.HorizontalAlignment = HorizontalAlignment.Center;
             icon.VerticalAlignment = VerticalAlignment.Center;

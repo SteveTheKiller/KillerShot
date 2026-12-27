@@ -557,8 +557,8 @@ public partial class MainWindow
                 Studio.Set.Add(scene.Duplicate(Studio.Set.NameFor(scene.Name)));
                 Studio.Edited();
             }),
-            new CardTile("", Loc("Str_CustomizeToolbar_MoveUp"), null, () => MoveScene(scene, at - 1), false, at > 0),
-            new CardTile("", Loc("Str_CustomizeToolbar_MoveDown"), null, () => MoveScene(scene, at + 1), false, at < Studio.Set.Scenes.Count - 1),
+            new CardTile("", Loc("Str_CustomizeToolbar_MoveUp"), null, () => MoveScene(scene, at - 1), false, at > 0) { Glyph = "\uE74A" },
+            new CardTile("", Loc("Str_CustomizeToolbar_MoveDown"), null, () => MoveScene(scene, at + 1), false, at < Studio.Set.Scenes.Count - 1) { Glyph = "\uE74B" },
         ]));
     }
 
