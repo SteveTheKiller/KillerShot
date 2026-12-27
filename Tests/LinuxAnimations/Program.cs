@@ -218,6 +218,19 @@ internal static class Program
         });
         Say($"on: a prompt fades out and keeps its first answer ({said})", still && said);
 
+        // The album manager borrows its body from the main window, and gives it back once it is gone.
+        var body = (Control)Parts.Get(window, "LibrarySettingsScroll");
+        DispatcherTimer.RunOnce(() =>
+        {
+            var albums = (Window)Parts.Get(window, "TestAlbumsDialog");
+            albums.Close();
+            still = albums.IsVisible && TopLevel.GetTopLevel(body) == albums;
+        }, TimeSpan.FromMilliseconds(400));
+        using (DispatcherTimer.Run(() => { AvaloniaHeadlessPlatform.ForceRenderTimerTick(); return true; }, TimeSpan.FromMilliseconds(16)))
+            Parts.Run(window, "ShowLibrarySettings");
+        Say("on: the album manager fades out with its body in it, and the body comes home",
+            still && Parts.Try(window, "TestAlbumsDialog") == null && ReferenceEquals(body.Parent, Parts.Get(window, "LibrarySettingsHome")));
+
         // The details pane of the Files page.
         Parts.Run(library, "SetView", "files");
         Wait(800);

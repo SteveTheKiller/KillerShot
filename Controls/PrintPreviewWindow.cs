@@ -126,7 +126,7 @@ internal sealed class PrintPreviewWindow : Window
         grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush"); grain.SetResourceReference(OpacityProperty, "GrainOpacity");
         grain.SetResourceReference(VisibilityProperty, "FilmGrainVisibility"); layers.Children.Add(grain);
         layers.Children.Add(contents);
-        var card = new PickerBorder { Margin = new Thickness(12), BorderThickness = new Thickness(1), Child = layers };
+        var card = new PickerBorder { Margin = new Thickness(12), BorderThickness = new Thickness(1), Child = layers, Opacity = 0 };   // fades in once loaded
         card.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
         card.SetResourceReference(Border.BorderBrushProperty, "AppBorderBrush");
         card.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");

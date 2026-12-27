@@ -84,6 +84,7 @@ namespace KillerShot.Shell
 
         private void LibrarySettingsPopup_PreviewKeyDown(object sender, KeyEventArgs e)
         {
+            if (_albumsDialog?.Leaving == true) { e.Handled = true; return; }   // a prompt opened now would go with it
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.N) { e.Handled = true; AlbumNew_Click(sender, e); return; }
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.O) { e.Handled = true; AlbumImport_Click(sender, e); return; }
             if (e.Key == Key.F2) { e.Handled = true; AlbumRename_Click(sender, e); return; }

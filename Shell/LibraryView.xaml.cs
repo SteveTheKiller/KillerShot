@@ -262,6 +262,7 @@ namespace KillerShot.Shell
         // ============================================================
 
         private bool _pendingShown;
+        private bool _pendingWithPage;   // back from Files: the notice is there with the page, as a page switch is instant
         private int _pendingSlide;   // the newest one; an older one that ends late does nothing
 
         /// <summary>The notice of captures that wait to be saved, or none. It slides open and shut above the album, which
@@ -300,6 +301,7 @@ namespace KillerShot.Shell
                 _dirty = false;
                 HideBusy();
                 ShowPending(0, animate: false);   // the album's notice, on the page that just left
+                _pendingWithPage = true;
                 UpdateFilesCount();
                 if (Files.Navigation.CurrentFolder.Length == 0)
                     NavigateFilesSource(initialize: true);
@@ -325,7 +327,8 @@ namespace KillerShot.Shell
                 BigFlow.Items = [];
             }
             _dirty = false;
-            ShowPending(CaptureLibrary.PendingCount);
+            ShowPending(CaptureLibrary.PendingCount, animate: !_pendingWithPage);
+            _pendingWithPage = false;
             var startup = StartupReader();
             RetryPendingBtn.IsEnabled = startup.IsOpen;
             if (!startup.IsOpen && !startup.Opening.IsCompleted)
