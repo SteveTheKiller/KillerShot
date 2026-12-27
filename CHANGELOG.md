@@ -25,12 +25,13 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
 - KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.
 - Exit works while you pick what to capture. When the album can't be saved, it asks whether to quit anyway. It did nothing in both cases.
+- On Windows, uninstalling your account's copy no longer turns off Start with Windows for a copy that stays installed for everyone.
 - Print Screen responds faster while KillerShot reads the text in many new pictures for the album's search.
 - On Windows, the area that drags the window ends where the title bar does. It ran 8 pixels down into the toolbar and the page, so a click there took hold of the window instead.
 - On Linux, a maximized window stays maximized after a capture and when you open it again from the tray icon or the app menu. A tall window keeps its height, and under Wayland the window comes to the front.
 - Under Wayland with more than one monitor, a Monitor capture from a key or the tray shows them all, and you click the one you want. It always took the one at the top left.
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
-- On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start, and what to do when the desktop refuses a capture. It also says so when no file manager can be found, or when you start it again and the running copy doesn't answer. On a desktop without notifications, its warnings come in a small window instead of getting lost.
+- On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start, and what to do when the desktop refuses a capture. On a desktop without notifications, its warnings come in a small window instead of getting lost.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs. Stop works while the camera waits for your password, and Properties in Files no longer freezes the window.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
@@ -48,12 +49,11 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - A translation file given with `--lang-file` loads even when it has texts KillerShot no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
-- On Windows, uninstalling your account's copy no longer turns off Start with Windows for a copy that stays installed for everyone.
 - On Linux, the letters and marks in the window are smoothed in gray, as on Windows. The title bar's buttons had colored edges.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
-- A dialog's main button is filled with the accent color, and one that deletes or discards something is red. Where that can't be undone, Enter now answers Cancel. Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. Every button changes under the mouse too, in every theme, where some hardly did.
 
 ### Changed
+- Buttons are easier to tell apart: a dialog's main button is filled with the accent color, one that deletes or discards is red, and the others are a solid gray. Where deleting can't be undone, Enter now answers Cancel.
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.
 - On Windows and Linux, Files and the file picker show Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
@@ -65,13 +65,13 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 ### Added
 - In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
 - A switch in the title bar goes between your album and the virtual camera, and F10 now goes both ways too. It replaces the Scenes icon in the sidebar.
-- In Scenes, a film camera's shutter release at the foot of the panel takes a picture of the scene (Space or Ctrl+T) and puts it in your album. The self timer lever beside it counts down 3, 5 or 10 seconds in large numbers over the scene first, so you can be in it yourself. Escape cancels it. The Pause key takes it from any program, with KillerShot in the tray too, and the self timer counts down in a small card on your screen. Capture Settings can change that key.
+- In Scenes, a film camera's shutter release at the foot of the panel takes a picture of the scene (Space or Ctrl+T) and puts it in your album. The self timer lever beside it counts down 3, 5 or 10 seconds first, so you can be in it yourself. The Pause key takes it from any program, with the count in a small card on your screen, and Capture Settings can change that key.
 - In Scenes, a webcam that makes you too bright, or keeps changing, can have a fixed exposure: turn off Automatic exposure and set it yourself. It's there for webcams that allow it, and goes back to automatic when KillerShot closes the webcam.
 - In Scenes, text can have any font on your PC, Bold, an outline in your own color and width, and a drop shadow. When a scene's font isn't installed, its text shows in Plain and the panel says so.
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.
 - On Windows and Linux, the file picker shows the picture you select beside the list when you open or insert one.
 - On Windows and Linux, the sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the page when the mouse rests at that edge. The card opens anywhere on that strip, not only on the icons.
-- App Settings has an Animations switch. With it off, menus, sidebars and dialogs appear at once. It's KillerShot's own choice now, not the one in Windows or in your Linux desktop. With it on, dialogs also fade out, and the details pane in Files slides in and out.
+- App Settings has an Animations switch. With it off, menus, sidebars and dialogs appear at once, whatever Windows or your Linux desktop is set to. With it on, dialogs also fade out as they close.
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, where Size and Move also work with the arrow keys, and the mouse's Back and Forward buttons work. Under Wayland, Move needs the mouse.
 
 ## [2.0.1] - 2026-12-23
