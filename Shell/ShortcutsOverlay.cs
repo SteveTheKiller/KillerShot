@@ -32,7 +32,7 @@ namespace KillerShot.Shell
         /// View is zoom, Nav is the tools, Edit is editing, File is files and capture. Every name
         /// here needs its brush in every theme, or the group is drawn in black.</summary>
         private enum KsCat { View, Nav, Edit, File, Help }
-        private enum KsLayer { Base, Ctrl, Alt, CtrlShift }
+        private enum KsLayer { Base, Ctrl, CtrlShift, Shift, Alt, AltShift, CtrlAlt }
 
         /// <summary>
         /// One binding. <paramref name="Caps"/> are the map key ids it should light (the ids in
@@ -45,7 +45,9 @@ namespace KillerShot.Shell
             public readonly string LabelKey = labelKey;    // Str_* resource key
             public readonly KsCat Cat = cat;
             public KsLayer Layer => Keys.StartsWith("Ctrl+Shift+") ? KsLayer.CtrlShift
-                : Keys.StartsWith("Alt+") ? KsLayer.Alt : ctrl ? KsLayer.Ctrl : KsLayer.Base;
+                : Keys.StartsWith("Ctrl+Alt+") ? KsLayer.CtrlAlt : Keys.StartsWith("Alt+Shift+") ? KsLayer.AltShift
+                : Keys.StartsWith("Alt+") ? KsLayer.Alt : Keys.StartsWith("Shift+") ? KsLayer.Shift
+                : ctrl ? KsLayer.Ctrl : KsLayer.Base;
             public readonly string[] Caps = caps;      // map key ids to light
         }
 
@@ -61,8 +63,8 @@ namespace KillerShot.Shell
             new("Ctrl+Shift+Plus / Minus / 0", "Str_KS_AppSize", KsCat.View, true, "Equals", "Minus", "D0"),
             new("Ctrl+Shift+1-6","Str_KS_ToolbarStyle", KsCat.View, true, "D1", "D2", "D3", "D4", "D5", "D6"),
             new("Alt+M",    "Str_Toolbar_Hide",  KsCat.View, false, "M"),
-            new("Alt+Shift+G", "Str_Theme_FilmGrain", KsCat.View, false),
-            new("Alt+Shift+Arrows", "Str_KS_DockStrip", KsCat.View, false),
+            new("Alt+Shift+G", "Str_Theme_FilmGrain", KsCat.View, false, "G"),
+            new("Alt+Shift+Arrows", "Str_KS_DockStrip", KsCat.View, false, "Left", "Up", "Right", "Down"),
             // Controls/AltDrag.cs: every window, mouse gestures, so no keycap to light.
             new("Alt+drag", "Str_KS_MoveWindow", KsCat.View, false),
             new("Alt+right-drag", "Str_KS_ResizeWindow", KsCat.View, false),
@@ -72,7 +74,7 @@ namespace KillerShot.Shell
             new("F8",       "Str_Lib_ViewTimeline", KsCat.View, false, "F8"),
             new("F9",       "Str_Sidebar_Title",    KsCat.View, false, "F9"),
             new("F10",      "Str_KS_Sides",         KsCat.View, false, "F10"),
-            new("Ctrl+Alt+1-9", "Str_KS_Scene",     KsCat.View, false),
+            new("Ctrl+Alt+1-9", "Str_KS_Scene",     KsCat.View, false, "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"),
             new("Ctrl+K",   "Str_KS_Camera",        KsCat.View, true, "K"),
             new("Space",    "Str_Scene_TakePicture", KsCat.View, false, "Space"),
             new("Ctrl+T",   "Str_Scene_TakePicture", KsCat.View, true, "T"),
@@ -111,7 +113,7 @@ namespace KillerShot.Shell
             new("Ctrl+Arrows", "Str_KS_ResizeMark", KsCat.Edit, true, "Left", "Up", "Right", "Down"),
             new("Tab or Shift+Tab", "Str_KS_NextMark", KsCat.Edit, false, "Tab"),
             new("Enter",    "Str_KS_PlaceMark", KsCat.Edit, false, "Enter"),
-            new("Shift+Enter", "Str_KS_NewLine", KsCat.Edit, false),
+            new("Shift+Enter", "Str_KS_NewLine", KsCat.Edit, false, "Enter"),
             new("Ctrl+H",   "Str_Img_RotateRight", KsCat.Edit, true, "H"),
             new("Ctrl+G",   "Str_Img_RotateLeft",  KsCat.Edit, true, "G"),
             new("Ctrl+Shift+H", "Str_Img_FlipH",   KsCat.Edit, true, "H"),
@@ -137,10 +139,10 @@ namespace KillerShot.Shell
             new("Ctrl+Shift+Q", "Str_TT_QrReading", KsCat.File, true, "Q"),
             new("Ctrl+Shift+P", "Str_Scroll_Title", KsCat.File, true, "P"),
             new("Ctrl+Shift+T", "Str_Ocr_Region", KsCat.File, true, "T"),
-            new("Alt+1…9", "Str_Region_Saved", KsCat.File, false),
+            new("Alt+1…9", "Str_Region_Saved", KsCat.File, false, "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"),
             new("Ctrl+Shift+X", "Str_Tray_Exit", KsCat.File, true, "X"),
             new("Ctrl+Delete", "Str_Review_Discard", KsCat.File, true, "Del"),
-            new("Ctrl+Alt+,", "Str_TT_CaptureSettings", KsCat.View, false),
+            new("Ctrl+Alt+,", "Str_TT_CaptureSettings", KsCat.View, false, "Comma"),
             new("Ctrl+Shift+,", "Str_TT_VideoSettings", KsCat.View, true, "Comma"),
             new("Ctrl+Shift+L", "Str_Btn_Library", KsCat.View, true, "L"),
             new("Ctrl+Shift+N", "Str_Lib_NewCollection", KsCat.File, true, "N"),
@@ -148,8 +150,8 @@ namespace KillerShot.Shell
             new("F2",       "Str_Lib_Note",       KsCat.File, false, "F2"),
             new("Ctrl+E",   "Str_Lib_ShowInExplorer", KsCat.File, true, "E"),
             new("Del",      "Str_KS_DeleteCapture", KsCat.File, false, "Del"),
-            new("Alt+Shift+T", "Str_TT_Theme",    KsCat.View, false),
-            new("Alt+Shift+L", "Str_TT_Language", KsCat.View, false),
+            new("Alt+Shift+T", "Str_TT_Theme",    KsCat.View, false, "T"),
+            new("Alt+Shift+L", "Str_TT_Language", KsCat.View, false, "L"),
 
             new("F1",       "Str_KS_ThisList", KsCat.Help, false, "F1"),
             new("F12",      "Str_KS_About",    KsCat.Help, false, "F12"),
@@ -158,7 +160,7 @@ namespace KillerShot.Shell
         ];
 
         /// <summary>The fixed bindings plus the global capture shortcuts that work now.
-        /// A shortcut the map cannot show (Shift, Win, or another key) still appears on the list.</summary>
+        /// A shortcut the map cannot show (Win, all three modifiers, or another key) still appears on the list.</summary>
         private IEnumerable<KsBinding> KsAll
         {
             get
@@ -183,8 +185,10 @@ namespace KillerShot.Shell
                     var mods = sc.Modifiers & ~KillerShot.Native.Win32.MOD_NOREPEAT;
                     if (sc.Key == Shortcut.VkPause && mods == 0) { yield return new KsBinding(sc.Short, key, KsCat.File, false, "Pause"); continue; }
                     bool mappable = sc.Key == KillerShot.Native.Win32.VK_SNAPSHOT &&
-                        (mods == 0 || mods == KillerShot.Native.Win32.MOD_CONTROL || mods == KillerShot.Native.Win32.MOD_ALT ||
-                         mods == (KillerShot.Native.Win32.MOD_CONTROL | KillerShot.Native.Win32.MOD_SHIFT));
+                        mods is 0 or KillerShot.Native.Win32.MOD_CONTROL or KillerShot.Native.Win32.MOD_ALT or KillerShot.Native.Win32.MOD_SHIFT
+                            or (KillerShot.Native.Win32.MOD_CONTROL | KillerShot.Native.Win32.MOD_SHIFT)
+                            or (KillerShot.Native.Win32.MOD_ALT | KillerShot.Native.Win32.MOD_SHIFT)
+                            or (KillerShot.Native.Win32.MOD_CONTROL | KillerShot.Native.Win32.MOD_ALT);
                     yield return mappable
                         ? new KsBinding(sc.Short, key, KsCat.File, (mods & KillerShot.Native.Win32.MOD_CONTROL) != 0, "PrtSc")
                         : new KsBinding(sc.Short, key, KsCat.File, false);
@@ -409,6 +413,9 @@ namespace KillerShot.Shell
             KsLayerCtrl.Tag = _ksLayer == KsLayer.Ctrl ? "on" : null;
             KsLayerAlt.Tag = _ksLayer == KsLayer.Alt ? "on" : null;
             KsLayerCtrlShift.Tag = _ksLayer == KsLayer.CtrlShift ? "on" : null;
+            KsLayerShift.Tag = _ksLayer == KsLayer.Shift ? "on" : null;
+            KsLayerAltShift.Tag = _ksLayer == KsLayer.AltShift ? "on" : null;
+            KsLayerCtrlAlt.Tag = _ksLayer == KsLayer.CtrlAlt ? "on" : null;
         }
 
         /// <summary>Reads out the hovered key. Rebuilt with the board, so it is re-created on every
@@ -417,12 +424,13 @@ namespace KillerShot.Shell
 
         private KsLayer _ksLayer;
 
-        /// <summary>Every text on the keyboard map's caps for the plain or Ctrl layer, for self-tests.</summary>
-        internal IReadOnlyList<string> TestMapTexts(bool ctrl)
+        /// <summary>Every text on the keyboard map's caps after a click on the layer button that reads
+        /// <paramref name="layer"/>, for self-tests. Nothing when there is no such button.</summary>
+        internal IReadOnlyList<string> TestMapTexts(string layer)
         {
-            _ksLayer = ctrl ? KsLayer.Ctrl : KsLayer.Base;
-            BuildKeyboardMap();
             var texts = new List<string>();
+            if (((Panel)KsLayerBase.Parent).Children.OfType<Button>().FirstOrDefault(b => Equals(b.Content, layer)) is not { } tab) return texts;
+            tab.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, tab));
             void Walk(DependencyObject node)
             {
                 if (node is TextBlock { Text: { Length: > 0 } t }) texts.Add(t);
@@ -436,6 +444,9 @@ namespace KillerShot.Shell
         private void KsLayerCtrl_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Ctrl; BuildKeyboardMap(); }
         private void KsLayerAlt_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Alt; BuildKeyboardMap(); }
         private void KsLayerCtrlShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.CtrlShift; BuildKeyboardMap(); }
+        private void KsLayerShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.Shift; BuildKeyboardMap(); }
+        private void KsLayerAltShift_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.AltShift; BuildKeyboardMap(); }
+        private void KsLayerCtrlAlt_Click(object sender, RoutedEventArgs e) { _ksLayer = KsLayer.CtrlAlt; BuildKeyboardMap(); }
 
         /// <summary>
         /// One keycap, built to KillerPDF's geometry exactly - KeyboardMapOverlay.cs BuildKeyboardView

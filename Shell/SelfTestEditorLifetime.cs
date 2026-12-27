@@ -59,10 +59,11 @@ internal static class SelfTestEditorLifetime
         var editor = App.Instance.EditorWindow ?? throw new InvalidOperationException("No editor window.");
         string L(string key) => (string)Application.Current.FindResource(key);
         bool Shown(IReadOnlyList<string> texts, string key) => texts.Any(t => t.Contains(L(key), StringComparison.Ordinal));
-        var ctrl = editor.TestMapTexts(ctrl: true);
-        var plain = editor.TestMapTexts(ctrl: false);
-        var missing = new[] { ("Str_Img_Margin", ctrl), ("Str_Lib_MoveTo", ctrl), ("Str_KS_EditText", plain), ("Str_Lib_Note", plain),
-            ("Str_KS_Delete", plain), ("Str_KS_DeleteCapture", plain) }.Where(p => !Shown(p.Item2, p.Item1)).Select(p => p.Item1).ToArray();
+        var missing = new[] { ("CTRL", "Str_Img_Margin"), ("CTRL", "Str_Lib_MoveTo"), ("BASE", "Str_KS_EditText"), ("BASE", "Str_Lib_Note"),
+            ("BASE", "Str_KS_Delete"), ("BASE", "Str_KS_DeleteCapture"), ("ALT", "Str_Region_Saved"), ("SHIFT", "Str_KS_NewLine"),
+            ("ALT+SHIFT", "Str_Theme_FilmGrain"), ("ALT+SHIFT", "Str_KS_DockStrip"), ("ALT+SHIFT", "Str_TT_Theme"), ("ALT+SHIFT", "Str_TT_Language"),
+            ("CTRL+ALT", "Str_KS_Scene"), ("CTRL+ALT", "Str_TT_CaptureSettings") }
+            .Where(p => !Shown(editor.TestMapTexts(p.Item1), p.Item2)).Select(p => p.Item1 + " " + p.Item2).ToArray();
         if (missing.Length > 0) throw new InvalidOperationException("The keyboard map dropped: " + string.Join(", ", missing));
     }
 
