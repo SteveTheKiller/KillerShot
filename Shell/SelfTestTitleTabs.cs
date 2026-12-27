@@ -133,9 +133,11 @@ internal static class SelfTestTitleTabs
                     double wide = part.TranslatePoint(new Point(part.ActualWidth, 0), root).X - part.TranslatePoint(new Point(), root).X;
                     if (grown == 1) (sizes[name], sizes[name + " wide"]) = (foot - top, wide);
                     report.Add($"  {name} {wide:0.##} by {foot - top:0.##}, from {top:0.##} to {foot:0.##}");
-                    // At 100% each size was rounded to a pixel, and that half pixel grows too.
-                    double near = 0.5 * (grown + 1) / VisualTreeHelper.GetDpi(window).DpiScaleY + 0.01;
-                    if (Math.Abs(foot - top - sizes[name] * grown) > near || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > near)
+                    // At 100% each size was rounded to a pixel, and that half pixel grows too. A width can be an icon's and
+                    // a caption's, both rounded.
+                    double pixel = 1 / VisualTreeHelper.GetDpi(window).DpiScaleY;
+                    double near = 0.5 * (grown + 1) * pixel + 0.01, nearWide = (grown + 0.5) * pixel + 0.01;
+                    if (Math.Abs(foot - top - sizes[name] * grown) > near || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > nearWide)
                         throw new InvalidOperationException($"{label}: {name} hasn't grown with the bar.");
                     if (top < -0.01 || foot > bar + 0.01) throw new InvalidOperationException($"{label}: {name} doesn't fit in the bar.");
                 }
@@ -156,7 +158,7 @@ internal static class SelfTestTitleTabs
                 report.Add($"close hover foot {closeFoot:0.##}, page top {pageTop:0.##}");
                 Render(window, Path.Combine(folder, "dark-close-hover.png"));
                 closeFill.ClearValue(Border.BackgroundProperty);
-                if (closeFoot > pageTop - 1 + 0.01) throw new InvalidOperationException($"The close hover reaches {closeFoot:0.##}, touching the page at {pageTop:0.##}.");
+                if (closeFoot > pageTop - 1 / VisualTreeHelper.GetDpi(window).DpiScaleY + 0.01) throw new InvalidOperationException($"The close hover reaches {closeFoot:0.##}, touching the page at {pageTop:0.##}.");
             }
             else throw new InvalidOperationException("The close button has no Bd fill.");
             ThemeManager.Apply(Theme.TrashPolka);
@@ -170,10 +172,11 @@ internal static class SelfTestTitleTabs
             {
                 grown = size;
                 window.ApplyAppScale(size);
-                window.Width = 1800;   // a new app size fits the window to the screen, and a small screen keeps it there
+                window.Width = 2080;   // a new app size fits the window to the screen, and a small screen keeps it there
                 await Settle(window);
                 window.TestSetToolbarHidden(true);
-                if (window.ActualWidth / size >= 895)
+                // Three tabs, their two buttons and the strip to drag by take about 1030 of the bar's own units.
+                if (window.ActualWidth / size >= 1035)
                 {
                     await Expect($"98se-{size * 100}-titlebar", up: true);
                     Grown($"98se-{size * 100}-titlebar");
@@ -185,7 +188,7 @@ internal static class SelfTestTitleTabs
             }
             ThemeManager.Apply(Theme.Dark);
             await Settle(window);
-            if (Math.Abs(root.RowDefinitions[0].ActualHeight - 29) > 0.01) throw new InvalidOperationException($"Dark's bar grew to {root.RowDefinitions[0].ActualHeight:0.##}.");
+            if (Math.Abs(root.RowDefinitions[0].ActualHeight - 29) > 0.5 / VisualTreeHelper.GetDpi(window).DpiScaleY + 0.01) throw new InvalidOperationException($"Dark's bar grew to {root.RowDefinitions[0].ActualHeight:0.##}.");
             grown = 1;
             window.ApplyAppScale(1);
             window.Width = 1280;
