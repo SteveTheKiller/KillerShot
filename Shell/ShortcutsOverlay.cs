@@ -429,8 +429,8 @@ namespace KillerShot.Shell
         internal IReadOnlyList<string> TestMapTexts(string layer)
         {
             var texts = new List<string>();
-            if (((Panel)KsLayerBase.Parent).Children.OfType<Button>().FirstOrDefault(b => Equals(b.Content, layer)) is not { } tab) return texts;
-            tab.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, tab));
+            if ((KsLayerBase.Parent as Panel)?.Children.OfType<Button>().FirstOrDefault(b => Equals(b.Content, layer)) is not { } tab) return texts;
+            tab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent, tab));
             void Walk(DependencyObject node)
             {
                 if (node is TextBlock { Text: { Length: > 0 } t }) texts.Add(t);
