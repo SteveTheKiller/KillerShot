@@ -41,7 +41,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click. Under Wayland you can also click a row that a tooltip covers.
 - On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.
 - On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them.
-- On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.
+- On Linux, a right-click in a text box opens the card with Cut, Copy and Paste. Menu rows such as Resize have their icons, and so do the play mark on a recording and the mark on a picture with a QR code.
 - On Linux, a right-click on a collection opens one menu instead of two. In Arabic, Hebrew, Persian and Urdu, menus open at the pointer or beside their button, and a period behind a name or a number no longer jumps to its right.
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.

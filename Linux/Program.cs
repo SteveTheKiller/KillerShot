@@ -195,6 +195,7 @@ static class Program
             var faces = new Dictionary<string, FontFamily>
             {
                 ["Segoe MDL2 Assets"] = new("avares://KillerShot/Fonts/#Killer Icons"),
+                ["Segoe Fluent Icons"] = new("avares://KillerShot/Fonts/#Killer Icons"),
                 ["Marlett"] = new("avares://KillerShot/Fonts/#Killer Icons"),
             };
             // The Windows faces the themes name, as their closest faces here. One that is installed keeps its name: the system also

@@ -93,6 +93,22 @@ internal static class Program
             Say($"at {size} pixels a folder is the drawing for {size}", (Parts.RunStatic(art, "Picture", "folder_icon", size) as IImage)?.Size.Width == size);
         Say("the recents button has its picture", Name(Source(Parts.Get(view, "RecentsIcon"))) == "recents_icon");
 
+        // Windows has two icon fonts, and the app names both. A Linux desktop has neither, so both have to be the app's own.
+        foreach (var (called, mark) in new[] { ("a recording's play mark", "VideoMark"), ("a picture's QR mark", "QrMark") })
+        {
+            var card = (Control)Parts.Need(Parts.RunStatic(T("Controls." + mark), "Wrap", new Border { Width = 120, Height = 80 }, true));
+            window.Content = card;
+            Settle();
+            Say(called + " has its icon", DrawsIcon(card.GetVisualDescendants().OfType<TextBlock>().Single(), mark));
+        }
+        foreach (string icon in new[] { "\uE768", "\uE8B7", "\uE72E" })
+        {
+            var text = new TextBlock { Text = icon, FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 16, Foreground = Brushes.White };
+            window.Content = text;
+            Settle();
+            Say($"the icon {(int)icon[0]:X} is drawn in either font", DrawsIcon(text, $"icon-{(int)icon[0]:X}"));
+        }
+
         Directory.Delete(work, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
@@ -110,6 +126,26 @@ internal static class Program
                 if (wrong.Length == 0) break;
             }
             Say(what + (wrong.Length == 0 ? "" : ", but " + string.Join(", ", wrong)), wrong.Length == 0);
+        }
+
+        // The text's own font draws the same picture as the icon font the rest of the app uses, and that isn't an empty one.
+        bool DrawsIcon(TextBlock text, string name)
+        {
+            Shoot(name);
+            byte[] own = Pixels();
+            text.FontFamily = new FontFamily("Segoe MDL2 Assets");
+            Settle();
+            byte[] icon = Pixels();
+            text.Text = "";
+            Settle();
+            return own.AsSpan().SequenceEqual(icon) && !icon.AsSpan().SequenceEqual(Pixels());
+        }
+
+        byte[] Pixels()
+        {
+            using var stream = new MemoryStream();
+            Parts.Need(window.CaptureRenderedFrame()).Save(stream, new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+            return stream.ToArray();
         }
 
         void Shoot(string name)

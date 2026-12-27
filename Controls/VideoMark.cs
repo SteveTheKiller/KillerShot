@@ -14,7 +14,7 @@ internal static class VideoMark
         if (!isVideo) return image;
         var grid = new Grid();
         grid.Children.Add(image);
-        var glyph = new TextBlock { Text = "", FontFamily = new FontFamily("Segoe Fluent Icons"), FontSize = 14,
+        var glyph = new TextBlock { Text = "", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 14,
             Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             Margin = new Thickness(2, 0, 0, 0) };
         var mark = new Border { Width = 34, Height = 34, CornerRadius = new CornerRadius(17),
@@ -39,7 +39,7 @@ internal static class VideoMark
         dc.DrawEllipse(new SolidColorBrush(Color.FromArgb(0xB0, 0, 0, 0)),
             new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), radius * .06), center, radius, radius);
         var glyph = new FormattedText("", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe Fluent Icons"), radius * .82, Brushes.White, 1);
+            new Typeface("Segoe Fluent Icons, Segoe MDL2 Assets"), radius * .82, Brushes.White, 1);
         dc.DrawText(glyph, new Point(center.X - glyph.Width / 2 + radius * .06, center.Y - glyph.Height / 2));
         return face;
     }

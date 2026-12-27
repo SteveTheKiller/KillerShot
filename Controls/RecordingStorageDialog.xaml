@@ -143,7 +143,7 @@
                                 CornerRadius="{DynamicResource SmallCornerRadius}" ClipToBounds="True">
                             <Grid>
                                 <Image x:Name="Poster" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="White"
+                                <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="White"
                                            HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
                                 </TextBlock>
@@ -165,7 +165,7 @@
                     <RadioButton x:Name="FolderChoice" GroupName="Storage" Style="{StaticResource StorageChoice}" IsChecked="True"
                                  AutomationProperties.Name="{DynamicResource Str_Rec_FolderTitle}">
                         <StackPanel>
-                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE8B7;" FontFamily="Segoe Fluent Icons" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_FolderTitle}"/></TextBlock>
+                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_FolderTitle}"/></TextBlock>
                             <TextBlock x:Name="FolderDetail" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
                                        TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>
@@ -173,7 +173,7 @@
                     <RadioButton x:Name="LibraryChoice" GroupName="Storage" Style="{StaticResource StorageChoice}"
                                  AutomationProperties.Name="{DynamicResource Str_Rec_LibraryTitle}">
                         <StackPanel>
-                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE72E;" FontFamily="Segoe Fluent Icons" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
+                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
                             <TextBlock Text="{DynamicResource Str_Rec_LibraryDetail}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
                                        TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>

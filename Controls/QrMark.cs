@@ -13,7 +13,7 @@ internal static class QrMark
         if (!hasQr) return image;
         var grid = new Grid();
         grid.Children.Add(image);
-        var glyph = new TextBlock { Text = "\uED14", FontFamily = new FontFamily("Segoe Fluent Icons"), FontSize = 14,
+        var glyph = new TextBlock { Text = "\uED14", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 14,
             Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         var mark = new Border { Width = 22, Height = 22, Background = Brushes.Black,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(3),
@@ -36,7 +36,7 @@ internal static class QrMark
         double radius = Application.Current.TryFindResource("SmallCornerRadius") is CornerRadius corner ? corner.TopLeft : 3;
         dc.DrawRoundedRectangle(Brushes.Black, null, new Rect(x, 3, size, size), radius, radius);
         var text = new FormattedText("\uED14", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe Fluent Icons"), size * 14 / 22, Brushes.White, 1);
+            new Typeface("Segoe Fluent Icons, Segoe MDL2 Assets"), size * 14 / 22, Brushes.White, 1);
         dc.DrawText(text, new Point(x + (size - text.Width) / 2, 3 + (size - text.Height) / 2));
         return drawing;
     }
