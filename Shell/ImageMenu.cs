@@ -17,44 +17,33 @@ public partial class MainWindow
 
     private void ImageBtn_Click(object sender, RoutedEventArgs e)
     {
-        // The Image card: bring a picture in, then the turns, then the size changes. Resize lists its
-        // sizes in a flyout. Every tile dims without a picture open.
         ShotCards.Prepare(_imageMenu);
         _imageMenu.Items.Add(ShotCards.Header(_imageMenu, Loc("Str_Btn_Image")));
+        _imageMenu.Items.Add(ShotCards.Grid(_imageMenu, ImageTiles()));
+        OpenFlyout(_imageMenu, ImageBtn);
+    }
+
+    /// <summary>The Image tiles, built fresh so they follow the language and the picture: bring a picture in, then the turns,
+    /// then the size changes. Resize lists its sizes in a flyout. Every tile dims without a picture open.</summary>
+    private IReadOnlyList<CardTile>[] ImageTiles()
+    {
         bool has = _doc != null && !Library.IsVisible;
         CardTile Tile(string glyph, string key, string keys, Action action, bool mirror = false) =>
             new(glyph, Loc(key), keys, () => RunImageCommand(action), mirror, has);
-        var resize = ImageMenuItems().OfType<MenuItem>().Single(item => Equals(item.Header, Loc("Str_Img_Resize")));
-        _imageMenu.Items.Add(ShotCards.Grid(_imageMenu,
+        return
+        [
             [Tile("\uE77F", "Str_Img_Paste", "Ctrl+V", PasteIntoPicture), Tile("\uE8B9", "Str_Img_InsertFile", "Ctrl+Shift+O", InsertImageFile),
-             ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ShotCards.RowsOf(resize), has)],
+             ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ResizeRows(), has)],
             [Tile("\uE7AD", "Str_Img_RotateLeft", "Ctrl+G", RotateLeft, mirror: true), Tile("\uE7AD", "Str_Img_RotateRight", "Ctrl+H", RotateRight),
              Tile("\uE7A8", "Str_Img_AutoCrop", "Ctrl+T", TrimBorder)],
             [Tile("\uE8AB", "Str_Img_FlipH", "Ctrl+Shift+H", FlipHorizontal) with { Drawing = KillerFamily.Controls.IconDrawing.FlipHorizontal },
              Tile("\uE8CB", "Str_Img_FlipV", "Ctrl+Shift+G", FlipVertical) with { Drawing = KillerFamily.Controls.IconDrawing.FlipVertical },
-             Tile("\uE91B", "Str_Img_Margin", "Ctrl+M", PromptMargin)]));
-        OpenFlyout(_imageMenu, ImageBtn);
+             Tile("\uE91B", "Str_Img_Margin", "Ctrl+M", PromptMargin)],
+        ];
     }
 
-    /// <summary>The menu's commands, built fresh so they follow the language and the picture.</summary>
-    private IEnumerable<object> ImageMenuItems()
+    private IEnumerable<object> ResizeRows()
     {
-        bool has = _doc != null && !Library.IsVisible;
-        MenuItem Item(string key, Action action, string gesture = "")
-        {
-            var item = new MenuItem { Header = Loc(key), InputGestureText = gesture, IsEnabled = has };
-            item.Click += (_, _) => RunImageCommand(action);
-            return item;
-        }
-        yield return Item("Str_Img_Paste", PasteIntoPicture, "Ctrl+V");
-        yield return Item("Str_Img_InsertFile", InsertImageFile, "Ctrl+Shift+O");
-        yield return new Separator();
-        yield return Item("Str_Img_RotateRight", RotateRight, "Ctrl+H");
-        yield return Item("Str_Img_RotateLeft", RotateLeft, "Ctrl+G");
-        yield return Item("Str_Img_FlipH", FlipHorizontal, "Ctrl+Shift+H");
-        yield return Item("Str_Img_FlipV", FlipVertical, "Ctrl+Shift+G");
-        yield return new Separator();
-        var resize = new MenuItem { Header = Loc("Str_Img_Resize"), IsEnabled = has, InputGestureText = "Ctrl+I" };
         foreach (int percent in new[] { 50, 75, 150, 200 })
         {
             int p = percent;
@@ -64,15 +53,12 @@ public partial class MainWindow
                 if (_doc is not { } document) return;
                 ResizeTo(Math.Max(1, (int)Math.Round(document.PixelWidth * p / 100.0)), Math.Max(1, (int)Math.Round(document.PixelHeight * p / 100.0)));
             });
-            resize.Items.Add(item);
+            yield return item;
         }
-        resize.Items.Add(new Separator());
+        yield return new Separator();
         var custom = new MenuItem { Header = Loc("Str_Img_ResizeCustom") };
         custom.Click += (_, _) => PromptResize();
-        resize.Items.Add(custom);
-        yield return resize;
-        yield return Item("Str_Img_Margin", PromptMargin, "Ctrl+M");
-        yield return Item("Str_Img_AutoCrop", TrimBorder, "Ctrl+T");
+        yield return custom;
     }
 
     /// <summary>Runs an Image command from the menu or its key: pending text is committed first,

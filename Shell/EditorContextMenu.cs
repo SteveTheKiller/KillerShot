@@ -117,7 +117,7 @@ public partial class MainWindow
         {
             ShotCards.Flyout("\uE81E", Loc("Str_KS_LayerMenu"), null, layer, any) with { Id = "layer" },
             ShotCards.Flyout("\uEC87", Loc("Str_Card_Tools"), null, tools, open) with { Id = "tools" },
-            ShotCards.Flyout(((char)_toolbarUnits.Single(u => u.Id == "image").Glyph).ToString(), Loc("Str_Btn_Image"), null, ImageMenuItems(), open) with { Id = "image" },
+            new CardTile(((char)_toolbarUnits.Single(u => u.Id == "image").Glyph).ToString(), Loc("Str_Btn_Image"), null, null, false, open) { Id = "image", FlyoutTiles = ImageTiles() },
         };
         var look = new[]
         {

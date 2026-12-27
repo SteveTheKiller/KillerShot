@@ -226,6 +226,37 @@ internal static class SelfTestImageMenus
             Row("zoom", "actualsize").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             if (Math.Abs(editor.Zoom - 1) > .001) throw new InvalidOperationException("Menu 100% did not restore actual size.");
+            // The Image tile opens the Image button's own tiles, and Resize's sizes work from there.
+            async Task<ContextMenu> Opened(Action open, string what, params ContextMenu[] under)
+            {
+                open();
+                for (int wait = 0; wait < 40; wait++)
+                {
+                    await Task.Delay(50);
+                    if (PresentationSource.CurrentSources.Cast<PresentationSource>().Where(s => s.RootVisual != null).SelectMany(s => Visuals(s.RootVisual))
+                        .OfType<ContextMenu>().FirstOrDefault(m => m.IsOpen && !under.Contains(m)) is { } found) return found;
+                }
+                throw new InvalidOperationException(what + " did not open.");
+            }
+            var button = await Opened(() => SelfTestCards.Click((Button)window.FindName("ImageBtn")), "The Image card");
+            string[] onToolbar = SelfTestCards.Names(button);
+            button.IsOpen = false;
+            await Task.Delay(300);
+            Open();
+            menu.PlacementTarget = stage;
+            await Opened(() => menu.IsOpen = true, "The picture card");
+            var imageTiles = await Opened(() => SelfTestCards.Click(Tile("image")), "The picture card's Image tile", menu);
+            if (!SelfTestCards.Names(imageTiles).SequenceEqual(onToolbar))
+                throw new InvalidOperationException($"The Image tile opens [{string.Join(", ", SelfTestCards.Names(imageTiles))}] and the Image button [{string.Join(", ", onToolbar)}].");
+            var sizes = await Opened(() => SelfTestCards.Click(SelfTestCards.Tile(imageTiles, LocaleManager.Loc("Str_Img_Resize"))), "Resize on the Image tiles", menu, imageTiles);
+            if (!menu.IsOpen || !imageTiles.IsOpen) throw new InvalidOperationException("Opening the sizes closed a card under it.");
+            int wide = doc.PixelWidth;
+            sizes.Items.OfType<MenuItem>().First(m => Convert.ToString(m.Header)!.StartsWith("50")).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await Task.Delay(300);
+            if (doc.PixelWidth != wide / 2 || menu.IsOpen || imageTiles.IsOpen)
+                throw new InvalidOperationException($"50% made {wide} into {doc.PixelWidth}, and the cards are {(menu.IsOpen || imageTiles.IsOpen ? "open" : "closed")}.");
+            doc.Undo();
+            report.Add("Picture card: Image opens the Image button's tiles, and a size from there works PASS");
             Open();
             menu.ApplyTemplate();
             var surface = (FrameworkElement)VisualTreeHelper.GetChild(menu, 0);
