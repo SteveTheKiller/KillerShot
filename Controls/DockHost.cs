@@ -321,11 +321,9 @@ namespace KillerFamily.Layout
         // ---- the slide ----
         //
         // The pane folds away and comes back by growing or shrinking its own track, so the body
-        // beside it gives way smoothly instead of jumping. Same ease-out as the family's fades
-        // (Anim), a little longer because it travels further. Like the family's fades it follows the
-        // app's own Animations switch, and it is skipped on a host that is not on screen yet.
-
-        private const int SlideMs = 180;
+        // beside it gives way smoothly instead of jumping. Its time and easing are the family's for a
+        // part that folds away (Anim.FoldMs). Like the family's fades it follows the app's own
+        // Animations switch, and it is skipped on a host that is not on screen yet.
 
         private static readonly DependencyProperty ExtentProperty = DependencyProperty.Register(
             "Extent", typeof(double), typeof(DockHost), new PropertyMetadata(0.0, (d, e) => { if (e.NewValue is double extent) ((DockHost)d).ApplyExtent(extent); }));
@@ -360,9 +358,9 @@ namespace KillerFamily.Layout
             _sliding = true;
             SetTrackMinimum(0);
             ApplyExtent(from);
-            var animation = new System.Windows.Media.Animation.DoubleAnimation(from, to, KillerShot.Controls.Anim.Length(SlideMs))
+            var animation = new System.Windows.Media.Animation.DoubleAnimation(from, to, KillerShot.Controls.Anim.Length(KillerShot.Controls.Anim.FoldMs))
             {
-                EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
+                EasingFunction = KillerShot.Controls.Anim.FoldEase,
             };
             // A slide that was stopped or turned around still raises Completed later; only the
             // current one may finish, or a reversed minimize would minimize after all.

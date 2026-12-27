@@ -71,9 +71,9 @@ namespace KillerShot.Shell
             {
                 // The field keeps its look until it has shrunk, and the switch beside it takes its words back only then.
                 if (expanded) Dress();
-                var change = new DoubleAnimation(now, to, Controls.Anim.Length(140))
+                var change = new DoubleAnimation(now, to, Controls.Anim.Length(Controls.Anim.GrowMs))
                 {
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                    EasingFunction = Controls.Anim.SlideEase,
                 };
                 change.Completed += (_, _) =>
                 {

@@ -86,9 +86,9 @@ public partial class MainWindow
     {
         double from = (double)GetValue(SlideProperty)!, to = _sideOnCamera ? 1 : 0;
         SetValue(SlideProperty, to);
-        this.BeginAnimation(SlideProperty, new DoubleAnimation(from, to, Controls.Anim.Length(200))
+        this.BeginAnimation(SlideProperty, new DoubleAnimation(from, to, Controls.Anim.Length(Controls.Anim.SlideMs))
         {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }, FillBehavior = FillBehavior.Stop,
+            EasingFunction = Controls.Anim.SlideEase, FillBehavior = FillBehavior.Stop,
         });
     }
 

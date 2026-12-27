@@ -529,13 +529,13 @@ namespace KillerShot.Shell
                 {
                     _kbDetail?.Text = spoken;
                     lift.BeginAnimation(TranslateTransform.YProperty,
-                        new DoubleAnimation(-3, Controls.Anim.Length(90)));
+                        new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
                 };
                 key.MouseLeave += (_, _2) =>
                 {
                     _kbDetail?.Text = " ";
                     lift.BeginAnimation(TranslateTransform.YProperty,
-                        new DoubleAnimation(0, Controls.Anim.Length(130)));
+                        new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
                 };
             }
             else

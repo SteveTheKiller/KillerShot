@@ -415,13 +415,12 @@ namespace KillerShot.Shell
             else if (_scenesShown) ApplySceneBar();
         }
 
-        // The toolbar row glides shut and open the way KillerPDF's toolbar and sidebar do: 280 ms on
-        // a cubic ease. ToolbarGrid is frozen at its full height and pinned to the top of its row
+        // The toolbar row glides shut and open the way KillerPDF's toolbar and sidebar do
+        // (Anim.FoldMs). ToolbarGrid is frozen at its full height and pinned to the top of its row
         // while the row's MaxHeight runs, so the shrinking row clips the buttons instead of
         // squeezing them and the editor card slides up over them. The frozen size also keeps the
         // overflow reflow from running on every frame.
         private const double ToolbarRowMinHeight = 42;
-        private const int ToolbarSlideMs = 280;
         private long _toolbarSlideGeneration;
 
         private void AnimateToolbarRow(bool hide)
@@ -457,9 +456,9 @@ namespace KillerShot.Shell
             row.MinHeight = 0;
             row.MaxHeight = from;
 
-            var anim = new DoubleAnimation(from, hide ? 0 : full, Controls.Anim.Length(ToolbarSlideMs))
+            var anim = new DoubleAnimation(from, hide ? 0 : full, Controls.Anim.Length(Controls.Anim.FoldMs))
             {
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
+                EasingFunction = Controls.Anim.FoldEase,
             };
             anim.Completed += (_, _) =>
             {
