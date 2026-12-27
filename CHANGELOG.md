@@ -15,6 +15,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. This PC lists your disks, not every mount of the system. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
 - On Linux, a double-click opens a folder or file in Files and the file picker, and an album in the album list. It did nothing.
+- On Linux, the name of the file you select in Files is easy to read in every theme and accent. In the 98SE theme it was black on dark blue.
 - On Linux, a scene you changed just before quitting is saved, hiding shortcuts in menus lasts after a restart, and starting at sign-in still works after you move the AppImage or its folder and open it once.
 - On Linux, TIFF pictures open, scans and faxes included. None of them did. A photo with a wide-gamut color profile opens in its real colors and is saved that way instead of dull.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
@@ -37,7 +38,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start, and what to do when the desktop refuses a capture. On a desktop without notifications, its warnings come in a small window instead of getting lost.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs. Stop works while the camera waits for your password, and Properties in Files no longer freezes the window.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
-- On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click.
+- On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click. Under Wayland you can also click a row that a tooltip covers.
 - On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.
 - On Linux with X11 and no compositor, menus and dialogs no longer have a white box around them.
 - On Linux, a right-click in a text box opens the card with Cut, Copy and Paste, and menu rows such as Resize have their icons.

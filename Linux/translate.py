@@ -112,6 +112,8 @@ LEVEL=('<TranslateTransform Y="-5"/>','<TranslateTransform Y="-0.3"/>')
 SIZES=('{Binding Tag.','{Binding ((files:ResultsViewState)Tag).')
 PLACES=('x:Name="PlacesBox"','x:Name="PlacesBox" x:DataType="controls:PickerPlace"')
 CONTENT=('RelativeSource={RelativeSource AncestorType=UserControl}}" x:CompileBindings="False"','RelativeSource={RelativeSource AncestorType=files:FilesWorkspace}}"')
+# The words of a selected file take the selection's color. Their styles are in FilesStyles.xaml, so the words themselves say what to watch.
+w.WATCH.update({style:w.WATCH['PickerMeta'] for style in('ResultText','ResultMuted','ResultDim','TileResultText')})
 # A column's grip shows while its column does. The view answers in WPF's Visibility, and IsVisible takes only true or false.
 GRIPS=[('IsVisible="{Binding ViewState.%sGripVisibility,'%c,'IsVisible="{Binding %s,'%shown) for c,shown in(('Location','!ViewState.LocationHidden'),
     *((c,'ViewState.%sVisible'%c) for c in('Size','Modified','Type','Created')))]

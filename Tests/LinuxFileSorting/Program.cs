@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 // On Linux, Files shows its rows in the order that was picked and only the ones the filter lets through, and a file that
 // changes on disk moves to its new place. This PC lists the disks people use. It drives the built Linux app without a display and opens no window. Run it on Linux:
@@ -75,6 +76,18 @@ internal static class Program
         list.SelectedItem = list.Items.Cast<object>().Single(row => (string)Parts.Get(row, "FileName") == "cherry.png");
         Sorted("name, down, with cherry.png selected", 1, false, "zoo cherry.png banana.jpg apple.txt");
         Selected("after sorting");
+        // Black on 98SE's navy can't be read, and some accents have it the other way round.
+        for (int look = 0; look < 3; look++)
+        {
+            Parts.Run(view, "SetView", look);
+            Settle();
+            var inks = list.GetRealizedContainers().Single(c => list.SelectedItem == c.DataContext).GetVisualDescendants().OfType<TextBlock>()
+                .Where(text => text.IsEffectivelyVisible && text.Text is { Length: > 0 }).Select(text => $"{text.Foreground}").Distinct().ToArray();
+            string ink = $"{window.FindResource("SelectionFg")}", plain = $"{window.FindResource("TextBrush")}";
+            Say($"in view {look} the selected file's words have the selection's color ({string.Join(' ', inks)}, not {plain})", inks.Length == 1 && inks[0] == ink && ink != plain);
+        }
+        Parts.Run(view, "SetView", 2);
+        Settle();
 
         // The folder is watched, so what happens on disk shows in its place.
         Sorted("size, up, before a file grows", 3, true, "zoo cherry.png banana.jpg apple.txt");
