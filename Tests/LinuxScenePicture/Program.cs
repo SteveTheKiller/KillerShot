@@ -382,6 +382,12 @@ internal static class Program
             Wait(2500);
             Anywhere(); Anywhere();
             Say("the same key calls it off and the count goes at once", !Up() && !(bool)Parts.Get(Parts.Get(Parts.Need(Application.Current), "Shutter"), "CountingDown"));
+            // Wayland hands a new window the keyboard whether it wants it or not, and lets nobody take Escape from another program.
+            Anywhere(); Wait(200);
+            ((Window)Parts.Get(card, "Window")).KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+            Wait(100);
+            Say("Escape calls it off where the desktop gives the card the keyboard", !Up() && !(bool)Parts.Get(Parts.Get(Parts.Need(Application.Current), "Shutter"), "CountingDown"));
+            if (Up()) { Anywhere(); Wait(100); }
             window.WindowState = WindowState.Normal;
             window.Hide(); Wait(200);
             Anywhere();

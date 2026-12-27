@@ -131,6 +131,13 @@ internal sealed class ShutterCard
         _curtain = new Border { Background = Brushes.Black, CornerRadius = new CornerRadius(6.5), Visibility = Visibility.Collapsed };
         var card = new Grid { Children = { _plate, glass, _curtain } };
         Window = CaptureChromeWindows.Notice(card, Monitor());
+        // Wayland hands a new window the keyboard all the same, and then Escape comes here and nowhere else.
+        Window.KeyDown += (_, e) =>
+        {
+            if (e.Key != System.Windows.Input.Key.Escape) return;
+            e.Handled = true;
+            _shutter.Cancel();
+        };
         Window.Show();
     }
 
