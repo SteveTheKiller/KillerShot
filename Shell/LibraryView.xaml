@@ -1,8 +1,9 @@
 <!-- The library: every capture KillerShot has kept, shown when no image is open and on Ctrl+L.
      Capture views (Shelves of cover flows, one big Cover Flow, Grid and Timeline), grouped by
      collection or by date, with search. Rows are built in LibraryView.xaml.cs and virtualized,
-     so a library of thousands of captures only ever draws the rows on screen. Files browses folders. -->
-<UserControl x:Class="KillerShot.Shell.LibraryView"
+     so a library of thousands of captures only ever draws the rows on screen. Files browses folders.
+     Unclipped, as in Files/FilesWorkspace.xaml: the first Files tab's shadow falls outside (Avalonia clips a UserControl on its own). -->
+<UserControl x:Class="KillerShot.Shell.LibraryView" ClipToBounds="False"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:kc="clr-namespace:KillerShot.Controls"

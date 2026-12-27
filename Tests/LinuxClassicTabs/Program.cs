@@ -59,6 +59,30 @@ internal static class Program
         var root = (Grid)Parts.Get(window, "RootGrid");
         var bar = window.GetVisualDescendants().OfType<Control>().Single(g => g.Name == "TitleBarGrid");
 
+        // The open tab's shadow falls on both sides of it, at the ends of the strip too. Light has the darkest one.
+        Theme("Light");
+        foreach (bool hidden in new[] { false, true })
+        {
+            Toolbar(hidden);
+            object[] all = [.. ((System.Collections.IEnumerable)Parts.Get(files, "Tabs")).Cast<object>().Where(t => (bool)Parts.Get(t, "IsStripVisible"))];
+            foreach (object tab in all)
+            {
+                Wait((Task)Parts.Need(Parts.Run(files, "SelectTab", tab)));
+                Run(20);
+                var at = In(Tabs().Open);
+                using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+                // How light it is around a column, with the grain averaged out, beside the tab against the lightest place near it.
+                double Light(double x) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)at.Top + 8, 7).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
+                double left = Enumerable.Range(4, 18).Max(i => Light(at.Left - i)) - Light(at.Left - 2), right = Enumerable.Range(3, 18).Max(i => Light(at.Right + i)) - Light(at.Right + 1);
+                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: its shadow falls to the left and right ({left:0}, {right:0})", left > 25 && right > 25);
+                // The page goes on where the tab ends, and so does the shadow on its side.
+                var page = In((Control)Parts.Get(Parts.Get(files, "ActiveTab"), "FootEdge"));
+                double Down(double x) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)page.Top + 60, 60).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
+                double side = Down(page.Left - 16) - Down(page.Left - 2);
+                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: the page's shadow falls to its left ({side:0})", side > 15);
+            }
+        }
+
         Theme("SE98");
         Toolbar(hidden: false);
         Say("under a showing toolbar the tabs keep their own row", !Up());

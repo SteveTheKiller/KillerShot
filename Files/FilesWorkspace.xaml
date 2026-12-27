@@ -1,4 +1,4 @@
-<UserControl x:Class="KillerShot.Files.FilesWorkspace"
+<UserControl x:Class="KillerShot.Files.FilesWorkspace" ClipToBounds="False"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:kc="clr-namespace:KillerShot.Controls"
@@ -59,9 +59,8 @@
              Foreground="{DynamicResource MutedTextBrush}" Width="22" Height="20" Margin="2,4,2,3" VerticalAlignment="Center"
              FocusVisualStyle="{x:Null}" ToolTip="{DynamicResource Str_TT_TabOverflow}"
              AutomationProperties.Name="{DynamicResource Str_TT_TabOverflow}" Click="TabOverflow_Click"/>
-     <ScrollViewer x:Name="TabScroll" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled"
-                   Background="Transparent" FocusVisualStyle="{x:Null}" HorizontalContentAlignment="Left"
-                   UseLayoutRounding="True" SnapsToDevicePixels="True">
+     <!-- Not a scroller, which would cut the open tab's shadow off at both ends. What doesn't fit is behind the arrow. -->
+     <Border Background="Transparent" UseLayoutRounding="True" SnapsToDevicePixels="True">
       <Grid x:Name="TabStripHost" HorizontalAlignment="Left" UseLayoutRounding="True" SnapsToDevicePixels="True">
        <!-- Unclipped: 98SE's open tab draws its black edge past its own place (Avalonia clips an ItemsControl on its own). -->
        <ItemsControl x:Name="TabStrip" Focusable="False" ClipToBounds="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
@@ -215,7 +214,7 @@
             <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
             <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabActivePadding}"/>
             <!-- The outline is the page's own border, curving out at the foot, and the accent rides
-                 the line along the foot. No shadow: it would darken the strip around the curves. -->
+                 the line along the foot. TabSurfaceBorder draws its shadow to the left and right. -->
             <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
             <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
             <Setter TargetName="tabMark" Property="Visibility" Value="Visible"/>
@@ -292,7 +291,7 @@
         </ItemsControl.ItemTemplate>
        </ItemsControl>
       </Grid>
-     </ScrollViewer>
+     </Border>
     </DockPanel>
    </Grid>
   </Border>
