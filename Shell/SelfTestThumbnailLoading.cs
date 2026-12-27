@@ -69,6 +69,35 @@ internal static partial class SelfTestLibrary
             }
             if (loaded == null || !loaded.IsFrozen || loaded.PixelWidth != 1)
                 throw new InvalidOperationException("The visible carousel did not receive its completed thumbnail.");
+            // A picture that comes before its carousel is on the screen, or while it's hidden, shows once the carousel does.
+            async Task Late(string what, Func<CoverFlow, Window> show)
+            {
+                ThumbnailCache.Clear(folders: false);
+                var late = new CoverFlow { ThumbnailSource = CaptureLibrary.RequestThumb, Height = 240 };
+                var home = show(late);
+                for (int n = 0; n < 150 && ThumbnailCache.Get(items[0].Session, items[0].Id) == null; n++) await Task.Delay(20);
+                await Task.Delay(100);
+                if (ThumbnailCache.Get(items[0].Session, items[0].Id) == null) throw new InvalidOperationException("The late picture never loaded.");
+                late.Visibility = Visibility.Visible;
+                home.Show();
+                for (int n = 0; n < 50 && late.TestBlankCards > 0; n++) await Task.Delay(20);
+                int blank = late.TestBlankCards;
+                home.Close();
+                if (blank > 0) throw new InvalidOperationException($"The picture that came {what} stayed blank.");
+                report.Add($"picture_that_came_{what.Replace(' ', '_')}=PASS");
+            }
+            Window Home(CoverFlow flow) => new() { Content = flow, Width = 500, Height = 320, Left = -20000, ShowActivated = false };
+            var failures = new List<string>();
+            foreach (var (what, show) in new (string, Func<CoverFlow, Window>)[]
+            {
+                ("before its carousel was shown", late => { var home = Home(late); late.Items = items; return home; }),
+                ("while its carousel was hidden", late => { var home = Home(late); home.Show(); late.Items = items; late.Visibility = Visibility.Hidden; return home; }),
+            })
+            {
+                try { await Late(what, show); }
+                catch (InvalidOperationException error) { failures.Add(error.Message); }
+            }
+            if (failures.Count > 0) throw new InvalidOperationException(string.Join(" ", failures));
             ThumbnailCache.Clear(folders: true);
             var cacheImage = BitmapSource.Create(512, 512, 96, 96, PixelFormats.Bgra32, null, new byte[512 * 512 * 4], 512 * 4);
             cacheImage.Freeze();

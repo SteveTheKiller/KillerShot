@@ -76,6 +76,7 @@ internal sealed partial class CoverFlow :
     private const double MinViewWidth = 4.6;      // model units always visible across at the front picture
 
     private readonly Dictionary<int, Card> _cards = [];
+    private readonly HashSet<CaptureItem> _blank = [];   // drawn gray, because their pictures weren't there yet
     private IReadOnlyList<CaptureItem> _items = [];
     private readonly HashSet<CaptureItem> _itemMembership = [];
     private readonly CarouselMotion _motion;
@@ -173,7 +174,7 @@ internal sealed partial class CoverFlow :
         FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(this);
         ClipToBounds = true;
         InitScene();
-        this.IsVisibleChanged += (_, _) => { Rebuild(); QueueSelectedPreview(); };
+        this.IsVisibleChanged += (_, _) => { Rebuild(); FillBlankCards(); QueueSelectedPreview(); };
         Loaded += (_, _) =>
         {
             ThemeManager.ThemeChanged += RefreshCards;
@@ -181,6 +182,7 @@ internal sealed partial class CoverFlow :
             CardColors.Changed += RefreshCards;
             ViewInfoCards.Changed += SyncInfoCards;
             SyncInfoCards();
+            FillBlankCards();
             QueueSelectedPreview();
         };
         Unloaded += (_, _) =>
@@ -201,14 +203,26 @@ internal sealed partial class CoverFlow :
     private void OnThumbnailReady(CaptureItem item) => Dispatcher.BeginInvoke(new Action(() =>
     {
         if (!IsLoaded || !IsVisible || !_itemMembership.Contains(item)) return;
-        foreach (int index in _cards.Keys.Where(index => _items[index] == item).ToArray())
+        RedrawCards(card => card == item);
+    }));
+
+    /// <summary>Draws the gray cards again. A picture that came before the carousel was loaded, or
+    /// while it was hidden, was announced to nobody, so its card would stay gray.</summary>
+    private void FillBlankCards()
+    {
+        if (IsVisible && _blank.Count > 0) RedrawCards(_blank.Contains);
+    }
+
+    private void RedrawCards(Func<CaptureItem, bool> which)
+    {
+        foreach (int index in _cards.Keys.Where(index => which(_items[index])).ToArray())
         {
             RemoveCard(_cards[index]);
             _cards[index] = CreateCard(index);
         }
         _orderBucket = int.MinValue;
         Place();
-    }));
+    }
 
     private int IndexOf(long id)
     {
@@ -355,6 +369,7 @@ internal sealed partial class CoverFlow :
         _orderBucket = int.MinValue;
         foreach (var card in _cards.Values) RemoveCard(card);
         _cards.Clear();
+        _blank.Clear();
     }
 
     /// <summary>Creates the cards near the position, drops the rest, and places them all.</summary>
@@ -381,6 +396,7 @@ internal sealed partial class CoverFlow :
     private (DrawingGroup Drawing, double Width, double Height) CardFace(CaptureItem item)
     {
         BitmapSource? thumb = _previewItem == item && _previewBitmap != null ? _previewBitmap : ThumbnailSource?.Invoke(item);
+        if (thumb == null) _blank.Add(item); else _blank.Remove(item);
         double aspect = item.Height > 0 ? (double)item.Width / item.Height : 1.6;
         double w = Math.Min(MaxPictureWidth, MaxPictureHeight * aspect);
         double h = w / aspect;
@@ -457,6 +473,8 @@ internal sealed partial class CoverFlow :
 
     /// <summary>Self-test hook: which picture a point lands on.</summary>
     internal int? TestIndexAt(Point p) => IndexAt(p);
+    /// <summary>Self-test hook: how many cards are drawn without their picture.</summary>
+    internal int TestBlankCards => _cards.Keys.Count(index => _blank.Contains(_items[index]));
 
     protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e) { base.OnMouseLeftButtonDown(e); _motion.Press(e); }
     protected override void OnMouseMove(MouseEventArgs e) { base.OnMouseMove(e); _motion.Drag(e); UpdateHover(e.GetPosition(this)); }

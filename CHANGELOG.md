@@ -19,6 +19,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows. A window in a scene is whole in the same way and has the mouse pointer.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - In Scenes, a source with nothing to show, such as a screen that's Not found, no longer covers the webcam or anything else in front of it, on the page and in the list of scenes. On Windows, a scene finds its screen again after Windows renumbers your monitors, once you've picked the screen in this version.
+- The album shows its pictures when KillerShot opens with the collections folded away. They could stay gray boxes until you clicked one.
 - Delete in a scene's menu deletes the scene. It asked, and then did nothing.
 - Keep captures in the album manager asks before a new limit deletes captures, and says how many. Save deleted them without a word.
 - On Linux, Headline text in a scene has its hand-drawn letters instead of the plain ones, and centered or right-aligned text lines up when it has more than one line. On Windows, Left and Right are no longer swapped for lines of Arabic and Hebrew.
