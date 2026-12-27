@@ -20,6 +20,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - In Scenes, a source with nothing to show, such as a screen that's Not found, no longer covers the webcam or anything else in front of it, on the page and in the list of scenes. On Windows, a scene finds its screen again after Windows renumbers your monitors, once you've picked the screen in this version.
 - Delete in a scene's menu deletes the scene. It asked, and then did nothing.
+- Keep captures in the album manager asks before a new limit deletes captures, and says how many. Save deleted them without a word.
 - On Linux, Headline text in a scene has its hand-drawn letters instead of the plain ones, and centered or right-aligned text lines up when it has more than one line. On Windows, Left and Right are no longer swapped for lines of Arabic and Hebrew.
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
 - KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.

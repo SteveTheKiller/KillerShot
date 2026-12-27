@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Elimina</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Eliminare questa cattura?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Verrà rimossa definitivamente dalla libreria.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Eliminare le catture meno recenti?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Catture che verranno eliminate: {0}. Non potranno essere recuperate.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Il file viene spostato nel Cestino.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Questa cartella non ha un Cestino, quindi il file viene eliminato definitivamente.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Rinomina raccolta...</sys:String>

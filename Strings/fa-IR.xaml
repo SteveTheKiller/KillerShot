@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">حذف</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">این عکس حذف شود؟</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">برای همیشه از کتابخانه حذف می‌شود.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">عکس‌های قدیمی‌تر حذف شوند؟</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">عکس‌هایی که حذف می‌شوند: {0}. بازگرداندن آن‌ها ممکن نیست.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">فایل به سطل بازیافت منتقل می‌شود.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">این پوشه سطل بازیافت ندارد، بنابراین فایل برای همیشه حذف می‌شود.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">تغییر نام مجموعه...</sys:String>

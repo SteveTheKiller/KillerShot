@@ -1365,6 +1365,33 @@ internal static partial class CaptureLibrary
         return (null, 0);
     }
 
+    /// <summary>How many captures a history limit would delete from the open album now.</summary>
+    internal static int CountBeyond(string keep)
+    {
+        lock (_gate)
+        {
+            if (_db == null) return 0;
+            using var cmd = _db.CreateCommand();
+            if (BeyondKeep(cmd, keep, DateTime.UtcNow) is not { } beyond) return 0;
+            cmd.CommandText = $"SELECT count(*) FROM ({beyond})";
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+    }
+
+    /// <summary>The query for the captures beyond a limit, with its value set on the command. Null when there is no limit.</summary>
+    private static string? BeyondKeep(SqliteCommand command, string keep, DateTime now)
+    {
+        var (kind, amount) = ParseKeep(keep);
+        if (kind == "count")
+        {
+            command.Parameters.AddWithValue("$n", amount);
+            return "SELECT id FROM captures ORDER BY taken_utc DESC LIMIT -1 OFFSET $n";
+        }
+        if (kind != "days") return null;
+        command.Parameters.AddWithValue("$t", now.AddDays(-amount).Ticks);
+        return "SELECT id FROM captures WHERE taken_utc < $t";
+    }
+
     /// <summary>Removes the captures beyond the history limit, oldest first.</summary>
     private static void Prune(SqliteConnection? expectedDatabase = null)
     {
@@ -1374,34 +1401,26 @@ internal static partial class CaptureLibrary
         {
             if (_db == null || (expectedDatabase != null && !ReferenceEquals(_db, expectedDatabase))) return;
             session = _session;
-            var (kind, amount) = ParseKeep(Keep);
-            if (kind is not ("count" or "days")) return;
+            string keep = Keep;
+            var now = DateTime.UtcNow;
             using var transaction = _db.BeginTransaction();
-            string beyond = kind == "count"
-                ? "SELECT id FROM captures ORDER BY taken_utc DESC LIMIT -1 OFFSET $n"
-                : "SELECT id FROM captures WHERE taken_utc < $t";
-            long cutoff = kind == "days" ? DateTime.UtcNow.AddDays(-amount).Ticks : 0;
-            void Bind(SqliteCommand command)
-            {
-                command.Transaction = transaction;
-                if (kind == "count") command.Parameters.AddWithValue("$n", amount);
-                else command.Parameters.AddWithValue("$t", cutoff);
-            }
             // The ids first, so the pruned recordings' playback copies can go with them.
             using (var select = _db.CreateCommand())
             {
-                select.CommandText = beyond;
-                Bind(select);
+                select.Transaction = transaction;
+                if (BeyondKeep(select, keep, now) is not { } ids) return;
+                select.CommandText = ids;
                 using var rows = select.ExecuteReader();
                 while (rows.Read()) removed.Add(rows.GetInt64(0));
             }
             if (removed.Count == 0) return;
             using var cmd = _db.CreateCommand();
+            cmd.Transaction = transaction;
+            string beyond = BeyondKeep(cmd, keep, now)!;
             cmd.CommandText = $"""
                 DELETE FROM capture_search WHERE rowid IN ({beyond});
                 DELETE FROM captures WHERE id IN ({beyond});
                 """;
-            Bind(cmd);
             cmd.ExecuteNonQuery();
             transaction.Commit();
             ClearThumbCache();

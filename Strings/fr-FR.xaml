@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Supprimer</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Supprimer cette capture ?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Elle sera retirée définitivement de la bibliothèque.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Supprimer les captures plus anciennes ?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Captures qui seront supprimées : {0}. Elles ne pourront pas être récupérées.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Le fichier est placé dans la Corbeille.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Ce dossier n'a pas de Corbeille : le fichier sera supprimé définitivement.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Renommer la collection...</sys:String>

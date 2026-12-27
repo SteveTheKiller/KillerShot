@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">حذف</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">حذف هذه اللقطة؟</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">ستتم إزالتها من المكتبة نهائيًا.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">حذف اللقطات الأقدم؟</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">لقطات سيتم حذفها: {0}. لا يمكن استعادتها.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">سينتقل الملف إلى سلة المحذوفات.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">لا توجد سلة محذوفات لهذا المجلد، لذلك سيُحذف الملف نهائيًا.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">إعادة تسمية المجموعة...</sys:String>

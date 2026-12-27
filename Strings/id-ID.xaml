@@ -561,6 +561,8 @@
     <sys:String x:Key="Str_Lib_Delete">Hapus</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Hapus tangkapan ini?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Tangkapan dihapus dari pustaka secara permanen.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Hapus tangkapan lama?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Tangkapan yang akan dihapus: {0}. Tangkapan itu tidak dapat dikembalikan.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">File dipindahkan ke Recycle Bin.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Folder ini tidak memiliki Recycle Bin, jadi file dihapus secara permanen.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Ganti nama koleksi...</sys:String>

@@ -121,9 +121,14 @@ internal static class SelfTestReleaseSafety
             ((Button)window.FindName("LibrarySettingsButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Check(keep.SelectedIndex == 0, "Closing the settings card cancels an unapplied retention choice.");
             keep.SelectedIndex = 1;
-            ((Button)window.FindName("LibraryKeepSaveBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var keepSave = (Button)window.FindName("LibraryKeepSaveBtn");
+            prompted = RespondToConfirmation(false, () => keepSave.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)));
             await Task.Delay(300);
-            Check(CaptureLibrary.Keep == "count:100" && CaptureLibrary.Count == 100,
+            Check(prompted && CaptureLibrary.Keep == "all" && CaptureLibrary.Count == 120,
+                "A retention choice that deletes captures asks first, and Cancel keeps them.");
+            prompted = RespondToConfirmation(true, () => keepSave.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)));
+            await Task.Delay(300);
+            Check(prompted &&CaptureLibrary.Keep == "count:100" && CaptureLibrary.Count == 100,
                 "Saving the selected retention choice applies that exact limit.");
             report.Add("retention_save_applies_selected_limit=True");
             Render(window.TestAlbumsCard!, Path.Combine(folder, "retention-settings.png"));

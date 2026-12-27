@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Odstranit</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Odstranit tento snímek?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Z knihovny bude odstraněn natrvalo.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Odstranit starší snímky?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Snímky, které budou odstraněny: {0}. Nelze je obnovit.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Soubor se přesune do koše.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Tato složka nemá koš, takže se soubor odstraní natrvalo.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Přejmenovat kolekci...</sys:String>

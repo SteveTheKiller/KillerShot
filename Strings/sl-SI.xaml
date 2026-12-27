@@ -552,6 +552,8 @@
     <sys:String x:Key="Str_Lib_Delete">Izbriši</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Izbrišem ta posnetek?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Trajno bo odstranjen iz knjižnice.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Izbrišem starejše posnetke?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Posnetki, ki bodo izbrisani: {0}. Ni jih mogoče obnoviti.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Datoteka bo premaknjena v Koš.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Ta mapa nima Koša, zato bo datoteka trajno izbrisana.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Preimenuj zbirko...</sys:String>

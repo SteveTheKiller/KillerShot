@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Excluir</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Excluir esta captura?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Ela será removida da biblioteca para sempre.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Excluir as capturas mais antigas?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Capturas que serão excluídas: {0}. Não será possível recuperá-las.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">O arquivo vai para a Lixeira.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Esta pasta não tem Lixeira, então o arquivo será excluído para sempre.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Renomear coleção...</sys:String>

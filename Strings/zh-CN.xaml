@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">删除</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">删除此截图?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">它将从截图库中永久删除。</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">删除较早的截图?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">将删除 {0} 张截图。删除后无法恢复。</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">文件将移到回收站。</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">此文件夹没有回收站，文件将被永久删除。</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">重命名收藏集...</sys:String>

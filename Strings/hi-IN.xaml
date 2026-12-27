@@ -561,6 +561,8 @@
     <sys:String x:Key="Str_Lib_Delete">हटाएँ</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">यह कैप्चर हटाएँ?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">इसे लाइब्रेरी से हमेशा के लिए हटा दिया जाता है।</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">पुराने कैप्चर हटाएँ?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">हटाए जाने वाले कैप्चर: {0}। इन्हें वापस नहीं लाया जा सकता।</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">फ़ाइल रीसायकल बिन में चली जाती है।</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">इस फ़ोल्डर में रीसायकल बिन नहीं है, इसलिए फ़ाइल हमेशा के लिए हटा दी जाती है।</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">संग्रह का नाम बदलें...</sys:String>

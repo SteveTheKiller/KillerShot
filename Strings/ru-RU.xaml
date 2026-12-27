@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Удалить</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Удалить этот снимок?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Он будет удалён из библиотеки навсегда.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Удалить более старые снимки?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Будет удалено снимков: {0}. Восстановить их нельзя.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Файл будет перемещён в корзину.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">У этой папки нет корзины, поэтому файл будет удалён навсегда.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Переименовать коллекцию...</sys:String>

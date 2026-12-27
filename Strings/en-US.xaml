@@ -562,6 +562,8 @@
     <sys:String x:Key="Str_Lib_Delete">Delete</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Delete this capture?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">It is removed from the library for good.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Delete older captures?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Captures that will be deleted: {0}. They can't be brought back.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">The file goes to the Recycle Bin.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">This folder has no Recycle Bin, so the file is deleted for good.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Rename collection...</sys:String>

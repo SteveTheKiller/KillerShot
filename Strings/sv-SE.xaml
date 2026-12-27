@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">Ta bort</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Vill du ta bort den här skärmbilden?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Den tas bort från biblioteket för gott.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Vill du ta bort äldre skärmbilder?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Skärmbilder som tas bort: {0}. De går inte att få tillbaka.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Filen flyttas till Papperskorgen.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Den här mappen har ingen papperskorg, så filen tas bort för gott.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Byt namn på samlingen...</sys:String>

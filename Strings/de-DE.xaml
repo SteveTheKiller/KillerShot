@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Löschen</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Diese Aufnahme löschen?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Sie wird endgültig aus der Bibliothek entfernt.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Ältere Aufnahmen löschen?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Aufnahmen, die gelöscht werden: {0}. Sie lassen sich nicht wiederherstellen.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Die Datei wird in den Papierkorb verschoben.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Dieser Ordner hat keinen Papierkorb, die Datei wird also endgültig gelöscht.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Sammlung umbenennen...</sys:String>

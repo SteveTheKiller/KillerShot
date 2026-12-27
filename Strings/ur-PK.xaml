@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">حذف کریں</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">کیا یہ کیپچر حذف کریں؟</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">یہ لائبریری سے ہمیشہ کے لیے ہٹا دیا جاتا ہے۔</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">پرانے کیپچرز حذف کریں؟</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">حذف ہونے والے کیپچرز: {0}۔ انہیں واپس نہیں لایا جا سکتا۔</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">فائل ری سائیکل بن میں چلی جاتی ہے۔</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">اس فولڈر میں ری سائیکل بن نہیں ہے، اس لیے فائل ہمیشہ کے لیے حذف ہو جاتی ہے۔</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">مجموعے کا نام بدلیں...</sys:String>

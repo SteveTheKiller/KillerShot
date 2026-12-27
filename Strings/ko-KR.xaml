@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">삭제</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">이 캡처를 삭제하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">라이브러리에서 영구적으로 제거됩니다.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">오래된 캡처를 삭제하시겠습니까?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">삭제될 캡처: {0}개. 되돌릴 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">파일이 휴지통으로 이동합니다.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">이 폴더에는 휴지통이 없으므로 파일이 영구적으로 삭제됩니다.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">컬렉션 이름 바꾸기...</sys:String>

@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">মুছুন</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">এই ক্যাপচারটি মুছবেন?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">এটি লাইব্রেরি থেকে স্থায়ীভাবে সরানো হবে।</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">পুরোনো ক্যাপচারগুলো মুছবেন?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">{0}টি ক্যাপচার মুছে যাবে। সেগুলো আর ফিরিয়ে আনা যাবে না।</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">ফাইলটি রিসাইকেল বিনে যাবে।</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">এই ফোল্ডারের কোনো রিসাইকেল বিন নেই, তাই ফাইলটি স্থায়ীভাবে মুছে যাবে।</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">সংগ্রহের নাম বদলান...</sys:String>

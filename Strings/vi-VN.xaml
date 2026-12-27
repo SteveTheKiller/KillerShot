@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Xóa</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Xóa ảnh chụp này?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Ảnh sẽ bị xóa vĩnh viễn khỏi thư viện.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Xóa các ảnh chụp cũ hơn?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">{0} ảnh chụp sẽ bị xóa. Không thể khôi phục các ảnh này.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Tệp sẽ được chuyển vào Thùng rác.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Thư mục này không có Thùng rác, nên tệp sẽ bị xóa vĩnh viễn.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Đổi tên bộ sưu tập...</sys:String>

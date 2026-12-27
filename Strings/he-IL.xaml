@@ -558,6 +558,8 @@
     <sys:String x:Key="Str_Lib_Delete">מחיקה</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">למחוק את הצילום הזה?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">הוא יוסר מהספרייה לצמיתות.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">למחוק צילומים ישנים יותר?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">צילומים שיימחקו: {0}. אי אפשר לשחזר אותם.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">הקובץ יועבר לסל המיחזור.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">לתיקייה הזו אין סל מיחזור, ולכן הקובץ יימחק לצמיתות.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">שינוי שם האוסף...</sys:String>

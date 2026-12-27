@@ -557,6 +557,8 @@
     <sys:String x:Key="Str_Lib_Delete">Slett</sys:String>
     <sys:String x:Key="Str_Lib_DeleteTitle">Slette dette skjermbildet?</sys:String>
     <sys:String x:Key="Str_Lib_DeleteDetail">Det fjernes fra biblioteket for godt.</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteTitle">Slette eldre skjermbilder?</sys:String>
+    <sys:String x:Key="Str_CS_KeepDeleteDetail">Skjermbilder som blir slettet: {0}. De kan ikke hentes tilbake.</sys:String>
     <sys:String x:Key="Str_Lib_RecycleDetail">Filen flyttes til papirkurven.</sys:String>
     <sys:String x:Key="Str_Lib_PermanentDetail">Denne mappen har ingen papirkurv, så filen slettes for godt.</sys:String>
     <sys:String x:Key="Str_Lib_RenameCollection">Gi samlingen nytt navn...</sys:String>

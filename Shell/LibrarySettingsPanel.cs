@@ -354,10 +354,24 @@ namespace KillerShot.Shell
             if (LibraryKeepCombo.SelectedItem is not ComboBoxItem { Tag: string keep }) return;
             try
             {
-                if (keep != CaptureLibrary.Keep) CaptureLibrary.Keep = keep;
+                if (keep != CaptureLibrary.Keep)
+                {
+                    if (CaptureLibrary.CountBeyond(keep) is > 0 and var gone && !ConfirmKeep(gone)) return;
+                    CaptureLibrary.Keep = keep;
+                }
                 LibraryKeepSaveBtn.IsEnabled = false;
             }
             catch (Exception ex) { RefreshLibraryStatus(ex.Message); }
+        }
+
+        /// <summary>Saving a limit deletes the captures beyond it at once, so it says how many go and asks first.</summary>
+        private bool ConfirmKeep(int gone)
+        {
+            var dlg = new ConfirmDialog(Loc("Str_CS_KeepDeleteTitle"), string.Format(Loc("Str_CS_KeepDeleteDetail"), gone.ToString("N0")),
+                Loc("Str_Lib_Delete"), Loc("Str_Btn_Cancel"));
+            dlg.DefaultToCancel();
+            ShowAlbumDialog(dlg);
+            return dlg.Confirmed;
         }
 
         /// <summary>A password already set must be typed again before it changes or goes.</summary>
