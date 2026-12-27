@@ -190,10 +190,7 @@
                            FontFamily="{DynamicResource HeadingFont}" FontSize="20" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="LockDetail" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" TextWrapping="Wrap"
                            TextAlignment="Center" Margin="0,8,0,14"/>
-                <PasswordBox x:Name="UnlockBox" KeyDown="UnlockBox_KeyDown" AutomationProperties.Name="{DynamicResource Str_Lib_Password}"
-                             Background="{DynamicResource InputFieldBrush}" Foreground="{DynamicResource TextBrush}"
-                             BorderBrush="{DynamicResource InputBorderBrush}" CaretBrush="{DynamicResource TextBrush}"
-                             Padding="6,3" MinHeight="26" FontSize="13"/>
+                <PasswordBox x:Name="UnlockBox" KeyDown="UnlockBox_KeyDown" AutomationProperties.Name="{DynamicResource Str_Lib_Password}"/>
                 <TextBlock x:Name="UnlockError" Foreground="{DynamicResource DangerRed}" FontSize="11" Margin="0,6,0,0"
                            TextWrapping="Wrap" Visibility="Collapsed" Text="{DynamicResource Str_Lib_WrongPassword}"/>
                 <Button x:Name="UnlockBtn" Content="{DynamicResource Str_Lib_Unlock}" Style="{StaticResource PrimaryButton}"

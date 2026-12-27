@@ -24,43 +24,6 @@
                  theme/accent change repaints them.
                  ================================================================ -->
 
-            <!-- 98SE password fields get the classic sunken well; other themes keep WPF's box,
-                 which the callers color through Background and BorderBrush. -->
-            <Style TargetType="PasswordBox">
-                <Setter Property="Tag" Value="{DynamicResource UseDialogCaption}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="PasswordBox">
-                                    <Grid>
-                                        <Border x:Name="border" Background="{TemplateBinding Background}"
-                                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                                                SnapsToDevicePixels="True">
-                                            <ScrollViewer x:Name="PART_ContentHost" HorizontalScrollBarVisibility="Hidden"
-                                                          VerticalScrollBarVisibility="Hidden" Focusable="False"/>
-                                        </Border>
-                                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelDarkBrush}"
-                                                BorderThickness="{DynamicResource CheckSunkenDarkThickness}"/>
-                                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelLightBrush}"
-                                                BorderThickness="{DynamicResource CheckSunkenLightThickness}"/>
-                                        <Border IsHitTestVisible="False" Margin="1" BorderBrush="{DynamicResource FrameOuterDarkBrush}"
-                                                BorderThickness="{DynamicResource CheckSunkenDarkThickness}"/>
-                                        <Border IsHitTestVisible="False" Margin="1" BorderBrush="{DynamicResource FrameOuterLightBrush}"
-                                                BorderThickness="{DynamicResource CheckSunkenLightThickness}"/>
-                                    </Grid>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsEnabled" Value="False">
-                                            <Setter TargetName="border" Property="Opacity" Value="0.56"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-
             <!-- The fonts for scene text (ScenesPage.BuildFont). Every row has one height and the list one width, so it
                  doesn't jump as fonts scroll by. -->
             <DataTemplate x:Key="SceneFontRow" DataType="{x:Type scenes:SceneFont}">

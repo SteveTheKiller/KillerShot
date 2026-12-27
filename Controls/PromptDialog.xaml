@@ -35,18 +35,12 @@
                            FontSize="12" LineHeight="18" TextWrapping="Wrap" Margin="0,0,0,12"/>
                 <TextBox x:Name="InputText" Style="{StaticResource DarkTextBox}" FontSize="13" Padding="6,0"
                          KeyDown="Input_KeyDown" Visibility="Collapsed"/>
-                <PasswordBox x:Name="PwBox" KeyDown="Input_KeyDown" Visibility="Collapsed"
-                             Background="{DynamicResource InputFieldBrush}" Foreground="{DynamicResource TextBrush}"
-                             BorderBrush="{DynamicResource InputBorderBrush}" CaretBrush="{DynamicResource TextBrush}"
-                             Padding="6,3" MinHeight="26" FontSize="13"/>
+                <PasswordBox x:Name="PwBox" KeyDown="Input_KeyDown" Visibility="Collapsed"/>
                 <TextBlock x:Name="ConfirmLabel" Text="{DynamicResource Str_Lib_ConfirmPassword}"
                            Foreground="{DynamicResource DimTextBrush}" FontSize="10"
                            Margin="0,8,0,2" Visibility="Collapsed"/>
                 <PasswordBox x:Name="PwConfirmBox" KeyDown="Input_KeyDown" Visibility="Collapsed"
-                             AutomationProperties.Name="{DynamicResource Str_Lib_ConfirmPassword}"
-                             Background="{DynamicResource InputFieldBrush}" Foreground="{DynamicResource TextBrush}"
-                             BorderBrush="{DynamicResource InputBorderBrush}" CaretBrush="{DynamicResource TextBrush}"
-                             Padding="6,3" MinHeight="26" FontSize="13"/>
+                             AutomationProperties.Name="{DynamicResource Str_Lib_ConfirmPassword}"/>
                 <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerRed}" FontSize="11"
                            TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
             </StackPanel>
