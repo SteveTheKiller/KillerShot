@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">セルフタイマー</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">写真を撮影しました</sys:String>
     <sys:String x:Key="Str_Scene_Record">シーンを録画</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">シーンを写真に撮る</sys:String>
     <sys:String x:Key="Str_KS_Camera">カメラを開始または停止</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">カメラを開始</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">カメラを停止</sys:String>

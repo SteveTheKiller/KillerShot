@@ -38,7 +38,8 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, a notch of the mouse wheel moves lists and pages as far as on Windows, instead of less than half. On Windows, a turn is no longer lost when the row under the pointer has just scrolled out of the list.
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
-- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
+- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On Linux, the buttons above a scene fit their words after you make the window wider. The words were cut off.
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
@@ -58,7 +59,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 ### Added
 - In Scenes, Blur background and Remove background hide the room behind you without a green screen, on a webcam or a picture. KillerShot does it on your own PC, and no picture leaves it.
 - A switch in the title bar goes between your album and the virtual camera, and F10 now goes both ways too. It replaces the Scenes icon in the sidebar.
-- In Scenes, a film camera's shutter release at the foot of the panel takes a picture of the scene (Ctrl+T) and puts it in your album. The self timer lever beside it counts down 3, 5 or 10 seconds in large numbers over the scene first, so you can be in it yourself. Escape cancels it.
+- In Scenes, a film camera's shutter release at the foot of the panel takes a picture of the scene (Space or Ctrl+T) and puts it in your album. The self timer lever beside it counts down 3, 5 or 10 seconds in large numbers over the scene first, so you can be in it yourself. Escape cancels it. Ctrl+Alt+Shift+Print Screen takes it from any program, with KillerShot in the tray too, and Capture Settings can change that key.
 - In Scenes, a webcam that makes you too bright, or keeps changing, can have a fixed exposure: turn off Automatic exposure and set it yourself. It's there for webcams that allow it, and goes back to automatic when KillerShot closes the webcam.
 - In Scenes, text can have any font on your PC, Bold, an outline in your own color and width, and a drop shadow. When a scene's font isn't installed, its text shows in Plain and the panel says so.
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.

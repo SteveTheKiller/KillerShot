@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Temporizador</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Foto tirada</sys:String>
     <sys:String x:Key="Str_Scene_Record">Gravar cena</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Tirar uma foto da cena</sys:String>
     <sys:String x:Key="Str_KS_Camera">Iniciar ou parar a câmera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Iniciar câmera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Parar câmera</sys:String>

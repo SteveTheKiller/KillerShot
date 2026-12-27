@@ -15,6 +15,8 @@ internal static class CaptureSettings
         [ShortcutAction.Video] = "Ctrl+Shift+Print Screen",
         [ShortcutAction.RepeatRegion] = "Ctrl+Alt+Print Screen",
         [ShortcutAction.Interval] = "",
+        // Without Ctrl it would be the key that turns Windows' contrast theme on.
+        [ShortcutAction.ScenePicture] = "Ctrl+Alt+Shift+Print Screen",
     };
 
     /// <summary>Review first: a capture opens for review and nothing is copied, saved or handed on

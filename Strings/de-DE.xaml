@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Selbstauslöser</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Foto gemacht</sys:String>
     <sys:String x:Key="Str_Scene_Record">Szene aufnehmen</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Foto der Szene machen</sys:String>
     <sys:String x:Key="Str_KS_Camera">Kamera starten oder beenden</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Kamera starten</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Kamera beenden</sys:String>

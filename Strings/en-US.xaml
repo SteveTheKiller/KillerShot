@@ -885,6 +885,7 @@
     <sys:String x:Key="Str_Scene_Timer">Self timer</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Picture taken</sys:String>
     <sys:String x:Key="Str_Scene_Record">Record scene</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Take a picture of the scene</sys:String>
     <sys:String x:Key="Str_KS_Camera">Start or stop the camera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Start camera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Stop camera</sys:String>

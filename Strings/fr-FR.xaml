@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Retardateur</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Photo prise</sys:String>
     <sys:String x:Key="Str_Scene_Record">Enregistrer la scène</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Prendre la scène en photo</sys:String>
     <sys:String x:Key="Str_KS_Camera">Démarrer ou arrêter la caméra</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Démarrer la caméra</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Arrêter la caméra</sys:String>

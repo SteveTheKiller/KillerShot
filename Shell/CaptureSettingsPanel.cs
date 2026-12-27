@@ -25,6 +25,7 @@ namespace KillerShot.Shell
             (ShortcutAction.AllMonitors, "Str_Mode_AllMonitors"),
             (ShortcutAction.RepeatRegion, "Str_Region_Repeat"),
             (ShortcutAction.Interval, "Str_Region_IntervalToggle"),
+            (ShortcutAction.ScenePicture, "Str_KS_ScenePicture"),
         ];
 
         private (Button Button, ShortcutAction Action)? _recording;

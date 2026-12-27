@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Samospoušť</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Snímek pořízen</sys:String>
     <sys:String x:Key="Str_Scene_Record">Nahrát scénu</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Vyfotit scénu</sys:String>
     <sys:String x:Key="Str_KS_Camera">Zapnout nebo vypnout kameru</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Zapnout kameru</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Vypnout kameru</sys:String>

@@ -1593,6 +1593,7 @@ public static partial class Program
         ShortcutAction.Video => "record",
         ShortcutAction.RepeatRegion => "repeatRegion",
         ShortcutAction.Interval => "interval",
+        ShortcutAction.ScenePicture => "scenePicture",
         _ => action.ToString(),
     };
 

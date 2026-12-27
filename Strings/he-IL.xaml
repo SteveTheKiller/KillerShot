@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">טיימר לצילום עצמי</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">התמונה צולמה</sys:String>
     <sys:String x:Key="Str_Scene_Record">הקלטת הסצנה</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">צילום תמונה של הסצנה</sys:String>
     <sys:String x:Key="Str_KS_Camera">הפעלה או עצירה של המצלמה</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">הפעלת המצלמה</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">עצירת המצלמה</sys:String>

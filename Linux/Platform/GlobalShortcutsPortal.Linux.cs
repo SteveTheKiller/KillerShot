@@ -200,6 +200,7 @@ internal sealed class GlobalShortcutsPortal : IDisposable
         ShortcutAction.AllMonitors => "Str_Mode_AllMonitors",
         ShortcutAction.RepeatRegion => "Str_Region_Repeat",
         ShortcutAction.Interval => "Str_Region_IntervalToggle",
+        ShortcutAction.ScenePicture => "Str_KS_ScenePicture",
         ShortcutAction.Video => "Str_VS_ShortcutLabel",
         _ => "Str_Mode_Region",
     };

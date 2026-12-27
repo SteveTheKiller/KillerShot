@@ -86,6 +86,7 @@ public partial class MainWindow
         _sceneSidebar.ContextMenuOpening += (_, _) => FillScenesSidebarMenu(sidebarMenu);
         _sceneSidebar.NewRequested += OpenNewScene;
         BuildSceneBar();
+        ConnectShutter();
 
         StateChanged += (_, _) => _scenesPage.Watch();
         ThemeManager.ThemeChanged += RefreshScenes;
@@ -116,7 +117,7 @@ public partial class MainWindow
     {
         var page = _scenesShown ? Visibility.Visible : Visibility.Collapsed;
         var rest = _scenesShown ? Visibility.Collapsed : Visibility.Visible;
-        if (!_scenesShown) CancelPicture();
+        if (!_scenesShown) EndUnseenCount();
         ScenesHost.Visibility = SceneBar.Visibility = page;
         CollectionCountText.Visibility = rest;
         LeftBar.Visibility = RightBar.Visibility = ToolbarCollectionHost.Visibility = rest;
@@ -238,7 +239,7 @@ public partial class MainWindow
             button.IsEnabled = enabled;
         }
         bool any = Studio.Set.Current != null;
-        Say(_takePicture, null, PictureLabel, CountingDown ? "Esc" : "Ctrl+T", CountingDown || any);
+        Say(_takePicture, null, PictureLabel, PictureKeys, CountingDown || any);
         var plate = _scenesPage!.Plate;
         plate.Sync(CaptureSettings.SceneDelaySeconds, CountingDown || any);
         plate.Dial.ToolTip = ShortcutHints.WithHint(Loc("Str_Scene_Timer"), null);

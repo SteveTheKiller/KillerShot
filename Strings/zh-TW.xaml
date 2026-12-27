@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">自拍計時器</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">已拍照</sys:String>
     <sys:String x:Key="Str_Scene_Record">錄製場景</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">為場景拍照</sys:String>
     <sys:String x:Key="Str_KS_Camera">開啟或關閉攝影機</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">開啟攝影機</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">關閉攝影機</sys:String>

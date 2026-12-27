@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Önkioldó</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">A kép elkészült</sys:String>
     <sys:String x:Key="Str_Scene_Record">Jelenet felvétele</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Kép készítése a jelenetről</sys:String>
     <sys:String x:Key="Str_KS_Camera">Kamera indítása vagy leállítása</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Kamera indítása</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Kamera leállítása</sys:String>

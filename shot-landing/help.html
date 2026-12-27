@@ -278,8 +278,8 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_camera_t">A camera for video calls</span><span class="kbd">Ctrl + K</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p>
 </div></div></div>
-<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_still_t">Take a picture of the scene</span><span class="kbd">Ctrl + T</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="f_sc_still_d">Take picture (Ctrl+T) takes it at once, and the self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene, so you have time to get in front of the webcam. The picture goes into your album without the countdown. Esc cancels it.</p>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_still_t">Take a picture of the scene</span><span class="kbd">Space / Ctrl + T</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_still_d">Take picture (Ctrl+T) takes it at once, and the self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene, so you have time to get in front of the webcam. The picture goes into your album without the countdown. Esc cancels it. Space takes it too, and Ctrl+Alt+Shift+Print Screen takes it from any program.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_record_t">Record a scene</span><span class="kbd">Ctrl + R</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p>
@@ -383,7 +383,7 @@ base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['h
   F2:['appt','Edit the selected text or callout'], Tab:['appt','Select the next or previous mark'],
   Del:['appt','Delete the selected mark'], Back:['appt','Delete the selected mark'], Enter:['appt','Finish the text you are typing'],
   Left:['appt','Move the selected mark'], Right:['appt','Move the selected mark'], Up:['appt','Move the selected mark'], Down:['appt','Move the selected mark'],
-  PrtSc:['file','Capture a region'] },
+  Space:['view','Take a picture of the scene'], PrtSc:['file','Capture a region'] },
 ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equals:['view','Zoom in'], Minus:['view','Zoom out'],
   T:['view','Library: new tab'], W:['view','Library: close tab'], Tab:['view','Library: next tab (Shift: previous)'],
   Z:['appt','Undo'], Y:['appt','Redo'], C:['appt','Copy the finished picture'],
@@ -429,7 +429,7 @@ var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keybo
   'Text beside the icons':'kbm_beside', 'Text under the icons':'kbm_under', 'Text only':'kbm_only', 'Film Grain':'kbm_grain',
   'Sidebar on the left':'kbm_sideleft', 'Sidebar on the right':'kbm_sideright', 'Carousel at the top':'kbm_cartop', 'Carousel at the bottom':'kbm_carbottom',
   'Pause or resume a recording':'hk_recpause', 'Discard a recording':'hk_recdiscard',
-  'Start or stop the camera':'hs_camera', 'Line':'hs_line', 'Fill shapes':'hs_fill', 'Numbered step':'hs_step', 'Callout':'hs_callout',
+  'Take a picture of the scene':'f_sc_still_t', 'Start or stop the camera':'hs_camera', 'Line':'hs_line', 'Fill shapes':'hs_fill', 'Numbered step':'hs_step', 'Callout':'hs_callout',
   'Paste picture on top':'hs_paste', 'Copy text':'hs_copytext', 'Paste as new picture':'hs_pastenew', 'Select every mark':'hs_selectall',
   'Duplicate the selected marks':'hs_duplicate', 'Move the selection forward or back a layer (Shift for all the way)':'hs_layer',
   'Edit the selected text or callout':'hs_edittext', 'Resize the selected mark (Shift for 10 px)':'hs_resizemark', 'Select the next or previous mark':'hs_nextmark',
@@ -543,6 +543,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Shift + Print Screen</span><span class="d" data-i18n="hk_all">Capture all monitors</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + Print Screen</span><span class="d" data-i18n="hk_rec">Start or stop a video recording</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + Print Screen</span><span class="d" data-i18n="hs_repeat">Repeat last region</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Alt + Shift + Print Screen</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 </div>
 <div class="kbd-group"><h4 data-i18n="hk_tools">Tools</h4>
 <div class="kbd-row"><span class="k">V</span><span class="d" data-i18n="hk_v">Select and move</span></div>
@@ -627,7 +628,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_sides">Album / Virtual camera</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + 1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
 <div class="kbd-row"><span class="k">Ctrl + K</span><span class="d" data-i18n="hs_camera">Start or stop the camera</span></div>
-<div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
+<div class="kbd-row"><span class="k">Space / Ctrl + T</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + ,</span><span class="d" data-i18n="hs_capset">Capture settings</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + ,</span><span class="d" data-i18n="hs_vidset">Video settings</span></div>
 <div class="kbd-row"><span class="k">Alt + Shift + T</span><span class="d" data-i18n="hs_theme">Theme</span></div>
@@ -665,7 +666,7 @@ window.addEventListener('resize', fit);
 <script src="kst-i18n.js?v=20"></script>
 <script src="kst-i18n-ar.js?v=6"></script><script src="kst-i18n-he.js?v=6"></script><script src="kst-i18n-fa.js?v=6"></script><script src="kst-i18n-ur.js?v=6"></script><script src="kst-i18n-hi.js?v=6"></script><script src="kst-i18n-id.js?v=6"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=3"></script><script src="kst-i18n-camera.js?v=1"></script>
+<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=4"></script><script src="kst-i18n-camera.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=9"></script>
 <script>

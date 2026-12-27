@@ -884,6 +884,7 @@
     <sys:String x:Key="Str_Scene_Timer">Timer otomatis</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Foto diambil</sys:String>
     <sys:String x:Key="Str_Scene_Record">Rekam adegan</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Ambil foto adegan</sys:String>
     <sys:String x:Key="Str_KS_Camera">Nyalakan atau matikan kamera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Nyalakan kamera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Matikan kamera</sys:String>

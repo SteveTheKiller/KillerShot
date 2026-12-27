@@ -42,8 +42,8 @@ internal static class Program
         var library = T("Services.CaptureLibrary");
         Parts.RunStatic(library, "UseFolder", Path.Combine(home, "library"));
         var settings = T("Services.CaptureSettings");
-        foreach (var action in Enum.GetValues(T("Capture.ShortcutAction")))
-            Parts.RunStatic(settings, "SetShortcutText", action, "");   // nothing to grab
+        foreach (var each in Enum.GetValues(T("Capture.ShortcutAction")))
+            Parts.RunStatic(settings, "SetShortcutText", each, "");   // nothing to grab
         Parts.SetStatic(settings, "CopyToClipboard", false);
         Parts.SetStatic(settings, "PlaySound", false);
         Parts.SetStatic(T("App"), "Args", new[] { "--theme", "Dark" });
@@ -235,6 +235,112 @@ internal static class Program
         for (int i = 0; i < 24; i++) { Wait(100); seen.Add(Lever()); }
         Say($"and the lever goes by whole seconds ({string.Join(", ", seen)})", seen.All(at => at == Math.Round(at)) && seen.Contains(2));
         Press(Key.Escape, PhysicalKey.Escape);
+        Wait(100);
+
+        // Space is the shutter too, except where it already means something.
+        void Space() { Press(Key.Space, PhysicalKey.Space, RawInputModifiers.None, " "); Wait(100); }
+        string Tip() => ToolTip.GetTip(take)?.ToString() ?? "";
+        Delay(10);
+        int had = InAlbum();
+        stage.Focus();
+        Space();
+        Say("Space on the stage starts the count", Count() != "");
+        Press(Key.Escape, PhysicalKey.Escape); Wait(100);
+        Say("and Escape calls it off", Count() == "" && Scenes());
+        timer.Focus(); Space();
+        Say("Space on the timer lever does not", timer.IsFocused && Count() == "");
+        var row = ((ListBox)Parts.Get(page, "_rows")).GetVisualDescendants().OfType<ListBoxItem>().First();
+        row.Focus(); Space();
+        Say("nor in the list of sources", row.IsFocused && Count() == "");
+        take.Focus(); Space();
+        Say("on the release it presses it once", take.IsFocused && Count() != "");
+        Press(Key.Escape, PhysicalKey.Escape); Wait(100);
+        var typing = new TextBox();
+        ((Panel)Parts.Get(page, "Actions")).Children.Add(typing);
+        Wait(100);
+        // A key press without a display types nothing, so what counts is that the text box gets the key.
+        bool got = false;
+        typing.KeyDown += (_, e) => got |= e is { Key: Key.Space, Handled: false };
+        typing.Focus(); Space();
+        Say("a text box gets it instead", typing.IsFocused && got && Count() == "");
+        ((Panel)Parts.Get(page, "Actions")).Children.Remove(typing);
+        stage.Focus();
+        Press(Key.Space, PhysicalKey.Space, RawInputModifiers.Shift, " "); Wait(100);
+        Say("Shift+Space is not the shutter", Count() == "");
+        Say($"the button's tooltip has both keys ({Tip().ReplaceLineEndings(" ")})", Tip().Contains("Space") && Tip().Contains("Ctrl+T"));
+
+        // From anywhere: a key of its own, whatever KillerShot's window is doing.
+        var action = Enum.GetValues(T("Capture.ShortcutAction")).Cast<object>().FirstOrDefault(a => a.ToString() == "ScenePicture");
+        Say("the scene's picture has a system-wide key", action != null);
+        if (action != null)
+        {
+            var keys = ((IEnumerable)Parts.GetStatic(settings, "Defaults")).Cast<object>().ToDictionary(p => Parts.Get(p, "Key"), p => (string)Parts.Get(p, "Value"));
+            string key = keys.GetValueOrDefault(action) ?? "";
+            Say($"it is set from the start, to one no other capture has ({key})", key != "" && keys.Values.Count(k => k == key) == 1);
+            Parts.RunStatic(settings, "SetShortcutText", action, "Ctrl+Alt+Shift+F11");
+            Parts.Run(window, "OnKeysChanged");
+            Say($"the tooltip has it as well ({Tip().ReplaceLineEndings(" ")})", Tip().Contains("Ctrl+Alt+Shift+F11"));
+            Parts.Run(window, "BuildShortcutsList");
+            var listed = ((Control)Parts.Get(window, "KsListHost")).GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+            Say("the F1 list has all three", listed.Contains("Space / Ctrl+T") && listed.Contains("Ctrl+Alt+Shift+F11") && listed.Contains("Take a picture of the scene"));
+            Parts.Run(window, "BuildShortcutRows");
+            Say("Capture Settings can change it", ((Grid)Parts.Get(window, "ShortcutRows")).Children.OfType<Button>().Any(b => Equals(b.Tag, action)));
+            Say("a desktop's own shortcut can ask for it", Parts.RunStatic(T("App"), "CommandArgument", (object)new[] { "--capture", "scene" }) is "capture-scene"
+                && ((IEnumerable)Parts.Need(Parts.RunStatic(T("App"), "ShortcutCommands"))).Cast<object>().Any(c => c.ToString()!.Contains("--capture scene")));
+            Parts.RunStatic(settings, "SetShortcutText", action, "");
+            Parts.Run(window, "OnKeysChanged");
+            Say("a key that is off is not in the tooltip", !Tip().Contains("F11"));
+
+            void Anywhere() { Parts.Run(Parts.Need(Application.Current), "TestRunRemoteCommand", "capture-scene"); Wait(100); }
+            Anywhere();
+            Say("on the page it starts the count that is set", Count() != "");
+            Anywhere();
+            Say("and calls it off", Count() == "" && InAlbum() == had);
+            void Lands(string what)
+            {
+                had++;
+                for (int i = 0; i < 80 && InAlbum() < had; i++) Wait(100);
+                Say($"{what} ({InAlbum()} of {had})", InAlbum() == had);
+                had = InAlbum();
+            }
+            Delay(0);
+            Parts.Run(window, "LeaveScenes"); Wait(300);
+            Say("nothing keeps the scene live with the page closed", !(bool)Parts.Get(studio, "Running"));
+            Anywhere();
+            Lands("over the album it takes the picture");
+            Say("and stays on the album", !Scenes());
+            Check("the picture from the album");
+            Parts.SetStatic(settings, "SceneDelaySeconds", 3);
+            window.WindowState = WindowState.Minimized; Wait(200);
+            Anywhere(); Wait(1500);
+            Say("the self timer holds it back", InAlbum() == had);
+            Lands("then it is taken with the window minimized");
+            window.WindowState = WindowState.Normal;
+            window.Hide(); Wait(200);
+            Anywhere();
+            Lands("and with KillerShot only in the tray");
+            Say("and the window stays away", !window.IsVisible);
+            Wait(300);
+            Say("and the scene is let go again", !(bool)Parts.Get(studio, "Running"));
+
+            // A window that goes away takes its own count with it, but not one from the key.
+            window.Show(); Parts.Run(window, "ShowScenes"); Wait(500);
+            CtrlT(); Wait(200);
+            window.Hide(); Wait(4500);
+            Say($"a count from the page ends with its window ({InAlbum()} of {had})", InAlbum() == had);
+            Parts.RunStatic(settings, "SetShortcutText", action, "");
+            window.Show(); Parts.Run(window, "ShowScenes"); Wait(300);
+            Anywhere();
+            window.Hide();
+            Lands("one from the key goes on");
+
+            // Nothing to take: it opens the page that makes a scene.
+            window.Show(); Parts.Run(window, "LeaveScenes");
+            ((IList)Parts.Get(set, "Scenes")).Clear();
+            Parts.Run(studio, "Edited"); Wait(200);
+            Anywhere();
+            Say("without a scene it opens the Scenes page", Scenes() && Count() == "");
+        }
 
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");

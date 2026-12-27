@@ -884,6 +884,7 @@
     <sys:String x:Key="Str_Scene_Timer">सेल्फ़ टाइमर</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">फ़ोटो ले ली गई</sys:String>
     <sys:String x:Key="Str_Scene_Record">दृश्य रिकॉर्ड करें</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">दृश्य की फ़ोटो लें</sys:String>
     <sys:String x:Key="Str_KS_Camera">कैमरा चालू या बंद करें</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">कैमरा चालू करें</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">कैमरा बंद करें</sys:String>

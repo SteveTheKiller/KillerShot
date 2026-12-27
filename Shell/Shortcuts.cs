@@ -207,6 +207,12 @@ namespace KillerShot.Shell
             // The picture under the Scenes page is out of sight, so its keys stop here.
             if (_scenesShown)
             {
+                if (e.Key == Key.Space && !ctrl && !alt && !shift && SpaceIsFree)
+                {
+                    if (!e.IsRepeat) TakePicture();
+                    e.Handled = true;
+                    return;
+                }
                 if (HandleSceneKey(dockKey, ctrl, alt, shift)) { e.Handled = true; return; }
                 if (!ctrl || alt || !SceneAllows(e.Key, shift)) return;
             }

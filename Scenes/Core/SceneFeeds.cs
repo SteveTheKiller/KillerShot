@@ -56,6 +56,15 @@ internal sealed class SceneFeeds(Func<SceneSource, SceneFeed?> open) : IDisposab
         lock (_gate) return _open.GetValueOrDefault(Key(source));
     }
 
+    /// <summary>Everything that can be seen in the scene has its picture, and its people when an effect needs them, or has
+    /// failed. While people aren't known yet, all of a picture counts as background.</summary>
+    internal bool Settled(Scene scene) => scene.Sources.Where(s => s.Visible).All(source => FeedOf(source) is not { } feed || feed.State switch
+    {
+        FeedState.Opening => false,
+        FeedState.Live => !SourceEffects.NeedsPeople(source) || _people.TryGetValue(feed, out var people) && people.Version > 0,
+        _ => true,
+    });
+
     /// <summary>The source's newest picture with its effects. Only the drawing thread calls this.</summary>
     internal SceneFrame? FrameOf(SceneSource source)
     {

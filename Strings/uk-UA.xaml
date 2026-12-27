@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Автоспуск</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Фото зроблено</sys:String>
     <sys:String x:Key="Str_Scene_Record">Записати сцену</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Зробити фото сцени</sys:String>
     <sys:String x:Key="Str_KS_Camera">Увімкнути або вимкнути камеру</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Увімкнути камеру</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Вимкнути камеру</sys:String>

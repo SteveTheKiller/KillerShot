@@ -44,6 +44,18 @@ public partial class App
     private Scenes.SceneCamera? _camera;
     internal Scenes.SceneCamera Camera => _camera ??= new(Studio);
 
+    private SceneShutter? _shutter;
+    internal SceneShutter Shutter => _shutter ??= new(Studio, () => Capture);
+
+    /// <summary>The system-wide key for a picture of the scene. The window stays where it is, unless there is no scene
+    /// yet: then it opens on the page that makes one.</summary>
+    internal void TakeScenePicture()
+    {
+        if (Studio.Set.Current != null) { Shutter.Press(fromAnywhere: true); return; }
+        ShowEditor();
+        _editor!.ShowScenes();
+    }
+
     /// <summary>The picture in the editor. It lives here rather than in the window, so closing the
     /// editor keeps the work and its undo history until the next capture replaces it.</summary>
     internal EditorDocument? Document { get; private set; }
@@ -74,6 +86,7 @@ public partial class App
             case "capture-all": Tray?.RequestShortcut(KillerShot.Capture.ShortcutAction.AllMonitors); break;
             case "capture-repeat": Tray?.RequestShortcut(KillerShot.Capture.ShortcutAction.RepeatRegion); break;
             case "capture-interval": Tray?.RequestShortcut(KillerShot.Capture.ShortcutAction.Interval); break;
+            case "capture-scene": Tray?.RequestShortcut(KillerShot.Capture.ShortcutAction.ScenePicture); break;
             case "record": Tray?.RequestShortcut(KillerShot.Capture.ShortcutAction.Video); break;
             case "exit": RequestExit(); break;
             case "paste": ShowEditor(); _editor?.PasteFromCommandLine(); break;
@@ -355,6 +368,7 @@ public partial class App
         _exitRequested = true;
         try
         {
+            _shutter?.Cancel();
             if (Capture != null) await Capture.EndForExitAsync();
             _editor?.CommitPendingText();
             // An album that can't be written must not make Exit do nothing.

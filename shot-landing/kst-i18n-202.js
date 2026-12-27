@@ -260,10 +260,40 @@
     "fa": ["از صحنه عکس بگیرید", "گرفتن عکس (Ctrl+T) همان لحظه عکس می‌گیرد و تایمر خودکار کنار آن با عددی بزرگ روی صحنه ۳، ۵ یا ۱۰ ثانیه شمارش معکوس می‌کند تا فرصت کنید جلوی وب‌کم بایستید. عکس بدون شمارش در آلبوم شما ذخیره می‌شود. Esc آن را لغو می‌کند."],
     "ur": ["منظر کی تصویر لیں", "تصویر لیں (Ctrl+T) فوراً تصویر لیتا ہے، اور ساتھ والا سیلف ٹائمر منظر پر بڑے ہندسوں میں 3، 5 یا 10 سیکنڈ کی الٹی گنتی کرتا ہے تاکہ آپ کو ویب کیم کے سامنے آنے کا وقت ملے۔ تصویر گنتی کے بغیر آپ کے البم میں جاتی ہے۔ Esc اسے منسوخ کرتا ہے۔"]
   };
+  // The last sentence of f_sc_still_d: the other two keys.
+  var stillKeys = {
+    "es": " La barra espaciadora también la hace, y Ctrl+Alt+Shift+Print Screen la hace desde cualquier programa.",
+    "fr": " La barre d'espace la prend aussi, et Ctrl+Alt+Shift+Print Screen la prend depuis n'importe quel programme.",
+    "de": " Die Leertaste nimmt es ebenfalls auf, und Ctrl+Alt+Shift+Print Screen aus jedem Programm.",
+    "it": " Anche la barra spaziatrice la scatta, e Ctrl+Alt+Shift+Print Screen la scatta da qualsiasi programma.",
+    "pt": " A barra de espaço também tira, e Ctrl+Alt+Shift+Print Screen tira a partir de qualquer programa.",
+    "sv": " Blanksteg tar den också, och Ctrl+Alt+Shift+Print Screen tar den från vilket program som helst.",
+    "nb": " Mellomrom tar det også, og Ctrl+Alt+Shift+Print Screen tar det fra hvilket som helst program.",
+    "pl": " Spacja też je robi, a Ctrl+Alt+Shift+Print Screen robi je z dowolnego programu.",
+    "cs": " Pořídí ho i mezerník a Ctrl+Alt+Shift+Print Screen ho pořídí z jakéhokoli programu.",
+    "sl": " Posname jo tudi preslednica, Ctrl+Alt+Shift+Print Screen pa jo posname iz katerega koli programa.",
+    "hu": " A szóköz is elkészíti, a Ctrl+Alt+Shift+Print Screen pedig bármelyik programból.",
+    "tr": " Boşluk tuşu da fotoğraf çeker, Ctrl+Alt+Shift+Print Screen ise herhangi bir programdan çeker.",
+    "ru": " Пробел тоже снимает, а Ctrl+Alt+Shift+Print Screen снимает из любой программы.",
+    "uk": " Пробіл теж знімає, а Ctrl+Alt+Shift+Print Screen знімає з будь-якої програми.",
+    "kk": " Бос орын пернесі де түсіреді, ал Ctrl+Alt+Shift+Print Screen кез келген бағдарламадан түсіреді.",
+    "vi": " Phím cách cũng chụp, còn Ctrl+Alt+Shift+Print Screen chụp từ bất kỳ chương trình nào.",
+    "id": " Tombol spasi juga memotret, dan Ctrl+Alt+Shift+Print Screen memotret dari program mana pun.",
+    "zh": "按空白鍵也可拍攝，在任何程式中按 Ctrl+Alt+Shift+Print Screen 也可以。",
+    "zh-cn": "按空格键也可拍摄，在任何程序中按 Ctrl+Alt+Shift+Print Screen 也可以。",
+    "ja": "スペースキーでも撮影でき、Ctrl+Alt+Shift+Print Screen ならどのプログラムからでも撮影できます。",
+    "ko": " 스페이스바로도 찍을 수 있고, Ctrl+Alt+Shift+Print Screen은 어느 프로그램에서나 찍습니다.",
+    "bn": " স্পেসবার চাপলেও ছবি ওঠে, আর Ctrl+Alt+Shift+Print Screen যেকোনো প্রোগ্রাম থেকে ছবি তোলে।",
+    "hi": " स्पेसबार से भी फ़ोटो ली जा सकती है, और Ctrl+Alt+Shift+Print Screen किसी भी प्रोग्राम से फ़ोटो लेता है।",
+    "ar": " ويلتقطها أيضًا مفتاح المسافة، ويلتقطها Ctrl+Alt+Shift+Print Screen من أي برنامج.",
+    "he": " גם מקש הרווח מצלם, ו-Ctrl+Alt+Shift+Print Screen מצלם מכל תוכנה.",
+    "fa": " کلید فاصله هم عکس می‌گیرد و Ctrl+Alt+Shift+Print Screen از هر برنامه‌ای عکس می‌گیرد.",
+    "ur": " اسپیس بار بھی تصویر لیتا ہے، اور Ctrl+Alt+Shift+Print Screen کسی بھی پروگرام سے تصویر لیتا ہے۔"
+  };
   Object.keys(text).forEach(function (locale) {
     if (!I18N[locale]) return;
     I18N[locale].f_sc_still_t = still[locale][0];
-    I18N[locale].f_sc_still_d = still[locale][1];
+    I18N[locale].f_sc_still_d = still[locale][1] + stillKeys[locale];
     I18N[locale].t_row_person = person[locale][0];
     I18N[locale].t_person = person[locale][1];
     I18N[locale].h_rec_win = text[locale][0];

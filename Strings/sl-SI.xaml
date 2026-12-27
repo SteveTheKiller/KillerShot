@@ -874,6 +874,7 @@
     <sys:String x:Key="Str_Scene_Timer">Samosprožilec</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Fotografija je posneta</sys:String>
     <sys:String x:Key="Str_Scene_Record">Posnemi prizor</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Fotografiraj prizor</sys:String>
     <sys:String x:Key="Str_KS_Camera">Vklopi ali izklopi kamero</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Vklopi kamero</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Izklopi kamero</sys:String>

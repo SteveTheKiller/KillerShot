@@ -31,7 +31,7 @@ public partial class App
 
     private const string MenuPrefix = "menu:";
 
-    /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval], or --record.
+    /// <summary>The remote command a launch asks for: --capture [window|monitor|all|repeat|interval|scene], or --record.
     /// The dock's right-click list puts --from-menu in front.</summary>
     internal static string? CommandArgument(string[] args)
     {
@@ -46,6 +46,7 @@ public partial class App
             "all" => "capture-all",
             "repeat" => "capture-repeat",
             "interval" => "capture-interval",
+            "scene" => "capture-scene",
             _ => "capture",
         };
     }
@@ -71,6 +72,7 @@ public partial class App
             (KillerShot.Capture.ShortcutAction.AllMonitors, launch + " --capture all"),
             (KillerShot.Capture.ShortcutAction.RepeatRegion, launch + " --capture repeat"),
             (KillerShot.Capture.ShortcutAction.Interval, launch + " --capture interval"),
+            (KillerShot.Capture.ShortcutAction.ScenePicture, launch + " --capture scene"),
             (KillerShot.Capture.ShortcutAction.Video, launch + " --record"),
         ];
     }

@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">سیلف ٹائمر</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">تصویر لے لی گئی</sys:String>
     <sys:String x:Key="Str_Scene_Record">منظر ریکارڈ کریں</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">منظر کی تصویر لیں</sys:String>
     <sys:String x:Key="Str_KS_Camera">کیمرہ شروع یا بند کریں</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">کیمرہ شروع کریں</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">کیمرہ بند کریں</sys:String>

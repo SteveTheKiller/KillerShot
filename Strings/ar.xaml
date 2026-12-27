@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">المؤقت الذاتي</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">تم التقاط الصورة</sys:String>
     <sys:String x:Key="Str_Scene_Record">تسجيل المشهد</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">التقاط صورة للمشهد</sys:String>
     <sys:String x:Key="Str_KS_Camera">تشغيل الكاميرا أو إيقافها</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">تشغيل الكاميرا</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">إيقاف الكاميرا</sys:String>

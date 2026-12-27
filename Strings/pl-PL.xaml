@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Samowyzwalacz</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Zdjęcie zrobione</sys:String>
     <sys:String x:Key="Str_Scene_Record">Nagraj scenę</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Zrób zdjęcie sceny</sys:String>
     <sys:String x:Key="Str_KS_Camera">Włącz lub wyłącz kamerę</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Włącz kamerę</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Wyłącz kamerę</sys:String>

@@ -4,7 +4,7 @@ namespace KillerShot.Capture;
 internal enum CaptureMode { Region, Window, Monitor, AllMonitors, Qr, Scene }
 
 /// <summary>What a global shortcut does. LastMode is the saved key for the Region shortcut.</summary>
-internal enum ShortcutAction { LastMode, Window, Monitor, AllMonitors, Video, RepeatRegion, Interval }
+internal enum ShortcutAction { LastMode, Window, Monitor, AllMonitors, Video, RepeatRegion, Interval, ScenePicture }
 
 /// <summary>What this desktop can capture. A Wayland desktop shows no program's windows to another, so a
 /// Window capture there would take the whole screen: it is offered nowhere, and a request for one, such as a key

@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Автотүсірілім таймері</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Суретке түсірілді</sys:String>
     <sys:String x:Key="Str_Scene_Record">Көріністі жазу</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Көріністі суретке түсіру</sys:String>
     <sys:String x:Key="Str_KS_Camera">Камераны қосу немесе өшіру</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Камераны қосу</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Камераны өшіру</sys:String>

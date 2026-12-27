@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Selvutløser</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Bildet er tatt</sys:String>
     <sys:String x:Key="Str_Scene_Record">Ta opp scenen</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Ta bilde av scenen</sys:String>
     <sys:String x:Key="Str_KS_Camera">Start eller stopp kameraet</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Start kamera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Stopp kamera</sys:String>

@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">셀프 타이머</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">사진을 촬영했습니다</sys:String>
     <sys:String x:Key="Str_Scene_Record">장면 녹화</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">장면 사진 찍기</sys:String>
     <sys:String x:Key="Str_KS_Camera">카메라 시작 또는 중지</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">카메라 시작</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">카메라 중지</sys:String>

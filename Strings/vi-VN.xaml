@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Hẹn giờ chụp</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Đã chụp ảnh</sys:String>
     <sys:String x:Key="Str_Scene_Record">Quay cảnh</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Chụp ảnh cảnh</sys:String>
     <sys:String x:Key="Str_KS_Camera">Bật hoặc tắt camera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Bật camera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Tắt camera</sys:String>

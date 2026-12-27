@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">Autoscatto</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Foto scattata</sys:String>
     <sys:String x:Key="Str_Scene_Record">Registra scena</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">Scatta una foto della scena</sys:String>
     <sys:String x:Key="Str_KS_Camera">Avvia o ferma la videocamera</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">Avvia videocamera</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">Ferma videocamera</sys:String>

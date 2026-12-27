@@ -61,6 +61,11 @@ internal sealed class SceneStudio : IDisposable
 
     internal SceneFeed? FeedOf(SceneSource source) => Running ? _feeds.FeedOf(source) : null;
 
+    /// <summary>The picture is running, and nothing in the scene is still on its way.</summary>
+    internal bool Settled => _ready && (Set.Current is not { } scene || _feeds.Settled(scene));
+
+    internal bool ShowsWebcam => Set.Current?.Sources.Exists(s => s.Visible && s.Kind == SourceKind.Webcam) == true;
+
     /// <summary>Turns the live picture on for someone, or off when the last one leaves.</summary>
     internal void Watch(object who, bool on)
     {

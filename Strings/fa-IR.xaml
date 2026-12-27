@@ -881,6 +881,7 @@
     <sys:String x:Key="Str_Scene_Timer">تایمر خودکار</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">عکس گرفته شد</sys:String>
     <sys:String x:Key="Str_Scene_Record">ضبط صحنه</sys:String>
+    <sys:String x:Key="Str_KS_ScenePicture">گرفتن عکس از صحنه</sys:String>
     <sys:String x:Key="Str_KS_Camera">روشن یا خاموش کردن دوربین</sys:String>
     <sys:String x:Key="Str_Scene_StartCamera">روشن کردن دوربین</sys:String>
     <sys:String x:Key="Str_Scene_StopCamera">خاموش کردن دوربین</sys:String>

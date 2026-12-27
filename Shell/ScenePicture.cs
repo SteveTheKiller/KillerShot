@@ -3,102 +3,71 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Threading;
-using KillerShot.Controls;
-using KillerShot.Scenes;
-using KillerShot.Services;
+using System.Windows.Input;
 
 // Take picture on the Scenes page: a still of the scene as the camera sends it. It works as on a camera (ShutterPlate): a
 // release that takes it at once, and a self timer beside it whose count leaves time to get in front of the webcam.
-// The count and the shutter's blink are on the page only, never in the picture.
+// SceneShutter.cs takes it. The count and the shutter's blink are on the page only, never in the picture.
 namespace KillerShot.Shell;
 
 public partial class MainWindow
 {
-    private DispatcherTimer? _pictureCount;
-    private int _pictureIn;
-    private bool _takingPicture;
+    private static SceneShutter Shutter => App.Instance.Shutter;
 
-    private bool CountingDown => _pictureIn > 0;
+    private bool CountingDown => Shutter.CountingDown;
     // The camera is for the title bar's menu, which takes glyphs only: the icon font has no shutter.
     private int PictureGlyph => CountingDown ? 0xE711 : 0xE722;
     private string PictureLabel => Loc(CountingDown ? "Str_Btn_Cancel" : "Str_Scene_TakePicture");
+    /// <summary>Every key that does what the button does now.</summary>
+    private string PictureKeys => CountingDown ? "Esc"
+        : KeyOf(Capture.ShortcutAction.ScenePicture) is { Length: > 0 } anywhere ? "Space / Ctrl+T / " + anywhere : "Space / Ctrl+T";
 
     private string TimerText(int seconds) => seconds == 0 ? Loc("Str_CS_Off") : string.Format(CultureInfo.CurrentCulture, Loc("Str_CS_Seconds"), seconds);
 
-    /// <summary>Takes the picture, after the count when the self timer is on. During the count it calls it off.</summary>
+    /// <summary>Space means something of its own to a text box, a list, a button and the self timer's lever.</summary>
+    private bool SpaceIsFree => Keyboard.FocusedElement is not { } focused || ReferenceEquals(focused, this) || ReferenceEquals(focused, _scenesPage?.Stage);
+
     private void TakePicture()
     {
-        if (CountingDown) { CancelPicture(); return; }
-        if (_takingPicture || Studio.Set.Current == null) return;
-        StatusText.Text = "";
-        // The scene stays live until it is taken, with the window minimized too.
-        Studio.Watch(PictureWatcher, true);
-        if (CaptureSettings.SceneDelaySeconds is not (> 0 and var seconds)) { FinishPicture(); return; }
-        if (_pictureCount == null)
+        if (!CountingDown) StatusText.Text = "";
+        Shutter.Press(fromAnywhere: false);
+    }
+
+    private void CancelPicture() => Shutter.Cancel();
+
+    /// <summary>Out of sight nobody sees the page's count, and a picture would come as a surprise. The system-wide key
+    /// is pressed out of its sight, so its count goes on.</summary>
+    private void EndUnseenCount()
+    {
+        if (!Shutter.FromAnywhere) Shutter.Cancel();
+    }
+
+    private void ConnectShutter()
+    {
+        var page = _scenesPage!;
+        void Counted()
         {
-            _pictureCount = new DispatcherTimer(DispatcherPriority.Normal) { Interval = TimeSpan.FromSeconds(1) };
-            _pictureCount.Tick += (_, _) =>
-            {
-                if (_pictureIn > 1) { _scenesPage!.ShowCount(--_pictureIn); return; }
-                EndCount();
-                FinishPicture();
-            };
-            // Out of the window's sight nobody sees the count, and a picture would come as a surprise.
-            this.IsVisibleChanged += (_, _) => { if (!IsVisible) CancelPicture(); };
-            Closed += (_, _) => CancelPicture();
+            page.ShowCount(Shutter.Left);
+            ApplySceneBar();
         }
-        _pictureIn = seconds;
-        _scenesPage!.ShowCount(seconds);
-        _pictureCount.Start();
-        ApplySceneBar();
-    }
-
-    private static readonly object PictureWatcher = new();
-
-    private void CancelPicture()
-    {
-        if (!CountingDown) return;
-        EndCount();
-        Studio.Watch(PictureWatcher, false);
-    }
-
-    private void EndCount()
-    {
-        _pictureCount!.Stop();
-        _pictureIn = 0;
-        _scenesPage!.ShowCount(0);
-        ApplySceneBar();
-    }
-
-    private async void FinishPicture()
-    {
-        _takingPicture = true;
-        try
+        void Taken()
         {
-            string name = Studio.Set.Current?.Name ?? "";
-            byte[] pixels = new byte[SceneStudio.Width * SceneStudio.Height * 4];
-            // The first frame can still be on its way.
-            for (int tries = 0; !Studio.CopyTo(pixels); tries++)
-            {
-                if (tries == 60) return;
-                await Task.Delay(50);
-            }
-            // Saving the picture holds up the window, so the blink goes first. The pixels are taken already.
-            if (_scenesPage?.Blink() == true) await Task.Delay(Anim.Length().TimeSpan);
-            var picture = BitmapSource.Create(SceneStudio.Width, SceneStudio.Height, 96, 96, PixelFormats.Bgr32, null, pixels, SceneStudio.Width * 4);
-            picture.Freeze();
-            if (App.Instance.Capture is not { } capture || !await capture.DeliverSceneAsync(picture, name) || !_scenesShown) return;
+            if (!_scenesShown) return;
             StatusText.Text = Loc("Str_Scene_PictureTaken");
             AutomationProperties.SetLiveSetting(StatusText, AutomationLiveSetting.Polite);
             UIElementAutomationPeer.CreatePeerForElement(StatusText)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
-        finally
+        Shutter.Counted += Counted;
+        Shutter.Taken += Taken;
+        Shutter.Blink = () => _scenesShown && IsVisible && page.Blink();
+        this.IsVisibleChanged += (_, _) => { if (!IsVisible) EndUnseenCount(); };
+        Closed += (_, _) =>
         {
-            _takingPicture = false;
-            Studio.Watch(PictureWatcher, false);
-        }
+            Shutter.Counted -= Counted;
+            Shutter.Taken -= Taken;
+            Shutter.Blink = null;
+            EndUnseenCount();
+        };
+        if (CountingDown) page.ShowCount(Shutter.Left);
     }
 }

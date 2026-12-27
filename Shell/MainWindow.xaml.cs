@@ -20,6 +20,7 @@ namespace KillerShot.Shell
         private void OnKeysChanged()
         {
             Library.KeysChanged();
+            SyncSceneActions();
             ShowWaylandKeys();
         }
         partial void ShowWaylandKeys();

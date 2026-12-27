@@ -74,6 +74,7 @@ namespace KillerShot.Shell
             new("F10",      "Str_KS_Sides",         KsCat.View, false, "F10"),
             new("Ctrl+Alt+1-9", "Str_KS_Scene",     KsCat.View, false),
             new("Ctrl+K",   "Str_KS_Camera",        KsCat.View, true, "K"),
+            new("Space",    "Str_Scene_TakePicture", KsCat.View, false, "Space"),
             new("Ctrl+T",   "Str_Scene_TakePicture", KsCat.View, true, "T"),
             new("Ctrl+T",   "Str_TT_NewTab", KsCat.File, true, "T"),
             new("Ctrl+W",   "Str_TT_CloseTab", KsCat.File, true, "W"),
@@ -172,6 +173,7 @@ namespace KillerShot.Shell
                     (KillerShot.Capture.ShortcutAction.Video, "Str_KS_Record"),
                     (KillerShot.Capture.ShortcutAction.RepeatRegion, "Str_Region_Repeat"),
                     (KillerShot.Capture.ShortcutAction.Interval, "Str_Region_IntervalToggle"),
+                    (KillerShot.Capture.ShortcutAction.ScenePicture, "Str_KS_ScenePicture"),
                 })
                 {
                     if (!KillerShot.Capture.CaptureChoices.Offered(action)) continue;

@@ -51,6 +51,7 @@ internal sealed partial class CaptureController
             if (action == ShortcutAction.Video) App.Instance.Video?.Toggle(fromShortcut: true);
             else if (action == ShortcutAction.RepeatRegion) _ = RepeatRegion(fromShortcut: true);
             else if (action == ShortcutAction.Interval) ToggleInterval();
+            else if (action == ShortcutAction.ScenePicture) App.Instance.TakeScenePicture();
             else if (action is { } shortcut) _ = StartFromShortcut(shortcut, fg);
             else _ = RunAsync(null, mode, fg);
         };
