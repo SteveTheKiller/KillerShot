@@ -12,6 +12,8 @@ namespace KillerShot.Controls;
 /// </summary>
 internal partial class AlbumsDialog : Window
 {
+    private bool _leaving;   // fading out
+
     public AlbumsDialog(Window owner, FrameworkElement body)
     {
         InitializeComponent();
@@ -20,6 +22,7 @@ internal partial class AlbumsDialog : Window
         Title = "KillerShot - " + LocaleManager.Loc("Str_Album_Title");
         BodyHost.Content = body;
         Loaded += (_, _) => Anim.FadeIn(RootBorder);
+        Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         Loaded += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: true);
         KeyDown += (_, e) => { if (e.Key == Key.Escape && !e.Handled) { e.Handled = true; Close(); } };
     }

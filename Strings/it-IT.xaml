@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Avvia all'avvio di Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Impostazioni app</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animazioni</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Mostra le scorciatoie nei menu</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Se disattivato, chiudere la finestra esce da KillerShot e le sue scorciatoie smettono di funzionare.</sys:String>

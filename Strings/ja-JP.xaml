@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows の起動時に起動する</sys:String>
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">アニメーション</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">メニューにショートカットを表示</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">オフにすると、ウィンドウを閉じたときに KillerShot が終了し、ショートカットも使えなくなります。</sys:String>

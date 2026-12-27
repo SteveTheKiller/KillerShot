@@ -161,6 +161,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Mulai bersama Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Pengaturan Aplikasi</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasi</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Tampilkan Pintasan di Menu</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Jika dimatikan, menutup jendela akan keluar dari KillerShot dan pintasannya berhenti berfungsi.</sys:String>

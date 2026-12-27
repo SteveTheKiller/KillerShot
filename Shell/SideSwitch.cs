@@ -10,7 +10,7 @@ using KillerShot.Services;
 //   - Album: the shelves, the grid, the timeline, Files, and the open picture.
 //   - Virtual camera: the Scenes page.
 // A click or F10 goes to the other side, and back to whatever was there. The thumb slides over in 200 ms, quick at first,
-// and jumps when animation is turned off in the system. Its place is one number, Slide: 0 is the album, 1 the camera.
+// and jumps while animations are off. Its place is one number, Slide: 0 is the album, 1 the camera.
 //
 // The words give way to their icons while the bar has no room for them beside the search and a stretch to drag the window by.
 // ============================================================
@@ -74,7 +74,7 @@ public partial class MainWindow
         if (_sideOnCamera == _scenesShown) return;
         _sideOnCamera = _scenesShown;
         // After the page's own layout, which can take longer than the whole slide the first time and would swallow it.
-        if (IsLoaded && SystemParameters.ClientAreaAnimation) Dispatcher.BeginInvoke(new Action(SlideSideThumb), DispatcherPriority.Loaded);
+        if (IsLoaded && Controls.Anim.Enabled) Dispatcher.BeginInvoke(new Action(SlideSideThumb), DispatcherPriority.Loaded);
         else
         {
             this.BeginAnimation(SlideProperty, null);
@@ -86,7 +86,7 @@ public partial class MainWindow
     {
         double from = (double)GetValue(SlideProperty)!, to = _sideOnCamera ? 1 : 0;
         SetValue(SlideProperty, to);
-        this.BeginAnimation(SlideProperty, new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(200))
+        this.BeginAnimation(SlideProperty, new DoubleAnimation(from, to, Controls.Anim.Length(200))
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }, FillBehavior = FillBehavior.Stop,
         });

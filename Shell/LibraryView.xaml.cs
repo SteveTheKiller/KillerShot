@@ -261,6 +261,35 @@ namespace KillerShot.Shell
         // Loading
         // ============================================================
 
+        private bool _pendingShown;
+        private int _pendingSlide;   // the newest one; an older one that ends late does nothing
+
+        /// <summary>The notice of captures that wait to be saved, or none. It slides open and shut above the album, which
+        /// gives way to it.</summary>
+        private void ShowPending(int count, bool animate = true)
+        {
+            bool show = count > 0;
+            if (show) PendingText.Text = string.Format(CultureInfo.CurrentCulture, Loc("Str_Lib_Pending"), count);
+            if (show == _pendingShown && animate) return;
+            _pendingShown = show;
+            int slide = ++_pendingSlide;
+            double from = PendingBar.IsVisible ? PendingBar.ActualHeight : 0;
+            Settle();
+            if (!animate || !IsVisible || !Anim.Enabled) return;
+            PendingBar.Visibility = Visibility.Visible;
+            UpdateLayout();   // before the next frame, so its full height is known and never seen
+            var line = SizeSlide.Line(from, show ? PendingBar.ActualHeight : 0);
+            line.Completed += (_, _) => { if (slide == _pendingSlide) Settle(); };
+            PendingBar.BeginAnimation(HeightProperty, line);
+
+            void Settle()
+            {
+                PendingBar.BeginAnimation(HeightProperty, null);
+                PendingBar.Height = double.NaN;
+                PendingBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
         /// <summary>Reads the library again and redraws the current view.</summary>
         public void Reload()
         {
@@ -270,7 +299,7 @@ namespace KillerShot.Shell
                 _listingWork.Cancel();
                 _dirty = false;
                 HideBusy();
-                PendingBar.Visibility = Visibility.Collapsed;
+                ShowPending(0, animate: false);   // the album's notice, on the page that just left
                 UpdateFilesCount();
                 if (Files.Navigation.CurrentFolder.Length == 0)
                     NavigateFilesSource(initialize: true);
@@ -296,9 +325,7 @@ namespace KillerShot.Shell
                 BigFlow.Items = [];
             }
             _dirty = false;
-            int pending = CaptureLibrary.PendingCount;
-            PendingBar.Visibility = pending > 0 ? Visibility.Visible : Visibility.Collapsed;
-            PendingText.Text = string.Format(CultureInfo.CurrentCulture, Loc("Str_Lib_Pending"), pending);
+            ShowPending(CaptureLibrary.PendingCount);
             var startup = StartupReader();
             RetryPendingBtn.IsEnabled = startup.IsOpen;
             if (!startup.IsOpen && !startup.Opening.IsCompleted)
@@ -990,7 +1017,8 @@ namespace KillerShot.Shell
                 Stroke = Brushes.White,
                 RenderTransform = rotation,
             };
-            rotation.BeginAnimation(RotateTransform.AngleProperty,
+            // With animations off the ring stands still, and the words say what is going on.
+            if (Controls.Anim.Enabled) rotation.BeginAnimation(RotateTransform.AngleProperty,
                 new System.Windows.Media.Animation.DoubleAnimation(0, 360, new Duration(TimeSpan.FromSeconds(0.9)))
                 { RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever });
             var message = new TextBlock

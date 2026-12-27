@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows 启动时运行</sys:String>
     <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">动画</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">在菜单中显示快捷键</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">关闭此项后，关闭窗口将退出 KillerShot，其快捷键也将失效。</sys:String>

@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows চালু হলে চালু করুন</sys:String>
     <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">অ্যানিমেশন</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">মেনুতে শর্টকাট দেখান</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">এটি বন্ধ থাকলে উইন্ডো বন্ধ করলে KillerShot বন্ধ হয়ে যায় এবং এর শর্টকাটগুলো আর কাজ করে না।</sys:String>

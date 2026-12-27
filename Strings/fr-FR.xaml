@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Lancer au démarrage de Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Paramètres de l'application</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animations</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportement</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Afficher les raccourcis dans les menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Si cette option est désactivée, fermer la fenêtre quitte KillerShot et ses raccourcis cessent de fonctionner.</sys:String>

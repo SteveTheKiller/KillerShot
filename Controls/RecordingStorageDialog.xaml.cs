@@ -34,7 +34,11 @@ namespace KillerShot.Controls
                 DurationBadge.Visibility = Visibility.Visible;
             }
             Loaded += (_, _) => { Anim.FadeIn(RootBorder); ContinueButton.Focus(); };
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
+
+        // The question is answered and fading out. A second key or click in that time doesn't change the answer.
+        private bool _leaving;
 
         /// <summary>The folder as people know it: Videos\Screen Recordings rather than the full path
         /// when it is inside the user's own profile.</summary>
@@ -48,12 +52,14 @@ namespace KillerShot.Controls
 
         private void Continue_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             Choice = Picked;
             Close();
         }
 
         private void OpenClip_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             Choice = Picked;
             OpenClip = true;
             Close();

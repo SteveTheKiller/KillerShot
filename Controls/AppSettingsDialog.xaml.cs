@@ -15,6 +15,9 @@ namespace KillerShot.Controls;
 /// </summary>
 internal partial class AppSettingsDialog : Window
 {
+    private bool _leaving;   // fading out
+    internal bool Leaving => _leaving;
+
     public AppSettingsDialog(Window owner)
     {
         InitializeComponent();
@@ -24,6 +27,7 @@ internal partial class AppSettingsDialog : Window
         TaskbarIdentity.Track(this);
         Relocalize();
         Loaded += (_, _) => Anim.FadeIn(RootBorder);
+        Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         Loaded += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: true);
         PreviewKeyDown += Dialog_PreviewKeyDown;
     }

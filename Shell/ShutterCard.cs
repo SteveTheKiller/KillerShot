@@ -73,10 +73,10 @@ internal sealed class ShutterCard
         _number.Margin = new Thickness(0);
         _number.FontSize = 34;
         _number.FontWeight = FontWeights.Normal;
-        if (SystemParameters.ClientAreaAnimation)
+        if (Controls.Anim.Enabled && _curtain is { } curtain)
         {
-            _curtain!.Visibility = Visibility.Visible;
-            Controls.Anim.FadeOut(_curtain, () => { if (_curtain != null) _curtain.Visibility = Visibility.Collapsed; });
+            curtain.Visibility = Visibility.Visible;
+            Controls.Anim.FadeOut(curtain, () => curtain.Visibility = Visibility.Collapsed);
         }
         _gone.Start();
         return true;

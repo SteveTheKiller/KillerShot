@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Starta med Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animeringar</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Visa kortkommandon i menyer</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">När det här är avstängt avslutas KillerShot när du stänger fönstret, och kortkommandona slutar fungera.</sys:String>

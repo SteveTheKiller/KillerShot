@@ -60,17 +60,68 @@ public partial class FilesView
         if (position is < 0 or > 2) throw new ArgumentOutOfRangeException(nameof(position));
         DetailsPosition = position;
         Settings.Set("Files.DetailsPane", position.ToString(CultureInfo.InvariantCulture));
-        ApplyDetailsPane();
+        ApplyDetailsPane(slide: IsVisible && Controls.Anim.Enabled);
     }
 
-    private void ApplyDetailsPane()
+    private void ApplyDetailsPane(bool slide = false)
     {
         bool open = DetailsPosition != 0;
         DetailsPaneBtn.Tag = open ? "on" : null;
         DetailsPaneGlyph.Data = Geometry.Parse(DetailsPosition switch { 1 => DetailsBottomIcon, 2 => DetailsRightIcon, _ => DetailsOffIcon });
+        // It shuts on the side it is on, and moves to its new one only then.
+        if (!open && slide && DetailsPane.IsVisible)
+        {
+            SlideDetails(_detailsOnRight ? DetailsPane.ActualWidth : DetailsPane.ActualHeight, 0);
+            return;
+        }
+        StopDetailsSlide();
         ConfigureDetailsPaneDock();
         DetailsPane.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        if (open) UpdateDetailsPaneForSelection();
+        if (!open) return;
+        UpdateDetailsPaneForSelection();
+        if (!slide) return;
+        UpdateLayout();   // before the next frame, so its full size is known and never seen
+        CorrectDetailsPaneSize();
+        SlideDetails(0, _detailsOnRight ? DetailsPane.Width : DetailsPane.Height);
+    }
+
+    private bool _detailsOnRight;    // the side it is on now, while DetailsPosition is where it is going
+    private bool _detailsSliding;
+    private int _detailsSlide;       // the newest one; an older one that ends late does nothing
+
+    /// <summary>Slides the pane open or shut. What is in it keeps its full size and is covered or uncovered, not squeezed.</summary>
+    private void SlideDetails(double from, double to)
+    {
+        StopDetailsSlide();
+        int slide = _detailsSlide;
+        _detailsSliding = true;
+        if (DetailsPane.Child is FrameworkElement inside)
+        {
+            if (_detailsOnRight) (inside.Width, inside.HorizontalAlignment) = (inside.ActualWidth, HorizontalAlignment.Left);
+            else (inside.Height, inside.VerticalAlignment) = (inside.ActualHeight, VerticalAlignment.Top);
+        }
+        var line = Controls.SizeSlide.Line(from, to);
+        line.Completed += (_, _) =>
+        {
+            if (slide != _detailsSlide) return;
+            StopDetailsSlide();
+            if (to > 0) CorrectDetailsPaneSize();
+            else ApplyDetailsPane();
+        };
+        DetailsPane.BeginAnimation(_detailsOnRight ? WidthProperty : HeightProperty, line);
+    }
+
+    /// <summary>Ends a slide where it is. The caller gives the pane its size.</summary>
+    private void StopDetailsSlide()
+    {
+        ++_detailsSlide;
+        if (!_detailsSliding) return;
+        _detailsSliding = false;
+        DetailsPane.BeginAnimation(WidthProperty, null);
+        DetailsPane.BeginAnimation(HeightProperty, null);
+        if (DetailsPane.Child is not FrameworkElement inside) return;
+        (inside.Width, inside.Height) = (double.NaN, double.NaN);
+        (inside.HorizontalAlignment, inside.VerticalAlignment) = (HorizontalAlignment.Stretch, VerticalAlignment.Stretch);
     }
 
     private double DetailsWidthCeiling => ResultsList.ActualWidth > 0 ? (ResultsList.ActualWidth + DetailsPane.ActualWidth) * 0.5 : 400;
@@ -78,7 +129,7 @@ public partial class FilesView
 
     private void ConfigureDetailsPaneDock()
     {
-        bool right = DetailsPosition == 2;
+        bool right = _detailsOnRight = DetailsPosition == 2;
         var panel = DetailsPane;
         DockPanel.SetDock(panel, right ? Dock.Right : Dock.Bottom);
         if (panel.Parent is DockPanel dock)
@@ -152,6 +203,7 @@ public partial class FilesView
     {
         if (DetailsPosition == 0 || !DetailsPane.IsVisible) return;
         FitDetailsFilename();
+        if (_detailsSliding) return;   // the end of the slide comes back here
         if (DetailsPosition == 2)
         {
             double width = ClampDetailsWidth(_detailsWidth);
@@ -166,6 +218,7 @@ public partial class FilesView
 
     private void DetailsPaneGrip_DragDelta(object? sender, DragDeltaEventArgs e)
     {
+        if (_detailsSliding) return;
         if (DetailsPosition == 2)
         {
             _detailsWidth = ClampDetailsWidth(DetailsPane.ActualWidth - e.HorizontalChange);

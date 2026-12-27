@@ -162,6 +162,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Start with Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animations</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Show Shortcuts in Menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">When this is off, closing the window quits KillerShot and its shortcuts stop working.</sys:String>

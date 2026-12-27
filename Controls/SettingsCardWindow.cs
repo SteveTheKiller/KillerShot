@@ -14,6 +14,8 @@ namespace KillerShot.Controls;
 public sealed class SettingsCardWindow : Window
 {
     private readonly string _titleKey;
+    private bool _leaving;   // fading out
+    internal bool Leaving => _leaving;
 
     public SettingsCardWindow(Window owner, FrameworkElement card, string titleKey)
     {
@@ -36,6 +38,7 @@ public sealed class SettingsCardWindow : Window
         TaskbarIdentity.Track(this);
         Content = card;
         Loaded += (_, _) => Anim.FadeIn(card);
+        Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         Loaded += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: true);
     }
 

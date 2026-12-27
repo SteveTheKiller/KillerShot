@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows-пен бірге іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анимациялар</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Мәзірлерде пернелер тіркесімін көрсету</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Өшірулі болса, терезені жабу KillerShot жұмысын аяқтайды және оның пернелер тіркесімдері жұмыс істемейді.</sys:String>

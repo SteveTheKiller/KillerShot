@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">اجرا همراه با Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">پویانمایی‌ها</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">نمایش میان‌برها در منوها</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">وقتی این گزینه خاموش باشد، بستن پنجره KillerShot را می‌بندد و میان‌برهای آن کار نمی‌کنند.</sys:String>

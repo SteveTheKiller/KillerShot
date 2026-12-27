@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Mit Windows starten</sys:String>
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animationen</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Tastenkürzel in Menüs anzeigen</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Ist dies aus, beendet das Schließen des Fensters KillerShot, und seine Tastenkombinationen funktionieren nicht mehr.</sys:String>

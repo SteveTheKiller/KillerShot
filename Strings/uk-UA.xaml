@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Запускати разом із Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Параметри застосунку</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анімація</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Показувати сполучення клавіш у меню</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Якщо вимкнено, закриття вікна завершує KillerShot, і його сполучення клавіш перестають працювати.</sys:String>

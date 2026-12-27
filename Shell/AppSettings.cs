@@ -55,7 +55,12 @@ namespace KillerShot.Shell
         /// fresh as the window opens.</summary>
         internal void ShowAppSettings()
         {
-            if (_appSettings != null) { _appSettings.Activate(); return; }
+            if (_appSettings is { } open)
+            {
+                if (open.Leaving) open.Closed += (_, _) => ShowAppSettings();   // asked for again while it fades out
+                else open.Activate();
+                return;
+            }
             // One card at a time: the F1 list and About step aside.
             if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
             if (AboutOverlay.Visibility == Visibility.Visible) FadeOverlayOut(AboutOverlay);
@@ -75,6 +80,8 @@ namespace KillerShot.Shell
             dialog.StartupUpdateCheckBox.Click += AboutStartupUpdateCheck_Click;
             dialog.WhatsNewBox.Click += AboutWhatsNewCheck_Click;
             dialog.PrintScreenKeyBox.Click += PrintScreenKey_Click;
+            dialog.AnimationsBox.IsChecked = AnimationSwitch.On;
+            dialog.AnimationsBox.Click += (_, _) => AnimationSwitch.On = dialog.AnimationsBox.IsChecked == true;
 
             // A self-test window that shows without focus, or invisibly, gets a settings window that does too.
             dialog.ShowActivated = ShowActivated;

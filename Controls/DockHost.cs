@@ -322,9 +322,8 @@ namespace KillerFamily.Layout
         //
         // The pane folds away and comes back by growing or shrinking its own track, so the body
         // beside it gives way smoothly instead of jumping. Same ease-out as the family's fades
-        // (Anim), a little longer because it travels further. Like the family's fades it does not
-        // follow Windows' client-area animation switch, which many machines have off by default;
-        // it is skipped only on a host that is not on screen yet.
+        // (Anim), a little longer because it travels further. Like the family's fades it follows the
+        // app's own Animations switch, and it is skipped on a host that is not on screen yet.
 
         private const int SlideMs = 180;
 
@@ -353,7 +352,7 @@ namespace KillerFamily.Layout
 
         private void Slide(double from, double to, Action done)
         {
-            if (_paneTrack == null || !IsLoaded)
+            if (_paneTrack == null || !IsLoaded || !KillerShot.Controls.Anim.Enabled)
             {
                 done();
                 return;
@@ -361,7 +360,7 @@ namespace KillerFamily.Layout
             _sliding = true;
             SetTrackMinimum(0);
             ApplyExtent(from);
-            var animation = new System.Windows.Media.Animation.DoubleAnimation(from, to, new Duration(TimeSpan.FromMilliseconds(SlideMs)))
+            var animation = new System.Windows.Media.Animation.DoubleAnimation(from, to, KillerShot.Controls.Anim.Length(SlideMs))
             {
                 EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
             };

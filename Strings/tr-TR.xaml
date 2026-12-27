@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows ile başlat</sys:String>
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasyonlar</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Menülerde kısayolları göster</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Kapalıyken pencereyi kapatmak KillerShot'tan çıkar ve kısayolları çalışmayı durdurur.</sys:String>

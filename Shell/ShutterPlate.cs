@@ -207,8 +207,8 @@ internal sealed class ShutterPlate : Grid
         _face.InvalidateVisual();
     }
 
-    /// <summary>The seconds left before the picture. The lever runs back with them, or goes by whole seconds with animation
-    /// off in the desktop.</summary>
+    /// <summary>The seconds left before the picture. The lever runs back with them, or goes by whole seconds with animations
+    /// off.</summary>
     internal void ShowCount(int left)
     {
         _left = left;
@@ -216,7 +216,7 @@ internal sealed class ShutterPlate : Grid
         {
             bool first = !_counting;
             _counting = true;
-            if (!SystemParameters.ClientAreaAnimation) { _run.Stop(); Point(left); }
+            if (!Controls.Anim.Enabled) { _run.Stop(); Point(left); }
             else if (first) Run(left, 0, left);
         }
         else if (_counting)
@@ -225,7 +225,7 @@ internal sealed class ShutterPlate : Grid
             // It is wound up again after a picture. Called off, it is just back.
             bool taken = At < .3;
             _run.Stop();
-            if (taken && SystemParameters.ClientAreaAnimation) Run(0, _delay, .25); else Point(_delay);
+            if (taken && Controls.Anim.Enabled) Run(0, _delay, .25); else Point(_delay);
         }
         ShowDown();
     }

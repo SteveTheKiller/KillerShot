@@ -40,6 +40,7 @@ public partial class App : Application
         // An AppImage copy updates itself from this release asset; build/package-linux.ps1 gives it that name.
         LinuxUpdate.AppImageAsset = "KillerShot-x86_64.AppImage";
         ThemeManager.Initialize();
+        KillerShot.Controls.AnimationSwitch.Start();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
         if (Option("theme") is { } name)
         {
@@ -123,9 +124,7 @@ public partial class App : Application
         // copy, so it comes before the theme reads them, as in App.xaml.cs.
         bool demo = Shell.DemoMode.TryEnter(Args);
         InitializeKit();
-        // What the desktop says about motion and its pointer, as Windows' settings do there.
-        KillerFamily.Accessibility.DesktopMotion.Watch();
-        CursorTheme.PlaceTips();
+        CursorTheme.PlaceTips();   // tooltips keep clear of the desktop's own pointer
         IconTheme.Watch();   // the desktop's icon theme for the file picker, which GNOME gives only through the portal
         var life = ApplicationLifetime as IClassicDesktopStyleApplicationLifetime ?? throw new InvalidOperationException("KillerShot runs as a desktop app only.");
         // Quitting is RequestExit's call, as on Windows: a capture overlay closing while the editor is

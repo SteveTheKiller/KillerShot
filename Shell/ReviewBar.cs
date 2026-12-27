@@ -31,7 +31,9 @@ public partial class MainWindow
     private void SyncReview()
     {
         if (_review is { } r && !ReferenceEquals(r.Doc, _doc)) _review = null;
-        if (_reviewBar != null) _reviewBar.Visibility = InReview ? Visibility.Visible : Visibility.Collapsed;
+        if (_reviewBar == null || InReview == (_reviewBar.Visibility == Visibility.Visible)) return;
+        _reviewBar.Visibility = InReview ? Visibility.Visible : Visibility.Collapsed;
+        if (InReview) Controls.Anim.FadeIn(_reviewBar);
     }
 
     /// <summary>Copy and save: the edited, flattened picture goes out now.</summary>
@@ -92,7 +94,7 @@ public partial class MainWindow
             _reviewBar = new Border
             {
                 Child = row, Padding = new Thickness(14, 10, 14, 10), HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(16, 0, 16, 16),
+                VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(16, 0, 16, 16), Visibility = Visibility.Collapsed,
             };
             _reviewBar.SetResourceReference(StyleProperty, "FlyoutCard");
             _reviewBar.SetResourceReference(AutomationProperties.NameProperty, "Str_Review_Hint");

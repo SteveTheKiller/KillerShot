@@ -159,7 +159,7 @@ public partial class MainWindow
         card.SetResourceReference(StyleProperty, "FlyoutCard");
         _textPopup = new Popup { Child = card, AllowsTransparency = true, StaysOpen = false };
         card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) { _textPopup.IsOpen = false; e.Handled = true; } };
-        _textPopup.Opened += (_, _) => _textBox.Focus();
+        _textPopup.Opened += (_, _) => { Controls.Anim.FadeIn(card); _textBox.Focus(); };
     }
 
     internal string TestRecognizedText => _textBox?.Text ?? "";

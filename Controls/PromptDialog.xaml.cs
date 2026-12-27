@@ -49,10 +49,15 @@ namespace KillerShot.Controls
                 first.Focus();
                 if (first == InputText) InputText.SelectAll();
             };
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
+
+        // The prompt is answered and fading out. A second key or click in that time doesn't change the answer.
+        private bool _leaving;
 
         private void OK_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             if (_kind == PromptKind.NewPassword && PwBox.Password != PwConfirmBox.Password)
             {
                 ErrorText.Text = (string)FindResource("Str_Lib_PasswordsDiffer");
@@ -69,7 +74,10 @@ namespace KillerShot.Controls
             DialogResult = true;
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_leaving) DialogResult = false;
+        }
 
         private void Input_KeyDown(object sender, KeyEventArgs e)
         {

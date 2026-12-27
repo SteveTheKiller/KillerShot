@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Iniciar com o Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Configurações do aplicativo</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animações</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Mostrar atalhos nos menus</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Quando desativado, fechar a janela encerra o KillerShot e seus atalhos param de funcionar.</sys:String>

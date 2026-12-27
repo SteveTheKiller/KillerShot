@@ -46,7 +46,12 @@ namespace KillerShot.Shell
         /// <summary>Opens the card in its own window, or brings an open one forward.</summary>
         private void OpenSettingsWindow(LentCard lent)
         {
-            if (lent.Window != null) { lent.Window.Activate(); return; }
+            if (lent.Window is { } open)
+            {
+                if (open.Leaving) open.Closed += (_, _) => OpenSettingsWindow(lent);   // asked for again while it fades out
+                else open.Activate();
+                return;
+            }
             var card = lent.Card;
             lent.Home.Children.Remove(card);
             // The window grows to fit the card and scrolls only on a screen too short for it; on a
@@ -70,8 +75,9 @@ namespace KillerShot.Shell
         {
             StopRecording(apply: null);
             if (lent.Window is not { } window) return;
+            bool shown = window.IsVisible;   // the card stays in it while it fades out, and Closed brings it back
             window.Close();
-            ReturnCard(lent, window);   // a window a self-test never showed raises no Closed
+            if (!shown) ReturnCard(lent, window);   // a window a self-test never showed raises no Closed
         }
 
         /// <summary>Takes the card back from a closed window. Runs once per window.</summary>

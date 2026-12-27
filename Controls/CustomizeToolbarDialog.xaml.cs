@@ -44,6 +44,7 @@ namespace KillerShot.Controls
         {
             InitializeComponent();
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
 
             _units = units.ToDictionary(unit => unit.Id);
             _defaults = defaults;
@@ -420,12 +421,19 @@ namespace KillerShot.Controls
 
         private void Reset_Click(object sender, RoutedEventArgs e) => Load(_defaults);
 
+        // The dialog is answered and fading out. A second key or click in that time doesn't change the answer.
+        private bool _leaving;
+
         private void OK_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             Result = BuildLayout();
             DialogResult = true;
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_leaving) DialogResult = false;
+        }
     }
 }

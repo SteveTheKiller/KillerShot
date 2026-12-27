@@ -10,8 +10,8 @@ using KillerShot.Services;
 // ============================================================
 // The title bar's search, between the wordmark and the file name. By default it rests as its magnifier and
 // grows into the field when the magnifier is clicked or on Ctrl+F, toward the file name, as KillerPDF's tool
-// search grows out of its caption button (140 ms, cubic ease out, none when Windows turns animation off). It
-// folds back to the magnifier when it is left empty: a click elsewhere, focus moving on, or the window losing
+// search grows out of its caption button (140 ms, cubic ease out, none while animations are off). It shrinks
+// back to the magnifier the same way when it is left empty: a click elsewhere, focus moving on, or the window losing
 // focus. While it holds text it stays open, since the text is still filtering the album or the Files list.
 //
 // The magnifier's right-click card, or Alt+F3, keeps the field open for good instead, as KillerNotes' "Show
@@ -25,6 +25,7 @@ namespace KillerShot.Shell
         internal const double TitleSearchFieldWidth = 308, TitleSearchIconWidth = 28;
         private bool _titleSearchExpanded = true;
         private bool _titleSearchAutoHide;
+        private int _titleSearchSlide;   // the newest one; an older one that ends late does nothing
 
         private void InitTitleSearch()
         {
@@ -63,28 +64,40 @@ namespace KillerShot.Shell
             if (expanded == _titleSearchExpanded && !persist && animate) return;
             bool moveFocus = !expanded && SearchBox.IsKeyboardFocusWithin;
             _titleSearchExpanded = expanded;
-            SearchFieldContent.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
-            TitleSearchBevel.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
-            TitleSearchField.Tag = expanded ? null : "icon";
-            InkSearchIcon();
-            FitSideSwitch();
-            double to = expanded ? TitleSearchFieldWidth : TitleSearchIconWidth;
+            int slide = ++_titleSearchSlide;
+            double now = TitleSearch.ActualWidth, to = expanded ? TitleSearchFieldWidth : TitleSearchIconWidth;
             TitleSearch.BeginAnimation(WidthProperty, null);
-            if (animate && expanded && SystemParameters.ClientAreaAnimation && TitleSearch.IsLoaded)
+            if (animate && Controls.Anim.Enabled && TitleSearch.IsLoaded)
             {
-                var grow = new DoubleAnimation(TitleSearch.ActualWidth, to, TimeSpan.FromMilliseconds(140))
+                // The field keeps its look until it has shrunk, and the switch beside it takes its words back only then.
+                if (expanded) Dress();
+                var change = new DoubleAnimation(now, to, Controls.Anim.Length(140))
                 {
                     EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
                 };
-                grow.Completed += (_, _) =>
+                change.Completed += (_, _) =>
                 {
-                    if (!_titleSearchExpanded) return;
+                    if (slide != _titleSearchSlide) return;   // turned around on its way
                     TitleSearch.BeginAnimation(WidthProperty, null);
-                    TitleSearch.Width = TitleSearchFieldWidth;
+                    TitleSearch.Width = to;
+                    if (!expanded) Dress();
                 };
-                TitleSearch.BeginAnimation(WidthProperty, grow);
+                TitleSearch.BeginAnimation(WidthProperty, change);
             }
-            else TitleSearch.Width = to;
+            else
+            {
+                Dress();
+                TitleSearch.Width = to;
+            }
+
+            void Dress()
+            {
+                SearchFieldContent.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+                TitleSearchBevel.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+                TitleSearchField.Tag = expanded ? null : "icon";
+                InkSearchIcon();
+                FitSideSwitch();
+            }
             if (moveFocus)
             {
                 // The keys go back to the album or the Files list, as Esc in an empty box does.

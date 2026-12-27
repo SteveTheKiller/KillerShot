@@ -43,6 +43,7 @@ internal static class Program
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
         builder.SetupWithLifetime(new ClassicDesktopStyleApplicationLifetime());
         var window = (Window)Parts.Get(Parts.Need(Application.Current), "EditorWindow");
+        Parts.SetStatic(T("Controls.Anim"), "Enabled", false);   // so a closed window is gone at once
 
         foreach (var (show, card, boxes, lists) in new[] { ("ShowCaptureSettings", "CaptureCard", 16, 3), ("ShowVideoSettings", "VideoCard", 6, 9) })
         {

@@ -272,11 +272,11 @@ internal sealed class ScenesPage : Grid
         UIElementAutomationPeer.CreatePeerForElement(_number)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
     }
 
-    /// <summary>The stage goes dark for a moment as the picture is taken, unless the desktop asks for no animation.
+    /// <summary>The stage goes dark for a moment as the picture is taken, unless animations are off.
     /// False when it does not.</summary>
     internal bool Blink()
     {
-        if (!SystemParameters.ClientAreaAnimation) return false;
+        if (!Anim.Enabled) return false;
         _blink.BeginAnimation(OpacityProperty, null);
         _blink.Opacity = 1;
         _blink.Visibility = Visibility.Visible;

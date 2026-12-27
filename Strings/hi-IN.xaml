@@ -161,6 +161,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows के साथ शुरू करें</sys:String>
     <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">एनिमेशन</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">मेनू में शॉर्टकट दिखाएँ</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">इसके बंद होने पर विंडो बंद करने से KillerShot बंद हो जाता है और उसके शॉर्टकट काम करना बंद कर देते हैं।</sys:String>

@@ -105,12 +105,15 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <DockPanel x:Name="PendingBar" Margin="16,12,16,0" Visibility="Collapsed">
-            <Button x:Name="RetryPendingBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_Lib_Retry}"
-                    Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" Click="RetryPending_Click"/>
-            <TextBlock x:Name="PendingText" Foreground="{DynamicResource TextBrush}" FontSize="12"
-                       TextWrapping="Wrap" VerticalAlignment="Center"/>
-        </DockPanel>
+        <!-- The frame is what slides (ShowPending), so the margin comes and goes with it. -->
+        <Border x:Name="PendingBar" ClipToBounds="True" Visibility="Collapsed">
+            <DockPanel Margin="16,12,16,0" VerticalAlignment="Top">
+                <Button x:Name="RetryPendingBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_Lib_Retry}"
+                        Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" Click="RetryPending_Click"/>
+                <TextBlock x:Name="PendingText" Foreground="{DynamicResource TextBrush}" FontSize="12"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
 
         <TextBlock x:Name="CountText" Visibility="Collapsed"/>
 

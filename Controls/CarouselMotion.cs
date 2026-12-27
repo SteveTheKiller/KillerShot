@@ -60,7 +60,7 @@ internal sealed class CarouselMotion
         // of the target at once and glides the last few, so the carousel keeps up with the
         // pointer instead of crawling past every picture at the glide's top speed.
         const double glide = 6;
-        if (Math.Abs(_target - Position) > glide)
+        if (Anim.Enabled && Math.Abs(_target - Position) > glide)
         {
             Position = _target - Math.Sign(_target - Position) * glide;
             _velocity = 0;
@@ -199,6 +199,8 @@ internal sealed class CarouselMotion
             if (_dirty) { _dirty = false; _changed(); }
             return;
         }
+        // With animations off it follows the pointer only, and stands on the nearest picture as soon as it is let go.
+        if (!Anim.Enabled) { _coasting = false; Position = _target; _velocity = 0; }
         if (_coasting)
         {
             double drag = _cyclic ? 1.25 : 4.5;

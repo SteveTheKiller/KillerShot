@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Запускать вместе с Windows</sys:String>
     <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анимация</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Показывать сочетания клавиш в меню</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Если отключено, закрытие окна завершает KillerShot, и его сочетания клавиш перестают работать.</sys:String>

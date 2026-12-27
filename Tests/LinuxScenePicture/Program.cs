@@ -101,7 +101,7 @@ internal static class Program
                 var prompt = window.OwnedWindows.FirstOrDefault(w => w.GetType().Name == "ConfirmDialog");
                 if (prompt == null) return true;
                 var delete = (Button)Parts.Get(prompt, "OkButton");
-                asked = $"{delete.Content} {(Same(delete.FindResource("OutlineTextBrush"), window.FindResource("DangerRed")) ? "red" : "not red")}";
+                asked = $"{delete.Content} {(Same(delete.FindResource("PrimaryButtonFaceBrush"), window.FindResource("DangerFillFaceBrush")) ? "red" : "not red")}";
                 answer(prompt);
                 return false;
             }, TimeSpan.FromMilliseconds(200)))
@@ -110,8 +110,9 @@ internal static class Program
         Delete(prompt =>
         {
             prompt.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");
-            asked += (bool)Parts.Get(prompt, "Confirmed") ? ", Enter said yes" : prompt.IsVisible ? ", Enter did nothing" : ", Enter said no";
-            if (prompt.IsVisible) prompt.Close();
+            bool answered = !prompt.IsVisible || (bool)Parts.Get(prompt, "_leaving");   // gone, or fading out
+            asked += (bool)Parts.Get(prompt, "Confirmed") ? ", Enter said yes" : answered ? ", Enter said no" : ", Enter did nothing";
+            if (!answered) prompt.Close();
         });
         window.KeyRelease(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");   // the prompt is gone by now
         Say($"deleting a scene asks first, and Enter keeps the scene ({asked}, {SceneCount()} scenes)", asked == "Delete red, Enter said no" && SceneCount() == 2);
@@ -261,11 +262,10 @@ internal static class Program
         Check("that picture");
         Wait(500);
         Say("the blink is over", !Blinks());
-        var motion = app.GetTypes().Single(t => t.Name == "DesktopMotion");
-        Parts.SetStatic(motion, "Reduced", true);
+        Parts.SetStatic(app.GetTypes().Single(t => t.Name == "Anim"), "Enabled", false);
         CtrlT();
         Wait(200);
-        Say("with animation off in the desktop nothing blinks", blinks == 1);
+        Say("with animations off nothing blinks", blinks == 1);
         Wait(500);
         Delay(3);
         CtrlT();

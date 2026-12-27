@@ -395,9 +395,8 @@ namespace KillerShot.Shell
         private void SetToolbarHidden(bool hidden, bool announce)
         {
             _toolbarHidden = hidden;
-            // Startup restores the saved state instantly; a toggle from the user glides, as in KillerPDF,
-            // which slides whatever Windows' animation-effects setting says.
-            if (announce && IsLoaded) AnimateToolbarRow(hidden);
+            // Startup restores the saved state instantly; a toggle from the user glides, as in KillerPDF.
+            if (announce && IsLoaded && Controls.Anim.Enabled) AnimateToolbarRow(hidden);
             else
             {
                 ++_toolbarSlideGeneration;
@@ -458,7 +457,7 @@ namespace KillerShot.Shell
             row.MinHeight = 0;
             row.MaxHeight = from;
 
-            var anim = new DoubleAnimation(from, hide ? 0 : full, new Duration(TimeSpan.FromMilliseconds(ToolbarSlideMs)))
+            var anim = new DoubleAnimation(from, hide ? 0 : full, Controls.Anim.Length(ToolbarSlideMs))
             {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
             };

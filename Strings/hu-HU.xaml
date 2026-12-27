@@ -157,6 +157,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Indítás a Windows-zal</sys:String>
     <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animációk</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Billentyűparancsok megjelenítése a menükben</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Ha ki van kapcsolva, az ablak bezárása kilép a KillerShotból, és a billentyűparancsai nem működnek tovább.</sys:String>

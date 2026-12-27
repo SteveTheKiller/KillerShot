@@ -472,7 +472,8 @@ public partial class MainWindow
     {
         if (_newScene == null)
         {
-            _newScene = new Popup { AllowsTransparency = true, StaysOpen = false, PopupAnimation = PopupAnimation.Fade };
+            _newScene = new Popup { AllowsTransparency = true, StaysOpen = false };
+            _newScene.Opened += (_, _) => { if (_newScene.Child is { } card) Anim.FadeIn(card); };
             _newScene.Closed += (_, _) => _newScene.Child = null;
         }
         _newScene.Child = BuildNewSceneCard();

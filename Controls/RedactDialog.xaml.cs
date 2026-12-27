@@ -57,7 +57,10 @@ namespace KillerShot.Controls
             _loading = false;
             SyncFind();
             Loaded += (_, _) => { Anim.FadeIn(RootBorder); FindButton.Focus(); };
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
+
+        private bool _leaving;   // fading out, so Find starts nothing more
 
         private RedactKinds Picked => _kinds.Where(k => k.Box.IsChecked == true).Aggregate(RedactKinds.None, (all, k) => all | k.Kind);
 
@@ -84,6 +87,7 @@ namespace KillerShot.Controls
 
         private async void Find_Click(object sender, RoutedEventArgs e)
         {
+            if (_leaving) return;
             FindButton.IsEnabled = false;
             ShowStatus(LocaleManager.Loc("Str_Ocr_Reading"));
             MainWindow.RedactionScan scan;

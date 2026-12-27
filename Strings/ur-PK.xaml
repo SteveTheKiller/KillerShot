@@ -158,6 +158,7 @@
     <sys:String x:Key="Str_About_StartWithWindows">Windows کے ساتھ شروع کریں</sys:String>
     <sys:String x:Key="Str_Settings_Title">ایپ کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Settings_Startup">آغاز</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">اینیمیشنز</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">برتاؤ</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">مینیوز میں شارٹ کٹس دکھائیں</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">یہ بند ہونے پر ونڈو بند کرنے سے KillerShot بند ہو جاتا ہے اور اس کے شارٹ کٹس کام کرنا چھوڑ دیتے ہیں۔</sys:String>

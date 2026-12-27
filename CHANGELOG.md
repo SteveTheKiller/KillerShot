@@ -69,6 +69,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - In Scenes, text and the built-in wallpaper have Brightness and Contrast too, like every other source.
 - On Windows and Linux, the file picker shows the picture you select beside the list when you open or insert one.
 - On Windows and Linux, the sidebar's right-click card has Autohide rail: a collapsed sidebar's icons slide out of the window and come back over the page when the mouse rests at that edge. The card opens anywhere on that strip, not only on the icons.
+- App Settings has an Animations switch. With it off, menus, sidebars and dialogs appear at once. It's KillerShot's own choice now, not the one in Windows or in your Linux desktop. With it on, dialogs also fade out, and the details pane in Files slides in and out.
 - On Linux, a right-click on the title bar or Alt+Space opens the window menu, where Size and Move also work with the arrow keys, and the mouse's Back and Forward buttons work. Under Wayland, Move needs the mouse.
 
 ## [2.0.1] - 2026-12-23

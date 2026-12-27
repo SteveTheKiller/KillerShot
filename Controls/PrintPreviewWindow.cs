@@ -24,6 +24,7 @@ internal sealed class PrintPreviewWindow : Window
     private readonly Button _print = new();
     private readonly List<PageMediaSize> _paperSizes = [];
     private bool _loading, _printing, _initialPreview = true;
+    private bool _leaving;   // fading out, so Print starts nothing more
     private double _pageWidth = 816, _pageHeight = 1056, _originX = 24, _originY = 24, _areaWidth = 768, _areaHeight = 1008;
     public bool Printed { get; private set; }
 
@@ -58,7 +59,8 @@ internal sealed class PrintPreviewWindow : Window
         _loading = false;
         RefreshPage();
         KeyDown += (_, e) => { if (e.Key == Key.Escape && !_printing) Close(); };
-        Closing += (_, e) => { if (_printing) e.Cancel = true; };
+        Loaded += (_, _) => { if (Content is UIElement card) Anim.FadeIn(card); };
+        Closing += (_, e) => { if (_printing || (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving))) e.Cancel = true; };
         Closed += (_, _) => _server?.Dispose();
     }
 
@@ -227,7 +229,7 @@ internal sealed class PrintPreviewWindow : Window
 
     private void Print()
     {
-        if (_printing || Queue is not { } queue) return;
+        if (_printing || _leaving || Queue is not { } queue) return;
         if (!int.TryParse(_copies.Text, NumberStyles.Integer, CultureInfo.CurrentCulture, out int copies) || copies is < 1 or > 999)
         { _copies.Focus(); _copies.SelectAll(); return; }
         _printing = true; _print.IsEnabled = false;

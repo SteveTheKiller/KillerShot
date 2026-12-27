@@ -109,7 +109,8 @@ namespace KillerShot.Controls
             (_h, _s, _v) = RgbToHsv(initial);
             BuildUi();
             SyncFromHsv();
-            KeyDown += (_, e) => { if (e.Key == Key.Escape) { DialogResult = false; Close(); } else if (e.Key == Key.Enter) Accept(); };
+            KeyDown += (_, e) => { if (e.Key == Key.Escape) Cancel(); else if (e.Key == Key.Enter) Accept(); };
+            Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
 
         // ---- UI ----
@@ -159,7 +160,7 @@ namespace KillerShot.Controls
                 try { DragMove(); } catch { } finally { DragCursors.EndDrag(); }
             };
             var caption = DialogChrome.Wordmark("", ColorShotTitle, 5, ColorIconUri);
-            var close = DialogChrome.CloseGlyph(L("Str_Btn_Cancel", "Cancel"), () => { DialogResult = false; Close(); });
+            var close = DialogChrome.CloseGlyph(L("Str_Btn_Cancel", "Cancel"), Cancel);
             var bandGrid = new Grid();
             bandGrid.Children.Add(caption);
             bandGrid.Children.Add(close);
@@ -296,7 +297,7 @@ namespace KillerShot.Controls
             var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
             var cancel = new Button { Content = L("Str_Btn_Cancel", "Cancel"), Width = 74, IsCancel = true,
                 Style = Application.Current.TryFindResource("SurfaceButton") as Style };
-            cancel.Click += (_, _) => { DialogResult = false; Close(); };
+            cancel.Click += (_, _) => Cancel();
             var ok = new Button { Content = L("Str_Btn_OK", "OK"), Width = 74, Margin = new Thickness(8, 0, 0, 0), IsDefault = true,
                 Style = Application.Current.TryFindResource("PrimaryButton") as Style };
             AutomationProperties.SetAutomationId(cancel, "PickerCancel");
@@ -306,7 +307,24 @@ namespace KillerShot.Controls
             panel.Children.Add(btnRow);
         }
 
-        private void Accept() { SelectedColor = HsvToRgb(_h, _s, _v); Accepted = true; DialogResult = true; Close(); }
+        // The picker is answered and fading out. A second key or click in that time doesn't change the answer.
+        private bool _leaving;
+
+        private void Cancel()
+        {
+            if (_leaving) return;
+            DialogResult = false;
+            Close();
+        }
+
+        private void Accept()
+        {
+            if (_leaving) return;
+            SelectedColor = HsvToRgb(_h, _s, _v);
+            Accepted = true;
+            DialogResult = true;
+            Close();
+        }
 
         // ---- Interaction ----
 

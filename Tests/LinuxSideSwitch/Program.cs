@@ -86,13 +86,19 @@ internal static class Program
         Say("nothing in it casts a shadow", track.GetSelfAndVisualDescendants().All(v => v.Effect == null));
 
         Click(camera);
-        Run(3);
-        double way = Left(thumb);
-        Say($"the thumb is on its way right after the click ({way:0.#})", way > Left(album) && way < Left(camera) - .6);
         Run(40);
         Say("a click on Virtual camera shows the scenes", Scenes() && camera.IsChecked == true && album.IsChecked != true && On(camera));
+        // The slide is counted on the way back, because the first look at the scenes also builds their page. Nothing is drawn
+        // meanwhile: on a busy computer one frame here takes longer than the whole slide.
+        int steps = 0;
+        double from = thumb.Margin.Left;
+        void Step(object? sender, AvaloniaPropertyChangedEventArgs e) { if (e.NewValue is Thickness { Left: > 0 } at && at.Left < from) steps++; }
+        thumb.PropertyChanged += Step;
         Click(album);
-        Run(40);
+        Run(40, draws: false);
+        thumb.PropertyChanged -= Step;
+        Say($"the thumb slides over after a click ({steps} steps)", steps > 0);
+        Run(5);
         Say("a click on Album goes back", !Scenes() && album.IsChecked == true && On(album));
         F10(); Run(40);
         Say("F10 goes to the virtual camera", Scenes() && On(camera));
@@ -132,11 +138,10 @@ internal static class Program
         window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " "); window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " "); Run(40);
         Say("Space takes it", Scenes() && On(camera));
 
-        var motion = app.GetTypes().Single(t => t.Name == "DesktopMotion");
-        Parts.SetStatic(motion, "Reduced", true);
+        Parts.SetStatic(T("Controls.Anim"), "Enabled", false);
         F10(); Run(1);
-        Say("with animation off in the desktop the thumb jumps", On(album));
-        Parts.SetStatic(motion, "Reduced", false);
+        Say("with animations off the thumb jumps", On(album));
+        Parts.SetStatic(T("Controls.Anim"), "Enabled", true);
 
         // Every language, wide and narrow: the words in a wide window, icons in the narrowest, and never into the window's buttons.
         var languages = T("Services.Locale");
@@ -195,14 +200,14 @@ internal static class Program
         return 0;
 
         // The app's own event loop for ten milliseconds at a time, because a slide's timer only runs in one.
-        static void Run(int times)
+        static void Run(int times, bool draws = true)
         {
             for (int i = 0; i < times; i++)
             {
                 var frame = new DispatcherFrame();
                 using var _ = new Timer(_ => Dispatcher.UIThread.Post(() => frame.Continue = false, DispatcherPriority.Background), null, 10, Timeout.Infinite);
                 Dispatcher.UIThread.PushFrame(frame);
-                AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                if (draws) AvaloniaHeadlessPlatform.ForceRenderTimerTick();
             }
         }
     }
