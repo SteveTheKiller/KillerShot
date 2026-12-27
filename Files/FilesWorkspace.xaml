@@ -60,10 +60,11 @@
              FocusVisualStyle="{x:Null}" ToolTip="{DynamicResource Str_TT_TabOverflow}"
              AutomationProperties.Name="{DynamicResource Str_TT_TabOverflow}" Click="TabOverflow_Click"/>
      <!-- Not a scroller, which would cut the open tab's shadow off at both ends. What doesn't fit is behind the arrow. -->
-     <Border Background="Transparent" UseLayoutRounding="True" SnapsToDevicePixels="True">
-      <Grid x:Name="TabStripHost" HorizontalAlignment="Left" UseLayoutRounding="True" SnapsToDevicePixels="True">
+     <!-- Layout rounding comes from where the band is: in 98SE's grown title bar it is off (Shell/TitleBarTabs.cs). -->
+     <Border Background="Transparent" SnapsToDevicePixels="True">
+      <Grid x:Name="TabStripHost" HorizontalAlignment="Left" SnapsToDevicePixels="True">
        <!-- Unclipped: 98SE's open tab draws its black edge past its own place (Avalonia clips an ItemsControl on its own). -->
-       <ItemsControl x:Name="TabStrip" Focusable="False" ClipToBounds="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
+       <ItemsControl x:Name="TabStrip" Focusable="False" ClipToBounds="False" SnapsToDevicePixels="True">
         <ItemsControl.ItemContainerStyle><Style TargetType="ContentPresenter"><Style.Triggers>
          <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Panel.ZIndex" Value="1"/></DataTrigger>
          <DataTrigger Binding="{Binding IsStripVisible}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
@@ -78,7 +79,7 @@
                   RetroBottomEdges="{DynamicResource TabRetroBottomEdges}"
                   MinWidth="{DynamicResource FilesTabMinWidth}" MaxWidth="{DynamicResource FilesTabMaxWidth}"
                   RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
-                  UseLayoutRounding="True" SnapsToDevicePixels="True" Cursor="Hand" MenuBackground="Transparent"
+                  SnapsToDevicePixels="True" Cursor="Hand" MenuBackground="Transparent"
                   ContentBackground="{DynamicResource MenuBackgroundBrush}" BorderThickness="0,0,1,0"
                   FootEdge="{Binding FootEdge}"
                   FootShade="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}"

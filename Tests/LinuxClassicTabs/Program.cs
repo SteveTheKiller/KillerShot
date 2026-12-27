@@ -56,7 +56,7 @@ internal static class Program
         object files = Parts.Get(library, "FilesWorkspace");
         foreach (string name in new[] { "Lodging", "Paying guests" })
             Wait((Task)Parts.Need(Parts.Run(files, "NewTab", Directory.CreateDirectory(Path.Combine(home, name)).FullName)));
-        var root = (Grid)Parts.Get(window, "RootGrid");
+        var tabHost = Parts.Get(window, "TitleTabHost");
         var bar = window.GetVisualDescendants().OfType<Control>().Single(g => g.Name == "TitleBarGrid");
 
         // One shadow runs around the open tab and its page: as dark on both sides of the tab, at the ends of the strip too, as
@@ -155,6 +155,22 @@ internal static class Program
         window.SetRenderScaling(1);
         Run(30);
         Raised("three tabs", "NewTabButton", 1);
+        // 98SE's title bar grows with the app as one piece. In the other themes it keeps its size.
+        window.Width = 1800;
+        foreach (double size in new[] { 1, 1.25, 1.5, 2 })
+        {
+            Parts.Run(window, "ApplyAppScale", size, false);
+            Run(40);
+            Picture($"app-{size * 100}");
+            Grown(size);
+        }
+        Theme("Dark");
+        Say($"Dark's bar keeps its size in an app at 200% ({bar.Bounds.Height})", bar.Bounds.Height == 29);
+        Theme("SE98");
+        Parts.Run(window, "ApplyAppScale", 1.0, false);
+        window.Width = 1280;
+        Run(40);
+        Classic("back at 100%");
         Wait((Task)Parts.Need(Parts.Run(files, "SelectTab", ((System.Collections.IEnumerable)Parts.Get(files, "Tabs")).Cast<object>()
             .First(t => t != Parts.Get(files, "ActiveTab") && (bool)Parts.Get(t, "IsFolder")))));
         Run(20);
@@ -220,7 +236,38 @@ internal static class Program
             Parts.Run(window, "TestSetToolbarHidden", hidden);
             Run(40);
         }
-        bool Up() => ReferenceEquals(((Control)Parts.Get(files, "TabBand")).Parent, root);
+        bool Up() => ReferenceEquals(((Control)Parts.Get(files, "TabBand")).Parent, tabHost);
+
+        // The app has grown, and the bar with it: everything in it by the same factor, the tabs on whole pixels.
+        void Grown(double size)
+        {
+            string when = $"in an app at {size * 100}%";
+            Say($"{when} the bar is {25 * size} tall ({bar.Bounds.Height}) and the tabs are in it", Math.Abs(bar.Bounds.Height - 25 * size) <= 0.51 && Up());
+            foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon" })
+            {
+                var part = Named(name);
+                Rect at = Placed(part);
+                Say($"{when} {name} has grown with it, inside it ({at.Height:0.##} for {part.Bounds.Height:0.##}, {at.Top:0.##} to {at.Bottom:0.##})",
+                    Math.Abs(at.Height - part.Bounds.Height * size) < 0.02 && at.Top >= In(bar).Top && at.Bottom <= In(bar).Bottom + 0.01);
+            }
+            var (open, closed, edge) = Tabs();
+            double top = In(bar).Top;
+            foreach (var tab in closed.Append(open))
+            {
+                Rect at = Placed(tab);
+                bool first = tab == open;
+                Say($"{when} \"{Label(tab).Text}\" stands on whole pixels, {(first ? 2 : 4)} under the bar's top and {(first ? 2 : 0)} over the page, times {size} ({at.Left:0.##}, {at.Right:0.##}, {at.Top - top:0.##}, {at.Bottom - edge:0.##})",
+                    new[] { at.Left, at.Right, at.Top, at.Bottom }.All(v => Math.Abs(v - Math.Round(v)) < 0.02)
+                    && Math.Abs(at.Top - top - (first ? 2 : 4) * size) < 1.01 && Math.Abs(at.Bottom - edge - (first ? 2 : 0) * size) < 1.01);
+                using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+                uint[] side = [.. Enumerable.Range((int)Math.Round(at.Right) - 6, 12).Select(x => Pixel(frame, x, (int)(at.Bottom - 8 * size)))];
+                int line = Math.Max(1, (int)(size + 0.001));
+                Say($"{when} \"{Label(tab).Text}\" ends in gray and black, {line} px each ({Hex(side)})",
+                    string.Join("", side.Select(c => c == 0x808080 ? 'g' : c == 0 ? 'b' : '.')).Contains("." + new string('g', line) + new string('b', line) + "."));
+            }
+        }
+        // Where something is in the window, with what its parents scale it by.
+        Rect Placed(Control part) => new(part.TranslatePoint(default, window) ?? default, part.TranslatePoint(new Point(part.Bounds.Width, part.Bounds.Height), window) ?? default);
 
         (Control Open, Control[] Closed, double Edge) Tabs()
         {

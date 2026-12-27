@@ -58,7 +58,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Windows and Linux, Files and the file picker show Killer icons for folders, drives and common file types, drawn in pixels in the 98SE theme. A switch in the theme menu brings back your system's own.
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
-- In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the open tab overlaps its neighbors the Windows 98 way.
+- In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the open tab overlaps its neighbors the Windows 98 way. The title bar and everything in it now grow and shrink with the app size there.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - One soft shadow runs around the open Files tab and its page, in the title bar too. It's lighter in the Light theme.
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.

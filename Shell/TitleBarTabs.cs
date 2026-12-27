@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShot.Services;
 
@@ -23,9 +24,10 @@ using KillerShot.Services;
 // TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row; the setting stays on and they
 // come back up once there is room again.
 //
-// The band lives in RootGrid while it is up, across the title bar and content rows and above
-// both. It keeps the title bar's fixed size at any app size,
-// as the wordmark and caption buttons do. KillerShot's tabs carry a folder icon, so they take
+// The band lives in TitleTabHost while it is up, across the title bar and content rows and above
+// both. It keeps the title bar's fixed size at any app size, as the wordmark and caption buttons do.
+// 98SE's title bar grows with the app as one piece instead, the tabs with it (SizeTitleBar).
+// KillerShot's tabs carry a folder icon, so they take
 // KillerScan's widths (150 to 120), not KillerNotes' narrower note tabs.
 // ============================================================
 namespace KillerShot.Shell
@@ -74,13 +76,58 @@ namespace KillerShot.Shell
             Dispatcher.BeginInvoke(new Action(() => UpdateTitleTabs(force: true)), DispatcherPriority.Loaded);
         }
 
-        /// <summary>98SE's caption grows to the tabs in it. Otherwise the title bar has the theme's height.</summary>
+        /// <summary>How much larger the title bar is drawn than it is laid out: 98SE's by the app size, every other by nothing.</summary>
+        private double TitleBarScale => ThemeManager.Current == Services.Theme.SE98 ? KillerFamily.Windowing.TitleTabs.BarScale(_appScale, classic: true) : 1;
+
+        // How many pixels a unit of a grown bar has, 0 while it has its own size.
+        private double TitleBarPixels => TitleBarScale == 1 ? 0 : VisualTreeHelper.GetDpi(this).DpiScaleX * TitleBarScale;
+
+        // The narrowest tab, whole pixels wide in a grown bar.
+        private static double NarrowestTab(double pixels) => pixels > 0 ? Math.Ceiling(TitleTabMin * pixels - 0.001) / pixels : TitleTabMin;
+
+        /// <summary>98SE's caption grows to the tabs in it, and with everything in it to the app size, to whole pixels.
+        /// Otherwise the title bar has the theme's height.</summary>
         private void SizeTitleBar()
         {
-            if (ThemeManager.Current == Services.Theme.SE98 && _titleTabRow == TitleTabRow.TitleBar)
-                Resources["TitleBarGridLength"] = new GridLength(TitleTabWorkspace.ClassicTitleBar);
-            else Resources.Remove("TitleBarGridLength");
+            const string key = "TitleBarGridLength";
+            double scale = TitleBarScale;
+            TitleTabWorkspace.TitleBarScale = scale;
+            Grow(TitleBarHost, scale);
+            Grow(TitleTabHost, scale);
+            bool classic = ThemeManager.Current == Services.Theme.SE98, tabs = classic && _titleTabRow == TitleTabRow.TitleBar;
+            Resources.Remove(key);
+            if (tabs || scale != 1)
+            {
+                double tall = tabs ? TitleTabWorkspace.ClassicTitleBar : TryFindResource(key) is GridLength own ? own.Value : 22;
+                double display = VisualTreeHelper.GetDpi(this).DpiScaleY;
+                Resources[key] = new GridLength(Math.Round(tall * scale * display, MidpointRounding.AwayFromZero) / display);
+            }
             TitleBarSized();
+
+            static void Grow(Grid part, double to)
+            {
+                if ((part.LayoutTransform is ScaleTransform now ? now.ScaleX : 1) == to) return;
+                part.LayoutTransform = to == 1 ? null : new ScaleTransform(to, to);
+                // Rounding counts in the bar's own units, which aren't pixels off 100%, and letters are smooth there, as in
+                // the page (AppScale.cs).
+                if (to == 1)
+                {
+                    part.ClearValue(UseLayoutRoundingProperty);
+                    part.ClearValue(TextOptions.TextFormattingModeProperty);
+                    part.ClearValue(TextOptions.TextRenderingModeProperty);
+                    return;
+                }
+                part.UseLayoutRounding = false;
+                TextOptions.SetTextFormattingMode(part, TextFormattingMode.Ideal);
+                TextOptions.SetTextRenderingMode(part, TextRenderingMode.Grayscale);
+            }
+        }
+
+        // A new app size (AppScale.Window.cs) grows 98SE's title bar with the page, and the tabs are fitted to the new bar.
+        private void GrowTitleBar()
+        {
+            if (IsLoaded) RefitTitleTabs();
+            else SizeTitleBar();
         }
 
         /// <summary>Windows drags the window by a strip of its own height, which follows the title bar's (Chrome.Extras.cs).</summary>
@@ -123,7 +170,8 @@ namespace KillerShot.Shell
         }
 
         /// <summary>
-        /// Which row the strip goes in, by the rule in the header. Left, width and top place the band in RootGrid.
+        /// Which row the strip goes in, by the rule in the header. Left, width and top place the band in TitleTabHost, in its
+        /// units, which 98SE's title bar draws larger.
         /// </summary>
         private TitleTabRow TitleTabsFit(out double left, out double width, out double top)
         {
@@ -139,28 +187,29 @@ namespace KillerShot.Shell
             if (ToolbarGrid.IsVisible) return TitleTabRow.Own;
 
             var radius = TryFindResource("PanelCornerRadius") is CornerRadius r ? r : new CornerRadius(0);
-            double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), RootGrid).X;
-            double cardRight = card.TranslatePoint(new Point(card.ActualWidth - radius.TopRight, 0), RootGrid).X;
-            double titleEnd = TitleLead.TranslatePoint(new Point(TitleLead.ActualWidth, 0), RootGrid).X;
+            double cardLeft = card.TranslatePoint(new Point(radius.TopLeft, 0), TitleTabHost).X;
+            double cardRight = card.TranslatePoint(new Point(card.ActualWidth - radius.TopRight, 0), TitleTabHost).X;
+            double titleEnd = TitleLead.TranslatePoint(new Point(TitleLead.ActualWidth, 0), TitleTabHost).X;
             double buttons = CloseBtn.Parent is FrameworkElement caption && caption.IsVisible
-                ? caption.TranslatePoint(new Point(0, 0), RootGrid).X : RootGrid.ActualWidth;
+                ? caption.TranslatePoint(new Point(0, 0), TitleTabHost).X : RootGrid.TranslatePoint(new Point(RootGrid.ActualWidth, 0), TitleTabHost).X;
             double from = Math.Max(titleEnd + TitleTabGrab, cardLeft);
             double to = Math.Min(buttons - TitleTabGap, cardRight);
             bool classic = ThemeManager.Current == Services.Theme.SE98;
-            double ends = classic ? 2 * workspace.ClassicTabEnd : 0;
-            if (!FitTitleTabs(from + ends, to, workspace.TabCount, out left, out width)) return TitleTabRow.Own;
+            double ends = classic ? 2 * workspace.ClassicTabEnd(inTitle: true) : 0;
+            // In a grown bar layout rounds nothing, so the tabs' sides are put on whole pixels here.
+            if (!FitTitleTabs(from + ends, to, workspace.TabCount, out left, out width, TitleBarPixels)) return TitleTabRow.Own;
             left -= ends;
             width += ends;
 
             // The band's foot ends one stroke of the page's top border below the page's top edge, and one
             // stroke more off whole device rows (KillerUI TabTuck), as the tab row tucks the page under it.
-            Point edge = card.TranslatePoint(new Point(0, 0), RootGrid);
+            Point edge = card.TranslatePoint(new Point(0, 0), TitleTabHost);
             if (classic)
             {
                 top = edge.Y - workspace.ClassicTitleBar;
                 return TitleTabRow.TitleBar;
             }
-            double stroke = card.TranslatePoint(new Point(0, card.BorderThickness.Top), RootGrid).Y - edge.Y;
+            double stroke = card.TranslatePoint(new Point(0, card.BorderThickness.Top), TitleTabHost).Y - edge.Y;
             bool offRows = KillerFamily.Windowing.TabTuck.OffWholeRows(workspace.TabBand)
                 || KillerFamily.Windowing.TabTuck.OffWholeRows(card);
             double tuck = stroke + KillerFamily.Windowing.TabTuck.Extra(offRows, stroke);
@@ -176,28 +225,30 @@ namespace KillerShot.Shell
         /// <summary>
         /// KillerNotes' fit arithmetic. From and to bound the stretch, tabs is the open tab count. Width is the band's
         /// whole width, the tabs plus the new tab button (and the overflow button when not all fit), right-aligned on
-        /// <paramref name="to"/>.
+        /// <paramref name="to"/>. With pixels given, how many of them a unit has, a tab and the strip's left end are whole ones.
         /// </summary>
-        internal static bool FitTitleTabs(double from, double to, int tabs, out double left, out double width)
+        internal static bool FitTitleTabs(double from, double to, int tabs, out double left, out double width, double pixels = 0)
         {
+            double least = NarrowestTab(pixels);
+            double Whole(double size) => pixels > 0 ? Math.Floor(size * pixels + 0.001) / pixels : size;
             left = width = 0;
             double room = to - from;
             double button = Files.FilesWorkspace.TabButtonRoom;
-            if (!(room >= TitleTabsShown * TitleTabMin + 2 * button)) return false;
+            if (!(room >= TitleTabsShown * least + 2 * button)) return false;
             int count = Math.Max(1, tabs);
-            if (count * TitleTabMin + button <= room)
-                width = Math.Min(TitleTabMax, (room - button) / count) * count + button;
+            if (count * least + button <= room)
+                width = Whole(Math.Min(TitleTabMax, (room - button) / count)) * count + button;
             else
             {
                 double strip = room - 2 * button;
-                int shown = Math.Max(1, (int)(strip / TitleTabMin));
-                width = Math.Min(TitleTabMax, strip / shown) * shown + 2 * button;
+                int shown = Math.Max(1, (int)(strip / least));
+                width = Whole(Math.Min(TitleTabMax, strip / shown)) * shown + 2 * button;
             }
-            left = to - width;
+            left = Whole(to - width);
             return true;
         }
 
-        /// <summary>Moves the band between its row above the Files page and RootGrid, and makes room in the toolbar.</summary>
+        /// <summary>Moves the band between its row above the Files page and TitleTabHost, and makes room in the toolbar.</summary>
         private void PlaceTitleTabBand()
         {
             var workspace = TitleTabWorkspace;
@@ -205,15 +256,11 @@ namespace KillerShot.Shell
             bool up = _titleTabRow != TitleTabRow.Own;
             if (up)
             {
-                if (!ReferenceEquals(band.Parent, RootGrid))
+                if (!ReferenceEquals(band.Parent, TitleTabHost))
                 {
                     (band.Parent as Panel)?.Children.Remove(band);
-                    RootGrid.Children.Add(band);
+                    TitleTabHost.Children.Add(band);
                 }
-                Grid.SetRow(band, 0);
-                Grid.SetRowSpan(band, 2);
-                Grid.SetColumnSpan(band, 1);
-                Panel.SetZIndex(band, 5);
                 band.HorizontalAlignment = HorizontalAlignment.Left;
                 band.VerticalAlignment = VerticalAlignment.Top;
                 // The tabs are clickable inside the caption; the rest of the bar stays the window's to drag.
@@ -221,13 +268,13 @@ namespace KillerShot.Shell
                 if (double.IsNaN(band.Width) || Math.Abs(band.Width - _titleTabWidth) > 0.01) band.Width = _titleTabWidth;
                 var margin = new Thickness(_titleTabLeft, _titleTabTop, 0, 0);
                 if (band.Margin != margin) band.Margin = margin;
-                workspace.SetTitleTabs(true, TitleTabMin, TitleTabMax);
+                // A hair less in a grown bar, where the sizes aren't round numbers.
+                workspace.SetTitleTabs(true, TitleBarScale == 1 ? TitleTabMin : NarrowestTab(TitleBarPixels) - 0.001, TitleTabMax);
             }
             else
             {
                 workspace.ReturnTabBand();
                 band.ClearValue(WidthProperty);
-                band.ClearValue(Grid.RowSpanProperty);
                 band.HorizontalAlignment = HorizontalAlignment.Stretch;
                 band.ClearValue(VerticalAlignmentProperty);
                 band.SetResourceReference(MarginProperty, "TabBarMargin");

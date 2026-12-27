@@ -114,6 +114,9 @@
         </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
         <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
+        <!-- In 98SE everything in the bar grows with the app as one piece (TitleBarTabs.cs SizeTitleBar). No background here: on
+             Linux it would reach past the bar and take the clicks below it. -->
+        <Grid x:Name="TitleBarHost">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition x:Name="TitleSearchColumn" Width="*"/>
@@ -405,6 +408,9 @@
             </StackPanel>
 
         </Grid>
+        </Grid>
+        <!-- The Files tabs while they are in the title bar, over it and the page's top edge, at the bar's size (TitleBarTabs.cs). -->
+        <Grid x:Name="TitleTabHost" Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="5"/>
         <!-- ================= CONTENT ================= -->
         <!-- Chrome tier behind the content row so the side margins carry the grain. -->
         <!-- Trash Polka ink shows here behind the toolbar row, the sidebars and the margins; the editor card on

@@ -6,7 +6,7 @@ namespace KillerShot.Shell
 {
     // KillerShot's half of the kit app scale (Shell/AppScale.cs). The kit still scales ScaleHost;
     // this only grows the window's minimum size with the scale, so a larger UI never clips the
-    // capture bar or the album below the fixed title bar and footer.
+    // capture bar or the album below the title bar and footer. Only 98SE's title bar grows with the scale.
     public partial class MainWindow
     {
         private const double BaseContentMinHeight = 400;
@@ -31,6 +31,7 @@ namespace KillerShot.Shell
             EventHandler? tuck = null;
             tuck = (_, _) => { LayoutUpdated -= tuck; Library.FilesWorkspace.RefreshTabTuck(); };
             LayoutUpdated += tuck;
+            GrowTitleBar();   // 98SE's (TitleBarTabs.cs)
 
             MinWidth = Math.Min(BaseMinWidth * Math.Max(1.0, scale), SystemParameters.WorkArea.Width);
             MinHeight = Math.Min(FixedChromeHeight + BaseContentMinHeight * scale,

@@ -53,17 +53,22 @@ internal static class SelfTestTitleTabs
             if (!workspace.TabsShown) throw new InvalidOperationException("The Files tabs did not show.");
             var root = (Grid)window.FindName("RootGrid");
 
+            var host = (Grid)window.FindName("TitleTabHost");
+            var lead = (FrameworkElement)window.FindName("TitleLead");
+            double grown = 1;   // how much 98SE's bar has grown with the app
+
             async Task Expect(string label, bool up)
             {
                 await Settle(window);
                 var band = workspace.TabBand;
-                bool isUp = ReferenceEquals(band.Parent, root);
+                bool isUp = ReferenceEquals(band.Parent, host);
                 report.Add($"{label}: up={isUp} theme={ThemeManager.Current} vis={band.Visibility}/{band.IsVisible} size={band.ActualWidth:0.#}x{band.ActualHeight:0.#} desired={band.DesiredSize} height={band.Height} margin={band.Margin} row={Grid.GetRow(band)}+{Grid.GetRowSpan(band)} rows={string.Join(",", root.RowDefinitions.Select(d => d.ActualHeight.ToString("0.#")))}");
                 Render(window, Path.Combine(folder, label + ".png"));
                 if (isUp != up) throw new InvalidOperationException($"{label}: the tabs should {(up ? "" : "not ")}be up top.");
                 double barFoot = root.TranslatePoint(new Point(0, root.RowDefinitions[0].ActualHeight), window).Y;
                 // Between the search and the tabs, where the bar has nothing to click.
-                int above = Hit(450, barFoot - 1), below = Hit(450, barFoot + 1);
+                double empty = lead.TranslatePoint(new Point(lead.ActualWidth + 40, 0), window).X;
+                int above = Hit(empty, barFoot - 1), below = Hit(empty, barFoot + 1);
                 report.Add($"  bar foot {barFoot:0.##}, hit a pixel above {above} and below {below}");
                 if (above != 2 || below != 1) throw new InvalidOperationException($"{label}: the strip that drags the window doesn't end with the title bar.");
                 if (!up) return;
@@ -106,8 +111,31 @@ internal static class SelfTestTitleTabs
                     var text = Descendants(tab).OfType<TextBlock>().Single(t => t.Name == "tabLbl");
                     double room = tab.ActualHeight - tab.Padding.Top - tab.Padding.Bottom;
                     report.Add($"  {(open ? "open" : "closed")} tab top {top:0.##} foot {foot:0.##}, text {text.ActualHeight:0.##} in {room:0.##}");
-                    if (Math.Abs(top - (open ? 2 : 4)) > 0.6 || Math.Abs(foot - (open ? 2 : 0)) > 0.6 || text.ActualHeight > room + 0.01)
+                    // Each place is rounded to a whole pixel of its own, and the open tab's foot up to one.
+                    double near = grown == 1 ? 0.6 : 1.01;
+                    if (Math.Abs(top - (open ? 2 : 4) * grown) > near || Math.Abs(foot - (open ? 2 : 0) * grown) > near || text.ActualHeight > room + 0.01)
                         throw new InvalidOperationException($"{label}: the {(open ? "open" : "a closed")} 98SE tab doesn't stand as it should.");
+                }
+            }
+
+            // 98SE: the bar and everything in it have grown by the same factor, and the buttons stand inside the bar.
+            var sizes = new Dictionary<string, double>();
+            void Grown(string label)
+            {
+                bool up = ReferenceEquals(workspace.TabBand.Parent, host);
+                double bar = root.RowDefinitions[0].ActualHeight, was = up ? 25 : 22;
+                report.Add($"  bar {bar:0.##} for {was} at {grown:0%}");
+                if (Math.Abs(bar - was * grown) > 0.51) throw new InvalidOperationException($"{label}: the bar is {bar:0.##} tall, not {was * grown:0.##}.");
+                foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon", "PlainTitleIcon" })
+                {
+                    var part = (FrameworkElement)window!.FindName(name);
+                    double top = part.TranslatePoint(new Point(), root).Y, foot = part.TranslatePoint(new Point(0, part.ActualHeight), root).Y;
+                    double wide = part.TranslatePoint(new Point(part.ActualWidth, 0), root).X - part.TranslatePoint(new Point(), root).X;
+                    if (grown == 1) (sizes[name], sizes[name + " wide"]) = (foot - top, wide);
+                    report.Add($"  {name} {wide:0.##} by {foot - top:0.##}, from {top:0.##} to {foot:0.##}");
+                    if (Math.Abs(foot - top - sizes[name] * grown) > 0.51 || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > 1.01)
+                        throw new InvalidOperationException($"{label}: {name} hasn't grown with the bar.");
+                    if (top < -0.01 || foot > bar + 0.01) throw new InvalidOperationException($"{label}: {name} doesn't fit in the bar.");
                 }
             }
 
@@ -135,6 +163,25 @@ internal static class SelfTestTitleTabs
             await Expect("98se-titlebar", up: true);
             window.TestSetToolbarHidden(false);
             await Expect("98se-toolbar", up: false);
+            // The app grows, and 98SE's bar with it, with the tabs in the bar and in their own row. No other theme's bar does.
+            window.Width = 1800;
+            foreach (double size in new[] { 1, 1.25, 1.5, 2 })
+            {
+                grown = size;
+                window.ApplyAppScale(size);
+                window.TestSetToolbarHidden(true);
+                await Expect($"98se-{size * 100}-titlebar", up: true);
+                Grown($"98se-{size * 100}-titlebar");
+                window.TestSetToolbarHidden(false);
+                await Expect($"98se-{size * 100}-toolbar", up: false);
+                Grown($"98se-{size * 100}-toolbar");
+            }
+            ThemeManager.Apply(Theme.Dark);
+            await Settle(window);
+            if (Math.Abs(root.RowDefinitions[0].ActualHeight - 29) > 0.01) throw new InvalidOperationException($"Dark's bar grew to {root.RowDefinitions[0].ActualHeight:0.##}.");
+            grown = 1;
+            window.ApplyAppScale(1);
+            window.Width = 1280;
             ThemeManager.Apply(Theme.Light);
             window.TestSetToolbarHidden(true);
             window.SetTabsInTitleBar(false);
