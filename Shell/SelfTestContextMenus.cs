@@ -352,6 +352,7 @@ internal static class SelfTestContextMenus
             bar.Close();
             report.Add("capture bar is title-bar height: PASS");
 
+            Anim.Enabled = true;   // off in self-tests, and the sidebar's slide is one of the checks
             var dock = (DockHost)window.FindName("NavigationDock");
             double width = dock.PaneWidth;
             dock.Minimize();

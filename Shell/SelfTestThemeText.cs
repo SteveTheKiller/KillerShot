@@ -7,8 +7,8 @@ using KillerShot.Services;
 namespace KillerShot.Shell;
 
 /// <summary>
-/// KillerShot.exe --selftest-theme-text &lt;folder&gt;: text already on screen takes the gray outline when the
-/// theme changes to Light with the yellow or orange accent, 98SE draws Chinese, Japanese and Korean in each
+/// KillerShot.exe --selftest-theme-text &lt;folder&gt;: accent text already on screen turns dark enough to read
+/// when the theme changes to Light with the yellow or orange accent, 98SE draws Chinese, Japanese and Korean in each
 /// language's own face, and titles and headings draw them at 90%. It opens no window.
 /// </summary>
 internal static class SelfTestThemeText
@@ -42,10 +42,10 @@ internal static class SelfTestThemeText
             Expect(shown.Effect == null, "accent text has no outline on Dark");
             ThemeManager.LoadDict(Theme.Light, accent);
             Lay(shown);
-            Expect(shown.Effect != null, $"accent text already on screen takes its outline on Light with {accent}");
-            ThemeManager.LoadDict(Theme.Dark, Accent.Teal);
-            Lay(shown);
-            Expect(shown.Effect == null, $"the outline leaves again on Dark after {accent}");
+            var paper = ((SolidColorBrush)Application.Current.FindResource("BackgroundBrush")).Color;
+            Expect(shown.Foreground is SolidColorBrush { Color: var ink } && ColorContrast.ReadableOn(ink, paper, 4.5) == ink,
+                $"accent text already on screen is dark enough to read on Light with {accent}, got {shown.Foreground} on {paper}");
+            Expect(shown.Effect == null, $"accent text has no outline on Light with {accent}");
             home.Close();
         }
 

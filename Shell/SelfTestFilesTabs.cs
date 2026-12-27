@@ -246,7 +246,10 @@ internal static class SelfTestFilesTabs
                     // KillerPDF's tab (#528): 165px at most, the active tab's foot lands on its own page's
                     // edge, the tab before it drops its divider, and the accent line sits on the foot.
                     var faces = Descendants<KillerShot.Controls.TabSurfaceBorder>(strip).Where(face => face.Name == "tabBd" && face.IsVisible).ToList();
-                    Check(faces.Count == 2 && faces.All(face => face.ActualWidth <= 165.5), $"{theme} tabs are at most 165px wide");
+                    // 98SE's open tab stands over its neighbors, 2px on each side.
+                    double widest = 165.5 + (theme == Theme.SE98 ? 2 * KillerFamily.Windowing.TitleTabs.ClassicOverhang : 0);
+                    Check(faces.Count == 2 && faces.All(face => face.ActualWidth <= widest),
+                        $"{theme} tabs are at most 165px wide, got {string.Join(" and ", faces.Select(face => face.ActualWidth.ToString("0.#")))}");
                     var activeFace = faces[workspace.Tabs.IndexOf(first)];
                     Check(ReferenceEquals(activeFace.FootEdge, frame) && activeFace.FootShade == workspace.TabFootShade,
                         $"{theme} active tab's foot lands on its page edge under the band shadow");

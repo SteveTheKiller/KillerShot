@@ -375,7 +375,7 @@ internal static class SelfTestImageMenus
                 throw new InvalidOperationException("The toolbar row must open to its full height when the glide ends.");
             report.Add("Toolbar: Alt+M glides the row shut and open again PASS");
             report.Add("Rail and toolbar: fixed right end survives layout; hidden actions remain in title-bar overflow PASS");
-            var railMenu = rail.ContextMenu!;
+            var railMenu = window.TestNavigationDock.RailArea.ContextMenu ?? throw new InvalidOperationException("The rail has no card.");
             void OpenRail() => railMenu.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
             OpenRail();
             if (SelfTestCards.Find(railMenu, LocaleManager.Loc("Str_Rail_Flip")) != null)
