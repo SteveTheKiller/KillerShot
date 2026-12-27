@@ -12,6 +12,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Windows, KillerShot no longer crashes when you close Capture Settings or Video Settings with Escape while a tooltip is open.
 - On Linux with Wayland, KillerShot still takes clicks and keys after a dialog opens while the mouse is moving. It could stop answering until you ended it.
 - The color picker opens in the Ectoplasm, Decay, Sepulchre, Delirium and Malaise themes. It failed with an error there.
+- On Windows, KillerShot opens at its old size after you close it while it's minimized or maximized. It opened tiny, or Restore did nothing.
 - On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. This PC lists your disks, not every mount of the system. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
 - On Linux, a double-click opens a folder or file in Files and the file picker, and an album in the album list. It did nothing.
