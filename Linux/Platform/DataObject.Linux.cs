@@ -280,6 +280,7 @@ namespace KillerShot
                     {
                         var frame = new DispatcherFrame();
                         drag.ContinueWith(_ => frame.Continue = false, TaskScheduler.Default);
+                        KillerFamily.Compat.WaylandInput.KeepRunning();   // this waits inside a mouse move, and the drop has to get through
                         Dispatcher.UIThread.PushFrame(frame);
                     }
                 }
