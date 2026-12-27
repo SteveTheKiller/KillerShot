@@ -70,7 +70,8 @@ internal static class SelfTestUi
             audio.DiscardBuffered();
             first.Append(0.1f);
             second.Append(0.1f);
-            Volatile.Write(ref clockMs[0], 20);
+            // The mix runs that far behind the clock, so the first 20 ms are written then.
+            Volatile.Write(ref clockMs[0], 20 + (int)AudioCapture.Latency.TotalMilliseconds);
             short firstSample = await output.Task.WaitAsync(TimeSpan.FromSeconds(3));
             audio.Stop();
             if (firstSample is < 6000 or > 7000)
@@ -318,12 +319,19 @@ internal static class SelfTestUi
         foreach (var fmt in new[] { "gif", "mp4" })
         {
             string path = Path.Combine(dir, "recorded." + fmt);
-            KillerShot.Video.IVideoSink sink = fmt == "gif"
+            KillerShot.Video.Recorder Make(KillerShot.Video.SoundSource sound) => new(rect, fmt == "gif"
                 ? new KillerShot.Video.GifEncoder(path, 255, 1.0, true)
-                : new KillerShot.Video.Mp4Encoder(path, 0.09, 128_000);
-            var rec = new KillerShot.Video.Recorder(rect, sink, fmt == "gif" ? 10 : 30, true,
-                fmt == "gif" ? KillerShot.Video.SoundSource.None : KillerShot.Video.SoundSource.System);
-            await rec.StartAsync();
+                : new KillerShot.Video.Mp4Encoder(path, 0.09, sound == KillerShot.Video.SoundSource.None ? 0 : 128_000),
+                fmt == "gif" ? 10 : 30, true, sound);
+            var rec = Make(fmt == "gif" ? KillerShot.Video.SoundSource.None : KillerShot.Video.SoundSource.System);
+            try { await rec.StartAsync(); }
+            catch (Exception ex) when (fmt == "mp4" && ex.GetBaseException().HResult == unchecked((int)0x80070490))
+            {
+                // Windows' "element not found": this PC has no playback device, so there is no system sound to record.
+                log.AppendLine("recorded_mp4_system_sound=SKIPPED no playback device on this PC");
+                rec = Make(KillerShot.Video.SoundSource.None);
+                await rec.StartAsync();
+            }
             await Task.Delay(1000);
             await rec.StopAsync();
             log.AppendLine($"recorded_{fmt} frames={rec.Frames} dropped={rec.Dropped} bytes={new FileInfo(path).Length} graphics_capture={rec.UsesGraphicsCapture}");
