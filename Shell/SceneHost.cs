@@ -166,7 +166,7 @@ public partial class MainWindow
         };
         plate.Busy = () => Recording;
         _recordScene = new Button { Padding = new Thickness(10, 4, 10, 4) };
-        _recordScene.SetResourceReference(StyleProperty, "OutlineButton");
+        _recordScene.SetResourceReference(StyleProperty, "SurfaceButton");
         _recordScene.Click += (_, _) => RecordScene();
         SceneActions.Children.Add(_recordScene);
         _cameraButton = new Button { Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(6, 0, 0, 0) };

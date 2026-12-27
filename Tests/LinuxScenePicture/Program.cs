@@ -69,6 +69,9 @@ internal static class Program
         Rect On(Control part, Visual of) => new(part.TranslatePoint(default, of)!.Value, part.Bounds.Size);
         Say("the shutter and the self timer are on one plate, and neither is in the toolbar",
             take.GetVisualAncestors().Contains(plate) && timer.GetVisualAncestors().Contains(plate) && !((Visual)Parts.Need(record.Parent)).IsVisualAncestorOf(take));
+        Say("Record scene is the gray button beside Start camera, with nothing in it of another color",
+            Equals(record.Background, window.FindResource("SecondaryFaceBrush")) && record.GetVisualDescendants().OfType<TextBlock>().ToList() is { Count: > 0 } words
+            && words.All(t => Equals(t.Foreground, window.FindResource("SecondaryTextBrush"))));
         var foot = On(plate, side);
         Say($"the plate is at the foot of the side panel ({foot})", foot is { Width: 248, Height: 144 } && Math.Abs(side.Bounds.Height - foot.Bottom - 14) < 1);
         Say("without a scene there is nothing to take", !take.IsEnabled && Name() == "Take picture");

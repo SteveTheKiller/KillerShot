@@ -83,7 +83,7 @@ public partial class MainWindow
             accept.Click += (_, _) => AcceptReview();
             var discard = new Button { Padding = new Thickness(12, 4, 12, 4) };
             discard.SetResourceReference(ContentProperty, "Str_Review_Discard");
-            discard.SetResourceReference(StyleProperty, "OutlineButton");
+            discard.SetResourceReference(StyleProperty, "SurfaceButton");
             discard.Click += (_, _) => DiscardReview();
             var row = new StackPanel { Orientation = Orientation.Horizontal };
             row.Children.Add(_reviewText);
