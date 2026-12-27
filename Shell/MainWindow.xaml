@@ -531,14 +531,14 @@
                 <kl:DockHost.Body>
                 <!-- Trash Polka: the library and editor pane carries the window piece, like KillerPDF's document
                      canvas. The main window's root is marked by hand, so the all-windows pass never reaches this. -->
+                <Grid>
+                <icons:PaneShade x:Name="ContentPaneShade" Margin="{Binding Margin, ElementName=ContentPane}"
+                                 Corners="{Binding CornerRadius, ElementName=ContentPane}"/>
                 <Border x:Name="ContentPane"
                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
                         Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
                         CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource ContentPaneMargin}">
-                    <Border.Effect>
-                        <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="0" Opacity="{DynamicResource PaneShadowOpacity}"/>
-                    </Border.Effect>
                     <Grid x:Name="ContentPaneGrid">
                         <Border x:Name="ContentPaneGrain" IsHitTestVisible="False" Opacity="{DynamicResource PageGrainOpacity}" Visibility="{DynamicResource FilmGrainVisibility}" Panel.ZIndex="-1" CornerRadius="{DynamicResource PanelCornerRadius}">
                             <Border.Background>
@@ -593,6 +593,7 @@
                                 BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
                     </Grid>
                 </Border>
+                </Grid>
                 </kl:DockHost.Body>
                 </kl:DockHost>
                 <!-- Where the rail's flyouts take their corner (StripHost.cs SyncFlyoutCorner): the

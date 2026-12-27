@@ -71,10 +71,10 @@ internal static class Program
                 Run(20);
                 var at = In(Tabs().Open);
                 using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
-                // How light it is around a column, with the grain averaged out, beside the tab against the lightest place near it.
-                double Light(double x) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)at.Top + 8, 7).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
-                double left = Enumerable.Range(4, 18).Max(i => Light(at.Left - i)) - Light(at.Left - 2), right = Enumerable.Range(3, 18).Max(i => Light(at.Right + i)) - Light(at.Right + 1);
-                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: its shadow falls to the left and right ({left:0}, {right:0})", left > 25 && right > 25);
+                // How much darker it is beside the tab above its foot than near its top, where the shadow is gone. The grain is averaged out.
+                double Light(double x, int down) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)at.Top + down, 5).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
+                double left = Light(at.Left - 2, 4) - Light(at.Left - 2, 15), right = Light(at.Right + 1, 4) - Light(at.Right + 1, 15);
+                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: its shadow falls to the left and right ({left:0}, {right:0})", left > 8 && right > 8);
                 // The page goes on where the tab ends, and so does the shadow on its side.
                 var page = In((Control)Parts.Get(Parts.Get(files, "ActiveTab"), "FootEdge"));
                 double Down(double x) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)page.Top + 60, 60).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
@@ -82,6 +82,20 @@ internal static class Program
                 Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: the page's shadow falls to its left ({side:0})", side > 15);
             }
         }
+
+        // The page's shadow is as dark beside its top corner as further down. An album page has the same one, from a sibling behind
+        // it: a shadow on the page itself draws the page into a picture first, which blurs its words.
+        Toolbar(hidden: false);
+        Even("in Files", In((Control)Parts.Get(Parts.Get(files, "ActiveTab"), "FootEdge")));
+        var album = Named("ContentPane");
+        Say("in Files the album page's shadow is away", Shade() is null);
+        Parts.Run(library, "SetView", "grid");
+        Run(30);
+        Say("in the album no element around its words has an effect", album.GetSelfAndVisualAncestors().OfType<Visual>().All(v => v.Effect is null));
+        Say($"and its shadow stands behind it, in its place ({(Shade() is { } shade ? In(shade) : null)}, {In(album)})", Shade() is { } behindIt && In(behindIt) == In(album));
+        Even("in the album", In(album));
+        Parts.Run(library, "SetView", "files");
+        Run(30);
 
         Theme("SE98");
         Toolbar(hidden: false);
@@ -174,6 +188,14 @@ internal static class Program
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
 
+        Control? Shade() => window.GetVisualDescendants().OfType<Control>().SingleOrDefault(c => c.Name == "ContentPaneShade" && c.IsEffectivelyVisible);
+        void Even(string where, Rect page)
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            double Beside(double from, int rows) => Enumerable.Range((int)Math.Round(page.Left) - 3, 3).SelectMany(c => Enumerable.Range((int)Math.Round(from), rows).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
+            double top = Beside(page.Top + 8, 6), middle = Beside(page.Top + 60, 60);
+            Say($"{where} the page's shadow is as dark at its top corner as further down ({top:0}, {middle:0})", Math.Abs(top - middle) < 7);
+        }
         void Theme(string name)
         {
             Parts.RunStatic(T("KillerShot.Services.ThemeManager"), "Apply", Enum.Parse(T("KillerShot.Services.Theme"), name));

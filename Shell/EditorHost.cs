@@ -14,7 +14,6 @@ using Shortcut = KillerShot.Services.Shortcut;
 using KillerShot.Controls;
 using KillerShot.Editor;
 using KillerShot.Services;
-using System.Windows.Media.Effects;
 
 // The editor half of MainWindow: the document, the toolbar actions, the tools, color and width,
 // zoom, recent captures and the footer readout.
@@ -528,8 +527,6 @@ namespace KillerShot.Shell
             SyncFooterView();
         }
 
-        private Effect? _paneShadow;
-
         /// <summary>The editor and every album view keep the same lifted content pane.</summary>
         private void SyncContentPane()
         {
@@ -543,12 +540,11 @@ namespace KillerShot.Shell
         /// <summary>Keep the themed content surface, border and grain together.</summary>
         private void ShowContentPane(bool on)
         {
-            _paneShadow ??= ContentPane.Effect;
+            ContentPaneShade.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
             if (on)
             {
                 ContentPane.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
                 ContentPane.SetResourceReference(Border.BorderThicknessProperty, "ContentPaneBaseBorderThickness");
-                ContentPane.Effect = _paneShadow;
                 Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.Window);
             }
             else
@@ -558,7 +554,6 @@ namespace KillerShot.Shell
                 Controls.ThemeMotif.SetPart(ContentPane, Controls.MotifPart.None);
                 ContentPane.Background = Brushes.Transparent;
                 ContentPane.BorderThickness = new Thickness(0);
-                ContentPane.Effect = null;
             }
             // The grain, the outline and the bevel rings over the pane go with it.
             if (ContentPane.Child is Grid paneGrid)
