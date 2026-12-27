@@ -31,7 +31,7 @@ namespace KillerShot.Shell
         {
             foreach (var (view, glyph, key, keys) in new[]
             {
-                ("shelves", "\uE8F1", "Str_Lib_ViewShelves", "F5"),
+                ("shelves", "\uECA5", "Str_Lib_ViewShelves", "F5"),
                 ("grid", "\uE80A", "Str_Lib_ViewGrid", "F7"), ("timeline", "\uE823", "Str_Lib_ViewTimeline", "F8"),
                 ("files", "\uE8B7", "Str_Lib_ViewFiles", "F6"),
             })

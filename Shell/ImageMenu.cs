@@ -30,7 +30,8 @@ public partial class MainWindow
              ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ShotCards.RowsOf(resize), has)],
             [Tile("\uE7AD", "Str_Img_RotateLeft", "Ctrl+G", RotateLeft, mirror: true), Tile("\uE7AD", "Str_Img_RotateRight", "Ctrl+H", RotateRight),
              Tile("\uE7A8", "Str_Img_AutoCrop", "Ctrl+T", TrimBorder)],
-            [Tile("\uE8AB", "Str_Img_FlipH", "Ctrl+Shift+H", FlipHorizontal), Tile("\uE8CB", "Str_Img_FlipV", "Ctrl+Shift+G", FlipVertical),
+            [Tile("\uE8AB", "Str_Img_FlipH", "Ctrl+Shift+H", FlipHorizontal) with { Drawing = KillerFamily.Controls.IconDrawing.FlipHorizontal },
+             Tile("\uE8CB", "Str_Img_FlipV", "Ctrl+Shift+G", FlipVertical) with { Drawing = KillerFamily.Controls.IconDrawing.FlipVertical },
              Tile("\uE91B", "Str_Img_Margin", "Ctrl+M", PromptMargin)]));
         OpenFlyout(_imageMenu, ImageBtn);
     }

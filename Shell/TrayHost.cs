@@ -410,7 +410,7 @@ internal sealed class TrayHost : IDisposable
                 t.Tick += (_, _) => { t.Stop(); RecordRequested?.Invoke(); };
                 t.Start();
             }
-        }));
+        }) with { Drawing = _recording ? IconDrawing.None : IconDrawing.RecordDot });
         tiles.Add(Tile("pause", paused ? "\uE768" : "\uE769", Loc(paused ? "Str_Rec_Resume" : "Str_Rec_Pause"), "Ctrl+Shift+R", () => PauseRecordingRequested?.Invoke(), _recording));
         tiles.Add(Tile("discard", "\uE711", Loc("Str_Rec_Cancel"), "Ctrl+Shift+D", () => DiscardRecordingRequested?.Invoke(), _recording));
         bool last = HasLastCapture?.Invoke() == true;
@@ -431,7 +431,7 @@ internal sealed class TrayHost : IDisposable
         tiles.Add(Tile("open", "\uE8A7", Loc("Str_Tray_Open"), "", () => OpenEditorRequested?.Invoke()));
         tiles.Add(new CardTile("\uE765", Loc("Str_Tray_PrintScreenKey"), null, TogglePrintScreenKey)
             { Checked = PrintScreenKey.Enabled, KeepsOpen = true, Hint = Loc("Str_CS_PrintScreenKey"), Id = "printscreen" });
-        tiles.Add(Tile("exit", "\uF3B1", Loc("Str_Tray_Exit"), "", () => App.Instance.RequestExit()));
+        tiles.Add(Tile("exit", "\uE7E8", Loc("Str_Tray_Exit"), "", () => App.Instance.RequestExit()));
         // The shortcut repair tiles, dimmed while every shortcut is claimed.
         bool failed = _failed.Count > 0;
         tiles.Add(Tile("winsetting", "\uE713", Loc("Str_CS_OpenWindowsSetting"), "", OpenPrintScreenSetting, failed) with { Shown = Loc("Str_Card_WindowsSettingShort") });

@@ -24,7 +24,7 @@ internal static class MenuIcons
         ("Str_TT_ZoomLevel", 0xE71E), ("Str_KS_ZoomIn", 0xE8A3), ("Str_KS_ZoomOut", 0xE71F),
         ("Str_Strip_Collection", 0xE8B7), ("Str_Dock_Minimize", 0xE921), ("Str_Dock_Restore", 0xE923),
         ("Str_Rail_Reverse", 0xE8CB),
-        ("Str_Lib_ViewShelves", 0xE8A9), ("Str_Lib_ViewFlow", 0xE7C5),
+        ("Str_Lib_ViewShelves", 0xECA5), ("Str_Lib_ViewFlow", 0xE7C5),
         ("Str_Lib_ViewGrid", 0xE80A), ("Str_Lib_ViewTimeline", 0xE823),
         ("Str_Lib_ViewFiles", 0xE8B7),
         ("Str_Lib_ByDate", 0xE787), ("Str_Lib_ByCollection", 0xE8B7),
@@ -34,10 +34,9 @@ internal static class MenuIcons
         ("Str_Toolbar_Customize", 0xE713), ("Str_Toolbar_Hide", 0xE890),
         ("Str_CollectionPreview", 0xE890), ("Str_Preview_stack", 0xE81E), ("Str_Preview_grid", 0xE80A),
         ("Str_Preview_mini", 0xE7C5), ("Str_Preview_pile", 0xE8B9),
-        ("Str_KS_EditText", 0xE70F), ("Str_KS_SelectAllMarks", 0xE8B3), ("Str_KS_LayerMenu", 0xE81E),
+        ("Str_KS_EditText", 0xE933), ("Str_KS_SelectAllMarks", 0xE8B3), ("Str_KS_LayerMenu", 0xE81E),
         ("Str_Btn_Image", 0xE8B9), ("Str_Img_Paste", 0xE77F), ("Str_Img_InsertFile", 0xE8B9),
-        ("Str_Img_RotateRight", 0xE7AD), ("Str_Img_RotateLeft", 0xE7A6),
-        ("Str_Img_FlipH", 0xE8AB), ("Str_Img_FlipV", 0xE8CB),
+        ("Str_Img_RotateRight", 0xE7AD), ("Str_Img_RotateLeft", 0xE7AD),   // turned around, see Fill
         ("Str_Img_Resize", 0xE740), ("Str_Img_Margin", 0xE739), ("Str_Img_AutoCrop", 0xE7A8),
         ("Str_Img_ResizeCustom", 0xE70F), ("Str_KS_Duplicate", 0xE8C8),
         ("Str_KS_BringToFront", 0xE74A), ("Str_KS_BringForward", 0xE70E),
@@ -61,6 +60,11 @@ internal static class MenuIcons
     {
         foreach (var item in menu.Items.OfType<MenuItem>())
         {
+            bool Is(string key) => item.Icon == null && item.Header is string words && LocaleManager.Loc(key) == words;
+            bool mirrored = Is("Str_Img_RotateLeft");
+            // The icon font has no picture for the flips, so the kit draws them.
+            if (Is("Str_Img_FlipH")) item.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.FlipHorizontal);
+            else if (Is("Str_Img_FlipV")) item.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.FlipVertical);
             // A command without a known glyph gets no icon; a stand-in gear made every unmapped item look like Settings.
             int glyph = item.Icon == null && item.Header is string header
                 ? Commands.FirstOrDefault(c => LocaleManager.Loc(c.Key) == header).Glyph : 0;
@@ -68,9 +72,15 @@ internal static class MenuIcons
             if (glyph == 0 && item.Icon == null && item.Header is string percent && percent.EndsWith('%')) glyph = 0xE740;
             if (glyph != 0)
             {
-                item.Icon = new Glyph { Text = char.ConvertFromUtf32(glyph),
+                var icon = new Glyph { Text = char.ConvertFromUtf32(glyph),
                     FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Width = 16, Height = 16,
                     VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
+                if (mirrored)
+                {
+                    icon.RenderTransformOrigin = GradientPoint.At(0.5, 0.5);
+                    icon.RenderTransform = new ScaleTransform(-1, 1);
+                }
+                item.Icon = icon;
             }
             Fill(item);
         }

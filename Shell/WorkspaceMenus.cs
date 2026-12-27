@@ -93,7 +93,7 @@ public partial class MainWindow
 
     /// <summary>The sidebar's Collection previews flyout: stack, grid, mini or pile.</summary>
     private CardTile SidebarPreviewTile(CollectionStrip strip)
-        => ShotCards.Flyout("", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu()));
+        => ShotCards.Flyout("\uE8A9", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu()));
 
     /// <summary>The collections sidebar's card: which side and whether its rail hides, then how compact, which collection
     /// and how it looks.</summary>
@@ -139,7 +139,7 @@ public partial class MainWindow
         menu.Items.Clear();
         var views = new[]
         {
-            ("shelves", "\uE8F1", "Str_Lib_ViewShelves", "F5"),
+            ("shelves", "\uECA5", "Str_Lib_ViewShelves", "F5"),
             ("grid", "\uE80A", "Str_Lib_ViewGrid", "F7"), ("timeline", "\uE823", "Str_Lib_ViewTimeline", "F8"),
             ("files", "\uE8B7", "Str_Lib_ViewFiles", "F6"),
         };
@@ -147,7 +147,7 @@ public partial class MainWindow
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Btn_Library"), shown == null ? null : Loc(shown)));
         var tiles = views.Select(v => new CardTile(v.Item2, Loc(v.Item3), v.Item4, () => ShowLibraryView(v.Item1))
             { Checked = Library.IsVisible && Library.CurrentView == v.Item1 })
-            .Append(new CardTile("", Loc("Str_Scenes"), "F10", ShowScenes) { Checked = _scenesShown });
+            .Append(new CardTile("\uE8B2", Loc("Str_Scenes"), "F10", ShowScenes) { Checked = _scenesShown });
         bool cards = Library.IsVisible && Library.CurrentView is "shelves";
         menu.Items.Add(ShotCards.Grid(menu, tiles, [ViewInfoCards.Tile(cards)]));
     }

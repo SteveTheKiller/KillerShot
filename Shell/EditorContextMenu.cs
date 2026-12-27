@@ -71,14 +71,13 @@ public partial class MainWindow
         // A tile shows the short caption; the full one stays its name and tooltip.
         CardTile Mark(string id, string glyph, string key, string shown, string keys, bool enabled, Action action)
             => new(glyph, Loc(key), keys, action, false, enabled) { Shown = Loc(shown), Id = id };
-        // The marks: Delete for the selected marks is the destructive tile, so it ends the row. It erases
-        // marks, so it is the eraser, not the header's bin, which deletes the picture.
+        // The marks: Delete for the selected marks is the destructive tile, so it ends the row.
         var marks = new[]
         {
-            Mark("edittext", "\uE8D2", "Str_KS_EditText", "Str_Card_EditTextShort", "F2", Editor.Selected is TextAnnotation or CalloutAnnotation, () => Editor.EditSelectedText()),
+            Mark("edittext", "\uE933", "Str_KS_EditText", "Str_Card_EditTextShort", "F2", Editor.Selected is TextAnnotation or CalloutAnnotation, () => Editor.EditSelectedText()),
             Mark("duplicate", "\uF413", "Str_KS_Duplicate", "Str_Card_DuplicateShort", "Ctrl+D", any, () => Editor.DuplicateSelected()),
             Mark("selectall", "\uE8B3", "Str_KS_SelectAllMarks", "Str_Ctx_SelectAll", "Ctrl+A", _doc?.State.Items.IsEmpty == false, () => Editor.SelectAll()),
-            Mark("delete", "\uED61", "Str_KS_Delete", "Str_Lib_Delete", "Del", any, () => Editor.DeleteSelected()),
+            Mark("delete", "\uE74D", "Str_KS_Delete", "Str_Lib_Delete", "Del", any, () => Editor.DeleteSelected()),
         };
         var layer = new List<object>();
         foreach (var (tag, key, gesture, direction, all) in new[]

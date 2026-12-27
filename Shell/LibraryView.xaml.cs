@@ -1138,7 +1138,7 @@ namespace KillerShot.Shell
                 keep.Add(ShotCards.Flyout("\uE8DE", Loc("Str_Lib_MoveTo"), "Ctrl+M", ShotCards.RowsOf(move)) with { Id = "moveto" });
                 keep.Add(Tile("note", "\uE70B", "Str_Lib_Note", "F2", () => EditNote(item)));
                 var links = BuildOcrLinksMenu(item.Id, anchor);
-                picture.Add(Tile("original", "\uE81C", "Str_Marks_OpenOriginal", null, () => RecoverOriginal(item), !video));
+                picture.Add(Tile("original", "\uE777", "Str_Marks_OpenOriginal", null, () => RecoverOriginal(item), !video));
                 look.Add(new CardTile("\uE790", Loc("Str_Lib_CardColor"), null, PickCardColor) { Id = "cardcolor" });
                 look.Add(new CardTile("\uF570", Loc("Str_Lib_CardColorDefault"), null, () => CardColors.SetCard(null), false, !CardColors.CardIsDefault) { Id = "cardcolordefault" });
                 // Links only lists something on a picture with recognized web addresses, so it starts in the drawer.

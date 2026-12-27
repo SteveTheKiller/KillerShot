@@ -61,7 +61,7 @@ internal sealed class TrayHost : IDisposable
         _icon ??= new KeptTrayIcon("KillerShot", new Uri("avares://KillerShot/Resources/app-icon-master.png"),
             () => OpenEditorRequested?.Invoke(), () => App.Instance.RequestExit(),
             [.. _rows.Select(r => (r.Text, r.Run))], row => _rows[row].Enabled?.Invoke() != false, null, [.. _rows.Select(r => r.Keys)],
-            "\uE8A7", "\uF3B1", [.. _rows.Select(r => r.Glyph)],
+            "\uE8A7", "\uE7E8", [.. _rows.Select(r => r.Glyph)],
             () => _recording ? "KillerShot: " + Loc("Str_Tray_Recording") : KeyOf(ShortcutAction.LastMode) is { Length: > 0 } key ? $"KillerShot ({key})" : "KillerShot",
             () => (_recording ? RecordRequested : OpenEditorRequested)?.Invoke());   // a click on the icon stops a recording
         Relocalize();
@@ -156,7 +156,7 @@ internal sealed class TrayHost : IDisposable
             Region("scrolling", "Str_Scroll_Title"),
             Region("interval", "Str_Region_Interval", ShortcutAction.Interval),
             Capture("\uED14", "Str_Mode_Qr", CaptureMode.Qr),
-            new(() => _recording ? "\uE71A" : "\uE714", () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record") + Behind(ShortcutAction.Video), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
+            new(() => _recording ? "\uE71A" : KeptTrayIcon.RecordDot, () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record") + Behind(ShortcutAction.Video), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
             new(() => paused() ? "\uE768" : "\uE769", () => Loc(paused() ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
             new(() => "\uE711", () => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),
             new(() => "\uE74E", () => Loc("Str_Tray_SaveLast"), () => SaveLastRequested?.Invoke(), last),

@@ -1822,7 +1822,7 @@
                                     Margin="0,0,4,0" Click="LibraryPassword_Click"/>
                             <Button x:Name="LibraryRemovePasswordBtn" Style="{StaticResource CardQuickButton}" Content="&#xE785;"
                                     Tag="{DynamicResource Str_CS_RemovePassword}" Margin="0,0,4,0" Click="LibraryRemovePassword_Click" Visibility="Collapsed"/>
-                            <Button x:Name="LibraryReindexBtn" Style="{StaticResource CardQuickButton}" Content="&#xE8D2;"
+                            <Button x:Name="LibraryReindexBtn" Style="{StaticResource CardQuickButton}" Content="&#xED2D;"
                                     Tag="{DynamicResource Str_Ocr_ReindexShort}" ToolTip="{DynamicResource Str_Ocr_Reindex}" Margin="0,0,4,0" Click="LibraryReindex_Click"/>
                         </UniformGrid>
                     </StackPanel>
