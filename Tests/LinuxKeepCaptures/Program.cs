@@ -52,7 +52,7 @@ internal static class Program
 
         // Two captures from 40 days ago and one from now.
         string file = Path.Combine(home, "one.png");
-        using (var drawn = new RenderTargetBitmap(new PixelSize(40, 30))) drawn.Save(file);
+        using (var drawn = new RenderTargetBitmap(new PixelSize(40, 30))) drawn.Save(file, new PngBitmapEncoderOptions());
         foreach (int days in new[] { 41, 40, 0 })
             Parts.RunStatic(library, "AddNow", new Bitmap(file), DateTime.Now.AddDays(-days), "region", "Keep test", null);
         int Count() => (int)Parts.GetStatic(library, "Count");
@@ -89,7 +89,7 @@ internal static class Program
         Save("days:30", prompt =>
         {
             Wait(400);
-            if (pictures != null) prompt.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "keep-captures.png"));
+            if (pictures != null) prompt.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "keep-captures.png"), new PngBitmapEncoderOptions());
             prompt.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");
             if (prompt.IsVisible) prompt.Close();
         });

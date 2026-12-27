@@ -291,7 +291,7 @@ internal static class Program
         dialog = AppSettings();
         bool closed = false, ended = false;
         window.Closed += (_, _) => closed = true;
-        ((ClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!).Exit += (_, _) => ended = true;
+        if (Application.Current?.ApplicationLifetime is ClassicDesktopStyleApplicationLifetime life) life.Exit += (_, _) => ended = true;
         Parts.Run(running, "RequestExit");
         for (int i = 0; i < 40 && !ended; i++) Wait(100);
         Say("Exit ends KillerShot with App Settings open", ended && closed && !dialog.IsVisible);

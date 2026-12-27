@@ -48,6 +48,8 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - A translation file given with `--lang-file` loads even when it has texts KillerShot no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
+- On Windows, uninstalling your account's copy no longer turns off Start with Windows for a copy that stays installed for everyone.
+- On Linux, the letters and marks in the window are smoothed in gray, as on Windows. The title bar's buttons had colored edges.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 - A dialog's main button is filled with the accent color, and one that deletes or discards something is red. Where that can't be undone, Enter now answers Cancel. Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. Every button changes under the mouse too, in every theme, where some hardly did.
 

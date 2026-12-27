@@ -32,6 +32,7 @@ public partial class MainWindow
         HookEvents();
         // The family chrome is the frame, so the window manager draws none of its own, as in Killendar.
         WindowDecorations = Avalonia.Controls.WindowDecorations.None;
+        Avalonia.Media.TextOptions.SetTextRenderingMode(this, Avalonia.Media.TextRenderingMode.Antialias);   // gray smoothing, as the Windows app draws
         KillerFamily.Compat.WindowShadow.Give(this);
         // The translator drops the page's own WindowChrome, and without it no edge sizes the window.
         System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome { ResizeBorderThickness = new Thickness(8) });

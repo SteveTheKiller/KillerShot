@@ -184,6 +184,13 @@ internal static class Program
         window.SetRenderScaling(1);
         Run(30);
 
+        foreach (string theme in new[] { "Dark", "Light" })
+        {
+            Theme(theme);
+            Picture("marks-" + theme);
+            Say($"{theme}'s title bar marks have no colored edges ({MarkColor()})", MarkColor() <= 8);
+        }
+
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
@@ -278,6 +285,21 @@ internal static class Program
             {
                 Pixel(frame, left + i, top + 4), Pixel(frame, right - 1 - i, top + 4), Pixel(frame, left + 4, top + i), Pixel(frame, left + 4, foot - 1 - i),
             })];
+        }
+        // How far any pixel of the window buttons is from a gray, beyond the bar behind them. Letters smoothed in color have
+        // red and blue edges.
+        int MarkColor()
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            var at = In(Named("MinimizeBtn")).Union(In(Named("CloseBtn")));
+            int Tint(int x, int y)
+            {
+                uint c = Pixel(frame, x, y);
+                int r = (int)(c >> 16) & 255, g = (int)(c >> 8) & 255, b = (int)c & 255;
+                return Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+            }
+            int behind = Tint((int)at.Left + 1, (int)at.Center.Y);
+            return Enumerable.Range((int)at.Left + 1, (int)at.Width - 2).SelectMany(x => Enumerable.Range((int)at.Top + 1, (int)at.Height - 2).Select(y => Tint(x, y))).Max() - behind;
         }
         // How bright the magnifier is drawn, red, green and blue added up: its pixel that differs most from what is behind it.
         int Ink()

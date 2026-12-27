@@ -237,7 +237,9 @@ static class Program
         {
             // The app id names the menu entry, so the dock groups the window under KillerShot's icon. The desktop must not be asked for
             // title bars here: a window's own setting isn't passed on when it is shown, so KWin would draw a second one over ours.
+#pragma warning disable AVALONIA_WAYLAND_FORCE_CSD   // Avalonia may still rename it. A build with a newer Avalonia says so.
             var wayland = new WaylandPlatformOptions { ForceDrawnDecorations = true, AppId = KillerShot.Capture.Portal.AppId };
+#pragma warning restore AVALONIA_WAYLAND_FORCE_CSD
             if (software) wayland.GlProfiles = [];
             app = app.With(wayland).UseWayland();
         }

@@ -117,7 +117,7 @@ internal static class Program
         // An open picture is on the album's side, and F10 comes back to it.
         var picture = new WriteableBitmap(new PixelSize(40, 30), new Vector(96, 96), Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Opaque);
         string file = Path.Combine(home, "picture.png");
-        picture.Save(file);
+        picture.Save(file, new PngBitmapEncoderOptions());
         object loaded = T("Services.ImageOutput").GetMethod("Load", All, [typeof(string)])!.Invoke(null, [file])!;
         var document = T("Editor.EditorDocument");
         var make = document.GetConstructors(All).Where(c => !c.IsStatic && c.GetParameters() is { Length: > 0 } p && p[0].ParameterType.IsInstanceOfType(loaded)).OrderBy(c => c.GetParameters().Length).First();
