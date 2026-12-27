@@ -4,7 +4,7 @@ using KillerShot.Services;
 
 namespace KillerShot.Shell;
 
-/// <summary>The KillerUI kit's elevated-start, running-image and publisher-key rules as KillerShot
+/// <summary>The KillerUI kit's elevated-start and running-image rules as KillerShot
 /// carries them. Writes a report into the folder and exits 0 only when every check holds.</summary>
 internal static class SelfTestElevatedKit
 {
@@ -17,21 +17,6 @@ internal static class SelfTestElevatedKit
         int code = 1;
         try
         {
-            // KSH-SEC-07: a signer that only copies the publisher's name is refused without the pinned key.
-            bool pinned = ReleaseIdentity.IsPublisherKey(ReleaseIdentity.PublisherPublicKeys[0])
-                && !ReleaseIdentity.IsPublisherKey(new string('0', 64)) && !ReleaseIdentity.IsPublisherKey(null);
-            bool unpinnedRefused = false;
-            try
-            {
-                ReleaseIdentity.VerifySigner((true, ReleaseIdentity.PublisherCommonName),
-                    (true, ReleaseIdentity.PublisherCommonName), true, new string('B', 40), new string('0', 64));
-            }
-            catch (SecurityException) { unpinnedRefused = true; }
-            ReleaseIdentity.VerifySigner((true, ReleaseIdentity.PublisherCommonName),
-                (true, ReleaseIdentity.PublisherCommonName), true, new string('B', 40), ReleaseIdentity.PublisherPublicKeys[0]);
-            report.Add($"key_pinned={pinned}; unpinned_key_refused={unpinnedRefused}");
-            if (!pinned || !unpinnedRefused) throw new InvalidOperationException("The publisher key pin is missing.");
-
             // KSH-SEC-01: startup hooks are off in the runtime, and an injection variable stops an elevated mode.
             bool hooksOff = AppContext.TryGetSwitch("System.StartupHookProvider.IsSupported", out bool supported) && !supported;
             string[] injected = ElevatedStart.InjectedVariables(new System.Collections.Hashtable

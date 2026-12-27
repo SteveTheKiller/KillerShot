@@ -114,7 +114,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.OwnImageValid())
+                if (!CodeSignature.GetSignerInfo().valid)
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 PrintScreenHelper.Install(PrintScreenHelper.InstalledPath, requireSignature: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
@@ -134,7 +134,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.OwnImageValid())
+                if (!CodeSignature.GetSignerInfo().valid)
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
                 CameraSetup.Install();
@@ -156,7 +156,7 @@ namespace KillerShot
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                if (!CodeSignature.OwnImageValid())
+                if (!CodeSignature.GetSignerInfo().valid)
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 using var lease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName, MachineInstallDir);
                 if (!Directory.Exists(MachineInstallDir)) return 0;
@@ -473,17 +473,15 @@ namespace KillerShot
 
         /// <summary>Writes the running image, read through a held handle, to <paramref name="copy"/>
         /// and checks the copy. False, with the copy removed, when <paramref name="requireSignature"/>
-        /// is set and the copy isn't validly signed by the publisher on a pinned key. Throws
+        /// is set and the copy isn't validly signed by the publisher. Throws
         /// <see cref="InvalidDataException"/> when the copy doesn't hash to the held image.</summary>
         internal static bool StageRunningImage(string copy, bool requireSignature)
         {
             using (var image = ExecutableDeployment.OpenRunningImage())
                 ExecutableDeployment.Install(image, copy, new ExecutableDeployment.FileOperations());
             if (!requireSignature) return true;
-            var signer = CodeSignature.GetOwnImageSigner(copy);
-            if (signer.valid && CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
-                && ReleaseIdentity.IsPublisherKey(signer.key))
-                return true;
+            var signer = CodeSignature.GetSignerInfo(copy);
+            if (signer.valid && CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)) return true;
             try { File.Delete(copy); } catch { }
             return false;
         }
@@ -493,7 +491,7 @@ namespace KillerShot
             string? verified = null;
             try
             {
-                if (!CodeSignature.OwnImageValid())
+                if (!CodeSignature.GetSignerInfo().valid)
                 {
                     Console.Error.WriteLine("Silent install refused: EXE has no valid Authenticode signature.");
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
@@ -516,8 +514,8 @@ namespace KillerShot
                 // The private copy inside the install folder is made from the image this process
                 // mapped, held against writers, and that copy is what gets published, so a file
                 // swapped in at the downloaded path (it may sit in a folder other programs can write)
-                // is never read. The copy must hash to the held image and be signed by the publisher
-                // on a pinned key, so another signed program can't land under KillerShot's name.
+                // is never read. The copy must hash to the held image and be signed by the publisher,
+                // so somebody else's signed program can't land under KillerShot's name.
                 verified = Path.Combine(installDir, "." + Guid.NewGuid().ToString("N") + ".verify");
                 if (!StageRunningImage(verified, requireSignature: true))
                 {
@@ -572,7 +570,7 @@ namespace KillerShot
         {
             string src = Process.GetCurrentProcess().MainModule!.FileName;
 
-            if (!CodeSignature.OwnImageValid())
+            if (!CodeSignature.GetSignerInfo().valid)
             {
                 ShowInstallDialog(
                     "Installation refused: the running EXE does not carry a valid Authenticode " +

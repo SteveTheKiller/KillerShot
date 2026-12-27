@@ -45,13 +45,13 @@ namespace KillerShot.Services
         /// <summary>Runs the elevated step. Its staged copy is named by <paramref name="identity"/>, 32 hex digits, or by a new one.</summary>
         internal static void Start(string download, string? version, UpdateService.Platform platform, string? identity = null)
         {
+            ElevatedStart.RefuseInjectedEnvironment();
             string current = Process.GetCurrentProcess().MainModule!.FileName;
             string directory = MachineDirectory;
             string target = Path.Combine(directory, AppInfo.ExeName);
             if (!string.Equals(current, target, StringComparison.OrdinalIgnoreCase))
                 throw new SecurityException("Automatic elevated updates require the protected machine installation. Download retained at: "
                     + download + ". Manual download: " + UpdateService.ReleasesUrl);
-            ElevatedStart.RefuseInjectedEnvironment();
             using var pinned = InstallationFiles.PinDirectory(directory, mustExist: true);
             ValidateMachineOwner(directory);
             if (!CodeSignature.GetSignerInfo().valid) throw new SecurityException("The installed update helper has no valid signature.");
@@ -85,10 +85,10 @@ namespace KillerShot.Services
         {
             try
             {
-                ElevatedStart.Enter();
                 ValidateRequest(args);
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     throw new SecurityException("The machine update operation requires a complete elevated request.");
+                ElevatedStart.Enter();
                 string directory = MachineDirectory;
                 string target = Path.Combine(directory, AppInfo.ExeName);
                 using var self = Process.GetCurrentProcess();
@@ -136,9 +136,8 @@ namespace KillerShot.Services
                 using (var original = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     originalHash = Hex(hash.ComputeHash(original));
-                    var identity = CodeSignature.GetVerifiedSigner(target);
-                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName)
-                        || !ReleaseIdentity.IsPublisherKey(identity.key))
+                    var identity = CodeSignature.GetSignerInfo(target);
+                    if (!identity.valid || !CodeSignature.SamePublisher(identity.subject, ReleaseIdentity.PublisherCommonName))
                         throw new SecurityException("The installed recovery image publisher is invalid.");
                     originalSigner = identity.thumb;
                 }

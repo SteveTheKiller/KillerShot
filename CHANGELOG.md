@@ -30,6 +30,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
 - KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.
 - Exit works while you pick what to capture. When the album can't be saved, it asks whether to quit anyway. It did nothing in both cases.
+- On Windows, an update as administrator no longer stops when the PC goes offline or a firewall blocks the check for revoked certificates.
 - On Windows, uninstalling your account's copy no longer turns off Start with Windows for a copy that stays installed for everyone.
 - Print Screen responds faster while KillerShot reads the text in many new pictures for the album's search.
 - On Windows, the area that drags the window ends where the title bar does. It ran 8 pixels down into the toolbar and the page, so a click there took hold of the window instead.

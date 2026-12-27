@@ -50,7 +50,7 @@ namespace KillerShot.Services
         {
             using var server = classes?.OpenSubKey(ClassId + @"\InprocServer32");
             return string.Equals(server?.GetValue(null) as string, target, StringComparison.OrdinalIgnoreCase)
-                && File.Exists(target) && (Same(target) || InstalledBuild(classes) > Build && CodeSignature.GetOwnImageSigner(target).valid);
+                && File.Exists(target) && (Same(target) || InstalledBuild(classes) > Build && CodeSignature.GetSignerInfo(target).valid);
         }
 
         private static int InstalledBuild(RegistryKey? classes)
@@ -79,7 +79,7 @@ namespace KillerShot.Services
                 using (var source = Carried())
                 using (var copy = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                     source.CopyTo(copy);
-                if (requireSignature && !CodeSignature.GetOwnImageSigner(temp).valid)
+                if (requireSignature && !CodeSignature.GetSignerInfo(temp).valid)
                     throw new System.Security.SecurityException("The camera has no valid signature.");
                 if (!File.Exists(target) || !Same(target))
                 {
