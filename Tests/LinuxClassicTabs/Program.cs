@@ -193,6 +193,36 @@ internal static class Program
         Toolbar(hidden: false);
         Say($"and with the toolbar back too ({bar.Bounds.Height})", !Up() && bar.Bounds.Height == plain);
 
+        // A tab that closes fades out where it is, and the others slide over once it is gone. Whoever waits for the close
+        // waits for that too, also when it is asked for twice.
+        Theme("Dark");
+        var strip = (ItemsControl)Parts.Get(files, "TabStrip");
+        object[] three = [.. ((System.Collections.IEnumerable)Parts.Get(files, "Tabs")).Cast<object>()];
+        var (goes, stays) = (Parts.Need(strip.ContainerFromItem(three[0])), Parts.Need(strip.ContainerFromItem(three[1])));
+        bool There() => ((System.Collections.IEnumerable)Parts.Get(files, "Tabs")).Cast<object>().Contains(three[0]);
+        var close = (Task)Parts.Need(Parts.Run(files, "CloseTab", three[0]));
+        var again = (Task)Parts.Need(Parts.Run(files, "CloseTab", three[0]));
+        double faintest = 1, moved = 0;
+        bool early = false;
+        for (int i = 0; i < 80; i++)
+        {
+            if (There()) { faintest = Math.Min(faintest, goes.Opacity); early |= close.IsCompleted || again.IsCompleted; }
+            else moved = Math.Max(moved, Math.Abs(stays.RenderTransform?.Value.M31 ?? 0));
+            // The fade, the slide and the wait between them are timers, which run only while the dispatcher does.
+            var frame = new DispatcherFrame();
+            using var tick = new Timer(_ => Dispatcher.UIThread.Post(() => frame.Continue = false, DispatcherPriority.Background), null, 10, Timeout.Infinite);
+            Dispatcher.UIThread.PushFrame(frame);
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        }
+        Say($"a tab that closes fades out before it goes ({faintest:0.##})", faintest < 0.5);
+        Say("and whoever waits for it waits until it is gone", !early && close.IsCompletedSuccessfully && again.IsCompletedSuccessfully && !There());
+        Say($"the next tab slides into its place ({moved:0} px) and stays there", moved > 20 && stays.RenderTransform is null);
+        Parts.SetStatic(T("KillerShot.Controls.Anim"), "Enabled", false);
+        Parts.Run(files, "CloseTab", three[1]);
+        Say("without animations it is gone at once", !strip.Items.Contains(three[1]));
+        Parts.SetStatic(T("KillerShot.Controls.Anim"), "Enabled", true);
+        Theme("SE98");
+
         // More tabs than fit: the rest are behind an arrow beside the +.
         for (int i = 0; i < 12; i++) Wait((Task)Parts.Need(Parts.Run(files, "NewTab", Directory.CreateDirectory(Path.Combine(home, "More " + i)).FullName)));
         Toolbar(hidden: true);
@@ -263,7 +293,7 @@ internal static class Program
                 if (tab != open && at.Right > Placed(open).Left && at.Left < Placed(open).Left) continue;   // the open tab stands over the end of the one before it
                 using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
                 uint[] side = [.. Enumerable.Range((int)Math.Round(at.Right) - 6, 12).Select(x => Pixel(frame, x, (int)(at.Bottom - 8 * size)))];
-                int line = Math.Max(1, (int)(size + 0.001));
+                int line = Math.Max(1, (int)Math.Round(size));   // as thick as the page's edge lines
                 Say($"{when} \"{Label(tab).Text}\" ends in gray and black, {line} px each ({Hex(side)})",
                     string.Join("", side.Select(c => c == 0x808080 ? 'g' : c == 0 ? 'b' : '.')).Contains("." + new string('g', line) + new string('b', line) + "."));
             }
@@ -309,9 +339,23 @@ internal static class Program
                 Say($"{when}: the page's white line runs under a closed tab ({Hex(Down(tab))})", Down(tab).Contains(0xffffffu));
             var place = In((Control)Parts.Need(open.GetVisualParent()));
             uint[] first = [.. Enumerable.Range((int)Math.Round(place.Left * scale) - 5, 5).Select(x => Pixel(frame, x, (int)((edge - 8) * scale)))];
-            Say($"{when}: the open tab starts before its place in white ({Hex(first)})", first.Contains(0xffffffu) && first[^1] == 0xc0c0c0);
+            Say($"{when}: the open tab starts before its place in white ({Hex(first)})", first.Contains(0xffffffu) && first[^1] == 0xdfdfdf);
             Edges(when, open, scale);
             Edges(when, closed[0], scale);
+            Corners(when, open, 2, scale);
+        }
+
+        // Windows 98 cuts both top corners of a tab: by two lines in its first line, by one in the next, and not after that.
+        void Corners(string when, Control tab, int reach, double scale)
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            var place = In((Control)Parts.Need(tab.GetVisualParent()));
+            int line = (int)Math.Max(1, Math.Round(scale)), left = (int)Math.Round(place.Left * scale) - reach * line;
+            int right = (int)Math.Round(place.Right * scale) + reach * line, top = (int)Math.Round(In(tab).Top * scale);
+            char At(int x, int row) => Pixel(frame, x, top + row * line) switch { 0xffffff => 'W', 0xdfdfdf => 'w', 0x808080 => 'g', 0 => 'b', _ => '.' };
+            string drawn = string.Join(", ", Enumerable.Range(0, 3).Select(row => string.Concat(Enumerable.Range(0, 3).Select(i => At(left + i * line, row)))
+                + " " + string.Concat(Enumerable.Range(1, 3).Reverse().Select(i => At(right - i * line, row)))));
+            Say($"{when}: both top corners of the open tab are cut ({drawn})", drawn == "..W W.., .Ww wb., Ww. .gb");
         }
 
         // A tab's right side: gray, then black, and nothing between them.

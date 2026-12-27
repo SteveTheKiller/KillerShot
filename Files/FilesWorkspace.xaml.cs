@@ -33,6 +33,8 @@ public sealed class FilesTab : INotifyPropertyChanged
     internal string Search { get; set; } = "";
     internal double ScrollOffset { get; set; }
     internal long Activated { get; set; }
+    /// <summary>Its close, which ends when the tab is gone (FilesWorkspace.CloseTab).</summary>
+    internal Task? Closing { get; set; }
     internal Func<string, string>? CollectionTitle { get; set; }
     private string Folder => View == null ? "" : View.Navigation.CurrentFolder.Length > 0 ? View.Navigation.CurrentFolder : Pending?.Folder ?? "";
     public ImageSource? Icon => IsCollection ? null : Browser.IsThisPc(Folder) ? IconCache.ForComputer(32) : IconCache.For(Folder, 32, isDirectory: true);
@@ -136,6 +138,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         InitializeComponent();
         Tabs = new(_tabs);
         TabStrip.ItemsSource = _tabs;
+        KillerShot.Controls.TabGlide.Follow(TabStrip);
         // The tabs find their foot shade on the strip, not on this control, so it still reaches them when the
         // band sits in the title bar outside this control's tree.
         TabStrip.Tag = TabBandShadow;
@@ -386,7 +389,17 @@ public partial class FilesWorkspace : UserControl, IDisposable
         if (previous != tab) ActiveChanged?.Invoke(previous);
         ResultsChanged?.Invoke();
     }
-    public async Task CloseTab(FilesTab tab)
+    /// <summary>Fades the tab out and closes it. The task ends when it is gone, also for a second close meanwhile.</summary>
+    public Task CloseTab(FilesTab tab)
+    {
+        if (!_tabs.Contains(tab) || _disposed) return Task.CompletedTask;
+        if (tab.Closing is { } closing) return closing;
+        var gone = new TaskCompletionSource<Task>();
+        tab.Closing = gone.Task.Unwrap();
+        KillerShot.Controls.TabGlide.Close(TabStrip, tab, () => gone.SetResult(RemoveTab(tab)));
+        return tab.Closing;
+    }
+    private async Task RemoveTab(FilesTab tab)
     {
         if (!_tabs.Contains(tab) || _disposed) return;
         int index = _tabs.IndexOf(tab);
@@ -482,21 +495,13 @@ public partial class FilesWorkspace : UserControl, IDisposable
         return (up ? Math.Ceiling(size * scale - 0.01) : Math.Round(size * scale)) / scale;
     }
 
-    // How thick a 98SE tab's lines are. Before the list below, which takes them in.
-    private static readonly string[] ClassicLineKeys = ["TabBevelLightThickness", "TabInactiveBevelDarkThickness", "TabActiveBevelDarkThickness", "TabOuterOutlineThickness"];
-
     // What a 98SE tab has of its own here. The theme's values are for 100% and the band's own row.
-    private static readonly string[] ClassicTabKeys =
-    [
-        "TabBandHeight", "TabMargin", "TabActiveMargin", "TabPadding", "TabActivePadding", "TabBevelMargin", "TabBevelDarkMargin",
-        "TabInactiveOuterOutlineMargin", "TabActiveOuterOutlineMargin", "TabActiveBevelDarkMargin",
-        .. ClassicLineKeys,
-    ];
+    private static readonly string[] ClassicTabKeys = ["TabBandHeight", "TabMargin", "TabActiveMargin", "TabPadding", "TabActivePadding"];
 
     /// <summary>
-    /// Sizes 98SE's gray tabs. In the title bar they stand as KillerUI's TitleTabs says. The open one covers the page's two
-    /// edge lines, and its black and gray right edges stop above them in the page's own two steps. A closed one is 4px less
-    /// tall, which comes out of its padding, or its text would lose the feet of its letters.
+    /// Sizes 98SE's gray tabs, whose edges TabSurfaceBorder draws. In the title bar they stand as KillerUI's TitleTabs says,
+    /// the open one over the page's two edge lines. A closed one is 4px less tall, which comes out of its padding, or its
+    /// text would lose the feet of its letters.
     /// </summary>
     private void DressClassicTabs()
     {
@@ -517,47 +522,21 @@ public partial class FilesWorkspace : UserControl, IDisposable
         TabOverflowButton.SetResourceReference(ForegroundProperty, raised ? "CaptionGlyphBrush" : "MutedTextBrush");
         if (!classic) return;
 
-        // The gray right edge and the black one beside it. Off 100% they stood a pixel apart, or one on the other.
-        double grown = TabsInTitle ? TitleBarScale : 1, line = Whole(1), border = line;
-        if (grown != 1)
-        {
-            // Layout rounding is off in a grown title bar, so the lines get their pixels here: one below 200%, two from there,
-            // as the buttons beside them (RetroCaptionFace.cs). The tab's own border keeps its unit.
-            double pixels = VisualTreeHelper.GetDpi(TabBar).DpiScaleY * grown;
-            line = Math.Max(1, Math.Floor(pixels + 0.001)) / pixels;
-            border = 1;
-            foreach (string key in ClassicLineKeys) Change(key, m => new Thickness(m.Left * line, m.Top * line, m.Right * line, m.Bottom * line));
-            foreach (string gray in new[] { "TabBevelDarkMargin", "TabActiveBevelDarkMargin" })   // it starts a line below the tab's top
-                Change(gray, m => new Thickness(m.Left, m.Top - 1 + line, m.Right, m.Bottom));
-        }
-        Right("TabPadding", "TabBevelDarkMargin", "TabInactiveOuterOutlineMargin", 0);
-        Right("TabActivePadding", "TabActiveBevelDarkMargin", "TabActiveOuterOutlineMargin", line);
+        double grown = TabsInTitle ? TitleBarScale : 1, line = Whole(1);
+        foreach (string padding in new[] { "TabPadding", "TabActivePadding" }) Change(padding, m => new Thickness(m.Left, m.Top, Whole(m.Right), m.Bottom));
         if (!TabsInTitle) return;
 
         double tab = ClassicTabHeight;
         var open = KillerFamily.Windowing.TitleTabs.ClassicTab(tab, open: true);
         var closed = KillerFamily.Windowing.TitleTabs.ClassicTab(tab, open: false);
         double less = (closed.Top - open.Top + open.Bottom - closed.Bottom) / 2, foot = Whole(open.Bottom - closed.Bottom, up: true);
-        double half = grown == 1 ? foot / 2 : Whole(foot / 2);
         Change("TabActiveMargin", m => new Thickness(m.Left * line, Whole(open.Top), m.Right * line, 0));
         Change("TabMargin", m => new Thickness(m.Left, Whole(closed.Top), m.Right, foot));
         Change("TabPadding", m => new Thickness(m.Left, m.Top - less, m.Right, m.Bottom - less));
-        foreach (string edge in new[] { "TabBevelMargin", "TabBevelDarkMargin", "TabInactiveOuterOutlineMargin" })
-            Change(edge, m => new Thickness(m.Left, m.Top + less, m.Right, m.Bottom + less));
-        Change("TabActiveOuterOutlineMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + foot));
-        Change("TabActiveBevelDarkMargin", m => new Thickness(m.Left, m.Top, m.Right, m.Bottom + half));
         TabBar.Resources["TabBandHeight"] = ClassicTitleBar + foot;
         NewTabButton.Margin = TabOverflowButton.Margin = new Thickness(2, 0, 2, foot);   // the band's foot is over the page, not in the bar
 
         double Whole(double size, bool up = false) => WholePixels(size, grown, up);
-        // A tab's contents end a padding and its 1px border short of its side, and its edges reach back over both.
-        void Right(string padding, string gray, string black, double past)
-        {
-            double inside = 0;
-            Change(padding, m => new Thickness(m.Left, m.Top, inside = Whole(m.Right), m.Bottom));
-            Change(gray, m => new Thickness(m.Left, m.Top, -inside - past - border + line, m.Bottom));
-            Change(black, m => new Thickness(m.Left, m.Top, -inside - past - border, m.Bottom));
-        }
         void Change(string key, Func<Thickness, Thickness> to)
         {
             if (TabBar.TryFindResource(key) is Thickness now) TabBar.Resources[key] = to(now);

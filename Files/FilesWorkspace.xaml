@@ -76,7 +76,7 @@
                and the active tab's foot curves out onto the Files page's measured edge line (FootEdge)
                under the band's shadow (FootShade). -->
           <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
-                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}"
+                  RetroBottomEdges="{DynamicResource TabRetroBottomEdges}" RetroTopEdges="{DynamicResource TabRetroTopEdges}"
                   MinWidth="{DynamicResource FilesTabMinWidth}" MaxWidth="{DynamicResource FilesTabMaxWidth}"
                   RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
                   SnapsToDevicePixels="True" Cursor="Hand" MenuBackground="Transparent"
@@ -95,19 +95,6 @@
              <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
                      Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
             </Grid>
-            <Border x:Name="tabActiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabActiveOuterOutlineMargin}"
-                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
-                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
-            <Border x:Name="tabInactiveRetroOuterOutline" IsHitTestVisible="False" Panel.ZIndex="7" Margin="{DynamicResource TabInactiveOuterOutlineMargin}"
-                    BorderBrush="{DynamicResource TabOuterOutlineBrush}" BorderThickness="{DynamicResource TabOuterOutlineThickness}"
-                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
-            <Border x:Name="tabBevelLight" IsHitTestVisible="False" Margin="{DynamicResource TabBevelMargin}" Panel.ZIndex="4"
-                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource TabBevelLightThickness}"/>
-            <Border x:Name="tabBevelDark" IsHitTestVisible="False" Margin="{DynamicResource TabBevelDarkMargin}" Panel.ZIndex="4"
-                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource TabInactiveBevelDarkThickness}"/>
-            <Border x:Name="tabActiveRetroInnerBevel" IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource TabActiveInnerBevelMargin}"
-                    BorderBrush="{DynamicResource TabActiveInnerBevelBrush}" BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
-                    SnapsToDevicePixels="True" Visibility="Collapsed"/>
             <DockPanel x:Name="tabContents" LastChildFill="True" VerticalAlignment="Center"
                        RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5">
              <Button x:Name="tabClose" DockPanel.Dock="Right" Content="x" Width="24" Height="24" Margin="{DynamicResource TabCloseMargin}"
@@ -208,11 +195,6 @@
             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
             <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabStripeThickness}"/>
             <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>
-            <Setter TargetName="tabBevelLight" Property="Margin" Value="{DynamicResource TabActiveBevelLightMargin}"/>
-            <Setter TargetName="tabBevelDark" Property="BorderThickness" Value="{DynamicResource TabActiveBevelDarkThickness}"/>
-            <Setter TargetName="tabBevelDark" Property="Margin" Value="{DynamicResource TabActiveBevelDarkMargin}"/>
-            <Setter TargetName="tabActiveRetroOuterOutline" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
-            <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
             <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabActivePadding}"/>
             <!-- The outline is the page's own border, curving out at the foot, and the accent rides
                  the line along the foot. The page's shadow runs around the tab too (PaneShade). -->
@@ -230,13 +212,6 @@
              <Condition Binding="{Binding IsActive}" Value="True"/>
             </MultiDataTrigger.Conditions>
             <Setter TargetName="tabContents" Property="Margin" Value="0,3,0,-3"/>
-           </MultiDataTrigger>
-           <MultiDataTrigger>
-            <MultiDataTrigger.Conditions>
-             <Condition Binding="{Binding UseRetroTabChrome}" Value="True"/>
-             <Condition Binding="{Binding IsActive}" Value="False"/>
-            </MultiDataTrigger.Conditions>
-            <Setter TargetName="tabInactiveRetroOuterOutline" Property="Visibility" Value="Visible"/>
            </MultiDataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
