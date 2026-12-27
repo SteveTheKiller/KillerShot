@@ -233,6 +233,7 @@ public partial class App
         var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_Strip_DiscardTitle"),
             LocaleManager.Loc("Str_Strip_DiscardDetail"), LocaleManager.Loc("Str_Strip_Discard"),
             LocaleManager.Loc("Str_Btn_Cancel")) { Owner = _editor };
+        dialog.Destructive();
         bool confirmed;
         if (PresentDocumentReplacement is { } present) confirmed = present(dialog);
         else { dialog.ShowDialog(); confirmed = dialog.Confirmed; }
@@ -369,6 +370,7 @@ public partial class App
         var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_SaveFailedTitle"),
             string.Format(LocaleManager.Loc("Str_Lib_PendingExit"), pending),
             LocaleManager.Loc("Str_Tray_Exit"), LocaleManager.Loc("Str_Btn_Cancel")) { Owner = _editor };
+        dialog.Destructive();
         dialog.ShowDialog();
         return dialog.Confirmed && ExitApprovalIsCurrent(approval, checkPending: false) && CaptureLibrary.PendingCount == pending;
     }
@@ -390,6 +392,7 @@ public partial class App
                 var dialog = new Controls.ConfirmDialog(LocaleManager.Loc("Str_Tray_SaveFailedTitle"),
                     LocaleManager.Loc("Str_Strip_DiscardDetail"), LocaleManager.Loc("Str_Tray_Exit"),
                     LocaleManager.Loc("Str_Btn_Cancel")) { Owner = _editor };
+                dialog.Destructive();
                 dialog.ShowDialog();
                 if (!dialog.Confirmed) return;
             }

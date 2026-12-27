@@ -88,6 +88,23 @@ internal static class Program
         Wait(1500);
         Say("with one there is", take.IsEnabled);
 
+        // The prompt before a scene is deleted: its Delete is red instead of the accent, and Enter still answers it.
+        string asked = "nothing asked";
+        using (DispatcherTimer.Run(() =>
+        {
+            var prompt = window.OwnedWindows.FirstOrDefault(w => w.GetType().Name == "ConfirmDialog");
+            if (prompt == null) return true;
+            var delete = (Button)Parts.Get(prompt, "OkButton");
+            asked = $"{delete.Content}: {(Same(delete.FindResource("OutlineTextBrush"), window.FindResource("DangerRed")) ? "red" : "not red")}, "
+                + (Same(delete.Background, window.FindResource("PrimaryButtonFaceBrush")) ? "filled" : "not filled") + (delete.IsDefault ? ", Enter" : "")
+                + (Same(((Button)Parts.Get(prompt, "CancelButton")).Background, window.FindResource("SecondaryFaceBrush")) ? ", Cancel gray" : "");
+            prompt.Close();
+            return false;
+        }, TimeSpan.FromMilliseconds(200)))
+            Parts.Run(window, "DeleteScene", Parts.Get(set, "Current"));
+        Say($"deleting a scene asks first, in red ({asked})", asked == "Delete: red, not filled, Enter, Cancel gray" && ((IList)Parts.Get(set, "Scenes")).Count == 1);
+        static bool Same(object? one, object? other) => one is Avalonia.Media.ISolidColorBrush a && other is Avalonia.Media.ISolidColorBrush b ? a.Color == b.Color : one != null && Equals(one, other);
+
         var count = (Border)Parts.Get(page, "_count");
         string Count() => count.IsEffectivelyVisible ? ((TextBlock)Parts.Need(count.Child)).Text ?? "" : "";
         int InAlbum() => (int)Parts.GetStatic(library, "Count");

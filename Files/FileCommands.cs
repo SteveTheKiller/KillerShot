@@ -376,6 +376,7 @@ public partial class FilesView
             var dialog = new ConfirmDialog(string.Format(Loc("Str_Dlg_RecycleFolderMsg"), paths.Length),
                 string.Join(Environment.NewLine, paths.Take(8)), Loc("Str_Btn_Delete"),
                 check1Label: Loc("Str_Chk_DontAskAgain")) { Owner = Window.GetWindow(this) };
+            dialog.Destructive();
             dialog.ShowDialog();
             if (!dialog.Confirmed) return LastOperation = new FileOpResult { Canceled = true };
             if (dialog.Check1Checked) Settings.Set("Files.ConfirmFolderDelete", "0");

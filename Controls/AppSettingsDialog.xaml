@@ -118,7 +118,7 @@
                                 </StackPanel>
                                 <!-- KillerShot has no Clear all Data, so the only button is Close at the right. -->
                                 <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"
-                                        Style="{StaticResource OutlineButton}" IsCancel="True"
+                                        Style="{StaticResource PrimaryButton}" IsCancel="True"
                                         HorizontalAlignment="Right" Height="28" MinWidth="80" Padding="12,2"/>
                             </DockPanel>
                     </Grid>

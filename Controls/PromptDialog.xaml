@@ -54,7 +54,7 @@
             <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                 <Button x:Name="CancelButton" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click" IsCancel="True"
                         Style="{StaticResource SurfaceButton}" Height="28" MinWidth="80" Padding="12,2" Margin="0,0,8,0"/>
-                <Button x:Name="OkButton" Click="OK_Click" Style="{StaticResource OutlineButton}"
+                <Button x:Name="OkButton" Click="OK_Click" Style="{StaticResource PrimaryButton}"
                         Height="28" MinWidth="80" Padding="12,2"/>
             </StackPanel>
         </Grid>

@@ -114,7 +114,7 @@ internal sealed class PrintPreviewWindow : Window
         var cancel = new Button { Content = L("Str_Btn_Cancel"), MinWidth = 80, Margin = new Thickness(0, 0, 8, 0), Padding = new Thickness(12, 5, 12, 5), IsCancel = true };
         cancel.SetResourceReference(StyleProperty, "SurfaceButton"); cancel.Click += (_, _) => Close();
         _print.Content = L("Str_Btn_Print"); _print.MinWidth = 80; _print.Padding = new Thickness(12, 5, 12, 5);
-        _print.SetResourceReference(StyleProperty, "OutlineButton"); _print.Click += (_, _) => Print();
+        _print.SetResourceReference(StyleProperty, "PrimaryButton"); _print.Click += (_, _) => Print();
         footer.Children.Add(cancel); footer.Children.Add(_print);
         var contents = new DockPanel();
         DockPanel.SetDock(caption, Dock.Top); contents.Children.Add(caption);

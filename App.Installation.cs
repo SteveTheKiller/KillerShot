@@ -759,6 +759,7 @@ namespace KillerShot
                     "Uninstall",
                     "Cancel")
                 { WindowStartupLocation = WindowStartupLocation.CenterScreen, ShowInTaskbar = true };
+                confirm.Destructive();
                 confirm.ShowDialog();
                 if (!confirm.Confirmed) return KillerFamily.Deployment.InstallerExitCodes.Cancelled;
             }

@@ -46,7 +46,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
-- Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. In most themes, they had the same color as the pane they were on. Every button changes under the mouse too, in every theme, where some hardly did.
+- A dialog's main button is filled with the accent color, and one that deletes or discards something is red. Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. Every button changes under the mouse too, in every theme, where some hardly did.
 
 ### Changed
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.

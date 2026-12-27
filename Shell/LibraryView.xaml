@@ -193,7 +193,7 @@
                              Padding="6,3" MinHeight="26" FontSize="13"/>
                 <TextBlock x:Name="UnlockError" Foreground="{DynamicResource DangerRed}" FontSize="11" Margin="0,6,0,0"
                            TextWrapping="Wrap" Visibility="Collapsed" Text="{DynamicResource Str_Lib_WrongPassword}"/>
-                <Button x:Name="UnlockBtn" Content="{DynamicResource Str_Lib_Unlock}" Style="{StaticResource OutlineButton}"
+                <Button x:Name="UnlockBtn" Content="{DynamicResource Str_Lib_Unlock}" Style="{StaticResource PrimaryButton}"
                         Padding="14,4" Margin="0,12,0,0" HorizontalAlignment="Center" Click="Unlock_Click"/>
             </StackPanel>
         </Grid>

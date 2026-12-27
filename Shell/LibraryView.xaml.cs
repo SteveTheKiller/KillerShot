@@ -1181,6 +1181,7 @@ namespace KillerShot.Shell
             {
                 var dlg = new ConfirmDialog(string.Format(CultureInfo.CurrentCulture, Loc("Str_Lib_DeleteCollectionTitle"), name),
                     Loc("Str_Lib_DeleteCollectionDetail"), Loc("Str_Lib_DeleteCollection"), Loc("Str_Btn_Cancel")) { Owner = OwnerWindow };
+                dlg.Destructive();
                 if (PresentConfirmation(dlg)) TryChangeAlbum(() => CaptureLibrary.DeleteCollection(id, session));
             }));
             var use = new List<CardTile>
@@ -1481,6 +1482,7 @@ namespace KillerShot.Shell
                 bool recyclable = FolderCaptures.CanRecycle(path);
                 var confirm = new ConfirmDialog(Loc("Str_Lib_DeleteTitle"), Loc(recyclable ? "Str_Lib_RecycleDetail" : "Str_Lib_PermanentDetail"),
                     Loc("Str_Lib_Delete"), Loc("Str_Btn_Cancel")) { Owner = OwnerWindow };
+                confirm.Destructive();
                 if (!PresentConfirmation(confirm)) return;
                 try
                 {
@@ -1497,6 +1499,7 @@ namespace KillerShot.Shell
                 return;
             }
             var dlg = new ConfirmDialog(Loc("Str_Lib_DeleteTitle"), Loc("Str_Lib_DeleteDetail"), Loc("Str_Lib_Delete"), Loc("Str_Btn_Cancel")) { Owner = OwnerWindow };
+            dlg.Destructive();
             if (!PresentConfirmation(dlg) || !TryChangeAlbum(() => CaptureLibrary.Delete([item.Id], item.Session))) return;
             // The editor no longer has a capture to keep its marks in, so it closes the picture.
             if (App.Instance.CurrentItem is { } open && open.Id == item.Id && open.Session == item.Session)
