@@ -576,8 +576,9 @@ public partial class MainWindow
     private void DeleteScene(Scene scene)
     {
         var dialog = new ConfirmDialog(string.Format(Loc("Str_Scene_DeleteTitle"), scene.Name), "", Loc("Str_Lib_Delete")) { Owner = this };
-        dialog.Destructive();
-        if (dialog.ShowDialog() != true) return;
+        dialog.DefaultToCancel();   // a scene can't be brought back
+        dialog.ShowDialog();
+        if (!dialog.Confirmed) return;
         Studio.Set.Remove(scene.Id);
         Studio.Edited();
     }

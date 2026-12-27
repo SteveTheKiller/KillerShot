@@ -88,21 +88,39 @@ internal static class Program
         Wait(1500);
         Say("with one there is", take.IsEnabled);
 
-        // The prompt before a scene is deleted: its Delete is red instead of the accent, and Enter still answers it.
+        // The prompt before a scene is deleted. There is no way back, so Enter answers Cancel; a click on Delete deletes it.
+        object kept = Parts.Get(set, "Current");
+        Parts.Run(set, "AddPicture", file, true);
+        object extra = Parts.Get(set, "Current");
+        int SceneCount() => ((IList)Parts.Get(set, "Scenes")).Count;
         string asked = "nothing asked";
-        using (DispatcherTimer.Run(() =>
+        void Delete(Action<Window> answer)
         {
-            var prompt = window.OwnedWindows.FirstOrDefault(w => w.GetType().Name == "ConfirmDialog");
-            if (prompt == null) return true;
-            var delete = (Button)Parts.Get(prompt, "OkButton");
-            asked = $"{delete.Content}: {(Same(delete.FindResource("OutlineTextBrush"), window.FindResource("DangerRed")) ? "red" : "not red")}, "
-                + (Same(delete.Background, window.FindResource("PrimaryButtonFaceBrush")) ? "filled" : "not filled") + (delete.IsDefault ? ", Enter" : "")
-                + (Same(((Button)Parts.Get(prompt, "CancelButton")).Background, window.FindResource("SecondaryFaceBrush")) ? ", Cancel gray" : "");
-            prompt.Close();
-            return false;
-        }, TimeSpan.FromMilliseconds(200)))
-            Parts.Run(window, "DeleteScene", Parts.Get(set, "Current"));
-        Say($"deleting a scene asks first, in red ({asked})", asked == "Delete: red, not filled, Enter, Cancel gray" && ((IList)Parts.Get(set, "Scenes")).Count == 1);
+            using (DispatcherTimer.Run(() =>
+            {
+                var prompt = window.OwnedWindows.FirstOrDefault(w => w.GetType().Name == "ConfirmDialog");
+                if (prompt == null) return true;
+                var delete = (Button)Parts.Get(prompt, "OkButton");
+                asked = $"{delete.Content} {(Same(delete.FindResource("OutlineTextBrush"), window.FindResource("DangerRed")) ? "red" : "not red")}";
+                answer(prompt);
+                return false;
+            }, TimeSpan.FromMilliseconds(200)))
+                Parts.Run(window, "DeleteScene", extra);
+        }
+        Delete(prompt =>
+        {
+            prompt.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");
+            asked += (bool)Parts.Get(prompt, "Confirmed") ? ", Enter said yes" : prompt.IsVisible ? ", Enter did nothing" : ", Enter said no";
+            if (prompt.IsVisible) prompt.Close();
+        });
+        window.KeyRelease(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, "\r");   // the prompt is gone by now
+        Say($"deleting a scene asks first, and Enter keeps the scene ({asked}, {SceneCount()} scenes)", asked == "Delete red, Enter said no" && SceneCount() == 2);
+        if (SceneCount() == 2)
+            Delete(prompt => ((Button)Parts.Get(prompt, "OkButton")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)));
+        Say($"Delete deletes it and leaves the other one ({SceneCount()} left)", SceneCount() == 1 && ReferenceEquals(Parts.Get(set, "Current"), kept));
+        if (SceneCount() == 2) Parts.Run(set, "Remove", Parts.Get(extra, "Id"));
+        Parts.Run(studio, "Edited");
+        Wait(500);
         static bool Same(object? one, object? other) => one is Avalonia.Media.ISolidColorBrush a && other is Avalonia.Media.ISolidColorBrush b ? a.Color == b.Color : one != null && Equals(one, other);
 
         var count = (Border)Parts.Get(page, "_count");

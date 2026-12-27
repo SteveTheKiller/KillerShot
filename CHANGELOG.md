@@ -19,6 +19,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - Under X11, a picture of a window leaves out whatever covers it too, has the part past the edge of the screen, and follows the setting for a window's dialogs. A strip of the desktop no longer shows around some windows. A window in a scene is whole in the same way and has the mouse pointer.
 - The Capture menu, the F1 shortcuts and the empty library no longer show a key as KillerShot's when another program has it. Under Wayland they show the key your desktop gave KillerShot, and the tray menu shows the Print Screen keys on KDE Plasma.
 - In Scenes, a source with nothing to show, such as a screen that's Not found, no longer covers the webcam or anything else in front of it, on the page and in the list of scenes. On Windows, a scene finds its screen again after Windows renumbers your monitors, once you've picked the screen in this version.
+- Delete in a scene's menu deletes the scene. It asked, and then did nothing.
 - On Linux, Headline text in a scene has its hand-drawn letters instead of the plain ones, and centered or right-aligned text lines up when it has more than one line. On Windows, Left and Right are no longer swapped for lines of Arabic and Hebrew.
 - A screen in a scene, on the camera or in a recording no longer goes dark while you pick what to capture. On Linux it stands still for that moment instead.
 - KillerShot no longer keeps running with no window and no tray icon. Without an icon, closing the window quits on Windows as on Linux, and a KillerShot that's out of sight shows its window when the icon goes away or never comes. Closing it also ends the copy that draws the Trash Polka theme's pictures.
@@ -47,7 +48,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
 - A translation file given with `--lang-file` loads even when it has texts KillerShot no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
-- A dialog's main button is filled with the accent color, and one that deletes or discards something is red. Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. Every button changes under the mouse too, in every theme, where some hardly did.
+- A dialog's main button is filled with the accent color, and one that deletes or discards something is red. Where that can't be undone, Enter now answers Cancel. Gray buttons such as Cancel are a solid gray with dark words and no outline, so they stand out from the pane, card or window behind them. Every button changes under the mouse too, in every theme, where some hardly did.
 
 ### Changed
 - On Linux, closing the window keeps KillerShot running in the tray, as on Windows, where the desktop shows tray icons. Turn off Close to system tray in App Settings to quit instead. On a desktop without a tray, closing still quits.
