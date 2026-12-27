@@ -9,6 +9,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, quitting deletes every decrypted copy KillerShot made of your album's pictures and recordings, and only your account can open the folders they're in. They stayed on the disk.
 
 ### Fixed
+- On Windows, KillerShot no longer crashes when you close Capture Settings or Video Settings with Escape while a tooltip is open.
 - The color picker opens in the Ectoplasm, Decay, Sepulchre, Delirium and Malaise themes. It failed with an error there.
 - On Linux, every box and list in Capture Settings and Video Settings saves what you pick. Most of them went back to the old choice when you closed the window.
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. This PC lists your disks, not every mount of the system. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
