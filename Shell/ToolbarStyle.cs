@@ -152,18 +152,27 @@ namespace KillerShot.Shell
         //
         // These are the values settled on in KillerPDF, and the bar must match KillerPDF's exactly.
         //
-        //   glyph    small 14   large 20   beside 16   under 20
-        //   caption  beside 12  under 10
-        //   button   icon-only  small 36x32, large 46x42, beside 40x34, under 46x52
-        //   padding  icon-only 10,6   beside/under 8,5   text-only 8,5 with auto width
+        //   glyph    small 14   large 20
+        //   caption  beside and alone 16, under 14, in Killer Sans (ThemeManager's ToolbarCaption keys)
+        //   button   icon-only small 36x32, large 46x42; beside 34 tall; under 46 or 50 and up
         //
-        // The one deviation is deliberate: KillerPDF derives the GLYPH SIZE from the text mode
-        // (under forces 20, beside forces 16), which is the very coupling that had to be broken.
-        // Here the size axis wins and the text mode only decides layout - so "small icons with
-        // text under" is a real combination rather than being silently promoted to large.
+        // The size axis alone decides the icon and the text mode only decides layout, so "small icons
+        // with text under" is a real combination.
 
         private const double GlyphSmall = 14;
         private const double GlyphLarge = 20;
+        private const string CaptionBeside = "ToolbarCaptionFontSize";
+        private const string CaptionUnder = "ToolbarCaptionUnderFontSize";
+        private const string CaptionUnderMargin = "ToolbarCaptionUnderMargin";
+        private const double CaptionUnderMaxWidth = 96;
+
+        private static TextBlock ToolbarCaption(string label, string sizeKey)
+        {
+            var text = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
+            text.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            text.SetResourceReference(TextBlock.FontSizeProperty, sizeKey);
+            return text;
+        }
 
         /// <summary>Applies KillerPDF's button box for the current combination.</summary>
         private static void SizeToolbarButton(Button btn, IconSize size, LabelMode mode)
@@ -172,21 +181,20 @@ namespace KillerShot.Shell
             switch (mode)
             {
                 case LabelMode.Only:
-                    btn.Width = double.NaN; btn.MinWidth = 0; btn.Height = 34;
-                    btn.Padding = new Thickness(8, 5, 8, 5);
-                    break;
                 case LabelMode.Beside:
-                    btn.Width = double.NaN; btn.MinWidth = 0; btn.Height = 34;
+                    btn.Width = double.NaN; btn.MinWidth = 0; btn.Height = 34; btn.MinHeight = 0;
                     btn.Padding = new Thickness(8, 5, 8, 5);
                     break;
                 case LabelMode.Under:
-                    btn.Width = double.NaN; btn.MinWidth = 0; btn.Height = large ? 50 : 46;
+                    // Auto height so a wrapped caption grows the button instead of clipping.
+                    btn.Width = double.NaN; btn.MinWidth = 0; btn.Height = double.NaN;
+                    btn.MinHeight = large ? 50 : 46;
                     btn.Padding = new Thickness(6, 4, 6, 4);
                     break;
                 default:   // None - icon only, the fixed KillerPDF box
                     btn.Width = large ? 46 : 36;
                     btn.MinWidth = 0;
-                    btn.Height = large ? 42 : 32;
+                    btn.Height = large ? 42 : 32; btn.MinHeight = 0;
                     btn.Padding = new Thickness(10, 6, 10, 6);
                     break;
             }
@@ -205,11 +213,7 @@ namespace KillerShot.Shell
         {
             double glyphSize = size == IconSize.Large ? GlyphLarge : GlyphSmall;
 
-            if (mode == LabelMode.Only)
-                return new TextBlock
-                {
-                    Text = label, FontSize = 12, VerticalAlignment = VerticalAlignment.Center,
-                };
+            if (mode == LabelMode.Only) return ToolbarCaption(label, CaptionBeside);
 
             // A drawn icon sits in a glyph-sized box, so a thin stroke bar keeps its label on the
             // same line as the glyph buttons' labels.
@@ -234,17 +238,16 @@ namespace KillerShot.Shell
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
             };
-            var text = new TextBlock
-            {
-                Text = label,
-                // KillerPDF: 12 beside, 10 under.
-                FontSize = mode == LabelMode.Beside ? 12 : 10,
-                VerticalAlignment = VerticalAlignment.Center,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                TextAlignment = TextAlignment.Center,
-            };
+            var text = ToolbarCaption(label, mode == LabelMode.Beside ? CaptionBeside : CaptionUnder);
             if (mode == LabelMode.Beside) icon.Margin = new Thickness(0, 0, 7, 0);
-            else                          text.Margin = new Thickness(0, 2, 0, 0);
+            else
+            {
+                text.SetResourceReference(FrameworkElement.MarginProperty, CaptionUnderMargin);
+                text.MaxWidth = CaptionUnderMaxWidth;
+                text.HorizontalAlignment = HorizontalAlignment.Center;
+                text.TextAlignment = TextAlignment.Center;
+                text.TextWrapping = TextWrapping.Wrap;
+            }
 
             stack.Children.Add(icon);
             stack.Children.Add(text);

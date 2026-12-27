@@ -904,7 +904,7 @@
                         <Button Content="&#x2715;" Click="CaptureSettingsClose_Click" Style="{StaticResource OverlayCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Width="28" Height="26" Margin="0,6,6,0" Panel.ZIndex="2"
+                                Width="28" Height="26" Margin="{DynamicResource AboutCloseMargin}" Panel.ZIndex="2"
                                 Visibility="{DynamicResource AboutModernCloseVisibility}"/>
 
                         <Border Height="20" VerticalAlignment="Top" Panel.ZIndex="3"
@@ -1111,7 +1111,7 @@
                         <Button Content="&#x2715;" Click="VideoSettingsClose_Click" Style="{StaticResource OverlayCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Width="28" Height="26" Margin="0,6,6,0" Panel.ZIndex="2"
+                                Width="28" Height="26" Margin="{DynamicResource AboutCloseMargin}" Panel.ZIndex="2"
                                 Visibility="{DynamicResource AboutModernCloseVisibility}"/>
                         <Border Height="20" VerticalAlignment="Top" Panel.ZIndex="3"
                                 Visibility="{DynamicResource AboutCaptionVisibility}"
@@ -1313,7 +1313,7 @@
                         <Button Content="&#x2715;" Click="ShortcutsClose_Click" Style="{StaticResource OverlayCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Width="28" Height="26" Margin="0,6,6,0" Panel.ZIndex="2"
+                                Width="28" Height="26" Margin="{DynamicResource AboutCloseMargin}" Panel.ZIndex="2"
                                 Visibility="{DynamicResource ShortcutModernHeaderVisibility}"/>
 
                         <Border Height="20" VerticalAlignment="Top" Panel.ZIndex="3"
@@ -1439,7 +1439,7 @@
                         <Button Content="&#x2715;" Click="AboutClose_Click" Style="{StaticResource OverlayCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
                                 HorizontalAlignment="Right" VerticalAlignment="Top"
-                                Width="28" Height="26" Margin="0,6,6,0" Panel.ZIndex="2"
+                                Width="28" Height="26" Margin="{DynamicResource AboutCloseMargin}" Panel.ZIndex="2"
                                 Visibility="{DynamicResource AboutModernCloseVisibility}"/>
 
                         <Border Height="20" VerticalAlignment="Top" Panel.ZIndex="3"
