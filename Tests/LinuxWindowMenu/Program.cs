@@ -8,7 +8,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 // On Linux, a right-click on the title bar and Alt+Space open the window menu and its tiles act on the window, and the mouse's
-// Back and Forward buttons walk the folders. It starts the whole built Linux app without a display and opens no window.
+// Back and Forward buttons walk the folders. After Size and Move the arrow keys size and move the window. It starts the whole built Linux app without a display and opens no window.
 // Run it on Linux:
 //   dotnet LinuxWindowMenu.dll <folder with KillerShot.dll>
 internal static class Program
@@ -65,6 +65,21 @@ internal static class Program
         Press(Loc("Str_Sys_Restore"));
         Say("Restore gives the window its size back", window.WindowState == WindowState.Normal);
 
+        // Size and Move with the arrow keys, as on Windows. Enter keeps it and Esc puts the window back.
+        var (size, place) = (window.ClientSize, window.Position);
+        Choose("Str_Sys_Size");
+        Tap(Key.Right, PhysicalKey.ArrowRight);
+        Tap(Key.Down, PhysicalKey.ArrowDown);
+        Tap(Key.Down, PhysicalKey.ArrowDown, RawInputModifiers.Control);
+        Say($"after Size the arrow keys size the window, by one pixel with Ctrl ({size} to {window.ClientSize})", window.ClientSize == new Size(size.Width + 10, size.Height + 11));
+        Tap(Key.Escape, PhysicalKey.Escape);
+        Say($"and Esc puts its size back ({window.ClientSize})", window.ClientSize == size);
+        Choose("Str_Sys_Move");
+        Tap(Key.Right, PhysicalKey.ArrowRight);
+        Tap(Key.Enter, PhysicalKey.Enter);
+        Tap(Key.Right, PhysicalKey.ArrowRight);
+        Say($"after Move they move it until Enter ({place} to {window.Position})", window.Position == place.WithX(place.X + 10));
+
         // The mouse's side buttons in Files.
         string first = Directory.CreateDirectory(Path.Combine(home, "first")).FullName, second = Directory.CreateDirectory(Path.Combine(first, "second")).FullName;
         object library = Parts.Get(window, "Library");
@@ -91,6 +106,17 @@ internal static class Program
         {
             if (Tiles().FirstOrDefault(t => t.Name == name).Tile is { } tile) tile.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             Run(30);
+        }
+        void Tap(Key key, PhysicalKey physical, RawInputModifiers held = RawInputModifiers.None)
+        {
+            window.KeyPress(key, held, physical, null);
+            window.KeyRelease(key, held, physical, null);
+            Run(10);
+        }
+        void Choose(string tile)
+        {
+            Tap(Key.Space, PhysicalKey.Space, RawInputModifiers.Alt);
+            Press(Loc(tile));
         }
         void Side(MouseButton button)
         {
