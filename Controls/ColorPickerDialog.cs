@@ -488,7 +488,7 @@ namespace KillerShot.Controls
                 Height = FieldHeight, VerticalContentAlignment = VerticalAlignment.Center,
                 Background = R("BackgroundBrush"), Foreground = R("TextBrush"),
                 BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1),
-                CaretBrush = R("TextBrush"), SelectionBrush = R("PrimaryBrush"),
+                CaretBrush = R("TextBrush"), SelectionBrush = R("AccentFillBrush"),
                 Padding = new Thickness(4, 0, 4, 0),
                 // The framework's stock Cut/Copy/Paste menu ignores app-level styling, so these
                 // inputs take the app's themed one like every other text box in the family.

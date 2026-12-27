@@ -26,7 +26,7 @@ internal static class CaptureChromeWindows
             Left = -32000, Top = -32000, Width = 10, Height = 10, Title = "KillerShot",
         };
         var border = new Border { BorderThickness = new Thickness(FramePx) };
-        border.SetResourceReference(Border.BorderBrushProperty, "PrimaryBrush");
+        border.SetResourceReference(Border.BorderBrushProperty, "AccentFillBrush");
         frame.Content = border;
         frame.SourceInitialized += (_, _) =>
         {

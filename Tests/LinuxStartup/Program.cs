@@ -9,7 +9,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 // On Linux, KillerShot sets up at its start and clears away at its end what the Windows app does in App.xaml.cs: the menu shortcuts
-// setting, the sign-in entry, the icons in menus, the text boxes' card, the outline of yellow text in Light, the tray icon, the scenes'
+// setting, the sign-in entry, the icons in menus, the text boxes' card, the yellow ink of Light, the tray icon, the scenes'
 // last change and the decrypted copies. It starts the whole built Linux app without a display, on settings of its own, and opens no window.
 // Run it on Linux:
 //   dotnet LinuxStartup.dll <folder with KillerShot.dll>
@@ -97,10 +97,11 @@ internal static class Program
         Parts.RunStatic(registration, "Refresh", "KillerShot", "--tray");
         Say("no entry is made for someone who has none", !File.Exists(entry));
 
-        // Yellow text in Light has its outline.
-        var accents = window.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible && t.Text is { Length: > 0 }
-            && Parts.RunStatic(T("KillerFamily.Theming.AccentShadow"), "Applies", t.Foreground) is true).ToList();
-        Say($"yellow text in Light has its gray outline ({accents.Count(t => t.Background != null)} of {accents.Count})", accents.Count > 0 && accents.All(t => t.Background != null));
+        // Yellow is ink in Light: it fills things and no words are written in it.
+        var ink = (Avalonia.Media.ISolidColorBrush)Parts.Need(running.FindResource("AccentFillBrush"));
+        var words = window.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible && t.Text is { Length: > 0 }).ToList();
+        int yellow = words.Count(t => t.Foreground is Avalonia.Media.ISolidColorBrush b && b.Color == ink.Color);
+        Say($"no words in Light are written in the yellow ink ({yellow} of {words.Count}, ink {ink.Color})", words.Count > 0 && yellow == 0 && ink.Color == Avalonia.Media.Color.Parse("#FFE81A"));
 
         // A plain menu's row gets the icon of its command.
         string Loc(string key) => (string)Parts.Need(Parts.RunStatic(T("KillerShot.Services.LocaleManager"), "Loc", key));

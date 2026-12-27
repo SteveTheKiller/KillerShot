@@ -66,7 +66,7 @@ internal static class CaptureChromeWindows
             WindowStyle = WindowStyle.None, ShowInTaskbar = false, Topmost = true, ShowActivated = false,
             ResizeMode = ResizeMode.NoResize, Width = 10, Height = 10, Title = "KillerShot",
         };
-        strip.SetResourceReference(Window.BackgroundProperty, "PrimaryBrush");
+        strip.SetResourceReference(Window.BackgroundProperty, "AccentFillBrush");
         return strip;
     }
 

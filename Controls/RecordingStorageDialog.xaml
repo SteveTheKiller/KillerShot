@@ -41,7 +41,7 @@
                                         Background="{DynamicResource RadioWellBrush}"
                                         BorderBrush="{DynamicResource DimTextBrush}" BorderThickness="1.5">
                                     <Border x:Name="dot" Width="7" Height="7" CornerRadius="4"
-                                            Background="{DynamicResource PrimaryBrush}"
+                                            Background="{DynamicResource AccentFillBrush}"
                                             HorizontalAlignment="Center" VerticalAlignment="Center"
                                             Visibility="Collapsed"/>
                                 </Border>

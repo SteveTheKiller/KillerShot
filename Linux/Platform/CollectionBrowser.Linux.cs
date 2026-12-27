@@ -53,7 +53,8 @@ internal sealed partial class CollectionBrowser
         grain.SetResourceReference(AvBorder.CornerRadiusProperty, "ControlCornerRadius");
         grain.SetResourceReference(AvBorder.BackgroundProperty, "GrainTileBrush");
         grain.SetResourceReference(OpacityProperty, "GrainOpacity");
-        var content = new Avalonia.Controls.Presenters.ContentPresenter { Name = "PART_ContentPresenter" };
+        // Avalonia's own style lays its blue over a selected row through this part, so it has a background of its own.
+        var content = new Avalonia.Controls.Presenters.ContentPresenter { Name = "PART_ContentPresenter", Background = Avalonia.Media.Brushes.Transparent };
         content.Bind(Avalonia.Controls.Presenters.ContentPresenter.ContentProperty, item.GetObservable(AvListBoxItem.ContentProperty));
         content.Bind(Avalonia.Controls.Presenters.ContentPresenter.ContentTemplateProperty, item.GetObservable(AvListBoxItem.ContentTemplateProperty));
         content.Bind(Avalonia.Controls.Presenters.ContentPresenter.PaddingProperty, item.GetObservable(AvListBoxItem.PaddingProperty));
