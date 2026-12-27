@@ -214,7 +214,7 @@
             <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="{DynamicResource RetroActiveTabOutlineVisibility}"/>
             <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabActivePadding}"/>
             <!-- The outline is the page's own border, curving out at the foot, and the accent rides
-                 the line along the foot. TabSurfaceBorder draws its shadow to the left and right. -->
+                 the line along the foot. The page's shadow runs around the tab too (PaneShade). -->
             <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
             <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
             <Setter TargetName="tabMark" Property="Visibility" Value="Visible"/>

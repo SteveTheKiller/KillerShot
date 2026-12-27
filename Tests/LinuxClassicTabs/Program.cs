@@ -59,8 +59,10 @@ internal static class Program
         var root = (Grid)Parts.Get(window, "RootGrid");
         var bar = window.GetVisualDescendants().OfType<Control>().Single(g => g.Name == "TitleBarGrid");
 
-        // The open tab's shadow falls on both sides of it, at the ends of the strip too. Light has the darkest one.
+        // One shadow runs around the open tab and its page: as dark on both sides of the tab, at the ends of the strip too, as
+        // beside the page, and about a third of that over the tab's top. In the title bar it falls on the bar.
         Theme("Light");
+        var resources = Parts.Need(Application.Current).Resources;
         foreach (bool hidden in new[] { false, true })
         {
             Toolbar(hidden);
@@ -70,16 +72,21 @@ internal static class Program
                 Wait((Task)Parts.Need(Parts.Run(files, "SelectTab", tab)));
                 Run(20);
                 var at = In(Tabs().Open);
-                using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
-                // How much darker it is beside the tab above its foot than near its top, where the shadow is gone. The grain is averaged out.
-                double Light(double x, int down) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)at.Top + down, 5).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
-                double left = Light(at.Left - 2, 4) - Light(at.Left - 2, 15), right = Light(at.Right + 1, 4) - Light(at.Right + 1, 15);
-                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: its shadow falls to the left and right ({left:0}, {right:0})", left > 8 && right > 8);
-                // The page goes on where the tab ends, and so does the shadow on its side.
                 var page = In((Control)Parts.Get(Parts.Get(files, "ActiveTab"), "FootEdge"));
-                double Down(double x) => Enumerable.Range((int)Math.Round(x) - 1, 3).SelectMany(c => Enumerable.Range((int)page.Top + 60, 60).Select(y => (Pixel(frame, c, y) >> 8) & 255)).Average(c => c);
-                double side = Down(page.Left - 16) - Down(page.Left - 2);
-                Say($"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open: the page's shadow falls to its left ({side:0})", side > 15);
+                using var with = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+                resources["PaneShadowOpacity"] = 0.0;
+                Run(5);
+                using var without = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+                resources.Remove("PaneShadowOpacity");
+                Run(5);
+                // What the shadow alone takes from the pixels right beside an edge, so the grain and the closed tabs don't count.
+                double Taken(double x, double y, int wide, int high) => Enumerable.Range((int)Math.Round(x), wide).SelectMany(c => Enumerable.Range((int)Math.Round(y), high)
+                    .Select(r => (int)((Pixel(without, c, r) >> 8) & 255) - (int)((Pixel(with, c, r) >> 8) & 255))).Average();
+                double left = Taken(at.Left - 1, at.Top + 13, 1, 5), right = Taken(at.Right, at.Top + 13, 1, 5), over = Taken(at.Left + 30, at.Top - 1, 40, 1), side = Taken(page.Left - 1, page.Top + 60, 1, 60);
+                string where = $"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open:", says = $"(left {left:0}, right {right:0}, over it {over:0}, beside the page {side:0})";
+                Say($"{where} its shadow is as dark on both sides {says}", left > 15 && Math.Abs(left - right) <= 3);
+                Say($"{where} and as dark as the page's {says}", side > 15 && Math.Abs(left - side) <= 5);
+                Say($"{where} over its top it is lighter, about a third {says}", over > 0.15 * left && over < 0.55 * left);
             }
         }
 

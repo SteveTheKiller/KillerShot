@@ -43,7 +43,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
-- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black.
+- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black, and the window buttons are drawn sharp at every display scale.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On Linux, the buttons above a scene fit their words after you make the window wider. The words were cut off.
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
@@ -60,6 +60,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
 - In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the open tab overlaps its neighbors the Windows 98 way.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
+- One soft shadow runs around the open Files tab and its page, in the title bar too. It's lighter in the Light theme.
 - Under Wayland, Capture Settings no longer offers the mouse pointer, because the desktop leaves it out of a picture. Recordings can still have it.
 
 ### Added

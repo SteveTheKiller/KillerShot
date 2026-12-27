@@ -36,7 +36,6 @@ public partial class MainWindow
         KillerFamily.Compat.WindowShadow.Give(this);
         // The translator drops the page's own WindowChrome, and without it no edge sizes the window.
         System.Windows.Shell.WindowChrome.SetWindowChrome(this, new System.Windows.Shell.WindowChrome { ResizeBorderThickness = new Thickness(8) });
-        TitleBarGrid.Background = Avalonia.Media.Brushes.Transparent;   // so its empty parts take the pointer
         TitleBarGrid.PointerPressed += (_, e) =>
         {
             if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || InChrome(e.Source as Avalonia.Visual)) return;
@@ -51,7 +50,6 @@ public partial class MainWindow
             e.Handled = true;
             HistoryStep(e.InitialPressMouseButton == Avalonia.Input.MouseButton.XButton1 ? -1 : 1);
         }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-        Services.ThemeManager.ThemeChanged += UpdateCaptionGlyphs;
         // Avalonia keeps the page's own binding to a theme color after the code sets another one, so a new theme painted the
         // editor's pane behind the Files tabs, where SyncContentPane had cleared it.
         Services.ThemeManager.ThemeChanged += SyncContentPane;
@@ -67,7 +65,6 @@ public partial class MainWindow
         Deactivated += (_, _) => OnDeactivated(EventArgs.Empty);
         Closed += (_, _) =>
         {
-            Services.ThemeManager.ThemeChanged -= UpdateCaptionGlyphs;
             Services.ThemeManager.ThemeChanged -= SyncContentPane;
             StopRecording(apply: null);
             DetachDocument();
@@ -87,19 +84,12 @@ public partial class MainWindow
         return false;
     }
 
-    /// <summary>98SE shows Win98's drawn minimize, maximize and restore glyphs; every other theme
-    /// keeps the font glyphs.</summary>
+    /// <summary>In 98SE the kit draws Windows 98's mark in the glyph's place (Controls/RetroCaptionFace.cs).</summary>
     private void UpdateCaptionGlyphs()
     {
-        if (ClassicMinimizeGlyph == null) return;
-        bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
         bool restored = WindowState == WindowState.Maximized;
         // The maximize glyph turns into the restore glyph while the window fills the screen.
         MaximizeGlyph.Text = restored ? "" : "";
-        MinimizeGlyph.IsVisible = MaximizeGlyph.IsVisible = !classic;
-        ClassicMinimizeGlyph.IsVisible = classic;
-        ClassicMaximizeGlyph.IsVisible = classic && !restored;
-        ClassicRestoreGlyph.IsVisible = classic && restored;
     }
 
     /// <summary>App hook: set <paramref name="save"/> to false to keep the saved bounds as they are.</summary>

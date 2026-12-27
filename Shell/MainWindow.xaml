@@ -103,20 +103,22 @@
         </Grid.RowDefinitions>
 
         <!-- ================= TITLE BAR ================= -->
+        <!-- Its paint and grain lie under the rows below, so the shadow of the page and of a tab in the bar (PaneShade) falls on them. -->
+        <Border Grid.Row="0" Background="{DynamicResource TitleBarBrush}" IsHitTestVisible="False"
+                icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush"/>
+        <Border Grid.Row="0" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+            <Border.Background>
+                <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
+                            Viewport="0,0,256,256" Stretch="None"/>
+            </Border.Background>
+        </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
-        <Grid Grid.Row="0" Background="{DynamicResource TitleBarBrush}" Panel.ZIndex="1"
-              icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
+        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition x:Name="TitleSearchColumn" Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.ColumnSpan="3" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
-                <Border.Background>
-                    <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
-                                Viewport="0,0,256,256" Stretch="None"/>
-                </Border.Background>
-            </Border>
 
             <!-- Wordmark: "Killer" in the text color, "Shot" 1.3x in the accent.
                  Blurred dark copy underneath is the soft drop shadow. -->
@@ -388,32 +390,15 @@
                                    MaxWidth="240" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                 </Button>
-                <!-- KillerShell's window buttons, copied as they are. 98SE swaps the font glyphs for Win98's
-                     drawn ones: the minimize bar sits at the foot, the maximize box has its thick title bar
-                     (Chrome.Extras.cs UpdateCaptionGlyphs). -->
+                <!-- In 98SE the kit reads the glyph and draws Windows 98's mark in its place (Controls/RetroCaptionFace.cs). -->
                 <Button x:Name="MinimizeBtn" Click="MinimizeBtn_Click" Style="{StaticResource ChromeButton}" ToolTip="{DynamicResource Str_Sys_Minimize}">
                     <Grid Height="{DynamicResource CaptionButtonHeight}">
                         <TextBlock x:Name="MinimizeGlyph" Text="&#xE921;" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        <Rectangle x:Name="ClassicMinimizeGlyph" Width="6" Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3" SnapsToDevicePixels="True" Visibility="Collapsed"/>
                     </Grid>
                 </Button>
                 <Button x:Name="MaximizeBtn" Click="MaximizeBtn_Click" Style="{StaticResource ChromeButton}" ToolTip="{DynamicResource Str_Sys_Maximize}">
                     <Grid>
                         <TextBlock x:Name="MaximizeGlyph" Text="&#xE922;"/>
-                        <Grid x:Name="ClassicMaximizeGlyph" Width="9" Height="9" Margin="0,0,0,1" SnapsToDevicePixels="True" Visibility="Collapsed">
-                            <Rectangle Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Fill="Transparent"/>
-                            <Rectangle Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" VerticalAlignment="Top"/>
-                        </Grid>
-                        <!-- The drawn glyphs take the button's foreground, so they turn white on the pressed face
-                             as the close X does. The back window is drawn only where the front one doesn't cover
-                             it, so neither box needs a gray fill that would show on the pressed face. -->
-                        <Canvas x:Name="ClassicRestoreGlyph" Width="10" Height="9" SnapsToDevicePixels="True" Visibility="Collapsed">
-                            <Rectangle Canvas.Left="3" Canvas.Top="0" Width="7" Height="2" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-                            <Rectangle Canvas.Left="9" Canvas.Top="2" Width="1" Height="5" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-                            <Rectangle Canvas.Left="7" Canvas.Top="6" Width="3" Height="1" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-                            <Border Canvas.Left="0" Canvas.Top="2" Width="7" Height="7" Background="Transparent" BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" BorderThickness="1,2,1,1"/>
-                        </Canvas>
                     </Grid>
                 </Button>
                 <Button x:Name="CloseBtn"    Click="CloseBtn_Click"    Style="{StaticResource ChromeCloseButton}" Height="{DynamicResource CaptionCloseHeight}" VerticalAlignment="{DynamicResource CaptionCloseAlignment}" Content="&#xE8BB;" ToolTip="{DynamicResource Str_Sys_Close}"/>

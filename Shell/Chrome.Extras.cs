@@ -59,22 +59,9 @@ namespace KillerShot.Shell
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
             if (chrome != null && TryFindResource("TitleBarGridLength") is GridLength bar)
                 chrome.CaptionHeight = Math.Max(0, RootGrid.Margin.Top + bar.Value - chrome.ResizeBorderThickness.Top);
-            UpdateCaptionGlyphs();
         }
 
         partial void TitleBarSized() => SyncCaptionHeight();
-
-        /// <summary>98SE shows Win98's drawn minimize, maximize and restore glyphs; every other
-        /// theme keeps the Segoe font glyphs. Copied from KillerShell's Chrome.Extras.cs.</summary>
-        private void UpdateCaptionGlyphs()
-        {
-            if (ClassicMinimizeGlyph == null) return;
-            bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
-            bool restored = WindowState == WindowState.Maximized;
-            MinimizeGlyph.Visibility = MaximizeGlyph.Visibility = classic ? Visibility.Collapsed : Visibility.Visible;
-            ClassicMinimizeGlyph.Visibility = classic ? Visibility.Visible : Visibility.Collapsed;
-            ClassicMaximizeGlyph.Visibility = classic && !restored ? Visibility.Visible : Visibility.Collapsed;
-            ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;        }
 
         // Swallow the two messages that raise Windows' stock white system menu and show the
         // themed one instead. (SystemMenu.cs)
@@ -127,7 +114,6 @@ namespace KillerShot.Shell
 
         partial void AfterWindowStateChanged()
         {
-            UpdateCaptionGlyphs();
             if (WindowState == WindowState.Minimized)
             {
                 _restoringFromMinimize = true;
