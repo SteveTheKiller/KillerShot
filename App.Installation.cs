@@ -708,7 +708,7 @@ namespace KillerShot
                     string message = "Uninstall could not request administrator access:\n" + ex.Message;
                     if (silent) Console.Error.WriteLine(message);
                     else ShowInstallDialog(message);
-                }, accepted: RemoveUserUninstallIntegration);
+                }, accepted: () => RemoveUserUninstallIntegration(MachineInstallDir));
         }
 
         // Not Path.GetTempPath, which a TEMP variable can move or shorten: the copy compares its own path with this one.
@@ -776,7 +776,7 @@ namespace KillerShot
                 Console.Error.WriteLine("Still in Program Files: " + string.Join(", ", leftovers) + ". To remove, run as administrator: KillerShot.exe "
                     + DeferredUninstall.RemovePrintScreenHelperArgument);
             if (result == UninstallWorkflow.Pending && machine && requestedOperationId == null)
-                RemoveUserUninstallIntegration();
+                RemoveUserUninstallIntegration(MachineInstallDir);
             Console.Error.WriteLine("Uninstall result: " + result + ". Status and retained helper files: " + operationDirectory);
             if (result != UninstallWorkflow.Pending && !silent)
                 ShowInstallDialog("Uninstall could not start. Result: " + result + "\n\nRetained files and status, if created:\n" + operationDirectory);
@@ -824,31 +824,25 @@ namespace KillerShot
                     throw new IOException("The installed command path remains registered.");
             }
             if (machine) CameraSetup.Remove();
-            else RemoveUserUninstallIntegration();
+            else RemoveUserUninstallIntegration(targetDir);
         }
 
-        private static void RemoveUserUninstallIntegration()
+        private static void RemoveUserUninstallIntegration(string installDirectory)
         {
             // Puts back Windows' Print Screen setting if the first version of the Print Screen switch
             // changed it (the switch now uses a keyboard hook and leaves the setting alone). Best
             // effort: the key is a preference, never a reason to leave a half-removed install.
             try { Services.PrintScreenKey.RestoreLegacy(); }
             catch (Exception error) when (error is UnauthorizedAccessException or System.Security.SecurityException or IOException) { }
-            if (!KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false))
-                throw new UnauthorizedAccessException("The startup registration could not be removed.");
-            using (var startup = Registry.CurrentUser.OpenSubKey(KillerFamily.Deployment.StartupRegistration.RunKeyPath))
-                if (startup?.GetValue(Services.AppInfo.DisplayName) != null)
-                    throw new IOException("The startup registration remains.");
+            KillerFamily.Deployment.InstallationIntegration.RemoveStartup(Registry.CurrentUser,
+                KillerFamily.Deployment.StartupRegistration.RunKeyPath, Services.AppInfo.DisplayName, installDirectory);
         }
 
         private static void RemoveUninstallMetadata(bool machine)
         {
             var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
 
-
-            hive.DeleteSubKeyTree(RegKey, throwOnMissingSubKey: false);
-            using (var remaining = hive.OpenSubKey(RegKey))
-                if (remaining != null) throw new IOException("The install registration remains.");
+            KillerFamily.Deployment.InstallationIntegration.RemoveMarkers(hive, RegKey);
             // Keep the uninstall entry available until every mandatory cleanup check succeeded.
             hive.DeleteSubKeyTree(UninstallKey, throwOnMissingSubKey: false);
             using (var remaining = hive.OpenSubKey(UninstallKey))

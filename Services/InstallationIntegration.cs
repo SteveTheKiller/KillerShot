@@ -77,6 +77,44 @@ internal static class InstallationIntegration
         }
     }
 
+    /// <summary>Takes back what an install wrote under the app's own key, and the key when nothing else is in it. Another
+    /// value or key there is not the installer's.</summary>
+    internal static void RemoveMarkers(RegistryKey hive, string productKey) => RemoveMarkers(new WindowsRegistry(hive), productKey);
+
+    internal static void RemoveMarkers(IRegistry registry, string productKey)
+    {
+        foreach (string name in ProductValues) registry.DeleteValue(productKey, name);
+        registry.DeleteKeyIfEmpty(productKey);
+        if (ProductValues.Any(name => registry.ReadValue(productKey, name) != null))
+            throw new IOException("The install registration remains.");
+    }
+
+    /// <summary>Takes out "Start with Windows" when it starts a copy in this folder. The value has one name for every copy, so
+    /// it can belong to a copy that stays.</summary>
+    internal static void RemoveStartup(RegistryKey hive, string runKey, string name, string installDirectory) =>
+        RemoveStartup(new WindowsRegistry(hive), runKey, name, installDirectory);
+
+    internal static void RemoveStartup(IRegistry registry, string runKey, string name, string installDirectory)
+    {
+        bool Ours() => registry.ReadValue(runKey, name)?.Value is string command && StartsIn(command, installDirectory);
+        if (!Ours()) return;
+        registry.DeleteValue(runKey, name);
+        if (Ours()) throw new IOException("The startup registration remains.");
+    }
+
+    private static bool StartsIn(string command, string directory)
+    {
+        command = Environment.ExpandEnvironmentVariables(command).Trim();
+        int end = command.StartsWith('"') ? command.IndexOf('"', 1) : command.IndexOf(".exe", StringComparison.OrdinalIgnoreCase) + 4;
+        string program = end > 3 ? command[..end].Trim('"') : command.Trim('"');
+        try
+        {
+            return string.Equals(Path.GetDirectoryName(Path.GetFullPath(program)),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception error) when (error is ArgumentException or NotSupportedException or IOException) { return false; }
+    }
+
     private sealed record KeySnapshot(string Path, bool Existed, Dictionary<string, RegistryValue?> Values);
     private sealed record FileSnapshot(string Path, byte[]? Bytes, FileAttributes Attributes, DateTime Created, DateTime Written);
 

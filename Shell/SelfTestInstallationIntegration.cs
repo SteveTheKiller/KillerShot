@@ -29,6 +29,7 @@ internal static class SelfTestInstallationIntegration
             SnapshotFailure(folder, report);
             SuccessfulRegistration(folder, report);
             EmptyEnvironmentRollback(folder, report);
+            UninstallLeavesOtherCopies(report);
             code = 0;
         }
         catch (Exception error) { report.Add(error.ToString()); }
@@ -39,6 +40,46 @@ internal static class SelfTestInstallationIntegration
             App.Instance.Shutdown(code);
         }
         return true;
+    }
+
+    /// <summary>Two copies can be installed at once, for everyone and for one account. An uninstall takes only its own.</summary>
+    private static void UninstallLeavesOtherCopies(List<string> report)
+    {
+        const string product = @"Software\KillerShot", run = "Run", name = "KillerShot";
+        const string mine = @"C:\Users\one\AppData\Local\Programs\KillerShot", other = @"C:\Program Files\KillerShot";
+        static InstallationIntegration.RegistryValue Text(string text) => new(text, RegistryValueKind.String);
+        FakeRegistry Marked()
+        {
+            var registry = new FakeRegistry();
+            registry.WriteValue(product, "Installed", new(1, RegistryValueKind.DWord));
+            registry.WriteValue(product, "InstallPath", Text(mine + @"\KillerShot.exe"));
+            registry.WriteValue(product, "Version", Text("2.0.2"));
+            return registry;
+        }
+
+        var alone = Marked();
+        InstallationIntegration.RemoveMarkers(alone, product);
+        Require(!alone.KeyExists(product), "An uninstall left its empty key.");
+        var shared = Marked();
+        shared.WriteValue(product, "Theme", Text("Dark"));
+        InstallationIntegration.RemoveMarkers(shared, product);
+        Require(shared.ReadValue(product, "Theme") != null && shared.ReadValue(product, "InstallPath") == null, "An uninstall did not take its markers only.");
+        report.Add("uninstall removes its own markers and leaves other values PASS");
+
+        foreach (var (command, goes) in new[]
+        {
+            ("\"" + mine + "\\KillerShot.exe\" --tray", true), (mine.ToUpperInvariant() + @"\killershot.exe --tray", true),
+            ("\"" + other + "\\KillerShot.exe\" --tray", false), (other + @"\KillerShot.exe --tray", false),
+            ("\"" + mine + " 2\\KillerShot.exe\" --tray", false), (@"D:\Portable\KillerShot.exe", false), ("", false), ("\"", false),
+        })
+        {
+            var registry = new FakeRegistry();
+            registry.WriteValue(run, name, Text(command));
+            InstallationIntegration.RemoveStartup(registry, run, name, mine + @"\");
+            Require(registry.ReadValue(run, name) == null == goes, (goes ? "The startup entry of the removed copy stayed: " : "The startup entry of another copy was removed: ") + command);
+        }
+        InstallationIntegration.RemoveStartup(new FakeRegistry(), run, name, mine);
+        report.Add("uninstall removes Start with Windows only when it starts the removed copy PASS");
     }
 
     private static void FailureMatrix(string folder, List<string> report)
