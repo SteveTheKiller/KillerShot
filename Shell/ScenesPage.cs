@@ -60,7 +60,9 @@ internal sealed class ScenesPage : Grid
     internal event Action<SceneSource, Button>? ChangeRequested;
     /// <summary>The user wants another color: the one it is now, and what to do with each one tried.</summary>
     internal event Action<string, Action<string>>? ColorRequested;
-    /// <summary>Under the picture. The window puts the picture, record and camera buttons here while its toolbar is hidden.</summary>
+    /// <summary>The shutter release and the self timer, at the foot of the panel.</summary>
+    internal ShutterPlate Plate { get; }
+    /// <summary>Under the picture. The window puts the record and camera buttons here while its toolbar is hidden.</summary>
     internal StackPanel Actions { get; } = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
     internal Action<SceneSource, ContextMenu>? SourceMenu { get; set; }
 
@@ -150,7 +152,11 @@ internal sealed class ScenesPage : Grid
         panel.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
         var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(14, 14, 14, 14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
         scroll.SetResourceReference(Control.StyleProperty,"OverlayScrollViewer");
-        _side.Child = scroll;
+        Plate = new ShutterPlate(_side) { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(14, 0, 0, 14) };
+        SetRow(Plate, 1);
+        _side.Child = new Grid { RowDefinitions = { new RowDefinition(), new RowDefinition { Height = GridLength.Auto } }, Children = { scroll, Plate } };
+        // In a short window the settings need the room more than the plate does.
+        _side.SizeChanged += (_, _) => Plate.Low = _side.ActualHeight < 540;
         _side.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
         SetColumn(_side, 1);
         Children.Add(_side);
@@ -165,6 +171,7 @@ internal sealed class ScenesPage : Grid
 
     internal void SyncTheme()
     {
+        Plate.SyncTheme();
         // The flat themes cast no shadows.
         _shadow.Opacity = Application.Current?.TryFindResource("PaneShadowOpacity") is double opacity ? opacity : 0.5;
         // The shared check box is drawn for the dark settings cards. On the pane an empty one needs a
@@ -258,6 +265,7 @@ internal sealed class ScenesPage : Grid
     internal void ShowCount(int seconds)
     {
         _count.Visibility = seconds > 0 ? Visibility.Visible : Visibility.Collapsed;
+        Plate.ShowCount(seconds);
         if (seconds <= 0) return;
         _number.Text = seconds.ToString(CultureInfo.CurrentCulture);
         SizeCount();

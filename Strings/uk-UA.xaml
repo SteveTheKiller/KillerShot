@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">Альбом / Віртуальна камера</sys:String>
     <sys:String x:Key="Str_KS_Scene">Перемкнутися на сцену з 1 по 9</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">Зробити фото</sys:String>
+    <sys:String x:Key="Str_Scene_Seconds">{0} секунд</sys:String>
     <sys:String x:Key="Str_Scene_Timer">Автоспуск</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Фото зроблено</sys:String>
     <sys:String x:Key="Str_Scene_Record">Записати сцену</sys:String>

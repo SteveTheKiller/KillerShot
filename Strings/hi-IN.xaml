@@ -880,6 +880,7 @@
     <sys:String x:Key="Str_KS_Sides">एल्बम / वर्चुअल कैमरा</sys:String>
     <sys:String x:Key="Str_KS_Scene">दृश्य 1 से 9 पर जाएँ</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">फ़ोटो लें</sys:String>
+    <sys:String x:Key="Str_Scene_Seconds">{0} सेकंड</sys:String>
     <sys:String x:Key="Str_Scene_Timer">सेल्फ़ टाइमर</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">फ़ोटो ले ली गई</sys:String>
     <sys:String x:Key="Str_Scene_Record">दृश्य रिकॉर्ड करें</sys:String>

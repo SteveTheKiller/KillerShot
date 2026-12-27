@@ -62,8 +62,15 @@ internal static class Program
         var take = (Button)Parts.Get(window, "_takePicture");
         var record = (Button)Parts.Get(window, "_recordScene");
         string Name() => Avalonia.Automation.AutomationProperties.GetName(take) ?? "";
-        var both = (Panel)Parts.Need(take.Parent);
-        Say("the shutter and its timer are beside Record scene", both == record.Parent && both.Children.IndexOf(take) == both.Children.IndexOf(record) - 2);
+        object page = Parts.Get(window, "_scenesPage");
+        var plate = (Control)Parts.Get(page, "Plate");
+        var side = (Border)Parts.Get(page, "_side");
+        var timer = (Slider)Parts.Get(window, "_selfTimer");
+        Rect On(Control part, Visual of) => new(part.TranslatePoint(default, of)!.Value, part.Bounds.Size);
+        Say("the shutter and the self timer are on one plate, and neither is in the toolbar",
+            take.GetVisualAncestors().Contains(plate) && timer.GetVisualAncestors().Contains(plate) && !((Visual)Parts.Need(record.Parent)).IsVisualAncestorOf(take));
+        var foot = On(plate, side);
+        Say($"the plate is at the foot of the side panel ({foot})", foot is { Width: 248, Height: 144 } && Math.Abs(side.Bounds.Height - foot.Bottom - 14) < 1);
         Say("without a scene there is nothing to take", !take.IsEnabled && Name() == "Take picture");
 
         // A scene with a picture that is one color on the left and another on the right.
@@ -78,7 +85,6 @@ internal static class Program
         Wait(1500);
         Say("with one there is", take.IsEnabled);
 
-        object page = Parts.Get(window, "_scenesPage");
         var count = (Border)Parts.Get(page, "_count");
         string Count() => count.IsEffectivelyVisible ? ((TextBlock)Parts.Need(count.Child)).Text ?? "" : "";
         int InAlbum() => (int)Parts.GetStatic(library, "Count");
@@ -90,54 +96,91 @@ internal static class Program
         }
         void CtrlT() => Press(Key.T, PhysicalKey.T, RawInputModifiers.Control, "t");
 
-        // The self timer is a button of its own beside the shutter, and nowhere else.
-        var timer = (Button)Parts.Get(window, "_selfTimer");
-        string Shown(Control on) => string.Concat(on.GetVisualDescendants().OfType<TextBlock>().Where(t => t.FontSize == 12).Select(t => t.Text));
+        // The lever is a real control: a name, a value, and the arrow keys.
+        int Delayed() => (int)Parts.GetStatic(settings, "SceneDelaySeconds");
+        double Lever() => (double)Parts.Get(plate, "At");
         string TimerName() => Avalonia.Automation.AutomationProperties.GetName(timer) ?? "";
-        Say("the self timer is right after the shutter", both.Children.IndexOf(timer) == both.Children.IndexOf(take) + 1);
-        Say($"it is off at first and says so ({Shown(timer)}, {TimerName()})", Shown(timer) == "Off" && TimerName() == "Self timer, Off" && (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 0);
-        Say("the side panel has no delay", !((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<ComboBox>().Any(c => c.Items.OfType<ComboBoxItem>().Any(i => i.Tag is 10)));
-        MenuItem[] Choices()
+        void Arrow(Key key) { timer.Focus(); Press(key, key == Key.Up ? PhysicalKey.ArrowUp : PhysicalKey.ArrowDown); Wait(100); }
+        void Delay(int seconds)
         {
-            timer.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            for (int i = 0; i < 4 && Delayed() > seconds; i++) Arrow(Key.Down);
+            for (int i = 0; i < 4 && Delayed() < seconds; i++) Arrow(Key.Up);
+        }
+        string[] figures = [.. ((IEnumerable)Parts.Get(plate, "Figures")).Cast<string>()];
+        Say($"the face says what its numbers are ({string.Join(", ", figures)})", figures.SequenceEqual(["Off", "3", "5", "10 seconds"]));
+        Say($"the lever is on Off at first and says so ({TimerName()})", timer.Value == 0 && Lever() == 0 && TimerName() == "Self timer, Off" && Delayed() == 0);
+        Say("the side panel has no other delay", !((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<ComboBox>().Any(c => c.Items.OfType<ComboBoxItem>().Any(i => i.Tag is 10)));
+        var stops = new List<int>();
+        for (int i = 0; i < 4; i++) { Arrow(Key.Up); stops.Add(Delayed()); }
+        for (int i = 0; i < 3; i++) { Arrow(Key.Down); stops.Add(Delayed()); }
+        Say($"the arrow keys go through its stops and no further ({string.Join(", ", stops)})", stops.SequenceEqual([3, 5, 10, 10, 5, 3, 0]));
+        void Click(double x, double y)
+        {
+            var at = plate.TranslatePoint(new Point(x, y), window)!.Value;
+            window.MouseMove(at);
+            window.MouseDown(at, MouseButton.Left);
+            window.MouseUp(at, MouseButton.Left);
             Wait(100);
-            return [.. ((ItemsControl)Parts.Get(window, "_timerMenu")).Items.OfType<MenuItem>()];
         }
-        void Delay(int at)
+        Click(35, 74);
+        Say($"a click by 5 sets 5 ({Delayed()})", Delayed() == 5 && Lever() == 5);
+        Click(80, 118);
+        Say($"a click by 10 sets 10 ({Delayed()})", Delayed() == 10 && Lever() == 10);
+        Click(118, 72);
+        Say($"a click beside the scale changes nothing ({Delayed()})", Delayed() == 10);
+        Delay(3);
+        Say($"its name has the time it is set to ({TimerName()})", TimerName() == "Self timer, 3 s" && timer.Value == 3 && Lever() == 3);
+        var reader = Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(timer);
+        Say("a screen reader can set it", reader is Avalonia.Automation.Provider.IRangeValueProvider);
+        if (reader is Avalonia.Automation.Provider.IRangeValueProvider range)
         {
-            var choices = Choices();
-            string[] offered = [.. choices.Select(c => c.Header?.ToString() ?? "")];
-            if (!offered.SequenceEqual(["Off", "3 s", "5 s", "10 s"])) Say($"it offers Off, 3, 5 and 10 seconds ({string.Join(", ", offered)})", false);
-            choices[at].RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
-            Parts.Set(Parts.Get(window, "_timerMenu"), "IsOpen", false);   // as a real click does
-            Wait(400);
+            range.SetValue(5); Wait(100);
+            Say($"and that counts ({Delayed()})", Delayed() == 5);
+            range.SetValue(3); Wait(100);
         }
-        Delay(1);
-        Say($"it shows what was picked ({Shown(timer)}, {TimerName()})", Shown(timer) == "3 s" && TimerName() == "Self timer, 3 s" && (int)Parts.GetStatic(settings, "SceneDelaySeconds") == 3);
-        var now = Choices();
-        Say("its menu checks the one that is on", now.Select(c => c.IsChecked).SequenceEqual([false, true, false, false]));
-        Parts.Set(Parts.Get(window, "_timerMenu"), "IsOpen", false);
-        Wait(100);
+
+        // Drawn as lit metal, in the accent.
+        void Drawn() { for (int i = 0; i < 100 && !(bool)Parts.Get(plate, "Drawn"); i++) Wait(100); }
+        Drawn();
+        Say("the plate is drawn", (bool)Parts.Get(plate, "Drawn"));
+        var shot = window.CaptureRenderedFrame()!;
+        if (pictures != null) shot.Save(Path.Combine(pictures, "plate.png"), new PngBitmapEncoderOptions());
+        var cap = Average(shot, On(plate, window).TopLeft + new Point(184, 66), 12);
+        Say($"the release has the accent's color, teal ({cap})", cap.G > cap.R * 2 && cap.B > cap.R * 2);
+        double tall = window.Height;
+        window.Height = 460; Wait(400);
+        foot = On(plate, side);
+        Say($"in a short window the plate is low ({foot})", foot is { Width: 248, Height: 82 } && Math.Abs(side.Bounds.Height - foot.Bottom - 14) < 1);
+        Drawn();
+        if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "low.png"), new PngBitmapEncoderOptions());
+        Click(88, 31);
+        Say($"and its lever works there ({Delayed()})", Delayed() == 5);
+        window.Height = tall; Wait(400);
+        Delay(3);
 
         // Called off.
         object modeBefore = Parts.GetStatic(settings, "LastMode");
         CtrlT();
+        var counted = System.Diagnostics.Stopwatch.StartNew();
         Wait(300);
         Say($"Ctrl+T starts the count on the stage ({Count()})", Count() == "3");
         Say($"the button calls it off meanwhile ({Name()})", Name() == "Cancel" && take.IsEnabled);
-        Say("the timer can't be changed meanwhile", !timer.IsEnabled);
+        Arrow(Key.Up);
+        Say($"the timer can't be changed meanwhile, and keeps the keyboard ({Delayed()})", Delayed() == 3 && timer.Value == 3 && timer.IsFocused);
         var stage = (Control)Parts.Get(page, "Stage");
         var text = (TextBlock)Parts.Need(count.Child);
         Say($"the number is a quarter of the picture's height or more ({text.FontSize:0} of {stage.Bounds.Height:0})", text.FontSize >= stage.Bounds.Height / 4);
         var place = count.TranslatePoint(default, stage)!.Value;
         Say("it is in a corner, clear of the middle of the picture", place.X >= 0 && place.Y >= 0 && place.X + count.Bounds.Width < stage.Bounds.Width / 3);
-        Say("nothing about it casts a shadow", new Control[] { count, take }.All(c => c.GetSelfAndVisualDescendants().All(v => v.Effect == null)));
+        Say("nothing about it casts a shadow", new Control[] { count, plate }.All(c => c.GetSelfAndVisualDescendants().All(v => v.Effect == null)));
         if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "count.png"), new PngBitmapEncoderOptions());
-        Wait(1000);
-        Say($"a second later it is one less ({Count()})", Count() == "2");
+        for (int i = 0; i < 40 && Count() == "3"; i++) Wait(20);
+        Say($"a second later it is one less ({Count()} after {counted.ElapsedMilliseconds} ms)", Count() == "2" && counted.ElapsedMilliseconds < 1500);
+        Wait(200);
+        Say($"and the lever runs back with it ({Lever():0.0})", Count() == "2" && Lever() is >= 1 and < 2);
         Press(Key.Escape, PhysicalKey.Escape);
         Wait(100);
-        Say("Escape calls it off and stays on the page", Count() == "" && Scenes() && Name() == "Take picture");
+        Say($"Escape calls it off, stays on the page and puts the lever back ({Lever()})", Count() == "" && Scenes() && Name() == "Take picture" && Lever() == 3);
         Wait(3500);
         Say("and no picture comes", InAlbum() == 0);
         CtrlT(); Wait(300);
@@ -177,6 +220,13 @@ internal static class Program
         CtrlT();
         Wait(200);
         Say("with animation off in the desktop nothing blinks", blinks == 1);
+        Wait(500);
+        Delay(3);
+        CtrlT();
+        var seen = new HashSet<double>();
+        for (int i = 0; i < 24; i++) { Wait(100); seen.Add(Lever()); }
+        Say($"and the lever goes by whole seconds ({string.Join(", ", seen)})", seen.All(at => at == Math.Round(at)) && seen.Contains(2));
+        Press(Key.Escape, PhysicalKey.Escape);
 
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
@@ -201,6 +251,18 @@ internal static class Program
             Say($"{what} is filed under the scene's name ({Parts.Get(item!, "Mode")})", (string)Parts.Get(item!, "Mode") == "scene"
                 && item!.GetType().GetProperties(All).Any(p => Equals(p.GetValue(item), "Me at my desk")));
         }
+    }
+
+    /// <summary>The color of a small square, as the window shows it.</summary>
+    private static (int R, int G, int B) Average(Bitmap picture, Point at, int size)
+    {
+        byte[] pixels = new byte[size * size * 4];
+        var into = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+        picture.CopyPixels(new PixelRect((int)at.X, (int)at.Y, size, size), into.AddrOfPinnedObject(), pixels.Length, size * 4);
+        into.Free();
+        int Sum(int channel) => Enumerable.Range(0, size * size).Sum(i => pixels[i * 4 + channel]) / (size * size);
+        bool blueFirst = picture.Format == Avalonia.Platform.PixelFormat.Bgra8888;
+        return (Sum(blueFirst ? 2 : 0), Sum(1), Sum(blueFirst ? 0 : 2));
     }
 
     private static void Halves(string file)

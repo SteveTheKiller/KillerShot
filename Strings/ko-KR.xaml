@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">앨범 / 가상 카메라</sys:String>
     <sys:String x:Key="Str_KS_Scene">장면 1~9로 전환</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">사진 촬영</sys:String>
+    <sys:String x:Key="Str_Scene_Seconds">{0}초</sys:String>
     <sys:String x:Key="Str_Scene_Timer">셀프 타이머</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">사진을 촬영했습니다</sys:String>
     <sys:String x:Key="Str_Scene_Record">장면 녹화</sys:String>

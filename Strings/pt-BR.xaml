@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">Álbum / Câmera virtual</sys:String>
     <sys:String x:Key="Str_KS_Scene">Alternar para a cena de 1 a 9</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">Tirar foto</sys:String>
+    <sys:String x:Key="Str_Scene_Seconds">{0} segundos</sys:String>
     <sys:String x:Key="Str_Scene_Timer">Temporizador</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Foto tirada</sys:String>
     <sys:String x:Key="Str_Scene_Record">Gravar cena</sys:String>

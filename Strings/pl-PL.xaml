@@ -877,6 +877,7 @@
     <sys:String x:Key="Str_KS_Sides">Album / Wirtualna kamera</sys:String>
     <sys:String x:Key="Str_KS_Scene">Przełącz na scenę od 1 do 9</sys:String>
     <sys:String x:Key="Str_Scene_TakePicture">Zrób zdjęcie</sys:String>
+    <sys:String x:Key="Str_Scene_Seconds">{0} sekund</sys:String>
     <sys:String x:Key="Str_Scene_Timer">Samowyzwalacz</sys:String>
     <sys:String x:Key="Str_Scene_PictureTaken">Zdjęcie zrobione</sys:String>
     <sys:String x:Key="Str_Scene_Record">Nagraj scenę</sys:String>
