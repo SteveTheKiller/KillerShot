@@ -54,8 +54,7 @@ internal static class SelfTestPileEdges
             window.Show();
             App.Instance.SetDocument(null);
             await Task.Delay(400);
-            window.TestNavigationStrip!.PreviewMenu().Items.OfType<MenuItem>().Single(item => Equals(item.Tag, "pile"))
-                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            window.TestNavigationStrip!.PreviewTiles().Single(tile => tile.Id == "pile").Run!();
             await Task.Delay(800);
             window.UpdateLayout();
 

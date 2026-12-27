@@ -53,18 +53,6 @@ public partial class MainWindow
                 else unit.Main.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, unit.Main));
             })), false, unit.Main.IsEnabled) { Checked = isChecked, Id = id };
         }
-        // A tool row in the Tools flyout, ticked on the tool in use.
-        MenuItem ToolRow(string id, bool isChecked)
-        {
-            var unit = _toolbarUnits.Single(u => u.Id == id);
-            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id, Controls.MenuIcons.Size),
-                InputGestureText = ShortcutFor(unit.Main) ?? "", IsEnabled = unit.Main.IsEnabled, IsCheckable = true, IsChecked = isChecked };
-            item.Click += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
-            {
-                if (unit.Main.IsEnabled) unit.Main.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, unit.Main));
-            }));
-            return item;
-        }
         var output = new[] { "copy", "save", "saveas", "print" }.Select(id => ToolbarAction(id));
         var history = new[] { ToolbarAction("undo"), ToolbarAction("redo") };
         bool any = Editor.Selected != null;
@@ -79,51 +67,33 @@ public partial class MainWindow
             Mark("selectall", "\uE8B3", "Str_KS_SelectAllMarks", "Str_Ctx_SelectAll", "Ctrl+A", _doc?.State.Items.IsEmpty == false, () => Editor.SelectAll()),
             Mark("delete", "\uE74D", "Str_KS_Delete", "Str_Lib_Delete", "Del", any, () => Editor.DeleteSelected()),
         };
-        var layer = new List<object>();
-        foreach (var (tag, key, gesture, direction, all) in new[]
-        {
-            ("front", "Str_KS_BringToFront", "Ctrl+Shift+]", 1, true), ("forward", "Str_KS_BringForward", "Ctrl+]", 1, false),
-            ("backward", "Str_KS_SendBackward", "Ctrl+[", -1, false), ("back", "Str_KS_SendToBack", "Ctrl+Shift+[", -1, true),
-        })
-        {
-            var item = new MenuItem { Tag = tag, Header = Loc(key), InputGestureText = gesture };
-            item.Click += (_, _) => Editor.Reorder(direction, all);
-            layer.Add(item);
-        }
-        var tools = new List<object>();
-        foreach (ToolKind tool in Enum.GetValues<ToolKind>())
-            tools.Add(ToolRow(_toolbarUnits.Single(u => u.Main == ToolButton(tool)).Id, Editor.Tool == tool));
-        var zoom = new List<object>();
-        foreach (string id in new[] { "fit", "actualsize" })
-        {
-            var unit = _toolbarUnits.Single(u => u.Id == id);
-            var item = new MenuItem { Tag = id, Header = Loc(unit.LabelKey), Icon = ToolbarUnitIcon(id, Controls.MenuIcons.Size), InputGestureText = ShortcutFor(unit.Main) ?? "", IsEnabled = unit.Main.IsEnabled };
-            item.Click += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
-            {
-                if (unit.Main.IsEnabled) unit.Main.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, unit.Main));
-            }));
-            zoom.Add(item);
-        }
-        zoom.Add(new Separator());
-        foreach (var (id, key, gesture, direction) in new[] { ("zoomin", "Str_KS_ZoomIn", "Ctrl+=", 1), ("zoomout", "Str_KS_ZoomOut", "Ctrl+-", -1) })
-        {
-            int step = direction;
-            var item = new MenuItem { Tag = id, Header = Loc(key), InputGestureText = gesture };
-            item.Click += (_, _) => ZoomStep(step);
-            zoom.Add(item);
-        }
+        CardTile Order(string id, string glyph, string key, string keys, int direction, bool all)
+            => new(glyph, Loc(key), keys, () => Editor.Reorder(direction, all)) { Id = id };
+        CardTile[] layer =
+        [
+            Order("front", "\uE74A", "Str_KS_BringToFront", "Ctrl+Shift+]", 1, true), Order("forward", "\uE70E", "Str_KS_BringForward", "Ctrl+]", 1, false),
+            Order("back", "\uE74B", "Str_KS_SendToBack", "Ctrl+Shift+[", -1, true), Order("backward", "\uE70D", "Str_KS_SendBackward", "Ctrl+[", -1, false),
+        ];
+        // The tool in use is the filled tile, as in the More card.
+        var tools = Enum.GetValues<ToolKind>().Select(tool => ToolbarAction(_toolbarUnits.Single(u => u.Main == ToolButton(tool)).Id, Editor.Tool == tool));
+        CardTile[] zoom =
+        [
+            ToolbarAction("fit"), ToolbarAction("actualsize"),
+            new("\uE8A3", Loc("Str_KS_ZoomIn"), "Ctrl+=", () => ZoomStep(1)) { Id = "zoomin" },
+            new("\uE71F", Loc("Str_KS_ZoomOut"), "Ctrl+-", () => ZoomStep(-1)) { Id = "zoomout" },
+        ];
         bool open = _doc != null;
         var lists = new[]
         {
-            ShotCards.Flyout("\uE81E", Loc("Str_KS_LayerMenu"), null, layer, any) with { Id = "layer" },
-            ShotCards.Flyout("\uEC87", Loc("Str_Card_Tools"), null, tools, open) with { Id = "tools" },
+            ShotCards.TileFlyout("\uE81E", Loc("Str_KS_LayerMenu"), layer, any) with { Id = "layer" },
+            ShotCards.TileFlyout("\uEC87", Loc("Str_Card_Tools"), tools, open) with { Id = "tools" },
             new CardTile(((char)_toolbarUnits.Single(u => u.Id == "image").Glyph).ToString(), Loc("Str_Btn_Image"), null, null, false, open) { Id = "image", FlyoutTiles = ImageTiles() },
         };
         var look = new[]
         {
             ToolbarAction("color"),
             ToolbarAction("width"),
-            ShotCards.Flyout("\uE71E", Loc("Str_TT_ZoomLevel"), null, zoom, open) with { Id = "zoom" },
+            ShotCards.TileFlyout("\uE71E", Loc("Str_TT_ZoomLevel"), zoom, open) with { Id = "zoom" },
         };
         // Each tile's Id is its command name: the drawer keeps it, and the self-tests read it as the tile's Uid.
         menu.Items.Add(ShotCards.Editable(menu, "Picture", ["copy", "save"], ["print"],

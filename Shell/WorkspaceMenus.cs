@@ -93,7 +93,7 @@ public partial class MainWindow
 
     /// <summary>The sidebar's Collection previews flyout: stack, grid, mini or pile.</summary>
     private CardTile SidebarPreviewTile(CollectionStrip strip)
-        => ShotCards.Flyout("\uE8A9", Loc("Str_CollectionPreview"), null, ShotCards.RowsOf(strip.PreviewMenu()));
+        => ShotCards.TileFlyout("\uE8A9", Loc("Str_CollectionPreview"), strip.PreviewTiles());
 
     /// <summary>The collections sidebar's card: which side and whether its rail hides, then how compact, which collection
     /// and how it looks.</summary>

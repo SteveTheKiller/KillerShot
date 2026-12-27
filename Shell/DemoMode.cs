@@ -162,9 +162,7 @@ internal static class SelfTestDemo
                 }
                 void Preview(string style)
                 {
-                    foreach (var choice in w.TestStrip!.PreviewMenu().Items.OfType<System.Windows.Controls.MenuItem>())
-                        if ((string)choice.Tag == style)
-                            choice.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
+                    w.TestStrip!.SetPreview(style);
                 }
                 var keepAlive = CaptureLibrary.Items().First(c => c.Window?.Contains("Keep Alive") == true);
                 var pdf = CaptureLibrary.Items().FirstOrDefault(c => c.Process == "KillerPDF") ?? keepAlive;
@@ -250,10 +248,10 @@ internal static class SelfTestDemo
                 await Shot($"demo-{v}-{g}");
             }
             view.TestSet("shelves", "collection", "");
-            foreach (var choice in w.TestStrip!.PreviewMenu().Items.OfType<System.Windows.Controls.MenuItem>())
+            foreach (var choice in w.TestStrip!.PreviewTiles())
             {
-                choice.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
-                await Shot("demo-collection-" + choice.Tag);
+                choice.Run!();
+                await Shot("demo-collection-" + choice.Id);
             }
             view.TestSet("grid", "date", "theme");
             await Shot("demo-search");

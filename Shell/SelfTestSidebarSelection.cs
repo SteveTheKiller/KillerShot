@@ -83,8 +83,7 @@ internal static class SelfTestSidebarSelection
             window.Show();
             await Task.Delay(150);
             var strip = window.TestNavigationStrip!;
-            strip.PreviewMenu().Items.OfType<MenuItem>().Single(item => Equals(item.Tag, "mini"))
-                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            strip.PreviewTiles().Single(tile => tile.Id == "mini").Run!();
             var collectionBrowser = Descendants<CollectionBrowser>(strip).Single();
             for (int n = 0; n < 100 && !Descendants<Image>(collectionBrowser).Any(image => image.Source != null); n++) await Task.Delay(20);
             var photos = Descendants<Image>(collectionBrowser).Where(image => image.Source != null)

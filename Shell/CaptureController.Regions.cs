@@ -123,15 +123,15 @@ internal sealed partial class CaptureController
             item.Click += (_, _) => Defer(() => _ = CapturePreset(p));
             saved.Add(item);
         }
-        if (saved.Count > 0) saved.Add(new Separator());
-        var saveLast = new MenuItem { Header = Loc("Str_Region_SaveLast"), IsEnabled = RegionMemory.HasLast };
-        saveLast.Click += (_, _) => SaveLastRegion();
-        saved.Add(saveLast);
-        var fixedSize = new MenuItem { Header = Loc("Str_Region_AddSize") };
-        fixedSize.Click += (_, _) => AddFixedSize();
-        saved.Add(fixedSize);
-        if (RegionMemory.Presets.Count > 0)
+        // The names are a list, however many there are, with the two commands as tiles under it.
+        CardTile[] saving =
+        [
+            new("\uE74E", Loc("Str_Region_SaveLast"), null, SaveLastRegion, false, RegionMemory.HasLast) { Id = "savelast" },
+            new("\uE710", Loc("Str_Region_AddSize"), null, AddFixedSize) { Id = "addsize" },
+        ];
+        if (saved.Count > 0)
         {
+            saved.Add(new Separator());
             var remove = new MenuItem { Header = Loc("Str_Region_Remove") };
             foreach (var preset in RegionMemory.Presets)
             {
@@ -166,7 +166,7 @@ internal sealed partial class CaptureController
         [
             [
                 repeat,
-                ShotCards.Flyout("\uE728", Loc("Str_Region_Saved"), null, saved) with { Id = "saved" },
+                ShotCards.TileFlyout("\uE728", Loc("Str_Region_Saved"), saving) with { Id = "saved", Flyout = saved.Count > 0 ? saved : null },
                 scrolling,
                 ShotCards.Flyout("\uE916", Loc("Str_Region_Interval"), Keys(gesture(ShortcutAction.Interval)), interval)
                     with { Checked = IntervalRunning ? true : null, Id = "interval" },

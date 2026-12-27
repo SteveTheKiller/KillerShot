@@ -18,7 +18,7 @@ namespace KillerShot.Shell;
 ///    no blank cells in the middle of a card. A card's tile count is a multiple of three where it can be.
 /// 3. Most used first, destructive last; Delete on a card for one thing sits in the header.
 /// 4. A tile that only sometimes applies stays in its place, dimmed, so the rows never shift.
-/// 5. No text rows: everything is a tile, or a flyout tile for a list such as Move to.
+/// 5. No text rows: everything is a tile, or a flyout tile for more tiles or for a list such as Move to.
 /// 6. A big card is customizable (Editable, the kit's CardEdit); a small card stays fixed (Grid).
 /// Both lay the tiles out with the kit's CardBuilder.TileGroups.
 /// </summary>
@@ -272,6 +272,14 @@ internal static class ShotCards
     /// <summary>The rows a flyout tile opens, or null for a tile that acts.</summary>
     public static IList<object>? GetFlyoutRows(Button tile) =>
         TileFor(tile) is { Flyout: { } rows } t ? (Filled.TryGetValue(t, out var filled) ? filled : rows) : null;
+
+    /// <summary>The tiles a flyout tile opens, or null for a tile that opens none.</summary>
+    public static IEnumerable<CardTile>? GetFlyoutTiles(Button tile) => TileFor(tile)?.FlyoutTiles?.SelectMany(group => group);
+
+    /// <summary>A tile that opens a few commands beside itself as tiles: four as two rows of two, more three across. A list
+    /// of names or of values, such as Recent and Move to, stays a list (Flyout).</summary>
+    public static CardTile TileFlyout(string glyph, string caption, IEnumerable<CardTile> tiles, bool enabled = true)
+        => new(glyph, caption, null, null, false, enabled) { FlyoutTiles = [tiles.ToList()] };
 
     /// <summary>A tile that opens a list beside itself. The rows are taken out of whatever held them.</summary>
     public static CardTile Flyout(string glyph, string caption, string? keys, IEnumerable<object> rows, bool enabled = true)

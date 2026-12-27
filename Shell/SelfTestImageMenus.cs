@@ -191,9 +191,9 @@ internal static class SelfTestImageMenus
             var menu = stage.ContextMenu ?? throw new InvalidOperationException("Right-clicking the editor has no context menu.");
             // What a right-click raises: the card rebuilds from the editor's current state.
             void Open() => _ = new SelfTestContextMenus.ContextMenuEventArgsProbe(stage);
-            // Tiles carry their command id on Uid; the flyout tiles' rows carry it on Tag.
+            // Tiles carry their command id on Uid; the tiles they open carry it as their Id.
             Button Tile(string id) => SelfTestCards.Tiles(menu).Single(t => t.Uid == id);
-            MenuItem Row(string tile, string id) => (ShotCards.GetFlyoutRows(Tile(tile)) ?? []).OfType<MenuItem>().Single(m => Equals(m.Tag, id));
+            KillerFamily.Controls.CardTile Option(string tile, string id) => (ShotCards.GetFlyoutTiles(Tile(tile)) ?? []).Single(t => t.Id == id);
             string Keys(Button tile) => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(tile);
             Open();
             SelfTestCards.CheckCard(menu, "picture");
@@ -213,17 +213,17 @@ internal static class SelfTestImageMenus
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             if (doc.State.Items.Count != 1) throw new InvalidOperationException("Menu Redo did not restore the mark.");
             Open();
-            Row("tools", "pen").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Option("tools", "pen").Run!();
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             Open();
-            if (editor.Tool != ToolKind.Pen || !Row("tools", "pen").IsChecked || Row("tools", "pen").InputGestureText != "P")
-                throw new InvalidOperationException("The Tools flyout did not select and check the Pen tool.");
+            if (editor.Tool != ToolKind.Pen || Option("tools", "pen") is not { Checked: true, Keys: "P" } || ShotCards.GetFlyoutTiles(Tile("tools"))!.Count(t => t.Checked == true) != 1)
+                throw new InvalidOperationException("The Tools tiles did not select the Pen tool and fill it alone.");
             double previousZoom = editor.Zoom;
-            Row("zoom", "zoomin").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Option("zoom", "zoomin").Run!();
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             if (editor.Zoom <= previousZoom) throw new InvalidOperationException("Menu Zoom in did not zoom the image.");
             Open();
-            Row("zoom", "actualsize").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Option("zoom", "actualsize").Run!();
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             if (Math.Abs(editor.Zoom - 1) > .001) throw new InvalidOperationException("Menu 100% did not restore actual size.");
             // The Image tile opens the Image button's own tiles, and Resize's sizes work from there.
@@ -257,6 +257,26 @@ internal static class SelfTestImageMenus
                 throw new InvalidOperationException($"50% made {wide} into {doc.PixelWidth}, and the cards are {(menu.IsOpen || imageTiles.IsOpen ? "open" : "closed")}.");
             doc.Undo();
             report.Add("Picture card: Image opens the Image button's tiles, and a size from there works PASS");
+            // Tools three across, Zoom level and Arrange two by two; a click there works and closes both cards.
+            editor.SelectAll();
+            foreach (var (id, count, across, pick) in new[] { ("tools", Enum.GetValues<ToolKind>().Length, 3, "highlighter"), ("zoom", 4, 2, "zoomin"), ("layer", 4, 2, "front") })
+            {
+                Open();
+                await Opened(() => menu.IsOpen = true, "The picture card");
+                var tiles = await Opened(() => SelfTestCards.Click(Tile(id)), "The picture card's " + id + " tile", menu);
+                await Task.Delay(200);
+                var shown = SelfTestCards.Tiles(tiles).ToArray();
+                int columns = shown.Select(t => Math.Round(t.TranslatePoint(new Point(), tiles).X)).Distinct().Count();
+                if (shown.Length != count || columns != across || shown.Any(t => string.IsNullOrEmpty(t.Content as string)))
+                    throw new InvalidOperationException($"{id} opens {shown.Length} tiles in {columns} columns: {string.Join(", ", shown.Select(SelfTestCards.Name))}.");
+                double zoom = editor.Zoom;
+                SelfTestCards.Click(SelfTestCards.Tile(tiles, Option(id, pick).Caption));
+                await Task.Delay(400);
+                if (menu.IsOpen || tiles.IsOpen) throw new InvalidOperationException(id + ": a tile left the card open.");
+                if (id == "tools" && editor.Tool != ToolKind.Highlighter || id == "zoom" && editor.Zoom <= zoom) throw new InvalidOperationException(id + ": the tile did nothing.");
+                if (id == "tools") editor.SelectAll();
+            }
+            report.Add("Picture card: Tools, Zoom level and Arrange open as tiles that work PASS");
             Open();
             menu.ApplyTemplate();
             var surface = (FrameworkElement)VisualTreeHelper.GetChild(menu, 0);

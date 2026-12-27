@@ -222,7 +222,8 @@ internal sealed class TrayHost : IDisposable
         if (Avalonia.Controls.TrayIcon.GetIcons(Avalonia.Application.Current!) is not [{ Menu: { } menu }, ..]) return;
         foreach (var (i, row) in _rows.Index())
         {
-            if (row.Region is not { } id || _regions.GetValueOrDefault(id)?.Flyout is not { } flyout || menu.Items[i + 1] is not NativeMenuItem item) continue;
+            if (row.Region is not { } id || _regions.GetValueOrDefault(id) is not { } tile || Rows(tile) is not { Count: > 0 } flyout
+                || menu.Items[i + 1] is not NativeMenuItem item) continue;
             string shows = string.Join("\n", flyout.Select(Describe));
             if (item.Menu != null && _submenus.GetValueOrDefault(id) == shows) continue;
             _submenus[id] = shows;
@@ -233,6 +234,20 @@ internal sealed class TrayHost : IDisposable
     }
 
     public void MenuChanged() => Relocalize();
+
+    /// <summary>What a tile opens, as rows: the desktop draws this menu and has no tiles, so those follow the list.</summary>
+    private static List<object> Rows(KillerFamily.Controls.CardTile tile)
+    {
+        var rows = tile.Flyout?.ToList() ?? [];
+        foreach (var command in tile.FlyoutTiles?.SelectMany(group => group) ?? [])
+        {
+            if (rows.Count > 0 && rows.Count == tile.Flyout?.Count) rows.Add(new Separator());
+            var row = new MenuItem { Header = command.Caption, IsEnabled = command.Enabled };
+            row.Click += (_, _) => command.Run?.Invoke();
+            rows.Add(row);
+        }
+        return rows;
+    }
 
     private static string Describe(object entry) => entry is not MenuItem item ? "-"
         : $"{item.Header}|{item.InputGestureText}|{item.IsEnabled}|{item.IsChecked}({string.Join(",", item.Items.OfType<object>().Select(Describe))})";

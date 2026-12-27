@@ -24,7 +24,6 @@ internal static class MenuIcons
         ("Str_Lib_MoveTo", 0xE8DE), ("Str_Lib_Unfiled", 0xE8B7), ("Str_Lib_NewCollectionDots", 0xE8F4),
         ("Str_Lib_Note", 0xE70B), ("Str_Lib_CardColor", 0xE790), ("Str_Lib_CardColorDefault", 0xE777),
         ("Str_Lib_Delete", 0xE74D), ("Str_KS_Delete", 0xE74D), ("Str_KS_GrpTools", 0xE70F),
-        ("Str_TT_ZoomLevel", 0xE71E), ("Str_KS_ZoomIn", 0xE8A3), ("Str_KS_ZoomOut", 0xE71F),
         ("Str_Strip_Collection", 0xE8B7), ("Str_Dock_Minimize", 0xE921), ("Str_Dock_Restore", 0xE923),
         ("Str_Rail_Reverse", 0xEC8F),
         ("Str_Lib_ViewShelves", 0xECA5), ("Str_Lib_ViewFlow", 0xE7C5),
@@ -35,15 +34,11 @@ internal static class MenuIcons
         ("Str_Lib_RenameCollection", 0xE8AC), ("Str_Lib_CollectionColor", 0xE790),
         ("Str_Lib_DeleteCollection", 0xE74D), ("Str_Ocr_Links", 0xE71B),
         ("Str_Toolbar_Customize", 0xE771),
-        ("Str_CollectionPreview", 0xE890), ("Str_Preview_stack", 0xE81E), ("Str_Preview_grid", 0xE80A),
-        ("Str_Preview_mini", 0xE7C5), ("Str_Preview_pile", 0xE8B9),
-        ("Str_KS_EditText", 0xE933), ("Str_KS_SelectAllMarks", 0xE8B3), ("Str_KS_LayerMenu", 0xE81E),
+        ("Str_KS_EditText", 0xE933), ("Str_KS_SelectAllMarks", 0xE8B3),
         ("Str_Btn_Image", 0xE8B9), ("Str_Img_Paste", 0xE77F), ("Str_Img_InsertFile", 0xEB9F),
         ("Str_Img_RotateRight", 0xE7AD), ("Str_Img_RotateLeft", 0xE7AD),   // turned around, see Fill
         ("Str_Img_Resize", 0xE740), ("Str_Img_Margin", 0xE739), ("Str_Img_AutoCrop", 0xE7A8),
-        ("Str_Img_ResizeCustom", 0xE70F), ("Str_KS_Duplicate", 0xF413),
-        ("Str_KS_BringToFront", 0xE74A), ("Str_KS_BringForward", 0xE70E),
-        ("Str_KS_SendBackward", 0xE70D), ("Str_KS_SendToBack", 0xE74B)
+        ("Str_Img_ResizeCustom", 0xE70F), ("Str_KS_Duplicate", 0xF413)
     ];
 
     internal static void Install()

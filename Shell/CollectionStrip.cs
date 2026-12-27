@@ -466,16 +466,17 @@ namespace KillerShot.Shell
         public string PreviewStyle => Settings.Get("CollectionPreview") is "stack" or "grid" or "mini"
             ? Settings.Get("CollectionPreview")! : "pile";
 
-        public MenuItem PreviewMenu()
+        /// <summary>The four looks as tiles, the one in use filled. A tile's Id is its look's name.</summary>
+        public IReadOnlyList<KillerFamily.Controls.CardTile> PreviewTiles()
+            => new[] { ("stack", "\uE81E"), ("grid", "\uE80A"), ("mini", "\uE7C5"), ("pile", "\uE8B9") }
+                .Select(look => new KillerFamily.Controls.CardTile(look.Item2, Loc("Str_Preview_" + look.Item1), null, () => SetPreview(look.Item1))
+                    { Id = look.Item1, Checked = PreviewStyle == look.Item1 }).ToList();
+
+        /// <summary>Shows the collections in a look by its name.</summary>
+        internal void SetPreview(string style)
         {
-            var menu = new MenuItem { Header = Loc("Str_CollectionPreview") };
-            foreach (string style in new[] { "stack", "grid", "mini", "pile" })
-            {
-                var item = new MenuItem { Header = Loc("Str_Preview_" + style), Tag = style, IsCheckable = true, IsChecked = PreviewStyle == style };
-                item.Click += (_, _) => { Settings.Set("CollectionPreview", style); Load(keepCurrent: true); };
-                menu.Items.Add(item);
-            }
-            return menu;
+            Settings.Set("CollectionPreview", style);
+            Load(keepCurrent: true);
         }
 
         private void Open(CaptureItem item)

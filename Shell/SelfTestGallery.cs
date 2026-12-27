@@ -107,9 +107,7 @@ internal static class SelfTestGallery
                     ThemeManager.Apply(theme);
                     w.NavigationDock.DockTo(sidebar);
                     w.StripDock.DockTo(carousel);
-                    foreach (var choice in w.TestNavigationStrip!.PreviewMenu().Items.OfType<System.Windows.Controls.MenuItem>())
-                        if ((string)choice.Tag == preview)
-                            choice.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.MenuItem.ClickEvent));
+                    w.TestNavigationStrip!.SetPreview(preview);
                     await scene.Show(w, view);
                     string name = $"{shot + 1:00}-{scene.Name}-{theme}-{accent}-{sidebar}-{carousel}".ToLowerInvariant();
                     await Shot(w, Path.Combine(dir, name + ".png"));

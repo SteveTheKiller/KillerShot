@@ -139,8 +139,7 @@ internal static class SelfTestAlbumLayout
             App.Instance.SetDocument(new EditorDocument(image));
             var openDocument = App.Instance.Document;
             var photoDock = window.TestStripDock;
-            window.TestNavigationStrip!.PreviewMenu().Items.OfType<MenuItem>().Single(item => Equals(item.Tag, "pile"))
-                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            window.TestNavigationStrip!.PreviewTiles().Single(tile => tile.Id == "pile").Run!();
             foreach (var sidebar in new[] { DockSide.Left, DockSide.Right })
             foreach (var carousel in new[] { DockSide.Top, DockSide.Bottom })
             {
@@ -183,17 +182,17 @@ internal static class SelfTestAlbumLayout
             workspaceMenu.PlacementTarget = pane;
             workspaceMenu.IsOpen = true;
             SelfTestCards.CheckCard(workspaceMenu, "sidebar");
-            var previews = SelfTestCards.FlyoutRows(workspaceMenu, LocaleManager.Loc("Str_CollectionPreview")).OfType<MenuItem>().ToList();
-            Check(previews.Count == 4, "All four collection preview styles must be available from the sidebar card's Preview tile.");
+            var previews = ShotCards.GetFlyoutTiles(SelfTestCards.Tile(workspaceMenu, LocaleManager.Loc("Str_CollectionPreview")))?.ToList() ?? [];
+            Check(previews.Count == 4 && previews.Count(tile => tile.Checked == true) == 1, "All four collection preview styles must be available from the sidebar card's Preview tile.");
             workspaceMenu.IsOpen = false;
             foreach (var choice in previews)
             {
-                choice.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                choice.Run!();
                 Layout(root);
                 await Task.Delay(180);
                 Check(window.TestStrip.Source == "c" + collectionId && library.CurrentView == "shelves"
                     && Shelves().Any(flow => flow.SelectedItem?.Id == selectedPhoto), "Changing collection previews lost the browsing context.");
-                if (Equals(choice.Tag, "mini"))
+                if (choice.Id == "mini")
                 {
                     var row = (ListBoxItem)browser.ItemContainerGenerator.ContainerFromItem(browser.SelectedItem);
                     var previewImage = Visuals(row).OfType<Image>().Single(image => image.Width == 108);
@@ -205,7 +204,7 @@ internal static class SelfTestAlbumLayout
                     Check(System.Windows.Automation.AutomationProperties.GetName(row).Contains("Layout collection"),
                         "Collection rows must announce their name and count.");
                 }
-                if (Equals(choice.Tag, "pile"))
+                if (choice.Id == "pile")
                 {
                     var row = (ListBoxItem)browser.ItemContainerGenerator.ContainerFromItem(browser.SelectedItem);
                     var centers = Visuals(row).OfType<Image>().Where(image => image.Source != null)
@@ -224,9 +223,9 @@ internal static class SelfTestAlbumLayout
                 await Task.Delay(100);
                 Check(stablePhotos.All(preview => Visuals(browser).Contains(preview.Photo)
                     && ReferenceEquals(preview.Photo.Source, preview.Source)),
-                    "Collection selection must preserve loaded photos and mini-carousel position for " + choice.Tag);
-                report.Add("collection_selection_preserves_loaded_previews_" + choice.Tag + "=True");
-                Render(root, Path.Combine(folder, "collection-preview-" + choice.Tag + ".png"));
+                    "Collection selection must preserve loaded photos and mini-carousel position for " + choice.Id);
+                report.Add("collection_selection_preserves_loaded_previews_" + choice.Id + "=True");
+                Render(root, Path.Combine(folder, "collection-preview-" + choice.Id + ".png"));
             }
             foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 }.Concat(Enum.GetValues<Theme>()).Distinct())
             {

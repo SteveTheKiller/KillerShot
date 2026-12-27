@@ -49,8 +49,7 @@ internal static class SelfTestCaptureDrop
             window = new MainWindow { Width = 900, Height = 650, ShowActivated = false };
             window.Show();
             var strip = window.TestNavigationStrip!;
-            strip.PreviewMenu().Items.OfType<MenuItem>().Single(item => Equals(item.Tag, "mini"))
-                .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            strip.PreviewTiles().Single(tile => tile.Id == "mini").Run!();
             ListBoxItem? Row(string source)
             {
                 var browser = Descendants<CollectionBrowser>(strip).SingleOrDefault();
