@@ -160,13 +160,21 @@ internal static class Program
 
         // Called off.
         object modeBefore = Parts.GetStatic(settings, "LastMode");
-        CtrlT();
+        // A key press here returns once the window has nothing left to do, which can take two seconds with a scene that is
+        // live. So the count is long enough for that, and what it shows is noted as it happens.
+        Delay(10);
         var counted = System.Diagnostics.Stopwatch.StartNew();
+        var numbers = new List<(string Text, long At)>();
+        ((TextBlock)Parts.Need(count.Child)).PropertyChanged += (_, e) =>
+        {
+            if (e.Property == TextBlock.TextProperty) numbers.Add((e.NewValue as string ?? "", counted.ElapsedMilliseconds));
+        };
+        CtrlT();
         Wait(300);
-        Say($"Ctrl+T starts the count on the stage ({Count()})", Count() == "3");
+        Say("Ctrl+T starts the count on the stage", Count() != "" && numbers is [("10", < 500), ..]);
         Say($"the button calls it off meanwhile ({Name()})", Name() == "Cancel" && take.IsEnabled);
-        Arrow(Key.Up);
-        Say($"the timer can't be changed meanwhile, and keeps the keyboard ({Delayed()})", Delayed() == 3 && timer.Value == 3 && timer.IsFocused);
+        Arrow(Key.Down);
+        Say($"the timer can't be changed meanwhile, and keeps the keyboard ({Delayed()})", Delayed() == 10 && timer.Value == 10 && timer.IsFocused);
         var stage = (Control)Parts.Get(page, "Stage");
         var text = (TextBlock)Parts.Need(count.Child);
         Say($"the number is a quarter of the picture's height or more ({text.FontSize:0} of {stage.Bounds.Height:0})", text.FontSize >= stage.Bounds.Height / 4);
@@ -174,24 +182,24 @@ internal static class Program
         Say("it is in a corner, clear of the middle of the picture", place.X >= 0 && place.Y >= 0 && place.X + count.Bounds.Width < stage.Bounds.Width / 3);
         Say("nothing about it casts a shadow", new Control[] { count, plate }.All(c => c.GetSelfAndVisualDescendants().All(v => v.Effect == null)));
         if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "count.png"), new PngBitmapEncoderOptions());
-        for (int i = 0; i < 40 && Count() == "3"; i++) Wait(20);
-        Say($"a second later it is one less ({Count()} after {counted.ElapsedMilliseconds} ms)", Count() == "2" && counted.ElapsedMilliseconds < 1500);
-        Wait(200);
-        Say($"and the lever runs back with it ({Lever():0.0})", Count() == "2" && Lever() is >= 1 and < 2);
+        for (int i = 0; i < 100 && numbers.Count < 3; i++) Wait(20);
+        Say($"every second it is one less ({string.Join(", ", numbers)})", numbers is [_, ("9", > 800 and < 1500), ("8", > 1800 and < 2500), ..]);
+        int left = int.TryParse(Count(), out int shown) ? shown : 0;
+        double at = Lever();
+        Say($"and the lever runs back with it ({at:0.0} at {left})", left > 0 && at < 10 && at >= left - 1 && at <= left);
         Press(Key.Escape, PhysicalKey.Escape);
         Wait(100);
-        Say($"Escape calls it off, stays on the page and puts the lever back ({Lever()})", Count() == "" && Scenes() && Name() == "Take picture" && Lever() == 3);
-        Wait(3500);
-        Say("and no picture comes", InAlbum() == 0);
+        Say($"Escape calls it off, stays on the page and puts the lever back ({Lever()})", Count() == "" && Scenes() && Name() == "Take picture" && Lever() == 10);
         CtrlT(); Wait(300);
         CtrlT(); Wait(100);
         Say("so does the key again", Count() == "");
         CtrlT(); Wait(300);
-        Parts.Run(window, "LeaveScenes"); Wait(3800);
-        Say("so does leaving the page", InAlbum() == 0);
+        Parts.Run(window, "LeaveScenes"); Wait(10800);
+        Say("so does leaving the page, and none of them took a picture", InAlbum() == 0);
         Parts.Run(window, "ShowScenes"); Wait(1500);
 
         // Taken. The scene as the camera has it is read at the same time.
+        Delay(3);
         CtrlT();
         Wait(3600);
         for (int i = 0; i < 40 && InAlbum() == 0; i++) Wait(100);

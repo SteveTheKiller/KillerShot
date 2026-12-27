@@ -333,8 +333,12 @@ internal sealed class ShutterPlate : Grid
                 drawing.Levers[stop * Steps] = Of(await Task.Run(() => drawing.Fast.Lever(stop)));
                 Show(drawing);
             }
-            drawing.Pressed ??= Of(await Task.Run(drawing.Fast.Pressed));
-            Show(drawing);
+            // Only something new is shown. Showing lays the window out again, and that comes back here.
+            if (drawing.Pressed == null)
+            {
+                drawing.Pressed = Of(await Task.Run(drawing.Fast.Pressed));
+                Show(drawing);
+            }
             // The whole seconds, then the halves, then the tenths: a count that starts before they are all there goes evenly too.
             foreach (int stride in new[] { Steps, Steps / 2, 1 })
                 for (int step = 0; step < drawing.Levers.Length; step += stride)

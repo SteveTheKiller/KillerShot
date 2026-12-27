@@ -42,7 +42,23 @@ namespace KillerShot.Shell
             await shot("demo-scenes-camera");
             Camera.Pretend(Scenes.CameraState.Off);
             await shot("demo-scenes-camera-off");
+            await TestScenesRest();
             LeaveScenes();
+        }
+
+        /// <summary>With nothing going on, the page may not lay itself out over and over: that costs a processor for as long
+        /// as it is open. Gives how often it did in two seconds.</summary>
+        internal async Task<int> TestScenesRest()
+        {
+            var plate = _scenesPage!.Plate;
+            for (int i = 0; i < 100 && !plate.Drawn; i++) await Task.Delay(100);
+            await Task.Delay(1500);
+            int laidOut = 0;
+            void Count(object? sender, EventArgs e) => laidOut++;
+            plate.LayoutUpdated += Count;
+            await Task.Delay(2000);
+            plate.LayoutUpdated -= Count;
+            return laidOut <= 10 ? laidOut : throw new InvalidOperationException($"The Scenes page laid itself out {laidOut} times in two seconds of rest.");
         }
 
         /// <summary>Landing page scenes made of pictures and text, since a lab machine has no webcam:
