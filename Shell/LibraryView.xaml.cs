@@ -120,6 +120,8 @@ namespace KillerShot.Shell
         private bool _syncingSearch;
         /// <summary>A folder tab is active, so the Files page shows instead of the captures.</summary>
         public bool FilesActive => FileBrowser.ActiveIsFolder;
+        /// <summary>How many captures, or folders and files, the page shows, in words.</summary>
+        public string CountCaption => CountText.Text ?? "";
         public Files.FilesView Files => FileBrowser.ActiveView ?? throw new InvalidOperationException("No folder tab is active.");
         public Files.FilesWorkspace FilesWorkspace => FileBrowser;
         public Task<bool> FilesNavigation { get; private set; } = Task.FromResult(false);

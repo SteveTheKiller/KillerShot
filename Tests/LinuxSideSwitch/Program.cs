@@ -109,6 +109,16 @@ internal static class Program
         Say("a screen reader that selects Virtual camera gets the scenes", Scenes() && camera.IsChecked == true && On(camera));
         Select(album); Run(40);
         Say("a screen reader that selects Album gets the album", !Scenes() && album.IsChecked == true && On(album));
+        // Files counts folders and files at the bottom of the window. The collection beside it counts captures.
+        object library = Parts.Get(window, "Library");
+        string Count() => ((TextBlock)Parts.Get(window, "CollectionCountText")).Text ?? "";
+        Parts.Run(library, "SetView", "files"); Run(80);
+        string counted = Count();
+        F10(); Run(40); F10(); Run(40);
+        Say($"Files still counts its files after a look at the camera (\"{counted}\", then \"{Count()}\")", counted.Contains("file(s)") && Count() == counted);
+        Parts.Run(library, "SetView", "shelves"); Run(80);
+        Say($"and the album counts its captures ({Count()})", Count().Contains("capture"));
+
         Parts.Run(window, "ShowScenes"); Run(5);
         Parts.Run(window, "LeaveScenes"); Run(5);
         Parts.Run(window, "ShowScenes"); Run(40);

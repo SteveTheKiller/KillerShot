@@ -103,7 +103,7 @@ namespace KillerShot.Shell
         {
             if (_navigationStrip == null) return;
             CollectionNameText.Text = _navigationStrip.SourceCaption;
-            CollectionCountText.Text = _navigationStrip.CountCaption;
+            CollectionCountText.Text = Library.Visibility == Visibility.Visible && Library.FilesActive ? Library.CountCaption : _navigationStrip.CountCaption;
             if (Library.IsVisible) Library.SetSource(_navigationStrip.Source);
         }
 

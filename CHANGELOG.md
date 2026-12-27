@@ -48,6 +48,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black, and the window buttons are drawn sharp at every display scale.
+- The footer counts the files for as long as Files is open. It could go back to counting captures when KillerShot opened, or after a look at Scenes.
 - Every theme's name is translated in all 28 languages, Trash Polka included.
 - On Linux, the buttons above a scene fit their words after you make the window wider. The words were cut off.
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
