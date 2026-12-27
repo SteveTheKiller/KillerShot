@@ -98,6 +98,19 @@ internal sealed class TrayHost : IDisposable
         _hotkeys = null;
     }
 
+    private X11Hotkeys? _escape;
+
+    /// <summary>Takes Escape from whatever program is in front until it is let go again with null. Wayland gives no
+    /// program that.</summary>
+    internal void HoldEscape(Action? pressed)
+    {
+        _escape?.Dispose();
+        _escape = null;
+        if (pressed == null || DesktopSession.IsWayland) return;
+        _escape = new X11Hotkeys(new Dictionary<int, Shortcut> { [0] = new(0, 0x1B, "Esc") },
+            _ => Avalonia.Threading.Dispatcher.UIThread.Post(pressed), out _);
+    }
+
     internal bool IsSuspended => _suspended;
 
     public void Resume()

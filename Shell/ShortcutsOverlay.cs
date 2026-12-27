@@ -181,6 +181,7 @@ namespace KillerShot.Shell
                     // A Wayland desktop names its key in its own words, which the map can't always place.
                     if (!Shortcut.TryParse(text, out var sc)) { yield return new KsBinding(text, key, KsCat.File, false); continue; }
                     var mods = sc.Modifiers & ~KillerShot.Native.Win32.MOD_NOREPEAT;
+                    if (sc.Key == Shortcut.VkPause && mods == 0) { yield return new KsBinding(sc.Short, key, KsCat.File, false, "Pause"); continue; }
                     bool mappable = sc.Key == KillerShot.Native.Win32.VK_SNAPSHOT &&
                         (mods == 0 || mods == KillerShot.Native.Win32.MOD_CONTROL || mods == KillerShot.Native.Win32.MOD_ALT ||
                          mods == (KillerShot.Native.Win32.MOD_CONTROL | KillerShot.Native.Win32.MOD_SHIFT));
@@ -220,7 +221,7 @@ namespace KillerShot.Shell
         [
             [("Esc","Esc",1), ("","",0.8), ("F1","F1",1), ("F2","F2",1), ("F3","F3",1), ("F4","F4",1), ("","",0.6),
              ("F5","F5",1), ("F6","F6",1), ("F7","F7",1), ("F8","F8",1), ("","",0.6),
-             ("F9","F9",1), ("F10","F10",1), ("F11","F11",1), ("F12","F12",1), ("","",0.6), ("PrtSc","PrtSc",1)],
+             ("F9","F9",1), ("F10","F10",1), ("F11","F11",1), ("F12","F12",1), ("","",0.6), ("PrtSc","PrtSc",1), ("ScrLk","ScrLk",1), ("Pause","Pause",1)],
             [("Grave","`",1), ("D1","1",1), ("D2","2",1), ("D3","3",1), ("D4","4",1), ("D5","5",1), ("D6","6",1),
              ("D7","7",1), ("D8","8",1), ("D9","9",1), ("D0","0",1), ("Minus","-",1), ("Equals","=",1), ("Back",CapBack,2),
              ("","",0.6), ("Ins","Ins",1), ("Home","Home",1), ("PgUp","PgUp",1)],

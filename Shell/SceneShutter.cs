@@ -8,7 +8,8 @@ namespace KillerShot.Shell;
 
 /// <summary>
 /// Takes a picture of the scene as the camera sends it, at once or after the self timer. It belongs to the app, not to the
-/// Scenes page, because its system-wide key works with the window closed too. The page shows the count and the blink.
+/// Scenes page, because its system-wide key works with the window closed too. The page shows the count and the blink, and ShutterCard does
+/// while the page isn't in front.
 /// </summary>
 internal sealed class SceneShutter
 {
@@ -44,6 +45,10 @@ internal sealed class SceneShutter
     internal event Action? Taken;
     /// <summary>The page's blink. False when it shows none.</summary>
     internal Func<bool>? Blink { get; set; }
+    /// <summary>The blink on the screen, for when the page isn't in front.</summary>
+    internal Func<bool>? BlinkOnScreen { get; set; }
+    /// <summary>Takes the count off the screen before the picture, which can have that screen in it.</summary>
+    internal Func<Task>? OutOfPicture { get; set; }
 
     /// <summary>Takes the picture, after the count when the self timer is on. During the count it calls it off.</summary>
     internal void Press(bool fromAnywhere)
@@ -88,10 +93,11 @@ internal sealed class SceneShutter
             }
             // Then its first pictures are dark, until its exposure has found the light.
             if (_cold) await Task.Delay(_studio.ShowsWebcam ? 1000 : 100);
+            if (OutOfPicture is { } clear) await clear();
             byte[] pixels = new byte[SceneStudio.Width * SceneStudio.Height * 4];
             if (!_studio.CopyTo(pixels)) return;
             // Saving the picture holds up the window, so the blink goes first. The pixels are taken already.
-            if (Blink?.Invoke() == true) await Task.Delay(Controls.Anim.Length().TimeSpan);
+            if (Blink?.Invoke() == true | BlinkOnScreen?.Invoke() == true) await Task.Delay(Controls.Anim.Length().TimeSpan);
             var picture = BitmapSource.Create(SceneStudio.Width, SceneStudio.Height, 96, 96, PixelFormats.Bgr32, null, pixels, SceneStudio.Width * 4);
             picture.Freeze();
             if (_capture() is { } capture && await capture.DeliverSceneAsync(picture, name)) Taken?.Invoke();

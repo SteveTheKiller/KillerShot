@@ -45,7 +45,18 @@ public partial class App
     internal Scenes.SceneCamera Camera => _camera ??= new(Studio);
 
     private SceneShutter? _shutter;
-    internal SceneShutter Shutter => _shutter ??= new(Studio, () => Capture);
+    internal SceneShutter Shutter
+    {
+        get
+        {
+            if (_shutter != null) return _shutter;
+            _shutter = new(Studio, () => Capture);
+            ShutterCard = new(_shutter, () => _editor is { ShowsSceneInFront: true }, () => Tray);
+            return _shutter;
+        }
+    }
+    /// <summary>The count on the screen.</summary>
+    internal ShutterCard? ShutterCard { get; private set; }
 
     /// <summary>The system-wide key for a picture of the scene. The window stays where it is, unless there is no scene
     /// yet: then it opens on the page that makes one.</summary>

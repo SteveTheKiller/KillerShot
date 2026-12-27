@@ -121,7 +121,7 @@ internal sealed class GlobalShortcutsPortal : IDisposable
     internal static string Readable(string description)
     {
         string text = description.Trim();
-        var match = System.Text.RegularExpressions.Regex.Match(text, @"((?:<\w+>)+)([^<>\s]+)|(?<!\S)()((?:\S+\+)?(?:Print|F\d{1,2}))(?!\S)");
+        var match = System.Text.RegularExpressions.Regex.Match(text, @"((?:<\w+>)+)([^<>\s]+)|(?<!\S)()((?:\S+\+)?(?:Print|Pause|F\d{1,2}))(?!\S)");
         if (!match.Success) return text;
         string mods = match.Groups[1].Value.ToLowerInvariant();
         var parts = new List<string>();
@@ -186,6 +186,7 @@ internal sealed class GlobalShortcutsPortal : IDisposable
         if ((shortcut.Modifiers & Native.Win32.MOD_WIN) != 0) parts.Add("LOGO");
         uint key = shortcut.Key;
         parts.Add(key == Native.Win32.VK_SNAPSHOT ? "Print"
+            : key == Shortcut.VkPause ? "Pause"
             : key is >= 'A' and <= 'Z' ? ((char)(key + 32)).ToString()
             : key is >= '0' and <= '9' ? ((char)key).ToString()
             : key is >= 0x70 and <= 0x87 ? "F" + (key - 0x70 + 1)

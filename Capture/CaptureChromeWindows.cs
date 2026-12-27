@@ -90,6 +90,34 @@ internal static class CaptureChromeWindows
         return bar;
     }
 
+    /// <summary>A window to look at, near the bottom of a monitor. Clicks go through it, it is never activated, and no
+    /// capture has it.</summary>
+    public static Window Notice(UIElement content, Win32.RECT monitor)
+    {
+        var notice = new Window
+        {
+            WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
+            ShowInTaskbar = false, Topmost = true, ShowActivated = false, ResizeMode = ResizeMode.NoResize, Focusable = false,
+            SizeToContent = SizeToContent.WidthAndHeight, Left = -32000, Top = -32000, Content = content, Title = "KillerShot",
+        };
+        void Put()
+        {
+            var h = new WindowInteropHelper(notice).Handle;
+            Win32.GetWindowRect(h, out var at);
+            Win32.SetWindowPos(h, Win32.HWND_TOPMOST, monitor.Left + (monitor.Width - at.Width) / 2, monitor.Bottom - at.Height - monitor.Height * 9 / 100,
+                0, 0, Win32.SWP_NOACTIVATE | 0x0001 /* SWP_NOSIZE */);
+        }
+        notice.SourceInitialized += (_, _) =>
+        {
+            var h = new WindowInteropHelper(notice).Handle;
+            SetWindowLong(h, GWL_EXSTYLE, GetWindowLong(h, GWL_EXSTYLE) | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+            Win32.SetWindowDisplayAffinity(h, Win32.WDA_EXCLUDEFROMCAPTURE);
+        };
+        notice.Loaded += (_, _) => Put();
+        notice.DpiChanged += (_, _) => notice.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, Put);
+        return notice;
+    }
+
     public static Button Button(string text, Action click)
     {
         var b = new Button { Content = text, Padding = new Thickness(10, 3, 10, 3), Margin = new Thickness(4, 0, 0, 0), Focusable = false };

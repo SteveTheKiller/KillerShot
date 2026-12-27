@@ -279,7 +279,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_still_t">Take a picture of the scene</span><span class="kbd">Space / Ctrl + T</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="f_sc_still_d">Take picture (Ctrl+T) takes it at once, and the self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene, so you have time to get in front of the webcam. The picture goes into your album without the countdown. Esc cancels it. Space takes it too, and Ctrl+Alt+Shift+Print Screen takes it from any program.</p>
+<p data-i18n="f_sc_still_d">Take picture (Ctrl+T) takes it at once, and the self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene, so you have time to get in front of the webcam. The picture goes into your album without the countdown. Esc cancels it. Space takes it too, and the Pause key takes it from any program, with the countdown on your screen.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_record_t">Record a scene</span><span class="kbd">Ctrl + R</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p>
@@ -373,7 +373,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <script>
 (function(){
 // The layers mirror the binding table in Shell/ShortcutsOverlay.cs and the keys in Shell/Shortcuts.cs.
-// The Print Screen keys are the default global shortcuts, which Capture settings can change.
+// The Print Screen keys and Pause are the default global shortcuts, which Capture settings can change.
 var KBL = {
 base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['help','Keyboard shortcuts'], F12:['help','About KillerShot'],
   F5:['view','Shelves'], F6:['view','Files'], F7:['view','Grid'], F8:['view','Timeline'], F9:['view','Sidebar'], F10:['view','Album / Virtual camera'],
@@ -383,7 +383,7 @@ base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['h
   F2:['appt','Edit the selected text or callout'], Tab:['appt','Select the next or previous mark'],
   Del:['appt','Delete the selected mark'], Back:['appt','Delete the selected mark'], Enter:['appt','Finish the text you are typing'],
   Left:['appt','Move the selected mark'], Right:['appt','Move the selected mark'], Up:['appt','Move the selected mark'], Down:['appt','Move the selected mark'],
-  Space:['view','Take a picture of the scene'], PrtSc:['file','Capture a region'] },
+  Space:['view','Take a picture of the scene'], PrtSc:['file','Capture a region'], Pause:['file','Take a picture of the scene'] },
 ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equals:['view','Zoom in'], Minus:['view','Zoom out'],
   T:['view','Library: new tab'], W:['view','Library: close tab'], Tab:['view','Library: next tab (Shift: previous)'],
   Z:['appt','Undo'], Y:['appt','Redo'], C:['appt','Copy the finished picture'],
@@ -449,7 +449,7 @@ function kbText(text){
 }
 function kbCategory(category){ return kbText(CATNAME[category]).toLocaleUpperCase(document.documentElement.getAttribute('lang') || 'en'); }
 var KBROWS = [
-[['Esc','Esc',1],['',0.8],['F1','F1',1],['F2','F2',1],['F3','F3',1],['F4','F4',1],['',0.6],['F5','F5',1],['F6','F6',1],['F7','F7',1],['F8','F8',1],['',0.6],['F9','F9',1],['F10','F10',1],['F11','F11',1],['F12','F12',1],['',0.6],['PrtSc','PrtSc',1]],
+[['Esc','Esc',1],['',0.8],['F1','F1',1],['F2','F2',1],['F3','F3',1],['F4','F4',1],['',0.6],['F5','F5',1],['F6','F6',1],['F7','F7',1],['F8','F8',1],['',0.6],['F9','F9',1],['F10','F10',1],['F11','F11',1],['F12','F12',1],['',0.6],['PrtSc','PrtSc',1],['ScrLk','ScrLk',1],['Pause','Pause',1]],
 [['Grave','`',1],['D1','1',1],['D2','2',1],['D3','3',1],['D4','4',1],['D5','5',1],['D6','6',1],['D7','7',1],['D8','8',1],['D9','9',1],['D0','0',1],['Minus','-',1],['Equals','=',1],['Back','&#8592;',2],['',0.6],['Ins','Ins',1],['Home','Home',1],['PgUp','PgUp',1]],
 [['Tab','Tab',1.5],['Q','Q',1],['W','W',1],['E','E',1],['R','R',1],['T','T',1],['Y','Y',1],['U','U',1],['I','I',1],['O','O',1],['P','P',1],['LBr','[',1],['RBr',']',1],['Bslash','\\',1.5],['',0.6],['Del','Del',1],['End','End',1],['PgDn','PgDn',1]],
 [['Caps','Caps',1.8],['A','A',1],['S','S',1],['D','D',1],['F','F',1],['G','G',1],['H','H',1],['J','J',1],['K','K',1],['L','L',1],['Semi',';',1],['Quote','\'',1],['Enter','Enter',2.2]],
@@ -543,7 +543,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Shift + Print Screen</span><span class="d" data-i18n="hk_all">Capture all monitors</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + Print Screen</span><span class="d" data-i18n="hk_rec">Start or stop a video recording</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + Print Screen</span><span class="d" data-i18n="hs_repeat">Repeat last region</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Alt + Shift + Print Screen</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
+<div class="kbd-row"><span class="k">Pause</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 </div>
 <div class="kbd-group"><h4 data-i18n="hk_tools">Tools</h4>
 <div class="kbd-row"><span class="k">V</span><span class="d" data-i18n="hk_v">Select and move</span></div>
@@ -666,7 +666,7 @@ window.addEventListener('resize', fit);
 <script src="kst-i18n.js?v=20"></script>
 <script src="kst-i18n-ar.js?v=6"></script><script src="kst-i18n-he.js?v=6"></script><script src="kst-i18n-fa.js?v=6"></script><script src="kst-i18n-ur.js?v=6"></script><script src="kst-i18n-hi.js?v=6"></script><script src="kst-i18n-id.js?v=6"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=4"></script><script src="kst-i18n-camera.js?v=1"></script>
+<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=9"></script>
 <script>

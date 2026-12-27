@@ -286,9 +286,25 @@ internal sealed class TrayHost : IDisposable
     /// <summary>Runs a shortcut's action as if its keys were pressed, for the command line.</summary>
     internal void RequestShortcut(ShortcutAction action) => CaptureRequested?.Invoke(action, null, Win32.GetForegroundWindow());
 
+    private const int EscapeId = 0x4B53;
+    private Action? _escape;
+
+    /// <summary>Takes Escape from whatever program is in front until it is let go again with null.</summary>
+    internal void HoldEscape(Action? pressed)
+    {
+        if (_escape != null) Win32.UnregisterHotKey(Handle, EscapeId);
+        _escape = pressed;
+        if (pressed != null) Win32.RegisterHotKey(Handle, EscapeId, Win32.MOD_NOREPEAT, 0x1B);
+    }
+
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
-        if (msg == Win32.WM_HOTKEY && _hotkeyIds.TryGetValue(wParam.ToInt32(), out var action))
+        if (msg == Win32.WM_HOTKEY && wParam.ToInt32() == EscapeId)
+        {
+            _escape?.Invoke();
+            handled = true;
+        }
+        else if (msg == Win32.WM_HOTKEY && _hotkeyIds.TryGetValue(wParam.ToInt32(), out var action))
         {
             // Read the foreground window now, before anything of ours can take focus.
             var fg = Win32.GetForegroundWindow();

@@ -277,6 +277,20 @@ internal static class Program
             var keys = ((IEnumerable)Parts.GetStatic(settings, "Defaults")).Cast<object>().ToDictionary(p => Parts.Get(p, "Key"), p => (string)Parts.Get(p, "Value"));
             string key = keys.GetValueOrDefault(action) ?? "";
             Say($"it is set from the start, to one no other capture has ({key})", key != "" && keys.Values.Count(k => k == key) == 1);
+            // One key, which a hand finds without looking. With Ctrl the same key is another one, Break.
+            bool Works(string text)
+            {
+                object?[] parsed = [text, null];
+                return (bool)T("Services.Shortcut").GetMethod("TryParse", All)!.Invoke(null, parsed)! && !(bool)T("Services.Shortcut").GetMethod("IsReserved", All, [T("Services.Shortcut")])!.Invoke(null, [parsed[1]])!;
+            }
+            Say("it is a key of its own", key == "Pause" && Works("Pause") && Works("Shift+Pause") && !Works("Ctrl+Pause"));
+            Parts.RunStatic(settings, "SetShortcutText", action, "Pause");
+            Say($"and a lone Pause is kept ({Parts.RunStatic(settings, "ShortcutText", action)})", Parts.RunStatic(settings, "ShortcutText", action) is "Pause");
+            object?[] pause = ["Pause", null];
+            T("Services.Shortcut").GetMethod("TryParse", All)!.Invoke(null, pause);
+            var portal = app.GetTypes().Single(t => t.Name == "GlobalShortcutsPortal");
+            Say("the desktop is asked for it by its own name", Parts.RunStatic(portal, "Trigger", pause[1]) is "Pause"
+                && Parts.RunStatic(portal, "Readable", "Press <Shift>Pause") is "Shift+Pause" && Parts.RunStatic(portal, "Readable", "Pause drücken") is "Pause");
             Parts.RunStatic(settings, "SetShortcutText", action, "Ctrl+Alt+Shift+F11");
             Parts.Run(window, "OnKeysChanged");
             Say($"the tooltip has it as well ({Tip().ReplaceLineEndings(" ")})", Tip().Contains("Ctrl+Alt+Shift+F11"));
@@ -292,8 +306,13 @@ internal static class Program
             Say("a key that is off is not in the tooltip", !Tip().Contains("F11"));
 
             void Anywhere() { Parts.Run(Parts.Need(Application.Current), "TestRunRemoteCommand", "capture-scene"); Wait(100); }
+            // The count on the screen, for when the page isn't in front.
+            object card = Parts.Get(Parts.Need(Application.Current), "ShutterCard");
+            bool Up() => (bool)Parts.Get(card, "IsShown");
+            string Number() => (string)Parts.Get(card, "Number");
             Anywhere();
             Say("on the page it starts the count that is set", Count() != "");
+            Say("which the page in front shows itself", !Up());
             Anywhere();
             Say("and calls it off", Count() == "" && InAlbum() == had);
             void Lands(string what)
@@ -309,12 +328,22 @@ internal static class Program
             Anywhere();
             Lands("over the album it takes the picture");
             Say("and stays on the album", !Scenes());
+            Say("a blink on the screen says so", Up() && Number() == "");
+            Wait(2500);
+            Say("and goes by itself", !Up());
             Check("the picture from the album");
             Parts.SetStatic(settings, "SceneDelaySeconds", 3);
             window.WindowState = WindowState.Minimized; Wait(200);
-            Anywhere(); Wait(1500);
-            Say("the self timer holds it back", InAlbum() == had);
+            Anywhere();
+            Say($"the count is on the screen ({Number()})", Up() && Number() == "3");
+            Wait(1200);
+            Say($"it goes down and holds the picture back ({Number()})", Up() && Number() is "2" or "1" && InAlbum() == had);
+            Say("it takes no keyboard", !((Window)Parts.Get(card, "Window")).IsActive);
             Lands("then it is taken with the window minimized");
+            Check("the picture with the count on the screen");
+            Wait(2500);
+            Anywhere(); Anywhere();
+            Say("the same key calls it off and the count goes at once", !Up() && !(bool)Parts.Get(Parts.Get(Parts.Need(Application.Current), "Shutter"), "CountingDown"));
             window.WindowState = WindowState.Normal;
             window.Hide(); Wait(200);
             Anywhere();

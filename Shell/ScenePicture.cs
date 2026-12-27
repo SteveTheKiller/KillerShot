@@ -7,7 +7,8 @@ using System.Windows.Input;
 
 // Take picture on the Scenes page: a still of the scene as the camera sends it. It works as on a camera (ShutterPlate): a
 // release that takes it at once, and a self timer beside it whose count leaves time to get in front of the webcam.
-// SceneShutter.cs takes it. The count and the shutter's blink are on the page only, never in the picture.
+// SceneShutter.cs takes it. The count and the shutter's blink are never in the picture. ShutterCard.cs shows them while
+// this page isn't in front.
 namespace KillerShot.Shell;
 
 public partial class MainWindow
@@ -15,6 +16,8 @@ public partial class MainWindow
     private static SceneShutter Shutter => App.Instance.Shutter;
 
     private bool CountingDown => Shutter.CountingDown;
+    /// <summary>The page is where somebody looks, so it shows the count itself.</summary>
+    internal bool ShowsSceneInFront => _scenesShown && IsVisible && IsActive && WindowState != WindowState.Minimized;
     // The camera is for the title bar's menu, which takes glyphs only: the icon font has no shutter.
     private int PictureGlyph => CountingDown ? 0xE711 : 0xE722;
     private string PictureLabel => Loc(CountingDown ? "Str_Btn_Cancel" : "Str_Scene_TakePicture");

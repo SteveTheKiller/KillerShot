@@ -385,6 +385,7 @@ namespace KillerShot.Shell
             string? name = key switch
             {
                 Key.Snapshot => "Print Screen",
+                Key.Pause => "Pause",
                 >= Key.A and <= Key.Z => key.ToString(),
                 >= Key.D0 and <= Key.D9 => ((char)('0' + (key - Key.D0))).ToString(),
                 >= Key.F1 and <= Key.F24 => key.ToString(),
@@ -397,8 +398,8 @@ namespace KillerShot.Shell
             if ((mods & ModifierKeys.Alt) != 0) parts.Add("Alt");
             if ((mods & ModifierKeys.Shift) != 0) parts.Add("Shift");
             if ((mods & ModifierKeys.Windows) != 0) parts.Add("Win");
-            // Only Print Screen and the F keys may stand alone; a bare letter would steal typing.
-            if (parts.Count == 0 && key != Key.Snapshot && !(key >= Key.F1 && key <= Key.F24)) return;
+            // Only Print Screen, Pause and the F keys may stand alone; a bare letter would steal typing.
+            if (parts.Count == 0 && key is not (Key.Snapshot or Key.Pause) &&!(key >= Key.F1 && key <= Key.F24)) return;
             parts.Add(name);
             string chord = string.Join("+", parts);
             if (Shortcut.TryParse(chord, out var shortcut) && Shortcut.IsReserved(shortcut))

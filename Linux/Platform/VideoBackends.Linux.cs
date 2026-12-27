@@ -116,6 +116,26 @@ internal static class CaptureChromeWindows
         return bar;
     }
 
+    /// <summary>A window to look at, near the bottom of a monitor, never activated. Wayland puts it where it likes.</summary>
+    public static Window Notice(UIElement content, Win32.RECT monitor)
+    {
+        var notice = new Window
+        {
+            WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent,
+            ShowInTaskbar = false, Topmost = true, ShowActivated = false, ResizeMode = ResizeMode.NoResize, Focusable = false,
+            SizeToContent = SizeToContent.WidthAndHeight, Content = content, Title = "KillerShot",
+        };
+        if (!DesktopSession.IsWayland) notice.Loaded += (_, _) =>
+        {
+            var h = new WindowInteropHelper(notice).Handle;
+            if (h == IntPtr.Zero) return;
+            Win32.GetWindowRect(h, out var at);
+            Win32.SetWindowPos(h, Win32.HWND_TOPMOST, monitor.Left + (monitor.Width - at.Width) / 2, monitor.Bottom - at.Height - monitor.Height * 9 / 100,
+                0, 0, Win32.SWP_NOACTIVATE | 0x0001 /* SWP_NOSIZE */);
+        };
+        return notice;
+    }
+
     public static Button Button(string text, Action click)
     {
         var b = new Button { Content = text, Padding = new Thickness(10, 3, 10, 3), Margin = new Thickness(4, 0, 0, 0), Focusable = false };

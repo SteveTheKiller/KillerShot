@@ -36,7 +36,7 @@ internal sealed class ShutterPlate : Grid
         internal Piece? Plate, Pressed;
         internal readonly Piece?[] Levers = new Piece?[Stops[^1] * Steps + 1];
         internal bool Making;
-        internal bool Ready => Plate != null && Levers.Any(l => l != null);
+        internal bool Ready => Plate != null && (!shape.HasLever || Levers.Any(l => l != null));
 
         /// <summary>The lever at a tenth of a second, or as near to it as there is one.</summary>
         internal Piece? Lever(int step)
@@ -84,9 +84,14 @@ internal sealed class ShutterPlate : Grid
     internal bool Drawn => _drawing is { Ready: true } drawing && ReferenceEquals(drawing, _shown);
     internal IEnumerable<string> Figures => _figures.Select(f => f.Text ?? "");
 
-    internal ShutterPlate(FrameworkElement words)
+    private readonly PlateShape? _only;
+
+    /// <param name="words">Whose language the words on the plate are in.</param>
+    /// <param name="only">A plate to look at, with nothing on it to use.</param>
+    internal ShutterPlate(FrameworkElement words, PlateShape? only = null)
     {
-        Width = PlateShape.Width;
+        _only = only;
+        Width = (only ?? PlateShape.Tall).Width;
         // Only its words turn around in a right-to-left language.
         FlowDirection = FlowDirection.LeftToRight;
         _face = new Face(this) { IsHitTestVisible = false };
@@ -102,9 +107,13 @@ internal sealed class ShutterPlate : Grid
             Children.Add(new Border { Child = text, Width = 120, Height = 20, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top });
             return text;
         })];
-        Children.Add(Timer);
-        Children.Add(Dial);
-        Children.Add(Release);
+        if (only == null)
+        {
+            Children.Add(Timer);
+            Children.Add(Dial);
+            Children.Add(Release);
+        }
+        else if (!only.HasLever) foreach (var figure in _figures) figure.Visibility = Visibility.Collapsed;
         Timer.ValueChanged += (_, _) => TimerMoved();
         this.SetBinding(HeldProperty, new Binding("IsPressed") { Source = Release });
         _run.Tick += (_, _) => Turn();
@@ -132,7 +141,7 @@ internal sealed class ShutterPlate : Grid
 
     private void Shape(bool low)
     {
-        _shape = low ? PlateShape.Low : PlateShape.Tall;
+        _shape = _only ?? (low ? PlateShape.Low : PlateShape.Tall);
         Height = _shape.Height;
         static void Put(FrameworkElement part, double x, double y, double width, double height) =>
             (part.Margin, part.Width, part.Height) = (new Thickness(x, y, 0, 0), width, height);
@@ -329,12 +338,13 @@ internal sealed class ShutterPlate : Grid
             drawing.Plate ??= Of(await Task.Run(drawing.Fast.Plate));
             foreach (int stop in Stops.OrderByDescending(stop => stop == Nearest(At)))
             {
-                if (drawing.Levers[stop * Steps] != null) continue;
+                if (!drawing.Shape.HasLever || drawing.Levers[stop * Steps] != null) continue;
                 drawing.Levers[stop * Steps] = Of(await Task.Run(() => drawing.Fast.Lever(stop)));
                 Show(drawing);
             }
             // Only something new is shown. Showing lays the window out again, and that comes back here.
-            if (drawing.Pressed == null)
+            if (!drawing.Shape.HasLever) Show(drawing);
+            if (drawing.Pressed == null && drawing.Shape.HasRelease)
             {
                 drawing.Pressed = Of(await Task.Run(drawing.Fast.Pressed));
                 Show(drawing);
@@ -344,7 +354,7 @@ internal sealed class ShutterPlate : Grid
                 for (int step = 0; step < drawing.Levers.Length; step += stride)
                 {
                     if (drawing.Levers[step] != null) continue;
-                    if (!ReferenceEquals(drawing, _drawing) || !Seen || Busy()) return;
+                    if (!drawing.Shape.HasLever ||!ReferenceEquals(drawing, _drawing) || !Seen || Busy()) return;
                     double seconds = (double)step / Steps;
                     drawing.Levers[step] = Of(await Task.Run(() => drawing.Slow.Lever(seconds)));
                 }
@@ -396,7 +406,7 @@ internal sealed class ShutterPlate : Grid
                 uint c = _plate._look.Plate;
                 var plain = new SolidColorBrush(Color.FromRgb((byte)(c >> 16), (byte)(c >> 8), (byte)c));
                 double round = _plate._look.Kind == PlateKind.Flat ? 0 : 6.5;
-                dc.DrawRoundedRectangle(plain, null, new Rect(0, 0, PlateShape.Width, _plate._shape.Height), round, round);
+                dc.DrawRoundedRectangle(plain, null, new Rect(0, 0, _plate._shape.Width, _plate._shape.Height), round, round);
                 return;
             }
             void Put(Piece? piece)

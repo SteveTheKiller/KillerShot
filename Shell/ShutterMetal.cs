@@ -8,10 +8,14 @@ internal enum PlateKind { Enamel, Satin, Flat }
 /// <summary>A plate's colors, as 0xRRGGBB.</summary>
 internal sealed record PlateLook(PlateKind Kind, uint Plate, uint Ink, uint Accent, bool Bevel = false, bool Dots = false);
 
-/// <summary>Where the lever and the release are on a plate, in the window's units. Turn is how far the lever's Off is from the top.</summary>
-internal sealed record PlateShape(float Height, float LeverX, float LeverY, float LeverScale, float Turn, float ReleaseX, float ReleaseY, float ReleaseScale)
+/// <summary>Where the lever and the release are on a plate, in the window's units. Turn is how far the lever's Off is from the top.
+/// A part that isn't on it is far to its left.</summary>
+internal sealed record PlateShape(float Height, float LeverX, float LeverY, float LeverScale, float Turn, float ReleaseX, float ReleaseY, float ReleaseScale, float Width = 248)
 {
-    internal const float Width = 248;
+    internal bool HasLever => LeverX > 0;
+    internal bool HasRelease => ReleaseX > 0;
+    /// <summary>The self timer alone, for the count on the screen.</summary>
+    internal static readonly PlateShape Dial = new(144, 80, 72, 1, 0, -999, 72, 1, 232);
     internal static readonly PlateShape Tall = new(144, 80, 72, 1, 0, 190, 72, 1);
     /// <summary>For a short window: the same parts, with the lever on its side.</summary>
     internal static readonly PlateShape Low = new(82, 88, 59, .72f, 90, 200, 41, .786f);
@@ -62,7 +66,7 @@ internal sealed class ShutterMetal
         // Points across a pixel, and rays from each. The rays of one pixel are spread as one set.
         (_over, _rays) = scale < 1.75 ? (4, 9) : scale < 2.75 ? (3, 14) : (2, 24);
         _threads = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, threads) };
-        PixelWidth = (int)Math.Round(PlateShape.Width * scale);
+        PixelWidth = (int)Math.Round(shape.Width * scale);
         PixelHeight = (int)Math.Round(shape.Height * scale);
         _dark = look.Kind == PlateKind.Enamel;
         (_plate, _ink, _accent) = (Light(look.Plate), Light(look.Ink), Light(look.Accent));
@@ -124,7 +128,7 @@ internal sealed class ShutterMetal
     private float InPlate(float x, float y)
     {
         float round = _look.Kind == PlateKind.Flat ? 0 : 6.5f;
-        float dx = Abs(x - PlateShape.Width / 2) - (PlateShape.Width / 2 - round), dy = Abs(y - _shape.Height / 2) - (_shape.Height / 2 - round);
+        float dx = Abs(x - _shape.Width / 2) - (_shape.Width / 2 - round), dy = Abs(y - _shape.Height / 2) - (_shape.Height / 2 - round);
         return round - (Far(Max(dx, 0), Max(dy, 0)) + Min(Max(dx, dy), 0));
     }
 
@@ -165,7 +169,7 @@ internal sealed class ShutterMetal
         float up = _shape.Height - 7 - y;
         int row = (int)Round(up / 5.6f);
         if (row is < 0 or > 6) return false;
-        float left = PlateShape.Width - 7 - row % 2 * 3.2f - x;
+        float left = _shape.Width - 7 - row % 2 * 3.2f - x;
         int column = (int)Round(left / 6.4f);
         float radius = 2.5f - (row + column) * .25f;
         return column is >= 0 and <= 8 && radius > .3f && Far(left - column * 6.4f, up - row * 5.6f) < radius;
@@ -351,7 +355,7 @@ internal sealed class ShutterMetal
         nx *= nz;
         ny *= nz;
         const float eye = 430;
-        float vx = (PlateShape.Width / 2 - x) / eye, vy = (_shape.Height / 2 - y) / eye, vz = 1 / Sqrt(vx * vx + vy * vy + 1);
+        float vx = (_shape.Width / 2 - x) / eye, vy = (_shape.Height / 2 - y) / eye, vz = 1 / Sqrt(vx * vx + vy * vy + 1);
         vx *= vz;
         vy *= vz;
         float o1 = (noise & 65535) / 65536f, o2 = (noise >> 16) / 65536f, seen = 0, coat = 0;
@@ -437,7 +441,7 @@ internal sealed class ShutterMetal
     private (float R, float G, float B)? Edge(float x, float y)
     {
         if (_look.Kind != PlateKind.Flat) return null;
-        float right = PlateShape.Width - x, bottom = _shape.Height - y;
+        float right = _shape.Width - x, bottom = _shape.Height - y;
         if (!_look.Bevel) return Min(Min(x, y), Min(right, bottom)) < 1 ? _ink : null;
         return right < 1 || bottom < 1 ? (0, 0, 0) : right < 2 || bottom < 2 ? Light(0x808080) : x < 1 || y < 1 ? (1, 1, 1) : null;
     }

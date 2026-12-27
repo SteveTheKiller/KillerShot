@@ -113,10 +113,11 @@ internal sealed unsafe class X11Hotkeys : IDisposable
         XCloseDisplay(d);
     }
 
-    /// <summary>The X keysym for a Windows virtual key Shortcut understands: Print Screen, Enter, Esc, A to Z, 0 to 9, F1 to F24.</summary>
+    /// <summary>The X keysym for a Windows virtual key Shortcut understands: Print Screen, Pause, Enter, Esc, A to Z, 0 to 9, F1 to F24.</summary>
     private static nuint Keysym(uint vk) => vk switch
     {
         0x2C => 0xFF61,                              // XK_Print
+        Shortcut.VkPause => 0xFF13,                  // XK_Pause
         0x0D => 0xFF0D,                              // XK_Return
         0x1B => 0xFF1B,                              // XK_Escape
         >= 'A' and <= 'Z' => vk + ('a' - 'A'),       // XK_a..XK_z
