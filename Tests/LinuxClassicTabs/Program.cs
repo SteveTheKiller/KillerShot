@@ -157,10 +157,10 @@ internal static class Program
         Run(30);
         Raised("three tabs", "NewTabButton", 1);
         // 98SE's title bar grows with the app as one piece. In the other themes it keeps its size.
-        window.Width = 1800;
         foreach (double size in new[] { 1, 1.25, 1.5, 2 })
         {
             Parts.Run(window, "ApplyAppScale", size, false);
+            window.Width = 2080;   // a new app size fits the window to the screen, and three tabs need about 1035 of the bar's own units
             Run(40);
             Picture($"app-{size * 100}");
             Grown(size);
@@ -260,6 +260,7 @@ internal static class Program
                 Say($"{when} \"{Label(tab).Text}\" stands on whole pixels, {(first ? 2 : 4)} under the bar's top and {(first ? 2 : 0)} over the page, times {size} ({at.Left:0.##}, {at.Right:0.##}, {at.Top - top:0.##}, {at.Bottom - edge:0.##})",
                     new[] { at.Left, at.Right, at.Top, at.Bottom }.All(v => Math.Abs(v - Math.Round(v)) < 0.02)
                     && Math.Abs(at.Top - top - (first ? 2 : 4) * size) < 1.01 && Math.Abs(at.Bottom - edge - (first ? 2 : 0) * size) < 1.01);
+                if (tab != open && at.Right > Placed(open).Left && at.Left < Placed(open).Left) continue;   // the open tab stands over the end of the one before it
                 using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
                 uint[] side = [.. Enumerable.Range((int)Math.Round(at.Right) - 6, 12).Select(x => Pixel(frame, x, (int)(at.Bottom - 8 * size)))];
                 int line = Math.Max(1, (int)(size + 0.001));
@@ -346,15 +347,19 @@ internal static class Program
         int MarkColor()
         {
             using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
-            var at = In(Named("MinimizeBtn")).Union(In(Named("CloseBtn")));
-            int Tint(int x, int y)
+            // The X is red in Light, so there only green against blue tells: a red has as much of both, a colored edge doesn't.
+            int Most(Rect at, bool red)
             {
-                uint c = Pixel(frame, x, y);
-                int r = (int)(c >> 16) & 255, g = (int)(c >> 8) & 255, b = (int)c & 255;
-                return Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+                int Tint(int x, int y)
+                {
+                    uint c = Pixel(frame, x, y);
+                    int b = (int)(c >> 16) & 255, g = (int)(c >> 8) & 255, r = (int)c & 255;   // the frame has blue first
+                    return red ? Math.Abs(g - b) : Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
+                }
+                int behind = Tint((int)at.Left + 1, (int)at.Center.Y);
+                return Enumerable.Range((int)at.Left + 1, (int)at.Width - 2).SelectMany(x => Enumerable.Range((int)at.Top + 1, (int)at.Height - 2).Select(y => Tint(x, y))).Max() - behind;
             }
-            int behind = Tint((int)at.Left + 1, (int)at.Center.Y);
-            return Enumerable.Range((int)at.Left + 1, (int)at.Width - 2).SelectMany(x => Enumerable.Range((int)at.Top + 1, (int)at.Height - 2).Select(y => Tint(x, y))).Max() - behind;
+            return Math.Max(Most(In(Named("MinimizeBtn")).Union(In(Named("MaximizeBtn"))), false), Most(In(Named("CloseBtn")), true));
         }
         // How bright the magnifier is drawn, red, green and blue added up: its pixel that differs most from what is behind it.
         int Ink()
