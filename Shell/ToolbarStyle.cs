@@ -117,6 +117,7 @@ namespace KillerShot.Shell
                 btn.ToolTip = KillerFamily.Layout.ShortcutHints.WithHint(label, ShortcutFor(btn));
             }
 
+            if (App.Instance.Video?.IsRecording == true) RefreshRecordButton();   // it reads Stop meanwhile
             SyncToolbarMenuChecks();
             HighlightActiveTool();
             // The buttons changed size, so what fits on the bar has to be worked out again.
@@ -276,7 +277,8 @@ namespace KillerShot.Shell
         {
             var styles = ToolbarStyleTiles().ToList();
             yield return styles[0].Append(new CardTile("\uE771", Loc("Str_Toolbar_Customize"), null, OpenCustomizeToolbar));
-            yield return styles[1].Append(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden) { Checked = _toolbarHidden });
+            yield return styles[1].Append(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
+                { Checked = _toolbarHidden, Drawing = KillerFamily.Controls.IconDrawing.EyeOff });
         }
 
         /// <summary>The icon size and text choice tiles, two groups.</summary>

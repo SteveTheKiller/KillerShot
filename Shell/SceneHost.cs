@@ -231,9 +231,9 @@ public partial class MainWindow
     private void SyncSceneActions(bool text = true)
     {
         if (_takePicture == null || _selfTimer == null || _recordScene == null || _cameraButton == null) return;
-        void Say(Button button, int? glyph, string name, string keys, bool enabled)
+        void Say(Button button, int? glyph, string name, string keys, bool enabled, Func<double, FrameworkElement>? drawn = null)
         {
-            if (glyph is { } icon) button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, icon, name);
+            if (glyph is { } icon) button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, icon, name, drawn);
             button.ToolTip = ShortcutHints.WithHint(name, keys);
             AutomationProperties.SetName(button, name);
             button.IsEnabled = enabled;
@@ -244,7 +244,8 @@ public partial class MainWindow
         plate.Sync(CaptureSettings.SceneDelaySeconds, CountingDown || any);
         plate.Dial.ToolTip = ShortcutHints.WithHint(Loc("Str_Scene_Timer"), null);
         AutomationProperties.SetName(_selfTimer, Loc("Str_Scene_Timer") + ", " + TimerText(CaptureSettings.SceneDelaySeconds));
-        Say(_recordScene, Recording ? 0xE71A : 0xE7C8, Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", Recording || any);
+        Say(_recordScene, Recording ? 0xE71A : 0xE7C8, Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", Recording || any,
+            Recording ? null : RecordRing);
         Say(_cameraButton, 0xE714, CameraLabel, "Ctrl+K", Camera.State is CameraState.On or CameraState.Starting || (Camera.State == CameraState.Off && any));
     }
 
@@ -312,7 +313,8 @@ public partial class MainWindow
         if (Studio.Set.Current != null)
             yield return new CardTile(ToolbarGlyph(PictureGlyph), PictureLabel, CountingDown ? "Esc" : "Ctrl+T", TakePicture) { Id = "take" };
         if (Recording || Studio.Set.Current != null)
-            yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene);
+            yield return new CardTile(ToolbarGlyph(Recording ? 0xE71A : 0xE7C8), Loc(Recording ? "Str_Tray_StopRecording" : "Str_Scene_Record"), "Ctrl+R", RecordScene)
+                { Drawing = Recording ? KillerFamily.Controls.IconDrawing.None : KillerFamily.Controls.IconDrawing.RecordDot };
         if (Camera.State != CameraState.Off || Studio.Set.Current != null)
             yield return new CardTile(ToolbarGlyph(0xE714), CameraLabel, "Ctrl+K", ToggleCamera);
     }
@@ -594,7 +596,8 @@ public partial class MainWindow
             new CardTile("", Loc("Str_KS_BringForward"), "Ctrl+]", () => ReorderSource(source, +1), false, at < last),
             new CardTile("", Loc("Str_KS_SendBackward"), "Ctrl+[", () => ReorderSource(source, -1), false, at > 0),
             new CardTile("", Loc("Str_Card_DuplicateShort"), "Ctrl+D", () => DuplicateSource(source)),
-            new CardTile(source.Visible ? "" : "", Loc(source.Visible ? "Str_Scene_Hide" : "Str_Scene_Show"), null, () => _scenesPage!.ToggleVisible(source)),
+            new CardTile(source.Visible ? "" : "", Loc(source.Visible ? "Str_Scene_Hide" : "Str_Scene_Show"), null, () => _scenesPage!.ToggleVisible(source))
+                { Drawing = source.Visible ? KillerFamily.Controls.IconDrawing.EyeOff : KillerFamily.Controls.IconDrawing.None },
             new CardTile("", Loc("Str_Scene_FillPicture"), null, () => { source.Place = SceneRect.Full; Studio.Edited(); }, false, source.Place != SceneRect.Full),
         ]));
     }

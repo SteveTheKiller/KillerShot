@@ -204,7 +204,7 @@ namespace KillerShot.Shell
         private void RefreshRecordButton()
         {
             bool on = App.Instance.Video?.IsRecording == true;
-            RecordBtn.Content = BuildToolbarContent(_iconSize, _labelMode, on ? 0xE71A : 0xE7C8, Loc(on ? "Str_Rec_Stop" : "Str_Btn_Record"));
+            RecordBtn.Content = BuildToolbarContent(_iconSize, _labelMode, on ? 0xE71A : 0xE7C8, Loc(on ? "Str_Rec_Stop" : "Str_Btn_Record"), DrawnIcon(RecordBtn));
             if (on) RecordBtn.SetResourceReference(ForegroundProperty, "SelectionAccent"); else RecordBtn.ClearValue(ForegroundProperty);
             QueueToolbarReflow();
         }
@@ -268,10 +268,15 @@ namespace KillerShot.Shell
             return null;
         }
 
-        /// <summary>Icons that are drawn rather than taken from the glyph font: the current color as
-        /// a swatch and the current stroke width as a bar.</summary>
+        /// <summary>Record: a red dot in a ring.</summary>
+        private static FrameworkElement RecordRing(double size) =>
+            new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.RecordDot, size);
+
+        /// <summary>Icons that are drawn rather than taken from the glyph font: Record while nothing records, the
+        /// current color as a swatch and the current stroke width as a bar.</summary>
         private Func<double, FrameworkElement>? DrawnIcon(Button b)
         {
+            if (b == RecordBtn) return App.Instance.Video?.IsRecording == true ? null : RecordRing;
             if (b == ColorBtn)
                 return size =>
                 {

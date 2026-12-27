@@ -337,13 +337,18 @@ namespace KillerShot.Shell
                     new Action(() =>
                     {
                         if (target.IsEnabled) target.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, target));
-                    })), false, unit.Main.IsEnabled) { Checked = tool ? unit.Main == ToolButton(Editor.Tool) : null });
+                    })), false, unit.Main.IsEnabled)
+                {
+                    Checked = tool ? unit.Main == ToolButton(Editor.Tool) : null,
+                    Drawing = target == RecordBtn ? KillerFamily.Controls.IconDrawing.RecordDot : KillerFamily.Controls.IconDrawing.None,
+                });
             }
             var bar = new List<CardTile>();
             if (_toolbarHidden)
             {
                 bar.Add(ShotCards.Flyout("\uE771", Loc("Str_Toolbar_Header"), null, ToolbarStyleRows()));
-                bar.Add(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden) { Checked = true });
+                bar.Add(new CardTile("\uED1A", Loc("Str_Toolbar_Hide"), "Alt+M", ToggleToolbarHidden)
+                    { Checked = true, Drawing = KillerFamily.Controls.IconDrawing.EyeOff });
             }
             MoreMenu.Items.Add(ShotCards.Grid(MoreMenu, buttons, bar));
         }

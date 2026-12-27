@@ -349,6 +349,7 @@ internal sealed class ScenesPage : Grid
         _lines.Add((source, name, detail));
         var icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(source.Kind)).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0) };
         var eye = new Button { Content = source.Visible ? "" : "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Width = 28, Height = 26, Padding = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
+        if (!source.Visible) eye.Content = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.EyeOff, 14);
         eye.SetResourceReference(Control.StyleProperty,"ToolbarButton");
 #if WINDOWS
         eye.SetBinding(Control.ForegroundProperty,new System.Windows.Data.Binding("Foreground") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.FindAncestor, typeof(ListBoxItem), 1) });
