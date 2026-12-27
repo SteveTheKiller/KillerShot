@@ -34,7 +34,8 @@ namespace KillerShot.Shell
             GrowTitleBar();   // 98SE's (TitleBarTabs.cs)
 
             MinWidth = Math.Min(BaseMinWidth * Math.Max(1.0, scale), SystemParameters.WorkArea.Width);
-            MinHeight = Math.Min(FixedChromeHeight + BaseContentMinHeight * scale,
+            double taller = TryFindResource("TitleBarGridLength") is GridLength bar ? Math.Max(0, bar.Value - 36) : 0;
+            MinHeight = Math.Min(FixedChromeHeight + taller + BaseContentMinHeight * scale,
                                  SystemParameters.WorkArea.Height);
 
             if (WindowState != WindowState.Normal) return;

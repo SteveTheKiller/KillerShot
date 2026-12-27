@@ -56,7 +56,8 @@ internal static class Program
         object files = Parts.Get(library, "FilesWorkspace");
         foreach (string name in new[] { "Lodging", "Paying guests" })
             Wait((Task)Parts.Need(Parts.Run(files, "NewTab", Directory.CreateDirectory(Path.Combine(home, name)).FullName)));
-        var tabHost = Parts.Get(window, "TitleTabHost");
+        // Builds from before the bar grew have the tabs in RootGrid, and this has to run on them to show what it catches.
+        var tabHost = window.GetVisualDescendants().OfType<Control>().FirstOrDefault(c => c.Name == "TitleTabHost") ?? (Control)Parts.Get(window, "RootGrid");
         var bar = window.GetVisualDescendants().OfType<Control>().Single(g => g.Name == "TitleBarGrid");
 
         // One shadow runs around the open tab and its page: as dark on both sides of the tab, at the ends of the strip too, as

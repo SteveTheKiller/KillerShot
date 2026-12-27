@@ -133,7 +133,9 @@ internal static class SelfTestTitleTabs
                     double wide = part.TranslatePoint(new Point(part.ActualWidth, 0), root).X - part.TranslatePoint(new Point(), root).X;
                     if (grown == 1) (sizes[name], sizes[name + " wide"]) = (foot - top, wide);
                     report.Add($"  {name} {wide:0.##} by {foot - top:0.##}, from {top:0.##} to {foot:0.##}");
-                    if (Math.Abs(foot - top - sizes[name] * grown) > 0.51 || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > 1.01)
+                    // At 100% each size was rounded to a pixel, and that half pixel grows too.
+                    double near = 0.5 * (grown + 1) / VisualTreeHelper.GetDpi(window).DpiScaleY + 0.01;
+                    if (Math.Abs(foot - top - sizes[name] * grown) > near || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > near)
                         throw new InvalidOperationException($"{label}: {name} hasn't grown with the bar.");
                     if (top < -0.01 || foot > bar + 0.01) throw new InvalidOperationException($"{label}: {name} doesn't fit in the bar.");
                 }
@@ -164,14 +166,19 @@ internal static class SelfTestTitleTabs
             window.TestSetToolbarHidden(false);
             await Expect("98se-toolbar", up: false);
             // The app grows, and 98SE's bar with it, with the tabs in the bar and in their own row. No other theme's bar does.
-            window.Width = 1800;
             foreach (double size in new[] { 1, 1.25, 1.5, 2 })
             {
                 grown = size;
                 window.ApplyAppScale(size);
+                window.Width = 1800;   // a new app size fits the window to the screen, and a small screen keeps it there
+                await Settle(window);
                 window.TestSetToolbarHidden(true);
-                await Expect($"98se-{size * 100}-titlebar", up: true);
-                Grown($"98se-{size * 100}-titlebar");
+                if (window.ActualWidth / size >= 895)
+                {
+                    await Expect($"98se-{size * 100}-titlebar", up: true);
+                    Grown($"98se-{size * 100}-titlebar");
+                }
+                else report.Add($"SKIPPED 98se-{size * 100}-titlebar: the screen is too small, the window is {window.ActualWidth:0} wide");
                 window.TestSetToolbarHidden(false);
                 await Expect($"98se-{size * 100}-toolbar", up: false);
                 Grown($"98se-{size * 100}-toolbar");
