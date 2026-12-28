@@ -157,7 +157,8 @@ internal static class SelfTestDialogSize
                 bool fits = was.Width * size <= room.Width && was.Height * size <= room.Height - 60;
                 if (fits && Math.Abs(drawn - size) > 0.01) faults.Add($"{label} fits, but it is drawn at {drawn * 100:0.#}%.");
                 if (drawn <= 1.01 && was.Width * 1.1 < room.Width && was.Height * 1.1 < room.Height) faults.Add($"{label} hasn't grown.");
-                if (fits && (Math.Abs(now.Width - was.Width * size) > 3 || Math.Abs(now.Height - was.Height * size) > 6))
+                // Every line of text rounds to whole pixels at 100% and not above it, so a tall card adds up a few more.
+                if (fits && (Math.Abs(now.Width - was.Width * size) > 3 || Math.Abs(now.Height - was.Height * size) > Math.Max(6, was.Height * size * 0.02)))
                     faults.Add($"{label} is {now.Width:0.#} by {now.Height:0.#}, not {was.Width * size:0.#} by {was.Height * size:0.#}.");
                 if (now.Width > room.Width + 1 || now.Height > room.Height + 1 || dialog.Top < room.Top - 1 || dialog.Top + now.Height > room.Bottom + 1
                     || dialog.Left < room.Left - 1 || dialog.Left + now.Width > room.Right + 1)
