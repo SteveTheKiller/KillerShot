@@ -24,7 +24,7 @@
 - Mark up pictures with arrows, shapes, text, callouts, numbered steps, and highlights, and redact for good
 - Find captures by the text inside them, recognized on your own computer
 - Keep captures in collections with notes, in an album that is always encrypted (SQLCipher, AES-256) and can have a password
-- Record the screen to MP4 or GIF, with system audio and microphone
+- Record the screen to MP4, with system audio and microphone, or to GIF
 - Combine your screen, webcam, pictures, and text into a scene, remove the background behind you, and show it in Teams, Zoom, and other apps as a webcam
 - Read QR codes on your own computer and see where a link really goes before you open it
 - Capture, record, edit, and search the album from the command line
