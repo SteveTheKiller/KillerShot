@@ -90,7 +90,9 @@ Suggests: v4l2loopback-dkms, v4l2loopback-utils, pkexec | policykit-1
 Description: Encrypted screenshot album and virtual camera
  KillerShot captures a region, a window or the whole screen, records the
  screen to MP4 or GIF, stitches scrolling captures and annotates pictures in
- its editor. Captures go in an encrypted library with collections and search.
+ its editor. Captures go in an album with collections and search, encrypted
+ with a key in your desktop's keyring or with a password you set. With neither,
+ a new album is not encrypted.
  .
  Scenes put screens, windows, webcams, pictures and text together, and the
  scene can be a virtual camera for video calls through v4l2loopback.
@@ -141,7 +143,9 @@ Suggests: v4l2loopback, polkit
 %description
 KillerShot captures a region, a window or the whole screen, records the
 screen to MP4 or GIF, stitches scrolling captures and annotates pictures in
-its editor. Captures go in an encrypted library with collections and search.
+its editor. Captures go in an album with collections and search, encrypted
+with a key in your desktop's keyring or with a password you set. With neither,
+a new album is not encrypted.
 
 Scenes put screens, windows, webcams, pictures and text together, and the
 scene can be a virtual camera for video calls through v4l2loopback.
