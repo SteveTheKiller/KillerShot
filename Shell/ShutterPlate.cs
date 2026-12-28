@@ -98,6 +98,8 @@ internal sealed class ShutterPlate : Grid
         Dial = new Turner(this) { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         Timer.Template = Nothing(typeof(Slider), 6);
         Release.Template = Nothing(typeof(Button), 48);
+        NoRing(Timer);
+        NoRing(Release);
         Children.Add(_face);
         _figures = [.. Stops.Select(stop =>
         {
@@ -123,7 +125,90 @@ internal sealed class ShutterPlate : Grid
         SyncTheme();
     }
 
-    // Something to click and to put the focus ring around, and nothing to see.
+    /// <summary>The part somebody went to with the keyboard. A line goes around the lever, wherever it points, or around the
+    /// release. The family's ring would be a box around the whole scale and run through its words.</summary>
+    internal Control? Marked
+    {
+        get;
+        set { if (ReferenceEquals(field, value)) return; field = value; _face.InvalidateVisual(); }
+    }
+
+    private static void NoRing(Control part)
+    {
+#if WINDOWS
+        var none = new Style(typeof(Control));
+        none.Setters.Add(new Setter(Control.TemplateProperty,new ControlTemplate(typeof(Control)) { VisualTree = new FrameworkElementFactory(typeof(Border)) }));
+        part.FocusVisualStyle = none;
+#else
+        part.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Border { IsHitTestVisible = false });
+#endif
+    }
+
+    /// <summary>The mark as dots of one pixel with one left out between them, as 98SE and high contrast show the keyboard. A dashed
+    /// pen can't do it: Windows rounds its gaps shut.</summary>
+    private void DrawDots(DrawingContext dc, double left, double top, double scale)
+    {
+        double k = _shape.LeverScale, angle = _shape.Angle(At) * Math.PI / 180, wide = 11 * k, narrow = 6.5 * k, far = 42 * k;
+        bool round = ReferenceEquals(Marked, Release);
+        double lean = Math.Asin((wide - narrow) / far), line = far * Math.Cos(lean);
+        double back = wide * (Math.PI + 2 * lean), front = narrow * (Math.PI - 2 * lean), ring = 47 * _shape.ReleaseScale;
+        double all = round ? 2 * Math.PI * ring : back + front + 2 * line;
+        // A dot is as many whole pixels as the scale has, and the dots share the last bit of space so none meet where they close.
+        double dot = Math.Max(1, Math.Round(scale)) / scale;
+        int count = (int)(all / (2 * dot));
+        var brush = MarkBrush();
+        for (int i = 0; i < count; i++)
+        {
+            double at = i * all / count, x, y;
+            if (round) (x, y) = (_shape.ReleaseX + ring * Math.Cos(at / ring), _shape.ReleaseY + ring * Math.Sin(at / ring));
+            else
+            {
+                // Along the lever and across it: around the pivot, down one side, around the knob, up the other.
+                double along, across;
+                if (at < back) { double turn = Math.PI / 2 - lean + at / wide; (along, across) = (wide * Math.Cos(turn), wide * Math.Sin(turn)); }
+                else if (at < back + line) { double way = at - back; (along, across) = (wide * Math.Sin(lean) + way * Math.Cos(lean), -wide * Math.Cos(lean) + way * Math.Sin(lean)); }
+                else if (at < back + line + front) { double turn = -Math.PI / 2 + lean + (at - back - line) / narrow; (along, across) = (far + narrow * Math.Cos(turn), narrow * Math.Sin(turn)); }
+                else { double way = at - back - line - front; (along, across) = (far + narrow * Math.Sin(lean) - way * Math.Cos(lean), narrow * Math.Cos(lean) + way * Math.Sin(lean)); }
+                (x, y) = (_shape.LeverX + along * Math.Cos(angle) - across * Math.Sin(angle), _shape.LeverY + along * Math.Sin(angle) + across * Math.Cos(angle));
+            }
+            dc.DrawRectangle(brush, null, new Rect(left + Math.Round((x - dot / 2) * scale) / scale, top + Math.Round((y - dot / 2) * scale) / scale, dot, dot));
+        }
+    }
+
+    private Geometry MarkOutline()
+    {
+        double k = _shape.LeverScale;
+        if (ReferenceEquals(Marked, Release)) return new EllipseGeometry(new Point(_shape.ReleaseX, _shape.ReleaseY), 47 * _shape.ReleaseScale, 47 * _shape.ReleaseScale);
+        // A wide end around the pivot, a narrow one around the knob, and the lines that touch both.
+        double angle = _shape.Angle(At) * Math.PI / 180, wide = 11 * k, narrow = 6.5 * k, far = 42 * k;
+        double ux = Math.Cos(angle), uy = Math.Sin(angle), sin = (wide - narrow) / far, cos = Math.Sqrt(1 - sin * sin);
+        Point Touch(double along, double round, int side) =>
+            new(_shape.LeverX + ux * along + round * (ux * sin - side * uy * cos), _shape.LeverY + uy * along + round * (uy * sin + side * ux * cos));
+        var outline = new StreamGeometry();
+        using (StreamGeometryContext line = outline.Open())
+        {
+            line.BeginFigure(Touch(0, wide, 1), false, true);
+            line.ArcTo(Touch(0, wide, -1), new Size(wide, wide), 0, true, SweepDirection.Clockwise, true, false);
+            line.LineTo(Touch(far, narrow, -1), true, false);
+            line.ArcTo(Touch(far, narrow, 1), new Size(narrow, narrow), 0, false, SweepDirection.Clockwise, true, false);
+        }
+        outline.Freeze();
+        return outline;
+    }
+
+    private SolidColorBrush MarkBrush()
+    {
+        static double Light(uint c)
+        {
+            static double Of(uint part) { double v = (part & 255) / 255.0; return v <= .04045 ? v / 12.92 : Math.Pow((v + .055) / 1.055, 2.4); }
+            return .2126 * Of(c >> 16) + .7152 * Of(c >> 8) + .0722 * Of(c);
+        }
+        double accent = Light(_look.Accent), plate = Light(_look.Plate);
+        uint color = (Math.Max(accent, plate) + .05) / (Math.Min(accent, plate) + .05) >= 3 ? _look.Accent : _look.Ink;
+        return new SolidColorBrush(Color.FromRgb((byte)(color >> 16), (byte)(color >> 8), (byte)color));
+    }
+
+    // Something to click and to have the keyboard, and nothing to see.
     private static ControlTemplate Nothing(Type type, double round)
     {
         var area = new FrameworkElementFactory(typeof(Border));
@@ -145,7 +230,7 @@ internal sealed class ShutterPlate : Grid
         Height = _shape.Height;
         static void Put(FrameworkElement part, double x, double y, double width, double height) =>
             (part.Margin, part.Width, part.Height) = (new Thickness(x, y, 0, 0), width, height);
-        // A little more than the collar, which leaves the focus ring clear of it.
+        // A little more than the collar.
         double r = 48 * _shape.ReleaseScale;
         Put(Release, _shape.ReleaseX - r, _shape.ReleaseY - r, r * 2, r * 2);
         foreach (var part in new[] { Timer, Dial })
@@ -417,6 +502,8 @@ internal sealed class ShutterPlate : Grid
             Put(drawing.Plate);
             Put(drawing.Lever((int)Math.Round(_plate.At * Steps)));
             if (_plate._down) Put(drawing.Pressed);
+            if (_plate.Marked != null && _plate._look.Kind == PlateKind.Flat) _plate.DrawDots(dc, _left, _top, drawing.Scale);
+            else if (_plate.Marked != null) dc.DrawGeometry(null, new Pen(_plate.MarkBrush(), 1.5), _plate.MarkOutline());
         }
     }
 
@@ -439,7 +526,6 @@ internal sealed class ShutterPlate : Grid
             if (!plate.TurnTo(e.GetPosition(plate), dragging: false)) return;
             _turning = true;
             CaptureMouse();
-            plate.Timer.Focus();
             e.Handled = true;
         }
 

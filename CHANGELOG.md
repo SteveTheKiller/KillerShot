@@ -76,6 +76,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - In Capture Settings, Video Settings, the album manager, Scenes and the F1 shortcuts, a scrolled list runs all the way to the edge, and the shadow there lies on its last row from side to side.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - In a picture's right-click card, Tools, Arrange, Zoom level and Image open as tiles with icons instead of lists, and so do Collection previews in the sidebar's card. Line width on the toolbar shows a line of each width.
+- In Scenes, the keys 1 to 9 switch between scenes, on the number pad too. They're shown in the list of scenes.
 - Password boxes look like the other text boxes in every theme.
 - Record is a red dot in a ring, in the tray menu and on the toolbars.
 - A Files tab fades in when it opens and out when you close it, and the others slide to their new places. The Animations switch turns that off.

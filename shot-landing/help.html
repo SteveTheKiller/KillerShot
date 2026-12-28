@@ -286,8 +286,8 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_record_t">Record a scene</span><span class="kbd">Ctrl + R</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p>
 </div></div></div>
-<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_switch_t">Switch scenes</span><span class="kbd">Ctrl + Alt + 1-9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
-<p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with Ctrl+Alt+1 to 9, with a fade, a slide or a cut.</p>
+<div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_switch_t">Switch scenes</span><span class="kbd">1-9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
+<p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with the keys 1 to 9, with a fade, a slide or a cut.</p>
 </div></div></div>
 <div class="acc-item"><button class="acc-head"><span data-i18n="f_sc_sources_t">Shapes, borders and effects</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner">
 <p data-i18n="f_sc_sources_d">Give a picture or your webcam rounded corners or a circle, a border in your color, and its own brightness, contrast and blur. Blur or remove the background behind you, with or without a green screen. Give a webcam a fixed exposure when it makes you too bright. Drop a picture in as a layer or as a new scene.</p>
@@ -385,6 +385,9 @@ base: { Esc:['help','Close a card, go back from the library, or cancel'], F1:['h
   F2:['appt','Edit the selected text or callout'], Tab:['appt','Select the next or previous mark'],
   Del:['appt','Delete the selected mark'], Back:['appt','Delete the selected mark'], Enter:['appt','Finish the text you are typing'],
   Left:['appt','Move the selected mark'], Right:['appt','Move the selected mark'], Up:['appt','Move the selected mark'], Down:['appt','Move the selected mark'],
+  D1:['view','Switch to scene 1 to 9'], D2:['view','Switch to scene 1 to 9'], D3:['view','Switch to scene 1 to 9'],
+  D4:['view','Switch to scene 1 to 9'], D5:['view','Switch to scene 1 to 9'], D6:['view','Switch to scene 1 to 9'],
+  D7:['view','Switch to scene 1 to 9'], D8:['view','Switch to scene 1 to 9'], D9:['view','Switch to scene 1 to 9'],
   Space:['view','Take a picture of the scene'], PrtSc:['file','Capture a region'], Pause:['file','Take a picture of the scene'] },
 ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equals:['view','Zoom in'], Minus:['view','Zoom out'],
   T:['view','Library: new tab'], W:['view','Library: close tab'], Tab:['view','Library: next tab (Shift: previous)'],
@@ -431,7 +434,7 @@ var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keybo
   'Text beside the icons':'kbm_beside', 'Text under the icons':'kbm_under', 'Text only':'kbm_only', 'Film Grain':'kbm_grain',
   'Sidebar on the left':'kbm_sideleft', 'Sidebar on the right':'kbm_sideright', 'Carousel at the top':'kbm_cartop', 'Carousel at the bottom':'kbm_carbottom',
   'Pause or resume a recording':'hk_recpause', 'Discard a recording':'hk_recdiscard',
-  'Take a picture of the scene':'f_sc_still_t', 'Start or stop the camera':'hs_camera', 'Line':'hs_line', 'Fill shapes':'hs_fill', 'Numbered step':'hs_step', 'Callout':'hs_callout',
+  'Take a picture of the scene':'f_sc_still_t', 'Switch to scene 1 to 9':'hk_scene', 'Start or stop the camera':'hs_camera', 'Line':'hs_line', 'Fill shapes':'hs_fill', 'Numbered step':'hs_step', 'Callout':'hs_callout',
   'Paste picture on top':'hs_paste', 'Copy text':'hs_copytext', 'Paste as new picture':'hs_pastenew', 'Select every mark':'hs_selectall',
   'Duplicate the selected marks':'hs_duplicate', 'Move the selection forward or back a layer (Shift for all the way)':'hs_layer',
   'Edit the selected text or callout':'hs_edittext', 'Resize the selected mark (Shift for 10 px)':'hs_resizemark', 'Select the next or previous mark':'hs_nextmark',
@@ -628,7 +631,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">F6</span><span class="d" data-i18n="hk_files">Files</span></div>
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
 <div class="kbd-row"><span class="k">F10</span><span class="d" data-i18n="hk_sides">Album / Virtual camera</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Alt + 1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
+<div class="kbd-row"><span class="k">1 to 9</span><span class="d" data-i18n="hk_scene">Switch to scene 1 to 9</span></div>
 <div class="kbd-row"><span class="k">Ctrl + K</span><span class="d" data-i18n="hs_camera">Start or stop the camera</span></div>
 <div class="kbd-row"><span class="k">Space / Ctrl + T</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + ,</span><span class="d" data-i18n="hs_capset">Capture settings</span></div>
@@ -668,7 +671,7 @@ window.addEventListener('resize', fit);
 <script src="kst-i18n.js?v=20"></script>
 <script src="kst-i18n-ar.js?v=6"></script><script src="kst-i18n-he.js?v=6"></script><script src="kst-i18n-fa.js?v=6"></script><script src="kst-i18n-ur.js?v=6"></script><script src="kst-i18n-hi.js?v=6"></script><script src="kst-i18n-id.js?v=6"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=2"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=2"></script>
+<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=2"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=9"></script>
 <script>

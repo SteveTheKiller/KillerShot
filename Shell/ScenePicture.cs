@@ -27,9 +27,6 @@ public partial class MainWindow
 
     private string TimerText(int seconds) => seconds == 0 ? Loc("Str_CS_Off") : string.Format(CultureInfo.CurrentCulture, Loc("Str_CS_Seconds"), seconds);
 
-    /// <summary>Space means something of its own to a text box, a list, a button and the self timer's lever.</summary>
-    private bool SpaceIsFree => Keyboard.FocusedElement is not { } focused || ReferenceEquals(focused, this) || ReferenceEquals(focused, _scenesPage?.Stage);
-
     private void TakePicture()
     {
         if (!CountingDown) StatusText.Text = "";

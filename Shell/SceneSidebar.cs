@@ -121,7 +121,7 @@ internal sealed class SceneSidebar : Border
         var frame = new Border { Child = picture, BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 0, 5) };
         frame.SetResourceReference(BorderBrushProperty, "CardBorderBrush");
         var lines = new StackPanel { Children = { frame, new TextBlock { Text = scene.Name, TextTrimming = TextTrimming.CharacterEllipsis } } };
-        string keys = index < 9 ? "Ctrl+Alt+" + (index + 1) : "";
+        string keys = index < 9 ? (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
         var live = new TextBlock { FontSize = 11, Margin = new Thickness(5, 0, 0, 0) };
         live.SetResourceReference(TextBlock.TextProperty, "Str_Scene_OnCamera");
         var dot = new System.Windows.Shapes.Ellipse { Width = 7, Height = 7, Fill = OnAir, VerticalAlignment = VerticalAlignment.Center };

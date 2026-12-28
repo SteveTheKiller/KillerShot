@@ -87,6 +87,7 @@ public partial class MainWindow
         _sceneSidebar.NewRequested += OpenNewScene;
         BuildSceneBar();
         ConnectShutter();
+        ConnectSceneKeys();
 
         StateChanged += (_, _) => _scenesPage.Watch();
         ThemeManager.ThemeChanged += RefreshScenes;
@@ -642,9 +643,10 @@ public partial class MainWindow
     private bool HandleSceneKey(Key key, bool ctrl, bool alt, bool shift)
     {
         if (TypingInField() || _scenesPage is not { } page) return false;
-        if (ctrl && alt && !shift && key is >= Key.D1 and <= Key.D9)
+        // Ctrl+Alt with the number is what it was before 2.0.2, and it still works.
+        int index = key is >= Key.D1 and <= Key.D9 ? key - Key.D1 : key is >= Key.NumPad1 and <= Key.NumPad9 && !ctrl && !alt ? key - Key.NumPad1 : -1;
+        if (index >= 0 && !shift && (ctrl && alt || !ctrl && !alt && NumbersAreFree))
         {
-            int index = key - Key.D1;
             if (index < Studio.Set.Scenes.Count) Studio.SwitchTo(Studio.Set.Scenes[index].Id);
             return true;
         }

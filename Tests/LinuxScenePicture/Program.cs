@@ -285,14 +285,128 @@ internal static class Program
         Say("Space on the stage starts the count", Count() != "");
         Press(Key.Escape, PhysicalKey.Escape); Wait(100);
         Say("and Escape calls it off", Count() == "" && Scenes());
-        timer.Focus(); Space();
-        Say("Space on the timer lever does not", timer.IsFocused && Count() == "");
         var row = ((ListBox)Parts.Get(page, "_rows")).GetVisualDescendants().OfType<ListBoxItem>().First();
-        row.Focus(); Space();
-        Say("nor in the list of sources", row.IsFocused && Count() == "");
-        take.Focus(); Space();
-        Say("on the release it presses it once", take.IsFocused && Count() != "");
+        var sidebar = (Control)Parts.Get(window, "_sceneSidebar");
+        ListBoxItem SceneRow(int at) => ((ListBox)Parts.Get(sidebar, "_list")).GetVisualDescendants().OfType<ListBoxItem>().ElementAt(at);
+        object? marked() => Parts.Try(plate, "Marked");
+        CheckBox Box() => ((Panel)Parts.Get(page, "_settings")).GetVisualDescendants().OfType<CheckBox>().First(c => c.IsEffectivelyVisible && c.IsEffectivelyEnabled);
+        void ClickOn(Control part, double x = .5, double y = .5)
+        {
+            part.BringIntoView(); Wait(100);
+            var at = part.TranslatePoint(new Point(part.Bounds.Width * x, part.Bounds.Height * y), window)!.Value;
+            window.MouseMove(at); window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left); Wait(150);
+        }
+        void Shoots(string what, bool also = true)
+        {
+            Space();
+            Say($"Space takes the picture after a click on {what}", Count() != "" && also);
+            Press(Key.Escape, PhysicalKey.Escape); Wait(100);
+        }
+        ClickOn(row); Shoots("a source");
+        ClickOn(SceneRow(0)); Shoots("a scene");
+        ClickOn(row);
+        var box = Box();
+        bool? was = box.IsChecked;
+        ClickOn(box);
+        bool? flipped = Box().IsChecked;
+        Space();
+        Say($"Space takes the picture after a click on a checkbox, and leaves the box alone ({was}, {flipped}, {Box().IsChecked})", Count() != "" && was != flipped && Box().IsChecked == flipped);
         Press(Key.Escape, PhysicalKey.Escape); Wait(100);
+        if (Box().IsChecked != was) ClickOn(Box());
+        ClickOn(row);
+        Click(80, 118);
+        Say("a click on the dial leaves the keyboard where it is", !timer.IsFocused && row.IsFocused && marked() == null);
+        Shoots("the dial");
+        ClickOn(take);
+        Say("a click on the release takes the picture and marks nothing", Count() != "" && marked() == null);
+        Space();
+        Say("Space during the count calls it off and starts no other", Count() == "");
+
+        // With the keyboard the same controls keep Space.
+        bool TabTo(Func<bool> there)
+        {
+            for (int i = 0; i < 60 && !there(); i++) { Press(Key.Tab, PhysicalKey.Tab); Wait(30); }
+            return there();
+        }
+        stage.Focus();
+        Say("Tab gets to a checkbox", TabTo(() => window.FocusManager!.GetFocusedElement() is CheckBox));
+        if (window.FocusManager!.GetFocusedElement() is CheckBox tabbed)
+        {
+            was = tabbed.IsChecked;
+            Space();
+            Say("where Space works the box", tabbed.IsChecked != was && Count() == "");
+            Space();
+        }
+        Say("Tab gets to the lever, and marks it", TabTo(() => timer.IsFocused) && ReferenceEquals(marked(), timer));
+        Space();
+        Say("Space on the lever is not the shutter", timer.IsFocused && Count() == "");
+        // The mark goes around the lever at every stop and through none of the words.
+        void Marks(string name)
+        {
+            Drawn();
+            foreach (bool low in new[] { false, true })
+            {
+                window.Height = low ? 460 : tall; Wait(400); Drawn();
+                foreach (int stop in new[] { 0, 3, 5, 10 })
+                {
+                    timer.Value = stop; Wait(300);
+                    var texts = ((IEnumerable)Parts.Get(plate, "_figures")).Cast<TextBlock>().ToList();
+                    var with = window.CaptureRenderedFrame()!;
+                    if (pictures != null) with.Save(Path.Combine(pictures, $"mark-{name}-{(low ? "low" : "tall")}-{stop}.png"), new PngBitmapEncoderOptions());
+                    Parts.Set(plate, "Marked", null); Wait(150);
+                    var without = window.CaptureRenderedFrame()!;
+                    Parts.Set(plate, "Marked", timer); Wait(100);
+                    var hit = texts.Where(t => Different(with, without, On(t, window), onLetters: true) > 0).Select(t => t.Text).ToList();
+                    Say($"{name}, {(low ? "low" : "tall")}, at {stop}: the lever's mark shows and touches no word ({string.Join(", ", hit)})", Different(with, without, On(plate, window)) > 40 && hit.Count == 0);
+                }
+            }
+            window.Height = tall; Wait(400);
+        }
+        Marks("dark");
+        // In 98SE it's dots.
+        var apply = T("Services.ThemeManager").GetMethods(All).First(m => m.Name == "Apply" && m.GetParameters() is [{ ParameterType.Name: "Theme" }, ..]);
+        void Themed(string theme)
+        {
+            var parameters = apply.GetParameters();
+            apply.Invoke(null, [Enum.Parse(parameters[0].ParameterType, theme), .. parameters.Skip(1).Select(p => p.DefaultValue)]);
+            Wait(400); Drawn();
+        }
+        Themed("SE98");
+        Marks("98SE");
+        Themed("Dark");
+        Delay(10);
+        Say("Tab gets to the release, and marks it", TabTo(() => take.IsFocused) && ReferenceEquals(marked(), take));
+        if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "mark-release.png"), new PngBitmapEncoderOptions());
+        Space();
+        Say("Space on the release presses it once", take.IsFocused && Count() != "");
+        Press(Key.Escape, PhysicalKey.Escape); Wait(100);
+        // The other theme made the list's rows again.
+        ClickOn(((ListBox)Parts.Get(page, "_rows")).GetVisualDescendants().OfType<ListBoxItem>().First());
+        Say("a click anywhere takes the mark away", marked() == null);
+
+        // The numbers go to the scenes.
+        object first = Parts.Get(set, "Current");
+        Parts.Run(set, "AddPicture", file, true); Parts.Run(studio, "Edited"); Wait(500);
+        object second = Parts.Get(set, "Current");
+        bool On1() => ReferenceEquals(Parts.Get(set, "Current"), first);
+        bool On2() => ReferenceEquals(Parts.Get(set, "Current"), second);
+        void Digit(int digit, bool pad = false, RawInputModifiers with = RawInputModifiers.None)
+        {
+            Press((pad ? Key.NumPad0 : Key.D0) + digit, (pad ? PhysicalKey.NumPad0 : PhysicalKey.Digit0) + digit, with, digit.ToString()); Wait(150);
+        }
+        stage.Focus();
+        Digit(1); Say("1 goes to the first scene", On1());
+        Digit(2); Say("2 goes to the second", On2());
+        Digit(9); Say("9 does nothing without a ninth", On2());
+        Digit(1, pad: true); Say("so do the keys of the number pad", On1());
+        ClickOn(SceneRow(1)); Digit(1); Say("after a click on a scene", On1());
+        ClickOn(((ListBox)Parts.Get(page, "_rows")).GetVisualDescendants().OfType<ListBoxItem>().First()); Digit(2); Say("on a source", On2());
+        Click(80, 118); Digit(1); Say("and on the dial", On1());
+        Digit(2, with: RawInputModifiers.Control | RawInputModifiers.Alt); Say("Ctrl+Alt+2 still works", On2());
+        Digit(1, with: RawInputModifiers.Shift); Say("Shift+1 does not", On2());
+        var words2 = SceneRow(1).GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
+        Say($"the list of scenes shows the number ({string.Join(" | ", words2)})", words2.Contains("2") && !words2.Any(t => t?.Contains("Ctrl") == true));
+        if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, "numbers.png"), new PngBitmapEncoderOptions());
         var typing = new TextBox();
         ((Panel)Parts.Get(page, "Actions")).Children.Add(typing);
         Wait(100);
@@ -301,6 +415,11 @@ internal static class Program
         typing.KeyDown += (_, e) => got |= e is { Key: Key.Space, Handled: false };
         typing.Focus(); Space();
         Say("a text box gets it instead", typing.IsFocused && got && Count() == "");
+        Digit(1);
+        Say("and the numbers", typing.IsFocused && On2());
+        Click(80, 118);
+        Say("a click on the dial ends the typing", !typing.IsFocused && stage.IsFocused);
+        Parts.Run(set, "Remove", Parts.Get(second, "Id")); Parts.Run(studio, "Edited"); Wait(300);
         ((Panel)Parts.Get(page, "Actions")).Children.Remove(typing);
         stage.Focus();
         Press(Key.Space, PhysicalKey.Space, RawInputModifiers.Shift, " "); Wait(100);
@@ -450,6 +569,22 @@ internal static class Program
         int Sum(int channel) => Enumerable.Range(0, size * size).Sum(i => pixels[i * 4 + channel]) / (size * size);
         bool blueFirst = picture.Format == Avalonia.Platform.PixelFormat.Bgra8888;
         return (Sum(blueFirst ? 2 : 0), Sum(1), Sum(blueFirst ? 0 : 2));
+    }
+
+    /// <summary>How many pixels of a place differ between two pictures, everywhere or only on the letters of the second: what isn't like the corner.</summary>
+    private static int Different(Bitmap one, Bitmap other, Rect at, bool onLetters = false)
+    {
+        var place = new PixelRect((int)at.X, (int)at.Y, (int)Math.Ceiling(at.Width), (int)Math.Ceiling(at.Height));
+        byte[] Read(Bitmap picture)
+        {
+            byte[] pixels = new byte[place.Width * place.Height * 4];
+            var into = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            picture.CopyPixels(place, into.AddrOfPinnedObject(), pixels.Length, place.Width * 4);
+            into.Free();
+            return pixels;
+        }
+        byte[] a = Read(one), b = Read(other);
+        return Enumerable.Range(0, a.Length / 4).Count(i => (!onLetters || Math.Abs(b[i * 4 + 1] - b[1]) > 45) && !a.AsSpan(i * 4, 4).SequenceEqual(b.AsSpan(i * 4, 4)));
     }
 
     private static void Halves(string file)
