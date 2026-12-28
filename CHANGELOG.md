@@ -52,6 +52,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Windows, the file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept the list empty for 8 seconds and then left most of it out. On Linux, folders bookmarked in KDE are listed too.
 - A second click on the theme or language icon, or on the file picker's sort button, closes its menu instead of opening it again. So does a second right-click on the sidebar's icons.
 - The keyboard map in the F1 shortcuts lights every key KillerShot uses. It left out those with Shift, Alt+Shift, Ctrl+Alt, and Alt with a number.
+- On Windows, closing the F1 shortcuts or About no longer leaves a focus ring over the window when a link in the card had the keyboard.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. The search's magnifier is white on the blue title bar instead of black, and the window buttons are drawn sharp at every display scale.
 - The footer counts the files for as long as Files is open. It could go back to counting captures when KillerShot opened, or after a look at Scenes.
