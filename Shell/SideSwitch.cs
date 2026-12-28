@@ -179,7 +179,9 @@ public partial class MainWindow
         double room = TitleSearchSlot.ActualWidth;
         if (_sideWithWords <= 0 || room <= 0) return;
         double before = TitleSearch.Margin.Left, search = _titleSearchExpanded ? TitleSearchFieldWidth : TitleSearchIconWidth;
-        SayOnSideSwitch(_sideWithWords + before + TitleSearchIconWidth + TitleTabGrab <= room && _sideWithWords + before + search <= room);
+        // The stretch to drag by is for the hand, so it stays the same on the screen in a larger bar.
+        double grab = TitleTabGrab / Math.Max(1, TitleBarScale);
+        SayOnSideSwitch(_sideWithWords + before + TitleSearchIconWidth + grab <= room &&_sideWithWords + before + search <= room);
         ForgetSize(SideSwitch);
         SideSwitch.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         double left = room - SideSwitch.DesiredSize.Width - before;

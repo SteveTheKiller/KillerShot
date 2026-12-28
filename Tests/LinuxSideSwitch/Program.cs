@@ -179,6 +179,30 @@ internal static class Program
         Run(10);
         Say($"a side's tooltip says its name, and F10 on the side that isn't showing ({Tip(album)}, {Tip(camera)})",
             Tip(album) == "Album" && Tip(camera) == "Virtual camera (F10)");
+        // A larger app has a larger bar, and the words stay for as long as they fit with 120 pixels to drag the window by.
+        double Free() => ((Control)Parts.Get(window, "LibrarySettingsButton")).TranslatePoint(default, window)!.Value.X
+            - search.TranslatePoint(new Point(search.Bounds.Width, 0), window)!.Value.X;
+        foreach (double size in new[] { 1, 1.25, 1.5 })
+        {
+            window.Width = 1500; Parts.Run(window, "ApplyAppScale", size, false); Run(30);
+            double withWords = track.TranslatePoint(new Point(track.Bounds.Width, 0), window)!.Value.X - track.TranslatePoint(default, window)!.Value.X;
+            double narrowest = 1500, left = Free();
+            bool wide = Words();
+            for (double width = 1500; width >= Math.Max(640, 640 * size) && Words(); width -= 4)
+            {
+                (narrowest, left) = (width, Free());
+                window.Width = width - 4; Run(4);
+            }
+            Say($"at {size * 100}% the words ({withWords:0} wide) show in a window from {narrowest} on, with {left:0} pixels free there", wide && left is > 110 and < 150);
+            if (pictures == null) continue;
+            foreach (double width in new[] { narrowest, narrowest - 8, 1024, 1500 })
+            {
+                window.Width = width; Run(20);
+                window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, $"size-{size * 100}-{width}.png"), new PngBitmapEncoderOptions());
+                Console.WriteLine($"     {size * 100}% at {width}: words {Words()}, {Free():0} pixels free");
+            }
+        }
+        Parts.Run(window, "ApplyAppScale", 1.0, false); Run(20);
         window.Width = 640; Run(20);
         Parts.Run(window, "SetTitleSearchExpanded", true, false, false); Run(20);
         Say($"the open search field fits beside it in the narrowest window ({search.Bounds.Width:0})",
