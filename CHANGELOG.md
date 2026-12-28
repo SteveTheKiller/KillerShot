@@ -58,7 +58,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the buttons above a scene fit their words after you make the window wider. The words were cut off.
 - On Linux, the row behind the Files tabs keeps the window's color when you change the theme, instead of taking the page's.
 - On KDE Plasma, the tray menu's icons stay readable when the desktop switches from dark to light.
-- A translation file given with `--lang-file` loads even when it has texts KillerShot no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
+- A translation file given with `--lang-file` loads even when it has texts KillerShot no longer uses, and a notice names the ones left out. One such text made it refuse the whole file. On Linux, KillerShot no longer crashes with that option when your account has no file watchers left.
 - On Linux, the letters and marks in every window are smoothed in gray, as on Windows. Dialogs, tooltips and the title bar's buttons had colored edges.
 - On Windows, the window that installs a portable copy lists what installing does on three lines instead of running it together.
 
@@ -69,7 +69,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read. Text boxes and drop-downs are paler than the window around them.
 - The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
 - In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the tabs are drawn the Windows 98 way: both top corners are cut, and the open one overlaps its neighbors.
-- The title bar, the footer, every dialog and the settings windows follow the app size, in every theme. A dialog grows only as far as the screen has room. On Windows, letters are sharp again when you go back to 100%. Thin lines divide the version, Portable and the copyright, and the + for a new Files tab is even at every size.
+- The title bar, the footer, every dialog, the settings windows and tooltips follow the app size, in every theme. A dialog grows only as far as the screen has room. On Windows, letters are sharp again when you go back to 100%. Thin lines divide the version, Portable and the copyright, and the + for a new Files tab is even at every size.
 - In Capture Settings, Video Settings, the album manager, Scenes and the F1 shortcuts, a scrolled list runs all the way to the edge, and the shadow there lies on its last row from side to side.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
 - In a picture's right-click card, Tools, Arrange, Zoom level and Image open as tiles with icons instead of lists, and so do Collection previews in the sidebar's card. Line width on the toolbar shows a line of each width.
