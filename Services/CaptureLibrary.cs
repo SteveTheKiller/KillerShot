@@ -26,9 +26,9 @@ internal sealed record CaptureCollection(long Id, string Name, int Count, long S
 /// instead and Library.key is removed, so nothing opens it without the password. Both changes go
 /// through sqlcipher_export (CaptureLibrary.Password.cs), never PRAGMA rekey.
 ///
-/// The SQLCipher rules from the family apply (KillerHarness "SQLCipher: two traps"): the static
-/// provider with the vendored native, the key in the connection string and never as a PRAGMA
-/// after Open, a forced key check right after Open, and ClearAllPools before any file swap.
+/// The rules every Killer app with SQLCipher follows apply here too: the static provider with the
+/// vendored native, the key in the connection string and never as a PRAGMA after Open, a forced
+/// key check right after Open, and ClearAllPools before any file swap.
 ///
 /// One connection serves the whole app; every use of it holds _gate. Writes that encode images
 /// run off the UI thread. Changed is raised on whichever thread made the change.

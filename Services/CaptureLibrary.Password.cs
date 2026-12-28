@@ -8,7 +8,7 @@ internal static partial class CaptureLibrary
     // ============================================================
     // Password. Ported from Killendar's EventStore.SetPassword, including the two parts that
     // look like ceremony and are not: the forced finalization before the file swap, and
-    // ReplaceWithRetry (KillerHarness "SQLCipher: two traps", rule 3).
+    // ReplaceWithRetry, because a virus scanner can hold the new file for a moment.
     // ============================================================
 
     /// <summary>
