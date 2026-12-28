@@ -47,6 +47,7 @@ public sealed partial class EditorCanvas :
         FlowDirection = FlowDirection.LeftToRight;
         ClipToBounds = true;
         Focusable = true;
+        this.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.PaneFocusStyle;
         Background = Brushes.Transparent;
         UpdateScaling();
         Cursor = Cursors.Cross;

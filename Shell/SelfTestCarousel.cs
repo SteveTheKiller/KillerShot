@@ -35,8 +35,8 @@ internal static class SelfTestCarousel
             {
                 var flow = new CoverFlow { ThumbnailSource = _ => image, Items = items };
                 FrameworkElement control = flow;
-                if (control.FocusVisualStyle == null)
-                    throw new InvalidOperationException("Keyboard-focusable carousel has no visible focus style.");
+                if (control.FocusVisualStyle != KillerFamily.Accessibility.AccessibleControls.PaneFocusStyle)
+                    throw new InvalidOperationException("The carousel is a pane, so only high contrast draws a frame around it.");
                 window = new Window { Content = control, Width = 1000, Height = 500,
                     Left = -20000, Top = -20000, ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual };
                 window.Show();

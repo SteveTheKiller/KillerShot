@@ -171,7 +171,8 @@ internal sealed partial class CoverFlow :
         ImageDrag.AttachCapture(this, point =>
             IndexAt(point) is int index && index < _items.Count ? _items[index] : null, verticalNavigation: false);
         Focusable = true;
-        FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(this);
+        // The picture in the middle is the one the keys work on, so the carousel needs no frame around it.
+        FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.PaneFocusStyle;
         ClipToBounds = true;
         InitScene();
         this.IsVisibleChanged += (_, _) => { Rebuild(); FillBlankCards(); QueueSelectedPreview(); };
