@@ -21,14 +21,14 @@ How-tos and every shortcut are on the [help page](https://killershot.net/help.ht
 - **Files (F6).** Browse folders in tabs with list, icons and details views, the way KillerShell does. Rename, copy, move and recycle files, star your folders, export a listing as CSV or HTML, and open images in the editor.
 - **An editor built for screenshots.** It has pen, highlighter, arrow, line, rectangle, ellipse, fill, text, numbered steps, callouts, redaction and crop, with 50 steps of undo. Exports keep the capture's exact pixel size.
 - **Redaction that sticks.** Redaction is an opaque block, not a blur. Auto redact finds email addresses, card numbers, phone numbers, US Social Security numbers, IP addresses, keys and passwords, and can cover them on every new capture before it is saved or copied.
-- **Text and QR reading.** Copy the text out of a picture or a dragged region with Windows text recognition, and read QR codes with local checks for disguised links. Nothing is sent anywhere.
+- **Text and QR reading.** Copy the text out of a picture or a dragged region with Windows text recognition, and read QR codes with local checks for disguised links. Both run on your own computer.
 - **Scrolling capture.** Pick a region, scroll the page yourself, and KillerShot stitches the result, keeping sticky headers once.
 - **Linked folders.** Link any local folder, mapped drive or network share as a collection. The pictures stay where they are, and Windows' Screenshots folder shows as a live collection beside your own.
 - **Make PDF.** With KillerPDF installed, a folder's or a collection's pictures become one PDF from its right-click card.
 - **Clipboard and files.** Every capture goes to the clipboard as PNG and as a standard bitmap, and can save to a folder as PNG or JPEG, named from a pattern.
 - **Scripts and agents.** A headless command line with JSON output and dependable exit codes covers capture, recording, the album, text and QR reading. Run `KillerShot.exe --help`, or `killershot --help` on Linux, for the commands. KillerMCP gives connected agents the same tools.
 - **Fourteen themes.** Dark with Teal is the default, and Trash Polka puts a tattoo-style ink background behind everything in your accent color. Eight accents, Film Grain on or off, and 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left. F1 shows every shortcut as a list or a keyboard map.
-- **Private by design.** There's no account, no analytics and nothing uploaded. The only network request is the update check against GitHub releases, which you can turn off in App Settings (Ctrl+,).
+- **You decide what you share.** Your captures live in an encrypted album on your own computer, and you choose when one leaves it by pasting, saving or sharing it. KillerShot asks GitHub for the latest release when it starts, and you can turn that off in App Settings (Ctrl+,).
 
 ## Requirements
 

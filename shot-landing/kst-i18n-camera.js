@@ -269,4 +269,46 @@
     // Only the first sentence is new. What follows it, on the database and its key, stays in the older files.
     if (t.app_p1) t.app_p1 = n[7] + t.app_p1.slice(t.app_p1.search(/[.。।۔]/) + 1);
   });
+  // Where captures live and how they are shared: the last line of the front page's note, which is also the card's first bullet,
+  // then the card's heading and its other two bullets.
+  var own = {
+    "es": ["Tus capturas viven en un álbum cifrado en tu propio equipo.", "Tú decides qué compartes", "Tú eliges cuándo sale una: al pegarla, guardarla o compartirla.", "KillerShot puede tapar direcciones de correo, números de tarjeta y contraseñas en cada captura nueva antes de copiarla o guardarla."],
+    "fr": ["Vos captures sont conservées dans un album chiffré sur votre propre ordinateur.", "Vous décidez de ce que vous partagez", "Vous choisissez quand l'une d'elles en sort : en la collant, en l'enregistrant ou en la partageant.", "KillerShot peut masquer les adresses e-mail, les numéros de carte et les mots de passe sur chaque nouvelle capture avant sa copie ou son enregistrement."],
+    "de": ["Ihre Aufnahmen liegen in einem verschlüsselten Album auf Ihrem eigenen Computer.", "Sie entscheiden, was Sie teilen", "Sie bestimmen, wann eine Aufnahme es verlässt: beim Einfügen, Speichern oder Teilen.", "KillerShot kann E-Mail-Adressen, Kartennummern und Passwörter in jeder neuen Aufnahme abdecken, bevor sie kopiert oder gespeichert wird."],
+    "it": ["Le tue catture stanno in un album cifrato sul tuo computer.", "Decidi tu cosa condividere", "Scegli tu quando una ne esce: incollandola, salvandola o condividendola.", "KillerShot può coprire indirizzi email, numeri di carta e password in ogni nuova cattura prima che venga copiata o salvata."],
+    "pt": ["Suas capturas ficam em um álbum criptografado no seu próprio computador.", "Você decide o que compartilhar", "Você escolhe quando uma delas sai: ao colar, salvar ou compartilhar.", "O KillerShot pode cobrir endereços de e-mail, números de cartão e senhas em cada nova captura antes que ela seja copiada ou salva."],
+    "ru": ["Ваши снимки хранятся в зашифрованном альбоме на вашем компьютере.", "Вы решаете, чем делиться", "Вы сами выбираете, когда снимок покинет альбом: при вставке, сохранении или отправке.", "KillerShot может закрывать адреса электронной почты, номера карт и пароли на каждом новом снимке до его копирования или сохранения."],
+    "uk": ["Ваші знімки зберігаються в зашифрованому альбомі на вашому комп'ютері.", "Ви вирішуєте, чим ділитися", "Ви самі обираєте, коли знімок залишить альбом: під час вставлення, збереження чи поширення.", "KillerShot може закривати адреси електронної пошти, номери карток і паролі на кожному новому знімку до його копіювання чи збереження."],
+    "pl": ["Twoje zrzuty są przechowywane w szyfrowanym albumie na Twoim komputerze.", "Ty decydujesz, co udostępniasz", "Ty wybierasz, kiedy zrzut go opuszcza: przy wklejeniu, zapisaniu lub udostępnieniu.", "KillerShot może zakrywać adresy e-mail, numery kart i hasła na każdym nowym zrzucie, zanim zostanie skopiowany lub zapisany."],
+    "cs": ["Vaše snímky jsou uložené v šifrovaném albu ve vašem vlastním počítači.", "Vy rozhodujete, co sdílíte", "Sami určujete, kdy ho některý opustí: vložením, uložením nebo sdílením.", "KillerShot umí na každém novém snímku zakrýt e-mailové adresy, čísla karet a hesla dřív, než se zkopíruje nebo uloží."],
+    "hu": ["A rögzítései egy titkosított albumban vannak, a saját számítógépén.", "Ön dönti el, mit oszt meg", "Ön választja meg, mikor kerül ki onnan egy kép: beillesztéskor, mentéskor vagy megosztáskor.", "A KillerShot minden új rögzítésen le tudja takarni az e-mail-címeket, kártyaszámokat és jelszavakat, mielőtt a kép a vágólapra vagy fájlba kerül."],
+    "sl": ["Tvoji posnetki so v šifriranem albumu v tvojem računalniku.", "Ti odločaš, kaj deliš", "Ti izbereš, kdaj ga posnetek zapusti: ko ga prilepiš, shraniš ali deliš.", "KillerShot lahko na vsakem novem posnetku prekrije e-poštne naslove, številke kartic in gesla, preden se kopira ali shrani."],
+    "sv": ["Dina skärmbilder ligger i ett krypterat album på din egen dator.", "Du bestämmer vad du delar", "Du väljer när en av dem lämnar albumet: när du klistrar in, sparar eller delar den.", "KillerShot kan täcka e-postadresser, kortnummer och lösenord i varje ny skärmbild innan den kopieras eller sparas."],
+    "nb": ["Skjermbildene dine ligger i et kryptert album på din egen datamaskin.", "Du bestemmer hva du deler", "Du velger når et av dem forlater albumet: når du limer inn, lagrer eller deler det.", "KillerShot kan dekke til e-postadresser, kortnumre og passord i hvert nytt skjermbilde før det kopieres eller lagres."],
+    "tr": ["Yakalamalarınız kendi bilgisayarınızdaki şifreli bir albümde durur.", "Neyi paylaşacağınıza siz karar verirsiniz", "Bir yakalamanın albümden ne zaman çıkacağını siz seçersiniz: yapıştırırken, kaydederken veya paylaşırken.", "KillerShot her yeni yakalamadaki e-posta adreslerini, kart numaralarını ve parolaları kopyalanmadan veya kaydedilmeden önce kapatabilir."],
+    "vi": ["Ảnh chụp của bạn nằm trong một album được mã hóa trên chính máy tính của bạn.", "Bạn quyết định chia sẻ gì", "Bạn chọn lúc nào một ảnh rời khỏi album: khi dán, lưu hoặc chia sẻ ảnh đó.", "KillerShot có thể che địa chỉ email, số thẻ và mật khẩu trên mỗi ảnh chụp mới trước khi ảnh được sao chép hoặc lưu."],
+    "id": ["Tangkapan Anda tersimpan dalam album terenkripsi di komputer Anda sendiri.", "Anda yang menentukan apa yang dibagikan", "Anda memilih kapan sebuah tangkapan keluar dari album: saat menempel, menyimpan, atau membagikannya.", "KillerShot dapat menutup alamat email, nomor kartu, dan kata sandi pada setiap tangkapan baru sebelum disalin atau disimpan."],
+    "ja": ["キャプチャは、自分のコンピューターにある暗号化されたアルバムに保存されます。", "共有するものは自分で決める", "アルバムの外に出すタイミングは、貼り付け、保存、共有のいずれも自分で選べます。", "KillerShot は、新しいキャプチャをコピーまたは保存する前に、メールアドレス、カード番号、パスワードを覆い隠せます。"],
+    "ko": ["캡처는 내 컴퓨터에 있는 암호화된 앨범에 보관됩니다.", "무엇을 공유할지는 직접 결정합니다", "붙여 넣기, 저장, 공유 등 캡처를 언제 앨범 밖으로 내보낼지 직접 선택합니다.", "KillerShot은 새 캡처를 복사하거나 저장하기 전에 전자 메일 주소, 카드 번호, 암호를 가릴 수 있습니다."],
+    "zh-cn": ["你的截图保存在自己电脑上的加密相册中。", "分享什么由你决定", "截图何时离开相册由你选择：粘贴、保存或分享时。", "KillerShot 可以在每张新截图被复制或保存之前，盖住其中的电子邮件地址、卡号和密码。"],
+    "zh": ["您的截圖存放在自己電腦上的加密相簿中。", "分享什麼由您決定", "截圖何時離開相簿由您選擇：貼上、儲存或分享時。", "KillerShot 可以在每張新截圖被複製或儲存之前，蓋住其中的電子郵件地址、卡號與密碼。"],
+    "bn": ["আপনার ক্যাপচারগুলো আপনার নিজের কম্পিউটারে একটি এনক্রিপ্টেড অ্যালবামে থাকে।", "কী শেয়ার করবেন, তা আপনিই ঠিক করেন", "কোনো ক্যাপচার কখন অ্যালবামের বাইরে যাবে তা আপনি বেছে নেন: পেস্ট, সেভ বা শেয়ার করার সময়।", "প্রতিটি নতুন ক্যাপচার কপি বা সেভ হওয়ার আগে KillerShot তাতে থাকা ইমেইল ঠিকানা, কার্ড নম্বর ও পাসওয়ার্ড ঢেকে দিতে পারে।"],
+    "hi": ["आपके कैप्चर आपके अपने कंप्यूटर पर एक एन्क्रिप्टेड एल्बम में रहते हैं।", "क्या शेयर करना है, यह आप तय करते हैं", "कोई कैप्चर एल्बम से कब बाहर जाए, यह आप चुनते हैं: पेस्ट करते, सहेजते या शेयर करते समय।", "KillerShot हर नए कैप्चर के कॉपी होने या सहेजे जाने से पहले उसमें ईमेल पते, कार्ड नंबर और पासवर्ड ढक सकता है।"],
+    "kk": ["Түсірілімдеріңіз өз компьютеріңіздегі шифрланған альбомда сақталады.", "Нені бөлісетініңізді өзіңіз шешесіз", "Түсірілімнің альбомнан қашан шығатынын өзіңіз таңдайсыз: қойғанда, сақтағанда немесе бөліскенде.", "KillerShot әр жаңа түсірілім көшірілмей немесе сақталмай тұрып, ондағы электрондық пошта мекенжайларын, карта нөмірлерін және құпиясөздерді жаба алады."],
+    "ar": ["تُحفظ لقطاتك في ألبوم مشفّر على جهازك أنت.", "أنت تقرر ما تشاركه", "تختار متى تخرج اللقطة من الألبوم: عند لصقها أو حفظها أو مشاركتها.", "يستطيع KillerShot تغطية عناوين البريد الإلكتروني وأرقام البطاقات وكلمات المرور في كل لقطة جديدة قبل نسخها أو حفظها."],
+    "he": ["הצילומים שלכם נשמרים באלבום מוצפן במחשב שלכם.", "אתם מחליטים מה לשתף", "אתם בוחרים מתי צילום יוצא מהאלבום: כשמדביקים, שומרים או משתפים אותו.", "KillerShot יכול לכסות כתובות דוא״ל, מספרי כרטיסים וסיסמאות בכל צילום חדש לפני שהוא מועתק או נשמר."],
+    "fa": ["عکس‌های شما در یک آلبوم رمزگذاری‌شده روی رایانه خودتان نگه داشته می‌شوند.", "شما تصمیم می‌گیرید چه چیزی را به اشتراک بگذارید", "شما انتخاب می‌کنید هر عکس کی از آلبوم بیرون برود: هنگام جای‌گذاری، ذخیره یا اشتراک‌گذاری.", "KillerShot می‌تواند در هر عکس تازه، پیش از کپی یا ذخیره شدن، نشانی‌های ایمیل، شماره کارت‌ها و گذرواژه‌ها را بپوشاند."],
+    "ur": ["آپ کے کیپچرز آپ کے اپنے کمپیوٹر پر ایک انکرپٹڈ البم میں رہتے ہیں۔", "کیا شیئر کرنا ہے، یہ آپ طے کرتے ہیں", "کوئی کیپچر البم سے کب باہر جائے، یہ آپ چنتے ہیں: پیسٹ، محفوظ یا شیئر کرتے وقت۔", "KillerShot ہر نئے کیپچر کے کاپی یا محفوظ ہونے سے پہلے اس میں ای میل پتے، کارڈ نمبر اور پاس ورڈ ڈھانپ سکتا ہے۔"]
+  };
+  Object.keys(own).forEach(function (locale) {
+    var t = I18N[locale], n = own[locale];
+    if (!t) return;
+    // The note keeps its first line, on installing and the license. About keeps all but its old last sentence.
+    if (t.hero_note) t.hero_note = t.hero_note.split("<br>")[0] + "<br>" + n[0];
+    if (t.app_p1) t.app_p1 = t.app_p1.replace(/\s*[^.。।۔]+[.。।۔]\s*$/, "");
+    t.f_private_t = n[1];
+    t.f_private_1 = n[0];
+    t.f_private_2 = n[2];
+    t.f_private_3 = n[3];
+  });
 }());

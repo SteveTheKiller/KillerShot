@@ -42,9 +42,11 @@
 .blurb h3 { font-family: var(--kt-font-section); font-size: 15px; font-weight: normal; letter-spacing: .5px; color: var(--accent); margin-bottom: 7px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
 .blurb p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 .blurb-list { list-style: none; }
-.blurb-list li { font-size: 13.5px; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; margin-bottom: 5px; }
+.blurb-list li { font-size: 13.5px; color: var(--muted); line-height: 1.5; padding: 0; padding-inline-start: 16px; position: relative; margin-bottom: 5px; }
 .blurb-list li:last-child { margin-bottom: 0; }
-.blurb-list li::before { content: "\203A"; position: absolute; left: 3px; color: var(--accent); font-weight: 700; }
+.blurb-list li::before { content: "\203A"; position: absolute; left: auto; inset-inline-start: 3px; color: var(--accent); font-weight: 700; }
+.fx-list .blurb-list { margin: 0; }
+.fx-list .blurb-list li { color: var(--text2); line-height: 1.6; }
 
 .hero-grid { display: flex; flex-wrap: wrap; gap: 30px 40px; align-items: center; justify-content: center; margin: 34px auto 0; max-width: 980px; text-align: left; }
 
@@ -395,7 +397,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <div class="tabpanel" data-panel="4" id="grp-4" role="tabpanel" aria-labelledby="grp-tab-4">
 <button class="fx-shot" type="button" data-idx="3"><img src="screenshots/01.jpg" alt="" width="1240" height="788" loading="lazy"></button>
 <div class="fx-list">
-<div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">No account, no analytics and nothing uploaded. Captures stay on your PC unless you paste, save or share them yourself.</p></div>
+<div class="feature-card"><h3 data-i18n="f_private_t">You decide what you share</h3><ul class="blurb-list"><li data-i18n="f_private_1">Your captures live in an encrypted album on your own computer.</li><li data-i18n="f_private_2">You choose when one leaves it: by pasting, saving or sharing it.</li><li data-i18n="f_private_3">KillerShot can cover email addresses, card numbers and passwords on every new capture before it's copied or saved.</li></ul></div>
 <div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fourteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 28 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
 <div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
@@ -404,7 +406,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </section>
 
 <section class="getit">
-<p class="note" data-i18n="hero_note">Install it on Windows or Linux, or run it portable. Free, open source, GPLv3.<br>No account, subscription, or ads.<br>The app sends no usage analytics.</p>
+<p class="note" data-i18n="hero_note">Install it on Windows or Linux, or run it portable. Free, open source, GPLv3.<br>Your captures live in an encrypted album on your own computer.</p>
 </section>
 
 </div>
@@ -471,7 +473,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <script src="kst-i18n-ar.js?v=6"></script><script src="kst-i18n-he.js?v=6"></script><script src="kst-i18n-fa.js?v=6"></script><script src="kst-i18n-ur.js?v=6"></script><script src="kst-i18n-hi.js?v=6"></script><script src="kst-i18n-id.js?v=6"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=1"></script><script src="kst-i18n-shots.js?v=1"></script>
+<script src="kst-i18n-scenes.js?v=3"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=2"></script><script src="kst-i18n-shots.js?v=1"></script>
 <script src="killersetup.js?v=1" data-app="KillerShot"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=9"></script>
