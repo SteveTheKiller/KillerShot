@@ -90,6 +90,7 @@ public partial class App : Application
             Controls.MotifDiskCache.Root = null;
         }
 
+        if (SelfTestScenePanel.TryRun(e.Args)) return;
         if (SelfTestThemeDump.TryRun(e.Args)) return;
         if (SelfTestThemeMotif.TryRun(e.Args)) return;
         if (SelfTestNovemberInstall.TryRun(e.Args)) return;

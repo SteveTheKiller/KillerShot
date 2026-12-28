@@ -46,6 +46,52 @@ namespace KillerShot.Shell
             LeaveScenes();
         }
 
+#if WINDOWS
+        /// <summary>The panel's settings scroll above the shutter release, on one and the same surface. So the surface is as light
+        /// right above that edge as right below it, wherever the settings are scrolled to, and only the settings fade out there.</summary>
+        internal async Task TestScenePanelEdge(string picturesPath)
+        {
+            if (!_scenesShown) ShowScenes();
+            if (Studio.Set.Scenes.Count == 0) { Studio.Set.Add(CreateScene(SceneLayoutNames[0].Item1, "Scene")); Studio.Edited(); }
+            _scenesPage!.Select(Studio.Set.Current!.Sources[^1].Id);
+            for (int i = 0; i < 100 && !_scenesPage.Plate.Drawn; i++) await Task.Delay(100);
+            await Task.Delay(300);
+            var problems = new List<string>();
+            var plate = _scenesPage!.Plate;
+            var foot = (Grid)plate.Parent;
+            var scroll = foot.Children.OfType<ScrollViewer>().Single();
+            if (scroll.ScrollableHeight < 60) throw new InvalidOperationException($"The Scenes panel has only {scroll.ScrollableHeight:0} to scroll, too little to test its edge.");
+            bool fades = TryFindResource("EdgeFadeOpacity") is not double strength || strength > 0;
+            foreach (double at in new[] { 0, scroll.ScrollableHeight / 2, scroll.ScrollableHeight })
+            {
+                scroll.ScrollToVerticalOffset(at);
+                await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                var picture = TestRenderScene();
+                var png = new System.Windows.Media.Imaging.PngBitmapEncoder { Frames = { System.Windows.Media.Imaging.BitmapFrame.Create(picture) } };
+                using (var file = System.IO.File.Create($"{picturesPath}-{(at == 0 ? "top" : at < scroll.ScrollableHeight ? "middle" : "end")}.png")) png.Save(file);
+                double scale = picture.DpiX / 96;
+                var edge = scroll.TranslatePoint(new Point(0, scroll.ActualHeight), (UIElement)Content);
+                // The strip left of the settings and the plate, whose margins are 14.
+                double Light(double top)
+                {
+                    int wide = (int)(9 * scale), high = (int)(8 * scale);
+                    var pixels = new byte[wide * high * 4];
+                    picture.CopyPixels(new Int32Rect((int)((edge.X + 3) * scale), (int)((edge.Y + top) * scale), wide, high), pixels, wide * 4, 0);
+                    return pixels.Where((_, i) => i % 4 != 3).Average(p => (double)p);
+                }
+                double above = Light(-9), below = Light(1);
+                if (Math.Abs(above - below) > 4) problems.Add($"The Scenes panel is {above:0.0} light above its shutter release and {below:0.0} beside it, scrolled to {at:0}.");
+                var viewport = (UIElement)scroll.Template.FindName("PART_ScrollContentPresenter", scroll);
+                var stops = (viewport.OpacityMask as System.Windows.Media.LinearGradientBrush)?.GradientStops;
+                bool top = stops is { Count: > 0 } && stops[0].Color.A == 0, bottom = stops is { Count: > 0 } && stops[^1].Color.A == 0;
+                if (top != (fades && at > 0) || bottom != (fades && at < scroll.ScrollableHeight))
+                    problems.Add($"Scrolled to {at:0} of {scroll.ScrollableHeight:0}, the Scenes panel fades at the top: {top}, at the bottom: {bottom}.");
+            }
+            scroll.ScrollToTop();
+            if (problems.Count > 0) throw new InvalidOperationException(string.Join(" ", problems));
+        }
+#endif
+
         /// <summary>With nothing going on, the page may not lay itself out over and over: that costs a processor for as long
         /// as it is open. Gives how often it did in two seconds.</summary>
         internal async Task<int> TestScenesRest()
