@@ -95,7 +95,6 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands { display: grid; grid-template-columns: 56px max-content; justify-content: center; align-items: center; gap: 2px 12px; width: 100%; margin: 0; text-align: center; }
 .package-commands .terminal-icon { width: 56px; height: 56px; }
 .package-commands pre { min-width: 0; margin: 0 auto; padding: 2px 10px; border: 0; border-radius: 3px; background: rgba(0, 0, 0, 0.22); color: var(--text); overflow-x: auto; }
-.package-commands pre:only-of-type { grid-row: 1 / span 2; }
 .package-commands code { font: 13px/1.6 Consolas, 'Courier New', monospace; white-space: pre; user-select: all; }
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
@@ -244,6 +243,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 <div class="package-commands">
 <img class="terminal-icon" src="brand/killerterminal.png" alt="KillerTerminal" width="56" height="56">
+<pre><code><span class="manager">winget</span> <span class="verb">install</span> killershot</code></pre>
 <pre><code><span class="manager">choco</span> <span class="verb">install</span> killershot</code></pre>
 </div>
 <p class="kset-only"><span data-i18n="kset_only">Only KillerShot, without KillerSetup</span><a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot.exe"><bdi dir="ltr">KillerShot.exe</bdi></a><a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-x86_64.AppImage"><bdi dir="ltr">AppImage</bdi></a><a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-amd64.deb"><bdi dir="ltr">.deb</bdi></a><a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.rpm"><bdi dir="ltr">.rpm</bdi></a><a href="https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot-linux-x86_64.tar.gz"><bdi dir="ltr">.tar.gz</bdi></a></p>
