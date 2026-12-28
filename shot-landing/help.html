@@ -40,6 +40,10 @@ html[dir="rtl"] .acc-head > span:first-child { margin-right: 0; margin-left: aut
 .acc-body code { font-family: Consolas, monospace; font-size: 12.5px; background: var(--panel); padding: 1px 6px; border-radius: 4px; color: var(--text); }
 .acc-body .spec-table { margin: 10px 0 12px; }
 .acc-body .cli-demo, .acc-body .codeblock { margin: 10px 0 12px; }
+/* The color of the code in the text around it, in every theme, never the pane's own. */
+html[data-theme] body .content .acc-body .cli-demo { background-color: var(--panel); }
+html[data-theme="light"] .acc-body .cli-demo { color: var(--text); }
+html[data-theme="light"] .acc-body .cli-demo .arg { color: var(--text2); }
 .kbd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
 .kbd-col { min-width: 0; }
 .kbd-group { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; row-gap: 6px; align-items: baseline; margin-bottom: 22px; }
