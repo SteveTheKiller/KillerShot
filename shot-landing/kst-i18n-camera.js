@@ -261,13 +261,45 @@
     if (!t) return;
     t.page_index_title = n[0];
     t.page_index_description = n[1];
-    t.tagline = n[2];
     t.f_sc_camera_t = n[3];
     t.page_tech_description = n[4];
     t.page_help_description = n[5];
     t.about_sub = n[6];
     // Only the first sentence is new. What follows it, on the database and its key, stays in the older files.
     if (t.app_p1) t.app_p1 = n[7] + t.app_p1.slice(t.app_p1.search(/[.。।۔]/) + 1);
+  });
+  // The front page's tagline. It replaces the longer first lines, the third entry of the first table, which no page shows.
+  var taglines = {
+    "es": "Estudio de captura de pantalla para Windows y Linux, con editor de imágenes, álbum cifrado y cámara virtual para tus reuniones.",
+    "fr": "Studio de capture d'écran pour Windows et Linux, avec un éditeur d'images, un album chiffré et une caméra virtuelle pour vos réunions.",
+    "de": "Screenshot-Studio für Windows und Linux, mit Bildeditor, verschlüsseltem Album und virtueller Kamera für Ihre Besprechungen.",
+    "it": "Studio di cattura dello schermo per Windows e Linux, con un editor di immagini, un album cifrato e una videocamera virtuale per le tue riunioni.",
+    "pt": "Estúdio de captura de tela para Windows e Linux, com editor de imagens, álbum criptografado e câmera virtual para suas reuniões.",
+    "sv": "Studio för skärmbilder på Windows och Linux, med bildredigerare, krypterat album och virtuell kamera för dina möten.",
+    "nb": "Skjermbildestudio for Windows og Linux, med bilderedigering, kryptert album og virtuelt kamera til møtene dine.",
+    "pl": "Studio do przechwytywania ekranu dla systemów Windows i Linux, z edytorem obrazów, szyfrowanym albumem i wirtualną kamerą na spotkania online.",
+    "cs": "Studio pro snímání obrazovky ve Windows a Linuxu, s editorem obrázků, šifrovaným albem a virtuální kamerou pro vaše schůzky.",
+    "sl": "Studio za zajem zaslona za Windows in Linux, z urejevalnikom slik, šifriranim albumom in navidezno kamero za tvoje sestanke.",
+    "hu": "Képernyőfelvételi stúdió Windowsra és Linuxra, képszerkesztővel, titkosított albummal és virtuális kamerával az értekezletekhez.",
+    "tr": "Windows ve Linux için ekran yakalama stüdyosu: resim düzenleyici, şifreli albüm ve toplantılarınız için sanal kamera.",
+    "ru": "Студия захвата экрана для Windows и Linux с редактором изображений, зашифрованным альбомом и виртуальной камерой для ваших встреч.",
+    "uk": "Студія захоплення екрана для Windows і Linux з редактором зображень, зашифрованим альбомом і віртуальною камерою для ваших зустрічей.",
+    "kk": "Windows пен Linux жүйелеріне арналған экран түсіру студиясы: сурет редакторы, шифрланған альбом және кездесулеріңізге арналған виртуалды камера.",
+    "vi": "Studio chụp màn hình cho Windows và Linux, có trình chỉnh sửa ảnh, album được mã hóa và camera ảo cho các cuộc họp của bạn.",
+    "id": "Studio tangkapan layar untuk Windows dan Linux, dengan editor gambar, album terenkripsi, dan kamera virtual untuk rapat Anda.",
+    "zh": "適用於 Windows 和 Linux 的螢幕擷取工作室，內建圖片編輯器、加密相簿，以及開會用的虛擬攝影機。",
+    "zh-cn": "适用于 Windows 和 Linux 的屏幕截图工作室，内置图片编辑器、加密相册，以及开会用的虚拟摄像头。",
+    "ja": "Windows と Linux のための画面キャプチャスタジオ。画像エディター、暗号化アルバム、会議で使える仮想カメラを備えています。",
+    "ko": "Windows와 Linux를 위한 화면 캡처 스튜디오. 이미지 편집기, 암호화된 앨범, 회의용 가상 카메라를 갖추고 있습니다.",
+    "bn": "Windows ও Linux-এর জন্য স্ক্রিন ক্যাপচার স্টুডিও, সঙ্গে আছে ছবি সম্পাদক, এনক্রিপ্টেড অ্যালবাম এবং আপনার মিটিংয়ের জন্য ভার্চুয়াল ক্যামেরা।",
+    "hi": "Windows और Linux के लिए स्क्रीन कैप्चर स्टूडियो, जिसमें इमेज एडिटर, एन्क्रिप्टेड एल्बम और आपकी मीटिंग के लिए वर्चुअल कैमरा है।",
+    "ar": "استوديو لالتقاط الشاشة على Windows وLinux، مع محرر صور وألبوم مشفّر وكاميرا افتراضية لاجتماعاتك.",
+    "he": "סטודיו לצילום מסך ל-Windows ול-Linux, עם עורך תמונות, אלבום מוצפן ומצלמה וירטואלית לפגישות שלכם.",
+    "fa": "استودیوی عکس‌برداری از صفحه برای Windows و Linux، با ویرایشگر تصویر، آلبوم رمزگذاری‌شده و دوربین مجازی برای جلسه‌های شما.",
+    "ur": "Windows اور Linux کے لیے اسکرین کیپچر اسٹوڈیو، جس میں تصویر ایڈیٹر، انکرپٹڈ البم اور آپ کی میٹنگز کے لیے ورچوئل کیمرہ ہے۔"
+  };
+  Object.keys(taglines).forEach(function (locale) {
+    if (I18N[locale]) I18N[locale].tagline = taglines[locale];
   });
   // Where captures live and how they are shared: the last line of the front page's note, which is also the card's first bullet,
   // then the card's heading and its other two bullets.
