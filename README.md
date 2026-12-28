@@ -9,6 +9,12 @@
 
 [Download KillerShot.exe](https://github.com/SteveTheKiller/KillerShot/releases/latest/download/KillerShot.exe) from the latest release. It runs portable, installs per user or for everyone from its footer badge, or installs machine-wide with `KillerShot.exe /silent` from an elevated prompt.
 
+WinGet:
+
+```powershell
+winget install killershot
+```
+
 How-tos and every shortcut are on the [help page](https://killershot.net/help.html). The capture and recording pipelines, album encryption, DPI handling and encoder limits are on the [technical page](https://killershot.net/technical.html).
 
 ## Features
