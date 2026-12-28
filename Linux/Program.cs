@@ -204,7 +204,7 @@ static class Program
             foreach (var (name, face) in new[]
             {
                 ("Segoe UI", "avares://KillerShot/Fonts/#Killer Sans UI"), ("Microsoft Sans Serif", "Liberation Sans"),
-                ("Consolas", "Liberation Mono"), ("Courier New", "Liberation Mono"),
+                ("Consolas", KillerFamily.Controls.CodeFont.Pick(installed)), ("Courier New", KillerFamily.Controls.CodeFont.Pick(installed)),
             })
                 if (!installed.Contains(name)) faces[name] = new(face);
             return new() { DefaultFamilyName = "avares://KillerShot/Fonts/#Killer Sans UI", FontFamilyMappings = faces };
