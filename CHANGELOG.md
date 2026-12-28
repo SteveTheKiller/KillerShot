@@ -6,6 +6,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 
 ### Security
 - On Linux, pictures you drag or send from the album to another program no longer go through the shared temp folder, where other accounts on the PC could read them. The ones an earlier version left there are deleted once they're a day old.
+- On Linux without a desktop keyring, the album page says that your captures aren't encrypted and has a button to set a password. Only the album manager said so, and recordings were offered "the encrypted library" anyway.
 - On Linux, quitting deletes every decrypted copy KillerShot made of your album's pictures and recordings, and only your account can open the folders they're in. They stayed on the disk.
 
 ### Fixed
@@ -39,6 +40,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, the Orca screen reader speaks KillerShot's messages, such as a paused recording, names each control as you move to it with the keyboard, and reads a button by its caption instead of its tooltip. The arrow keys walk the language and theme menus from the first press. On Windows too, a capture waiting for review, copied text and the progress of a scrolling capture are announced.
 - On Linux, KillerShot tells you in your own language what to install when a recording, a scene or the camera can't start, and what to do when the desktop refuses a capture. On a desktop without notifications, its warnings come in a small window instead of getting lost.
 - On Linux, a click on the tray icon stops a running recording, and the icon's tooltip says that one runs. Stop works while the camera waits for your password, and Properties in Files no longer freezes the window.
+- On Linux, a password box no longer opens an input method's word list as you type. To use a password with Chinese or other such characters, paste it.
 - On Linux, closing App, Capture or Video Settings no longer takes the keyboard from the search box while you type.
 - On Linux, the tooltip of a button at the bottom of the screen opens above the pointer. It covered the button and took the click. Under Wayland you can also click a row that a tooltip covers.
 - On Linux with Wayland, such as on GNOME, the window has a shadow around it, as on Windows.

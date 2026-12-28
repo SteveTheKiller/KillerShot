@@ -320,7 +320,7 @@ internal sealed class VideoController
         else if (captureWarning != null)
             _showWarning(Loc("Str_Tray_VideoSavedTitle"), Path.GetFileName(published) + "\n" + captureWarning.Message);
         else if (VideoSettings.Notify && !open)
-            _tray.ShowInfo(Loc("Str_Tray_VideoSavedTitle"), stored != null ? Loc("Str_Rec_SavedToLibrary") : Path.GetFileName(published),
+            _tray.ShowInfo(Loc("Str_Tray_VideoSavedTitle"), stored != null ? RecordingStorage.Text("Str_Rec_SavedToLibrary") : Path.GetFileName(published),
                 stored != null ? () => App.Instance.ShowEditor() : () => ShowInFolder(published));
         if (!open) return;
         try

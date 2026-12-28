@@ -265,31 +265,59 @@ namespace KillerShot.Shell
 
         private bool _pendingShown;
         private bool _pendingWithPage;   // back from Files: the notice is there with the page, as a page switch is instant
-        private int _pendingSlide;   // the newest one; an older one that ends late does nothing
+        private bool _plainShown;
+        private readonly Dictionary<Border, int> _noticeSlides = [];   // each notice's newest one; an older one that ends late does nothing
 
-        /// <summary>The notice of captures that wait to be saved, or none. It slides open and shut above the album, which
-        /// gives way to it.</summary>
+        /// <summary>The notice of captures that wait to be saved, or none.</summary>
         private void ShowPending(int count, bool animate = true)
         {
             bool show = count > 0;
             if (show) PendingText.Text = string.Format(CultureInfo.CurrentCulture, Loc("Str_Lib_Pending"), count);
             if (show == _pendingShown && animate) return;
             _pendingShown = show;
-            int slide = ++_pendingSlide;
-            double from = PendingBar.IsVisible ? PendingBar.ActualHeight : 0;
+            ShowNotice(PendingBar, show, animate);
+        }
+
+        private const string PlainNoticeSetting = "PlainAlbumNotice";
+
+        /// <summary>The notice that this album is not encrypted, until a password is set or Not now is clicked.</summary>
+        private void ShowPlain(bool plain, bool animate = true)
+        {
+            bool show = plain && Settings.Get(PlainNoticeSetting) != "0";
+            if (show == _plainShown) return;
+            _plainShown = show;
+            ShowNotice(PlainBar, show, animate);
+        }
+
+        /// <summary>The notice's Set a password was clicked.</summary>
+        public event Action? PasswordRequested;
+
+        private void PlainPassword_Click(object sender, RoutedEventArgs e) => PasswordRequested?.Invoke();
+
+        private void PlainNotNow_Click(object sender, RoutedEventArgs e)
+        {
+            Settings.Set(PlainNoticeSetting, "0");
+            ShowPlain(false);
+        }
+
+        /// <summary>A notice slides open and shut above the album, which gives way to it.</summary>
+        private void ShowNotice(Border bar, bool show, bool animate)
+        {
+            int slide = _noticeSlides[bar] = _noticeSlides.GetValueOrDefault(bar) + 1;
+            double from = bar.IsVisible ? bar.ActualHeight : 0;
             Settle();
             if (!animate || !IsVisible || !Anim.Enabled) return;
-            PendingBar.Visibility = Visibility.Visible;
+            bar.Visibility = Visibility.Visible;
             UpdateLayout();   // before the next frame, so its full height is known and never seen
-            var line = SizeSlide.Line(from, show ? PendingBar.ActualHeight : 0);
-            line.Completed += (_, _) => { if (slide == _pendingSlide) Settle(); };
-            PendingBar.BeginAnimation(HeightProperty, line);
+            var line = SizeSlide.Line(from, show ? bar.ActualHeight : 0);
+            line.Completed += (_, _) => { if (slide == _noticeSlides[bar]) Settle(); };
+            bar.BeginAnimation(HeightProperty, line);
 
             void Settle()
             {
-                PendingBar.BeginAnimation(HeightProperty, null);
-                PendingBar.Height = double.NaN;
-                PendingBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+                bar.BeginAnimation(HeightProperty, null);
+                bar.Height = double.NaN;
+                bar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             }
         }
 
@@ -302,7 +330,8 @@ namespace KillerShot.Shell
                 _listingWork.Cancel();
                 _dirty = false;
                 HideBusy();
-                ShowPending(0, animate: false);   // the album's notice, on the page that just left
+                ShowPending(0, animate: false);   // the album's notices, on the page that just left
+                ShowPlain(false, animate: false);
                 _pendingWithPage = true;
                 UpdateFilesCount();
                 if (Files.Navigation.CurrentFolder.Length == 0)
@@ -352,6 +381,7 @@ namespace KillerShot.Shell
             if (!startup.IsOpen)
             {
                 _listingWork.Cancel();
+                ShowPlain(false, animate: false);
                 ShowLock();
                 return;
             }
@@ -374,6 +404,7 @@ namespace KillerShot.Shell
             _albumCollections = listing.AlbumCollections;
             _folderItems = listing.FolderItems;
             _linkedFolders = listing.LinkedFolders;
+            ShowPlain(!listing.Encrypted, animate: false);   // with the page
             int total = listing.Total;
             FileBrowser.ResetMissingSources(SourceExists);
             FileBrowser.RefreshTitles();
@@ -1129,7 +1160,7 @@ namespace KillerShot.Shell
                 // A file in a folder collection: the folder keeps it, so no collections or notes,
                 // only a way into the encrypted library.
                 keep.Add(Tile("explorer", "\uE838", "Str_Lib_ShowInExplorer", "Ctrl+E", () => ShowInExplorer(item)));
-                if (video) keep.Add(Tile("tolibrary", "\uE8F1", "Str_Rec_MoveToLibrary", null, () => MoveVideoToLibrary(item), shortKey: "Str_Card_ToLibraryShort"));
+                if (video) keep.Add(Tile("tolibrary", "\uE8F1", RecordingStorage.TextKey("Str_Rec_MoveToLibrary"), null, () => MoveVideoToLibrary(item), shortKey: "Str_Card_ToLibraryShort"));
                 else keep.Add(Tile("tolibrary", "\uE8F1", "Str_Lib_AddToLibrary", null, () => AddToLibrary(item), shortKey: "Str_Card_ToLibraryShort"));
             }
             else
@@ -1480,7 +1511,7 @@ namespace KillerShot.Shell
             try
             {
                 var result = await RecordingStorage.MoveToLibraryAsync(path, item.Taken);
-                StatusMessage?.Invoke(result.Warning(path) ?? Loc("Str_Rec_SavedToLibrary"));
+                StatusMessage?.Invoke(result.Warning(path) ?? RecordingStorage.Text("Str_Rec_SavedToLibrary"));
             }
             catch (VideoTooLargeException) { StatusMessage?.Invoke(string.Format(Loc("Str_Rec_TooLarge"), RecordingStorageDialog.ShortFolder(Path.GetDirectoryName(path)!))); }
             catch (RecordingNotRetainedException) { StatusMessage?.Invoke(string.Format(Loc("Str_Rec_NotRetained"), RecordingStorageDialog.ShortFolder(Path.GetDirectoryName(path)!))); }

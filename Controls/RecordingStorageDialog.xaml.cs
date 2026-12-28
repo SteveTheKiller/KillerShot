@@ -26,6 +26,13 @@ namespace KillerShot.Controls
             if (!DialogChrome.SetTitleIcon(TitleIcon))
                 TitleIcon.Visibility = Visibility.Collapsed;
             FolderDetail.Text = string.Format(LocaleManager.Loc("Str_Rec_FolderDetail"), ShortFolder(Path.GetDirectoryName(recording) ?? ""));
+            if (!RecordingStorage.Encrypted)
+            {
+                LibraryMark.Text = "\uE8F1";   // the library's own mark, not a padlock
+                LibraryTitle.Text = RecordingStorage.Text("Str_Rec_LibraryTitle");
+                LibraryDetail.Text = RecordingStorage.Text("Str_Rec_LibraryDetail");
+                System.Windows.Automation.AutomationProperties.SetName(LibraryChoice, LibraryTitle.Text);
+            }
             Poster.Source = VideoCaptures.Poster(recording, 256);
             var (_, _, duration) = VideoCaptures.Probe(recording);
             if (duration > TimeSpan.Zero)

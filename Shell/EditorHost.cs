@@ -492,6 +492,7 @@ namespace KillerShot.Shell
             Library.ViewChanged += SyncContentPane;
             Library.ViewChanged += SyncStripPane;
             Library.StatusMessage += text => StatusText.Text = text;
+            Library.PasswordRequested += () => LibraryPassword_Click(Library, new RoutedEventArgs());
             Library.LinkRequested += (payload, anchor) => ShowPayloadCard(payload, anchor, Loc("Str_Ocr_Links"));
         }
 

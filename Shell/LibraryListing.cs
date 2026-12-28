@@ -18,6 +18,9 @@ internal sealed record LibraryListing(IReadOnlyList<CaptureItem> Items, IReadOnl
     /// so grouping by collection does not list the folders again.</summary>
     internal IReadOnlyList<LinkedFolderListing> LinkedFolders { get; init; } = [];
 
+    /// <summary>False for a Linux album that neither a keyring nor a password protects.</summary>
+    internal bool Encrypted { get; init; } = true;
+
     internal static LibraryListing Read(string source, string search)
     {
         var collections = CaptureLibrary.Collections();
@@ -47,6 +50,6 @@ internal sealed record LibraryListing(IReadOnlyList<CaptureItem> Items, IReadOnl
             .Select(folder => new LinkedFolderListing(folder.Source, folder.Name, FolderCaptures.LinkedItems(folder.Source, words)))
             .ToList();
         bool linkedPhotos = linked.Any(folder => folder.Members.Count > 0);
-        return new(items, collections, folderItems, total, linkedPhotos) { AlbumCollections = album, LinkedFolders = linked };
+        return new(items, collections, folderItems, total, linkedPhotos) { AlbumCollections = album, LinkedFolders = linked, Encrypted = CaptureLibrary.IsEncrypted };
     }
 }

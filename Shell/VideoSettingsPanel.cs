@@ -66,9 +66,9 @@ namespace KillerShot.Shell
             VideoCopyToggle.IsChecked = VideoSettings.CopyFile;
             VideoNotifyToggle.IsChecked = VideoSettings.Notify;
             VideoShowRecordingsToggle.IsChecked = FolderCaptures.RecordingsEnabled;
-            Fill(VideoStorageCombo, [Item(Loc("Str_VS_KeepFolder"), RecordingStorage.Folder), Item(Loc("Str_VS_KeepLibrary"), RecordingStorage.Library)],
+            Fill(VideoStorageCombo, [Item(Loc("Str_VS_KeepFolder"), RecordingStorage.Folder), Item(RecordingStorage.Text("Str_VS_KeepLibrary"), RecordingStorage.Library)],
                 RecordingStorage.Choice ?? RecordingStorage.Folder);
-            VideoStorageNote.Text = Loc(RecordingStorage.Choice == RecordingStorage.Library ? "Str_Rec_LibraryDetail" : "Str_VS_KeepFolderNote");
+            VideoStorageNote.Text = RecordingStorage.Text(RecordingStorage.Choice == RecordingStorage.Library ?"Str_Rec_LibraryDetail" : "Str_VS_KeepFolderNote");
             VideoFolderBox.Text = VideoSettings.OutputFolder;
             VideoFileNameBox.Text = VideoSettings.FileNamePattern;
             _syncingVideo = false;
@@ -100,7 +100,7 @@ namespace KillerShot.Shell
             else if (sender == VideoStorageCombo && tag is string storage)
             {
                 RecordingStorage.Choice = storage;
-                VideoStorageNote.Text = Loc(storage == RecordingStorage.Library ? "Str_Rec_LibraryDetail" : "Str_VS_KeepFolderNote");
+                VideoStorageNote.Text = RecordingStorage.Text(storage == RecordingStorage.Library ? "Str_Rec_LibraryDetail" : "Str_VS_KeepFolderNote");
             }
             RefreshVideoFormatUi();
         }

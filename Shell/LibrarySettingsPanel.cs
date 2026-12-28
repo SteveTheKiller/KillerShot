@@ -410,11 +410,13 @@ namespace KillerShot.Shell
             {
                 await AlbumWorkAsync(() => { CaptureLibrary.SetPassword(password); return true; });
                 RefreshLibraryStatus();
+                Library.Reload();   // its notice of an unencrypted album comes and goes with the password
             }
             catch (Exception ex)
             {
                 RefreshLibraryStatus(string.Format(Loc("Str_CS_PasswordFailed"), ex.Message));
             }
+            if (_albumsDialog == null) StatusText.Text = LibraryStatusText.Text;   // asked for on the library page
         }
 
         /// <summary>Reads every capture's text again, for example after adding a recognition language.</summary>

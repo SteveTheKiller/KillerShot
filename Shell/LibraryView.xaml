@@ -105,15 +105,28 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- The frame is what slides (ShowPending), so the margin comes and goes with it. -->
-        <Border x:Name="PendingBar" ClipToBounds="True" Visibility="Collapsed">
-            <DockPanel Margin="16,12,16,0" VerticalAlignment="Top">
-                <Button x:Name="RetryPendingBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_Lib_Retry}"
-                        Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" Click="RetryPending_Click"/>
-                <TextBlock x:Name="PendingText" Foreground="{DynamicResource TextBrush}" FontSize="12"
-                           TextWrapping="Wrap" VerticalAlignment="Center"/>
-            </DockPanel>
-        </Border>
+        <!-- The frame is what slides (ShowNotice), so the margin comes and goes with it. -->
+        <StackPanel>
+            <Border x:Name="PendingBar" ClipToBounds="True" Visibility="Collapsed">
+                <DockPanel Margin="16,12,16,0" VerticalAlignment="Top">
+                    <Button x:Name="RetryPendingBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_Lib_Retry}"
+                            Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" Click="RetryPending_Click"/>
+                    <TextBlock x:Name="PendingText" Foreground="{DynamicResource TextBrush}" FontSize="12"
+                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <!-- Linux only: an album that neither a keyring nor a password protects. Not now puts it away for good. -->
+            <Border x:Name="PlainBar" ClipToBounds="True" Visibility="Collapsed">
+                <DockPanel Margin="16,12,16,0" VerticalAlignment="Top">
+                    <Button x:Name="PlainNotNowBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_About_NotNow}"
+                            Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" VerticalAlignment="Center" Click="PlainNotNow_Click"/>
+                    <Button x:Name="PlainPasswordBtn" DockPanel.Dock="Right" Content="{DynamicResource Str_CS_SetPassword}"
+                            Style="{StaticResource OutlineButton}" Padding="10,3" Margin="8,0,0,0" VerticalAlignment="Center" Click="PlainPassword_Click"/>
+                    <TextBlock x:Name="PlainText" Text="{DynamicResource Str_CS_LibraryPlain}" Foreground="{DynamicResource TextBrush}" FontSize="12"
+                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+        </StackPanel>
 
         <TextBlock x:Name="CountText" Visibility="Collapsed"/>
 

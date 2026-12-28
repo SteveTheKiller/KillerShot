@@ -173,8 +173,8 @@
                     <RadioButton x:Name="LibraryChoice" GroupName="Storage" Style="{StaticResource StorageChoice}"
                                  AutomationProperties.Name="{DynamicResource Str_Rec_LibraryTitle}">
                         <StackPanel>
-                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
-                            <TextBlock Text="{DynamicResource Str_Rec_LibraryDetail}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
+                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run x:Name="LibraryMark" Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run x:Name="LibraryTitle" Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
+                            <TextBlock x:Name="LibraryDetail" Text="{DynamicResource Str_Rec_LibraryDetail}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
                                        TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>
                     </RadioButton>

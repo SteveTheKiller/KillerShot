@@ -6,7 +6,8 @@ internal sealed record RecordingStorageResult(long Id, long Session, Exception? 
 {
     public string? Warning(string sourcePath) => CleanupError == null ? null
         : string.Format(System.Globalization.CultureInfo.CurrentCulture,
-            LocaleManager.Loc("Str_Rec_PlaintextRetained"), sourcePath, CleanupError.Message);
+            RecordingStorage.Encrypted ? LocaleManager.Loc("Str_Rec_PlaintextRetained") : LocaleManager.Loc("Str_Lib_Added") + " {0}. {1}",
+            sourcePath, CleanupError.Message);
 }
 
 /// <summary>
@@ -29,6 +30,21 @@ internal static class RecordingStorage
         get => Settings.Get("RecordingStorage") is Folder or Library ? Settings.Get("RecordingStorage") : null;
         set => Settings.Set("RecordingStorage", value is Folder or Library ? value : "");
     }
+
+    /// <summary>False only for a Linux album that neither a keyring nor a password protects.</summary>
+    internal static bool Encrypted => OperatingSystem.IsWindows() || CaptureLibrary.IsEncrypted;
+
+    /// <summary>The text for a recording in the library. Where the library is not encrypted, one that doesn't say it is.</summary>
+    internal static string TextKey(string key) => Encrypted ? key : key switch
+    {
+        "Str_VS_KeepLibrary" or "Str_Rec_LibraryTitle" => "Str_Btn_Library",
+        "Str_Rec_LibraryDetail" => "Str_CS_LibraryPlain",
+        "Str_Rec_SavedToLibrary" => "Str_Lib_Added",
+        "Str_Rec_MoveToLibrary" => "Str_Card_ToLibraryShort",
+        _ => key,
+    };
+
+    internal static string Text(string key) => LocaleManager.Loc(TextKey(key));
 
     /// <summary>Moves a finished recording into the encrypted library and deletes the plain file
     /// once the copy is committed and still retained. Throws, leaving the file where it was, when the library is
