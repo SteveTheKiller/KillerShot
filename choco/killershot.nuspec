@@ -17,22 +17,20 @@
     <bugTrackerUrl>https://github.com/SteveTheKiller/KillerShot/issues</bugTrackerUrl>
     <tags>screenshot screen-capture screen-recorder snipping-tool ocr qr encrypted portable</tags>
     <summary>Encrypted screenshot album and virtual camera for Windows, with an editor, text search inside pictures and MP4 or GIF recording.</summary>
-    <description>Free and open-source encrypted screenshot album and virtual camera for Windows. Captures go straight to the clipboard and into an encrypted album on your own computer, where you can find them again by the text inside the picture. Install or run portable.
+    <description>Free and open-source encrypted screenshot album and virtual camera for Windows, for people who need to find their captures again. KillerShot puts each capture on the clipboard and into the album on your own computer.
 
-- Print Screen taken over: region, window, monitor and all-monitor captures, each with a shortcut you can change or turn off
-- Region capture over a frozen copy of the desktop, so menus and tooltips stay in the picture, across monitors with different scaling
-- Window capture through Windows Graphics Capture, so a partly covered window still comes out whole
-- Scrolling capture, repeat last region, saved regions and interval capture
-- An editor for arrows, shapes, text, callouts, numbered steps, highlights and real redaction, plus crop, rotate, resize, margins and trim
-- An encrypted album (SQLCipher, AES-256) with collections, notes, shelf, carousel, grid and timeline views
-- Scenes that put your screen, webcam, pictures and text together, shown in Teams, Zoom and other apps as a webcam
-- Text recognition on this computer through Windows, so captures are searchable by the words inside them
-- Local QR reading that shows a link's real destination before you open it
-- Screen recording to MP4 or GIF with system audio and microphone
-- A command line for capture, recording, editing, text, QR and the album
-- Fourteen themes and twenty-eight languages, switchable without a restart
-- One signed Windows EXE: runs portable, installs per user without UAC or machine-wide with /silent, and uninstalls without deleting your album
-- GPLv3, no account, no telemetry. The only connection it makes on its own is an update check, which can be turned off
+- Capture a region, a window, a monitor, or everything with Print Screen, with menus and tooltips left in the picture
+- Capture whole scrolling pages, the last region again, or a picture every so often
+- Mark up pictures with arrows, shapes, text, callouts, numbered steps, and highlights, and redact for good
+- Find captures by the text inside them, recognized on your own computer
+- Keep captures in collections with notes, in an album that is always encrypted (SQLCipher, AES-256) and can have a password
+- Record the screen to MP4 or GIF, with system audio and microphone
+- Combine your screen, webcam, pictures, and text into a scene, remove the background behind you, and show it in Teams, Zoom, and other apps as a webcam
+- Read QR codes on your own computer and see where a link really goes before you open it
+- Capture, record, edit, and search the album from the command line
+- Fourteen themes and twenty-eight languages
+- Installs for your account or for all users, or runs portable, as one EXE that uses the .NET 10 Desktop Runtime, and uninstalling keeps your album
+- GPLv3, no account, no telemetry. The only connection KillerShot makes on its own is an update check, which can be turned off
     </description>
     <!-- KillerShot is framework-dependent: it needs the .NET 10 Desktop Runtime. -->
     <dependencies>
