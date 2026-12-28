@@ -14,11 +14,15 @@ public partial class App
 {
     // Card header lines too long for the card fade, scroll once after the card opens and again under the
     // pointer, like a tab title; set here so the self-tests get it too.
-    static App() => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+    static App()
     {
-        Controls.TabTitleScroll.SetHoverSource(clip, clip);
-        Controls.TabTitleScroll.PlayWhenShown(clip);
-    };
+        KillerFamily.Controls.SelectedWords.DrawOverSelection();
+        KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+        {
+            Controls.TabTitleScroll.SetHoverSource(clip, clip);
+            Controls.TabTitleScroll.PlayWhenShown(clip);
+        };
+    }
 
     private MainWindow? _editor;
 
