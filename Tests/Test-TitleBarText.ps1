@@ -37,8 +37,8 @@ foreach ($name in $labels) {
     }
 }
 # KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift and file name margin
-# 16,3, with the name centered in the whole bar beside the logo, not inside the logo row. The name takes no
-# drop (KillerPDF's 1px left it low in KillerShot), and the Capture and Video Settings cards inset 16 while
+# 16,3, with the name centered in the whole bar beside the logo, not inside the logo row. The name drops
+# 1px onto the wordmark's baseline as in the kit, 0 in a flat theme, and the Capture and Video Settings cards inset 16 while
 # the About card has its own AboutCardBodyMargin.
 # Nothing else may set those keys; KillerShot's own -1 shift and 4,4 logo were drift. The title row, the
 # drag band and the pane gutter follow the same bar, or the row stays 32 and the toolbar drops.
@@ -66,7 +66,7 @@ $manager = Get-Content -Raw -LiteralPath (Join-Path $Root 'Services\ThemeManager
 foreach ($line in 'SetIfAbsent("TitleBarHeight", 29.0);',
                   '? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));',
                   'new TranslateTransform(0, captionLogo ? 0 : 3);',
-                  'var fileNameShift = new TranslateTransform(0, 0);',
+                  'var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 1);',
                   'SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));') {
     if (-not $manager.Contains($line)) { $failures.Add("ThemeManager is missing: $line") }
 }
