@@ -26,8 +26,8 @@ internal static class SelfTestAlbumModalIdentity
         Task? switching = null;
         try
         {
-            if (Environment.MachineName.ToUpperInvariant() is not ("SN01" or "SN02" or "KILLERLAB-W11"))
-                throw new InvalidOperationException("This modal check is restricted to the assigned Windows test guests.");
+            if (!SelfTestMachine.IsMarked)
+                throw new InvalidOperationException($"This modal check only runs on a test machine, which has the file {SelfTestMachine.Marker}.");
             Settings.UseFolder(Path.Combine(folder, "settings"));
             SqlCipherBootstrap.UseCacheFolderForTests(Path.Combine(folder, "native"));
             CaptureLibrary.UseFolder(Path.Combine(folder, "library"));

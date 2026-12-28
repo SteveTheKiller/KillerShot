@@ -329,8 +329,8 @@ internal static class SelfTestFilesInteraction
                 uint idleAfter = GetGuiResources(System.Diagnostics.Process.GetCurrentProcess().Handle, 1);
                 uint idleGdiAfter = GetGuiResources(System.Diagnostics.Process.GetCurrentProcess().Handle, 0);
                 report.AppendLine($"Native idle control: USER before={idleBefore}, after={idleAfter}, GDI before={idleGdiBefore}, after={idleGdiAfter}, durationMs={idleDuration.ElapsedMilliseconds}");
-                // Shell extensions can leak their own menu icons on every QueryContextMenu (on
-                // SHREDDER, Hardwipe's hwshell.dll keeps about 13 per query), and that happens in
+                // Shell extensions can leak their own menu icons on every QueryContextMenu
+                // (Hardwipe's hwshell.dll keeps about 13 per query), and that happens in
                 // Explorer too. So the lease is measured against the bare shell sequence on the
                 // same file, interleaved batch by batch: KillerShot must retain nothing beyond
                 // what the shell itself retains.
@@ -358,7 +358,7 @@ internal static class SelfTestFilesInteraction
                     acquiredAll &= acquiredCount == 10;
                     rawAll &= rawCount == 10;
                     // A retained menu costs one object per acquire, ten per batch. The shell itself drifts by one
-                    // now and then (seen as shell+1 on SN01), so one object of slack keeps that noise from failing
+                    // now and then (seen as shell+1), so one object of slack keeps that noise from failing
                     // the check without hiding a leak.
                     stableMenus &= leaseUserDelta <= Math.Max(0, rawUserDelta) + 1;
                     stableGdi &= leaseGdiDelta <= Math.Max(0, rawGdiDelta) + 1;

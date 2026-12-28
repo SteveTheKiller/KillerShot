@@ -53,15 +53,15 @@ internal static class SelfTestFilesVerification
             if (Directory.Exists(folder) || File.Exists(folder)) throw new IOException("Use a fresh native UI fixture folder. Existing files are preserved.");
             string lab = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "AgentLab"));
             bool owned = folder.StartsWith(lab + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-            bool admitted = string.Equals(Environment.MachineName, "SN02", StringComparison.OrdinalIgnoreCase)
-                && Environment.GetEnvironmentVariable("KILLERSHOT_NATIVE_UI_VM") == "1" && owned;
+            bool admitted = SelfTestMachine.IsMarked
+                &&Environment.GetEnvironmentVariable("KILLERSHOT_NATIVE_UI_VM") == "1" && owned;
             if (admitted)
             {
                 for (var parent = new DirectoryInfo(folder).Parent; parent != null; parent = parent.Parent)
                     if (parent.Exists && (parent.Attributes & FileAttributes.ReparsePoint) != 0) admitted = false;
             }
             report.AppendLine("Windows before admission: " + Application.Current.Windows.Count);
-            Check(admitted, $"SN02 and process-local opt-in and owned AgentLab path required before any window (machine={Environment.MachineName}, owned={owned})");
+            Check(admitted, $"a test machine, process-local opt-in and owned AgentLab path required before any window (marked={SelfTestMachine.IsMarked}, owned={owned})");
             Directory.CreateDirectory(folder);
             created = true;
             Settings.UseFolder(Path.Combine(folder, "settings"));
