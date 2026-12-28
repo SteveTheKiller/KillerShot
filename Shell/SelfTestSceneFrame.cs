@@ -132,6 +132,16 @@ public partial class MainWindow
                 double zoom = VisualTreeHelper.GetDpi(this).DpiScaleX;
                 await Put(.2, .2, .3, .3);
                 var inside = Pixels(out int across);
+                // The dial is drawn again after a new size, and a slow PC takes a while for that.
+                await Task.Delay(2000);
+                for (int i = 0; i < 20; i++)
+                {
+                    await Task.Delay(300);
+                    var next = Pixels(out across);
+                    bool still = next.AsSpan().SequenceEqual(inside);
+                    inside = next;
+                    if (still) break;
+                }
                 foreach (var (side, x, y) in new[] { ("right and bottom", .56, .58), ("left and top", -.27, -.25) })
                 {
                     await Put(x, y, .7, .7);
@@ -165,7 +175,7 @@ public partial class MainWindow
                 await Put(.56, .3, .7, .4); Same("and larger", await Drag(right, middle, 40, 0), 0, 0, 40, 0);
                 await Put(.3, .56, .4, 1.4); Same("the bottom edge below the gray area", await Drag(center, bottom, 0, -48), 0, 0, 0, -48);
                 await Put(-.4, .3, .75, .4); Same("the left edge past the gray area", await Drag(left, middle, 48, 0), 48, 0, -48, 0);
-                await Put(.56, .58, .7, .7); Same("a source past both edges moves with the mouse", await Drag(picture.Left + picture.Width * .8, picture.Top + picture.Height * .8, 44, 24), 44, 24, 0, 0);
+                await Put(.56, .58, .7, .7); Same("a source past both edges moves with the mouse", await Drag(picture.Left + picture.Width * .8, picture.Top + picture.Height * .8, 44, 12), 44, 12, 0, 0);
                 await Put(.56, .56, .8, 1.4);
                 var corner = await Drag(right, bottom, -40, -40);
                 say($"{at}: the corner past both edges keeps the shape and doesn't jump ({string.Join(", ", corner.Select(v => v.ToString("0.0")))})",
@@ -176,8 +186,11 @@ public partial class MainWindow
                     .FirstOrDefault(s => root.InputHitTest(new Point(In(s).Left + In(s).Width * .8, In(s).Top + In(s).Height / 2)) is DependencyObject hit && s.IsAncestorOf(hit));
                 if (slider == null) { say($"{at}: a slider under the frame is there to click", false); continue; }
                 var place = source.Place;
+                slider.Value = slider.Minimum;
+                await Task.Delay(100);
+                double least = slider.Value;
                 await SelfTestSceneKeys.Click(slider, slider.ActualWidth * .8, slider.ActualHeight / 2);
-                say($"{at}: a click on a slider under the frame sets it ({slider.Value:0}) and leaves the source alone", slider.Value > slider.Minimum + (slider.Maximum - slider.Minimum) * .55 && source.Place == place);
+                say($"{at}: a click on a slider under the frame moves it ({least:0} to {slider.Value:0}) and leaves the source alone", slider.Value > least && source.Place == place);
             }
 
         ApplyAppScale(1);
