@@ -6,6 +6,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Shapes;
 using KillerFamily.Layout;
+using KillerShot.Services;
 
 // The footer's view cell, as KillerPDF has it: icon radio buttons with the accent underline on the
 // one in use. They pick the library's view (F5 to F9) and its grouping, and with a picture open
@@ -45,7 +46,18 @@ namespace KillerShot.Shell
             StripDock.LayoutChanged += SyncFooterView;
             NavigationDock.LayoutChanged += SyncFooterView;
             FooterBar.LayoutUpdated += SyncPortableFooterLayout;
+            PortableDivider.Beside = PortableBadge;
+            DressFooterTexts();
+            ThemeManager.ThemeChanged += DressFooterTexts;
+            Closed += (_, _) => ThemeManager.ThemeChanged -= DressFooterTexts;
             SyncFooterView();
+        }
+
+        // 98SE's texts are at full strength, on a gray that swallows a paler one, as in the kit's FooterCorner.
+        private void DressFooterTexts()
+        {
+            foreach (var text in new[] { VersionLabel, PortableBadge, FooterCopyright })
+                KillerFamily.Controls.FooterLink.SetRest(text, ThemeManager.Current == Services.Theme.SE98 ? 1 : 0.75);
         }
 
         private void SyncPortableFooterLayout(object? sender, EventArgs e)
@@ -58,7 +70,9 @@ namespace KillerShot.Shell
                 FooterCopyright.Visibility = copyright;
                 // The copyright only hides beside PORTABLE, which is then the last text, so it takes the
                 // copyright's 25px trailing space and stays 8px clear of the corner grip.
-                PortableBadge.Margin = new Thickness(0, 0, copyright == Visibility.Collapsed ? 25 : 12, 0);
+                PortableBadge.Margin = new Thickness(0, 0, copyright == Visibility.Collapsed ? 25 : 0, 0);
+                // The line between the two is there only while both are.
+                PortableDivider.Beside = copyright == Visibility.Collapsed ? FooterCopyright : PortableBadge;
                 return;
             }
             var controls = FooterViewCell.Children.OfType<StackPanel>().Single();

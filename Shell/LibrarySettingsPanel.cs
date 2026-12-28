@@ -63,15 +63,16 @@ namespace KillerShot.Shell
             // The window grows to fit the controls and scrolls only on a screen too short for them.
             LibrarySettingsScroll.MaxHeight = Math.Max(240, SystemParameters.WorkArea.Height - 120);
             AlbumsHeading.Visibility = Visibility.Collapsed;   // the caption carries "Albums"
-            // The dialog's body margin is the inset; the popup's 14 on top of it doubled the sides.
-            var padding = LibrarySettingsScroll.Padding;
-            LibrarySettingsScroll.Padding = new Thickness(0);
+            // 8 in every theme. 98SE's DialogBodyMargin is 1 at the sides, for a dialog that is one sunken list. This one has
+            // text, tiles and fields, which would touch the frame.
+            var margin = LibrarySettingsContent.Margin;
+            LibrarySettingsContent.Margin = new Thickness(8);
             var dialog = new AlbumsDialog(this, LibrarySettingsScroll);
             dialog.PreviewKeyDown += LibrarySettingsPopup_PreviewKeyDown;
             dialog.Closed += (_, _) =>
             {
                 dialog.Release();
-                LibrarySettingsScroll.Padding = padding;
+                LibrarySettingsContent.Margin = margin;
                 LibrarySettingsHome.Children.Insert(index, LibrarySettingsScroll);
                 AlbumsHeading.Visibility = Visibility.Visible;
                 _albumsDialog = null;

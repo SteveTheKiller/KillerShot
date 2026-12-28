@@ -85,15 +85,6 @@ def main_window():
                 if g.hasAttribute(k): face.setAttribute(k,g.getAttribute(k)); g.removeAttribute(k)
             if face.hasAttribute('Background'): g.setAttribute('Background','Transparent')
             g.insertBefore(face,next(k for k in w.kids(g) if not k.tagName.startswith('Grid.'))); w.hand['ink behind a grid']+=1
-        # The settings pages scroll with the kit's own viewer, so the window's overlay viewer and the scroll bar
-        # styles that only it uses stay behind, with each page's local override of them.
-        for r in w.kids(e):
-            if r.tagName=='Window.Resources': e.removeChild(r)
-        for s in e.getElementsByTagName('ScrollViewer'):
-            if s.getAttribute('Style')!='{StaticResource OverlayScrollViewer}': continue
-            s.setAttribute('Style','{StaticResource ShadowScrollViewer}')
-            for r in w.kids(s):
-                if r.tagName=='ScrollViewer.Resources': s.removeChild(r)
         return e
     w.load=named
     # Avalonia gives the wordmark's two fonts a shorter line than WPF, which left "Killer" 3 above the file name's baseline.

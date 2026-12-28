@@ -25,6 +25,7 @@
     <Thickness x:Key="CheckSunkenLightThickness">0,0,1,1</Thickness>
     <Thickness x:Key="ContentPaneOutlineThickness">0</Thickness>
     <GridLength x:Key="TitleBarGridLength">22</GridLength>
+    <Visibility x:Key="FooterVersionDividerVisibility">Collapsed</Visibility>
     <CornerRadius x:Key="LibrarySliderTrackCornerRadius">0</CornerRadius>
     <sys:Double x:Key="ToolbarWidthBarRadius">0</sys:Double>
     <sys:Double x:Key="SelectedTileShadowOpacity">0</sys:Double>

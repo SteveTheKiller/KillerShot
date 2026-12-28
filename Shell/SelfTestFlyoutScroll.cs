@@ -32,7 +32,7 @@ internal static class SelfTestFlyoutScroll
             FolderCaptures.Enabled = false;
             App.InitializeKit();
             LocaleManager.Apply(Locale.EnUS);
-            foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
+            foreach (Theme theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
             {
                 ThemeManager.Apply(theme);
                 ThemeManager.ApplyAccent(theme, Accent.Red);
@@ -157,6 +157,16 @@ internal static class SelfTestFlyoutScroll
         if (topCue == null || bottomCue == null) return;
         Check(topCue.Visibility == (top ? Visibility.Visible : Visibility.Collapsed), name + " top shadow must follow overflow", failures);
         Check(bottomCue.Visibility == (bottom ? Visibility.Visible : Visibility.Collapsed), name + " bottom shadow must follow overflow", failures);
+        // The shadow lies on the edge of the card and on the last row in sight: across the whole card, down to its foot, and
+        // the rows run up to it.
+        var card = (FrameworkElement)VisualTreeHelper.GetParent(scroll);
+        Rect all = new(scroll.RenderSize), upper = Bounds(topCue, scroll), lower = Bounds(bottomCue, scroll);
+        var rows = Descendants<ScrollContentPresenter>(scroll).First();
+        if (bottom) Check(Math.Abs(lower.Left) < 0.6 && Math.Abs(lower.Right - all.Right) < 0.6 && Math.Abs(lower.Bottom - all.Bottom) < 0.6, name + $" bottom shadow must reach the edges ({lower} in {all})", failures);
+        if (top) Check(Math.Abs(upper.Left) < 0.6 && Math.Abs(upper.Right - all.Right) < 0.6 && Math.Abs(upper.Top) < 0.6, name + $" top shadow must reach the edges ({upper} in {all})", failures);
+        Check(Math.Abs(Bounds(rows, scroll).Bottom - all.Bottom) < 0.6 && Math.Abs(Bounds(rows, scroll).Top) < 0.6, name + $" rows must run up to both shadows ({Bounds(rows, scroll)} in {all})", failures);
+        Rect place = Bounds(scroll, card);
+        Check(Math.Abs(place.Left) < 0.6 && Math.Abs(place.Right - card.ActualWidth) < 0.6 && Math.Abs(place.Bottom - card.ActualHeight) < 0.6, name + $" list must fill the card ({place} in {card.RenderSize})", failures);
         Check(!topCue.IsHitTestVisible && !bottomCue.IsHitTestVisible, name + " shadows must not block controls", failures);
         Check(theme == Theme.SE98 ? topCue.Opacity == 0 && bottomCue.Opacity == 0 : topCue.Opacity > 0 && bottomCue.Opacity > 0,
             name + " shadow opacity must follow the theme", failures);

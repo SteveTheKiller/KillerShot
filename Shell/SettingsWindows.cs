@@ -57,7 +57,8 @@ namespace KillerShot.Shell
             // The window grows to fit the card and scrolls only on a screen too short for it; on a
             // narrow screen the panels wrap to one column.
             var limit = SettingsWindowLimit ?? new Size(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height);
-            lent.Scroll.MaxHeight = Math.Max(200, limit.Height - 110) + lent.Scroll.Padding.Top + lent.Scroll.Padding.Bottom;
+            var room = ((FrameworkElement)lent.Scroll.Content!).Margin;
+            lent.Scroll.MaxHeight = Math.Max(200, limit.Height - 110) + room.Top + room.Bottom;
             card.MaxWidth = Math.Max(320, limit.Width - card.Margin.Left - card.Margin.Right);
             var window = new SettingsCardWindow(this, card, lent.TitleKey);
             // A self-test window that shows without focus, or invisibly, gets a settings window that does too.

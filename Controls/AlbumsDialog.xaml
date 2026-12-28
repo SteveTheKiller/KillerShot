@@ -27,11 +27,9 @@
             <local:DialogTitleBar Subtitle="{DynamicResource Str_Album_Title}" CloseRequested="Cancel_Click"/>
 
             <!-- Body: the album and library controls, lent by MainWindow while the window is open. -->
-            <!-- 8 in every theme. 98SE's DialogBodyMargin is 1 at the sides, for a dialog that is one sunken
-                 list like Win98 Explorer's. This one has text, tiles and fields, which would touch the frame.
-                 The lent scroller drops its own popup padding while it is here
+            <!-- The scroller reaches the frame, where its shadow lies. The room around the controls is their own
                  (LibrarySettingsPanel.ShowLibrarySettings). -->
-            <ContentControl x:Name="BodyHost" Grid.Row="1" Margin="8" Focusable="False"/>
+            <ContentControl x:Name="BodyHost" Grid.Row="1" Focusable="False"/>
         </Grid>
     </ContentControl>
 </Window>

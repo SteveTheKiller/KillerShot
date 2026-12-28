@@ -147,10 +147,10 @@ internal sealed class ScenesPage : Grid
             if (inner) bevel.SetResourceReference(MarginProperty, "PaneBevelInnerMargin");
             list.Children.Add(bevel);
         }
-        var panel = new StackPanel { Children = { heading, list, _settings } };
+        var panel = new StackPanel { Margin = new Thickness(14), Children = { heading, list, _settings } };
         panel.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
         panel.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
-        var scroll = new ScrollViewer { Content = panel, Padding = new Thickness(14, 14, 14, 14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
+        var scroll = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
         scroll.SetResourceReference(Control.StyleProperty,"OverlayScrollViewer");
         Plate = new ShutterPlate(_side) { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(14, 0, 0, 14) };
         SetRow(Plate, 1);
