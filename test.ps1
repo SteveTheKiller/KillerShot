@@ -6,7 +6,7 @@
 #
 # KillerShot has no test project. This builds the app and the CLI, then runs the checks that open
 # no window and capture nothing: the XAML rules, the style probes and the window-free command line.
-# The --selftest checks capture the real monitors, so they run on SN01 or SN02, never here.
+# The --selftest checks capture the real monitors, so they run on a test machine, never here.
 
 Set-Location -Path $PSScriptRoot
 
