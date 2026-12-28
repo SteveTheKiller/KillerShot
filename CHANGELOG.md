@@ -18,7 +18,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - On Linux, Files sorts by the column you click and its filter works. Both did nothing. This PC lists your disks, not every mount of the system. Dragging the edge of the Name column, or of the last column shown, makes that column wider instead of a hidden one.
 - On Linux, a double-click opens a folder or file in Files and the file picker, and an album in the album list. It did nothing.
 - On Linux, the name of the file you select in Files is easy to read in every theme and accent. In the 98SE theme it was black on dark blue.
-- On Windows, selected words in a text box can be read in the 98SE theme. They disappeared under the selection's color.
+- Words you select in a text box can be read in every theme. The selection's color hid them in the 98SE theme on Windows and in the dark themes on Linux.
 - On Linux, a scene you changed just before quitting is saved, hiding shortcuts in menus lasts after a restart, and starting at sign-in still works after you move the AppImage or its folder and open it once.
 - On Linux, TIFF pictures open, scans and faxes included. None of them did. A photo with a wide-gamut color profile opens in its real colors and is saved that way instead of dull.
 - Recording a window leaves out whatever covers it, follows the window when you move it, and saves the video when you close it. On Linux this needs X11 and a desktop with a compositor.
