@@ -155,7 +155,9 @@ public partial class MainWindow
         language.Children.Add(_textLanguage);
         content.Children.Add(language);
 
-        var card = new Border { Width = 420, Child = new ScrollViewer { Content = content, Padding = new Thickness(14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto } };
+        var scroll = new ScrollViewer { Content = content, Padding = new Thickness(14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
+        SidebarEdgeFade.Attach(scroll);
+        var card = new Border { Width = 420, Child = scroll };
         card.SetResourceReference(StyleProperty, "FlyoutCard");
         _textPopup = new Popup { Child = card, AllowsTransparency = true, StaysOpen = false };
         card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) { _textPopup.IsOpen = false; e.Handled = true; } };

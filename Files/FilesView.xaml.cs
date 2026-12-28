@@ -39,6 +39,7 @@ public partial class FilesView : UserControl, IDisposable
         ((System.Collections.Specialized.INotifyCollectionChanged)CollectionViewSource.GetDefaultView(Navigation.Results))
             .CollectionChanged += (_, _) => ResultsChanged?.Invoke();
         ResultsList.Tag = ViewState;
+        SidebarEdgeFade.Attach(ResultsList);
         ViewState.LocationHidden = true;
         ResultsList.SizeChanged += (_, _) => FitColumns();
         ViewState.PropertyChanged += (_, _) => FitColumns();

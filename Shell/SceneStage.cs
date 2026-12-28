@@ -10,6 +10,9 @@ namespace KillerShot.Shell;
 /// <summary>Holds its child at 16 by 9, as large as fits and in the middle.</summary>
 internal sealed class StageFrame : Decorator
 {
+    /// <summary>Hears of the whole room there is, as the child sees it: its own top left corner is at 0, 0.</summary>
+    internal Action<Rect>? Placed { get; set; }
+
     private static Size Fit(Size room)
     {
         double width = Math.Min(room.Width, room.Height * 16 / 9);
@@ -26,7 +29,9 @@ internal sealed class StageFrame : Decorator
     protected override Size ArrangeOverride(Size room)
     {
         var size = Fit(room);
-        Child?.Arrange(new Rect(new Point((room.Width - size.Width) / 2, (room.Height - size.Height) / 2), size));
+        double left = (room.Width - size.Width) / 2, top = (room.Height - size.Height) / 2;
+        Placed?.Invoke(new Rect(-left, -top, room.Width, room.Height));
+        Child?.Arrange(new Rect(new Point(left, top), size));
         return room;
     }
 }
@@ -40,10 +45,19 @@ internal sealed class SceneStage :
 #if WINDOWS
     FrameworkElement
 #else
-    KillerShot.Linux.DrawnSurface
+    KillerShot.Linux.DrawnSurface, Avalonia.Rendering.ICustomHitTest
 #endif
 {
     private const double HandleSize = 9, HandleReach = 8;
+
+    private Rect _area;
+    /// <summary>The free area around the picture, in the stage's own coordinates. A source can reach further than that,
+    /// but its frame and handles are drawn and caught only in here, never over a panel or a bar beside it.</summary>
+    internal Rect Area
+    {
+        get => _area;
+        set { if (_area == value) return; _area = value; InvalidateVisual(); }
+    }
 
     private Scene? _scene;
     private string? _selected;
@@ -82,8 +96,15 @@ internal sealed class SceneStage :
 
     protected override void OnRender(DrawingContext draw)
     {
-        // Something to catch the mouse with, past the edge as well: a source can reach over it.
-        draw.DrawRectangle(Brushes.Transparent, null, new Rect(-HandleSize, -HandleSize, ActualWidth + HandleSize * 2, ActualHeight + HandleSize * 2));
+        draw.PushClip(new RectangleGeometry(Area));
+        // The mouse is caught where something is drawn, so this is as far as a source may be caught. Catches says where in it one is.
+        draw.DrawRectangle(Brushes.Transparent, null, Area);
+        DrawSources(draw);
+        draw.Pop();
+    }
+
+    private void DrawSources(DrawingContext draw)
+    {
         if (_scene == null) return;
         foreach (var source in _scene.Sources.Where(s => s.Visible))
             if (MessageOf(source) is { } message)
@@ -103,6 +124,22 @@ internal sealed class SceneStage :
         foreach (var (x, y) in Handles())
             draw.DrawRectangle(Brushes.White, new Pen(accent, 1.5), Square(HandleAt(box, x, y), HandleSize));
     }
+
+    /// <summary>The picture and a little around it, and past that whatever is drawn of a source.</summary>
+    private bool Catches(Point at)
+    {
+        if (!Area.Contains(at)) return false;
+        if (new Rect(-HandleSize, -HandleSize, ActualWidth + HandleSize * 2, ActualHeight + HandleSize * 2).Contains(at) || HandleUnder(at) != null) return true;
+        if (Current is { } current && RectOf(current.Place) is var box && Rect.Inflate(box, 2, 2).Contains(at) && !(box.Width > 4 && box.Height > 4 && Rect.Inflate(box, -2, -2).Contains(at))) return true;
+        return _scene?.Sources.Exists(s => s.Visible && RectOf(s.Place).Contains(at) && MessageOf(s) != null) == true;
+    }
+
+#if WINDOWS
+    protected override HitTestResult? HitTestCore(PointHitTestParameters hit) => Catches(hit.HitPoint) ? new PointHitTestResult(this, hit.HitPoint) : null;
+#else
+    // The base stops at the picture's own edge.
+    bool Avalonia.Rendering.ICustomHitTest.HitTest(Avalonia.Point at) => Catches(at);
+#endif
 
     /// <summary>The shape a source is cut to, as SceneCompositor draws it.</summary>
     private Geometry OutlineOf(SceneSource source)
@@ -143,15 +180,33 @@ internal sealed class SceneStage :
                 if (x != 0 || y != 0) yield return (x, y);
     }
 
-    private static Point HandleAt(Rect box, int x, int y) => new(box.Left + box.Width * (x + 1) / 2, box.Top + box.Height * (y + 1) / 2);
+    /// <summary>Where a handle is drawn and caught. One that would lie past the free area waits at its edge. A drag counts from
+    /// where the mouse went down, so the source moves as far as the mouse does from there as well.</summary>
+    private Point HandleAt(Rect box, int x, int y)
+    {
+        const double inset = HandleSize / 2 + 1;
+        return new(Along(x, box.Left, box.Right, Area.Left + inset, Area.Right - inset), Along(y, box.Top, box.Bottom, Area.Top + inset, Area.Bottom - inset));
+    }
+
+    private static double Along(int which, double from, double to, double least, double most)
+    {
+        double start = Math.Clamp(from, least, Math.Max(least, most)), end = Math.Clamp(to, least, Math.Max(least, most));
+        if (which != 0) return which < 0 ? start : end;
+        // The middle one keeps clear of the corners that wait at an edge.
+        double room = HandleReach * 2;
+        return end - start < room * 2 ? (start + end) / 2 : Math.Clamp((from + to) / 2, start + room, end - room);
+    }
+
     private static Rect Square(Point middle, double size) => new(middle.X - size / 2, middle.Y - size / 2, size, size);
 
     private (int X, int Y)? HandleUnder(Point at)
     {
         if (Current is not { } current) return null;
         var box = RectOf(current.Place);
-        // Corners first, because on a small source they overlap the sides.
-        foreach (var (x, y) in Handles().OrderByDescending(h => Math.Abs(h.X) + Math.Abs(h.Y)))
+        // Corners first, because on a small source they overlap the sides. Those of a source wholly past the edge lie on
+        // top of each other there, and the one that is really nearest brings it back.
+        foreach (var (x, y) in Handles().OrderByDescending(h => Math.Abs(h.X) + Math.Abs(h.Y))
+            .ThenBy(h => (new Point(box.Left + box.Width * (h.X + 1) / 2, box.Top + box.Height * (h.Y + 1) / 2) - at).Length))
             if (Square(HandleAt(box, x, y), HandleReach * 2).Contains(at)) return (x, y);
         return null;
     }

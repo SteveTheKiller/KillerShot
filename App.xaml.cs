@@ -91,6 +91,7 @@ public partial class App : Application
         }
 
         if (SelfTestSceneKeys.TryRun(e.Args)) return;
+        if (SelfTestSceneFrame.TryRun(e.Args)) return;
         if (SelfTestScenePanel.TryRun(e.Args)) return;
         if (SelfTestThemeDump.TryRun(e.Args)) return;
         if (SelfTestThemeMotif.TryRun(e.Args)) return;

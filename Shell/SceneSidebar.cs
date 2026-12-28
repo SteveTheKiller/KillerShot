@@ -32,25 +32,26 @@ internal sealed class SceneSidebar : Border
     {
         _studio = studio;
         Background = Brushes.Transparent;
-        Padding = new Thickness(8, 2, 8, 6);
+        Padding = new Thickness(8, 2, 8, 0);
         ClipToBounds = true;
         CollectionBrowser.UseRowStyle(_list);
         _list.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         _list.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         ScrollViewer.SetCanContentScroll(_list, false);
+        Controls.SidebarEdgeFade.Attach(_list);
         _list.SelectionChanged += (_, _) =>
         {
             if (!_syncing && _list.SelectedItem is ListBoxItem { Tag: string id }) _studio.SwitchTo(id);
         };
 
-        NewButton = new Button { Margin = new Thickness(5, 10, 5, 4), Padding = new Thickness(10, 6, 10, 6), Content = PlusAnd("Str_Scene_New") };
+        NewButton = new Button { Margin = new Thickness(5, 10, 5, 0), Padding = new Thickness(10, 6, 10, 6), Content = PlusAnd("Str_Scene_New") };
         NewButton.SetResourceReference(Control.StyleProperty, "OutlineButton");
         NewButton.SetResourceReference(AutomationProperties.NameProperty, "Str_Scene_New");
         NewButton.Click += (_, _) => NewRequested?.Invoke();
 
-        // The button follows the last scene, and stays in view when the scenes scroll.
-        var grid = new Grid { VerticalAlignment = VerticalAlignment.Top };
+        // The button ends where the scene area beside it does, and the scenes have all the room above it.
+        var grid = new Grid();
         grid.RowDefinitions.Add(new RowDefinition());
         grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         Grid.SetRow(NewButton, 1);

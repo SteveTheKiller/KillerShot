@@ -100,6 +100,7 @@ internal static class Program
         Disks();
         Rows();
         Crowd();
+        Fades(args.Length > 1 ? Directory.CreateDirectory(args[1]).FullName : null);
         Say("the table control, which nothing here shows, isn't in the app", !File.Exists(Path.Combine(folder, "Avalonia.Controls.DataGrid.dll")));
 
         window.Close();
@@ -221,6 +222,30 @@ internal static class Program
             foreach (object row in files.Skip(20000)) results.Add(row);
             long took = clock.ElapsedMilliseconds;
             Say($"2000 files with one date join 20000 others without a wait ({took} ms)", took < 1500 && files.SequenceEqual(sorted.Cast<object>()));
+        }
+        // A list that goes on fades there, sideways in the view with columns of names, and is whole at its ends.
+        void Fades(string? pictures)
+        {
+            string many = Directory.CreateDirectory(Path.Combine(work, "many")).FullName;
+            for (int i = 0; i < 300; i++) File.WriteAllText(Path.Combine(many, $"a file with a name {i:000}.txt"), "");
+            var there = (Task)Parts.Need(Parts.Run(view, "NavigateTo", many));
+            for (int i = 0; i < 40 && !there.IsCompleted; i++) Settle();
+            for (int look = 0; look < 3; look++)
+            {
+                Parts.Run(view, "SetView", look);
+                Settle();
+                var scroll = list.GetVisualDescendants().OfType<ScrollViewer>().First();
+                Vector most = new(Math.Max(0, scroll.Extent.Width - scroll.Viewport.Width), Math.Max(0, scroll.Extent.Height - scroll.Viewport.Height));
+                foreach (var (name, part) in new[] { ("start", 0.0), ("middle", .5), ("end", 1.0) })
+                {
+                    scroll.Offset = most * part;
+                    Settle();
+                    if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, $"files {look} {name}.png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+                    var mask = scroll.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ScrollContentPresenter>().First().OpacityMask as Avalonia.Media.ILinearGradientBrush;
+                    bool before = mask?.GradientStops[0].Color.A == 0, after = mask?.GradientStops[^1].Color.A == 0, sideways = mask?.EndPoint.Point.X > 0;
+                    Say($"in view {look} at its {name} the list fades only where it goes on ({most.X:0}, {most.Y:0})", most.X + most.Y > 60 && before == (part > 0) && after == (part < 1) && sideways == most.X > most.Y);
+                }
+            }
         }
         void Selected(string when)
         {

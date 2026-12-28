@@ -104,7 +104,14 @@ internal sealed class ScenesPage : Grid
         var left = new DockPanel { Margin = new Thickness(18) };
         DockPanel.SetDock(Actions, Dock.Bottom);
         left.Children.Add(Actions);
-        left.Children.Add(new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty, _count, _blink } } });
+        var frame = new StageFrame { Child = new Grid { Children = { shadow, picture, _stage, _empty, _count, _blink } } };
+        // The gray area around the stage: up to a pixel from the panel, the window's bars and the buttons under the picture.
+        frame.Placed = room =>
+        {
+            double around = left.Margin.Left - 1, below = Actions.DesiredSize.Height > 0 ? Actions.Margin.Top - 1 : around;
+            _stage.Area = new Rect(room.X - around, room.Y - around, room.Width + around * 2, room.Height + around + below);
+        };
+        left.Children.Add(frame);
         _count.Child = _number;
         _count.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
         _count.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");

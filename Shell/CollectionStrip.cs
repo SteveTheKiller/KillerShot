@@ -195,8 +195,9 @@ namespace KillerShot.Shell
             _albumMode = album;
             if (album) _source = _albumSource;
             // Album: no top padding, so the first collection card starts by the Files tabs; the
-            // browser's own top gutter keeps the room pile photos need.
-            Padding = album ? new Thickness(0, 0, 0, 6) : new Thickness(8, 2, 8, 6);
+            // browser's own top gutter keeps the room pile photos need. No bottom padding either: the
+            // list goes down as far as the page beside it.
+            Padding = album ? new Thickness(0) : new Thickness(8, 2, 8, 6);
             Relayout();
             Load(keepCurrent: true);
         }
