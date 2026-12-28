@@ -62,7 +62,9 @@ namespace KillerShot.Shell
             var scroll = foot.Children.OfType<ScrollViewer>().Single();
             if (scroll.ScrollableHeight < 60) throw new InvalidOperationException($"The Scenes panel has only {scroll.ScrollableHeight:0} to scroll, too little to test its edge.");
             bool fades = TryFindResource("EdgeFadeOpacity") is not double strength || strength > 0;
-            foreach (double at in new[] { 0, scroll.ScrollableHeight / 2, scroll.ScrollableHeight })
+            // At the end nothing lies below, so that is how light the panel really is there. Trash Polka's art is not the same above and beside the plate.
+            double? clear = null;
+            foreach (double at in new[] { scroll.ScrollableHeight, 0, scroll.ScrollableHeight / 2 })
             {
                 scroll.ScrollToVerticalOffset(at);
                 await Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
@@ -79,8 +81,9 @@ namespace KillerShot.Shell
                     picture.CopyPixels(new Int32Rect((int)((edge.X + 3) * scale), (int)((edge.Y + top) * scale), wide, high), pixels, wide * 4, 0);
                     return pixels.Where((_, i) => i % 4 != 3).Average(p => (double)p);
                 }
-                double above = Light(-9), below = Light(1);
-                if (Math.Abs(above - below) > 4) problems.Add($"The Scenes panel is {above:0.0} light above its shutter release and {below:0.0} beside it, scrolled to {at:0}.");
+                double above = Light(-9);
+                clear ??= above;
+                if (Math.Abs(above - clear.Value) > 4) problems.Add($"The Scenes panel is {above:0.0} light above its shutter release, scrolled to {at:0}, and {clear:0.0} at the end.");
                 var viewport = (UIElement)scroll.Template.FindName("PART_ScrollContentPresenter", scroll);
                 var stops = (viewport.OpacityMask as System.Windows.Media.LinearGradientBrush)?.GradientStops;
                 bool top = stops is { Count: > 0 } && stops[0].Color.A == 0, bottom = stops is { Count: > 0 } && stops[^1].Color.A == 0;
