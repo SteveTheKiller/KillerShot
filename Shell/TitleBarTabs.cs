@@ -103,7 +103,12 @@ namespace KillerShot.Shell
             foreach (var part in new[] { TitleBarHost, TitleTabHost })
             {
                 // Letters in a grown bar are gray at the edges, as in the page (AppScale.cs).
-                if (TitleBarScale == 1) part.ClearValue(TextOptions.TextRenderingModeProperty);
+                if (TitleBarScale == 1)
+                {
+                    // WPF hands a visual only a stated value, so clearing alone would leave the letters gray at 100%.
+                    TextOptions.SetTextRenderingMode(part, default);
+                    part.ClearValue(TextOptions.TextRenderingModeProperty);
+                }
                 else TextOptions.SetTextRenderingMode(part, TextRenderingMode.Grayscale);
             }
             TitleBarSized();
