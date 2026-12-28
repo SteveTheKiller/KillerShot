@@ -6,7 +6,7 @@ namespace KillerShot.Shell
 {
     // KillerShot's half of the kit app scale (Shell/AppScale.cs). The kit still scales ScaleHost;
     // this only grows the window's minimum size with the scale, so a larger UI never clips the
-    // capture bar or the album below the title bar and footer. The footer grows with the scale, the title bar only in 98SE.
+    // capture bar or the album below the title bar and footer, which grow with the scale too.
     public partial class MainWindow
     {
         private const double BaseContentMinHeight = 400;
@@ -43,22 +43,9 @@ namespace KillerShot.Shell
             EventHandler? tuck = null;
             tuck = (_, _) => { LayoutUpdated -= tuck; Library.FilesWorkspace.RefreshTabTuck(); };
             LayoutUpdated += tuck;
-            GrowTitleBar();   // 98SE's (TitleBarTabs.cs)
-
-            MinWidth = Math.Min(BaseMinWidth * Math.Max(1.0, scale), SystemParameters.WorkArea.Width);
-            double taller = TryFindResource("TitleBarGridLength") is GridLength bar ? Math.Max(0, bar.Value - BaseTitleHeight) : 0;
-            MinHeight = Math.Min(BaseTitleHeight + taller + (BaseFooterHeight + BaseContentMinHeight) * scale,
-                                 SystemParameters.WorkArea.Height);
-
-            if (WindowState != WindowState.Normal) return;
-            double currentWidth = ActualWidth > 0 ? ActualWidth : Width;
-            double currentHeight = ActualHeight > 0 ? ActualHeight : Height;
-            Width = Math.Max(currentWidth, MinWidth);
-            Height = Math.Max(currentHeight, MinHeight);
-            // Keep the grown window inside its own monitor's work area. Before the HWND exists
-            // (the constructor restoring the saved scale) the SourceInitialized fit does this.
-            if (PresentationSource.FromVisual(this) != null)
-                KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: false);
+            GrowTitleBar();   // and the footer (TitleBarTabs.cs)
+            KillerFamily.Windowing.WorkAreaFit.SetMinimum(this, BaseMinWidth * Math.Max(1.0, scale),
+                (BaseTitleHeight + BaseFooterHeight + BaseContentMinHeight) * scale);
         }
     }
 }

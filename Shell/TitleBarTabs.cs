@@ -25,8 +25,7 @@ using KillerShot.Services;
 // come back up once there is room again.
 //
 // The band lives in TitleTabHost while it is up, across the title bar and content rows and above
-// both. It keeps the title bar's fixed size at any app size, as the wordmark and caption buttons do.
-// 98SE's title bar grows with the app as one piece instead, the tabs with it (SizeTitleBar).
+// both. The title bar grows with the app as one piece, the tabs with it (SizeTitleBar).
 // KillerShot's tabs carry a folder icon, so they take
 // KillerScan's widths (150 to 120), not KillerNotes' narrower note tabs.
 // ============================================================
@@ -76,8 +75,8 @@ namespace KillerShot.Shell
             Dispatcher.BeginInvoke(new Action(() => UpdateTitleTabs(force: true)), DispatcherPriority.Loaded);
         }
 
-        /// <summary>How much larger the title bar is drawn than it is laid out: 98SE's by the app size, every other by nothing.</summary>
-        private double TitleBarScale => ThemeManager.Current == Services.Theme.SE98 ? KillerFamily.Windowing.TitleTabs.BarScale(_appScale, classic: true) : 1;
+        /// <summary>How much larger the title bar is drawn than it is laid out.</summary>
+        private double TitleBarScale => KillerFamily.Windowing.TitleTabs.BarScale(_appScale, ThemeManager.Current == Services.Theme.SE98);
 
         // How many pixels a unit of a grown bar has, 0 while it has its own size.
         private double TitleBarPixels => TitleBarScale == 1 ? 0 : VisualTreeHelper.GetDpi(this).DpiScaleX * TitleBarScale;
@@ -85,46 +84,33 @@ namespace KillerShot.Shell
         // The narrowest tab, whole pixels wide in a grown bar.
         private static double NarrowestTab(double pixels) => pixels > 0 ? Math.Ceiling(TitleTabMin * pixels - 0.001) / pixels : TitleTabMin;
 
-        /// <summary>98SE's caption grows to the tabs in it, and with everything in it to the app size, to whole pixels.
-        /// Otherwise the title bar has the theme's height.</summary>
+        /// <summary>The title bar and everything in it grow with the app size, the kit's way (TitleBarSize.Grow). 98SE's caption
+        /// also grows to the tabs in it.</summary>
         private void SizeTitleBar()
         {
             const string key = "TitleBarGridLength";
-            double scale = TitleBarScale;
-            TitleTabWorkspace.TitleBarScale = scale;
-            Grow(TitleBarHost, scale);
-            Grow(TitleTabHost, scale);
-            bool classic = ThemeManager.Current == Services.Theme.SE98, tabs = classic && _titleTabRow == TitleTabRow.TitleBar;
+            TitleTabWorkspace.TitleBarScale = TitleBarScale;
+            bool classic = ThemeManager.Current == Services.Theme.SE98;
             Resources.Remove(key);
-            if (tabs || scale != 1)
+            double own = TryFindResource(key) is GridLength theme ? theme.Value : 29;
+            double tall = classic && _titleTabRow == TitleTabRow.TitleBar ? TitleTabWorkspace.ClassicTitleBar : own;
+            double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarHost, tall, _appScale, classic, TitleTabHost);
+            if (bar != own) Resources[key] = new GridLength(bar);
+            // The theme gives Close a height of its own, a row short of the bar. 98SE's is as tall as the two beside it.
+            const string close = "CaptionCloseHeight";
+            if (classic) TitleBarHost.Resources[close] = TitleBarHost.Resources["CaptionButtonHeight"];
+            else TitleBarHost.Resources.Remove(close);
+            foreach (var part in new[] { TitleBarHost, TitleTabHost })
             {
-                double tall = tabs ? TitleTabWorkspace.ClassicTitleBar : TryFindResource(key) is GridLength own ? own.Value : 22;
-                double display = VisualTreeHelper.GetDpi(this).DpiScaleY;
-                Resources[key] = new GridLength(Math.Round(tall * scale * display, MidpointRounding.AwayFromZero) / display);
+                // Letters in a grown bar are gray at the edges, as in the page (AppScale.cs).
+                if (TitleBarScale == 1) part.ClearValue(TextOptions.TextRenderingModeProperty);
+                else TextOptions.SetTextRenderingMode(part, TextRenderingMode.Grayscale);
             }
             TitleBarSized();
             SizeFooter();   // the same moments (AppScale.Window.cs)
-
-            static void Grow(Grid part, double to)
-            {
-                if ((part.LayoutTransform is ScaleTransform now ? now.ScaleX : 1) == to) return;
-                part.LayoutTransform = to == 1 ? null : new ScaleTransform(to, to);
-                // Rounding counts in the bar's own units, which aren't pixels off 100%, and letters are smooth there, as in
-                // the page (AppScale.cs).
-                if (to == 1)
-                {
-                    part.ClearValue(UseLayoutRoundingProperty);
-                    part.ClearValue(TextOptions.TextFormattingModeProperty);
-                    part.ClearValue(TextOptions.TextRenderingModeProperty);
-                    return;
-                }
-                part.UseLayoutRounding = false;
-                TextOptions.SetTextFormattingMode(part, TextFormattingMode.Ideal);
-                TextOptions.SetTextRenderingMode(part, TextRenderingMode.Grayscale);
-            }
         }
 
-        // A new app size (AppScale.Window.cs) grows 98SE's title bar with the page, and the tabs are fitted to the new bar.
+        // A new app size (AppScale.Window.cs) grows the title bar with the page, and the tabs are fitted to the new bar.
         private void GrowTitleBar()
         {
             if (IsLoaded) RefitTitleTabs();
@@ -172,7 +158,7 @@ namespace KillerShot.Shell
 
         /// <summary>
         /// Which row the strip goes in, by the rule in the header. Left, width and top place the band in TitleTabHost, in its
-        /// units, which 98SE's title bar draws larger.
+        /// units, which the app size draws larger or smaller.
         /// </summary>
         private TitleTabRow TitleTabsFit(out double left, out double width, out double top)
         {

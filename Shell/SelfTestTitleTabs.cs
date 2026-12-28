@@ -89,7 +89,7 @@ internal static class SelfTestTitleTabs
                 double titleBottom = ((FrameworkElement)window.FindName("TitleLead")).TranslatePoint(new Point(), root).Y
                     + ((RowDefinition)root.RowDefinitions[0]).ActualHeight;
                 double captionLeft = ((FrameworkElement)((FrameworkElement)window.FindName("CloseBtn")).Parent).TranslatePoint(new Point(), root).X;
-                if (bandRight > captionLeft - MainWindow.TitleTabGap + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
+                if (bandRight > captionLeft - MainWindow.TitleTabGap * grown + 0.5) throw new InvalidOperationException($"{label}: the tabs crowd the caption buttons.");
                 if (bandFoot > titleBottom + 12) throw new InvalidOperationException($"{label}: the tabs are not in the title bar.");
             }
 
@@ -118,17 +118,40 @@ internal static class SelfTestTitleTabs
                 }
             }
 
-            // 98SE: the bar and everything in it have grown by the same factor, and the buttons stand inside the bar.
+            // The + is whole: both strokes as long as each other and through the middle, 1 pixel thick below 200% and 2 from there.
+            void Plus(string label)
+            {
+                var button = (Button)workspace.FindName("NewTabButton");
+                var mark = Descendants(button).OfType<FrameworkElement>().Single(e => e is Controls.PlusMark or System.Windows.Shapes.Path);
+                byte[] with = Pixels(window!, out int stride);
+                mark.Opacity = 0;
+                byte[] without = Pixels(window!, out _);
+                mark.ClearValue(UIElement.OpacityProperty);
+                var ink = Enumerable.Range(0, with.Length / 4).Where(i => with[i * 4] != without[i * 4] || with[i * 4 + 1] != without[i * 4 + 1] || with[i * 4 + 2] != without[i * 4 + 2])
+                    .Select(i => (X: i % (stride / 4), Y: i / (stride / 4), Color: BitConverter.ToInt32(with, i * 4))).ToList();
+                if (ink.Count == 0) throw new InvalidOperationException(label + ": there is no +.");
+                int left = ink.Min(p => p.X), top = ink.Min(p => p.Y), wide = ink.Max(p => p.X) + 1 - left, tall = ink.Max(p => p.Y) + 1 - top;
+                double unit = grown * VisualTreeHelper.GetDpi(window!).DpiScaleX;
+                int line = Math.Max(1, (int)(unit + 0.001)), arm = (wide - line) / 2;
+                bool whole = wide == tall && Math.Abs(wide - 11 * unit) <= 2 && ink.Select(p => p.Color).Distinct().Count() == 1 && ink.Count == 2 * wide * line - line * line
+                    && ink.All(p => p.X - left >= arm && p.X - left < arm + line || p.Y - top >= arm && p.Y - top < arm + line);
+                if (!whole) throw new InvalidOperationException($"{label}: the + is {wide} by {tall} with {ink.Count} pixels in {ink.Select(p => p.Color).Distinct().Count()} colors.");
+            }
+
+            // The bar and everything in it have grown by the same factor, and the buttons stand inside the bar.
             var sizes = new Dictionary<string, double>();
             void Grown(string label)
             {
                 bool up = ReferenceEquals(workspace.TabBand.Parent, host);
-                double bar = root.RowDefinitions[0].ActualHeight, was = up ? 25 : 22;
+                bool classic = ThemeManager.Current == Theme.SE98;
+                double bar = root.RowDefinitions[0].ActualHeight, was = !classic ? 29 : up ? 25 : 22;
                 report.Add($"  bar {bar:0.##} for {was} at {grown:0%}");
                 if (Math.Abs(bar - was * grown) > 0.51) throw new InvalidOperationException($"{label}: the bar is {bar:0.##} tall, not {was * grown:0.##}.");
-                foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon", "PlainTitleIcon" })
+                foreach (string part0 in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon", "PlainTitleIcon" })
                 {
-                    var part = (FrameworkElement)window!.FindName(name);
+                    if (part0 == "PlainTitleIcon" && !classic) continue;
+                    var part = (FrameworkElement)window!.FindName(part0);
+                    string name = part0 + (up ? " with tabs in the bar" : "");   // 98SE's buttons fill the bar, which is taller then
                     double top = part.TranslatePoint(new Point(), root).Y, foot = part.TranslatePoint(new Point(0, part.ActualHeight), root).Y;
                     double wide = part.TranslatePoint(new Point(part.ActualWidth, 0), root).X - part.TranslatePoint(new Point(), root).X;
                     if (grown == 1) (sizes[name], sizes[name + " wide"]) = (foot - top, wide);
@@ -137,10 +160,16 @@ internal static class SelfTestTitleTabs
                     // a caption's, both rounded.
                     double pixel = 1 / VisualTreeHelper.GetDpi(window).DpiScaleY;
                     double near = 0.5 * (grown + 1) * pixel + 0.01, nearWide = (grown + 0.5) * pixel + 0.01;
-                    if (Math.Abs(foot - top - sizes[name] * grown) > near || name != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > nearWide)
+                    // 98SE's window buttons fill the bar but for a gap over and under them, and both gaps are whole pixels.
+                    if (classic && part0 is "MinimizeBtn" or "MaximizeBtn" or "CloseBtn" or "LibrarySettingsButton") (near, nearWide) = (near + pixel, nearWide + pixel);
+                    if (Math.Abs(foot - top - sizes[name] * grown) > near || part0 != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > nearWide)
                         throw new InvalidOperationException($"{label}: {name} hasn't grown with the bar.");
-                    if (top < -0.01 || foot > bar + 0.01) throw new InvalidOperationException($"{label}: {name} doesn't fit in the bar.");
+                    // The bar's height is a whole pixel, which can take up to half of one from the parts.
+                    if (top < -0.5 * pixel - 0.01 || foot > bar + 0.5 * pixel + 0.01) throw new InvalidOperationException($"{label}: {name} doesn't fit in the bar.");
                 }
+                double Tall(string button) => ((FrameworkElement)window!.FindName(button)).ActualHeight;
+                if (classic && (Math.Abs(Tall("MaximizeBtn") - Tall("MinimizeBtn")) > 0.01 || Math.Abs(Tall("CloseBtn") - Tall("MinimizeBtn")) > 0.01))
+                    throw new InvalidOperationException($"{label}: the window buttons aren't equally tall ({Tall("MinimizeBtn"):0.##}, {Tall("MaximizeBtn"):0.##}, {Tall("CloseBtn"):0.##}).");
             }
 
             ThemeManager.Apply(Theme.Dark);
@@ -167,28 +196,45 @@ internal static class SelfTestTitleTabs
             await Expect("98se-titlebar", up: true);
             window.TestSetToolbarHidden(false);
             await Expect("98se-toolbar", up: false);
-            // The app grows, and 98SE's bar with it, with the tabs in the bar and in their own row. No other theme's bar does.
-            foreach (double size in new[] { 1, 1.25, 1.5, 2 })
+            // The app grows, and the bar with it, with the tabs in the bar and in their own row.
+            foreach (var (theme, size) in new[] { Theme.SE98, Theme.Dark, Theme.Light }.SelectMany(t => new[] { 1, 0.8, 1.25, 1.5, 2 }.Select(s => (t, s))))
             {
+                string prefix = theme == Theme.SE98 ? "98se" : theme.ToString().ToLowerInvariant();
+                ThemeManager.Apply(theme);
                 grown = size;
                 window.ApplyAppScale(size);
                 window.Width = 2080;   // a new app size fits the window to the screen, and a small screen keeps it there
                 await Settle(window);
                 window.TestSetToolbarHidden(true);
                 // Three tabs, their two buttons and the strip to drag by take about 1030 of the bar's own units.
-                if (window.ActualWidth / size >= 1035)
+                // The other themes have a wider name, switch and buttons.
+                if (window.ActualWidth / size >= (theme == Theme.SE98 ? 1035 : 1250))
                 {
-                    await Expect($"98se-{size * 100}-titlebar", up: true);
-                    Grown($"98se-{size * 100}-titlebar");
+                    await Expect($"{prefix}-{size * 100}-titlebar", up: true);
+                    Grown($"{prefix}-{size * 100}-titlebar");
                 }
-                else report.Add($"SKIPPED 98se-{size * 100}-titlebar: the screen is too small, the window is {window.ActualWidth:0} wide");
+                else report.Add($"SKIPPED {prefix}-{size * 100}-titlebar: the screen is too small, the window is {window.ActualWidth:0} wide");
                 window.TestSetToolbarHidden(false);
-                await Expect($"98se-{size * 100}-toolbar", up: false);
-                Grown($"98se-{size * 100}-toolbar");
+                await Expect($"{prefix}-{size * 100}-toolbar", up: false);
+                Grown($"{prefix}-{size * 100}-toolbar");
             }
-            ThemeManager.Apply(Theme.Dark);
-            await Settle(window);
-            if (Math.Abs(root.RowDefinitions[0].ActualHeight - 29) > 0.5 / VisualTreeHelper.GetDpi(window).DpiScaleY + 0.01) throw new InvalidOperationException($"Dark's bar grew to {root.RowDefinitions[0].ActualHeight:0.##}.");
+            // The + at every second app size, in the title bar where that has room and in its own row.
+            foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
+            {
+                ThemeManager.Apply(theme);
+                foreach (bool hidden in new[] { true, false })
+                {
+                    window.TestSetToolbarHidden(hidden);
+                    for (int size = 70; size <= 250; size += 2)
+                    {
+                        grown = size / 100.0;
+                        window.ApplyAppScale(grown);
+                        for (int i = 0; i < 3; i++) { window.UpdateLayout(); await Task.Delay(40); }
+                        Plus($"{theme} at {size}%, toolbar {(hidden ? "hidden" : "showing")}");
+                    }
+                }
+                report.Add($"{theme}: the + is whole at 91 app sizes in both rows PASS");
+            }
             grown = 1;
             window.ApplyAppScale(1);
             window.Width = 1280;
@@ -235,15 +281,29 @@ internal static class SelfTestTitleTabs
         }
     }
 
-    private static void Render(Window window, string path)
+    private static RenderTargetBitmap Shot(Window window)
     {
         var root = (FrameworkElement)window.Content;
         var dpi = VisualTreeHelper.GetDpi(root);
         var shot = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * dpi.DpiScaleX), (int)Math.Ceiling(root.ActualHeight * dpi.DpiScaleY),
             dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
         shot.Render(root);
+        return shot;
+    }
+
+    private static byte[] Pixels(Window window, out int stride)
+    {
+        var shot = Shot(window);
+        stride = shot.PixelWidth * 4;
+        var pixels = new byte[stride * shot.PixelHeight];
+        shot.CopyPixels(pixels, stride, 0);
+        return pixels;
+    }
+
+    private static void Render(Window window, string path)
+    {
         var png = new PngBitmapEncoder();
-        png.Frames.Add(BitmapFrame.Create(shot));
+        png.Frames.Add(BitmapFrame.Create(Shot(window)));
         using var output = File.Create(path);
         png.Save(output);
     }

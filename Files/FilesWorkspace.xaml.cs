@@ -515,8 +515,9 @@ public partial class FilesWorkspace : UserControl, IDisposable
         foreach (var (button, flat) in new[] { (NewTabButton, "PaneViewButton"), (TabOverflowButton, "GrungeCalendarNavButton") })
         {
             button.Style = (Style)this.FindResource(raised ? "ChromeButton" : flat);
-            button.Width = raised ? (double)this.FindResource("CaptionButtonWidth") : 22;
-            button.Height = raised ? (double)this.FindResource("CaptionButtonHeight") : 20;
+            // The bar's own size for its buttons (TitleBarSize.Grow), which the band finds where it stands then.
+            if (raised) { button.SetResourceReference(WidthProperty, "CaptionButtonWidth"); button.SetResourceReference(HeightProperty, "CaptionButtonHeight"); }
+            else (button.Width, button.Height) = (22, 20);
             button.Margin = new Thickness(2, 4, 2, 3);
         }
         TabOverflowButton.SetResourceReference(ForegroundProperty, raised ? "CaptionGlyphBrush" : "MutedTextBrush");
@@ -534,7 +535,9 @@ public partial class FilesWorkspace : UserControl, IDisposable
         Change("TabMargin", m => new Thickness(m.Left, Whole(closed.Top), m.Right, foot));
         Change("TabPadding", m => new Thickness(m.Left, m.Top - less, m.Right, m.Bottom - less));
         TabBar.Resources["TabBandHeight"] = ClassicTitleBar + foot;
-        NewTabButton.Margin = TabOverflowButton.Margin = new Thickness(2, 0, 2, foot);   // the band's foot is over the page, not in the bar
+        // The band's foot is over the page, not in the bar. A button and the room around it take TabButtonRoom.
+        double wide = KillerFamily.Windowing.TitleTabs.ClassicButton(ClassicTitleBar, VisualTreeHelper.GetDpi(TabBar).DpiScaleY * grown).Width;
+        NewTabButton.Margin = TabOverflowButton.Margin = new Thickness(Math.Max(0, TabButtonRoom - wide - 2), 0, 2, foot);
 
         double Whole(double size, bool up = false) => WholePixels(size, grown, up);
         void Change(string key, Func<Thickness, Thickness> to)

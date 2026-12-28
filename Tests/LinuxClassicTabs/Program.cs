@@ -156,7 +156,7 @@ internal static class Program
         window.SetRenderScaling(1);
         Run(30);
         Raised("three tabs", "NewTabButton", 1);
-        // 98SE's title bar grows with the app as one piece. In the other themes it keeps its size.
+        // The title bar grows with the app as one piece.
         foreach (double size in new[] { 1, 1.25, 1.5, 2 })
         {
             Parts.Run(window, "ApplyAppScale", size, false);
@@ -165,8 +165,41 @@ internal static class Program
             Picture($"app-{size * 100}");
             Grown(size);
         }
-        Theme("Dark");
-        Say($"Dark's bar keeps its size in an app at 200% ({bar.Bounds.Height})", bar.Bounds.Height == 29);
+        foreach (string theme in new[] { "Dark", "Light" })
+        {
+            Theme(theme);
+            foreach (double size in new[] { 0.8, 1.25, 1.5, 2 })
+            {
+                Parts.Run(window, "ApplyAppScale", size, false);
+                window.Width = 2080;
+                Run(40);
+                Picture($"app-{theme}-{size * 100}");
+                // Three tabs, their two buttons and the strip to drag by take more than 1040 of the bar's own units.
+                Say($"{theme} at {size * 100}% has a bar {29 * size} tall ({bar.Bounds.Height}) with the tabs in it", Math.Abs(bar.Bounds.Height - 29 * size) <= 0.51 && (size == 2 || Up()));
+                Inside($"{theme} at {size * 100}%", size);
+            }
+        }
+        // The + at every second app size, in the title bar and in its own row.
+        foreach (string theme in new[] { "Dark", "SE98" })
+        {
+            Theme(theme);
+            foreach (bool hidden in new[] { true, false })
+            {
+                Toolbar(hidden);
+                var bad = new List<string>();
+                for (int size = 70; size <= 250; size += 2)
+                {
+                    Parts.Run(window, "ApplyAppScale", size / 100.0, false);
+                    window.Width = 2080;
+                    Run(4);
+                    // The tabs take their place a moment after the bar has grown, and the + with them.
+                    for (int i = 0; i < 8 && Plus(size / 100.0) is not null; i++) Run(5);
+                    if (Plus(size / 100.0) is { } fault) bad.Add($"{size}%: {fault}");
+                }
+                Say($"{theme}, toolbar {(hidden ? "hidden" : "showing")}: the + is whole at 91 app sizes ({bad.Count} aren't. {string.Join(", ", bad.Take(3))})", bad.Count == 0);
+            }
+        }
+        Toolbar(hidden: true);
         Theme("SE98");
         Parts.Run(window, "ApplyAppScale", 1.0, false);
         window.Width = 1280;
@@ -203,6 +236,8 @@ internal static class Program
         var close = (Task)Parts.Need(Parts.Run(files, "CloseTab", three[0]));
         var again = (Task)Parts.Need(Parts.Run(files, "CloseTab", three[0]));
         double faintest = 1, moved = 0;
+        // A frame here can take as long as half the slide, so its start is caught where it is given to the tab.
+        stays.LayoutUpdated += (_, _) => moved = Math.Max(moved, Math.Abs(stays.RenderTransform?.Value.M31 ?? 0));
         bool early = false;
         for (int i = 0; i < 80; i++)
         {
@@ -272,6 +307,26 @@ internal static class Program
                 Say($"{when} the copyright ends before the grip ({now[2].Right:0.##}, {corner.Left:0.##})", now[2].Right <= corner.Left);
             }
             Say($"{theme} is back in place at 100%", names.Select(n => Placed(Named(n))).SequenceEqual(first));
+
+            // The shortcuts scroll in the kit's viewer, which fills the card's foot from side to side.
+            window.Height = 520;
+            Parts.Run(window, "TestShowShortcuts", false);
+            Run(60);
+            var list = (ScrollViewer)Named("KsListHostScroll");
+            list.Offset = new Vector(0, 60);
+            Run(20);
+            Picture($"scroll-{theme}");
+            var card = list.GetVisualAncestors().OfType<Border>().First(b => b.BorderThickness.Bottom > 0);
+            foreach (string cue in new[] { "TopCue", "BottomCue" })
+            {
+                var shadow = list.GetVisualDescendants().OfType<Border>().Single(b => b.Name == cue);
+                Rect at = Placed(shadow), inside = Placed(card).Deflate(1);
+                Say($"{theme} the list's {cue} shows and reaches both sides of the card ({at} in {inside})", shadow.IsVisible && Math.Abs(at.Left - inside.Left) < 0.6 && Math.Abs(at.Right - inside.Right) < 0.6
+                    && (cue == "TopCue" || Math.Abs(at.Bottom - inside.Bottom) < 0.6));
+            }
+            Parts.Run(window, "TestCloseOverlays");
+            window.Height = 720;
+            Run(40);
         }
 
         Directory.Delete(home, true);
@@ -303,13 +358,7 @@ internal static class Program
         {
             string when = $"in an app at {size * 100}%";
             Say($"{when} the bar is {25 * size} tall ({bar.Bounds.Height}) and the tabs are in it", Math.Abs(bar.Bounds.Height - 25 * size) <= 0.51 && Up());
-            foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon" })
-            {
-                var part = Named(name);
-                Rect at = Placed(part);
-                Say($"{when} {name} has grown with it, inside it ({at.Height:0.##} for {part.Bounds.Height:0.##}, {at.Top:0.##} to {at.Bottom:0.##})",
-                    Math.Abs(at.Height - part.Bounds.Height * size) < 0.02 && at.Top >= In(bar).Top && at.Bottom <= In(bar).Bottom + 0.01);
-            }
+            Inside(when, size);
             var (open, closed, edge) = Tabs();
             double top = In(bar).Top;
             foreach (var tab in closed.Append(open))
@@ -326,6 +375,39 @@ internal static class Program
                 Say($"{when} \"{Label(tab).Text}\" ends in gray and black, {line} px each ({Hex(side)})",
                     string.Join("", side.Select(c => c == 0x808080 ? 'g' : c == 0 ? 'b' : '.')).Contains("." + new string('g', line) + new string('b', line) + "."));
             }
+        }
+        void Inside(string when, double size)
+        {
+            var three = new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn" }.Select(n => Placed(Named(n)).Height).ToArray();
+            if (!when.StartsWith("Dark") && !when.StartsWith("Light"))   // their Close stops a row short of the bar's foot
+                Say($"{when} the window buttons are equally tall ({string.Join(", ", three.Select(h => h.ToString("0.##")))})", three.Max() - three.Min() < 0.02);
+            foreach (string name in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon" })
+            {
+                var part = Named(name);
+                Rect at = Placed(part);
+                Say($"{when} {name} has grown with it, inside it ({at.Height:0.##} for {part.Bounds.Height:0.##}, {at.Top:0.##} to {at.Bottom:0.##})",
+                    // The bar's height is a whole pixel, and the parts lose or gain half of what that takes on each side.
+                    Math.Abs(at.Height - part.Bounds.Height * size) < 0.02 && at.Top >= In(bar).Top - 0.26 && at.Bottom <= In(bar).Bottom + 0.26);
+            }
+        }
+        // Both strokes of the + as long as each other and through the middle, 1 pixel thick below 200% and 2 from there.
+        string? Plus(double size)
+        {
+            var mark = Named("NewTabButton").GetVisualDescendants().OfType<Control>().Single(c => c.GetType().Name is "PlusMark" or "Path");
+            Rect at = Placed(mark).Inflate(4);
+            var area = new PixelRect((int)at.X, (int)at.Y, (int)at.Width + 1, (int)at.Height + 1);
+            using var with = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            mark.Opacity = 0;
+            Run(2);
+            using var without = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            mark.ClearValue(Visual.OpacityProperty);
+            var ink = (from y in Enumerable.Range(area.Y, area.Height) from x in Enumerable.Range(area.X, area.Width)
+                       where Pixel(with, x, y) != Pixel(without, x, y) select (X: x, Y: y, Color: Pixel(with, x, y))).ToList();
+            if (ink.Count == 0) return "nothing is drawn";
+            int left = ink.Min(p => p.X), top = ink.Min(p => p.Y), wide = ink.Max(p => p.X) + 1 - left, tall = ink.Max(p => p.Y) + 1 - top;
+            int line = Math.Max(1, (int)(size + 0.001)), arm = (wide - line) / 2, colors = ink.Select(p => p.Color).Distinct().Count();
+            return wide == tall && Math.Abs(wide - 11 * size) <= 2 && colors == 1 && ink.Count == 2 * wide * line - line * line
+                && ink.All(p => p.X - left >= arm && p.X - left < arm + line || p.Y - top >= arm && p.Y - top < arm + line) ? null : $"{wide} by {tall}, {ink.Count} pixels in {colors} colors";
         }
         // Where something is in the window, with what its parents scale it by.
         Rect Placed(Control part) => new(part.TranslatePoint(default, window) ?? default, part.TranslatePoint(new Point(part.Bounds.Width, part.Bounds.Height), window) ?? default);
