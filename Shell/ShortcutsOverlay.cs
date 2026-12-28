@@ -530,6 +530,10 @@ namespace KillerShot.Shell
                 // pointer, and a screen reader reads that line as the key's name.
                 string spoken = detail ?? b.Keys + "   " + Loc(b.LabelKey);
                 key.Focusable = true;
+#if NET48 || WINDOWS
+                // Only a Control gets the family's focus ring by itself. The Linux window draws its own over any of them.
+                key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
+#endif
                 AutomationProperties.SetName(key, spoken);
                 key.GotKeyboardFocus += (_, _2) => _kbDetail?.Text = spoken;
                 key.LostKeyboardFocus += (_, _2) => _kbDetail?.Text = " ";
