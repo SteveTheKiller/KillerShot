@@ -276,6 +276,7 @@ internal static class SelfTestImageMenus
                 if (id == "tools" && editor.Tool != ToolKind.Highlighter || id == "zoom" && editor.Zoom <= zoom) throw new InvalidOperationException(id + ": the tile did nothing.");
                 if (id == "tools") editor.SelectAll();
             }
+            Option("tools", "pen").Run!(); // what follows draws with the pen
             report.Add("Picture card: Tools, Zoom level and Arrange open as tiles that work PASS");
             Open();
             menu.ApplyTemplate();

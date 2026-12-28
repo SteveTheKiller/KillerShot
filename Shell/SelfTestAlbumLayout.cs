@@ -367,15 +367,17 @@ internal static class SelfTestAlbumLayout
             var search = (TextBox)window.FindName("SearchBox");
             Check(ReferenceEquals(library.SearchField, search) && search.IsKeyboardFocusWithin,
                 "The title bar's magnifier did not put the cursor in the album search.");
+            // The album lists off the UI thread: wait for what is due, 3 seconds at most, not a fixed time.
+            static async Task Until(Func<bool> done) { for (int i = 0; i < 30 && !done(); i++) await Task.Delay(100); }
             search.Text = "absent sample";
-            await Task.Delay(350);
+            await Until(() => ((FrameworkElement)library.FindName("EmptyPanel")).Visibility == Visibility.Visible);
             Check(((FrameworkElement)library.FindName("EmptyPanel")).Visibility == Visibility.Visible,
                 "Typing in the title-bar search did not filter the album.");
             var count = (TextBlock)window.FindName("SearchCount");
             Check(count.Visibility == Visibility.Visible && count.Text == "0", "The search field did not show its match count.");
             Render(root, Path.Combine(folder, "title-search.png"));
             search.Clear();
-            await Task.Delay(350);
+            await Until(() => ((FrameworkElement)library.FindName("EmptyPanel")).Visibility != Visibility.Visible && count.Visibility != Visibility.Visible);
             Check(((FrameworkElement)library.FindName("EmptyPanel")).Visibility != Visibility.Visible
                 && count.Visibility != Visibility.Visible,
                 "Clearing the title-bar search did not restore the album.");
@@ -395,8 +397,8 @@ internal static class SelfTestAlbumLayout
             Check(CaptureLibrary.Collections().Any(collection => collection.Name == "From rail"),
                 "The separate New collection rail button did not create the requested collection.");
             report.Add("rail_new_collection_uses_existing_prompt=True");
-            await Task.Delay(200);
             var emptyCollection = CaptureLibrary.Collections().Single(c => c.Name == "From rail");
+            await Until(() => browser.Items.Cast<CollectionChoice>().Any(c => c.Source == "c" + emptyCollection.Id));
             var previousDocument = App.Instance.Document;
             browser.SelectedItem = browser.Items.Cast<CollectionChoice>().Single(c => c.Source == "c" + emptyCollection.Id);
             await Task.Delay(50);
@@ -406,7 +408,7 @@ internal static class SelfTestAlbumLayout
                 && ((FrameworkElement)library.FindName("EmptyPanel")).IsVisible,
                 $"An empty collection must remain selectable without opening a photo (strip {window.TestStrip.Source} of c{emptyCollection.Id}, same document {ReferenceEquals(App.Instance.Document, previousDocument)}, document {App.Instance.Document != null}, library {library.IsVisible}, empty panel {((FrameworkElement)library.FindName("EmptyPanel")).Visibility}/{((FrameworkElement)library.FindName("EmptyPanel")).IsVisible}, tab {library.FilesWorkspace.ActiveTab.Source}).");
             FolderCaptures.Enabled = true;
-            await Task.Delay(200);
+            await Until(() => browser.Items.Cast<CollectionChoice>().Any(c => c.Source == "folder"));
             Layout(root);
             Check(browser.Items.Cast<CollectionChoice>().Any(c => c.Source == "folder"), "The enabled Screenshots source is missing.");
             string originalAlbum = CaptureLibrary.FilePath;
