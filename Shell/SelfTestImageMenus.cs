@@ -238,6 +238,52 @@ internal static class SelfTestImageMenus
                 }
                 throw new InvalidOperationException(what + " did not open.");
             }
+            // Line width opens as tiles that each show a line that thick. Text sizes, from the same button, stay a list.
+            async Task CheckLineWidth()
+            {
+                var widthButton = (Button)window!.FindName("WidthBtn");
+                var (toolBefore, widthBefore, themeBefore) = (editor.Tool, editor.StrokeWidth, ThemeManager.Current);
+                double[] widths = [2, 4, 6, 10, 16];
+                string Pixels(double value) => string.Format(LocaleManager.Loc("Str_Menu_Pixels"), value);
+                editor.StrokeWidth = 4;
+                foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
+                {
+                    ThemeManager.Apply(theme);
+                    await Task.Delay(200);
+                    var card = await Opened(() => SelfTestCards.Click(widthButton), "Line width");
+                    await Task.Delay(300);
+                    var tiles = SelfTestCards.Tiles(card).ToArray();
+                    if (!tiles.Select(SelfTestCards.Name).SequenceEqual(widths.Select(Pixels)) || SelfTestCards.Title(card) != LocaleManager.Loc("Str_Menu_StrokeWidth"))
+                        throw new InvalidOperationException($"{theme}: Line width opens [{string.Join(", ", tiles.Select(SelfTestCards.Name))}].");
+                    if (!tiles.Where(SelfTestCards.IsOn).Select(SelfTestCards.Name).SequenceEqual([Pixels(4)]))
+                        throw new InvalidOperationException(theme + ": the width in use must be the one filled tile.");
+                    var samples = tiles.Select(tile => Visuals(tile).OfType<System.Windows.Shapes.Rectangle>().Single(line => line.IsVisible)).ToArray();
+                    if (!samples.Select(line => line.ActualHeight).SequenceEqual(widths) || samples.Any(line => line.Fill == null))
+                        throw new InvalidOperationException($"{theme}: the tiles show lines of {string.Join(", ", samples.Select(line => line.ActualHeight))} px.");
+                    var root = (FrameworkElement)PresentationSource.FromVisual(card)!.RootVisual;
+                    var shot = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * 2), (int)Math.Ceiling(root.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
+                    shot.Render(root);
+                    ImageOutput.SavePng(shot, Path.Combine(folder, "line-width-" + theme + ".png"));
+                    card.IsOpen = false;
+                    await Task.Delay(300);
+                }
+                ThemeManager.Apply(themeBefore);
+                var widthCard = await Opened(() => SelfTestCards.Click(widthButton), "Line width");
+                SelfTestCards.Click(SelfTestCards.Tile(widthCard, Pixels(10)));
+                await Task.Delay(400);
+                if (widthCard.IsOpen || editor.StrokeWidth != 10 || Settings.Get("StrokeWidth") != "10")
+                    throw new InvalidOperationException($"10 px set {editor.StrokeWidth}, saved {Settings.Get("StrokeWidth")}, and the card is {(widthCard.IsOpen ? "open" : "closed")}.");
+                editor.SetTool(ToolKind.Text);
+                var list = await Opened(() => SelfTestCards.Click(widthButton), "Text size");
+                string[] rows = list.Items.OfType<MenuItem>().Where(row => row.IsEnabled).Select(row => Convert.ToString(row.Header)!).ToArray();
+                if (!rows.SequenceEqual(new double[] { 14, 18, 24, 32, 48, 72 }.Select(Pixels)))
+                    throw new InvalidOperationException($"Text size lists [{string.Join(", ", rows)}].");
+                list.IsOpen = false;
+                await Task.Delay(300);
+                editor.SetTool(toolBefore);
+                editor.StrokeWidth = widthBefore;
+                report.Add("Line width opens as tiles with a line of each width, in Dark, Light and 98SE; Text size stays a list PASS");
+            }
             var button = await Opened(() => SelfTestCards.Click((Button)window.FindName("ImageBtn")), "The Image card");
             string[] onToolbar = SelfTestCards.Names(button);
             button.IsOpen = false;
@@ -278,6 +324,8 @@ internal static class SelfTestImageMenus
             }
             Option("tools", "pen").Run!(); // what follows draws with the pen
             report.Add("Picture card: Tools, Zoom level and Arrange open as tiles that work PASS");
+            await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);   // the pen is picked by then
+            await CheckLineWidth();
             Open();
             menu.ApplyTemplate();
             var surface = (FrameworkElement)VisualTreeHelper.GetChild(menu, 0);

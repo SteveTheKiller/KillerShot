@@ -70,7 +70,7 @@ KillerShot 2.0.2 blurs or removes the background behind you without a green scre
 - The app icon is redrawn, a little larger and with a softer shadow. It's sharp in the title bar at 125% and 150% scaling too, and the Linux packages install it in eight sizes, so it's sharp in menus and panels.
 - In the 98SE theme, the Files tabs move up into the title bar when the toolbar is hidden, as in the other themes, and the tabs are drawn the Windows 98 way: both top corners are cut, and the open one overlaps its neighbors. The title bar and everything in it now grow and shrink with the app size there.
 - Film Grain in the 98SE theme is on every white area, such as the album, the file list and the text boxes. The gray surfaces stay clean.
-- In a picture's right-click card, Tools, Arrange, Zoom level and Image open as tiles with icons instead of lists, and so do Collection previews in the sidebar's card.
+- In a picture's right-click card, Tools, Arrange, Zoom level and Image open as tiles with icons instead of lists, and so do Collection previews in the sidebar's card. Line width on the toolbar shows a line of each width.
 - Password boxes look like the other text boxes in every theme.
 - Record is a red dot in a ring, in the tray menu and on the toolbars.
 - A Files tab fades in when it opens and out when you close it, and the others slide to their new places. The Animations switch turns that off.

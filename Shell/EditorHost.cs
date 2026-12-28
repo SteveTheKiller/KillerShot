@@ -361,30 +361,36 @@ namespace KillerShot.Shell
 
         private void WidthBtn_Click(object sender, RoutedEventArgs e)
         {
-            WidthMenu.Items.Clear();
-            bool text = Editor.Tool == ToolKind.Text;
-            WidthMenu.Items.Add(new MenuItem { Header = Loc(text ? "Str_Menu_TextSize" : "Str_Menu_StrokeWidth"), IsEnabled = false });
-            WidthMenu.Items.Add(new Separator());
-            foreach (var v in text ? TextSizes : StrokeWidths)
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            if (Editor.Tool == ToolKind.Text)
             {
-                double value = v;
-                var mi = new MenuItem
+                _textSizeMenu.Items.Clear();
+                _textSizeMenu.Items.Add(new MenuItem { Header = Loc("Str_Menu_TextSize"), IsEnabled = false });
+                _textSizeMenu.Items.Add(new Separator());
+                foreach (double value in TextSizes)
                 {
-                    Header = string.Format(Loc("Str_Menu_Pixels"), value),
-                    IsCheckable = true,
-                    IsChecked = text ? Math.Abs(Editor.TextSize - value) < 0.01 : Math.Abs(Editor.StrokeWidth - value) < 0.01,
-                };
-                mi.Click += (_, _) =>
-                {
-                    var inv = System.Globalization.CultureInfo.InvariantCulture;
-                    if (text) { Editor.TextSize = value; Settings.Set("TextSize", value.ToString(inv)); }
-                    else { Editor.StrokeWidth = value; Settings.Set("StrokeWidth", value.ToString(inv)); }
-                    ApplyToolbarStyle();
-                };
-                WidthMenu.Items.Add(mi);
+                    var mi = new MenuItem
+                    {
+                        Header = string.Format(Loc("Str_Menu_Pixels"), value),
+                        IsCheckable = true,
+                        IsChecked = Math.Abs(Editor.TextSize - value) < 0.01,
+                    };
+                    mi.Click += (_, _) => { Editor.TextSize = value; Settings.Set("TextSize", value.ToString(inv)); ApplyToolbarStyle(); };
+                    _textSizeMenu.Items.Add(mi);
+                }
+                OpenFlyout(_textSizeMenu, WidthBtn);
+                return;
             }
+            ShotCards.Prepare(WidthMenu);
+            WidthMenu.Items.Add(ShotCards.Header(WidthMenu, Loc("Str_Menu_StrokeWidth")));
+            WidthMenu.Items.Add(ShotCards.Grid(WidthMenu, StrokeWidths.Select(value => new CardTile("\uE738", string.Format(Loc("Str_Menu_Pixels"), value), null,
+                () => { Editor.StrokeWidth = value; Settings.Set("StrokeWidth", value.ToString(inv)); ApplyToolbarStyle(); })
+                { Id = value.ToString(inv), Checked = Math.Abs(Editor.StrokeWidth - value) < 0.01 })));
+            foreach (var (tile, value) in ShotCards.Buttons(WidthMenu).Zip(StrokeWidths)) ShotCards.ShowLine(tile, value);
             OpenFlyout(WidthMenu, WidthBtn);
         }
+
+        private readonly ContextMenu _textSizeMenu = new();
 
         private void OpenFlyout(ContextMenu menu, Button anchor)
         {

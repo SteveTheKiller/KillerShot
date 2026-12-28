@@ -281,6 +281,18 @@ internal static class ShotCards
     public static CardTile TileFlyout(string glyph, string caption, IEnumerable<CardTile> tiles, bool enabled = true)
         => new(glyph, caption, null, null, false, enabled) { FlyoutTiles = [tiles.ToList()] };
 
+    /// <summary>Puts a line of this thickness in the place of a tile's glyph, in the glyph's color: the theme's, or a filled
+    /// tile's.</summary>
+    public static void ShowLine(Button tile, double thickness) => tile.Loaded += (_, _) =>
+    {
+        if (tile.Template?.FindName("Glyph", tile) is not TextBlock { Visibility: Visibility.Visible } glyph
+            || VisualTreeHelper.GetParent(glyph) is not Panel place) return;
+        var line = new System.Windows.Shapes.Rectangle { Width = 26, Height = thickness, RadiusX = thickness / 2, RadiusY = thickness / 2 };
+        line.SetBinding(System.Windows.Shapes.Shape.FillProperty, new System.Windows.Data.Binding(nameof(TextBlock.Foreground)) { Source = glyph });
+        place.Children.Insert(place.Children.IndexOf(glyph), new Grid { Height = 20, Children = { line } });
+        glyph.Visibility = Visibility.Collapsed;
+    };
+
     /// <summary>A tile that opens a list beside itself. The rows are taken out of whatever held them.</summary>
     public static CardTile Flyout(string glyph, string caption, string? keys, IEnumerable<object> rows, bool enabled = true)
     {
