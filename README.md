@@ -1,5 +1,8 @@
 <p align="center">
-  <a href="https://killershot.net"><img src="docs/banner.png" height="180" alt="KillerShot: Encrypted Screenshot Album and Virtual Camera for Windows and Linux"></a>
+  <a href="https://killershot.net"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.png">
+    <img src="docs/banner.png" height="180" alt="KillerShot: Encrypted Screenshot Album and Virtual Camera for Windows and Linux">
+  </picture></a>
 </p>
 
 **Encrypted Screenshot Album and Virtual Camera for Windows and Linux.** KillerShot is free and open source. It captures exactly what you select, pixel for pixel, puts the picture on the clipboard and keeps it in an encrypted album you can search. It also puts your screen, webcam, pictures and text together in scenes, and shows them in video calls as a webcam called KillerShot.
