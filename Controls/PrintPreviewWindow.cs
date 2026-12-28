@@ -30,6 +30,13 @@ internal sealed class PrintPreviewWindow : Window
 
     private static string L(string key) => LocaleManager.Loc(key);
 
+    /// <summary>Shows it at the app's size, which it takes from the window it opens over. The page gives way on a small screen.</summary>
+    public new bool? ShowDialog()
+    {
+        KillerFamily.Windowing.DialogScale.Apply(this, (FrameworkElement)Content!, KillerFamily.Windowing.DialogScale.Of(Owner), shrinks: true);
+        return base.ShowDialog();
+    }
+
     public PrintPreviewWindow(Window? owner, BitmapSource picture, string jobName)
     {
         _picture = picture;
@@ -59,7 +66,8 @@ internal sealed class PrintPreviewWindow : Window
         _loading = false;
         RefreshPage();
         KeyDown += (_, e) => { if (e.Key == Key.Escape && !_printing) Close(); };
-        Loaded += (_, _) => { if (Content is UIElement card) Anim.FadeIn(card); };
+        var card = (UIElement)Content!;   // taken now, because at the app's size Linux has a grid around it
+        Loaded += (_, _) => Anim.FadeIn(card);
         Closing += (_, e) => { if (_printing || (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving))) e.Cancel = true; };
         Closed += (_, _) => _server?.Dispose();
     }

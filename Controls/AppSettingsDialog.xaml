@@ -40,6 +40,7 @@
              starts where the box's label starts. -->
         <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
             <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="ClipToBounds" Value="False"/>   <!-- the box starts 3px left of the row, where Linux cut it off -->
         </Style>
     </Window.Resources>
 

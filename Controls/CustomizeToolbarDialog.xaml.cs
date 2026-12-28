@@ -39,6 +39,13 @@ namespace KillerShot.Controls
 
         internal MainWindow.ToolbarLayout? Result { get; private set; }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         internal CustomizeToolbarDialog(IReadOnlyList<MainWindow.ToolbarUnit> units, MainWindow.ToolbarLayout layout,
             MainWindow.ToolbarLayout defaults, Func<string, FrameworkElement> icon, Func<string, string> loc)
         {

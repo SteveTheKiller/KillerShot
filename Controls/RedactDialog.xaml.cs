@@ -60,6 +60,13 @@ namespace KillerShot.Controls
             Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         private bool _leaving;   // fading out, so Find starts nothing more
 
         private RedactKinds Picked => _kinds.Where(k => k.Box.IsChecked == true).Aggregate(RedactKinds.None, (all, k) => all | k.Kind);

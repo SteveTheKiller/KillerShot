@@ -109,7 +109,7 @@ internal static class SelfTestFlyoutScroll
                 window.TestShowCaptureSettings();
                 await SettleOn(captureCard, 1024, 820);
                 var normalScroll = (ScrollViewer)window.FindName("CaptureSettingsScroll");
-                Check(window.TestCaptureSettingsWindow?.Content == captureCard, theme + " capture settings must sit in its own window", failures);
+                Check((window.TestCaptureSettingsWindow as Controls.SettingsCardWindow)?.Card == captureCard, theme + " capture settings must sit in its own window", failures);
                 Check(normalScroll.ScrollableHeight == 0, theme + " normal capture settings must fit", failures);
                 CheckCues(normalScroll, false, false, theme, theme + " normal", failures);
                 Render((FrameworkElement)VisualTreeHelper.GetParent(normalScroll), Path.Combine(folder, theme + "-Capture-normal.png"));

@@ -88,6 +88,13 @@ namespace KillerShot.Controls
         private static string L(string key, string fallback) =>
             Application.Current.TryFindResource(key) as string ?? fallback;
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         public ColorPickerDialog(Window? owner, Color initial)
         {
             Title = ColorShotTitle;

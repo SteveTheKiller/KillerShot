@@ -54,13 +54,8 @@ namespace KillerShot.Shell
             }
             var card = lent.Card;
             lent.Home.Children.Remove(card);
-            // The window grows to fit the card and scrolls only on a screen too short for it; on a
-            // narrow screen the panels wrap to one column.
-            var limit = SettingsWindowLimit ?? new Size(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height);
-            var room = ((FrameworkElement)lent.Scroll.Content!).Margin;
-            lent.Scroll.MaxHeight = Math.Max(200, limit.Height - 110) + room.Top + room.Bottom;
-            card.MaxWidth = Math.Max(320, limit.Width - card.Margin.Left - card.Margin.Right);
             var window = new SettingsCardWindow(this, card, lent.TitleKey);
+            FitSettingsCard(lent, window);
             // A self-test window that shows without focus, or invisibly, gets a settings window that does too.
             window.ShowActivated = ShowActivated;
             if (Opacity < 1) window.Opacity = Opacity;
@@ -70,6 +65,26 @@ namespace KillerShot.Shell
             window.Closed += (_, _) => ReturnCard(lent, window);
             lent.Window = window;
             PresentSettingsWindow(window);
+        }
+
+        /// <summary>The window grows to fit the card, at the app's size, and scrolls only on a screen too short for it. On a
+        /// narrow screen the panels wrap to one column.</summary>
+        private void FitSettingsCard(LentCard lent, SettingsCardWindow window)
+        {
+            var limit = SettingsWindowLimit ?? new Size(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height);
+            double scale = Math.Max(1, _appScale), edge = scale == 1 ? 0 : 28;   // what DialogScale keeps free beside the card
+            var room = ((FrameworkElement)lent.Scroll.Content!).Margin;
+            lent.Scroll.MaxHeight = Math.Max(200, limit.Height / scale - 110) + room.Top + room.Bottom;
+            lent.Card.MaxWidth = Math.Max(320, limit.Width / scale - lent.Card.Margin.Left - lent.Card.Margin.Right - edge);
+            window.FitAppSize(_appScale);
+        }
+
+        /// <summary>App, Capture and Video Settings stay open while the app size changes, so they follow it.</summary>
+        private void FitSettingsToAppSize()
+        {
+            foreach (var lent in LentCards)
+                if (lent.Window is { } window) FitSettingsCard(lent, window);
+            if (_appSettings?.Content is FrameworkElement content) KillerFamily.Windowing.DialogScale.Apply(_appSettings, content, _appScale);
         }
 
         private void CloseSettingsWindow(LentCard lent)

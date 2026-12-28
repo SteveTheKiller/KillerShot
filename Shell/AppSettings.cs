@@ -94,6 +94,7 @@ namespace KillerShot.Shell
             };
             _appSettings = dialog;
             AppSettingsOpening(dialog);
+            FitSettingsToAppSize();
             dialog.Show();
         }
 

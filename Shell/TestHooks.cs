@@ -204,6 +204,9 @@ namespace KillerShot.Shell
 
         internal void TestToolbarLayout(ToolbarLayout? layout) => SetToolbarLayout(layout ?? DefaultToolbarLayout);
 
+        /// <summary>Customize toolbar as its menu row opens it.</summary>
+        internal void TestOpenCustomizeToolbar() => OpenCustomizeToolbar();
+
         /// <summary>Customize toolbar, shown off screen without the modal loop, for a render.</summary>
         internal Window TestCustomizeToolbarDialog()
         {

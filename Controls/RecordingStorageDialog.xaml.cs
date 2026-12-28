@@ -19,6 +19,13 @@ namespace KillerShot.Controls
         /// <summary>Whether the answer was Open the clip rather than Continue.</summary>
         public bool OpenClip { get; private set; }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         public RecordingStorageDialog(string recording)
         {
             InitializeComponent();

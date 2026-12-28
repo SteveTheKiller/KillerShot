@@ -61,7 +61,7 @@ namespace KillerShot.Shell
             int index = LibrarySettingsHome.Children.IndexOf(LibrarySettingsScroll);
             LibrarySettingsHome.Children.Remove(LibrarySettingsScroll);
             // The window grows to fit the controls and scrolls only on a screen too short for them.
-            LibrarySettingsScroll.MaxHeight = Math.Max(240, SystemParameters.WorkArea.Height - 120);
+            LibrarySettingsScroll.MaxHeight = Math.Max(240, SystemParameters.WorkArea.Height / Math.Max(1, _appScale) - 120);
             AlbumsHeading.Visibility = Visibility.Collapsed;   // the caption carries "Albums"
             // 8 in every theme. 98SE's DialogBodyMargin is 1 at the sides, for a dialog that is one sunken list. This one has
             // text, tiles and fields, which would touch the frame.
@@ -79,6 +79,7 @@ namespace KillerShot.Shell
                 if (IsActive) LibrarySettingsButton.Focus();
             };
             _albumsDialog = dialog;
+            KillerFamily.Windowing.DialogScale.Apply(dialog);
             dialog.Loaded += (_, _) => AlbumList.Focus();
             PresentAlbums(dialog);
         }
@@ -108,6 +109,7 @@ namespace KillerShot.Shell
         private bool? ShowAlbumDialog(Window dialog)
         {
             dialog.Owner = AlbumOwner;
+            KillerFamily.Windowing.DialogScale.Apply(dialog);   // a dialog's own ShowDialog isn't the one called here
             return dialog.ShowDialog();
         }
 

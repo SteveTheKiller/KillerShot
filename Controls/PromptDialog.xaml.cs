@@ -52,6 +52,13 @@ namespace KillerShot.Controls
             Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         }
 
+        /// <summary>Shows it at the app's size, which it takes from the window it opens over.</summary>
+        public new bool? ShowDialog()
+        {
+            KillerFamily.Windowing.DialogScale.Apply(this);
+            return base.ShowDialog();
+        }
+
         // The prompt is answered and fading out. A second key or click in that time doesn't change the answer.
         private bool _leaving;
 

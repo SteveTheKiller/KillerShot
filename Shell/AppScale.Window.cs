@@ -46,6 +46,7 @@ namespace KillerShot.Shell
             GrowTitleBar();   // and the footer (TitleBarTabs.cs)
             KillerFamily.Windowing.WorkAreaFit.SetMinimum(this, BaseMinWidth * Math.Max(1.0, scale),
                 (BaseTitleHeight + BaseFooterHeight + BaseContentMinHeight) * scale);
+            if (IsLoaded) FitSettingsToAppSize();   // SettingsWindows.cs
         }
     }
 }

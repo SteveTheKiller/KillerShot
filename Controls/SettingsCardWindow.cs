@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerShot.Services;
@@ -14,6 +15,8 @@ namespace KillerShot.Controls;
 public sealed class SettingsCardWindow : Window
 {
     private readonly string _titleKey;
+    private readonly Grid _frame = new();   // takes the app size, so the card goes home without it
+    internal FrameworkElement Card { get; }
     private bool _leaving;   // fading out
     internal bool Leaving => _leaving;
 
@@ -36,7 +39,9 @@ public sealed class SettingsCardWindow : Window
         TextOptions.SetTextFormattingMode(this, TextFormattingMode.Display);
         TextOptions.SetTextRenderingMode(this, TextRenderingMode.ClearType);
         TaskbarIdentity.Track(this);
-        Content = card;
+        Card = card;
+        _frame.Children.Add(card);
+        Content = _frame;
         Loaded += (_, _) => Anim.FadeIn(card);
         Closing += (_, e) => { if (!e.Cancel && Anim.FadeOutAndClose(this, ref _leaving)) e.Cancel = true; };
         Loaded += (_, _) => KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: true);
@@ -45,8 +50,11 @@ public sealed class SettingsCardWindow : Window
     /// <summary>Puts the window title in the current language.</summary>
     public void Relocalize() => Title = "KillerShot - " + LocaleManager.Loc(_titleKey);
 
+    /// <summary>Draws the card at the app's size. Called again when that changes, as this window stays open meanwhile.</summary>
+    internal void FitAppSize(double scale) => KillerFamily.Windowing.DialogScale.Apply(this, _frame, scale);
+
     /// <summary>Takes the card out again so MainWindow can put it back where it lives.</summary>
-    public void Release() => Content = null;
+    public void Release() => _frame.Children.Clear();
 
 #if WINDOWS
     /// <summary>Closes an open tooltip before the card goes back to MainWindow. WPF keeps the area around a tooltip in the
