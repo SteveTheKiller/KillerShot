@@ -76,7 +76,19 @@ namespace KillerShot.Shell
         }
 
         /// <summary>How much larger the title bar is drawn than it is laid out.</summary>
-        private double TitleBarScale => KillerFamily.Windowing.TitleTabs.BarScale(_appScale, ThemeManager.Current == Services.Theme.SE98);
+        private double TitleBarScale => KillerFamily.Windowing.TitleTabs.BarScale(BarSize, ThemeManager.Current == Services.Theme.SE98);
+
+        /// <summary>The size the title bar and the footer are drawn at: the app's, up to where the screen still holds the 640 units
+        /// their buttons need. Past that the album's button would lie over the search.</summary>
+        private double BarSize
+        {
+            get
+            {
+                if (_appScale <= 1) return _appScale;
+                double room = (SettingsWindowLimit ?? KillerFamily.Windowing.WorkAreaFit.Room(this))?.Width ?? SystemParameters.WorkArea.Width;
+                return Math.Clamp(room / BaseMinWidth, 1, _appScale);
+            }
+        }
 
         // How many pixels a unit of a grown bar has, 0 while it has its own size.
         private double TitleBarPixels => TitleBarScale == 1 ? 0 : VisualTreeHelper.GetDpi(this).DpiScaleX * TitleBarScale;
@@ -94,7 +106,7 @@ namespace KillerShot.Shell
             Resources.Remove(key);
             double own = TryFindResource(key) is GridLength theme ? theme.Value : 29;
             double tall = classic && _titleTabRow == TitleTabRow.TitleBar ? TitleTabWorkspace.ClassicTitleBar : own;
-            double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarHost, tall, _appScale, classic, TitleTabHost);
+            double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarHost, tall, BarSize, classic, TitleTabHost);
             if (bar != own) Resources[key] = new GridLength(bar);
             // The theme gives Close a height of its own, a row short of the bar. 98SE's is as tall as the two beside it.
             const string close = "CaptionCloseHeight";

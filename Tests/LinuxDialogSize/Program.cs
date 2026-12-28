@@ -8,6 +8,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 // Every dialog opens at the app's size on Linux too: the window is as much larger as the app is, up to what the screen
 // holds, and the settings windows follow a new app size while they are open. It starts the whole built Linux app without a
@@ -127,6 +128,23 @@ internal static class Program
                 Wait(400);
                 Judge($"{name}, open, at {size * 100}%", name, size, dialog);
             }
+            dialog.Close();
+            Wait(500);
+        }
+        // On a narrow screen the card is drawn smaller before it cuts into its 420 wide column.
+        Parts.Set(window, "SettingsWindowLimit", new Size(1000, 700));
+        Parts.Run(window, "ApplyAppScale", 2.5, false);
+        foreach (var (name, open) in dialogs.Where(d => d.Name is "capture-settings" or "video-settings"))
+        {
+            var before = life.Windows.ToHashSet();
+            open();
+            Wait(700);
+            var dialog = life.Windows.First(w => !before.Contains(w));
+            var card = (Control)Parts.Get(dialog, "Card");
+            var column = card.GetVisualDescendants().OfType<Control>().First(c => c.Width == 420);
+            double left = Parts.Need(column.TranslatePoint(default, card) as object) is Point at ? at.X : 0;
+            Say($"{name} on a narrow screen: the column goes from {left:0.#} to {left + column.Bounds.Width:0.#} in a card {card.Bounds.Width:0.#} wide",
+                left >= 8 && left + column.Bounds.Width <= card.Bounds.Width - 8);
             dialog.Close();
             Wait(500);
         }

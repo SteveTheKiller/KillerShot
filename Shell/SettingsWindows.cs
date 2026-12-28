@@ -68,14 +68,17 @@ namespace KillerShot.Shell
         }
 
         /// <summary>The window grows to fit the card, at the app's size, and scrolls only on a screen too short for it. On a
-        /// narrow screen the panels wrap to one column.</summary>
+        /// narrow screen the panels wrap to one column. That column is 420 wide, so a screen without that much room at the
+        /// app's size gets the card drawn smaller, by DialogScale. Capture Settings has nothing to wrap.</summary>
         private void FitSettingsCard(LentCard lent, SettingsCardWindow window)
         {
             var limit = SettingsWindowLimit ?? new Size(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height);
             double scale = Math.Max(1, _appScale), edge = scale == 1 ? 0 : 28;   // what DialogScale keeps free beside the card
             var room = ((FrameworkElement)lent.Scroll.Content!).Margin;
             lent.Scroll.MaxHeight = Math.Max(200, limit.Height / scale - 110) + room.Top + room.Bottom;
-            lent.Card.MaxWidth = Math.Max(320, limit.Width / scale - lent.Card.Margin.Left - lent.Card.Margin.Right - edge);
+            double beside = lent.Card.Margin.Left + lent.Card.Margin.Right, whole = Math.Max(320, limit.Width - beside);
+            double column = lent == CaptureCard ? whole : 420 + room.Left + room.Right + 2;
+            lent.Card.MaxWidth = Math.Min(whole, Math.Max(column, limit.Width / scale - beside - edge));
             window.FitAppSize(_appScale);
         }
 

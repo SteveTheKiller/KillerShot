@@ -17,7 +17,7 @@ namespace KillerShot.Shell
         /// the title bar's own sizing, so it follows the theme and the display too (TitleBarTabs.cs).</summary>
         private void SizeFooter()
         {
-            double tall = KillerFamily.Windowing.TitleBarSize.Footer(BaseFooterHeight, _appScale, FooterParts, FooterGrip);
+            double tall = KillerFamily.Windowing.TitleBarSize.Footer(BaseFooterHeight, BarSize, FooterParts, FooterGrip);
             var row = RootGrid.RowDefinitions[2];
             if (row.Height.Value == tall) return;
             row.Height = new GridLength(tall);

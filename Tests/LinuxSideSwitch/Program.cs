@@ -184,7 +184,8 @@ internal static class Program
             - search.TranslatePoint(new Point(search.Bounds.Width, 0), window)!.Value.X;
         foreach (double size in new[] { 1, 1.25, 1.5 })
         {
-            window.Width = 1500; Parts.Run(window, "ApplyAppScale", size, false); Run(30);
+            window.Width = 1500; Run(20);
+            Parts.Run(window, "ApplyAppScale", size, false); Run(30);
             double withWords = track.TranslatePoint(new Point(track.Bounds.Width, 0), window)!.Value.X - track.TranslatePoint(default, window)!.Value.X;
             double narrowest = 1500, left = Free();
             bool wide = Words();
@@ -208,6 +209,21 @@ internal static class Program
         Say($"the open search field fits beside it in the narrowest window ({search.Bounds.Width:0})",
             search.TranslatePoint(new Point(search.Bounds.Width, 0), slot)!.Value.X <= slot.Bounds.Width + .5 && search.Bounds.Width > 150);
         Parts.Run(window, "SetTitleSearchExpanded", false, false, false);
+
+        // On a screen with little room at 250%, the bar stops growing before the album's button covers the search.
+        var albums = (Control)Parts.Get(window, "LibrarySettingsButton");
+        var icon = (Control)Parts.Get(window, "TitleSearchIcon");
+        foreach (double width in new[] { 1600.0, 1280, 1097, 1024, 800 })
+        {
+            Parts.Set(window, "SettingsWindowLimit", new Size(width, 700));   // the screen
+            Parts.Run(window, "ApplyAppScale", 1.0, false); Run(5);
+            Parts.Run(window, "ApplyAppScale", 2.5, false);
+            window.MinWidth = 0; window.Width = width; Run(40);
+            double end = icon.TranslatePoint(new Point(icon.Bounds.Width, 0), window)!.Value.X, start = albums.TranslatePoint(default, window)!.Value.X;
+            Say($"at 250% on a screen {width} wide the search ends at {end:0}, before the album's button at {start:0}, in a bar at {(double)Parts.Get(window, "TitleBarScale") * 100:0}%", end <= start + 1);
+        }
+        Parts.Set(window, "SettingsWindowLimit", null);
+        Parts.Run(window, "ApplyAppScale", 1.0, false); window.Width = 1500; Run(40);
 
         // The folder tabs in the title bar keep clear of it.
         object files = Parts.Get(Parts.Get(window, "Library"), "FilesWorkspace");

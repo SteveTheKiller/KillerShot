@@ -115,6 +115,23 @@ internal static class SelfTestDialogSize
                 dialog.Close();
                 await Task.Delay(700);
             }
+            // On a narrow screen the card is drawn smaller before it cuts into its 420 wide column.
+            main.SettingsWindowLimit = new Size(1000, 700);
+            main.ApplyAppScale(2.5);
+            foreach (var (name, open) in dialogs.Where(d => d.Name is "capture-settings" or "video-settings"))
+            {
+                open();
+                await Task.Delay(700);
+                var dialog = (SettingsCardWindow)(name == "capture-settings" ? main.TestCaptureSettingsWindow : main.TestVideoSettingsWindow)!;
+                var column = Columns(dialog.Card).First();
+                var at = column.TransformToAncestor(dialog.Card).TransformBounds(new Rect(column.RenderSize));
+                report.Add($"{name} on a narrow screen: the column goes from {at.Left:0.#} to {at.Right:0.#} in a card {dialog.Card.ActualWidth:0.#} wide");
+                if (at.Left < 8 || at.Right > dialog.Card.ActualWidth - 8) faults.Add($"{name} on a narrow screen cuts into its column.");
+                dialog.Close();
+                await Task.Delay(700);
+            }
+            main.SettingsWindowLimit = null;
+            main.ApplyAppScale(1);
             foreach (string card in new[] { "CaptureSettingsCard", "VideoSettingsCard" })
                 if (((FrameworkElement)main.FindName(card)).LayoutTransform is { Value.IsIdentity: false }) faults.Add($"{card} went home at another size.");
             main.ApplyAppScale(1);
@@ -153,6 +170,17 @@ internal static class SelfTestDialogSize
             File.WriteAllLines(Path.Combine(folder, "dialog-size-report.txt"), report);
             window?.Close();
             App.Current.Shutdown(code);
+        }
+    }
+
+    /// <summary>The columns of a settings card that never get narrower.</summary>
+    private static IEnumerable<FrameworkElement> Columns(DependencyObject at)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(at); i++)
+        {
+            var child = VisualTreeHelper.GetChild(at, i);
+            if (child is FrameworkElement { Width: 420 } column) yield return column;
+            foreach (var inside in Columns(child)) yield return inside;
         }
     }
 
