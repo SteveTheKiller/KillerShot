@@ -103,6 +103,7 @@ namespace KillerShot.Shell
                 Resources[key] = new GridLength(Math.Round(tall * scale * display, MidpointRounding.AwayFromZero) / display);
             }
             TitleBarSized();
+            SizeFooter();   // the same moments (AppScale.Window.cs)
 
             static void Grow(Grid part, double to)
             {

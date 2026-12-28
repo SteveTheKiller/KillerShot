@@ -43,7 +43,7 @@ internal static class SelfTestFooterLayout
             var footer = (FrameworkElement)window.FindName("FooterBar");
             var portable = (TextBlock)window.FindName("PortableBadge");
             portable.Visibility = Visibility.Visible;
-            foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
+            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
             foreach (var locale in new[] { Locale.EnUS, Locale.De })
             foreach (bool editor in new[] { false, true })
             {
@@ -89,8 +89,56 @@ internal static class SelfTestFooterLayout
             if (((FrameworkElement)window.FindName("FooterCopyright")).Visibility != Visibility.Visible)
                 throw new InvalidOperationException("Installed-mode attribution was changed by portable layout handling.");
             report.Add("Installed-mode attribution remains visible PASS");
+
+            // The footer grows and shrinks with the app: its height, its texts and buttons, and the grip, which stays in its corner.
+            LocaleManager.Apply(Locale.EnUS);
+            if (!App.Instance.SetDocument(null)) throw new InvalidOperationException("The footer fixture could not go back to the album.");
+            var root = (FrameworkElement)window.FindName("RootGrid");
+            foreach (var theme in new[] { Theme.SE98, Theme.Dark, Theme.Light })
+            {
+                ThemeManager.Apply(theme);
+                var grip = (FrameworkElement)window.FindName(theme == Theme.SE98 ? "ResizeGripLines" : "ResizeGripDots");
+                FrameworkElement[] parts = [(FrameworkElement)window.FindName("CollectionCountText"), (FrameworkElement)window.FindName("VersionLabel"),
+                    (FrameworkElement)window.FindName("FooterCopyright"), (FrameworkElement)window.FindName("FooterViewCell")];
+                Size[] first = [];
+                Rect held = default;
+                Vector free = default;   // from the grip to the window's corner
+                foreach (double size in new[] { 1, .8, 1.25, 1.5, 1 })
+                {
+                    window.Width = 1500;
+                    window.ApplyAppScale(size);
+                    await Task.Delay(400);
+                    window.UpdateLayout();
+                    var now = parts.Select(part => Placed(part).Size).ToArray();
+                    Rect corner = Placed(grip);
+                    var gap = new Vector(root.ActualWidth - corner.Right, root.ActualHeight - corner.Bottom);
+                    if (first.Length == 0) (first, held, free) = (now, corner, gap);
+                    string when = $"{theme} at {size:P0}: ";
+                    if (Math.Abs(footer.ActualHeight - 24 * size) > .5) throw new InvalidOperationException($"{when}the footer is {footer.ActualHeight:F1} high.");
+                    for (int i = 0; i < parts.Length; i++)
+                        if (Math.Abs(now[i].Height - first[i].Height * size) > 1.1)
+                            throw new InvalidOperationException($"{when}{parts[i].Name} is {now[i].Height:F1} high, and {first[i].Height:F1} at 100%.");
+                    if (Math.Abs(corner.Width - held.Width * size) > .1 || Math.Abs(gap.X - free.X * size) > .6 || Math.Abs(gap.Y - free.Y * size) > .6)
+                        throw new InvalidOperationException($"{when}the grip is at {corner}, and at {held} at 100%.");
+                    if (Placed(parts[2]).Right > corner.Left) throw new InvalidOperationException(when + "the copyright runs into the grip.");
+                    var shot = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+                    shot.Render((Visual)window.Content);
+                    ImageOutput.SavePng(shot, Path.Combine(folder, $"grown-{theme}-{size * 100:0}.png"));
+                }
+            }
+            // A narrow window at a large size keeps the readout and the buttons apart, counted in the footer's own units.
+            window.ApplyAppScale(1.5);
+            portable.Visibility = Visibility.Visible;
+            window.Width = 960;
+            await Task.Delay(400);
+            window.UpdateLayout();
+            if (((FrameworkElement)window.FindName("FooterCopyright")).Visibility == Visibility.Visible)
+                throw new InvalidOperationException("At 150% a footer of 960 has room for 640, and the copyright still shows beside Portable.");
+            window.ApplyAppScale(1);
+            report.Add("The footer, its texts and its grip grow with the app in 98SE, Dark and Light PASS");
             exit = 0;
 
+            Rect Placed(FrameworkElement element) => element.TransformToAncestor(root).TransformBounds(new Rect(element.RenderSize));
             Rect Bounds(FrameworkElement element) => element.TransformToAncestor(footer).TransformBounds(new Rect(element.RenderSize));
         }
         catch (Exception error) { report.Add(error.ToString()); }

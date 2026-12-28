@@ -99,7 +99,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="{DynamicResource TitleBarGridLength}"/>   <!-- title bar -->
             <RowDefinition Height="*"/>    <!-- toolbar and editor -->
-            <RowDefinition Height="24"/>   <!-- footer -->
+            <RowDefinition Height="24"/>   <!-- footer, sized with the app (AppScale.Window.cs SizeFooter) -->
         </Grid.RowDefinitions>
 
         <!-- ================= TITLE BAR ================= -->
@@ -732,18 +732,22 @@
                 </Style>
             </Border.Resources>
             <Grid>
+                <Border IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
+                    <Border.Background>
+                        <ImageBrush x:Name="StatusGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
+                                    Viewport="0,0,256,256" Stretch="None"/>
+                    </Border.Background>
+                </Border>
+
+                <!-- Everything in the footer grows with the app as one piece (AppScale.Window.cs SizeFooter). The ground and
+                     its grain above don't. -->
+                <Grid x:Name="FooterParts">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.ColumnSpan="4" IsHitTestVisible="False" Opacity="{DynamicResource GrainOpacity}">
-                    <Border.Background>
-                        <ImageBrush x:Name="StatusGrainBrush" TileMode="Tile" ViewportUnits="Absolute"
-                                    Viewport="0,0,256,256" Stretch="None"/>
-                    </Border.Background>
-                </Border>
 
                 <!-- Fills its * column, as KillerShell's status cell does, so the footer runs all the way across. -->
                 <Grid x:Name="FooterStatusCell" Grid.Column="0" Margin="{DynamicResource FooterCellMargin}"
@@ -769,10 +773,7 @@
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                Margin="4,0,0,0" Padding="{DynamicResource FooterCellPadding}"/>
                     </DockPanel>
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
+                    <kfc:FooterSunken/>
                 </Grid>
 
                 <!-- Center: picture size and the pixel under the cursor. -->
@@ -785,10 +786,7 @@
                      with a picture open the collection strip's button (its side and view, in a
                      flyout) and the zoom. Built and kept in step in FooterView.cs. -->
                 <Grid x:Name="FooterViewCell" Grid.Column="2" HorizontalAlignment="Right" Margin="{DynamicResource FooterCellMargin}">
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}" Panel.ZIndex="2"/>
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}" Panel.ZIndex="2"/>
+                    <kfc:FooterSunken Panel.ZIndex="2"/>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource FooterCellPadding}">
                         <StackPanel x:Name="FooterLibraryViews" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,4,0"/>
                         <StackPanel x:Name="FooterZoomControls" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,4,0">
@@ -810,10 +808,7 @@
                 </Grid>
 
                 <Grid x:Name="FooterBrandingCell" Grid.Column="3" HorizontalAlignment="Right" Margin="{DynamicResource FooterCellMargin}">
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelDarkBrush}"
-                            BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                    <Border IsHitTestVisible="False" BorderBrush="{DynamicResource FooterBevelLightBrush}"
-                            BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
+                    <kfc:FooterSunken Panel.ZIndex="2"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                             Margin="{DynamicResource FooterCornerPadding}">
                     <!-- FontSize 14.5 in the wordmark face (Killer Sans draws small for its em). The status line on the left stays 11.5. -->
@@ -835,11 +830,14 @@
                                VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                 </StackPanel>
                 </Grid>
+                </Grid>
             </Grid>
         </Border>
 
-        <!-- Resize grip: six 2x2 dots, always visible. Chrome.cs no-ops the drag when maximized. -->
-        <Canvas x:Name="ResizeGripDots" Grid.Row="2" Width="13" Height="13" Panel.ZIndex="50"
+        <!-- Resize grip: six 2x2 dots, always visible. Chrome.cs no-ops the drag when maximized. Its grid grows as FooterParts
+             does, and has no background, so only the grip itself takes the mouse. -->
+        <Grid x:Name="FooterGrip" Grid.Row="2" Panel.ZIndex="50">
+        <Canvas x:Name="ResizeGripDots" Width="13" Height="13"
                 Visibility="{DynamicResource GripDotsVisibility}"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
                 Background="Transparent" Cursor="SizeNWSE"
@@ -851,7 +849,7 @@
             <Rectangle Canvas.Left="6"  Canvas.Top="10" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
             <Rectangle Canvas.Left="10" Canvas.Top="10" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
         </Canvas>
-        <Canvas x:Name="ResizeGripLines" Grid.Row="2" Width="14" Height="14" Panel.ZIndex="51"
+        <Canvas x:Name="ResizeGripLines" Width="14" Height="14"
                 Visibility="{DynamicResource GripLinesVisibility}"
                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3"
                 Background="Transparent" Cursor="SizeNWSE" MouseLeftButtonDown="ResizeGrip_MouseDown">
@@ -860,6 +858,7 @@
             <Line X1="12" Y1="7" X2="7" Y2="12" Stroke="{DynamicResource BevelDarkBrush}"/>
             <Line X1="13" Y1="8" X2="8" Y2="13" Stroke="{DynamicResource BevelLightBrush}"/>
         </Canvas>
+        </Grid>
 
         <!-- ================= CAPTURE SETTINGS =================
              Shortcut recorders and capture options, in the About card's chrome. The card is shown in

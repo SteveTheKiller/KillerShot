@@ -50,8 +50,9 @@ namespace KillerShot.Shell
 
         private void SyncPortableFooterLayout(object? sender, EventArgs e)
         {
-            // Keep the interactive controls readable before secondary attribution at narrow widths.
-            var copyright = PortableBadge.IsVisible && FooterBar.ActualWidth < 900 ? Visibility.Collapsed : Visibility.Visible;
+            // Keep the interactive controls readable before secondary attribution at narrow widths. FooterParts counts in the
+            // footer's own units, which the app size draws larger.
+            var copyright = PortableBadge.IsVisible && FooterParts.ActualWidth < 900 ? Visibility.Collapsed : Visibility.Visible;
             if (FooterCopyright.Visibility != copyright)
             {
                 FooterCopyright.Visibility = copyright;
@@ -69,7 +70,7 @@ namespace KillerShot.Shell
                 return;
             }
             // PORTABLE lives in the branding cell, so that cell's width already makes room for it.
-            double informationWidth = Math.Max(0, FooterBar.ActualWidth - FooterViewCell.DesiredSize.Width
+            double informationWidth = Math.Max(0, FooterParts.ActualWidth - FooterViewCell.DesiredSize.Width
                 - FooterBrandingCell.DesiredSize.Width - 60);
             if (Math.Abs(ImageInfoText.MaxWidth - informationWidth) > .5)
                 ImageInfoText.MaxWidth = informationWidth;

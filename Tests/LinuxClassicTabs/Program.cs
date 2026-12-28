@@ -245,6 +245,35 @@ internal static class Program
             Say($"{theme}'s title bar marks have no colored edges ({MarkColor()})", MarkColor() <= 8);
         }
 
+        // The footer grows and shrinks with the app too: its height, its texts, and the grip, which stays in its corner.
+        foreach (string theme in new[] { "SE98", "Dark", "Light" })
+        {
+            Theme(theme);
+            Grid root = (Grid)Parts.Get(window, "RootGrid");
+            string[] names = ["CollectionCountText", "VersionLabel", "FooterCopyright", "FooterViewCell"];
+            var grip = Named(theme == "SE98" ? "ResizeGripLines" : "ResizeGripDots");
+            Rect[] first = [.. names.Select(n => Placed(Named(n)))];
+            Rect held = Placed(grip), whole = Placed(root);
+            Picture($"footer-{theme}-before");
+            foreach (double size in new[] { 0.8, 1.25, 1.5, 1 })
+            {
+                Parts.Run(window, "ApplyAppScale", size, false);
+                Run(40);
+                Picture($"footer-{theme}-{size * 100}");
+                string when = $"{theme} at {size * 100}%";
+                double tall = Named("FooterBar").Bounds.Height;
+                Say($"{when} the footer is {24 * size} tall ({tall:0.##})", Math.Abs(tall - 24 * size) <= 0.51);
+                Rect[] now = [.. names.Select(n => Placed(Named(n)))];
+                Say($"{when} its texts and buttons have grown with it ({string.Join(" ", now.Zip(first).Select(p => $"{p.First.Height:0.##}/{p.Second.Height:0.##}"))})",
+                    now.Zip(first).All(p => Math.Abs(p.First.Height - p.Second.Height * size) <= 1.1));
+                Rect corner = Placed(grip);
+                Say($"{when} the grip has grown and stays in its corner ({corner})", Math.Abs(corner.Width - held.Width * size) <= 0.1
+                    && Math.Abs(whole.Right - corner.Right - (whole.Right - held.Right) * size) <= 0.6 && Math.Abs(whole.Bottom - corner.Bottom - (whole.Bottom - held.Bottom) * size) <= 0.6);
+                Say($"{when} the copyright ends before the grip ({now[2].Right:0.##}, {corner.Left:0.##})", now[2].Right <= corner.Left);
+            }
+            Say($"{theme} is back in place at 100%", names.Select(n => Placed(Named(n))).SequenceEqual(first));
+        }
+
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed == 0 ? 0 : 1;
