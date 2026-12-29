@@ -1,6 +1,8 @@
 # KillerShot Changelog
 
-## [2.0.3] - Unreleased
+## [2.1.0] - Unreleased
+
+KillerShot 2.1.0 has right-click cards and menus that grow with the app size, keeps other programs' hidden windows out of the list of windows you can capture, and says when there's no recording to pause or stop.
 
 ### Fixed
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.

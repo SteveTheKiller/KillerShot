@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>KillerShot</AssemblyName><RootNamespace>KillerShot</RootNamespace>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <Version>2.0.3</Version><AssemblyVersion>2.0.3.0</AssemblyVersion><FileVersion>2.0.3.0</FileVersion>
+    <Version>2.1.0</Version><AssemblyVersion>2.1.0.0</AssemblyVersion><FileVersion>2.1.0.0</FileVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Avalonia calls ForceDrawnDecorations experimental, which stops the build unless it may show as a warning. -->
     <WarningsNotAsErrors>$(WarningsNotAsErrors);AVALONIA_WAYLAND_FORCE_CSD</WarningsNotAsErrors>
