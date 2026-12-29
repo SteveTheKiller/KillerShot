@@ -32,6 +32,8 @@
 - Also runs on Linux
 - Installs for your account or for all users, or runs portable, as one EXE that uses the .NET 10 Desktop Runtime, and uninstalling keeps your album
 - GPLv3, no account, no telemetry. The only connection KillerShot makes on its own is an update check, which can be turned off
+
+Some antivirus engines on VirusTotal flag KillerShot.exe with the heuristic name Gen:Heur.Ransom.Imps.3. This is a false positive, most likely caused by the encrypted album, and it has been reported to Bitdefender.
     </description>
     <!-- KillerShot is framework-dependent: it needs the .NET 10 Desktop Runtime. -->
     <dependencies>
