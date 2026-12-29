@@ -8,6 +8,9 @@
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
 - In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.
 
+### Changed
+- Right-click cards and menus grow with the app size.
+
 ## [2.0.2] - 2026-12-28
 
 KillerShot 2.0.2 blurs or removes the background behind you without a green screen, records a window without the windows covering it, and on Linux saves every setting and sorts and filters files.
