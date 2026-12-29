@@ -450,7 +450,7 @@ Object.assign(I18N["sl"] || (I18N["sl"] = {}), {
  "kbm_beside": "Besedilo ob ikonah",
  "kbm_under": "Besedilo pod ikonami",
  "kbm_only": "Samo besedilo",
- "kbm_grain": "Filmsko zrno",
+ "kbm_grain": "Filmska zrnatost",
  "kbm_sideleft": "Stranska vrstica: Levo",
  "kbm_sideright": "Stranska vrstica: Desno",
  "kbm_cartop": "Vrtiljak: Zgoraj",
