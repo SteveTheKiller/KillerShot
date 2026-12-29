@@ -112,7 +112,7 @@ I18N["id"] = {
  "f_private_t": "Privat sejak awal",
  "f_private_d": "Tanpa akun, tanpa analitik, dan tidak ada yang diunggah. Tangkapan tetap di PC Anda kecuali Anda sendiri yang menempel, menyimpan, atau membagikannya.",
  "f_themes_t": "Tema dan bahasa",
- "f_themes_d": "Empat belas tema dengan Gelap dan Hijau kebiruan sebagai default, delapan warna aksen pada tema netral, Butiran Film aktif atau mati dengan Alt+Shift+G, dan 28 bahasa. F1 menampilkan semua pintasan sebagai daftar atau peta keyboard.",
+ "f_themes_d": "Empat belas tema dengan Gelap dan Hijau kebiruan sebagai default, delapan warna aksen pada tema netral, Butiran Film aktif atau mati dengan Alt+Shift+G, dan 30 bahasa. F1 menampilkan semua pintasan sebagai daftar atau peta keyboard.",
  "f_tray_t": "Tinggal di baki",
  "f_tray_d": "KillerShot bisa mulai bersama Windows dan menunggu di area notifikasi. Menu baki menangkap di setiap mode, merekam, menyimpan atau mencetak tangkapan terakhir, dan membuka folder keluaran.",
  "hero_note": "Pasang atau jalankan portabel. Gratis, sumber terbuka, GPLv3.<br>Tanpa akun, langganan, atau iklan.<br>Aplikasi tidak mengirim analitik penggunaan.",
