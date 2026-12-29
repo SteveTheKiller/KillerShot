@@ -1,5 +1,7 @@
 # KillerShot Changelog
 
+## [2.0.3] - Unreleased
+
 ## [2.0.2] - 2026-12-28
 
 KillerShot 2.0.2 blurs or removes the background behind you without a green screen, records a window without the windows covering it, and on Linux saves every setting and sorts and filters files.
