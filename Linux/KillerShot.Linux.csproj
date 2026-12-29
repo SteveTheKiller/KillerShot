@@ -32,7 +32,7 @@
   <ItemGroup Condition="'$(PublishAot)' == 'true'">
     <TrimmerRootAssembly Include="KillerShot" />
     <!-- clang does the linking, so it compiles this on the way. -->
-    <LinkerArg Include="&quot;$(MSBuildThisFileDirectory)OlderGlibc.c&quot;;-Wl,--wrap=fmod;-Wl,--wrap=fmodf" />
+    <LinkerArg Include="&quot;$(MSBuildThisFileDirectory)OlderGlibc.c&quot;;-Wl,--wrap=fmod;-Wl,--wrap=fmodf;-Wl,--wrap=atan2f;-Wl,--wrap=acosf;-Wl,--wrap=acoshf;-Wl,--wrap=asinf;-Wl,--wrap=atanhf;-Wl,--wrap=coshf;-Wl,--wrap=log10f;-Wl,--wrap=sinhf" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
