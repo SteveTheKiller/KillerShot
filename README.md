@@ -1,32 +1,42 @@
 <p align="center">
   <a href="https://killershot.net"><picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.png">
-    <img src="docs/banner.png" height="180" alt="KillerShot: Free Open-Source Screen Capture Studio for Windows and Linux">
+    <img src="docs/banner.png" height="180" alt="KillerShot: Encrypted Screenshot Album and Virtual Camera for Windows and Linux">
   </picture></a>
 </p>
 
-Free and open-source screen capture studio for Windows and Linux, with an image editor, an encrypted album, and a virtual camera for your meetings.
-
-[Website](https://killershot.net) · [Help](https://killershot.net/help.html) · [Technical](https://killershot.net/technical.html) · [Changelog](CHANGELOG.md)
-
-<p align="center">
-  <a href="shot-landing/screenshots/15.jpg"><img src="shot-landing/screenshots/15.jpg" width="80%" alt="A scene in the Dark theme: the webcam with its background removed, in front of a KillerPDF window"></a>
-</p>
+KillerShot is a free, open-source screen capture studio for Windows and Linux. It keeps your captures in an encrypted album you can search, and puts your screen and webcam into video calls as a virtual camera.
 
 ## Features
 
-- Capture a region, a window, or every monitor with Print Screen
-- Capture pages that scroll
-- Record your screen to MP4 or GIF
-- Mark up, crop, and redact pictures
-- Search your album by the text inside each picture
-- Copy text and read QR codes from a picture
-- Show your screen, webcam, and pictures as one camera in Teams and Zoom
-- 14 themes and 28 languages
+- Capture a region, a window, a monitor, or everything with Print Screen
+- Freeze the screen first, so open menus and tooltips stay in the picture
+- Capture a covered window whole
+- Capture long pages by scrolling, or repeat a capture on a timer
+- Copy every capture to the clipboard, and save it as PNG or JPEG
+- Keep captures in an album encrypted with AES-256
+- Search by window title, program, note, or the text in a picture
+- Browse the album as carousels, a grid, or a timeline
+- Sort captures into collections, and link folders and network shares
+- Draw, highlight, crop, and add text, numbered steps, and callouts
+- Redact for good, and cover emails, card numbers, and passwords automatically
+- Copy the text out of a picture
+- Read QR codes and spot disguised links
+- Record a region, window, or monitor to MP4 or GIF, with sound in MP4
+- Record a window without the windows covering it
+- Combine your screen, webcam, pictures, and text in scenes
+- Show a scene in Teams, Zoom, and other apps as a webcam
+- Blur or remove your background, with or without a green screen
+- Start from ready-made layouts, and switch scenes with a key
+- Take a picture of a scene with a self timer, or record it
+- Browse and manage files in tabs, and export a listing as CSV or HTML
+- Turn a folder or collection into one PDF with KillerPDF
+- Use it from the command line, or let AI agents use it through KillerMCP
+- 14 themes, 8 accent colors, 28 languages, and your own shortcuts
 
 ## Install
 
-**Windows 11, x64**
+**Windows 11:** get it from [killershot.net](https://killershot.net), the [Microsoft Store](https://apps.microsoft.com/detail/XP8K4LFXRB8PHX), or a terminal:
 
 ```powershell
 winget install killershot
@@ -36,14 +46,14 @@ winget install killershot
 choco install killershot
 ```
 
-Or get it from the [Microsoft Store](https://apps.microsoft.com/detail/XP8K4LFXRB8PHX) or the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest).
+`KillerShot.exe` runs portable or installed, and needs the .NET 10 Desktop Runtime. The Microsoft Store copy brings its own.
 
-**Linux, 64-bit**
+**Silent install:** run `KillerShot.exe /silent` as administrator to install for everyone. `KillerShot.exe /uninstall-silent` in the installed folder removes it and keeps your albums. Exit code `0` means done, and `997` means the uninstall finishes once the app has closed, so let your deployment tool accept both.
 
-[Install it with KillerSetup](https://killertools.net/setup#linux), or download the `.deb`, `.rpm`, AppImage, or `.tar.gz` from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest).
+**Linux:** install it with [KillerSetup](https://killertools.net/setup#linux), or download the .deb, .rpm, AppImage, or .tar.gz from the [latest release](https://github.com/SteveTheKiller/KillerShot/releases/latest).
+
+The [user guide](https://killershot.net/help.html) covers everything else. To build KillerShot or help out, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[GPLv3](LICENSE.txt)
-
-Part of [killertools.net](https://killertools.net).
+KillerShot is licensed under the [GPLv3](LICENSE.txt). Here's the [source code of this release](https://github.com/SteveTheKiller/KillerShot/releases/download/v2.0.2/KillerShot-2.0.2-src.zip).

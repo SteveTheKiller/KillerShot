@@ -26,6 +26,23 @@ Preserve behavior outside the approved scope. Reuse the existing architecture, c
 
 Do not bump versions, change release dates, prepare packages, or rewrite release notes unless the contribution is specifically approved release work. Ask which branch to target before starting an approved feature.
 
+## Building
+
+Building requires the .NET 10 SDK.
+
+```powershell
+git clone https://github.com/SteveTheKiller/KillerShot.git
+cd KillerShot
+dotnet build KillerShot.csproj -c Release
+dotnet build KillerShot.Cli\KillerShot.Cli.csproj -c Release
+```
+
+`KillerShot.csproj` builds the app, which also runs the command line. `KillerShot.Cli.csproj` builds `KillerShot.Cli.exe`, a console entry point for the same commands, so their output shows in a terminal without redirection.
+
+`brand/` holds the working artwork and is not tracked. Everything the app uses is generated into `Resources/`, which is tracked, so a fresh clone builds without it.
+
+UI strings live in `Strings/`, one XAML `ResourceDictionary` per locale. Missing keys fall back to English.
+
 ## Testing
 
 Follow the repository's build and test instructions. Add a focused regression test for a reproducible bug when there is a useful test boundary.
