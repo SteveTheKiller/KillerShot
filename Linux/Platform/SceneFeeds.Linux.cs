@@ -185,7 +185,7 @@ internal sealed class WindowFeed(string target, IntPtr only = default, bool curs
         try
         {
             foreach (var w in X11.TopWindows())
-                if (!w.Popup && WindowCapture.CapturableRoot(w.Handle) == w.Handle && Describe(w.Handle, w.ProcessId) is { } found && found.Title.Length > 0)
+                if (!w.Popup && WindowBounds.Shows(w.Bounds) && WindowCapture.CapturableRoot(w.Handle) == w.Handle && Describe(w.Handle, w.ProcessId) is { } found && found.Title.Length > 0)
                     list.Add(found);
         }
         catch (InvalidOperationException) { }

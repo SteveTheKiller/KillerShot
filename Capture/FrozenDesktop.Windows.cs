@@ -54,7 +54,7 @@ internal sealed partial class FrozenDesktop
         var list = new List<WindowBounds>();
         Win32.EnumWindows((h, _) =>
         {
-            if (WindowCapture.CapturableRoot(h) == h && WindowCapture.FrameBounds(h) is { IsEmpty: false } r)
+            if (WindowCapture.CapturableRoot(h) == h && WindowCapture.FrameBounds(h) is { } r && WindowBounds.Shows(r))
                 list.Add(new WindowBounds(h, r));
             return true;
         }, IntPtr.Zero);

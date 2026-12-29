@@ -18,7 +18,7 @@ internal sealed partial class FrozenDesktop
     public static IReadOnlyList<WindowBounds> EnumerateWindows() => Capturable(EnumerateTopWindows());
 
     private static List<WindowBounds> Capturable(IReadOnlyList<TopWindow> top) =>
-        top.Where(t => !t.Popup && t.ProcessId != (uint)Environment.ProcessId).Select(t => new WindowBounds(t.Handle, t.Bounds)).ToList();
+        top.Where(t => !t.Popup && WindowBounds.Shows(t.Bounds) && t.ProcessId != (uint)Environment.ProcessId).Select(t => new WindowBounds(t.Handle, t.Bounds)).ToList();
 
     public static IReadOnlyList<MonitorBounds> EnumerateMonitors() => DesktopSession.IsWayland ? WaylandMonitors() : X11.Monitors();
 

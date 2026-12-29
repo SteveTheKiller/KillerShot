@@ -67,7 +67,8 @@ internal sealed unsafe class WindowFeed(string target, IntPtr only = default, bo
         var list = new List<WindowTarget>();
         Win32.EnumWindows((window, _) =>
         {
-            if (WindowCapture.CapturableRoot(window) == window && Win32.WindowTitle(window).Length > 0 && Describe(window) is { } found) list.Add(found);
+            if (WindowCapture.CapturableRoot(window) == window && WindowCapture.FrameBounds(window) is { } frame && WindowBounds.Shows(frame)
+                && Win32.WindowTitle(window).Length > 0 && Describe(window) is { } found) list.Add(found);
             return true;
         }, IntPtr.Zero);
         return list;

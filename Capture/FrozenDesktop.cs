@@ -7,7 +7,11 @@ namespace KillerShot.Capture;
 internal sealed record MonitorBounds(IntPtr Handle, Win32.RECT Bounds, bool Primary);
 
 /// <summary>A capturable top-level window and its visible frame, recorded at freeze time.</summary>
-internal sealed record WindowBounds(IntPtr Handle, Win32.RECT Bounds);
+internal sealed record WindowBounds(IntPtr Handle, Win32.RECT Bounds)
+{
+    /// <summary>Whether a window this size is one a person sees. Programs keep helper windows of a few pixels.</summary>
+    public static bool Shows(Win32.RECT bounds) => bounds is { Width: >= 16, Height: >= 16 };
+}
 
 /// <summary>A visible top-level window recorded at freeze time, with its process and whether it is a
 /// captionless popup: a context menu, flyout or tooltip that floats over its app's window. A dialog

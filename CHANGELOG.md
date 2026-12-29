@@ -2,6 +2,9 @@
 
 ## [2.0.3] - Unreleased
 
+### Fixed
+- The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
+
 ## [2.0.2] - 2026-12-28
 
 KillerShot 2.0.2 blurs or removes the background behind you without a green screen, records a window without the windows covering it, and on Linux saves every setting and sorts and filters files.
