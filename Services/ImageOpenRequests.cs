@@ -18,7 +18,13 @@ internal sealed class ImageOpenRequests(string folder)
         return request;
     }
 
-    public void Drain(Action<string> open)
+    /// <summary>What the running app answers a command with, so "record-stop" can say that nothing was being recorded.</summary>
+    internal const string Recording = "recording", Idle = "idle";
+    private const string Delivered = "delivered";
+
+    /// <summary>Opens every request in the queue. <paramref name="state"/> is read as each one arrives, before it runs, and goes
+    /// back to whoever sent it.</summary>
+    public void Drain(Action<string> open, Func<string?>? state = null)
     {
         if (_draining || !Directory.Exists(folder)) return;
         _draining = true;
@@ -45,7 +51,8 @@ internal sealed class ImageOpenRequests(string folder)
                 try
                 {
                     string path = File.ReadAllText(request);
-                    OutputFiles.WriteAtomic(request + ".ack", true, stream => stream.Write("delivered"u8));
+                    byte[] answer = Encoding.UTF8.GetBytes(state?.Invoke() ?? Delivered);
+                    OutputFiles.WriteAtomic(request + ".ack", true, stream => stream.Write(answer));
                     open(path);
                 }
                 catch (Exception error) { failure ??= error; }
@@ -61,27 +68,31 @@ internal sealed class ImageOpenRequests(string folder)
         finally { _draining = false; }
     }
 
-    public async Task SendAsync(string path, string wakeName, TimeSpan timeout)
+    /// <summary>Sends one request and returns the state the running app was in, or null from a version that doesn't tell.</summary>
+    public async Task<string?> SendAsync(string path, string wakeName, TimeSpan timeout)
     {
         string request = Publish(path);
         var clock = Stopwatch.StartNew();
         while (clock.Elapsed < timeout)
         {
-            if (File.Exists(request + ".ack"))
-            {
-                File.Delete(request + ".ack");
-                return;
-            }
+            if (File.Exists(request + ".ack")) return TakeAnswer(request);
             Wake(wakeName);
             await Task.Delay(50);
         }
         // Withdraw the request, so a retry is not delivered twice once the app catches up. An app
         // that already took it has written the acknowledgment first: that counts as delivered.
-        if (File.Exists(request + ".ack")) { File.Delete(request + ".ack"); return; }
+        if (File.Exists(request + ".ack")) return TakeAnswer(request);
         try { File.Delete(request); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-        if (File.Exists(request + ".ack")) { File.Delete(request + ".ack"); return; }
+        if (File.Exists(request + ".ack")) return TakeAnswer(request);
         throw new TimeoutException("The running KillerShot did not confirm delivery in time, so the request was withdrawn.");
+    }
+
+    private static string? TakeAnswer(string request)
+    {
+        string answer = File.ReadAllText(request + ".ack");
+        File.Delete(request + ".ack");
+        return answer is Recording or Idle ? answer : null;
     }
 
     /// <summary>Nudges the running app to read its requests. Windows sets a named event; Linux has

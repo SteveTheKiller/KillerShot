@@ -181,9 +181,17 @@ public static partial class Program
         if (o.Positionals.Count != 1 || o.Positionals[0].ToLowerInvariant() is not ("pause" or "resume" or "stop" or "cancel"))
             throw new CliException("recording needs pause, resume, stop or cancel.");
         string verb = o.Positionals[0].ToLowerInvariant();
-        await SendToApp("record-" + verb);
-        if (o.Has("json")) Out.WriteLine(Json(j => { j.WriteStartObject(); j.WriteString("sent", verb); j.WriteEndObject(); }));
-        else Out.WriteLine($"Sent {verb} to KillerShot.");
+        // Whether something was being recorded as the command arrived. An older KillerShot in the tray doesn't say.
+        string? state = await SendToApp("record-" + verb);
+        if (o.Has("json"))
+            Out.WriteLine(Json(j =>
+            {
+                j.WriteStartObject();
+                j.WriteString("sent", verb);
+                if (state != null) j.WriteBoolean("wasRecording", state == ImageOpenRequests.Recording);
+                j.WriteEndObject();
+            }));
+        else Out.WriteLine(state == ImageOpenRequests.Idle ? "KillerShot isn't recording." : $"Sent {verb} to KillerShot.");
         return ExitOk;
     }
 
@@ -301,9 +309,9 @@ public static partial class Program
         return false;
     }
 
-    private static async Task SendToApp(string command)
+    private static async Task<string?> SendToApp(string command)
     {
-        try { await App.SendCommandAsync(command); }
+        try { return await App.SendCommandAsync(command); }
         catch (InvalidOperationException error) { throw new CliException(error.Message + " Start it, then try again.", ExitFailed); }
         catch (TimeoutException error) { throw new CliException(error.Message, ExitFailed); }
     }

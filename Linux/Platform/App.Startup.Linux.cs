@@ -123,9 +123,9 @@ public partial class App
         return false;
     }
 
-    /// <summary>Hands one command to the running KillerShot for the command line. Throws
-    /// InvalidOperationException when none is listening.</summary>
-    internal static async Task SendCommandAsync(string command)
+    /// <summary>Hands one command to the running KillerShot for the command line, and returns whether it was recording.
+    /// Throws InvalidOperationException when none is listening.</summary>
+    internal static async Task<string?> SendCommandAsync(string command)
     {
         try
         {
@@ -134,7 +134,7 @@ public partial class App
             socket.Connect(new UnixDomainSocketEndPoint(ImageOpenRequests.WakeSocketPath(WakeName)));
         }
         catch (SocketException) { throw new InvalidOperationException("KillerShot is not running."); }
-        await OpenRequests.SendAsync(CommandPrefix + command, WakeName, TimeSpan.FromSeconds(10));
+        return await OpenRequests.SendAsync(CommandPrefix + command, WakeName, TimeSpan.FromSeconds(10));
     }
 
     private async Task DeliverToRunningAsync(string request)
@@ -194,7 +194,7 @@ public partial class App
                 if (request.StartsWith(CommandPrefix, StringComparison.Ordinal)) { RunLaunchCommand(request[CommandPrefix.Length..]); return; }
                 if (request.Length > 0) OpenImage(request);
                 ShowEditor();
-            });
+            }, RecordingState);
             if (!OpenRequests.IsDraining && OpenRequests.HasPending) Dispatcher.UIThread.Post(OpenRequested, DispatcherPriority.Background);
         }
         catch (Exception error) { Tray?.ShowWarning(LocaleManager.Loc("Str_Tray_FailedTitle"), error.Message); }

@@ -81,6 +81,9 @@ public partial class App
     internal event Action? DocumentChanged;
     internal void DocumentSavedToFile(EditorDocument document) => _marks?.SavedToFile(document);
 
+    /// <summary>What a command from the command line is answered with.</summary>
+    private string RecordingState() => Video?.IsRecording == true ? Services.ImageOpenRequests.Recording : Services.ImageOpenRequests.Idle;
+
     internal void TestRunRemoteCommand(string command) => RunRemoteCommand(command);
 
     private void RunRemoteCommand(string command)

@@ -309,7 +309,7 @@ public partial class App : Application
                 if (path.StartsWith(CommandPrefix, StringComparison.Ordinal)) { RunRemoteCommand(path[CommandPrefix.Length..]); return; }
                 if (path.Length > 0) OpenImage(path);
                 ShowEditor();
-            });
+            }, RecordingState);
             if (!OpenRequests.IsDraining && OpenRequests.HasPending)
                 Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(OpenRequested));
         }
@@ -322,11 +322,11 @@ public partial class App : Application
     private const string WakeName = @"Local\KillerShot-Wake";
 
     /// <summary>Hands a command to the running KillerShot and waits for it to confirm delivery.</summary>
-    internal static async Task SendCommandAsync(string command)
+    internal static async Task<string?> SendCommandAsync(string command)
     {
         if (!EventWaitHandle.TryOpenExisting(WakeName, out var wake)) throw new InvalidOperationException("KillerShot is not running.");
         wake.Dispose();
-        await OpenRequests.SendAsync(CommandPrefix + command, WakeName, TimeSpan.FromSeconds(10));
+        return await OpenRequests.SendAsync(CommandPrefix + command, WakeName, TimeSpan.FromSeconds(10));
     }
 
     private async Task DeliverSecondaryOpenAsync(string? path)
