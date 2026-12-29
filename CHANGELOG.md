@@ -5,6 +5,7 @@
 ### Fixed
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
+- On Windows, a window that opens maximized shows the Restore button's mark right away.
 
 ## [2.0.2] - 2026-12-28
 
