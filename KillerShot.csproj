@@ -76,10 +76,11 @@
     <PropertyGroup>
       <_PrintScreenHelperProperties>Configuration=Release;PublishDir=$(PrintScreenHelperDir);Version=$(Version);FileVersion=$(FileVersion);AssemblyVersion=$(AssemblyVersion)</_PrintScreenHelperProperties>
     </PropertyGroup>
+    <!-- The app's publish profile is not the helper's, which has none. -->
     <MSBuild Condition="'$(PrintScreenHelperPrebuilt)' != 'true'" Projects="PrintScreenHelper\KillerShot.PrintScreen.csproj"
-             Targets="Restore" Properties="$(_PrintScreenHelperProperties);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+             RemoveProperties="PublishProfile" Targets="Restore" Properties="$(_PrintScreenHelperProperties);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
     <MSBuild Condition="'$(PrintScreenHelperPrebuilt)' != 'true'" Projects="PrintScreenHelper\KillerShot.PrintScreen.csproj"
-             Targets="Publish" Properties="$(_PrintScreenHelperProperties)" />
+             RemoveProperties="PublishProfile" Targets="Publish" Properties="$(_PrintScreenHelperProperties)" />
     <Error Condition="!Exists('$(PrintScreenHelperExe)')" Text="The Print Screen helper is missing: $(PrintScreenHelperExe)" />
     <ItemGroup>
       <EmbeddedResource Include="$(PrintScreenHelperExe)" LogicalName="KillerShot.PrintScreen.exe" />
