@@ -28,7 +28,7 @@ Do not bump versions, change release dates, prepare packages, or rewrite release
 
 ## Building
 
-Building requires the .NET 10 SDK.
+Building requires Windows, the .NET 10 SDK, and the C++ build tools of Visual Studio, because the helper for the Print Screen key is compiled to native code.
 
 ```powershell
 git clone https://github.com/SteveTheKiller/KillerShot.git
