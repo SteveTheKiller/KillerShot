@@ -703,7 +703,7 @@
                          something to say, with no traffic light and no standing "Ready". -->
                     <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis"
                                Foreground="{DynamicResource TextFooter}"
-                               FontFamily="{DynamicResource BrandSansFont}"
+                               FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                Margin="4,0,0,0" Padding="{DynamicResource FooterCellPadding}"/>
                     </DockPanel>
@@ -713,7 +713,7 @@
                 <!-- Center: picture size and the pixel under the cursor. -->
                 <TextBlock x:Name="ImageInfoText" Grid.Column="1" Foreground="{DynamicResource TextFooter}"
                            TextTrimming="CharacterEllipsis" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Text}"
-                           FontFamily="{DynamicResource BrandSansFont}" FontSize="16"
+                           FontFamily="{DynamicResource FooterFont}" FontSize="16"
                            TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,16,0"/>
 
                 <!-- The view cell, as in KillerPDF: the library's views (F5 to F8) and grouping, and
@@ -728,7 +728,7 @@
                             <Button x:Name="ZoomOutBtn" Content="&#xECC9;" Style="{StaticResource FooterNavButton}"
                                     Click="ZoomOutBtn_Click" ToolTip="{DynamicResource Str_KS_ZoomOut}"/>
                             <Button x:Name="ZoomLevelBtn" Style="{StaticResource FooterNavButton}" Width="Auto" MinWidth="48"
-                                    FontFamily="{DynamicResource BrandSansFont}" FontSize="16" Padding="4,0"
+                                    FontFamily="{DynamicResource FooterFont}" FontSize="16" Padding="4,0"
                                     TextOptions.TextFormattingMode="Ideal" Click="ZoomLevelBtn_Click"
                                     ToolTip="{DynamicResource Str_TT_ZoomLevel}">
                                 <Button.ContextMenu>
@@ -751,7 +751,7 @@
                          copyright away in a narrow window, which this footer needs for its view and zoom buttons. -->
                     <kfc:FooterDivider Margin="5,0,8,0" Visibility="{DynamicResource FooterVersionDividerVisibility}"/>
                     <kfc:LinkText x:Name="VersionLabel" Opacity="0.75" Text="v1.0.0"
-                               Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                               Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                                kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}"/>
                     <kfc:FooterDivider/>
@@ -759,13 +759,13 @@
                          MainWindow.xaml.cs, since the markup compiler drops kfc:FooterLink.Click without an error. -->
                     <kfc:LinkText x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
                                ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True"
-                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                               Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource FooterFont}"
                                FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"/>
                     <kfc:FooterDivider x:Name="PortableDivider" Visibility="Collapsed"/>
                     <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard). -->
                     <kfc:LinkText x:Name="FooterCopyright" FlowDirection="LeftToRight" Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
                                Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
-                               VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
+                               VerticalAlignment="Center" FontFamily="{DynamicResource FooterFont}" Margin="0,0,25,0"/>
                 </StackPanel>
                 </Grid>
                 </Grid>

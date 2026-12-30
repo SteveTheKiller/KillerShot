@@ -13,6 +13,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 - In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.
 - On Linux, About says so when KillerShot was updated while its window was open, and how to get to the new version.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
+- On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
 
 ### Changed
 - The icons beside the album are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
