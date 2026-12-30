@@ -402,20 +402,20 @@
                         <Button x:Name="NewCollectionBtn" Style="{StaticResource ToolbarButton}" Click="NewCollectionButton_Click"/>
                         <Button x:Name="UndoBtn" Style="{StaticResource ToolbarButton}" Click="UndoBtn_Click"/>
                         <Button x:Name="RedoBtn" Style="{StaticResource ToolbarButton}" Click="RedoBtn_Click"/>
-                        <Button x:Name="ToolSelectBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Select"/>
-                        <Button x:Name="ToolPenBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Pen"/>
-                        <Button x:Name="ToolHighlighterBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Highlighter"/>
-                        <Button x:Name="ToolArrowBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Arrow"/>
-                        <Button x:Name="ToolLineBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Line"/>
-                        <Button x:Name="ToolRectangleBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Rectangle"/>
-                        <Button x:Name="ToolEllipseBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Ellipse"/>
+                        <Button x:Name="ToolSelectBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolPenBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolHighlighterBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolArrowBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolLineBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolRectangleBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolEllipseBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
                         <Button x:Name="FillBtn" Style="{StaticResource ToolbarButton}" Click="FillBtn_Click"/>
-                        <Button x:Name="ToolTextBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Text"/>
-                        <Button x:Name="ToolStepBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Step"/>
-                        <Button x:Name="ToolCalloutBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Callout"/>
-                        <Button x:Name="ToolRedactBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Redact"/>
+                        <Button x:Name="ToolTextBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolStepBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolCalloutBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
+                        <Button x:Name="ToolRedactBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
                         <Button x:Name="AutoRedactBtn" Style="{StaticResource ToolbarButton}" Click="AutoRedactBtn_Click"/>
-                        <Button x:Name="ToolCropBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click" Tag="Crop"/>
+                        <Button x:Name="ToolCropBtn" Style="{StaticResource ToolbarButton}" Click="Tool_Click"/>
                         <Button x:Name="ImageBtn" Style="{StaticResource ToolbarButton}" Click="ImageBtn_Click"/>
                         <Button x:Name="ColorBtn" Style="{StaticResource ToolbarButton}" Click="ColorBtn_Click"/>
                         <Button x:Name="WidthBtn" Style="{StaticResource ToolbarButton}" Click="WidthBtn_Click">
@@ -610,16 +610,22 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="Button">
-                                <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                <icons:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
+                                </icons:CutFace>
                                 <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
                                     <Trigger Property="IsKeyboardFocused" Value="True">
                                         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                                        <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                                        <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -639,23 +645,43 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="RadioButton">
-                                <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                <Grid>
+                                <!-- Cut, the one in use is filled. 98SE and a contrast theme draw the line under it. -->
+                                <icons:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                         BorderBrush="Transparent" BorderThickness="0,0,0,2"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                                       Margin="0,3,0,0"/>
-                                </Border>
+                                </icons:CutFace>
+                                <Border x:Name="Paper" IsEnabled="{DynamicResource CutPaper}" IsHitTestVisible="False"/>
+                                </Grid>
                                 <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
                                     <Trigger Property="IsKeyboardFocused" Value="True">
                                         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                                        <Setter TargetName="Bd" Property="Lifted" Value="True"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                                        <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                                     </Trigger>
                                     <Trigger Property="IsChecked" Value="True">
                                         <Setter Property="Foreground" Value="{DynamicResource SelectionAccent}"/>
                                         <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SelectionAccent}"/>
+                                        <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                                        <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                                     </Trigger>
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition SourceName="Paper" Property="IsEnabled" Value="True"/></MultiTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                                    </MultiTrigger>
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                                        <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                                    </MultiTrigger>
                                     <Trigger Property="IsEnabled" Value="False">
                                         <Setter Property="Opacity" Value="0.4"/>
                                     </Trigger>
@@ -1196,40 +1222,6 @@
              one binding table; the hosts below are just empty shells. -->
         <Grid x:Name="ShortcutsOverlay" Grid.RowSpan="3" Panel.ZIndex="8900" Visibility="Collapsed"
               Background="#88000000" MouseLeftButtonDown="ShortcutsOverlay_Click">
-            <Grid.Resources>
-                <!-- Segmented toggle: accent outline at rest, filled when Tag="on". Same rule as
-                     the rail's toggles, so "this one is active" reads identically everywhere. -->
-                <Style x:Key="KsToggle" TargetType="Button">
-                    <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
-                    <Setter Property="FontSize" Value="11"/>
-                    <Setter Property="Padding" Value="10,3"/>
-                    <Setter Property="Margin" Value="0,0,6,0"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                        BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                        Padding="{TemplateBinding Padding}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
-                                    <Trigger Property="Tag" Value="on">
-                                        <Setter TargetName="bg" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Grid.Resources>
-
             <!-- Centered with a margin and capped by MaxWidth, so the card wraps its content instead of
                  filling the cap and leaving the list and keyboard in empty space. The
                  map's DownOnly Viewbox and the list's disabled horizontal scroll still get the window's
@@ -1288,9 +1280,9 @@
                                            Visibility="{DynamicResource ShortcutModernHeaderVisibility}"
                                            FontFamily="{DynamicResource HeadingFont}" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12,0">
-                                    <Button x:Name="KsViewList" Style="{StaticResource KsToggle}" Tag="on"
+                                    <Button x:Name="KsViewList" Style="{StaticResource KsToggle}" Padding="10,3" Tag="on"
                                             Content="{DynamicResource Str_KS_ViewList}" Click="KsViewList_Click"/>
-                                    <Button x:Name="KsViewKeyboard" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsViewKeyboard" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="{DynamicResource Str_KS_ViewMap}" Click="KsViewKeyboard_Click"/>
                                 </StackPanel>
                                 <TextBlock Grid.Column="2" FontSize="11" MaxWidth="210" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,24,0">
@@ -1319,19 +1311,19 @@
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
                                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-                                    <Button x:Name="KsLayerBase" Style="{StaticResource KsToggle}" Tag="on"
+                                    <Button x:Name="KsLayerBase" Style="{StaticResource KsToggle}" Padding="10,3" Tag="on"
                                             Content="BASE" Click="KsLayerBase_Click"/>
-                                    <Button x:Name="KsLayerCtrl" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerCtrl" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="CTRL" Click="KsLayerCtrl_Click"/>
-                                    <Button x:Name="KsLayerCtrlShift" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerCtrlShift" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="CTRL+SHIFT" Click="KsLayerCtrlShift_Click"/>
-                                    <Button x:Name="KsLayerShift" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerShift" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="SHIFT" Click="KsLayerShift_Click"/>
-                                    <Button x:Name="KsLayerAlt" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerAlt" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="ALT" Click="KsLayerAlt_Click"/>
-                                    <Button x:Name="KsLayerAltShift" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerAltShift" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="ALT+SHIFT" Click="KsLayerAltShift_Click"/>
-                                    <Button x:Name="KsLayerCtrlAlt" Style="{StaticResource KsToggle}"
+                                    <Button x:Name="KsLayerCtrlAlt" Style="{StaticResource KsToggle}" Padding="10,3"
                                             Content="CTRL+ALT" Click="KsLayerCtrlAlt_Click"/>
                                 </StackPanel>
                                 <!-- The keyboard map is drawn at a FIXED unit size (KbUnit), so a
@@ -1702,22 +1694,22 @@
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="ListBoxItem">
                                                         <Grid>
-                                                            <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
-                                                            <!-- Grain over the hover fill, under the album's name, as on menu rows and card tiles. -->
-                                                            <Border x:Name="AlbumRowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                                            <icons:CutFace x:Name="bg" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}"/>
                                                             <ContentPresenter Margin="{TemplateBinding Padding}"/>
                                                         </Grid>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
                                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
-                                                                <Setter TargetName="AlbumRowGrain" Property="Visibility" Value="Visible"/>
                                                             </Trigger>
                                                             <Trigger Property="IsSelected" Value="True">
                                                                 <!-- The same solid selection as every other list in the app. -->
                                                                 <Setter TargetName="bg" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                                                                <Setter TargetName="AlbumRowGrain" Property="Visibility" Value="Collapsed"/>
                                                                 <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                                                             </Trigger>
+                                                            <MultiTrigger>
+                                                                <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                                                                <Setter TargetName="bg" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                                                            </MultiTrigger>
                                                         </ControlTemplate.Triggers>
                                                     </ControlTemplate>
                                                 </Setter.Value>

@@ -13,28 +13,10 @@
         <ItemsPanelTemplate x:Key="PanelWrapVertical">
             <local:VirtualizingWrapPanel Orientation="Vertical" ItemWidth="{Binding Tag.ListItemWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" ItemHeight="{Binding Tag.ListItemHeight, RelativeSource={RelativeSource AncestorType=ListBox}}" />
         </ItemsPanelTemplate>
-        <!-- Grain over a row's hover fill, under its words, as on menu rows and card tiles. It sits
-             first inside the row's own Border, so that Border's IsMouseOver drives it. A selected
-             row keeps its plain selection fill. -->
-        <Style x:Key="RowHoverGrain" TargetType="Border">
-            <Setter Property="IsHitTestVisible" Value="False" />
-            <Setter Property="Background" Value="{DynamicResource GrainTileBrush}" />
-            <Setter Property="Opacity" Value="{DynamicResource GrainOpacity}" />
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True" />
-                        <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="False" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Visible" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
         <DataTemplate x:Key="TileTemplate" DataType="{x:Type files:FileEntry}">
-            <Border x:Name="TileBd" CornerRadius="4" Cursor="Hand" BorderThickness="1" Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
-                <Border.Style>
-                    <Style TargetType="Border">
+            <local:CutFace x:Name="TileBd" InRows="True" Grows="True" NoLine="True" CornerRadius="4" Cursor="Hand" BorderThickness="1" Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
+                <local:CutFace.Style>
+                    <Style TargetType="local:CutFace">
                         <Setter Property="Background" Value="Transparent" />
                         <Setter Property="BorderBrush" Value="Transparent" />
                         <Style.Triggers>
@@ -45,22 +27,28 @@
                             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                                 <Setter Property="Background" Value="{DynamicResource SelectionBg}" />
                             </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Tint" Value="{DynamicResource OnHoverTintBrush}" />
+                            </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
-                </Border.Style>
+                </local:CutFace.Style>
                 <Grid>
-                <Border Style="{StaticResource RowHoverGrain}" CornerRadius="3" />
                 <StackPanel Margin="{Binding Tag.TilePad, RelativeSource={RelativeSource AncestorType=ListBox}}">
                     <local:PixelImage HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                     <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource TileResultText}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="30" Margin="{Binding Tag.TileNamePad, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                 </StackPanel>
                 </Grid>
-            </Border>
+            </local:CutFace>
         </DataTemplate>
         <DataTemplate x:Key="CompactListRowTemplate" DataType="{x:Type files:FileEntry}">
-            <Border Cursor="Hand" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
-                <Border.Style>
-                    <Style TargetType="Border">
+            <local:CutFace InRows="True" Cursor="Hand" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
+                <local:CutFace.Style>
+                    <Style TargetType="local:CutFace">
                         <Setter Property="Background" Value="Transparent" />
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -69,22 +57,28 @@
                             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                                 <Setter Property="Background" Value="{DynamicResource SelectionBg}" />
                             </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Tint" Value="{DynamicResource OnHoverTintBrush}" />
+                            </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
-                </Border.Style>
+                </local:CutFace.Style>
                 <Grid>
-                <Border Style="{StaticResource RowHoverGrain}" />
                 <StackPanel Orientation="Horizontal" Margin="4,2">
                     <local:PixelImage Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" shellns:TileArt.Path="{Binding FilePath}" shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                     <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
                 </Grid>
-            </Border>
+            </local:CutFace>
         </DataTemplate>
         <DataTemplate x:Key="DetailsRowTemplate" DataType="{x:Type files:FileEntry}">
-            <Border Cursor="Hand" Tag="{Binding FilePath}">
-                <Border.Style>
-                    <Style TargetType="Border">
+            <local:CutFace InRows="True" Cursor="Hand" Tag="{Binding FilePath}">
+                <local:CutFace.Style>
+                    <Style TargetType="local:CutFace">
                         <Setter Property="Background" Value="Transparent" />
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -94,11 +88,17 @@
                                 <Setter Property="Background" Value="{DynamicResource SelectionBg}" />
                                 <Setter Property="TextElement.Foreground" Value="{DynamicResource SelectionFg}" />
                             </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Tint" Value="{DynamicResource OnHoverTintBrush}" />
+                            </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
-                </Border.Style>
+                </local:CutFace.Style>
                 <Grid>
-                <Border Style="{StaticResource RowHoverGrain}" />
                 <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="{Binding Tag.RowIconColumn, RelativeSource={RelativeSource AncestorType=ListBox}}" />
@@ -119,7 +119,7 @@
                     <TextBlock Grid.Column="6" Text="{Binding CreatedLabel}" Style="{StaticResource ResultMuted}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </Grid>
                 </Grid>
-            </Border>
+            </local:CutFace>
         </DataTemplate>
     </UserControl.Resources>
     <Grid>
@@ -297,18 +297,28 @@
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                                                <local:CutFace x:Name="face" Background="{TemplateBinding Background}" CornerRadius="3">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                                </Border>
+                                                </local:CutFace>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="face" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}" />
+                                                        <Setter TargetName="face" Property="Lifted" Value="True" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="face" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}" />
+                                                        <Setter TargetName="face" Property="Lifted" Value="False" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
                                             </ControlTemplate>
                                         </Setter.Value>
                                     </Setter>
                                     <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
-                                        </Trigger>
                                         <Trigger Property="Tag" Value="on">
                                             <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource ToolHoverTextBrush}" />
                                         </Trigger>
                                     </Style.Triggers>
                                 </Style>
@@ -363,6 +373,20 @@
                     <Popup x:Name="ExportPopup" PlacementTarget="{Binding ElementName=ExportBtn}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True" HorizontalOffset="-14" VerticalOffset="-2">
                         <Grid Margin="14">
                             <Grid.Resources>
+                                <!-- A row's shortcut. On the bright cut hover it takes the color of the row's name. -->
+                                <Style x:Key="ExportKeys" TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}" />
+                                    <Setter Property="Tag" Value="{DynamicResource CutPaper}" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True" />
+                                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
                                 <Style x:Key="ExportRow" TargetType="Button">
                                     <Setter Property="Cursor" Value="Hand" />
                                     <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}" />
@@ -372,15 +396,17 @@
                                         <Setter.Value>
                                             <ControlTemplate TargetType="Button">
                                                 <Grid>
-                                                    <Border x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" />
-                                                    <!-- Grain over the hover fill, under the row's words, as on menu rows and card tiles. -->
-                                                    <Border x:Name="ExportRowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}" />
+                                                    <local:CutFace x:Name="bg" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" />
                                                     <ContentPresenter Margin="8,4,10,4" />
                                                 </Grid>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter TargetName="bg" Property="Background" Value="{DynamicResource RowHoverBrush}" />
-                                                        <Setter TargetName="ExportRowGrain" Property="Visibility" Value="Visible" />
+                                                        <Setter TargetName="bg" Property="Lifted" Value="True" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="bg" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}" />
+                                                        <Setter TargetName="bg" Property="Lifted" Value="False" />
                                                     </Trigger>
                                                 </ControlTemplate.Triggers>
                                             </ControlTemplate>
@@ -394,14 +420,14 @@
                                     <Button Style="{StaticResource ExportRow}" Margin="0,0,0,2" Click="ExportCsv_Click">
                                         <DockPanel LastChildFill="True">
                                             <TextBlock DockPanel.Dock="Left" Text="&#xE80A;" FontFamily="Segoe MDL2 Assets" FontSize="12" Width="22" VerticalAlignment="Center" />
-                                            <TextBlock DockPanel.Dock="Right" Text="Ctrl+Alt+Shift+E" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center" Margin="18,0,0,0" />
+                                            <TextBlock DockPanel.Dock="Right" Text="Ctrl+Alt+Shift+E" Style="{StaticResource ExportKeys}" FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center" Margin="18,0,0,0" />
                                             <TextBlock Text="CSV" FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center" />
                                         </DockPanel>
                                     </Button>
                                     <Button Style="{StaticResource ExportRow}" Click="ExportHtml_Click">
                                         <DockPanel LastChildFill="True">
                                             <TextBlock DockPanel.Dock="Left" Text="&lt;&gt;" FontFamily="{DynamicResource MonoFont}" FontSize="11" FontWeight="Bold" Width="22" VerticalAlignment="Center" />
-                                            <TextBlock DockPanel.Dock="Right" Text="Ctrl+Alt+E" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center" Margin="18,0,0,0" />
+                                            <TextBlock DockPanel.Dock="Right" Text="Ctrl+Alt+E" Style="{StaticResource ExportKeys}" FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center" Margin="18,0,0,0" />
                                             <TextBlock Text="HTML" FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center" />
                                         </DockPanel>
                                     </Button>

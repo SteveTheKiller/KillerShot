@@ -413,7 +413,7 @@ internal sealed partial class CoverFlow :
             h = Math.Min(MaxPictureHeight, h + captionBand + inset * 2);
             var stock = CardColors.StripCard();
             var drawing = new DrawingGroup();
-            double corner = ThemeManager.Current == Services.Theme.SE98 ? 0 : .03;
+            double corner = ThemeManager.Current == Services.Theme.SE98 ? 0 : .015;
             drawing.Children.Add(new GeometryDrawing(new SolidColorBrush(stock), null,
                 new RectangleGeometry(new Rect(0, 0, w, h), corner, corner)));
             double pictureWidth = Math.Min(w - inset * 2, (h - captionBand - inset) * aspect);

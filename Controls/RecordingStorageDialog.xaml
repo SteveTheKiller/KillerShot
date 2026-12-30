@@ -29,7 +29,8 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="card" Background="{DynamicResource SurfaceBrush}"
+                        <!-- Cut, a card has a line only while it is picked, pointed at or has the keyboard. -->
+                        <local:CutFace x:Name="card" Grows="True" NoLine="True" Background="{DynamicResource SurfaceBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
                                 CornerRadius="{DynamicResource PanelCornerRadius}" Padding="15,12,15,12">
                             <Grid>
@@ -47,13 +48,16 @@
                                 </Border>
                                 <ContentPresenter Grid.Column="1"/>
                             </Grid>
-                        </Border>
+                        </local:CutFace>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="card" Property="NoLine" Value="False"/>
+                                <Setter TargetName="card" Property="Lifted" Value="True"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/>
                                 <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="card" Property="NoLine" Value="False"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                 <Setter TargetName="card" Property="BorderThickness" Value="2"/>
                                 <Setter TargetName="card" Property="Padding" Value="14,11,14,11"/>
@@ -61,6 +65,7 @@
                                 <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="card" Property="NoLine" Value="False"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -147,7 +152,7 @@
                                            HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <TextBlock.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
                                 </TextBlock>
-                                <Border x:Name="DurationBadge" Background="#B0000000" CornerRadius="2" Padding="4,0,4,1"
+                                <Border x:Name="DurationBadge" Background="#B0000000" CornerRadius="{DynamicResource DurationBadgeCornerRadius}" Padding="4,0,4,1"
                                         HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3" Visibility="Collapsed">
                                     <TextBlock x:Name="DurationText" Foreground="White" FontSize="10"/>
                                 </Border>

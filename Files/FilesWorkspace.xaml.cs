@@ -495,17 +495,20 @@ public partial class FilesWorkspace : UserControl, IDisposable
         return (up ? Math.Ceiling(size * scale - 0.01) : Math.Round(size * scale)) / scale;
     }
 
-    // What a 98SE tab has of its own here. The theme's values are for 100% and the band's own row.
-    private static readonly string[] ClassicTabKeys = ["TabBandHeight", "TabMargin", "TabActiveMargin", "TabPadding", "TabActivePadding"];
+    // What a tab has of its own here. The theme's values are for 100% and the band's own row.
+    private static readonly string[] TabSizeKeys = ["TabBandHeight", "TabMargin", "TabInactiveFirstMargin", "TabInactiveLastMargin", "TabActiveMargin",
+        "TabActiveFirstMargin", "TabActiveLastMargin", "TabActiveOnlyMargin", "TabPadding", "TabActivePadding", "TabFocusPadding"];
 
     /// <summary>
+    /// In the title bar a tab starts 3px lower than in its own row, with as much less around its name. The bar is that much
+    /// less tall than the row, and the tab's top would be above the window's edge.
     /// Sizes 98SE's gray tabs, whose edges TabSurfaceBorder draws. In the title bar they stand as KillerUI's TitleTabs says,
     /// the open one over the page's two edge lines. A closed one is 4px less tall, which comes out of its padding, or its
     /// text would lose the feet of its letters.
     /// </summary>
     private void DressClassicTabs()
     {
-        foreach (string key in ClassicTabKeys) TabBar.Resources.Remove(key);
+        foreach (string key in TabSizeKeys) TabBar.Resources.Remove(key);
         bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
         // The strip's own width already holds a tab to its widest (UpdateTabLayout). 98SE's open tab is wider than its place.
         TabBar.Resources["FilesTabMaxWidth"] = classic ? double.PositiveInfinity : _tabMax;
@@ -521,7 +524,14 @@ public partial class FilesWorkspace : UserControl, IDisposable
             button.Margin = new Thickness(2, 4, 2, 3);
         }
         TabOverflowButton.SetResourceReference(ForegroundProperty, raised ? "CaptionGlyphBrush" : "MutedTextBrush");
-        if (!classic) return;
+        if (!classic)
+        {
+            if (!TabsInTitle) return;
+            foreach (string key in TabSizeKeys)
+                Change(key, m => key.EndsWith("Margin", StringComparison.Ordinal) ? new Thickness(m.Left, m.Top + 3, m.Right, m.Bottom)
+                    : new Thickness(m.Left, m.Top - 3, m.Right, m.Bottom - 2));
+            return;
+        }
 
         double grown = TabsInTitle ? TitleBarScale : 1, line = Whole(1);
         foreach (string padding in new[] { "TabPadding", "TabActivePadding" }) Change(padding, m => new Thickness(m.Left, m.Top, Whole(m.Right), m.Bottom));

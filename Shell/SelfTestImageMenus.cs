@@ -540,15 +540,17 @@ internal static class SelfTestImageMenus
             ThemeManager.Apply(Theme.Dark);
             ThemeManager.ApplyAccent(Theme.Dark, Accent.Red);
             window.UpdateLayout();
-            if (((Button)window.FindName("ToolPenBtn")).Foreground is not SolidColorBrush activeInk || activeInk.Color != Color.FromRgb(0xEA, 0x52, 0x4C))
-                throw new InvalidOperationException("Dark Red active tool icons must use the deeper red accent.");
+            var activeTool = (Button)window.FindName("ToolPenBtn");
+            if (activeTool.Tag is not "on" || activeTool.Foreground is not SolidColorBrush activeInk
+                || window.FindResource("SelectionFg") is not SolidColorBrush pickedInk || activeInk.Color != pickedInk.Color)
+                throw new InvalidOperationException("The active tool must be a picked piece with the selection's text color.");
             var sliderPill = Visuals(window.TestStrip!).OfType<Border>().Single(b => b.Name == "pill");
             if (sliderPill.Background is not SolidColorBrush sliderInk || sliderInk.Color != Color.FromRgb(0xEA, 0x52, 0x4C))
                 throw new InvalidOperationException("The Dark Red carousel slider must use the deeper red accent.");
             var finalShot = new RenderTargetBitmap((int)Math.Ceiling(window.ActualWidth), (int)Math.Ceiling(window.ActualHeight), 96, 96, PixelFormats.Pbgra32);
             finalShot.Render((Visual)window.Content);
             ImageOutput.SavePng(finalShot, Path.Combine(folder, "compact-editor-red.png"));
-            report.Add("Dark Red active tool: deeper red accent PASS");
+            report.Add("Dark Red active tool: a picked piece in the selection's colors PASS");
             File.WriteAllLines(reportPath, report);
             if (show)
             {

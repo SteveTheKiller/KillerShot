@@ -330,7 +330,6 @@ namespace KillerShot.Shell
             {
                 if (!byId.TryGetValue(id, out ToolbarUnit? unit)) continue;
                 Button target = unit.Main;
-                bool tool = unit.Main.Tag is string kind && Enum.TryParse<KillerShot.Editor.ToolKind>(kind, out _);
                 string glyph = CardGlyph(unit);
                 // After the card closes, so a button that opens its own flyout opens it cleanly.
                 buttons.Add(new CardTile(glyph, Loc(unit.LabelKey), ShortcutFor(unit.Main), () => Dispatcher.BeginInvoke(DispatcherPriority.Input,
@@ -339,7 +338,7 @@ namespace KillerShot.Shell
                         if (target.IsEnabled) target.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, target));
                     })), false, unit.Main.IsEnabled)
                 {
-                    Checked = tool ? unit.Main == ToolButton(Editor.Tool) : null,
+                    Checked = ToolOf(unit.Main) is { } tool ? tool == Editor.Tool : null,
                     Drawing = target == RecordBtn ? KillerFamily.Controls.IconDrawing.RecordDot : KillerFamily.Controls.IconDrawing.None,
                 });
             }

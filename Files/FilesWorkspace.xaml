@@ -104,7 +104,7 @@
              <!-- A title too long for the tab fades out on the right and scrolls to its end while the
                   pointer is on the tab (KillerUI TabTitleScroll). -->
              <Grid>
-             <!-- The active tab's name stands on a marker stroke where the theme has ink. -->
+             <!-- The active tab's name stands on a marker stroke, but not in 98SE. -->
              <theme:MarkerBack x:Name="tabMark" Words="{Binding Title}" Margin="-7,-3,-4,-3" Visibility="Collapsed"/>
              <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
                      kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
@@ -170,6 +170,7 @@
              <Condition Binding="{Binding IsActive}" Value="False"/>
             </MultiDataTrigger.Conditions>
             <Setter TargetName="tabHoverLine" Property="Visibility" Value="Visible"/>
+            <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource QuietTextBrush}"/>
            </MultiDataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
@@ -198,7 +199,7 @@
             <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
             <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
             <Setter TargetName="tabMark" Property="Visibility" Value="Visible"/>
-            <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TabMarkerTextBrush}"/>
            </DataTrigger>
            <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
             <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>

@@ -57,7 +57,7 @@ internal sealed partial class CollectionBrowser
     /// <summary>Gives a list the sidebar's rows. The scenes use it too.</summary>
     internal static void UseRowStyle(ItemsControl list) => list.ItemContainerStyle = RowStyle();
 
-    /// <summary>The sidebar's rows: hover, grain and the selection fill.</summary>
+    /// <summary>The sidebar's rows: hover and the selection fill.</summary>
     private static Style RowStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
             <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                    xmlns:c="clr-namespace:KillerShot.Controls;assembly=KillerShot" TargetType="ListBoxItem">
@@ -69,16 +69,17 @@ internal sealed partial class CollectionBrowser
                 <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}"/>
                 <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
                     <Grid>
-                        <Border x:Name="row" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
-                        <!-- Grain over the hover fill, under the row's content, as on menu rows and card tiles. -->
-                        <Border x:Name="RowGrain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        <c:CutFace x:Name="row" InRows="True" Grows="True" Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"/>
                         <ContentPresenter x:Name="content" Margin="{TemplateBinding Padding}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/><Setter TargetName="RowGrain" Property="Visibility" Value="Visible"/></Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/></Trigger>
                         <Trigger Property="c:DropHighlight.IsActive" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource RowHoverBrush}"/></Trigger>
                         <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource SelectionBg}"/><Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/></Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="row" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate></Setter.Value></Setter>
             </Style>

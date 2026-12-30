@@ -554,9 +554,9 @@ namespace KillerShot.Controls
         private static FrameworkElement SliderThumbHandle(double width, double height)
         {
             var handle = new Grid { Width = width, Height = height, IsHitTestVisible = false };
-            var modern = new Border { Padding = new Thickness(1.5), CornerRadius = new CornerRadius(2) };
+            var modern = new Border { Padding = new Thickness(1.5) };
             modern.SetResourceReference(Border.BackgroundProperty, "RadioAccent");
-            var inner = new Border { CornerRadius = new CornerRadius(0.5) };
+            var inner = new Border();
             inner.SetResourceReference(Border.BackgroundProperty, "ScrollThumbHoverBrush");
             modern.Child = inner;
             var classic = new Grid();
@@ -615,9 +615,9 @@ namespace KillerShot.Controls
 #if !WINDOWS
         /// <summary>The Windows templates in code: a face border that follows the control's own
         /// background, border and padding with the family's corners, and the content centered in it.</summary>
-        private static Border Face(TemplatedControl control, string corners, bool padding)
+        private static CutFace Face(TemplatedControl control, string corners, bool padding)
         {
-            var face = new Border { Name = "face" };
+            var face = new CutFace { Name = "face" };
             face.Bind(Border.BackgroundProperty, control.GetObservable(TemplatedControl.BackgroundProperty));
             face.Bind(Border.BorderBrushProperty, control.GetObservable(TemplatedControl.BorderBrushProperty));
             face.Bind(Border.BorderThicknessProperty, control.GetObservable(TemplatedControl.BorderThicknessProperty));
@@ -647,7 +647,7 @@ namespace KillerShot.Controls
 #else
         private static ControlTemplate MakeChoiceTemplate(Type targetType)
         {
-            var border = new FrameworkElementFactory(typeof(Border)) { Name = "face" };
+            var border = new FrameworkElementFactory(typeof(CutFace)) { Name = "face" };
             foreach (var pair in new[] { (Border.BackgroundProperty, "Background"), (Border.BorderBrushProperty, "BorderBrush"),
                 (Border.BorderThicknessProperty, "BorderThickness"), (Border.PaddingProperty, "Padding") })
                 border.SetBinding(pair.Item1, new Binding(pair.Item2) { RelativeSource = new RelativeSource(RelativeSourceMode.TemplatedParent) });

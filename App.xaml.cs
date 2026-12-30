@@ -355,6 +355,7 @@ public partial class App : Application
             if (s is Window w && DependencyPropertyHelper.GetValueSource(w, System.Windows.Controls.Control.FontFamilyProperty).BaseValueSource == BaseValueSource.Default)
                 w.SetResourceReference(System.Windows.Controls.Control.FontFamilyProperty, "UiFont");
         }));
+        Controls.SharpEdges.Install();
         RenderModeService.Apply();
         Controls.PointerMenus.Register();
         Controls.TextFieldCard.Register();   // every text box's right-click tile card

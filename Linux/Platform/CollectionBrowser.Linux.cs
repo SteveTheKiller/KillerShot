@@ -13,7 +13,7 @@ namespace KillerShot.Shell;
 
 // The collection list's look on Linux. Windows parses its templates and triggers from XAML at run time
 // (Shell/CollectionBrowser.Windows.cs); Avalonia has no run-time XAML reader in a native build, so the
-// same rows, hover, grain, selection and drop fill are built here in code.
+// same rows, hover, selection and drop fill are built here in code.
 internal sealed partial class CollectionBrowser
 {
     /// <summary>Avalonia finds a control's template by its own type, so without this the list has no
@@ -32,7 +32,7 @@ internal sealed partial class CollectionBrowser
     /// <summary>Gives a list the sidebar's rows. The scenes use it too.</summary>
     internal static void UseRowStyle(Avalonia.Controls.ItemsControl list) => list.Styles.Add(RowStyle());
 
-    /// <summary>The sidebar's rows: hover, grain and the selection fill.</summary>
+    /// <summary>The sidebar's rows: hover and the selection fill.</summary>
     private static Style RowStyle()
     {
         var style = new Avalonia.Styling.Style(x => x.OfType<AvListBoxItem>());
@@ -46,13 +46,8 @@ internal sealed partial class CollectionBrowser
 
     private static AvControl BuildRow(AvListBoxItem item, INameScope scope)
     {
-        var row = new AvBorder { Background = Avalonia.Media.Brushes.Transparent };
-        row.SetResourceReference(AvBorder.CornerRadiusProperty, "ControlCornerRadius");
-        // Grain over the hover fill, under the row's content, as on menu rows and card tiles.
-        var grain = new AvBorder { IsHitTestVisible = false, IsVisible = false };
-        grain.SetResourceReference(AvBorder.CornerRadiusProperty, "ControlCornerRadius");
-        grain.SetResourceReference(AvBorder.BackgroundProperty, "GrainTileBrush");
-        grain.SetResourceReference(OpacityProperty, "GrainOpacity");
+        var row = new CutFace { InRows = true, Grows = true, Background = Avalonia.Media.Brushes.Transparent };
+        row.SetResourceReference(CutFace.CornerRadiusProperty, "ControlCornerRadius");
         // Avalonia's own style lays its blue over a selected row through this part, so it has a background of its own.
         var content = new Avalonia.Controls.Presenters.ContentPresenter { Name = "PART_ContentPresenter", Background = Avalonia.Media.Brushes.Transparent };
         content.Bind(Avalonia.Controls.Presenters.ContentPresenter.ContentProperty, item.GetObservable(AvListBoxItem.ContentProperty));
@@ -66,12 +61,13 @@ internal sealed partial class CollectionBrowser
         {
             bool selected = item.IsSelected;
             string? want = selected ? "SelectionBg" : item.IsPointerOver || DropHighlight.GetIsActive(item) ? "RowHoverBrush" : null;
-            grain.IsVisible = item.IsPointerOver;
+            if (selected && item.IsPointerOver) row.SetResourceReference(CutFace.TintProperty, "OnHoverTintBrush");
+            else row.ClearValue(CutFace.TintProperty);
             item.SetResourceReference(Avalonia.Controls.Primitives.TemplatedControl.ForegroundProperty, selected ? "SelectionFg" : "TextBrush");
             if (want == fill) return;
             fill = want;
             if (want == null) row.Background = Avalonia.Media.Brushes.Transparent;
-            else row.SetResourceReference(AvBorder.BackgroundProperty, want);
+            else row.SetResourceReference(CutFace.BackgroundProperty, want);
         }
         item.PropertyChanged += (_, e) =>
         {
@@ -80,7 +76,7 @@ internal sealed partial class CollectionBrowser
         };
         Paint();
         NameRow(item);
-        return new Avalonia.Controls.Grid { Children = { row, grain, content } };
+        return new Avalonia.Controls.Grid { Children = { row, content } };
     }
 
     /// <summary>Screen readers hear the collection's name and count, as the Windows row's binding gives them.</summary>

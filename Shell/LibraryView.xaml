@@ -17,7 +17,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Thumb">
-                        <Border x:Name="pill" Width="34" Height="8" CornerRadius="{DynamicResource ControlCornerRadius}" Background="{DynamicResource SelectionAccent}"/>
+                        <Border x:Name="pill" Width="34" Height="8" CornerRadius="{DynamicResource ThinBarCornerRadius}" Background="{DynamicResource SelectionAccent}"/>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="pill" Property="Height" Value="10"/>
@@ -77,7 +77,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <kc:PhotoCardBorder x:Name="tile" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}">
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
                             <!-- No grain of its own: the pane under the card already carries the grain. -->
                             <ContentPresenter Margin="5"/>
                         </kc:PhotoCardBorder>

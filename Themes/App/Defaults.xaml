@@ -18,7 +18,7 @@
     <Visibility x:Key="ShortcutModernHeaderVisibility">Visible</Visibility>
     <Thickness x:Key="ShortcutBodyMargin">0,18,0,0</Thickness>
     <!-- Dialog captions. -->
-    <CornerRadius x:Key="DialogTitleCornerRadius">6,6,0,0</CornerRadius>
+    <CornerRadius x:Key="DialogTitleCornerRadius">0</CornerRadius>
     <Thickness x:Key="DialogTitleTextMargin">14,0,0,0</Thickness>
     <Thickness x:Key="DialogCaptionCloseMargin">0</Thickness>
     <!-- The 98SE raised frame around About, Shortcuts and the dialogs; none elsewhere. -->
@@ -42,7 +42,10 @@
     <!-- The main title bar centers its icon. The family TitleIconMargin pins the dialogs' icon 2 down. -->
     <Thickness x:Key="MainTitleIconMargin">0,0,7,0</Thickness>
     <!-- The album's slider track, the toolbar width bar and the selected tile's shadow. -->
-    <CornerRadius x:Key="LibrarySliderTrackCornerRadius">1</CornerRadius>
-    <sys:Double x:Key="ToolbarWidthBarRadius">1</sys:Double>
+    <CornerRadius x:Key="LibrarySliderTrackCornerRadius">0</CornerRadius>
+    <sys:Double x:Key="ToolbarWidthBarRadius">0</sys:Double>
+    <!-- Every corner is square. 98SE keeps the ones it had on a tab's X and on a recording's length. -->
+    <CornerRadius x:Key="TabXCornerRadius">0</CornerRadius>
+    <CornerRadius x:Key="DurationBadgeCornerRadius">0</CornerRadius>
     <sys:Double x:Key="SelectedTileShadowOpacity">0.45</sys:Double>
 </ResourceDictionary>

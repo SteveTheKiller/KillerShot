@@ -80,6 +80,10 @@ namespace KillerShot.Shell
             BindDocument(App.Instance.Document);
             HighlightActiveTool();
             BuildCaptureMenu();
+            // What is on looks different where a theme cuts nothing.
+            void Dress() { HighlightActiveTool(); RefreshRecordButton(); }
+            ThemeManager.ThemeChanged += Dress;
+            Closed += (_, _) => ThemeManager.ThemeChanged -= Dress;
         }
 
         private void OnAppDocumentChanged()
@@ -171,6 +175,14 @@ namespace KillerShot.Shell
             _ => ToolCropBtn,
         };
 
+        /// <summary>The tool a toolbar button picks, or null for any other button.</summary>
+        private ToolKind? ToolOf(Button button)
+        {
+            foreach (ToolKind tool in Enum.GetValues<ToolKind>())
+                if (ReferenceEquals(ToolButton(tool), button)) return tool;
+            return null;
+        }
+
         private void SelectTool(ToolKind tool)
         {
             if (_doc == null) return;
@@ -183,35 +195,39 @@ namespace KillerShot.Shell
 
         private static string ToolLabelKey(ToolKind t) => "Str_Tool_" + t;
 
-        /// <summary>The active tool's button carries the accent, the family's "this one is on" mark.</summary>
+        /// <summary>A toolbar button that is on is a cut piece in the selection's color (ToolbarButton in Controls.xaml). 98SE and
+        /// a contrast theme cut nothing, and there its icon and words take the accent.</summary>
+        private void ShowOn(Button button, bool on)
+        {
+            bool cut = TryFindResource("CutPaper") is true;
+            button.Tag = on && cut ? "on" : null;
+            if (on && !cut) button.SetResourceReference(ForegroundProperty, "SelectionAccent"); else button.ClearValue(ForegroundProperty);
+        }
+
         private void HighlightActiveTool()
         {
-            foreach (ToolKind t in Enum.GetValues<ToolKind>())
-            {
-                var b = ToolButton(t);
-                if (t == Editor.Tool && _doc != null) b.SetResourceReference(ForegroundProperty, "SelectionAccent");
-                else b.ClearValue(ForegroundProperty);
-            }
-            // The width button shows the text size while the text tool is active.
+            foreach (ToolKind t in Enum.GetValues<ToolKind>()) ShowOn(ToolButton(t), t == Editor.Tool && _doc != null);
+            // The width button shows the text size while the text tool is active, and the step's number is in its button's color.
             RefreshWidthButton();
             RefreshFillButton();
+            ToolStepBtn.Content = BuildToolbarContent(_iconSize, _labelMode, 0, Loc(ToolLabelKey(ToolKind.Step)), DrawnIcon(ToolStepBtn));
             // The active tool stays on the bar however narrow the window is.
             QueueToolbarReflow();
         }
 
-        /// <summary>The Record button reads Stop, in the accent, while a recording runs.</summary>
+        /// <summary>The Record button reads Stop, and is on, while a recording runs.</summary>
         private void RefreshRecordButton()
         {
             bool on = App.Instance.Video?.IsRecording == true;
             RecordBtn.Content = BuildToolbarContent(_iconSize, _labelMode, on ? 0xE71A : 0xE7C8, Loc(on ? "Str_Rec_Stop" : "Str_Btn_Record"), DrawnIcon(RecordBtn));
-            if (on) RecordBtn.SetResourceReference(ForegroundProperty, "SelectionAccent"); else RecordBtn.ClearValue(ForegroundProperty);
+            ShowOn(RecordBtn, on);
             QueueToolbarReflow();
         }
 
         private void RefreshFillButton()
         {
             FillBtn.Content = BuildToolbarContent(_iconSize, _labelMode, 0, Loc("Str_Btn_Fill"), DrawnIcon(FillBtn));
-            if (Editor.Filled && _doc != null) FillBtn.SetResourceReference(ForegroundProperty, "SelectionAccent"); else FillBtn.ClearValue(ForegroundProperty);
+            ShowOn(FillBtn, Editor.Filled && _doc != null);
         }
 
         /// <summary>F: new rectangles and ellipses are filled, or outlines again.</summary>
@@ -231,7 +247,7 @@ namespace KillerShot.Shell
 
         private void Tool_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is FrameworkElement { Tag: string tag } && Enum.TryParse<ToolKind>(tag, out var t)) SelectTool(t);
+            if (sender is Button button && ToolOf(button) is { } tool) SelectTool(tool);
         }
 
         /// <summary>Single-key shortcut shown in a tool's tooltip, and the Ctrl shortcuts of the
@@ -305,7 +321,7 @@ namespace KillerShot.Shell
                     badge.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Foreground") { Source = ToolStepBtn });
                     var number = new TextBlock { Text = "1", FontSize = size * 0.58, FontWeight = FontWeights.Bold,
                         HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-                    number.SetResourceReference(TextBlock.ForegroundProperty, "BackgroundBrush");
+                    number.SetResourceReference(TextBlock.ForegroundProperty, ToolStepBtn.Tag is "on" ? "SelectionBg" : "BackgroundBrush");
                     badge.Child = number;
                     return badge;
                 };
