@@ -91,7 +91,8 @@ internal static class ColorPickerLabels
             picker.Content = null;
             var beside = new Canvas();
             var host = new Grid { Width = picker.Width, UseLayoutRounding = true, FlowDirection = picker.FlowDirection };
-            System.Windows.Documents.TextElement.SetFontFamily(host, picker.FontFamily);
+            // The app gives every window its interface font as the window loads (App.xaml.cs), which none does here.
+            host.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "UiFont");
             host.Children.Add(card);
             host.Children.Add(beside);
             VisualTreeHelper.SetRootDpi(host, new DpiScale(scale, scale));
@@ -119,7 +120,11 @@ internal static class ColorPickerLabels
                     bool wraps = caption.TextWrapping == TextWrapping.Wrap;
                     if ((wraps ? caption.Text.Split(' ', '\u200B') : [caption.Text]).Any(word => Wanted(caption, beside, word) > room)) captions.Add($"{language} {caption.Text}");
                     // Three digits fit in the number fields whatever the caption takes.
-                    if (box.MaxLength == 3 && box.ActualWidth < 36) fields.Add($"{language} {box.ActualWidth:0.#}");
+                    var digits = new TextBlock { FontFamily = box.FontFamily, FontSize = box.FontSize, FontWeight = box.FontWeight };
+                    TextOptions.SetTextFormattingMode(digits, TextOptions.GetTextFormattingMode(box));
+                    double taken = box.Padding.Left + box.Padding.Right + box.BorderThickness.Left + box.BorderThickness.Right;
+                    if (box.MaxLength == 3 && new[] { "255", "200", "188" }.Max(number => Wanted(digits, beside, number)) + taken > box.ActualWidth)
+                        fields.Add($"{language} {box.ActualWidth:0.#} in {colors}");
                     if (box.TranslatePoint(new Point(), host).Y is var y && (row ??= y) != y) fields.Add($"{language} out of line");
                 }
 

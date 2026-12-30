@@ -495,13 +495,15 @@ namespace KillerShot.Controls
             return sp;
         }
 
-        /// <summary>How wide a caption's longest word is, with the caption's margin. Thai marks its words with U+200B.</summary>
+        /// <summary>How wide a caption's longest word is, with the caption's margin. Thai marks its words with U+200B.
+        /// The window gets the interface font only as it loads, so the words are measured in that one, not in the caption's.</summary>
         private static double LongestWord(TextBlock caption)
         {
+            var font = Application.Current.TryFindResource("UiFont") as FontFamily ?? caption.FontFamily;
             double widest = 0;
             foreach (string word in (caption.Text ?? "").Split(' ', '\u200B'))
             {
-                var alone = new TextBlock { Text = word, FontFamily = caption.FontFamily, FontSize = caption.FontSize };
+                var alone = new TextBlock { Text = word, FontFamily = font, FontSize = caption.FontSize };
                 alone.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 widest = Math.Max(widest, alone.DesiredSize.Width);
             }
