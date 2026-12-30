@@ -661,6 +661,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">มี​ปลาย​ทาง​เว็บ​อีก​แห่ง​ซ้อน​อยู่ ไม่​ได้​ติดตาม​การ​เปลี่ยน​เส้น​ทาง</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">อักขระ​ที่​ซ่อน​อยู่​อาจ​ใช้​อำพราง​ที่​อยู่​นี้</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">มี​นามสกุล​ไฟล์​ปฏิบัติ​การ​ซ่อน​อยู่​หน้า​นามสกุล​อีก​ตัว</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot เปิด​เฉพาะ​ลิงก์​เว็บ​เท่า​นั้น</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">นี่​ไม่​ใช่​ที่​อยู่​เว็บ​ที่​ถูก​ต้อง</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">คัด​ลอก​รหัสผ่าน</sys:String>
     <sys:String x:Key="Str_Mode_Qr">อ่าน​คิวอาร์โค้ด</sys:String>
     <sys:String x:Key="Str_Region_Repeat">ใช้​พื้นที่​ล่าสุด​อีก​ครั้ง</sys:String>

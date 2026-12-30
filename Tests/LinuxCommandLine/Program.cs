@@ -19,6 +19,8 @@ internal static class Program
 
         Recording(Parts.Need(app.GetType("KillerShot.Services.ImageOpenRequests")));
 
+        QrCodes(Parts.Need(app.GetType("KillerTools.Qr.QrLink")));
+
         if (OperatingSystem.IsLinux()) Editing(folder);
 
         Console.WriteLine(_failed == 0 ? "PASS" : $"FAIL {_failed}");
@@ -67,6 +69,30 @@ internal static class Program
             }
         }
         finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+    }
+
+    /// <summary>A code that holds a sign-in secret or encrypted text is there to read and copy. What won't open says why.</summary>
+    private static void QrCodes(Type link)
+    {
+        foreach (var (text, expected) in new[]
+        {
+            ("otpauth://totp/Example:me%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example", "DisplayOnly"),
+            ("OTPAUTH-MIGRATION://offline?data=CjEKCkhlbGxv", "DisplayOnly"),
+            ("kt1:04oOdFPq7x", "DisplayOnly"),
+            ("WIFI:S:Shop;P:word;;", "DisplayOnly"),
+            ("https://killershot.net/qr", "Allowed"),
+            ("javascript:alert(1)", "Blocked UnsupportedScheme"),
+            ("file:///C:/Windows/notepad.exe", "Blocked UnsupportedScheme"),
+            ("data:text/html,hello", "Blocked UnsupportedScheme"),
+            ("ms-settings:privacy", "Blocked UnsupportedScheme"),
+            ("http://", "Blocked InvalidAddress"),
+            ("https://example.com/%E2%80%AEgnp.exe", "Blocked HiddenCharacters"),
+        })
+        {
+            object result = Parts.Need(Parts.RunStatic(link, "Check", text));
+            string found = (Parts.Get(result, "Disposition") + " " + string.Join(" ", ((IEnumerable)Parts.Get(result, "Warnings")).Cast<string>())).Trim();
+            Check("a QR code with " + text.Split(':')[0] + ": is " + expected, found == expected, found);
+        }
     }
 
     /// <summary>A picture can be saved in another format, or as a smaller JPEG, with nothing else done to it.</summary>

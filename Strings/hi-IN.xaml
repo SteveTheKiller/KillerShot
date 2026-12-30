@@ -660,6 +660,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">इसमें एक और वेब गंतव्य है। रीडायरेक्ट का पालन नहीं किया गया।</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">छिपे हुए वर्ण इस पते को छुपा सकते हैं।</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">एक निष्पादन योग्य एक्सटेंशन किसी दूसरे एक्सटेंशन के पहले छिपा है।</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot केवल वेब लिंक खोलता है।</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">यह मान्य वेब पता नहीं है।</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">पासवर्ड कॉपी करें</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR कोड पढ़ें</sys:String>
     <sys:String x:Key="Str_Region_Repeat">पिछला क्षेत्र दोहराएँ</sys:String>

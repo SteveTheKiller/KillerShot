@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">অন্য একটি ওয়েব ঠিকানা রয়েছে। পুনর্নির্দেশ অনুসরণ করা হয়নি।</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">লুকানো অক্ষর এই ঠিকানার ছদ্মবেশ তৈরি করতে পারে।</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">অন্য একটি এক্সটেনশনের আগে কার্যকরযোগ্য এক্সটেনশন লুকানো আছে।</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot শুধু ওয়েব লিংক খোলে।</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">এটি সঠিক ওয়েব ঠিকানা নয়।</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">পাসওয়ার্ড কপি করুন</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR কোড পড়ুন</sys:String>
     <sys:String x:Key="Str_Region_Repeat">শেষ অঞ্চল আবার নিন</sys:String>

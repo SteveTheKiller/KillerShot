@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Contiene un’altra destinazione web. I reindirizzamenti non sono stati seguiti.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">I caratteri nascosti possono mascherare questo indirizzo.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Un’estensione eseguibile è nascosta prima di un’altra estensione.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot apre solo link web.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Questo non è un indirizzo web valido.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Copia password</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Leggi codice QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Ripeti l'ultima area</sys:String>

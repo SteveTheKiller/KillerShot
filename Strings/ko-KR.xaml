@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">다른 웹 주소가 포함되어 있습니다. 리디렉션은 따라가지 않았습니다.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">숨겨진 문자로 이 주소가 위장될 수 있습니다.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">실행 파일 확장명이 다른 확장명 앞에 숨겨져 있습니다.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot은 웹 링크만 엽니다.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">올바른 웹 주소가 아닙니다.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">암호 복사</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR 코드 읽기</sys:String>
     <sys:String x:Key="Str_Region_Repeat">마지막 영역 반복</sys:String>

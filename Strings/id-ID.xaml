@@ -660,6 +660,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Berisi tujuan web lain. Pengalihan tidak diikuti.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Karakter tersembunyi dapat menyamarkan alamat ini.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Ekstensi yang dapat dieksekusi disembunyikan sebelum ekstensi lain.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot hanya membuka tautan web.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Ini bukan alamat web yang valid.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Salin kata sandi</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Baca kode QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Ulangi wilayah terakhir</sys:String>

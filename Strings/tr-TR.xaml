@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Başka bir web hedefi içeriyor. Yönlendirmeler takip edilmedi.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Gizli karakterler bu adresi gizleyebilir.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Çalıştırılabilir bir uzantı başka bir uzantıdan önce gizlenmiş.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot yalnızca web bağlantılarını açar.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Bu geçerli bir web adresi değil.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Parolayı kopyala</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR kodu oku</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Son bölgeyi yinele</sys:String>

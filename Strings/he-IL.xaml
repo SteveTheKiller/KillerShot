@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">מכיל יעד אינטרנט נוסף. הפניות לא נבדקו.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">תווים נסתרים עלולים להסוות את הכתובת הזו.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">סיומת של קובץ הפעלה מוסתרת לפני סיומת אחרת.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot פותח קישורי אינטרנט בלבד.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">זו אינה כתובת אינטרנט תקינה.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">העתקת סיסמה</sys:String>
     <sys:String x:Key="Str_Mode_Qr">קריאת קוד QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">חזרה על האזור האחרון</sys:String>

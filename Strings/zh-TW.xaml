@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">包含另一個網頁位址。未追蹤重新導向。</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">隱藏字元可能偽裝此位址。</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">可執行檔副檔名隱藏在另一個副檔名之前。</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot 只開啟網頁連結。</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">這不是有效的網址。</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">複製密碼</sys:String>
     <sys:String x:Key="Str_Mode_Qr">讀取 QR 碼</sys:String>
     <sys:String x:Key="Str_Region_Repeat">重複上次區域</sys:String>

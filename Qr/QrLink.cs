@@ -47,14 +47,16 @@ public static class QrLink
         ArgumentNullException.ThrowIfNull(text);
         if (text.StartsWith("BEGIN:VCARD", StringComparison.OrdinalIgnoreCase)) return new(QrLinkDisposition.DisplayOnly, null, []);
         if (!Uri.TryCreate(text, UriKind.Absolute, out var url))
-            return new(text.TrimStart().StartsWith("http", StringComparison.OrdinalIgnoreCase)
-                ? QrLinkDisposition.Blocked : QrLinkDisposition.DisplayOnly, null, []);
-        if (url.Scheme is "wifi" or "mailto" or "tel" or "sms" or "smsto" or "bitcoin" or "ethereum")
+            return text.TrimStart().StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                ? new(QrLinkDisposition.Blocked, null, ["InvalidAddress"]) : new(QrLinkDisposition.DisplayOnly, null, []);
+        if (url.Scheme is "wifi" or "mailto" or "tel" or "sms" or "smsto" or "bitcoin" or "ethereum"
+            // Sign-in codes for an authenticator app, and text KillerTools encrypted.
+            or "otpauth" or "otpauth-migration" or "kt1")
             return new(QrLinkDisposition.DisplayOnly, null, []);
         if (Decode(text).Any(c => char.IsControl(c) || char.GetUnicodeCategory(c) == UnicodeCategory.Format))
             return new(QrLinkDisposition.Blocked, null, ["HiddenCharacters"]);
-        if (url.Scheme is not ("https" or "http") || url.Host.Length == 0)
-            return new(QrLinkDisposition.Blocked, null, []);
+        if (url.Scheme is not ("https" or "http")) return new(QrLinkDisposition.Blocked, null, ["UnsupportedScheme"]);
+        if (url.Host.Length == 0) return new(QrLinkDisposition.Blocked, null, ["InvalidAddress"]);
         var warnings = new List<string>();
         if (url.Scheme == "http") warnings.Add("PlainHttp");
         if (!url.IsDefaultPort) warnings.Add("UnusualPort");
@@ -62,7 +64,7 @@ public static class QrLink
         if (url.UserInfo.Length > 0) warnings.Add("UserInfo");
         string host;
         try { host = new IdnMapping().GetUnicode(url.IdnHost); }
-        catch (ArgumentException) { return new(QrLinkDisposition.Blocked, null, []); }
+        catch (ArgumentException) { return new(QrLinkDisposition.Blocked, null, ["InvalidAddress"]); }
         if (host.Any(c => c > 127) || url.IdnHost.Contains("xn--", StringComparison.OrdinalIgnoreCase)) warnings.Add("InternationalHost");
         foreach (string label in host.Split('.'))
         {

@@ -2,16 +2,22 @@
 
 ## [2.1.0] - Unreleased
 
-KillerShot 2.1.0 has right-click cards and menus that grow with the app size, keeps other programs' hidden windows out of the list of windows you can capture, and says when there's no recording to pause or stop.
+KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that grow with the app size, keeps other programs' hidden windows out of the list of windows you can capture, and says when there's no recording to pause or stop.
 
 ### Fixed
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
+- A QR code with a sign-in code for an authenticator app, or text encrypted in KillerTools, is shown to read and copy, not as a blocked link. A link that is blocked says why.
 - In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.
 
 ### Changed
+- The icons beside the album are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
+
+### Added
+- KillerShot speaks Dutch and Thai.
+- The edit command, and KillerMCP with it, saves a picture in another format or as a smaller JPEG with nothing else done to it.
 
 ## [2.0.2] - 2026-12-28
 

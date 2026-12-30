@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">شامل مقصد وب دیگری است. تغییر مسیرها دنبال نشدند.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">نویسه‌های پنهان می‌توانند این نشانی را پنهان‌کاری کنند.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">یک پسوند اجرایی پیش از پسوند دیگری پنهان شده است.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot فقط پیوندهای وب را باز می‌کند.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">این نشانی وب معتبر نیست.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">کپی گذرواژه</sys:String>
     <sys:String x:Key="Str_Mode_Qr">خواندن کد QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">تکرار آخرین ناحیه</sys:String>

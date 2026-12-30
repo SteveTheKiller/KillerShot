@@ -651,6 +651,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Vsebuje drug spletni naslov. Preusmeritve niso bile spremljane.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Skriti znaki lahko prikrijejo ta naslov.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Pred drugo končnico je skrita končnica izvršljive datoteke.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot odpira samo spletne povezave.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">To ni veljaven spletni naslov.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Kopiraj geslo</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Preberi kodo QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Ponovi zadnje območje</sys:String>

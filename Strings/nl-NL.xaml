@@ -661,6 +661,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Bevat nog een webbestemming. Omleidingen zijn niet gevolgd.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Verborgen tekens kunnen dit adres vermommen.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Een uitvoerbare extensie is verborgen vóór een andere extensie.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot opent alleen webkoppelingen.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Dit is geen geldig webadres.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Wachtwoord kopiëren</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR-code lezen</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Laatste gebied herhalen</sys:String>

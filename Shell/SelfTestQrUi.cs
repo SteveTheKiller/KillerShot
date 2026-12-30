@@ -125,7 +125,8 @@ internal static class SelfTestQrUi
             {
                 (Text: "https://example.com/go?url=https%3A%2F%2Fother.example%2Flogin", Warning: "EmbeddedDestination", Open: true),
                 (Text: "https://example.com/invoice.exe.jpg", Warning: "DisguisedDownload", Open: true),
-                (Text: "https://example.com/%E2%80%AEgnp.exe", Warning: "HiddenCharacters", Open: false)
+                (Text: "https://example.com/%E2%80%AEgnp.exe", Warning: "HiddenCharacters", Open: false),
+                (Text: "javascript:alert(1)", Warning: "UnsupportedScheme", Open: false)
             })
             {
                 editor.SetQrCodes([actual with { Text = sample.Text }]);

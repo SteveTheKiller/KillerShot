@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Inneholder et annet nettmål. Omdirigeringer ble ikke fulgt.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Skjulte tegn kan skjule denne adressen.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">En kjørbar filtype er skjult foran en annen filtype.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot åpner bare nettlenker.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Dette er ikke en gyldig nettadresse.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Kopier passord</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Les QR-kode</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Gjenta siste område</sys:String>

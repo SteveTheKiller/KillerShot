@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Innehåller ett annat webbmål. Omdirigeringar följdes inte.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Dolda tecken kan förklä den här adressen.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Ett körbart filtillägg är dolt före ett annat filtillägg.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot öppnar bara webblänkar.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Det här är inte en giltig webbadress.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Kopiera lösenord</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Läs QR-kod</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Upprepa senaste området</sys:String>

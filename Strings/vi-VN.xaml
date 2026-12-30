@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Chứa một địa chỉ web khác. Không theo dõi chuyển hướng.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Ký tự ẩn có thể ngụy trang địa chỉ này.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Phần mở rộng thực thi bị ẩn trước một phần mở rộng khác.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot chỉ mở liên kết web.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Đây không phải là địa chỉ web hợp lệ.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Sao chép mật khẩu</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Đọc mã QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Lặp lại vùng gần nhất</sys:String>

@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">ایک اور ویب منزل شامل ہے۔ ری ڈائریکٹ کی پیروی نہیں کی گئی۔</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">چھپے ہوئے حروف اس پتے کو بھیس بدل سکتے ہیں۔</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">قابلِ عمل ایکسٹینشن کو دوسری ایکسٹینشن سے پہلے چھپایا گیا ہے۔</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot صرف ویب لنکس کھولتا ہے۔</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">یہ درست ویب پتہ نہیں ہے۔</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">پاس ورڈ کاپی کریں</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR کوڈ پڑھیں</sys:String>
     <sys:String x:Key="Str_Region_Repeat">آخری علاقہ دہرائیں</sys:String>

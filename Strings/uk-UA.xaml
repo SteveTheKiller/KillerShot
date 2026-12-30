@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Містить іншу вебадресу. Перенаправлення не відстежувалися.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Приховані символи можуть маскувати цю адресу.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Виконуване розширення приховано перед іншим розширенням.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot відкриває лише вебпосилання.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Це не дійсна вебадреса.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Копіювати пароль</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Прочитати QR-код</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Повторити останню область</sys:String>

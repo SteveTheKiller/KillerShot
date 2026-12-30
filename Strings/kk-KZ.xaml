@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Басқа веб-мекенжай бар. Қайта бағыттаулар орындалған жоқ.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Жасырын таңбалар бұл мекенжайды бүркемелеуі мүмкін.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Орындалатын файл кеңейтімі басқа кеңейтімнің алдында жасырылған.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot тек веб-сілтемелерді ашады.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Бұл жарамды веб-мекенжай емес.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Құпиясөзді көшіру</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR кодын оқу</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Соңғы аймақты қайталау</sys:String>

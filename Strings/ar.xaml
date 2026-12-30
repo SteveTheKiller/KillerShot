@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">يحتوي على وجهة ويب أخرى. لم تتم متابعة عمليات إعادة التوجيه.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">يمكن لأحرف مخفية أن تموّه هذا العنوان.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">امتداد تنفيذي مخفي قبل امتداد آخر.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">لا يفتح KillerShot إلا روابط الويب.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">هذا ليس عنوان ويب صالحًا.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">نسخ كلمة المرور</sys:String>
     <sys:String x:Key="Str_Mode_Qr">قراءة رمز QR</sys:String>
     <sys:String x:Key="Str_Region_Repeat">تكرار آخر منطقة</sys:String>

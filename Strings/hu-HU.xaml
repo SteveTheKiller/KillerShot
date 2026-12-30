@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Másik webes célt tartalmaz. Az átirányításokat nem követtük.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Rejtett karakterek elfedhetik ezt a címet.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Egy futtatható kiterjesztés egy másik kiterjesztés előtt rejtőzik.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">A KillerShot csak webes hivatkozásokat nyit meg.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Ez nem érvényes webcím.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Jelszó másolása</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR-kód olvasása</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Utolsó terület ismétlése</sys:String>

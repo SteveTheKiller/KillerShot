@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">別のウェブアドレスが含まれています。リダイレクトは追跡していません。</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">非表示の文字でアドレスが偽装されている可能性があります。</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">実行可能な拡張子が別の拡張子の前に隠れています。</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShotで開けるのはWebリンクだけです。</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">有効なWebアドレスではありません。</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">パスワードをコピー</sys:String>
     <sys:String x:Key="Str_Mode_Qr">QR コードを読み取る</sys:String>
     <sys:String x:Key="Str_Region_Repeat">前回の範囲をもう一度</sys:String>

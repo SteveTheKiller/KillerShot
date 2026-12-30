@@ -656,6 +656,8 @@
     <sys:String x:Key="Str_QrWarn_EmbeddedDestination">Содержит другой веб-адрес. Перенаправления не отслеживались.</sys:String>
     <sys:String x:Key="Str_QrWarn_HiddenCharacters">Скрытые символы могут маскировать этот адрес.</sys:String>
     <sys:String x:Key="Str_QrWarn_DisguisedDownload">Исполняемое расширение скрыто перед другим расширением.</sys:String>
+    <sys:String x:Key="Str_QrWarn_UnsupportedScheme">KillerShot открывает только веб-ссылки.</sys:String>
+    <sys:String x:Key="Str_QrWarn_InvalidAddress">Это недопустимый веб-адрес.</sys:String>
     <sys:String x:Key="Str_Qr_CopyPassword">Копировать пароль</sys:String>
     <sys:String x:Key="Str_Mode_Qr">Прочитать QR-код</sys:String>
     <sys:String x:Key="Str_Region_Repeat">Повторить последнюю область</sys:String>
