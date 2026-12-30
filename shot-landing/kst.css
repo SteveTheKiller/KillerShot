@@ -1039,7 +1039,11 @@ html[dir="rtl"] .lightbox-close { right: auto; left: 8px; }
 .shot-row > .fx-shot { float: none; width: auto; margin: 0; }
 .kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .shot-row .contact-grid a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mcp-page .shot-row .mcp-facts { grid-template-columns: minmax(0, 1fr); }
+.shot-row > div > div + div[id] { margin-top: 18px; }
+.shot-row + .mcp-facts, .shot-row + .mcp-note { margin-top: 28px; }
 @container page (max-width: 900px) {
   .shot-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .shot-row + .mcp-facts { margin-top: 12px; }
   .kp-tabbed #contact .shot-row .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
