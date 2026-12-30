@@ -174,18 +174,20 @@ internal static class SelfTestFlyoutSide
                     if (height > 0 && scroll.ScrollableHeight > 0)
                         throw new InvalidOperationException($"{menuName} scrolls in a {height}-tall window that has room for all of it ({top:0}-{bottom:0}, window {clientTop:0}-{clientBottom:0}).");
                     bool reachable = true;
+                    string reached = "";
                     if (scroll.ScrollableHeight > 0)
                     {
                         scroll.ScrollToEnd();
-                        await Task.Delay(100);
+                        await ScrolledToEnd(scroll);
                         var last = Descendants(card).OfType<FrameworkElement>().Where(e => e is CheckBox or MenuItem && e.IsVisible).Last();
                         double lastBottom = last.TranslatePoint(new Point(0, last.ActualHeight), scroll).Y;
                         reachable = lastBottom <= scroll.ActualHeight + 1;
+                        reached = $"scrolled {scroll.VerticalOffset:0.#} of {scroll.ScrollableHeight:0.#}";
                     }
                     menu.IsOpen = false;
                     await Task.Delay(100);
                     if (!fits) throw new InvalidOperationException($"{menuName} must sit in the pane's corner and inside the window at {scale:0.##} ({top:0}-{bottom:0}, pane foot {paneBottom:0}, window {clientTop:0}-{clientBottom:0}).");
-                    if (!reachable) throw new InvalidOperationException($"{menuName}'s last row cannot be scrolled into view at {scale:0.##}.");
+                    if (!reachable) throw new InvalidOperationException($"{menuName}'s last row cannot be scrolled into view at {scale:0.##} ({reached}).");
                 }
             }
             code = 0;
@@ -215,6 +217,13 @@ internal static class SelfTestFlyoutSide
             last = now;
             await Task.Delay(50);
         }
+    }
+
+    // ScrollToEnd only asks: the menu moves in the next layout. On a busy PC the line after a fixed
+    // wait can run before that layout, and the test then measured a menu that hadn't moved yet.
+    private static async Task ScrolledToEnd(ScrollViewer scroll)
+    {
+        for (int tries = 0; tries < 120 && scroll.VerticalOffset < scroll.ScrollableHeight - 0.5; tries++) await Task.Delay(50);
     }
 
     // What the screen shows, for looking at by eye. A hidden test desktop refuses the copy, and
