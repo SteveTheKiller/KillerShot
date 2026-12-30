@@ -59,7 +59,7 @@ namespace KillerFamily.Layout
 
         /// <summary>The rail's thickness: its width beside a left or right pane, its height beside
         /// a top or bottom one.</summary>
-        public double RailSize { get; set; } = 24;
+        public double RailSize { get; set; } = 32;
 
         public double SplitterSize { get; set; } = 6;
 
@@ -201,7 +201,7 @@ namespace KillerFamily.Layout
 
             _railArea.Children.Add(_railGrid);
             // The collapse chevron, styled like the rail's other buttons, at the rail's start.
-            _toggle = new Button { FontSize = 16 };
+            _toggle = new Button();
             _toggle.SetResourceReference(Control.StyleProperty, "RailButton");
             _toggle.Click += (_, _) => Toggle();
         }
@@ -437,7 +437,7 @@ namespace KillerFamily.Layout
             // The rail and body share one track, so the splitter resizes the pane against both.
             var inner = new List<(GridLength Size, UIElement Element)>
             {
-                // A rail with no buttons and no pane to fold has nothing to show; an empty 24px
+                // A rail with no buttons and no pane to fold has nothing to show; an empty 32px
                 // band under the toolbar read as a gap.
                 (new GridLength(railLeaves || _rail == null && (_pane == null || !ShowPane) ? 0 : RailSize), _railArea),
                 (new GridLength(1, GridUnitType.Star), _body),

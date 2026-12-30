@@ -71,7 +71,7 @@ internal static class Program
 
         // The card, on the whole rail.
         var whole = In(rail);
-        Say($"the rail has a card of its own, from its top to its foot ({whole.Height})", Parts.Get(rail, "ContextMenu") != null && whole.Width == 24 && whole.Height > In(stack).Height + 100);
+        Say($"the rail has a card of its own, from its top to its foot ({whole.Height})", Parts.Get(rail, "ContextMenu") != null && whole.Width == 32 && whole.Height > In(stack).Height + 100);
         Say("with both sides and Autohide rail in one row, Compact in the next",
             string.Join(",", Tiles()) == "Left,Right,Autohide rail,Minimize collections,Collection,Collection previews", string.Join(",", Tiles()));
         Parts.Run(window, "ShowScenes");
@@ -98,7 +98,7 @@ internal static class Program
             var open = In(pane);
             Fold();
             var still = In(rail);
-            Say($"{side}: folding doesn't take it at once", Shown() && still.Width == 24, still.ToString());
+            Say($"{side}: folding doesn't take it at once", Shown() && still.Width == 32, still.ToString());
             Wait(1200);
             Say($"{side}: then it goes", !Shown());
             var page = In(pane);
@@ -128,14 +128,14 @@ internal static class Program
             Say($"{side}: on the Scenes page it goes too", !Shown());
             Parts.Run(window, "ShowLibraryView", "grid");
             Wait(300);
-            foreach (double scale in new[] { 1.25, 1.0 })
+            foreach (double scale in new[] { 1.5, 1.25, 1.0 })
             {
                 Parts.Run(window, "ApplyAppScale", scale, false);
                 Move(300, 300);
                 Wait(1300);
                 Rest(side);
                 Wait(900);
-                Say($"{side}: at an app size of {scale * 100}% it is as wide as it was ({In(rail).Width * scale})", Shown() && Math.Abs(At(rail).Width - 24 * scale) < 0.6, At(rail).ToString());
+                Say($"{side}: at an app size of {scale * 100}% it is as wide as it was ({In(rail).Width * scale})", Shown() && Math.Abs(At(rail).Width - 32 * scale) < 0.6, At(rail).ToString());
                 // Trash Polka's ink runs on behind the rail as if it had never left. Picked while the rail is out, coming
                 // from the theme with a lower toolbar.
                 Theme("SE98");

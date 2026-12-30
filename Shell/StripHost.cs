@@ -134,9 +134,9 @@ namespace KillerShot.Shell
         {
             // Visibility, not IsVisible: this also runs before the window is shown and while it is in the tray.
             bool showPane = !_scenesShown && !(Library.Visibility == Visibility.Visible && Library.CurrentView is "flow" or "shelves" or "files");
-            bool railChanged = StripDock.RailSize != 24;
+            bool railChanged = StripDock.RailSize != 32;
             bool paneChanged = StripDock.ShowPane != showPane;
-            StripDock.RailSize = 24;
+            StripDock.RailSize = 32;
             StripDock.ShowPane = showPane;
             if (railChanged && !paneChanged) StripDock.RefreshLayout();
         }

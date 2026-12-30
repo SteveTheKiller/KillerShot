@@ -39,7 +39,7 @@ CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCapti
  'DarkPasswordBox','PasswordBox','DarkTextBox','DetailsTemplate','DialogCard','DialogPickerTextBox','FlyoutCard','FlyoutGrain','FolderTreeItem','FolderTreeView','GrainTileBrush',
  'GrungeCalendarNavButton','IconTemplate','IsGlyphContent',
  'IsLastChild','KsToggle','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',
- 'PickerMeta','PickerName','PickerPlaceRow','PickerRow','PickerRowContent','PickerViewBtn','PrimaryButton','RadioButton','RailButton','RowTemplate',
+ 'PickerMeta','PickerName','PickerPlaceRow','PickerRow','PickerRowContent','PickerViewBtn','PrimaryButton','RadioButton','RailButton','SmallGlyphButton','RowTemplate',
  'ScrollBottomCue','ScrollBottomCueBrush','ScrollCueBase','ScrollLeftCue','ScrollLeftCueBrush','ScrollRightCue','ScrollTopCue',
  'SurfaceButton','SurfaceToggle','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',
  'TreeName','ViewToggleBtn','WordmarkAccentFont','WordmarkFont'}
