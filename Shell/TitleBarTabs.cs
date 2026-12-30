@@ -197,7 +197,7 @@ namespace KillerShot.Shell
             double buttons = CloseBtn.Parent is FrameworkElement caption && caption.IsVisible
                 ? caption.TranslatePoint(new Point(0, 0), TitleTabHost).X : RootGrid.TranslatePoint(new Point(RootGrid.ActualWidth, 0), TitleTabHost).X;
             double from = Math.Max(titleEnd + TitleTabGrab, cardLeft);
-            double to = Math.Min(buttons - TitleTabGap, cardRight);
+            double to = Math.Min(buttons - ClassicButtonsGrowth() - TitleTabGap, cardRight);
             bool classic = ThemeManager.Current == Services.Theme.SE98;
             double ends = classic ? 2 * workspace.ClassicTabEnd(inTitle: true) : 0;
             // In a grown bar layout rounds nothing, so the tabs' sides are put on whole pixels here.
@@ -224,6 +224,23 @@ namespace KillerShot.Shell
                 : band.ActualHeight > 0 ? band.ActualHeight : band.DesiredSize.Height;
             top = edge.Y + tuck - height;
             return TitleTabRow.TitleBar;
+        }
+
+        /// <summary>How much wider the window's buttons get once 98SE's tabs are up beside them, as in KillerShell. Without it
+        /// the tabs go up, lose that room and come down again without end.</summary>
+        private double ClassicButtonsGrowth()
+        {
+            if (ThemeManager.Current != Services.Theme.SE98 || _titleTabRow == TitleTabRow.TitleBar || CloseBtn.Parent is not Panel caption
+                || TitleBarHost.TryFindResource("CaptionButtonWidth") is not double now) return 0;
+            double pixels = VisualTreeHelper.GetDpi(this).DpiScaleY * TitleBarScale;
+            double bar = TitleTabWorkspace.ClassicTitleBar;
+            if (TitleBarScale != 1) bar = Math.Ceiling(bar * pixels - 0.01) / pixels;   // as TitleBarSize.Grow rounds it
+            double wide = KillerFamily.Windowing.TitleTabs.ClassicButton(bar, pixels).Width;
+            int count = 0;
+            // The library's button is as wide as its name.
+            foreach (var part in caption.Children)
+                if (part is Button { IsVisible: true } button && button != LibrarySettingsButton) count++;
+            return count * Math.Max(0, wide - now);
         }
 
         /// <summary>

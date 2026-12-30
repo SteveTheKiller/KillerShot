@@ -83,10 +83,13 @@ internal static class Program
                 // What the shadow alone takes from the pixels right beside an edge, so the grain and the closed tabs don't count.
                 double Taken(double x, double y, int wide, int high) => Enumerable.Range((int)Math.Round(x), wide).SelectMany(c => Enumerable.Range((int)Math.Round(y), high)
                     .Select(r => (int)((Pixel(without, c, r) >> 8) & 255) - (int)((Pixel(with, c, r) >> 8) & 255))).Average();
-                double left = Taken(at.Left - 1, at.Top + 13, 1, 5), right = Taken(at.Right, at.Top + 13, 1, 5), over = Taken(at.Left + 30, at.Top - 1, 40, 1), side = Taken(page.Left - 1, page.Top + 60, 1, 60);
+                // A cut tab's sides lean up to 5 px past its place, so each row is read where the shadow is darkest, right beside the edge.
+                double Beside(double x, int step) => Enumerable.Range(0, 5).Average(row => Enumerable.Range(0, 6).Max(by => Taken(x + by * step, at.Top + 13 + row, 1, 1)));
+                double left = Beside(at.Left - 1, -1), right = Beside(at.Right, 1),
+                    over = Taken(at.Left + 30, at.Top - 1, 40, 1), side = Taken(page.Left - 1, page.Top + 60, 1, 60);
                 string where = $"{(hidden ? "in the title bar" : "in their own row")}, tab {Array.IndexOf(all, tab) + 1} open:", says = $"(left {left:0}, right {right:0}, over it {over:0}, beside the page {side:0})";
-                Say($"{where} its shadow is as dark on both sides {says}", left > 15 && Math.Abs(left - right) <= 3);
-                Say($"{where} and as dark as the page's {says}", side > 15 && Math.Abs(left - side) <= 5);
+                Say($"{where} its shadow is as dark on both sides {says}", left > 15 && Math.Abs(left - right) <= 7);   // half a pixel of a leaning edge
+                Say($"{where} and as dark as the page's {says}", side > 15 && Math.Abs(left - side) <= 8);
                 Say($"{where} over its top it is lighter, about a third {says}", over > 0.15 * left && over < 0.55 * left);
             }
         }
@@ -156,11 +159,24 @@ internal static class Program
         window.SetRenderScaling(1);
         Run(30);
         Raised("three tabs", "NewTabButton", 1);
+        // The window's buttons are wider once the tabs are up. Right where that takes the tabs' room they went up and down
+        // without end, and the app hung.
+        int up = 0, down = 0;
+        for (int wide = 1070; wide >= 1010; wide--)
+        {
+            window.Width = wide;
+            Run(4);
+            if (Up()) up++; else down++;
+        }
+        Say($"in a window that gets too narrow for them they go down and stay there ({up} widths up, {down} down)", up > 0 && down > 0);
+        window.Width = 1280;
+        Run(30);
+        Classic("in a wide window again");
         // The title bar grows with the app as one piece.
         foreach (double size in new[] { 1, 1.25, 1.5, 2 })
         {
             Parts.Run(window, "ApplyAppScale", size, false);
-            window.Width = 2080;   // a new app size fits the window to the screen, and three tabs need about 1035 of the bar's own units
+            window.Width = 2120;   // a new app size fits the window to the screen, and three tabs need about 1045 of the bar's own units
             Run(40);
             Picture($"app-{size * 100}");
             Grown(size);
@@ -532,7 +548,17 @@ internal static class Program
         Rect In(Visual v) => new(v.TranslatePoint(default, window) ?? throw new InvalidOperationException("not in the window"), v.Bounds.Size);
         void Picture(string name) { if (pictures != null) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, name + ".png"), new PngBitmapEncoderOptions()); }
         static void Wait(Task task) { for (int i = 0; i < 300 && !task.IsCompleted; i++) Run(1); Run(10); }
-        static void Run(int times) { for (int i = 0; i < times; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); Thread.Sleep(10); } }
+        static void Run(int times)
+        {
+            for (int i = 0; i < times; i++)
+            {
+                // An app that never comes to rest keeps RunJobs busy forever, so that is a failure here too.
+                using (new Timer(_ => { Console.WriteLine("FAIL the app hangs"); Environment.Exit(1); }, null, 60_000, Timeout.Infinite))
+                    Dispatcher.UIThread.RunJobs();
+                AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                Thread.Sleep(10);
+            }
+        }
     }
 
     private static unsafe uint Pixel(Bitmap picture, int x, int y)

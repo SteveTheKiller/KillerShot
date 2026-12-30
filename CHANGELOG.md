@@ -5,6 +5,7 @@
 KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that grow with the app size, keeps other programs' hidden windows out of the list of windows you can capture, and says when there's no recording to pause or stop.
 
 ### Fixed
+- In 98SE with the toolbar hidden, KillerShot no longer hangs when its window is just wide enough for the Files tabs in the title bar.
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
 - In the color picker, Cancel and the words over the Hex field are no longer cut off in German, French, Spanish and other languages.
