@@ -40,4 +40,36 @@
     if (!I18N[locale]) return;
     keys.forEach(function (key, i) { I18N[locale][key] = texts[locale][i]; });
   });
+  var railSize = {
+    "ar": "حجم أيقونات الشريط الجانبي",
+    "bn": "সাইডবারের আইকনের আকার",
+    "cs": "Velikost ikon postranního panelu",
+    "de": "Größe der Symbole in der Seitenleiste",
+    "es": "Tamaño de los iconos de la barra lateral",
+    "fa": "اندازهٔ نمادهای نوار کناری",
+    "fr": "Taille des icônes de la barre latérale",
+    "he": "גודל הסמלים בסרגל הצד",
+    "hi": "साइडबार के आइकन का आकार",
+    "hu": "Az oldalsáv ikonjainak mérete",
+    "id": "Ukuran ikon bilah samping",
+    "it": "Dimensione delle icone della barra laterale",
+    "ja": "サイドバーのアイコンのサイズ",
+    "kk": "Бүйірлік тақта белгішелерінің өлшемі",
+    "ko": "사이드바 아이콘 크기",
+    "nb": "Størrelse på ikonene i sidepanelet",
+    "nl": "Grootte van de pictogrammen in de zijbalk",
+    "pl": "Rozmiar ikon na pasku bocznym",
+    "pt": "Tamanho dos ícones da barra lateral",
+    "ru": "Размер значков боковой панели",
+    "sl": "Velikost ikon v stranski vrstici",
+    "sv": "Storlek på ikonerna i sidofältet",
+    "th": "ขนาดไอคอนในแถบด้านข้าง",
+    "tr": "Kenar çubuğu simgelerinin boyutu",
+    "uk": "Розмір піктограм бічної панелі",
+    "ur": "سائیڈ بار کے آئیکنز کا سائز",
+    "vi": "Kích thước biểu tượng trên thanh bên",
+    "zh": "側邊欄圖示大小",
+    "zh-cn": "侧边栏图标大小"
+  };
+  Object.keys(railSize).forEach(function (locale) { if (I18N[locale]) I18N[locale].hs_railsize = railSize[locale]; });
 }());

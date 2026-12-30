@@ -424,7 +424,8 @@ ctrlshift: { D1:['view','Small icons'], D2:['view','Large icons'], D3:['view','N
   C:['appt','Copy text'], H:['appt','Flip horizontally'], G:['appt','Flip vertically'], O:['appt','Insert picture from file'],
   LBr:['appt','Move the selection forward or back a layer (Shift for all the way)'], RBr:['appt','Move the selection forward or back a layer (Shift for all the way)'] },
 altshift: { G:['view','Film Grain'], T:['view','Theme'], L:['view','Language'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
-  Up:['view','Carousel at the top'], Down:['view','Carousel at the bottom'] } };
+  Up:['view','Carousel at the top'], Down:['view','Carousel at the bottom'],
+  Equals:['view','Sidebar icon size'], Minus:['view','Sidebar icon size'], D0:['view','Sidebar icon size'] } };
 var CATNAME = { file:'FILE', view:'VIEW', nav:'TOOLS', appt:'EDIT', help:'HELP' };
 
 // Captions follow the page language: the wording of the list below where it matches, kst-i18n-keys.js or
@@ -450,7 +451,7 @@ var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keybo
   'Add margin':'hs_margin', 'Insert picture from file':'hs_insert', 'Copy and save':'hs_accept', 'Discard':'hs_discard', 'Show search bar':'hs_searchbar',
   'Read QR code':'hs_qr', 'QR code reading':'hs_qrreading', 'Scrolling capture':'hs_scroll', 'Read a region':'hs_readregion', 'Saved regions':'hs_regions',
   'Exit':'hs_exit', 'Video settings':'hs_vidset', 'Library':'hs_library', 'New collection':'hs_newcol', 'Show in File Explorer':'hs_explorer',
-  'Theme':'hs_theme', 'Language':'hs_language',
+  'Theme':'hs_theme', 'Language':'hs_language', 'Sidebar icon size':'hs_railsize',
   FILE:'hk_file', VIEW:'hk_view', TOOLS:'hk_tools', EDIT:'hk_edit', HELP:'hk_help' };
 function kbText(text){
   var lang = document.documentElement.getAttribute('lang') || 'en';
@@ -635,6 +636,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + 1</span><span class="d" data-i18n="hk_100">Actual size (100%)</span></div>
 <div class="kbd-row"><span class="k">Ctrl + plus / minus</span><span class="d" data-i18n="hk_zoom">Zoom in and out</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + plus / minus / 0</span><span class="d" data-i18n="hk_appsize">Zoom the whole app (accessibility)</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + plus / minus / 0</span><span class="d" data-i18n="hs_railsize">Sidebar icon size</span></div>
 <div class="kbd-row"><span class="k">F5 / F7 / F8</span><span class="d" data-i18n="hk_views">Library as shelves, a grid or a timeline</span></div>
 <div class="kbd-row"><span class="k">F6</span><span class="d" data-i18n="hk_files">Files</span></div>
 <div class="kbd-row"><span class="k">F9</span><span class="d" data-i18n="hk_sidebar">Sidebar</span></div>
@@ -679,7 +681,7 @@ window.addEventListener('resize', fit);
 <script src="kst-i18n.js?v=22"></script>
 <script src="kst-i18n-ar.js?v=8"></script><script src="kst-i18n-he.js?v=8"></script><script src="kst-i18n-fa.js?v=8"></script><script src="kst-i18n-ur.js?v=8"></script><script src="kst-i18n-hi.js?v=8"></script><script src="kst-i18n-id.js?v=8"></script><script src="kst-i18n-nl.js?v=1"></script><script src="kst-i18n-th.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-keys.js?v=3"></script><script src="kst-i18n-cli.js?v=1"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-shortcuts.js?v=1"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script>
+<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-shortcuts.js?v=2"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=11"></script>
 <script>
