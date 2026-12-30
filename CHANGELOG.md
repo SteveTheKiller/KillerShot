@@ -7,6 +7,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 ### Fixed
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
+- In the color picker, Cancel, OK and the words over the Hex field are no longer cut off in German, French, Spanish and other languages.
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
 - A QR code with a sign-in code for an authenticator app, or text encrypted in KillerTools, is shown to read and copy, not as a blocked link. A link that is blocked says why.
 - In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.

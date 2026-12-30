@@ -264,7 +264,8 @@ namespace KillerShot.Controls
             _hexBox.LostFocus += (_, _) => CommitHex();
             _hexBox.KeyDown += (_, e) => { if (e.Key == Key.Enter) CommitHex(); };
             // The Hex caption comes from the app language, as it always has here.
-            fieldRow.Children.Add(FieldGroup(L("Str_Color_Hex", "Hex color"), _hexBox, L("Str_Color_Hex", "Hex color")));
+            var hex = FieldGroup(L("Str_Color_Hex", "Hex color"), _hexBox, L("Str_Color_Hex", "Hex color"));
+            fieldRow.Children.Add(hex);
             _rBox = NumBox(); _gBox = NumBox(); _bBox = NumBox();
             var rgb = new[]
             {
@@ -278,6 +279,8 @@ namespace KillerShot.Controls
                 fieldRow.Children.Add(rgb[i]);
             }
             panel.Children.Add(fieldRow);
+            // A long caption takes a second line, and its column has room for its longest word.
+            fieldRow.ColumnDefinitions[0].MinWidth = LongestWord((TextBlock)hex.Children[0]);
 
             // Saved swatches: nine even cells across the full width, then Replace and Reset as an
             // even pair under them, the same height as the fields above.
@@ -302,10 +305,10 @@ namespace KillerShot.Controls
 
             // OK / Cancel - the shared family button styles.
             var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
-            var cancel = new Button { Content = L("Str_Btn_Cancel", "Cancel"), Width = 74, IsCancel = true,
+            var cancel = new Button { Content = L("Str_Btn_Cancel", "Cancel"), MinWidth = 74, IsCancel = true,
                 Style = Application.Current.TryFindResource("SurfaceButton") as Style };
             cancel.Click += (_, _) => Cancel();
-            var ok = new Button { Content = L("Str_Btn_OK", "OK"), Width = 74, Margin = new Thickness(8, 0, 0, 0), IsDefault = true,
+            var ok = new Button { Content = L("Str_Btn_OK", "OK"), MinWidth = 74, Margin = new Thickness(8, 0, 0, 0), IsDefault = true,
                 Style = Application.Current.TryFindResource("PrimaryButton") as Style };
             AutomationProperties.SetAutomationId(cancel, "PickerCancel");
             AutomationProperties.SetAutomationId(ok, "PickerOK");
@@ -485,11 +488,24 @@ namespace KillerShot.Controls
         private StackPanel FieldGroup(string label, TextBox box, string name)
         {
             AutomationProperties.SetName(box, name);
-            var sp = new StackPanel();
+            var sp = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom };
             sp.Children.Add(new TextBlock { Text = label, Foreground = R("MutedTextBrush"), FontSize = 11, Margin = new Thickness(1, 0, 0, 3),
-                TextTrimming = TextTrimming.CharacterEllipsis });
+                TextWrapping = TextWrapping.Wrap });
             sp.Children.Add(box);
             return sp;
+        }
+
+        /// <summary>How wide a caption's longest word is, with the caption's margin. Thai marks its words with U+200B.</summary>
+        private static double LongestWord(TextBlock caption)
+        {
+            double widest = 0;
+            foreach (string word in (caption.Text ?? "").Split(' ', '\u200B'))
+            {
+                var alone = new TextBlock { Text = word, FontFamily = caption.FontFamily, FontSize = caption.FontSize };
+                alone.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                widest = Math.Max(widest, alone.DesiredSize.Width);
+            }
+            return Math.Ceiling(widest) + 1 + caption.Margin.Left + caption.Margin.Right;
         }
 
         private TextBox NumBox()
