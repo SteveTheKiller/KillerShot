@@ -2,7 +2,7 @@ using System.Collections;
 using System.Runtime.Loader;
 
 // What the command line tells a script: which windows it can capture, and whether KillerShot was recording. It calls into the
-// built app and starts nothing, so it runs on Windows too:
+// built app. On Linux it also runs the edit command, which needs no desktop:
 //   dotnet LinuxCommandLine.dll <folder with the Linux build's KillerShot.dll>
 internal static class Program
 {
@@ -18,6 +18,8 @@ internal static class Program
         Windows(name => Parts.Need(app.GetType(name), name));
 
         Recording(Parts.Need(app.GetType("KillerShot.Services.ImageOpenRequests")));
+
+        if (OperatingSystem.IsLinux()) Editing(folder);
 
         Console.WriteLine(_failed == 0 ? "PASS" : $"FAIL {_failed}");
         return _failed == 0 ? 0 : 1;
@@ -65,6 +67,49 @@ internal static class Program
             }
         }
         finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+    }
+
+    /// <summary>A picture can be saved in another format, or as a smaller JPEG, with nothing else done to it.</summary>
+    private static void Editing(string app)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "KillerShot-command-line-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        string png = Path.Combine(folder, "a.png"), jpg = Path.Combine(folder, "b.jpg"), small = Path.Combine(folder, "c.jpg");
+        try
+        {
+            File.WriteAllBytes(png, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="));
+            string Edit(params string[] args)
+            {
+                var start = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { RedirectStandardOutput = true, RedirectStandardError = true };
+                foreach (string arg in new[] { Path.Combine(app, "KillerShot.dll"), "edit" }.Concat(args)) start.ArgumentList.Add(arg);
+                // Its settings and its other files stay in the test's folder, and it needs no desktop.
+                start.Environment["HOME"] = start.Environment["XDG_RUNTIME_DIR"] = folder;
+                start.Environment.Remove("XDG_CONFIG_HOME"); start.Environment.Remove("XDG_DATA_HOME");
+                start.Environment.Remove("DISPLAY"); start.Environment.Remove("WAYLAND_DISPLAY");
+                using var command = System.Diagnostics.Process.Start(start)!;
+                var errors = command.StandardError.ReadToEndAsync();
+                string said = command.StandardOutput.ReadToEnd();
+                command.WaitForExit();
+                return command.ExitCode switch { 0 => said, 2 => "refused: " + errors.Result, _ => "failed: " + errors.Result };
+            }
+            string Steps(string answer) => answer.StartsWith('{')
+                ? string.Join(", ", System.Text.Json.JsonDocument.Parse(answer).RootElement.GetProperty("steps").EnumerateArray().Select(s => s.GetString())) : answer.Trim();
+            bool Jpeg(string path) => File.Exists(path) && File.ReadAllBytes(path) is [0xFF, 0xD8, ..];
+
+            string steps = Steps(Edit(png, "--out", jpg, "--json"));
+            Check("a PNG is saved as a JPEG with nothing else done to it", steps == "convert jpg" && Jpeg(jpg), steps);
+            steps = Steps(Edit(png, "--out", small, "--quality", "20", "--json"));
+            Check("the answer names the new format and the quality", steps == "convert jpg, quality 20" && Jpeg(small), steps);
+            steps = Steps(Edit(jpg, "--quality", "20", "--json"));
+            Check("a JPEG is saved again at a lower quality", steps == "quality 20" && Jpeg(Path.Combine(folder, "b edited.jpg")), steps);
+            steps = Steps(Edit(png, "--flip", "h", "--quality", "20", "--json"));
+            Check("a quality a PNG has no use for isn't named", steps == "flip horizontal", steps);
+            steps = Steps(Edit(png, "--quality", "20"));
+            Check("a quality alone does nothing to a PNG, and that is refused", steps.StartsWith("refused: ") && steps.Contains("JPEG"), steps);
+            steps = Steps(Edit(png, "--out", Path.Combine(folder, "d.png")));
+            Check("nothing to do is still refused", steps.StartsWith("refused: ") && !File.Exists(Path.Combine(folder, "d.png")), steps);
+        }
+        finally { Directory.Delete(folder, true); }
     }
 
     private static void Check(string what, bool ok, string found)

@@ -389,9 +389,28 @@ public static partial class Program
         if (o.Positionals.Count != 1) throw new CliException("edit needs one image path.");
         string source = Path.GetFullPath(o.Positionals[0]);
         if (!File.Exists(source)) throw new CliException("The image file does not exist.", ExitFailed);
-        if (!o.Has("trim") && o.Value("rotate") == null && o.Value("flip") == null && o.Value("resize") == null && o.Value("margin") == null)
-            throw new CliException("edit needs at least one of --trim, --rotate, --flip, --resize or --margin.");
-        int quality = o.Int("quality", 10, 100) ?? CaptureSettings.JpegQuality;
+        int? askedQuality = o.Int("quality", 10, 100);
+        int quality = askedQuality ?? CaptureSettings.JpegQuality;
+        string editedName = Path.GetFileNameWithoutExtension(source) + " edited"
+            + (Path.GetExtension(source).ToLowerInvariant() is ".jpg" or ".jpeg" ? ".jpg" : ".png");
+        OutputTarget? target = null;
+        if (o.Value("out") is { } outArg)
+        {
+            // The same --out rules as capture: a folder gets the usual name, and a file must be a
+            // PNG or JPEG, refused as a usage error before anything is written.
+            var sameName = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            if (string.Equals(Path.GetFullPath(outArg), source, sameName) && !o.Has("overwrite"))
+                throw new CliException("--out names the original; add --overwrite to replace it.");
+            target = OutputTarget.ForImage(outArg, null, o.Has("overwrite"));
+        }
+        // Another format, or a quality for a JPEG, is an edit of its own. A PNG has no quality.
+        static string Format(string name) => Path.GetExtension(name).TrimStart('.').ToLowerInvariant() is var ext && ext == "jpeg" ? "jpg" : ext;
+        string format = Format(target?.File ?? editedName);
+        bool converts = format != Format(source), compresses = askedQuality != null && format == "jpg";
+        if (!o.Has("trim") && o.Value("rotate") == null && o.Value("flip") == null && o.Value("resize") == null && o.Value("margin") == null
+            && !(converts && target != null) && !compresses)
+            throw new CliException(askedQuality != null ? "--quality is for JPEG files, and this one would be saved as a PNG. Name a .jpg file with --out."
+                : "edit needs at least one of --trim, --rotate, --flip, --resize or --margin, an --out file in another format, or --quality for a JPEG.");
 
         var doc = new KillerShot.Editor.EditorDocument(ImageOutput.Load(source), source);
         var done = new List<string>();
@@ -432,18 +451,13 @@ public static partial class Program
             done.Add($"margin {pixels}");
         }
 
+        if (converts) done.Add("convert " + format);
+        if (compresses) done.Add($"quality {quality}");
+
         var image = doc.Render();
         string saved;
-        string editedName = Path.GetFileNameWithoutExtension(source) + " edited"
-            + (Path.GetExtension(source).ToLowerInvariant() is ".jpg" or ".jpeg" ? ".jpg" : ".png");
-        if (o.Value("out") is { } outArg)
+        if (target != null)
         {
-            // The same --out rules as capture: a folder gets the usual name, and a file must be a
-            // PNG or JPEG, refused as a usage error before anything is written.
-            var sameName = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-            if (string.Equals(Path.GetFullPath(outArg), source, sameName) && !o.Has("overwrite"))
-                throw new CliException("--out names the original; add --overwrite to replace it.");
-            var target = OutputTarget.ForImage(outArg, null, o.Has("overwrite"));
             if (target.Folder is { } folder) saved = ImageOutput.SaveUnique(image, folder, editedName, quality);
             else
             {
@@ -1720,7 +1734,7 @@ public static partial class Program
         Commands:
           capture [options]               Take a screenshot and print where it was saved.
           qr <image|region> [--json]       Read QR codes locally without opening their links.
-          edit <image> [options]          Rotate, flip, resize, frame or trim a picture file.
+          edit <image> [options]          Rotate, flip, resize, frame, trim or convert a picture file.
           text <image|region> [--copy]    Read the text in a picture on this computer.
           text <image> --rect <x,y,w,h>   Read only that part of the picture, in its pixels.
           text --languages                List the installed text recognition languages.
@@ -1776,7 +1790,8 @@ public static partial class Program
           --resize <50%|1280x720|1280>    Resize; a lone width keeps the shape.
           --margin <1-2000>               Add a border of this many pixels.
           --margin-color <#RRGGBB>        Border color. Default: white.
-          --out <file>                    Save here. Default: "<name> edited" beside the original.
+          --out <file>                    Save here, as PNG or JPEG by its extension.
+                                          Default: "<name> edited" beside the original.
           --quality <10-100>              JPEG quality.
           --overwrite, --json             The same as for capture.
 

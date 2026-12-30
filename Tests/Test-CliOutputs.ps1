@@ -44,6 +44,13 @@ try {
     }
     Write-Output 'PASS: edit --out with a folder saves one file inside it'
 
+    $jpg = Join-Path $work 'converted.jpg'
+    $converted = Invoke-Cli "edit `"$source`" --out `"$jpg`" --quality 20 --json"
+    if ($converted.Exit -ne 0 -or ((($converted.Out | ConvertFrom-Json).steps) -join ', ') -ne 'convert jpg, quality 20' -or [IO.File]::ReadAllBytes($jpg)[0] -ne 0xFF) {
+        throw "edit --out converted.jpg --quality 20 exited $($converted.Exit). $($converted.Out)$($converted.Err)"
+    }
+    Write-Output 'PASS: edit saves a PNG as a JPEG with nothing else done to it'
+
     # The README's way to read an exit code from a script.
     $run = Start-Process $app -ArgumentList '--cli', 'qr', (Join-Path $work 'missing.png'), '--json' -Wait -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $work 'qr.json') -RedirectStandardError (Join-Path $work 'qr.err')
