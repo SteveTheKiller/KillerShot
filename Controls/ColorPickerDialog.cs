@@ -261,6 +261,7 @@ namespace KillerShot.Controls
             }
             _hexBox = MakeTextBox(double.NaN);
             _hexBox.MaxLength = 7;
+            _hexBox.FlowDirection = FlowDirection.LeftToRight;   // right to left, the # would move behind the code
             _hexBox.LostFocus += (_, _) => CommitHex();
             _hexBox.KeyDown += (_, e) => { if (e.Key == Key.Enter) CommitHex(); };
             // The Hex caption comes from the app language, as it always has here.

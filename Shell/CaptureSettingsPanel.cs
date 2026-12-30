@@ -88,7 +88,7 @@ namespace KillerShot.Shell
             FormatCombo.SelectedIndex = CaptureSettings.Format == "jpg" ? 1 : 0;
 
             QualityCombo.Items.Clear();
-            foreach (var q in QualityChoices) QualityCombo.Items.Add(new ComboBoxItem { Content = q + "%", Tag = q });
+            foreach (var q in QualityChoices) QualityCombo.Items.Add(new ComboBoxItem { Content = NumberText.Percent(q), Tag = q });
             int qi = Array.IndexOf(QualityChoices, CaptureSettings.JpegQuality);
             QualityCombo.SelectedIndex = qi >= 0 ? qi : 2;
             QualityCombo.IsEnabled = CaptureSettings.Format == "jpg";

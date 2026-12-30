@@ -399,11 +399,6 @@ internal sealed class ScenesPage : Grid
         _ => "Str_Tool_Text",
     });
 
-    private const char LeftToRightMark = (char)0x200E;
-
-    /// <summary>A size such as 1920 x 1080. The mark keeps that order in a right-to-left language.</summary>
-    internal static string SizeText(int width, int height) => string.Create(CultureInfo.CurrentCulture, $"{LeftToRightMark}{width} x {height}");
-
     private static (string Name, string Detail) Describe(SceneSource source)
     {
         string kind = KindName(source.Kind);
@@ -415,11 +410,11 @@ internal sealed class ScenesPage : Grid
                 {
                     number++;
                     if (ScreenFeed.Is(monitor, source.Target))
-                        return (kind + " " + number, SizeText(monitor.Bounds.Width, monitor.Bounds.Height));
+                        return (kind + " " + number, NumberText.Size(monitor.Bounds.Width, monitor.Bounds.Height));
                 }
                 return (kind, "");
             case SourceKind.Region:
-                return (kind, ScreenFeed.ParseRegion(source.Target) is { } area ? SizeText(area.Width, area.Height) : "");
+                return (kind, ScreenFeed.ParseRegion(source.Target) is { } area ? NumberText.Size(area.Width, area.Height) : "");
             case SourceKind.Window:
                 return (kind, WindowTarget.Parse(source.Target)?.Title ?? "");
             case SourceKind.Webcam:

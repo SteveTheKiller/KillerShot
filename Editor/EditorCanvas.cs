@@ -394,7 +394,7 @@ public sealed partial class EditorCanvas :
             _box = BoxFrom(_start, p, shift && Tool != ToolKind.Crop && Tool != ToolKind.Redact && _regionPick == null);
             _arrowEnd = shift ? Snap45(_start, p) : p;
             if (Tool == ToolKind.Crop && _box is { } b)
-                Status?.Invoke($"{(int)Math.Round(b.Width)} x {(int)Math.Round(b.Height)}");
+                Status?.Invoke(Services.NumberText.Size((int)Math.Round(b.Width), (int)Math.Round(b.Height)));
         }
         InvalidateVisual();
     }

@@ -47,7 +47,7 @@ public partial class MainWindow
         foreach (int percent in new[] { 50, 75, 150, 200 })
         {
             int p = percent;
-            var item = new MenuItem { Header = p.ToString(CultureInfo.CurrentCulture) + "%" };
+            var item = new MenuItem { Header = NumberText.Percent(p) };
             item.Click += (_, _) => RunImageCommand(() =>
             {
                 if (_doc is not { } document) return;
@@ -138,7 +138,7 @@ public partial class MainWindow
         var document = _doc;
         var state = document.State;
         string current = $"{document.PixelWidth} x {document.PixelHeight}";
-        var dialog = new PromptDialog(Loc("Str_Img_ResizeCustom"), Loc("Str_Img_ResizeDetail"), Loc("Str_Img_Resize"), current) { Owner = this };
+        var dialog = new PromptDialog(Loc("Str_Img_ResizeCustom"), Loc("Str_Img_ResizeDetail"), Loc("Str_Img_Resize"), current) { Owner = this, TakesNumbers = true };
         if (dialog.ShowDialog() != true) return;
         if (!ImageEditIsCurrent(document, state)) return;
         if (ParseResize(dialog.Text, state.Image.PixelWidth, state.Image.PixelHeight) is { } size) ResizeTo(size.Width, size.Height);

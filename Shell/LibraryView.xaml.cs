@@ -839,7 +839,7 @@ namespace KillerShot.Shell
                 ? "  ·  " + FolderCaptures.NameForSource(FolderCaptures.IsSource(_source) ? _source : FolderCaptures.SourceForItem(item))
                 : item.CollectionId is long cid && _collections.FirstOrDefault(c => c.Id == cid) is { } c ? "  ·  " + c.Name : "";
             BigFlowDetail.Text = item.Taken.ToString("f", CultureInfo.CurrentCulture) + "  ·  " +
-                item.Width.ToString(CultureInfo.CurrentCulture) + " x " + item.Height.ToString(CultureInfo.CurrentCulture) + collection +
+                NumberText.Size(item.Width, item.Height) + collection +
                 (string.IsNullOrWhiteSpace(item.Note) ? "" : "  ·  " + item.Note);
         }
 

@@ -348,7 +348,7 @@ public partial class MainWindow
                 case SourceKind.Screen:
                     var monitors = FrozenDesktop.EnumerateMonitors();
                     if (monitors.Count == 1 && !ask) { picked(""); break; }
-                    OpenTargets(kind, anchor, monitors.Select((m, i) => ($"{Loc("Str_Scene_Screen")} {i + 1}", ScenesPage.SizeText(m.Bounds.Width, m.Bounds.Height), ScreenFeed.NameOf(m))), picked);
+                    OpenTargets(kind, anchor, monitors.Select((m, i) => ($"{Loc("Str_Scene_Screen")} {i + 1}", Services.NumberText.Size(m.Bounds.Width, m.Bounds.Height), ScreenFeed.NameOf(m))), picked);
                     break;
                 case SourceKind.Window:
 #if !WINDOWS

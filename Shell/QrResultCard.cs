@@ -25,6 +25,17 @@ public partial class MainWindow
     private void ShowQrCard(QrResult result, Button anchor)
         => ShowPayloadCard(result.Text, anchor, "QR");
 
+    /// <summary>The text a code holds. It reads the way it starts, whatever the app's language is, so an address keeps its
+    /// slash at the end and a phone number its + in front.</summary>
+    private static TextBox PayloadBox(string payload) => new()
+    {
+        Text = payload, IsReadOnly = true, TextWrapping = TextWrapping.Wrap,
+        BorderThickness = new Thickness(0), Background = Brushes.Transparent,
+        MaxHeight = 180, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+        Margin = new Thickness(0, 0, 0, 8),
+        FlowDirection = BidiText.ReadsRightToLeft(payload) == true ? FlowDirection.RightToLeft : FlowDirection.LeftToRight
+    };
+
     private void ShowPayloadCard(string payload, FrameworkElement anchor, string title)
     {
         if (_qrResultCard != null) _qrResultCard.IsOpen = false;
@@ -32,13 +43,7 @@ public partial class MainWindow
         KeyboardNavigation.SetTabNavigation(content, KeyboardNavigationMode.Cycle);
         var heading = new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 0, 8) };
         content.Children.Add(heading);
-        var text = new TextBox
-        {
-            Text = payload, IsReadOnly = true, TextWrapping = TextWrapping.Wrap,
-            BorderThickness = new Thickness(0), Background = Brushes.Transparent,
-            MaxHeight = 180, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            Margin = new Thickness(0, 0, 0, 8)
-        };
+        var text = PayloadBox(payload);
         text.SetResourceReference(ForegroundProperty, "TextBrush");
         AutomationProperties.SetName(text, title);
         content.Children.Add(text);
@@ -100,7 +105,7 @@ public partial class MainWindow
                 if (checkedLink.Disposition == QrLinkDisposition.Warning)
                 {
                     string warnings = string.Join('\n', checkedLink.Warnings.Select(w => LocaleManager.Loc("Str_QrWarn_" + w)));
-                    var confirm = new ConfirmDialog(LocaleManager.Loc("Str_Btn_Open"), warnings + "\n\n" + checkedLink.Url.AbsoluteUri,
+                    var confirm = new ConfirmDialog(LocaleManager.Loc("Str_Btn_Open"), warnings + "\n\n" + BidiText.LeftToRight(checkedLink.Url.AbsoluteUri),
                         LocaleManager.Loc("Str_Btn_Open"), LocaleManager.Loc("Str_Btn_Cancel")) { Owner = this };
                     confirm.ShowDialog();
                     if (!confirm.Confirmed) return;

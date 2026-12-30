@@ -118,8 +118,8 @@ internal sealed partial class CaptureController
         foreach (var preset in RegionMemory.Presets)
         {
             var p = preset;
-            string detail = p.IsFixedSize ? $"{p.Width} x {p.Height}" : $"{p.Width} x {p.Height} @ {p.Place!.Value.Left}, {p.Place.Value.Top}";
-            var item = new MenuItem { Header = p.Name, InputGestureText = detail };
+            string detail = p.IsFixedSize ? NumberText.Size(p.Width, p.Height) : NumberText.Region(p.Width, p.Height, p.Place!.Value.Left, p.Place.Value.Top);
+            var item = new MenuItem { Header = BidiText.Isolate(p.Name), InputGestureText = detail };
             item.Click += (_, _) => Defer(() => _ = CapturePreset(p));
             saved.Add(item);
         }
@@ -136,7 +136,7 @@ internal sealed partial class CaptureController
             foreach (var preset in RegionMemory.Presets)
             {
                 string name = preset.Name;
-                var item = new MenuItem { Header = name };
+                var item = new MenuItem { Header = BidiText.Isolate(name) };
                 item.Click += (_, _) => RegionMemory.RemovePreset(name);
                 remove.Items.Add(item);
             }
@@ -185,7 +185,7 @@ internal sealed partial class CaptureController
     private void SaveLastRegion()
     {
         if (!RegionMemory.TryLast(FrozenDesktop.EnumerateMonitors(), out var region)) return;
-        var dialog = new PromptDialog(Loc("Str_Region_SaveLast"), $"{region.Width} x {region.Height} @ {region.Left}, {region.Top}", Loc("Str_Lib_Save"),
+        var dialog = new PromptDialog(Loc("Str_Region_SaveLast"), NumberText.Region(region.Width, region.Height, region.Left, region.Top), Loc("Str_Lib_Save"),
             string.Format(CultureInfo.CurrentCulture, Loc("Str_Region_DefaultName"), region.Width, region.Height));
         if (dialog.ShowDialog() != true || dialog.Text.Trim() is not { Length: > 0 } name) return;
         RegionMemory.SavePreset(new RegionPreset(name, region, region.Width, region.Height));
@@ -193,7 +193,7 @@ internal sealed partial class CaptureController
 
     private void AddFixedSize()
     {
-        var dialog = new PromptDialog(Loc("Str_Region_AddSize"), Loc("Str_Region_AddSizeDetail"), Loc("Str_Lib_Save"), "1280 x 720");
+        var dialog = new PromptDialog(Loc("Str_Region_AddSize"), Loc("Str_Region_AddSizeDetail"), Loc("Str_Lib_Save"), "1280 x 720") { TakesNumbers = true };
         if (dialog.ShowDialog() != true) return;
         var match = System.Text.RegularExpressions.Regex.Match(dialog.Text.Trim(), @"^(\d{1,5})\s*[xX×*,]\s*(\d{1,5})$");
         if (!match.Success || int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture) is not (>= 8 and int w)

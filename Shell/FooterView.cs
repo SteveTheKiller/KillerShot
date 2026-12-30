@@ -176,7 +176,7 @@ namespace KillerShot.Shell
                 double level = z;
                 var item = new MenuItem
                 {
-                    Header = (z * 100).ToString("0", CultureInfo.CurrentCulture) + "%",
+                    Header = Services.NumberText.Percent((int)Math.Round(z * 100)),
                     InputGestureText = z == 1 ? "Ctrl+1" : "",
                     IsCheckable = true,
                     IsChecked = !_fitMode && Math.Abs(Editor.Zoom - z) < 0.001,

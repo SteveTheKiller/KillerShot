@@ -19,6 +19,9 @@ namespace KillerShot.Controls
         public string Text => InputText.Text ?? "";
         public string Password => PwBox.Password;
 
+        /// <summary>For a field that takes a size such as 1280 x 720, which reads left to right in every language.</summary>
+        internal bool TakesNumbers { init { if (value) InputText.FlowDirection = FlowDirection.LeftToRight; } }
+
         internal PromptDialog(string heading, string detail, string confirmText, string initialText = "", PromptKind kind = PromptKind.Text)
         {
             InitializeComponent();

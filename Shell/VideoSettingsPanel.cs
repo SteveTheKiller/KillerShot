@@ -59,7 +59,7 @@ namespace KillerShot.Shell
             Fill(AudioKbpsCombo, VideoSettings.AudioKbpsChoices.Select(k => Item(string.Format(Loc("Str_VS_KbpsValue"), k), k)), VideoSettings.AudioKbps);
             Fill(GifFpsCombo, VideoSettings.GifFpsChoices.Select(f => Item(string.Format(Loc("Str_VS_FpsValue"), f), f)), VideoSettings.GifFps);
             Fill(GifColorsCombo, VideoSettings.GifColorChoices.Select(c => Item(c.ToString(), c)), VideoSettings.GifColors);
-            Fill(GifSizeCombo, VideoSettings.GifSizeChoices.Select(c => Item(c + "%", c)), VideoSettings.GifSize);
+            Fill(GifSizeCombo, VideoSettings.GifSizeChoices.Select(c => Item(Services.NumberText.Percent(c), c)), VideoSettings.GifSize);
             GifLoopToggle.IsChecked = VideoSettings.GifLoop;
             VideoCursorToggle.IsChecked = VideoSettings.IncludeCursor;
             VideoCountdownToggle.IsChecked = VideoSettings.Countdown;

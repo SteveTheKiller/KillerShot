@@ -147,10 +147,9 @@ namespace KillerShot.Shell
             }
             if (_doc == null) { ImageInfoText.Text = ""; return; }
             // The zoom shows on the footer's zoom button (FooterView.cs).
-            string zoom = Math.Round(Editor.Zoom * 100).ToString(CultureInfo.CurrentCulture) + "%";
+            string zoom = NumberText.Percent((int)Math.Round(Editor.Zoom * 100));
             if (!Equals(ZoomLevelBtn.Content, zoom)) ZoomLevelBtn.Content = zoom;
-            string text = $"{_doc.PixelWidth} x {_doc.PixelHeight} px";
-            if (Editor.PixelUnderMouse() is Point p) text += $"   {p.X:0}, {p.Y:0}";
+            string text = NumberText.Picture(_doc.PixelWidth, _doc.PixelHeight, Editor.PixelUnderMouse() is Point p ? ((int)Math.Round(p.X), (int)Math.Round(p.Y)) : null);
             if (ImageInfoText.Text != text) ImageInfoText.Text = text;
         }
 
