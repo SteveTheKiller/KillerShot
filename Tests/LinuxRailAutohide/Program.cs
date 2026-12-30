@@ -5,6 +5,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
@@ -171,6 +172,14 @@ internal static class Program
         Say("turned off, the rail is back for good", Shown() && In(pane).Left == folded);
         Fold();
         Say("and the sidebar opens as it did", In(pane).Left == beside);
+        var first = Named("ThemeButton").GetVisualAncestors().OfType<StackPanel>().First();
+        void Press(double y) { Move(In(rail).Center.X, y); window.MouseDown(new(In(rail).Center.X, y), MouseButton.Left); window.MouseUp(new(In(rail).Center.X, y), MouseButton.Left); Wait(700); }
+        Press(In(rail).Top + 90);
+        Say("a click on the free part of the rail folds the sidebar", In(pane).Left == folded);
+        Press(In(first).Top - 4);
+        Say("one right above the first icon does nothing", In(pane).Left == folded);
+        Press(In(rail).Top + 90);
+        Say("and a second one opens it", In(pane).Left == beside);
 
         Directory.Delete(home, true);
         using (var again = System.Diagnostics.Process.Start(Parts.Need(Environment.ProcessPath), [typeof(Program).Assembly.Location, folder, "--folded"]))

@@ -23,6 +23,7 @@ namespace KillerShot.Shell
             // The rail is inside the app scale, so its thickness is the same number at every size. Its flyouts are placed
             // by FlyoutCorner (StripHost.cs).
             var rail = _railAutohide = new RailAutohide(NavigationDock.RailHost, FlyoutCorner, () => NavigationDock.RailSize, NavigationDock.RailArea) { Ground = ContentGround };
+            NavigationDock.RailButton.JustOut = () => rail.JustOut;
             bool wasAway = false, wasOut = false;
             NavigationDock.RailReturns += () =>
             {

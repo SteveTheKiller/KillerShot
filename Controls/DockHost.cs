@@ -204,7 +204,11 @@ namespace KillerFamily.Layout
             _toggle = new Button();
             _toggle.SetResourceReference(Control.StyleProperty, "RailButton");
             _toggle.Click += (_, _) => Toggle();
+            RailButton = new KillerShot.Shell.RailToggle(_railArea, _toggle, () => _rail as FrameworkElement);
         }
+
+        /// <summary>The free part of the rail opens and closes the pane, as its chevron does.</summary>
+        internal KillerShot.Shell.RailToggle RailButton { get; }
 
         /// <summary>Alt+Shift+arrow: dock to that side, or minimize and restore on the side it is
         /// on. True when the key was one of these and the pane is showing.</summary>
