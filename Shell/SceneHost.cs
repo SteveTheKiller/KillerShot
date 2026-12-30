@@ -82,6 +82,7 @@ public partial class MainWindow
         _scenesPage.ColorRequested += PickSceneColor;
         ScenesHost.Child = _scenesPage;
         var sidebarMenu = ShotCards.Menu();
+        AnswerRailKeys(sidebarMenu);
         _sceneSidebar = new SceneSidebar(Studio) { RowMenu = FillSceneMenu, ContextMenu = sidebarMenu };
         _sceneSidebar.ContextMenuOpening += (_, _) => FillScenesSidebarMenu(sidebarMenu);
         _sceneSidebar.NewRequested += OpenNewScene;
@@ -633,7 +634,7 @@ public partial class MainWindow
     {
         ShotCards.Prepare(menu);
         menu.Items.Add(ShotCards.Header(menu, Loc("Str_Sidebar_Title")));
-        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu)));
+        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu), RailSizes.Tiles(Loc)));
     }
 
     // ---- keys ----

@@ -141,6 +141,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Ponastavi</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Orodna vrstica je skrita. Za ponovni prikaz pritisni Alt+M</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Orodna vrstica je prikazana</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Majhne</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Srednje</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Velike</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Velikost ikon v stranski vrstici</sys:String>
     <sys:String x:Key="Str_KS_AppSize">Povečaj celotno aplikacijo (dostopnost)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Videz orodne vrstice</sys:String>
     <sys:String x:Key="Str_Btn_OK">V redu</sys:String>

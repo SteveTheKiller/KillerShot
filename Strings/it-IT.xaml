@@ -143,6 +143,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Ripristina</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Barra strumenti nascosta - Alt+M per visualizzarla</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Barra strumenti visualizzata</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Piccole</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medie</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Grandi</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Dimensione delle icone della barra laterale</sys:String>
     <sys:String x:Key="Str_KS_AppSize">Zoom dell'intera app (accessibilità)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Aspetto della barra strumenti</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>

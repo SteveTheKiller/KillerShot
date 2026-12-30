@@ -143,6 +143,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Återställ</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Verktygsfältet är dolt. Tryck på Alt+M för att visa det igen</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Verktygsfältet visas</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Små</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medelstora</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Stora</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Storlek på ikonerna i sidofältet</sys:String>
     <sys:String x:Key="Str_KS_AppSize">Zooma hela appen (tillgänglighet)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Verktygsfältets utseende</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>

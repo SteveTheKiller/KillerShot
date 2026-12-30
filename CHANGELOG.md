@@ -19,7 +19,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 
 ### Changed
 - Buttons, tabs, menus and whatever is picked look cut from paper by hand and rise a little under the mouse, in every theme but 98SE.
-- The icons beside the album are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.
+- The icons beside the album are larger and sharper and come in three sizes, picked on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - Collection names on the photo piles stand on a marker stroke in your accent color, in every theme but 98SE.
 - In Trash Polka, headings stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.

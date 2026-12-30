@@ -20,7 +20,7 @@ public partial class MainWindow
     {
         // The menu fills before it opens, not after: an empty menu opened and filled late can
         // measure as nothing and never show.
-        void Attach(FrameworkElement element, Action<ContextMenu> fill, bool card = false)
+        ContextMenu Attach(FrameworkElement element, Action<ContextMenu> fill, bool card = false)
         {
             var menu = card ? ShotCards.Menu() : new ContextMenu();
             element.ContextMenu = menu;
@@ -38,11 +38,12 @@ public partial class MainWindow
                 if (!filled) fill(menu);
                 filled = false;
             };
+            return menu;
         }
         // All of the rail, the chevron and the empty stretch included, not only the icons at its foot.
-        Attach(NavigationDock.RailArea, FillSidebarMenu, card: true);
+        AnswerRailKeys(Attach(NavigationDock.RailArea, FillSidebarMenu, card: true));
         Controls.FlyoutPlacement.CloseOnSecondRightClick(NavigationDock.RailArea);
-        if (_navigationStrip != null) Attach(_navigationStrip, FillSidebarMenu, card: true);
+        if (_navigationStrip != null) AnswerRailKeys(Attach(_navigationStrip, FillSidebarMenu, card: true));
         if (_strip != null) Attach(_strip, FillCarouselMenu, card: true);
         Attach(Library, FillContentMenu, card: true);
         Attach(FooterBar, FillContentMenu, card: true);
@@ -111,8 +112,12 @@ public partial class MainWindow
             ShotCards.Flyout("\uE8B7", Loc("Str_Strip_Collection"), null, ShotCards.RowsOf(strip.SourceMenu(CollectionPickerBtn))),
             SidebarPreviewTile(strip),
         };
-        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu), look));
+        menu.Items.Add(ShotCards.Grid(menu, SidebarSideTiles(menu), RailSizes.Tiles(Loc), look));
     }
+
+    /// <summary>The rail's size keys while the sidebar's card is open, which has the keyboard then.</summary>
+    private static void AnswerRailKeys(ContextMenu menu) =>
+        menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };
 
     /// <summary>The first row of the sidebar's card, on every page: its two sides and Autohide rail.</summary>
     private IEnumerable<CardTile> SidebarSideTiles(ContextMenu menu) =>

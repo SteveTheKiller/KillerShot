@@ -143,6 +143,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">Sıfırla</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">Araç çubuğu gizlendi - Alt+M yeniden gösterir</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">Araç çubuğu gösteriliyor</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Küçük</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Orta</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Büyük</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Kenar çubuğu simgelerinin boyutu</sys:String>
     <sys:String x:Key="Str_KS_AppSize">Tüm uygulamayı yakınlaştır (erişilebilirlik)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">Araç çubuğu görünümü</sys:String>
     <sys:String x:Key="Str_Btn_OK">Tamam</sys:String>

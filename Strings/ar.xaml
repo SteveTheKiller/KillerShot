@@ -143,6 +143,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">إعادة تعيين</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">تم إخفاء شريط الأدوات. اضغط Alt+M لإظهاره مرة أخرى</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">تم إظهار شريط الأدوات</sys:String>
+    <sys:String x:Key="Str_Rail_Small">صغير</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Rail_Large">كبير</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">حجم أيقونات الشريط الجانبي</sys:String>
     <sys:String x:Key="Str_KS_AppSize">تكبير التطبيق بالكامل (إمكانية الوصول)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">مظهر شريط الأدوات</sys:String>
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>

@@ -147,6 +147,10 @@
     <sys:String x:Key="Str_CustomizeToolbar_Reset">รีเซ็ต</sys:String>
     <sys:String x:Key="Str_St_ToolbarHidden">ซ่อน​แถบ​เครื่อง​มือ​แล้ว กด Alt+M เพื่อ​แสดง​อีก​ครั้ง</sys:String>
     <sys:String x:Key="Str_St_ToolbarShown">แสดง​แถบ​เครื่อง​มือ​แล้ว</sys:String>
+    <sys:String x:Key="Str_Rail_Small">เล็ก</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">ปานกลาง</sys:String>
+    <sys:String x:Key="Str_Rail_Large">ใหญ่</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">ขนาด&#8203;ไอคอน&#8203;ใน&#8203;แถบด้านข้าง</sys:String>
     <sys:String x:Key="Str_KS_AppSize">ซูมทั้งแอป (การ​ช่วย​สำหรับ​การ​เข้า​ถึง)</sys:String>
     <sys:String x:Key="Str_KS_ToolbarStyle">ลักษณะ​แถบ​เครื่อง​มือ</sys:String>
     <sys:String x:Key="Str_Btn_OK">ตกลง</sys:String>

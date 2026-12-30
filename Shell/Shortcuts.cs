@@ -66,6 +66,8 @@ namespace KillerShot.Shell
                 e.Handled = true;
                 return;
             }
+            // Alt+Shift+Plus, Minus and 0 size the icon rail, under the same conditions (RailSizes.cs).
+            if (RailSizes.HandleKey(e)) return;
             if (AnyOverlayOpen) return;
 
             // Alt+Left leaves the open picture for the library, as the toolbar's Back and the

@@ -361,6 +361,7 @@ public partial class App : Application
         Controls.TextFieldCard.Register();   // every text box's right-click tile card
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
         ThemeManager.Initialize();
+        Shell.RailSizes.Init();
         Controls.AnimationSwitch.Start();
         // A self-test closes a dialog and goes on with the next one, so nothing fades or slides in it.
         if (Environment.GetCommandLineArgs().Skip(1).FirstOrDefault()?.StartsWith("--selftest", StringComparison.Ordinal) == true) Controls.Anim.Enabled = false;

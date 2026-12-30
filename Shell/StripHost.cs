@@ -27,6 +27,9 @@ namespace KillerShot.Shell
             // carousel standing on end beside the collections would make three columns.
             NavigationDock.AllowedSides = [DockSide.Left, DockSide.Right];
             StripDock.AllowedSides = [DockSide.Top, DockSide.Bottom];
+            NavigationDock.RailSize = RailSizes.Width;
+            RailSizes.Changed += ResizeRail;
+            Closed += (_, _) => RailSizes.Changed -= ResizeRail;
             InitRailAutohide();
             NavigationDock.Side = Settings.Get("CollectionSidebarSide") == "Right" ? DockSide.Right : DockSide.Left;
             NavigationDock.IsMinimized = Settings.GetBool("AlbumStripMinimized", false);
@@ -134,11 +137,21 @@ namespace KillerShot.Shell
         {
             // Visibility, not IsVisible: this also runs before the window is shown and while it is in the tray.
             bool showPane = !_scenesShown && !(Library.Visibility == Visibility.Visible && Library.CurrentView is "flow" or "shelves" or "files");
-            bool railChanged = StripDock.RailSize != 32;
+            bool railChanged = StripDock.RailSize != RailSizes.Width;
             bool paneChanged = StripDock.ShowPane != showPane;
-            StripDock.RailSize = 32;
+            StripDock.RailSize = RailSizes.Width;
             StripDock.ShowPane = showPane;
             if (railChanged && !paneChanged) StripDock.RefreshLayout();
+        }
+
+        /// <summary>Another size of the icon rail. The list beside it keeps its width, and the carousel's own rail, which has
+        /// the same kind of chevron, follows.</summary>
+        private void ResizeRail()
+        {
+            NavigationDock.RailSize = RailSizes.Width;
+            NavigationDock.RefreshLayout();
+            SyncStripPane();
+            SyncEditorPaneMargin();
         }
 
         private void SyncEditorPaneMargin()

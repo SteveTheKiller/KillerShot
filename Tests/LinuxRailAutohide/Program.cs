@@ -73,11 +73,11 @@ internal static class Program
         // The card, on the whole rail.
         var whole = In(rail);
         Say($"the rail has a card of its own, from its top to its foot ({whole.Height})", Parts.Get(rail, "ContextMenu") != null && whole.Width == 32 && whole.Height > In(stack).Height + 100);
-        Say("with both sides and Autohide rail in one row, Compact in the next",
-            string.Join(",", Tiles()) == "Left,Right,Autohide rail,Minimize collections,Collection,Collection previews", string.Join(",", Tiles()));
+        Say("with both sides and Autohide rail in one row, the rail's sizes in the next, then Compact",
+            string.Join(",", Tiles()) == "Left,Right,Autohide rail,Small,Medium,Large,Minimize collections,Collection,Collection previews", string.Join(",", Tiles()));
         Parts.Run(window, "ShowScenes");
         Wait(500);
-        Say("and on the Scenes page", string.Join(",", Tiles()) == "Left,Right,Autohide rail", string.Join(",", Tiles()));
+        Say("and on the Scenes page", string.Join(",", Tiles()) == "Left,Right,Autohide rail,Small,Medium,Large", string.Join(",", Tiles()));
         Parts.Run(window, "ShowLibraryView", "grid");
         Wait(500);
 
@@ -181,6 +181,53 @@ internal static class Program
         Press(In(rail).Top + 90);
         Say("and a second one opens it", In(pane).Left == beside);
 
+        // The rail's three sizes. The list beside it keeps its width, and the page gives or takes the difference.
+        var list = (Control)Parts.Get(dock, "Pane");
+        double wide = list.Bounds.Width;
+        void Size(string size, double width, double button)
+        {
+            Wait(500);
+            Say($"{size}: the rail is {width} wide, its icons' buttons {button}", In(rail).Width == width && Named("ThemeButton").Bounds.Width == button && Named("ShortcutsButton").Bounds.Width == button,
+                $"{In(rail).Width}, {Named("ThemeButton").Bounds.Width}, {Named("ShortcutsButton").Bounds.Width}");
+            Say($"{size}: the list keeps its width, and the page has the rest", list.Bounds.Width == wide && In(pane).Left == beside + width - 32, $"{list.Bounds.Width}, {In(pane).Left}");
+            Say($"{size}: it is remembered", (string?)Parts.RunStatic(settings, "Get", "RailSize") == size);
+        }
+        foreach (var (size, width, button) in new[] { ("Small", 24, 20), ("Large", 40, 36), ("Medium", 32, 28) })
+        {
+            Pick(size);
+            Size(size, width, button);
+            Picture("size-" + size);
+        }
+        void Press3(Key key, PhysicalKey at)
+        {
+            window.KeyPress(key, RawInputModifiers.Alt | RawInputModifiers.Shift, at, null);
+            window.KeyRelease(key, RawInputModifiers.Alt | RawInputModifiers.Shift, at, null);
+        }
+        Press3(Key.OemMinus, PhysicalKey.Minus);
+        Size("Small", 24, 20);
+        Press3(Key.D0, PhysicalKey.Digit0);
+        Size("Medium", 32, 28);
+        Press3(Key.OemPlus, PhysicalKey.Equal);
+        Size("Large", 40, 36);
+        double tall = window.Height;
+        window.Height = window.MinHeight;
+        Wait(500);
+        var chevron = rail.GetVisualDescendants().OfType<Button>().OrderBy(b => In(b).Top).First();
+        Say("the largest icons fit in the lowest window", In(first).Top >= In(chevron).Bottom, $"icons from {In(first).Top}, chevron to {In(chevron).Bottom}");
+        Picture("size-Large-lowest");
+        window.Height = tall;
+        Fold();
+        Pick("Autohide rail");
+        Move(500, 300);
+        Wait(1300);
+        Say("Large: folded away, it goes", !Shown());
+        Rest("Left");
+        Wait(900);
+        Say("Large: it comes back as wide", Shown() && In(rail).Width == 40, In(rail).ToString());
+        Press3(Key.D0, PhysicalKey.Digit0);
+        Wait(500);
+        Say("another size while it is out", Shown() && In(rail).Width == 32 && In(rail).Left == 0, In(rail).ToString());
+
         Directory.Delete(home, true);
         using (var again = System.Diagnostics.Process.Start(Parts.Need(Environment.ProcessPath), [typeof(Program).Assembly.Location, folder, "--folded"]))
         {
@@ -205,7 +252,8 @@ internal static class Program
         bool Shown() => rail.GetSelfAndVisualAncestors().All(v => v.IsVisible && v.Opacity > 0) && rail.IsHitTestVisible;
         void Fold() { Parts.Run(dock, "Toggle"); Wait(450); }
         void Move(double x, double y) { window.MouseMove(new(x + 1, y)); window.MouseMove(new(x, y)); }
-        void Rest(string side) => Move(side == "Left" ? 2 : window.Width - 2, 350);
+        // Above the icons at every app size, so no tooltip opens over the rail.
+        void Rest(string side) => Move(side == "Left" ? 2 : window.Width - 2, 215);
         void Theme(string name) { Parts.RunStatic(T("KillerShot.Services.ThemeManager"), "Apply", Enum.Parse(T("KillerShot.Services.Theme"), name)); Wait(500); }
         string[] Tiles() => [.. Card().Select(b => AutomationProperties.GetName(b) ?? "")];
         void Pick(string tile)
