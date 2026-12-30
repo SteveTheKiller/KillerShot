@@ -10,6 +10,8 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
 - A QR code with a sign-in code for an authenticator app, or text encrypted in KillerTools, is shown to read and copy, not as a blocked link. A link that is blocked says why.
 - In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.
+- On Linux, About says so when KillerShot was updated while its window was open, and how to get to the new version.
+- A file name typed with a dot at its end is saved with one dot before its type instead of two.
 
 ### Changed
 - The icons beside the album are larger, sharper and easier to press, and a click in the free space above them opens or closes the sidebar.

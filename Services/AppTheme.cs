@@ -66,6 +66,16 @@ namespace KillerShot.Services
             // The album manager's rows, as in the KillerNotes and Killendar database dialogs
             // (Services/DatabaseRowPalette.cs, copied from KillerNotes).
             DatabaseRowPalette.Complete(d);
+
+            // The close button's red hover stops one row short of the bar's foot, so it never touches the page
+            // or the title bar tabs under it. 98SE's bevelled 18px button is already shorter.
+            double closeFull = d["CaptionButtonHeight"] is double closeHeight ? closeHeight : 29.0;
+            double closeRoom = (d["TitleBarHeight"] is double closeBar ? closeBar : 29.0) - 1;
+            ThemeManager.SetIfAbsent(d, "CaptionCloseHeight", Math.Min(closeFull, closeRoom));
+            ThemeManager.SetIfAbsent(d, "CaptionCloseAlignment", closeFull < closeRoom ? VerticalAlignment.Center : VerticalAlignment.Top);
+            // The Files tab template's placement transform (FilesWorkspace.xaml). No theme
+            // moves the tabs, so it stays the identity until one does.
+            d["TabPlacementTransform"] = Transform.Identity;
         }
 
         private static void Merge(ResourceDictionary d, string path, bool overwrite)

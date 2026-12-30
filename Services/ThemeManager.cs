@@ -35,10 +35,13 @@ namespace KillerShot.Services
 
         /// <summary>Killer Sans UI (Killer Sans scaled to Segoe UI proportions) with the Segoe fallback stack.</summary>
         private static readonly string AssemblyName = typeof(ThemeManager).Assembly.GetName().Name!;
+        // The fonts are in this assembly, so their base names it instead of the program that was started: a test
+        // runner would otherwise miss Lacquer and Killer Sans and draw a system face.
+        private static readonly Uri FontBase = new($"pack://application:,,,/{AssemblyName};component/");
         /// <summary>The interface language the font stacks are built for, a culture name such as "zh-CN".</summary>
         internal static string UiLanguage { get; private set; } = "en-US";
         internal static FontFamily KillerSansUiStack { get; private set; } = UiStack(UiLanguage);
-        internal static readonly FontFamily KillerSansFont = UiFontStack.Family(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans");
+        internal static readonly FontFamily KillerSansFont = UiFontStack.Family(FontBase, "./Fonts/#Killer Sans");
         internal static FontFamily LacquerHeadingStack { get; private set; } = HeadingStack(UiLanguage);
         // The title bar's file name: Killer Sans over the language's fallbacks, so a CJK name is not left to the
         // system default face.
@@ -47,11 +50,11 @@ namespace KillerShot.Services
         // The title and heading stacks draw CJK characters at UiFontStack.CjkScale against their Latin text (#490).
         // The UI stack keeps CJK at full size: menus, dialogs and buttons draw at 10 to 13, where 90% clogs the strokes.
         private static FontFamily UiStack(string language) =>
-            UiFontStack.Family(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
+            UiFontStack.Family(FontBase, UiFontStack.For(language));
         private static FontFamily TitleStack(string language) =>
-            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.ScaledTitle(language));
+            UiFontStack.Family(FontBase, UiFontStack.ScaledTitle(language));
         private static FontFamily HeadingStack(string language) =>
-            UiFontStack.Family(new Uri("pack://application:,,,/"), UiFontStack.ScaledHeading(language));
+            UiFontStack.Family(FontBase, UiFontStack.ScaledHeading(language));
 
         /// <summary>
         /// Builds the font stacks for an interface language and republishes the theme when they
@@ -181,9 +184,9 @@ namespace KillerShot.Services
         /// own <paramref name="preferred"/> when that already clears WCAG AA (4.5:1), and
         /// otherwise falls back to whichever pole - near-black or white - scores higher.
         /// </summary>
-        private static SolidColorBrush ReadableOn(SolidColorBrush? fill, SolidColorBrush? preferred)
+        internal static SolidColorBrush ReadableOn(SolidColorBrush? fill, SolidColorBrush? preferred)
         {
-            var white = new SolidColorBrush(Color.FromRgb(0xFF, 0xFF, 0xFF));
+            var white = Frozen(Color.FromRgb(0xFF, 0xFF, 0xFF));
             if (fill == null) return preferred ?? white;
             if (preferred != null && Contrast(fill.Color, preferred.Color) >= 4.5) return preferred;
 
@@ -484,12 +487,6 @@ namespace KillerShot.Services
             SetIfAbsent("CaptionButtonBrush", Transparent);
             // The caption buttons fill the main title bar, so they follow its height.
             SetIfAbsent("CaptionButtonHeight", combined["TitleBarHeight"] is double captionBar ? captionBar : 29.0);
-            // The close button's red hover stops one row short of the bar's foot, so it never touches the page
-            // or the title bar tabs under it. 98SE's bevelled 18px button is already shorter.
-            double closeFull = combined["CaptionButtonHeight"] is double closeH ? closeH : 29.0;
-            double closeRoom = (combined["TitleBarHeight"] is double closeBar ? closeBar : 29.0) - 1;
-            SetIfAbsent("CaptionCloseHeight", Math.Min(closeFull, closeRoom));
-            SetIfAbsent("CaptionCloseAlignment", closeFull < closeRoom ? VerticalAlignment.Center : VerticalAlignment.Top);
             SetIfAbsent("CaptionButtonMargin", new Thickness(0));
             SetIfAbsent("CaptionButtonWidth", 44.0);
             SetIfAbsent("CaptionButtonsMargin", new Thickness(0));
@@ -548,7 +545,7 @@ namespace KillerShot.Services
             // round every secondary button.
             Mirror("ChipEdgeBrush", "PaneBorderBrush");
             // A gray button is lighter than anything it can stand on, so it shows on a pane, a card, a
-            // dialog or a flyout alike.
+            // dialog or a flyout alike. KillerUI's tests/ButtonFill holds every theme to that.
             if (!combined.Contains("ChipFaceBrush")) combined["ChipFaceBrush"] = ColorContrast.ButtonFace(combined);
             // One hover for it, whether it is built in code or in XAML (ChipHoverFaceBrush below).
             if (!combined.Contains("ChipHoverBrush"))
@@ -638,7 +635,7 @@ namespace KillerShot.Services
             //
             // That is exactly what happened: ConfirmDialog.xaml bound its caption row to
             // DialogTitleBarHeight, so clicking Install (or any other confirm) killed the app on
-            // every theme, and it looked as if the installer only closed the app.
+            // every theme, which looked like the installer closing it (2026-08-10).
             // Derived here rather than declared per theme so 98SE's own 20 is picked up too, and
             // so no palette file has to carry the same number twice in two types.
             combined["DialogTitleBarRowHeight"] = new GridLength(
@@ -863,7 +860,7 @@ namespace KillerShot.Services
                 var c = solid.Color;
                 var top = c;
                 var bottom = Color.FromArgb(c.A, (byte)(c.R * 0.84), (byte)(c.G * 0.84), (byte)(c.B * 0.84));
-                var gradient = KillerShot.Services.GradientPoint.Down(top, bottom);
+                var gradient = GradientPoint.Down(top, bottom);
                 gradient.Freeze();
                 return gradient;
             }
@@ -1097,13 +1094,14 @@ namespace KillerShot.Services
             // AnnotationBarButton), never the list rows' RowHoverBrush, which can't be told from the pane in
             // some themes. 98SE states the flat button face and raises the button's edge instead.
             if (!combined.Contains("ToolHoverFaceBrush")) combined["ToolHoverFaceBrush"] = ColorContrast.ToolHover(combined);
-            // An icon-only SurfaceButton's faces (Controls.xaml): the chip face, hover and pressed fills
-            // every SurfaceButton already had. 98SE states them transparent, a Win98 toolbar button.
-            // The hovered face is SurfaceButton's own: a toolbar button has no face at rest, so its wash can be darker.
+            // SurfaceButton's hovered face. A toolbar button has no face at rest, so its wash can be darker
+            // than this one, which has to be lighter than the gray button it replaces.
             if (!combined.Contains("ChipHoverFaceBrush")) combined["ChipHoverFaceBrush"] = ColorContrast.ButtonHover(combined, "SurfaceHoverBrush");
             // Its hovered edge lights up too, because in some themes the words leave little room for a
             // lighter fill. A gray, never the accent, which is OutlineButton's.
             Mirror("ChipHoverEdgeBrush", "DimTextBrush");
+            // An icon-only SurfaceButton's faces (Controls.xaml): the chip face, hover and pressed fills
+            // every SurfaceButton already had. 98SE states them transparent, a Win98 toolbar button.
             Mirror("IconButtonFaceBrush", "ChipFaceBrush");
             Mirror("IconButtonHoverFaceBrush", "ChipHoverFaceBrush");
             Mirror("IconButtonPressedFaceBrush", "SurfaceBrush");
@@ -1171,13 +1169,13 @@ namespace KillerShot.Services
             // The titlebar text beside the wordmark (the elevated caption) sits on the wordmark
             // baseline in Killer Sans, as KillerPDF's filename and KillerScan's subtitle do. A flat
             // theme keeps its caption font beside its plain title.
-            // Every language keeps these sizes: the stacks scale CJK characters themselves (#490).
             bool flatTitle = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool ft && ft;
+            SetIfAbsent("FileNameFont", flatTitle ? combined["ChromeFontFamily"] : KillerSansTitleStack);
+            // Every language keeps these sizes: the stacks scale CJK characters themselves (#490).
+            SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             SetIfAbsent("ToolbarCaptionFontSize", 16.0);
             SetIfAbsent("ToolbarCaptionUnderFontSize", 14.0);
             SetIfAbsent("ToolbarCaptionUnderMargin", new Thickness(0, UiFontStack.ToolbarCaptionUnderGap(UiLanguage), 0, 0));
-            SetIfAbsent("FileNameFont", flatTitle ? combined["ChromeFontFamily"] : KillerSansTitleStack);
-            SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             if (!combined.Contains("FileNameTransform"))
             {
                 // 1 puts the name's baseline on the wordmark's in the running app. Screenshots of the real title bar
@@ -1287,9 +1285,6 @@ namespace KillerShot.Services
                 // 11 the bold X filled the whole face, jammed against the left highlight and the
                 // bottom shadow. 8 draws it centered with the bevel clear, the Win98 proportion.
                 combined["AboutCloseFontSize"] = flat ? 8.0 : 11.0;
-                // The Files tab template's placement transform (FilesWorkspace.xaml). No theme
-                // moves the tabs, so it stays the identity until one does.
-                combined["TabPlacementTransform"] = Transform.Identity;
                 // Segoe UI draws U+2715 1.5 px below the middle of its line box, and the button
                 // centers the line box, so the card themes' X sat low in its 28x26 slot. A 3 px
                 // bottom margin lifts the centered glyph by 1.5. The MDL2 X on 98SE needs none.
@@ -1528,7 +1523,7 @@ namespace KillerShot.Services
                 if (combined["TabActiveRingBrush"] is SolidColorBrush ring)
                 {
                     var c = ring.Color;
-                    var fade = new LinearGradientBrush { StartPoint = KillerShot.Services.GradientPoint.At(0, 0), EndPoint = KillerShot.Services.GradientPoint.At(0, 1) };
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     fade.GradientStops.Add(new GradientStop(c, 0));
                     fade.GradientStops.Add(new GradientStop(c, 0.3));
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 1));
@@ -1583,7 +1578,7 @@ namespace KillerShot.Services
                 if (!flatDivider && combined.Contains("PaneEdgeBrush") && combined["PaneEdgeBrush"] is SolidColorBrush divider)
                 {
                     var c = divider.Color;
-                    var fade = new LinearGradientBrush { StartPoint = KillerShot.Services.GradientPoint.At(0, 0), EndPoint = KillerShot.Services.GradientPoint.At(0, 1) };
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 0));
                     fade.GradientStops.Add(new GradientStop(c, 0.6));
                     fade.GradientStops.Add(new GradientStop(c, 1));

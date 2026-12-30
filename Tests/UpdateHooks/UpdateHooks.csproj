@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- KillerShot's own guard around the update steps that run as administrator, without the app and without a window:
+         dotnet run, project Tests/UpdateHooks, with an artifacts path in a scratch folder -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Services\TrustedUpdate.cs;..\..\Services\TrustedUpdate.Extras.cs;..\..\Services\ElevatedStart.cs;..\..\Services\ImmutablePowerShell.cs" Link="App\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\UpdateService.cs;..\..\Services\UpdateComputer.cs;..\..\Services\UpdateComputer.Extras.cs;..\..\Services\UpdateHandoff.cs;..\..\Services\UpdateStatus.cs" Link="App\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\FinishUpdate.cs;..\..\Services\SelfUpdate.cs;..\..\Services\DesktopLaunch.cs;..\..\Services\UpdateImagePublication.cs;..\..\Services\HttpDownload.cs" Link="App\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\ExecutableDeployment.cs;..\..\Services\ReleaseIdentity.cs;..\..\Services\CodeSignature.cs;..\..\Services\InstallerExitCodes.cs;..\..\Services\InstallationFiles.cs" Link="App\%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
