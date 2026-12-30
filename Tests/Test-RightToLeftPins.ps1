@@ -66,10 +66,10 @@ Check 'Picking a language leaves the menu open' (-not $pick.Contains("_localeCha
 Check 'A pick across reading directions reopens the menu turned' ($pick.Contains('LayoutDirection.Current != before') -and $pick.Contains('FlyoutPlacement.Attach(_menu, null);'))
 Check 'Language names read in their own direction'((Read 'Controls\LanguageMenu.cs').Contains('nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));'))
 
-# Twenty-eight languages: English and the twenty-seven translations, four of them right to left.
+# Thirty languages: English and the twenty-nine translations, four of them right to left.
 $strings = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Strings') -Filter *.xaml)
-Check "Twenty-eight strings files ship (found $($strings.Count))" ($strings.Count -eq 28)
-foreach ($code in 'ar', 'he-IL', 'fa-IR', 'ur-PK', 'hi-IN', 'id-ID') {
+Check "Thirty strings files ship (found $($strings.Count))" ($strings.Count -eq 30)
+foreach ($code in 'ar', 'he-IL', 'fa-IR', 'ur-PK', 'hi-IN', 'id-ID', 'nl-NL', 'th-TH') {
     Check "The $code strings file ships" (Test-Path -LiteralPath (Join-Path $Root "Strings\$code.xaml"))
 }
 # Every translation carries every English key, so no language falls back to English anywhere.

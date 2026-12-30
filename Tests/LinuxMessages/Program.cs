@@ -104,7 +104,7 @@ internal static class Program
                 if (!good) Say($"{code}, {what}: {text.Split('\n')[0]}", false);
             }
         }
-        Say($"{messages.Length} messages in {languages} languages", languages == 28);
+        Say($"{messages.Length} messages in {languages} languages", languages == 30);
 
         // The camera's password prompt. Stand-ins take the place of the module, its tool and the desktop's prompt.
         string asked = Path.Combine(work, "asked");

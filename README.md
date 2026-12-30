@@ -38,7 +38,7 @@ KillerShot is a free, open-source screen capture studio for Windows and Linux. I
 - Set your own shortcuts, and see them all on a keyboard map
 - Hear KillerShot's messages through the Orca screen reader on Linux
 - Get told about new versions, and let the AppImage update itself
-- 14 themes, 8 accent colors, Film Grain, and 28 languages
+- 14 themes, 8 accent colors, Film Grain, and 30 languages
 
 ## Install
 
