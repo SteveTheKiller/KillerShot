@@ -202,4 +202,22 @@
       text[key] = texts[locale][i].replace('{ectoplasm}', text.ui_theme_ectoplasm);
     });
   });
+  // The pictures of KillerShot on Linux: the English text is "KillerShot on Linux, with the album open."
+  var onLinux = {
+    ru: "KillerShot в Linux с открытым альбомом.", it: "KillerShot su Linux, con l'album aperto.",
+    hu: "KillerShot Linuxon, megnyitott albummal.", pl: "KillerShot w systemie Linux z otwartym albumem.",
+    cs: "KillerShot v Linuxu s otevřeným albem.", es: "KillerShot en Linux, con el álbum abierto.",
+    de: "KillerShot unter Linux mit geöffnetem Album.", fr: "KillerShot sous Linux, avec l'album ouvert.",
+    tr: "Linux'ta KillerShot, albüm açık.", zh: "Linux 上的 KillerShot，相簿已開啟。", "zh-cn": "Linux 上的 KillerShot，相册已打开。",
+    bn: "Linux-এ KillerShot, অ্যালবাম খোলা।", ja: "Linux 版の KillerShot でアルバムを開いたところ。",
+    kk: "Linux жүйесіндегі KillerShot, альбом ашық.", vi: "KillerShot trên Linux, với album đang mở.",
+    uk: "KillerShot у Linux з відкритим альбомом.", nb: "KillerShot på Linux med albumet åpent.",
+    pt: "KillerShot no Linux, com o álbum aberto.", sl: "KillerShot v Linuxu z odprtim albumom.",
+    ko: "Linux에서 앨범을 연 KillerShot.", sv: "KillerShot på Linux med albumet öppet.",
+    ar: "‏KillerShot على Linux والألبوم مفتوح.", he: "‏KillerShot ב-Linux עם האלבום פתוח.",
+    fa: "‏KillerShot در Linux با آلبوم باز.", ur: "‏Linux پر KillerShot، البم کھلا ہوا۔",
+    hi: "Linux पर KillerShot, एल्बम खुला हुआ।", id: "KillerShot di Linux dengan album terbuka.",
+    nl: "KillerShot op Linux met het album geopend.", th: "KillerShot บน Linux ขณะเปิดอัลบั้มอยู่"
+  };
+  Object.keys(onLinux).forEach(function (locale) { if (I18N[locale]) I18N[locale].shot_linux = onLinux[locale]; });
 }());

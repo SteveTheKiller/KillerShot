@@ -23,7 +23,7 @@
 <meta name="twitter:description" data-i18n-content="page_index_description" content="An encrypted, searchable screenshot album and a virtual camera for video calls, on Windows and Linux. KillerShot captures with Print Screen, marks up and redacts, records MP4 or GIF, and shows your scenes in Teams and Zoom.">
 <meta name="twitter:image" content="https://killershot.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="f4edadab-be79-4795-a3a4-b27491501f36"></script>
-<link rel="stylesheet" href="kst.css?v=16">
+<link rel="stylesheet" href="kst.css?v=17">
 <link rel="stylesheet" href="landing-scale.css?v=2">
 <link rel="stylesheet" href="landing-bar.css?v=1">
 <link rel="stylesheet" href="landing-phone.css?v=1">
@@ -397,11 +397,14 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 </div>
 </div>
-<div class="fx-list lin-more">
+<div class="lin-more shot-row">
+<button class="fx-shot" type="button" data-idx="12"><img src="screenshots/21.jpg" alt="" width="1280" height="760" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_lin_same_t">The same app</h3><p data-i18n="f_lin_same_d">The album, the editor, region and screen captures, scrolling capture, MP4 and GIF recording and Scenes, on Wayland or X11, and window capture under X11.</p><p data-i18n="f_lin_rec">Window recording works under X11 too, and the Orca screen reader speaks KillerShot's messages.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_keys_t">Print Screen</h3><p data-i18n="f_lin_keys_d">On Linux, Print Screen and the other capture keys work directly under X11. Under Wayland your desktop keeps the keyboard, so its own shortcuts start the captures: KillerShot's capture settings list the command to bind to a key for each one.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_cam_t">Camera for video calls</h3><p data-i18n="f_lin_cam_d">A scene's camera appears in video calls through v4l2loopback, so Teams, Zoom and browsers can pick it. It needs the v4l2loopback module installed.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lin_album_t">The album's key</h3><p data-i18n="f_lin_album_d">On Linux the album's key is kept in your desktop's keyring, such as GNOME Keyring or KWallet, or you can set an album password. With no keyring running and no password, a new album is not encrypted.</p></div>
+</div>
 </div>
 </div>
 <div class="tabpanel" data-panel="3" id="grp-3" role="tabpanel" aria-labelledby="grp-tab-3">
@@ -484,6 +487,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <span data-i18n="shot_scene_headline">Light theme with a pink accent: a turquoise headline over a scene, with the color picker open.</span>
 <span data-i18n="shot_scene_pair">98SE theme: two pictures with borders side by side, under an outlined headline.</span>
 <span data-i18n="shot_scene_layouts">Ectoplasm theme: the New scene card with its six ready-made layouts.</span>
+<span data-i18n="shot_linux">KillerShot on Linux, with the album open.</span>
 </div>
 
 <script src="landing-tabs.js?v=9"></script><script src="landing-tab-pick.js?v=1"></script>
@@ -491,7 +495,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <script src="kst-i18n-ar.js?v=8"></script><script src="kst-i18n-he.js?v=8"></script><script src="kst-i18n-fa.js?v=8"></script><script src="kst-i18n-ur.js?v=8"></script><script src="kst-i18n-hi.js?v=8"></script><script src="kst-i18n-id.js?v=8"></script><script src="kst-i18n-nl.js?v=1"></script><script src="kst-i18n-th.js?v=1"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script><script src="kst-i18n-shots.js?v=2"></script>
+<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script><script src="kst-i18n-shots.js?v=3"></script>
 <script src="killersetup.js?v=2" data-app="KillerShot"></script>
 <script src="trash-polka.js?v=2"></script>
 <script src="kst.js?v=11"></script>
@@ -504,7 +508,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
   var screenshots = [['shot_settings', '09'], ['shot_files_icons', '07'], ['shot_shelves', '01'],
     ['shot_grid_collection', '02'], ['shot_editor', '06'], ['shot_scene_camera', '11'],
     ['shot_scene_cutout', '15'], ['shot_scene_circle', '16'], ['shot_scene_headline', '17'],
-    ['shot_scene_pair', '18'], ['shot_scene_layouts', '19']];
+    ['shot_scene_pair', '18'], ['shot_scene_layouts', '19'], ['shot_linux', '21']];
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxCaption = document.getElementById('lightboxCaption');
