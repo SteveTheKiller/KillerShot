@@ -1031,3 +1031,10 @@ html[dir="rtl"] .lang-code { margin-left: 0; margin-right: auto; padding-left: 0
 @media (max-height: 960px), (max-height: 1130px) and (max-width: 765px) { html[dir="rtl"] #langMenu .lang-code { padding-left: 0; padding-right: 8px; } }
 html[dir="rtl"] .topbar .tgrp { right: auto; left: 12px; }
 html[dir="rtl"] .lightbox-close { right: auto; left: 8px; }
+
+/* A picture beside the text it shows, as on KillerPDF's Linux tab: every picture is the same width, and a text
+   shorter than its picture sits at its middle. One row per picture. On a narrow page the picture comes first. */
+.shot-row { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); align-items: center; gap: 20px 30px; }
+.shot-row + .shot-row { margin-top: 28px; }
+.shot-row > .fx-shot { float: none; width: auto; margin: 0; }
+@container page (max-width: 900px) { .shot-row { grid-template-columns: minmax(0, 1fr); gap: 14px; } }

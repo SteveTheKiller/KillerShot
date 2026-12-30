@@ -23,7 +23,7 @@
 <meta name="twitter:description" data-i18n-content="page_index_description" content="An encrypted, searchable screenshot album and a virtual camera for video calls, on Windows and Linux. KillerShot captures with Print Screen, marks up and redacts, records MP4 or GIF, and shows your scenes in Teams and Zoom.">
 <meta name="twitter:image" content="https://killershot.net/og-image.jpg">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="f4edadab-be79-4795-a3a4-b27491501f36"></script>
-<link rel="stylesheet" href="kst.css?v=15">
+<link rel="stylesheet" href="kst.css?v=16">
 <link rel="stylesheet" href="landing-scale.css?v=2">
 <link rel="stylesheet" href="landing-bar.css?v=1">
 <link rel="stylesheet" href="landing-phone.css?v=1">
@@ -100,9 +100,6 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .package-commands .manager { color: var(--accent); font-weight: 700; }
 .package-commands .verb { color: var(--text2); }
 .shotfade { --shot-ratio: 1380 / 900; }
-/* Pictures that go on under a tab's text, so neither column ends far above the other. */
-.fx-more { display: flow-root; margin-top: 20px; }
-.fx-more .fx-shot { float: none; width: 100%; margin: 0 0 16px; }
 /* Linux tab: the files on the left, the repository on the right. */
 .lin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; }
 .lin h3 { margin-bottom: 10px; font-family: var(--kt-font-card-title); font-weight: normal; font-size: 17px; letter-spacing: .4px; color: var(--accent); }
@@ -307,21 +304,37 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 </div>
 </div>
 <div class="tabpanel" data-panel="6" id="grp-6" role="tabpanel" aria-labelledby="grp-tab-6">
+<div class="shot-row">
 <button class="fx-shot" type="button" data-idx="7"><img src="screenshots/15.jpg" alt="" width="1400" height="790" loading="lazy"></button>
-<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/18.jpg" alt="" width="1600" height="790" loading="lazy"></button>
-<button class="fx-shot" type="button" data-idx="11"><img src="screenshots/19.jpg" alt="" width="1000" height="700" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3><span data-i18n="hk_scenes">Scenes</span> (F10)</h3><p data-i18n="f_sc_scenes_d">Put your screen, a window, a region, your webcam, pictures and text together in one live picture. Start from a ready-made layout, then drag and resize anything in it.</p></div>
 <div class="feature-card"><h3 data-i18n="f_sc_camera_t">Virtual camera for video calls</h3><p data-i18n="f_sc_camera_d">Start camera (Ctrl+K) puts the scene in Teams, Zoom and other apps as a webcam called KillerShot. On Linux it shows up through v4l2loopback.</p></div>
+</div>
+</div>
+<div class="shot-row">
+<button class="fx-shot" type="button" data-idx="10"><img src="screenshots/18.jpg" alt="" width="1600" height="790" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_sc_still_t">Take a picture of the scene</h3><p data-i18n="f_sc_still_d">Take picture (Ctrl+T) takes it at once, and the self timer beside it counts down 3, 5 or 10 seconds in large numbers over the scene, so you have time to get in front of the webcam. The picture goes into your album without the countdown. Esc cancels it. Space takes it too, and the Pause key takes it from any program, with the countdown on your screen.</p></div>
 <div class="feature-card"><h3 data-i18n="f_sc_record_t">Record a scene</h3><p data-i18n="f_sc_record_d">Record scene (Ctrl+R) saves the scene as an MP4, every scene change included.</p></div>
+</div>
+</div>
+<div class="shot-row">
+<button class="fx-shot" type="button" data-idx="11"><img src="screenshots/19.jpg" alt="" width="1000" height="700" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_sc_switch_t">Switch scenes</h3><p data-i18n="f_sc_switch_d">Keep as many scenes as you need and switch between them with the keys 1 to 9, with a fade, a slide or a cut.</p></div>
+</div>
+</div>
+<div class="shot-row">
+<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/16.jpg" alt="" width="1400" height="790" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_sc_sources_t">Shapes, borders and effects</h3><p data-i18n="f_sc_sources_d">Give a picture or your webcam rounded corners or a circle, a border in your color, and its own brightness, contrast and blur. Blur or remove the background behind you, with or without a green screen. Give a webcam a fixed exposure when it makes you too bright. Drop a picture in as a layer or as a new scene.</p></div>
+</div>
+</div>
+<div class="shot-row">
+<button class="fx-shot" type="button" data-idx="6"><img src="screenshots/11.jpg" alt="" width="1400" height="640" loading="lazy"></button>
+<div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_sc_text_t">Text on screen</h3><p data-i18n="f_sc_text_d">Add headlines and smaller lines of text in any font on your PC, with an outline, a drop shadow or a dark background when the picture underneath is busy.</p></div>
 </div>
-<div class="fx-more">
-<button class="fx-shot" type="button" data-idx="8"><img src="screenshots/16.jpg" alt="" width="1400" height="790" loading="lazy"></button>
-<button class="fx-shot" type="button" data-idx="6"><img src="screenshots/11.jpg" alt="" width="1400" height="640" loading="lazy"></button>
 </div>
 </div>
 <div class="tabpanel" data-panel="1" id="grp-1" role="tabpanel" aria-labelledby="grp-tab-1">
