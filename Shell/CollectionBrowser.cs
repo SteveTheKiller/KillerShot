@@ -163,6 +163,7 @@ public sealed partial class CollectionPreview : StackPanel
     private readonly TextBlock _count = new() { FontSize = 11 };
     private readonly Border _label = new() { HorizontalAlignment = HorizontalAlignment.Left };
     private readonly StackPanel _captions = new();
+    private readonly LabelStroke _stroke;
     private int _generation;
     private readonly List<(Border Frame, CaptureItem Item, int Index)> _scattered = [];
     private uint _scatterSeed;
@@ -190,6 +191,8 @@ public sealed partial class CollectionPreview : StackPanel
         var labelContent = new Grid();
         var selectionWash = new Border();
         labelContent.Children.Add(selectionWash);
+        _stroke = new LabelStroke(_name, _count);
+        labelContent.Children.Add(_stroke);
         labelContent.Children.Add(_captions);
         _label.Child = labelContent;
         StyleLabel(selectionWash);
@@ -208,6 +211,7 @@ public sealed partial class CollectionPreview : StackPanel
         if (DataContext is not CollectionChoice choice) return;
         _name.Text = choice.Name;
         _count.Text = choice.Detail;
+        _stroke.InvalidateVisual();
         SetTip(choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName);
         DependencyObject? parent = this;
         while (parent != null && parent is not ListBoxItem) parent = VisualTreeHelper.GetParent(parent);
@@ -235,11 +239,15 @@ public sealed partial class CollectionPreview : StackPanel
         _count.VerticalAlignment = row ? VerticalAlignment.Center : VerticalAlignment.Top;
         _count.Opacity = row ? .7 : 1;
         _photos.Height = choice.Style == "pile" ? 112 : 78;
-        _captions.Margin = choice.Style == "pile" ? new Thickness(2, 0, 2, 0) : default;
+        bool stroke = choice.Style == "pile" && LabelStroke.Used;
+        _captions.Margin = stroke ? LabelStroke.Around : choice.Style == "pile" ? new Thickness(2, 0, 2, 0) : default;
+        _label.Margin = stroke ? LabelStroke.Hang : default;
+        _stroke.On = stroke;
+        PaintLabel();
         _photos.ClipToBounds = choice.Style != "pile";
         if (choice.Style == "pile") _photos.Children.Add(_pile);
-        // The pile's name card sits on the photos; a theme-weighted shadow lifts it off them.
-        _label.Effect = choice.Style == "pile"
+        // Where the pile's name has a plain card, a theme-weighted shadow lifts it off the photos. A stroke has its own.
+        _label.Effect = choice.Style == "pile" && !stroke
             ? new DropShadowEffect { Color = Colors.Black, BlurRadius = 8, ShadowDepth = 2, Opacity = PileShadowOpacity() }
             : null;
         SetTip(choice.Path is { } path ? path + "\n" + choice.Detail : choice.AccessibleName);
@@ -343,7 +351,7 @@ public sealed partial class CollectionPreview : StackPanel
     {
         double availableWidth = _photos.ActualWidth, availableHeight = _photos.Height;
         if (availableWidth <= 12 || availableHeight <= 12) return;
-        _label.MaxWidth = availableWidth;
+        _label.MaxWidth = availableWidth - _label.Margin.Left - _label.Margin.Right;
         foreach (var (frame, item, index) in _scattered)
         {
             uint variation = unchecked((uint)item.Id * 2654435761U ^ _scatterSeed);

@@ -142,14 +142,15 @@ public sealed partial class CollectionPreview
 
     private void PaintLabel()
     {
-        bool pile = DataContext is CollectionChoice { Style: "pile" };
-        if (pile) _label.SetResourceReference(AvBorder.BackgroundProperty, "BackgroundBrush");
+        _stroke.Picked = _row?.IsSelected == true;
+        bool pile = DataContext is CollectionChoice { Style: "pile" }, card = pile && !_stroke.On;   // a stroke needs no card
+        if (card) _label.SetResourceReference(AvBorder.BackgroundProperty, "BackgroundBrush");
         else _label.Background = null;
         // A 1px ring of the background around the selection wash; the text keeps its room inside the
         // wash (Refresh pads the captions).
         _label.Padding = pile ? new Thickness(1) : default;
         if (_wash == null) return;
-        if (pile && _row?.IsSelected == true) _wash.SetResourceReference(AvBorder.BackgroundProperty, "SelectionBg");
+        if (card && _row?.IsSelected == true) _wash.SetResourceReference(AvBorder.BackgroundProperty, "SelectionBg");
         else _wash.Background = null;
     }
 

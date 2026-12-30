@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The names on the sidebar's photo piles: the stroke behind them, its shadow, the letters on it and the room a name has.
+       It loads the built app's resources and starts nothing, and it opens no window:
+         dotnet run, project Tests/CollectionLabels, with an artifacts path in a scratch folder, then
+         <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

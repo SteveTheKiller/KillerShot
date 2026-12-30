@@ -127,10 +127,24 @@ internal sealed partial class CollectionBrowser
 
 public sealed partial class CollectionPreview
 {
-    /// <summary>The pile's name card: the background ring, and the selection wash inside it when
+    private static readonly DependencyProperty RowPickedProperty = DependencyProperty.Register("RowPicked", typeof(bool), typeof(CollectionPreview),
+        new PropertyMetadata(false, (preview, e) => ((CollectionPreview)preview)._stroke.Picked = (bool)e.NewValue));
+    private Border? _wash;
+
+    /// <summary>A stroke behind the name needs neither the card nor its selection wash.</summary>
+    private void PaintLabel()
+    {
+        if (_stroke.On) _label.Background = Brushes.Transparent;
+        else _label.ClearValue(Border.BackgroundProperty);
+        _wash!.Visibility = _stroke.On ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>The pile's plain name card: the background ring, and the selection wash inside it when
     /// the row is selected.</summary>
     private void StyleLabel(Border selectionWash)
     {
+        _wash = selectionWash;
+        SetBinding(RowPickedProperty, new Binding("IsSelected") { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(ListBoxItem), 1), FallbackValue = false });
         selectionWash.Style = (Style)System.Windows.Markup.XamlReader.Parse("""
             <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="Border">
                 <Style.Triggers>
