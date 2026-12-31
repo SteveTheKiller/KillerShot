@@ -75,10 +75,16 @@ public partial class MainWindow
     {
         var seen = host.SeenAs(side);
         string arrow = StripSides.First(s => s.Side == seen).Arrow;
-        return new(SideGlyph(seen), Loc(key), "Alt+Shift+" + arrow, () => host.DockTo(side)) { Checked = host.Side == side };
+        return new(SideGlyph(seen), Loc(key), "Alt+Shift+" + arrow, () => host.DockTo(side)) { Checked = host.Side == side, Icon = SideIcon(seen) };
     }
 
-    /// <summary>Turns the Top tile's DockBottom glyph upside down, the way KillerPDF's sidebar card does.</summary>
+    private static string SideIcon(DockSide side) => side switch
+    {
+        DockSide.Left => "pane-left", DockSide.Right => "pane-right", DockSide.Top => "pane-top", _ => "pane-bottom",
+    };
+
+    /// <summary>Turns the Top tile's DockBottom glyph upside down, the way KillerPDF's sidebar card does. The Killer icons have
+    /// one for the top, so only the font's glyph is turned.</summary>
     private MenuItem FlipTopGlyph(MenuItem grid)
     {
         foreach (var button in ShotCards.ButtonsIn(grid).Where(b =>
@@ -133,7 +139,8 @@ public partial class MainWindow
             .Select(s => SideTile(s.Side, s.Key, StripDock));
         string arrow = StripSides.First(s => s.Side == StripDock.Side).Arrow;
         var minimize = new CardTile(StripDock.IsMinimized ? "\uE923" : "\uE921",
-            Loc(StripDock.IsMinimized ? "Str_Dock_Restore" : "Str_Dock_Minimize"), "Alt+Shift+" + arrow, () => StripDock.Toggle());
+            Loc(StripDock.IsMinimized ? "Str_Dock_Restore" : "Str_Dock_Minimize"), "Alt+Shift+" + arrow, () => StripDock.Toggle())
+            { Icon = StripDock.IsMinimized ? "restore" : "minimize" };
         menu.Items.Add(FlipTopGlyph(ShotCards.Grid(menu, sides.Append(minimize), [ViewInfoCards.Tile()])));
     }
 

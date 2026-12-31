@@ -56,6 +56,7 @@ namespace KillerShot.Shell
         // 98SE's texts are at full strength, on a gray that swallows a paler one, as in the kit's FooterCorner.
         private void DressFooterTexts()
         {
+            FooterBar.Resources["FooterButtonHeight"] = TryFindResource("CutPaper") is true ? 24.0 : 20.0;
             foreach (var text in new[] { VersionLabel, PortableBadge, FooterCopyright })
                 KillerFamily.Controls.FooterLink.SetRest(text, ThemeManager.Current == Services.Theme.SE98 ? 1 : 0.75);
         }

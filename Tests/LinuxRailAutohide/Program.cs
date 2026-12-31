@@ -192,7 +192,8 @@ internal static class Program
             Say($"{size}: the list keeps its width, and the page has the rest", list.Bounds.Width == wide && In(pane).Left == beside + width - 32, $"{list.Bounds.Width}, {In(pane).Left}");
             Say($"{size}: it is remembered", (string?)Parts.RunStatic(settings, "Get", "RailSize") == size);
         }
-        foreach (var (size, width, button) in new[] { ("Small", 24, 20), ("Large", 40, 36), ("Medium", 32, 28) })
+        // Small is 4 wider than in 98SE, for the Killer icons, whose smallest size is 20.
+        foreach (var (size, width, button) in new[] { ("Small", 28, 24), ("Large", 40, 36), ("Medium", 32, 28) })
         {
             Pick(size);
             Size(size, width, button);
@@ -204,7 +205,7 @@ internal static class Program
             window.KeyRelease(key, RawInputModifiers.Alt | RawInputModifiers.Shift, at, null);
         }
         Press3(Key.OemMinus, PhysicalKey.Minus);
-        Size("Small", 24, 20);
+        Size("Small", 28, 24);
         Press3(Key.D0, PhysicalKey.Digit0);
         Size("Medium", 32, 28);
         Press3(Key.OemPlus, PhysicalKey.Equal);

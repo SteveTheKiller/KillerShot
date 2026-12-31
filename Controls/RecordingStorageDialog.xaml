@@ -5,6 +5,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"
+        xmlns:kfc="clr-namespace:KillerFamily.Controls"
         xmlns:local="clr-namespace:KillerShot.Controls"
         Title="KillerShot"
         Width="438" SizeToContent="Height"
@@ -154,10 +155,12 @@
                                 CornerRadius="{DynamicResource SmallCornerRadius}" ClipToBounds="True">
                             <Grid>
                                 <Image x:Name="Poster" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="White"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
-                                </TextBlock>
+                                <kfc:CutIcon Size="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Foreground="White"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
+                                    </TextBlock>
+                                </kfc:CutIcon>
                                 <Border x:Name="DurationBadge" Background="#B0000000" CornerRadius="{DynamicResource DurationBadgeCornerRadius}" Padding="4,0,4,1"
                                         HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3" Visibility="Collapsed">
                                     <TextBlock x:Name="DurationText" Foreground="White" FontSize="10"/>
@@ -176,7 +179,12 @@
                     <RadioButton x:Name="FolderChoice" GroupName="Storage" Style="{StaticResource StorageChoice}" IsChecked="True"
                                  AutomationProperties.Name="{DynamicResource Str_Rec_FolderTitle}">
                         <StackPanel>
-                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run Text="{DynamicResource Str_Rec_FolderTitle}"/></TextBlock>
+                            <DockPanel>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Margin="0,0,0,3"/>
+                                </kfc:CutIcon>
+                                <TextBlock FontSize="13" FontWeight="SemiBold" VerticalAlignment="Bottom"><Run Text="  "/><Run Text="{DynamicResource Str_Rec_FolderTitle}"/></TextBlock>
+                            </DockPanel>
                             <TextBlock x:Name="FolderDetail" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
                                        TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>
@@ -184,7 +192,12 @@
                     <RadioButton x:Name="LibraryChoice" GroupName="Storage" Style="{StaticResource StorageChoice}"
                                  AutomationProperties.Name="{DynamicResource Str_Rec_LibraryTitle}">
                         <StackPanel>
-                            <TextBlock FontSize="13" FontWeight="SemiBold"><Run x:Name="LibraryMark" Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontWeight="Normal"/><Run Text="  "/><Run x:Name="LibraryTitle" Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
+                            <DockPanel>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Top">
+                                    <TextBlock x:Name="LibraryMark" Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Margin="0,0,0,3"/>
+                                </kfc:CutIcon>
+                                <TextBlock FontSize="13" FontWeight="SemiBold" VerticalAlignment="Bottom"><Run Text="  "/><Run x:Name="LibraryTitle" Text="{DynamicResource Str_Rec_LibraryTitle}"/></TextBlock>
+                            </DockPanel>
                             <TextBlock x:Name="LibraryDetail" Text="{DynamicResource Str_Rec_LibraryDetail}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" LineHeight="18"
                                        TextWrapping="Wrap" Margin="0,4,0,0"/>
                         </StackPanel>

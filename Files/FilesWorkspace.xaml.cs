@@ -636,7 +636,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
                 // KillerScan's page (Theme.cs RaisePageBevel): two pixels a side, white then #dfdfdf down the left,
                 // #808080 then black down the right and along the foot. The page's two top rows are the join
                 // lines, so the content starts under them, two rows below the page top.
-                frame.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                frame.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
                 frame.BorderThickness = new Thickness(0);
                 frame.Padding = new Thickness(2, 2, 2, 2);
                 page.PaneBevelOuterDark.Margin = new Thickness(-2, 0, -2, -2);
@@ -655,7 +655,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
             }
             else if (retroTheme)
             {
-                frame.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                frame.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
                 frame.BorderThickness = new Thickness(1);
                 frame.Padding = new Thickness(0);
                 page.PaneBevelOuterLight.Margin = new Thickness(0);
@@ -668,7 +668,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
             }
             else
             {
-                frame.SetResourceReference(Border.BorderBrushProperty, "PaneEdgeBrush");
+                frame.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneEdgeBrush");
                 frame.SetResourceReference(Border.BorderThicknessProperty, "PaneEdgeSideThickness");
                 frame.Padding = new Thickness(0);
                 foreach (var bevel in new[] { page.PaneBevelOuterDark, page.PaneBevelOuterLight, page.PaneBevelInnerDark, page.PaneBevelInnerLight })

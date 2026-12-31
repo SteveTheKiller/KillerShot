@@ -628,9 +628,9 @@ namespace KillerShot.Shell
             {
                 // A folder on disk, not a collection in the library: a folder mark, and its menu
                 // opens it in File Explorer.
-                var mark = new TextBlock { Text = "\uF12B", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 15, Margin = new Thickness(0, 0, 8, 2), VerticalAlignment = VerticalAlignment.Bottom };
+                var mark = new TextBlock { Text = "\uF12B", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 15 };
                 mark.SetResourceReference(TextBlock.ForegroundProperty, "SelectionAccent");
-                line.Children.Add(mark);
+                line.Children.Add(new KillerFamily.Controls.CutIcon { Size = 20, Icon = "folder", Child = mark, Margin = new Thickness(0, 0, 8, 2), VerticalAlignment = VerticalAlignment.Bottom });
                 line.Background = Brushes.Transparent;
                 // The linked folder's card: open it as a collection tab or as a folder tab, or in
                 // File Explorer.

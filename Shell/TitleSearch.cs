@@ -178,7 +178,7 @@ namespace KillerShot.Shell
                 new CardTile(_titleSearchAutoHide ? "" : "",
                     LocaleManager.Loc(_titleSearchAutoHide ? "Str_Search_ShowBar" : "Str_Search_HideBar"), "Alt+F3",
                     ToggleSearchBar)
-                    { Id = "searchbar", Drawing = _titleSearchAutoHide ? KillerFamily.Controls.IconDrawing.None : KillerFamily.Controls.IconDrawing.HideBar },
+                    { Id = "searchbar", Icon = _titleSearchAutoHide ? "chevron-down" : null, Drawing = _titleSearchAutoHide ? KillerFamily.Controls.IconDrawing.None : KillerFamily.Controls.IconDrawing.HideBar },
             }));
             card.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             card.PlacementTarget = TitleSearchIcon;

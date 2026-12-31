@@ -48,11 +48,20 @@ namespace KillerShot.Controls
             });
         }
 
+        /// <summary>Names a button's Killer icon, which is never mirrored with the page: one for left to right and one for
+        /// right to left. It follows the button's own direction as Glyph does.</summary>
+        internal static void NameIcon(DependencyObject button, string toRight, string toLeft) =>
+            BindingOperations.SetBinding(button, KillerFamily.Controls.CutIcon.NamedProperty, new Binding(nameof(FrameworkElement.FlowDirection))
+            {
+                RelativeSource = RelativeSource.Self,
+                Converter = new Facing(toRight, toLeft),
+            });
+
         /// <summary>One arrow, turned for the direction it is shown in.</summary>
-        private sealed class Facing(string glyph) : IValueConverter
+        private sealed class Facing(string glyph, string? other = null) : IValueConverter
         {
             public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-                value is FlowDirection flow ? For(glyph, flow) : glyph;
+                value is not FlowDirection flow ? glyph : other == null ? For(glyph, flow) : flow == FlowDirection.RightToLeft ? other : glyph;
 
             public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
                 throw new NotSupportedException();

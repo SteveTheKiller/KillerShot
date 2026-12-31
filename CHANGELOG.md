@@ -20,6 +20,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 
 ### Changed
 - Buttons, tabs, menus and whatever is picked look cut from paper by hand and rise a little under the mouse, and windows and cards have square corners, in every theme but 98SE.
+- Every icon is larger and has a white outline, so it's easy to see on any color, and panes have a light and a dark edge, in every theme but 98SE.
 - The icons beside the album are larger and sharper and come in three sizes, picked on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - Headings, the open folder tab and the names of your collections stand on a marker stroke, in every theme but 98SE.

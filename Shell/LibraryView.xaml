@@ -7,6 +7,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:kc="clr-namespace:KillerShot.Controls"
+             xmlns:kfc="clr-namespace:KillerFamily.Controls"
              xmlns:files="clr-namespace:KillerShot.Files"
              xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
              xmlns:theme="clr-namespace:KillerFamily.Theming"
@@ -199,8 +200,10 @@
 
             <!-- The library is locked with a password, or could not be opened. -->
             <StackPanel x:Name="LockPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Width="320" Visibility="Collapsed">
-                <a11y:Glyph Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="30" HorizontalAlignment="Center"
-                           Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,10"/>
+                <kfc:CutIcon Size="36" HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <a11y:Glyph Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="30" HorizontalAlignment="Center"
+                                Foreground="{DynamicResource PrimaryBrush}"/>
+                </kfc:CutIcon>
                 <TextBlock x:Name="LockTitle" Text="{DynamicResource Str_Lib_LockedTitle}" theme:Marker.Enabled="True" Foreground="{DynamicResource TextBrush}"
                            FontFamily="{DynamicResource HeadingFont}" FontSize="20" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="LockDetail" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" TextWrapping="Wrap"

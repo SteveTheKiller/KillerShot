@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -13,8 +12,9 @@ internal static class QrMark
         if (!hasQr) return image;
         var grid = new Grid();
         grid.Children.Add(image);
-        var glyph = new TextBlock { Text = "\uED14", FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 14,
-            Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var glyph = new KillerFamily.Controls.CutIcon { Size = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock { Text = "\uED14", FontFamily = new FontFamily(IconFonts), FontSize = 14,
+                Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
         var mark = new Border { Width = 22, Height = 22, Background = Brushes.Black,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(3),
             Child = glyph, IsHitTestVisible = false };
@@ -35,9 +35,9 @@ internal static class QrMark
         double x = width - size - 3;
         double radius = Application.Current.TryFindResource("SmallCornerRadius") is CornerRadius corner ? corner.TopLeft : 3;
         dc.DrawRoundedRectangle(Brushes.Black, null, new Rect(x, 3, size, size), radius, radius);
-        var text = new FormattedText("\uED14", CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe Fluent Icons, Segoe MDL2 Assets"), size * 14 / 22, Brushes.White, 1);
-        dc.DrawText(text, new Point(x + (size - text.Width) / 2, 3 + (size - text.Height) / 2));
+        PaintedIcon.Draw(dc, "\uED14", new Point(x + size / 2, 3 + size / 2), size * 14 / 22, size * 20 / 22, Brushes.White, fonts: IconFonts);
         return drawing;
     }
+
+    internal const string IconFonts = "Segoe Fluent Icons, Segoe MDL2 Assets";
 }

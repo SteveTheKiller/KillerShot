@@ -257,9 +257,12 @@ internal static class SelfTestImageMenus
                         throw new InvalidOperationException($"{theme}: Line width opens [{string.Join(", ", tiles.Select(SelfTestCards.Name))}].");
                     if (!tiles.Where(SelfTestCards.IsOn).Select(SelfTestCards.Name).SequenceEqual([Pixels(4)]))
                         throw new InvalidOperationException(theme + ": the width in use must be the one filled tile.");
-                    var samples = tiles.Select(tile => Visuals(tile).OfType<System.Windows.Shapes.Rectangle>().Single(line => line.IsVisible)).ToArray();
-                    if (!samples.Select(line => line.ActualHeight).SequenceEqual(widths) || samples.Any(line => line.Fill == null))
-                        throw new InvalidOperationException($"{theme}: the tiles show lines of {string.Join(", ", samples.Select(line => line.ActualHeight))} px.");
+                    // 98SE has the plain line, and the other themes have it drawn as a Killer icon.
+                    double[] samples = tiles.Select(tile => theme == Theme.SE98
+                        ? Visuals(tile).OfType<System.Windows.Shapes.Rectangle>().Single(line => line.IsVisible && line.Fill != null).ActualHeight
+                        : Visuals(tile).OfType<Controls.LineIcon>().Single(line => line.IsVisible).Thick).ToArray();
+                    if (!samples.SequenceEqual(widths))
+                        throw new InvalidOperationException($"{theme}: the tiles show lines of {string.Join(", ", samples)} px.");
                     var root = (FrameworkElement)PresentationSource.FromVisual(card)!.RootVisual;
                     var shot = new RenderTargetBitmap((int)Math.Ceiling(root.ActualWidth * 2), (int)Math.Ceiling(root.ActualHeight * 2), 192, 192, PixelFormats.Pbgra32);
                     shot.Render(root);

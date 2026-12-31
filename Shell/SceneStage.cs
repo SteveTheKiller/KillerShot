@@ -156,21 +156,21 @@ internal sealed class SceneStage :
         draw.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x23, 0x26, 0x2A)), new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), 1) { DashStyle = new DashStyle([4, 3], 0) }, Rect.Inflate(box, -0.5, -0.5));
         double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var ink = new SolidColorBrush(Color.FromRgb(0xE6, 0xE8, 0xEA));
-        var glyph = new FormattedText(((char)SceneArt.GlyphOf(kind)).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe MDL2 Assets"), 22, ink, dpi);
+        double icon = Controls.PaintedIcon.Drawn ? 24 : 22;
+        void Icon(double middle) => Controls.PaintedIcon.Draw(draw, ((char)SceneArt.GlyphOf(kind)).ToString(), new Point(box.Left + box.Width / 2, middle), icon, icon, ink, dpi);
         var font = TryFindResource("UiFont") as FontFamily ?? new FontFamily("Segoe UI");
         var text = new FormattedText(message, CultureInfo.CurrentUICulture, Services.LayoutDirection.Current, new Typeface(font, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 12, ink, dpi)
         {
             MaxTextWidth = Math.Max(1, box.Width - 12), TextAlignment = TextAlignment.Center, Trimming = TextTrimming.CharacterEllipsis,
         };
-        double height = glyph.Height + 6 + text.Height, top = box.Top + (box.Height - height) / 2;
+        double height = icon + 6 + text.Height, top = box.Top + (box.Height - height) / 2;
         // A small place has room for the icon alone. The panel says the rest.
         if (box.Height >= height + 8 && box.Width >= 80)
         {
-            draw.DrawText(glyph, new Point(box.Left + (box.Width - glyph.Width) / 2, top));
-            draw.DrawText(text, new Point(box.Left + 6, top + glyph.Height + 6));
+            Icon(top + icon / 2);
+            draw.DrawText(text, new Point(box.Left + 6, top + icon + 6));
         }
-        else draw.DrawText(glyph, new Point(box.Left + (box.Width - glyph.Width) / 2, box.Top + (box.Height - glyph.Height) / 2));
+        else Icon(box.Top + box.Height / 2);
     }
 
     private static IEnumerable<(int X, int Y)> Handles()

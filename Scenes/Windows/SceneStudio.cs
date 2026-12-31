@@ -119,7 +119,11 @@ internal sealed class SceneStudio : IDisposable
     }
 
     /// <summary>Sends the showing scene to the picture again, after a new theme or language.</summary>
-    internal void Refresh() => Show();
+    internal void Refresh()
+    {
+        _standIns.Clear();   // their icon goes by the theme
+        Show();
+    }
 
     private void Show()
     {

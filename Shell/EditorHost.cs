@@ -81,7 +81,8 @@ namespace KillerShot.Shell
             HighlightActiveTool();
             BuildCaptureMenu();
             // What is on looks different where a theme cuts nothing.
-            void Dress() { HighlightActiveTool(); RefreshRecordButton(); }
+            // And the buttons that show a choice are drawn anew there.
+            void Dress() { ApplyToolbarStyle(); RefreshRecordButton(); }
             ThemeManager.ThemeChanged += Dress;
             Closed += (_, _) => ThemeManager.ThemeChanged -= Dress;
         }
@@ -284,16 +285,17 @@ namespace KillerShot.Shell
         }
 
         /// <summary>Record: a red dot in a ring.</summary>
-        private static FrameworkElement RecordRing(double size) =>
-            new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.RecordDot, size);
+        private static readonly ButtonArt RecordRing = new(size =>
+            new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.RecordDot, size), "record");
 
         /// <summary>Icons that are drawn rather than taken from the glyph font: Record while nothing records, the
-        /// current color as a swatch and the current stroke width as a bar.</summary>
-        private Func<double, FrameworkElement>? DrawnIcon(Button b)
+        /// current color as a swatch and the current stroke width as a bar. A theme that cuts its pieces from paper has the
+        /// Killer icons, and there the choice is the color of the icon's body, or as thick as the bar.</summary>
+        private ButtonArt? DrawnIcon(Button b)
         {
             if (b == RecordBtn) return App.Instance.Video?.IsRecording == true ? null : RecordRing;
             if (b == ColorBtn)
-                return size =>
+                return new(size =>
                 {
                     var swatch = new Border
                     {
@@ -304,18 +306,18 @@ namespace KillerShot.Shell
                     };
                     swatch.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
                     return swatch;
-                };
+                }, "stop", new SolidColorBrush(Editor.Color));   // a plain square
             if (b == FillBtn)
-                return size =>
+                return new(size =>
                 {
                     // A square: solid in the mark color when fill is on, an outline when off.
                     var square = new Border { Width = size * 0.72, Height = size * 0.72, BorderThickness = new Thickness(Math.Max(1.5, size / 12)) };
                     square.SetBinding(Border.BorderBrushProperty, new System.Windows.Data.Binding("Foreground") { Source = FillBtn });
                     if (Editor.Filled) square.Background = new SolidColorBrush(Editor.Color);
                     return square;
-                };
+                }, "fill", new SolidColorBrush(Editor.Filled ? Editor.Color : (Color)ColorConverter.ConvertFromString(KillerFamily.Controls.KillerIconShapes.BodyColor)));
             if (b == ToolStepBtn)
-                return size =>
+                return new(size =>
                 {
                     var badge = new Border { Width = size * 0.86, Height = size * 0.86, CornerRadius = new CornerRadius(size) };
                     badge.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Foreground") { Source = ToolStepBtn });
@@ -324,24 +326,24 @@ namespace KillerShot.Shell
                     number.SetResourceReference(TextBlock.ForegroundProperty, ToolStepBtn.Tag is "on" ? "SelectionBg" : "BackgroundBrush");
                     badge.Child = number;
                     return badge;
-                };
+                }, "step-number");
             if (b == WidthBtn)
-                return size =>
+            {
+                double Thick(double size) => Math.Max(1.5, Math.Min(size * 0.6, Editor.StrokeWidth * size / 20));
+                if (Editor.Tool == ToolKind.Text)
                 {
-                    if (Editor.Tool == ToolKind.Text)
-                    {
-                        var t = new TextBlock { Text = Editor.TextSize.ToString("0"), FontSize = size * 0.7, FontWeight = FontWeights.SemiBold };
-                        return t;
-                    }
-                    var bar = new Rectangle
-                    {
-                        Width = size, Height = Math.Max(1.5, Math.Min(size * 0.6, Editor.StrokeWidth * size / 20)),
-                    };
+                    FrameworkElement Points(double size) => new TextBlock { Text = Editor.TextSize.ToString("0"), FontSize = size * 0.7, FontWeight = FontWeights.SemiBold };
+                    return new(Points, Cut: Points);
+                }
+                return new(size =>
+                {
+                    var bar = new Rectangle { Width = size, Height = Thick(size) };
                     bar.SetResourceReference(Rectangle.RadiusXProperty, "ToolbarWidthBarRadius");
                     bar.SetResourceReference(Rectangle.RadiusYProperty, "ToolbarWidthBarRadius");
                     bar.SetBinding(Shape.FillProperty, new System.Windows.Data.Binding("Foreground") { Source = WidthBtn });
                     return bar;
-                };
+                }, Cut: size => new Controls.LineIcon(size, size, Thick(size)));
+            }
             return null;
         }
 

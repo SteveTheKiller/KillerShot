@@ -213,7 +213,8 @@ internal sealed class ScenesPage : Grid
         var text = new TextBlock { TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 14, Margin = new Thickness(0, 10, 0, 0) };
         text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
         text.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
-        var inside = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { icon, text } };
+        var inside = new StackPanel { VerticalAlignment = VerticalAlignment.Center,
+            Children = { new KillerFamily.Controls.CutIcon { Size = 32, Child = icon, HorizontalAlignment = HorizontalAlignment.Center }, text } };
         var tile = new Border
         {
             Child = inside, Height = 150, MaxWidth = 280, Margin = new Thickness(6), Padding = new Thickness(12), BorderThickness = new Thickness(2),
@@ -356,7 +357,8 @@ internal sealed class ScenesPage : Grid
         var name = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis };
         var detail = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis, FontSize = 11, Opacity = .75, Margin = new Thickness(0, 1, 0, 0) };
         _lines.Add((source, name, detail));
-        var icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(source.Kind)).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0) };
+        var icon = new TextBlock { Text = ((char)SceneArt.GlyphOf(source.Kind)).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
+        var kind = new KillerFamily.Controls.CutIcon { Size = 20, Child = icon, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 10, 0) };
         var eye = new Button { Content = source.Visible ? "" : "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Width = 28, Height = 26, Padding = new Thickness(4), VerticalAlignment = VerticalAlignment.Center };
         if (!source.Visible) eye.Content = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.EyeOff, 14);
         eye.SetResourceReference(Control.StyleProperty,"ToolbarButton");
@@ -370,9 +372,9 @@ internal sealed class ScenesPage : Grid
         var lines = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { name, detail } };
         if (!source.Visible) icon.Opacity = lines.Opacity = .6;
         var dock = new DockPanel();
-        DockPanel.SetDock(icon, Dock.Left);
+        DockPanel.SetDock(kind, Dock.Left);
         DockPanel.SetDock(eye, Dock.Right);
-        dock.Children.Add(icon);
+        dock.Children.Add(kind);
         dock.Children.Add(eye);
         dock.Children.Add(lines);
         var menu = ShotCards.Menu();

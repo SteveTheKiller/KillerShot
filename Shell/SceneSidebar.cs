@@ -69,7 +69,7 @@ internal sealed class SceneSidebar : Border
         return new StackPanel
         {
             Orientation = Orientation.Horizontal,
-            Children = { new TextBlock { Text = "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 11, VerticalAlignment = VerticalAlignment.Center }, text },
+            Children = { new KillerFamily.Controls.CutIcon { Size = 20, VerticalAlignment = VerticalAlignment.Center, Child = new TextBlock { Text = "", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 11, VerticalAlignment = VerticalAlignment.Center } }, text },
         };
     }
 

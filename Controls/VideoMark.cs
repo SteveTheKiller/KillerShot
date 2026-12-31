@@ -21,7 +21,8 @@ internal static class VideoMark
             Background = new SolidColorBrush(Color.FromArgb(0xB0, 0, 0, 0)),
             BorderBrush = new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1),
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-            Child = glyph, IsHitTestVisible = false, Effect = new DropShadowEffect { BlurRadius = 6, ShadowDepth = 0, Opacity = 0.5 } };
+            Child = new KillerFamily.Controls.CutIcon { Size = 20, Child = glyph, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            IsHitTestVisible = false, Effect = new DropShadowEffect { BlurRadius = 6, ShadowDepth = 0, Opacity = 0.5 } };
         AutomationProperties.SetAutomationId(mark, "VideoAlbumMark");
         mark.SetResourceReference(AutomationProperties.NameProperty, "Str_Capture_Video");
         grid.Children.Add(mark);
@@ -39,8 +40,9 @@ internal static class VideoMark
         dc.DrawEllipse(new SolidColorBrush(Color.FromArgb(0xB0, 0, 0, 0)),
             new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), radius * .06), center, radius, radius);
         var glyph = new FormattedText("", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe Fluent Icons, Segoe MDL2 Assets"), radius * .82, Brushes.White, 1);
-        dc.DrawText(glyph, new Point(center.X - glyph.Width / 2 + radius * .06, center.Y - glyph.Height / 2));
+            new Typeface(QrMark.IconFonts), radius * .82, Brushes.White, 1);
+        if (!PaintedIcon.Drawn || !KillerFamily.Controls.CutIcon.Draw(dc, "play", new Rect(center.X - radius * .59, center.Y - radius * .59, radius * 1.18, radius * 1.18)))
+            dc.DrawText(glyph, new Point(center.X - glyph.Width / 2 + radius * .06, center.Y - glyph.Height / 2));
         return face;
     }
 }

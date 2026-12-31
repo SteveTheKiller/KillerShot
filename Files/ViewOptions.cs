@@ -143,6 +143,7 @@ public partial class FilesView
             SortBox.SelectedItem = SortBox.Items.OfType<ComboBoxItem>().FirstOrDefault(item => Convert.ToString(item.Tag) == Navigation.SortIndex.ToString(CultureInfo.InvariantCulture));
             ShowHiddenBtn.Tag = Navigation.ShowHidden ? "on" : null;
             ShowHiddenBtn.Content = Navigation.ShowHidden ? "\uE890" : "\uE7B3";
+            KillerFamily.Controls.CutIcon.SetNamed(ShowHiddenBtn, Navigation.ShowHidden ? "eye" : "eye-off");
             FoldersTopBtn.Tag = Navigation.FoldersOnTop ? "on" : null;
             SortDirectionBtn.Tag = Navigation.SortAsc ? "on" : null;
             SortDirectionBtn.Content = Navigation.SortAsc ? "\uE74A" : "\uE74B";

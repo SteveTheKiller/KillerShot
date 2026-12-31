@@ -33,12 +33,12 @@ public partial class MainWindow
         return
         [
             [Tile("\uE77F", "Str_Img_Paste", "Ctrl+V", PasteIntoPicture), Tile("\uEB9F", "Str_Img_InsertFile", "Ctrl+Shift+O", InsertImageFile),
-             ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ResizeRows(), has)],
+             ShotCards.Flyout("\uE740", Loc("Str_Img_Resize"), "Ctrl+I", ResizeRows(), has) with { Icon = "resize" }],
             [Tile("\uE7AD", "Str_Img_RotateLeft", "Ctrl+G", RotateLeft, mirror: true), Tile("\uE7AD", "Str_Img_RotateRight", "Ctrl+H", RotateRight),
              Tile("\uE7A8", "Str_Img_AutoCrop", "Ctrl+T", TrimBorder)],
             [Tile("\uE8AB", "Str_Img_FlipH", "Ctrl+Shift+H", FlipHorizontal) with { Drawing = KillerFamily.Controls.IconDrawing.FlipHorizontal },
              Tile("\uE8CB", "Str_Img_FlipV", "Ctrl+Shift+G", FlipVertical) with { Drawing = KillerFamily.Controls.IconDrawing.FlipVertical },
-             Tile("\uE91B", "Str_Img_Margin", "Ctrl+M", PromptMargin)],
+             Tile("\uE91B", "Str_Img_Margin", "Ctrl+M", PromptMargin) with { Icon = "margin-add" }],
         ];
     }
 

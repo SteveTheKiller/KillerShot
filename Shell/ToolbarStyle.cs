@@ -152,15 +152,17 @@ namespace KillerShot.Shell
         //
         // These are the values settled on in KillerPDF, and the bar must match KillerPDF's exactly.
         //
-        //   glyph    small 14   large 20
+        //   icon     small 20   large 24, and the font's glyph in 98SE small 14   large 20
         //   caption  beside and alone 16, under 14, in Killer Sans (ThemeManager's ToolbarCaption keys)
         //   button   icon-only small 36x32, large 46x42; beside 34 tall; under 46 or 50 and up
         //
         // The size axis alone decides the icon and the text mode only decides layout, so "small icons
         // with text under" is a real combination.
 
-        private const double GlyphSmall = 14;
+        private const double GlyphSmall = 14;   // the font's icons, which 98SE has
         private const double GlyphLarge = 20;
+        private const double IconSmall = 20;    // the Killer icons (CutIcon.cs)
+        private const double IconLarge = 24;
         private const string CaptionBeside = "ToolbarCaptionFontSize";
         private const string CaptionUnder = "ToolbarCaptionUnderFontSize";
         private const string CaptionUnderMargin = "ToolbarCaptionUnderMargin";
@@ -200,6 +202,56 @@ namespace KillerShot.Shell
             }
         }
 
+        /// <summary>What a button shows when no glyph of the font says it.</summary>
+        /// <param name="Classic">The drawing 98SE and a contrast theme have, in the button's color.</param>
+        /// <param name="Icon">The Killer icon in the other themes.</param>
+        /// <param name="Body">That icon's color, where it is the current choice.</param>
+        /// <param name="Cut">A drawing of the app's own instead of an icon, where the current choice is a size.</param>
+        private sealed record ButtonArt(Func<double, FrameworkElement> Classic, string? Icon = null, Brush? Body = null, Func<double, FrameworkElement>? Cut = null);
+
+        /// <summary>The Killer icon of a toolbar glyph that means something else here than in Microsoft's font. The others go by
+        /// their code. Asked with the button's own glyph, before Back is turned around.</summary>
+        private static string? ToolbarIconName(int glyph) => glyph switch
+        {
+            0xE7C9 => "pointer", 0xE70F => "draw", 0xE72A => "line-arrow", 0xE738 => "line", _ => null,
+        };
+
+        private static FrameworkElement MakeToolbarIcon(int glyph, ButtonArt? art, double glyphSize, double iconSize)
+        {
+            bool cut = Application.Current?.TryFindResource("CutPaper") is true;
+            if (cut && art?.Cut is { } own)
+            {
+                var drawing = own(iconSize);
+                drawing.HorizontalAlignment = HorizontalAlignment.Center;
+                drawing.VerticalAlignment = VerticalAlignment.Center;
+                return new Grid { Height = iconSize, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Children = { drawing } };
+            }
+            // A drawn icon sits in a glyph-sized box, so a thin stroke bar keeps its label on the
+            // same line as the glyph buttons' labels.
+            FrameworkElement? classic = art?.Classic(glyphSize);
+            if (classic != null) classic.VerticalAlignment = VerticalAlignment.Center;
+            return new CutIcon
+            {
+                Size = iconSize,
+                // A contrast theme has one color, which can't show the one that was picked.
+                Icon = art == null ? ToolbarIconName(glyph) : cut || art.Body == null ? art.Icon : null,
+                Body = art?.Body,
+                Source = classic as INamedIcon,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = classic != null
+                    ? new Grid { Height = glyphSize, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Children = { classic } }
+                    : new Glyph
+                    {
+                        Text = ToolbarGlyph(glyph),
+                        FontFamily = MdlFont,
+                        FontSize = glyphSize,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                    },
+            };
+        }
+
         /// <summary>
         /// The button's content. Nothing here sets Foreground - see the class comment: the
         /// active-view highlight works by setting Foreground on the button and relying on
@@ -209,26 +261,12 @@ namespace KillerShot.Shell
         /// The old code derived the icon size from the TEXT mode, which is exactly why the two
         /// could not be chosen separately.
         /// </summary>
-        private static object BuildToolbarContent(IconSize size, LabelMode mode, int glyph, string label, Func<double, FrameworkElement>? drawn = null)
+        private static object BuildToolbarContent(IconSize size, LabelMode mode, int glyph, string label, ButtonArt? art = null)
         {
-            double glyphSize = size == IconSize.Large ? GlyphLarge : GlyphSmall;
-
             if (mode == LabelMode.Only) return ToolbarCaption(label, CaptionBeside);
 
-            // A drawn icon sits in a glyph-sized box, so a thin stroke bar keeps its label on the
-            // same line as the glyph buttons' labels.
-            FrameworkElement? art = drawn?.Invoke(glyphSize);
-            if (art != null) art.VerticalAlignment = VerticalAlignment.Center;
-            FrameworkElement icon = art != null ? new Grid { Height = glyphSize, Children = { art } } : new Glyph
-            {
-                Text = ToolbarGlyph(glyph),
-                FontFamily = MdlFont,
-                FontSize = glyphSize,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
-            icon.HorizontalAlignment = HorizontalAlignment.Center;
-            icon.VerticalAlignment = VerticalAlignment.Center;
+            bool large = size == IconSize.Large;
+            var icon = MakeToolbarIcon(glyph, art, large ? GlyphLarge : GlyphSmall, large ? IconLarge : IconSmall);
 
             if (mode == LabelMode.None) return icon;
 
@@ -260,6 +298,9 @@ namespace KillerShot.Shell
         private static readonly Dictionary<IconSize, string> IconSizeGlyphs = new() { [IconSize.Small] = "\uE80A", [IconSize.Large] = "\uE8A9" };
         private static readonly Dictionary<LabelMode, string> LabelModeGlyphs = new()
             { [LabelMode.None] = "\uE894", [LabelMode.Beside] = "\uE8E4", [LabelMode.Under] = "\uE8E3", [LabelMode.Only] = "\uE8D2" };
+        // The kit's four pictures for them, which these codes don't stand for.
+        private static readonly Dictionary<LabelMode, string> LabelModeIcons = new()
+            { [LabelMode.None] = "label-none", [LabelMode.Beside] = "list", [LabelMode.Under] = "page-properties", [LabelMode.Only] = "letter" };
 
         /// <summary>
         /// The toolbar card: TWO groups of choices, icon size, then where the text goes. One flat list
@@ -290,7 +331,7 @@ namespace KillerShot.Shell
             yield return IconSizes.Select(s => new CardTile(IconSizeGlyphs[s.Size], Loc(s.LabelKey), s.Gesture, () => SetIconSize(s.Size),
                 false, _labelMode != LabelMode.Only) { Checked = s.Size == _iconSize, KeepsOpen = true });
             yield return LabelModes.Select(m => new CardTile(LabelModeGlyphs[m.Mode], Loc(m.LabelKey), m.Gesture, () => SetLabelMode(m.Mode))
-                { Checked = m.Mode == _labelMode, KeepsOpen = true });
+                { Checked = m.Mode == _labelMode, KeepsOpen = true, Icon = LabelModeIcons[m.Mode] });
         }
 
         /// <summary>The same choices as rows, for the More card's Toolbar flyout while the bar is hidden.</summary>

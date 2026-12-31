@@ -135,22 +135,21 @@ internal static class SelfTestUi
 
             var width = window.FindName("WidthBtn") as Button
                 ?? throw new InvalidOperationException("The Width toolbar button is missing.");
-            var bar = FindWidthBar(width.Content as DependencyObject
-                ?? throw new InvalidOperationException("The Width toolbar icon is missing."));
-            if (bar.RadiusX != 1 || bar.RadiusY != 1)
-                throw new InvalidOperationException("The modern Width toolbar icon lost its original corners.");
+            if (!HasLineIcon(width.Content as DependencyObject
+                ?? throw new InvalidOperationException("The Width toolbar icon is missing.")))
+                throw new InvalidOperationException("The modern Width toolbar icon isn't drawn as a Killer icon.");
 
             ThemeManager.Apply(Theme.SE98);
             await Application.Current.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-            if (bar.RadiusX != 0 || bar.RadiusY != 0)
-                throw new InvalidOperationException("The Width toolbar icon stayed rounded after switching to 98SE.");
+            if (HasLineIcon((DependencyObject)width.Content) || FindWidthBar((DependencyObject)width.Content) is not { RadiusX: 0, RadiusY: 0 })
+                throw new InvalidOperationException("The Width toolbar icon isn't the plain square line after switching to 98SE.");
 
             ThemeManager.Apply(Theme.Dark);
             await Application.Current.Dispatcher.InvokeAsync(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-            if (bar.RadiusX != 1 || bar.RadiusY != 1)
-                throw new InvalidOperationException("The Width toolbar icon did not restore modern corners.");
+            if (!HasLineIcon((DependencyObject)width.Content))
+                throw new InvalidOperationException("The Width toolbar icon did not become a Killer icon again.");
 
-            report = "Width toolbar corners follow Dark, 98SE, and Dark live theme switches: PASS";
+            report = "Width toolbar icon follows Dark, 98SE, and Dark live theme switches: PASS";
             code = 0;
         }
         catch (Exception ex) { report = ex.ToString(); }
@@ -161,6 +160,9 @@ internal static class SelfTestUi
         File.WriteAllText(Path.Combine(dir, "toolbar-theme-report.txt"), report);
         Application.Current.Shutdown(code);
     }
+
+    private static bool HasLineIcon(DependencyObject root) => root is Controls.LineIcon
+        || Enumerable.Range(0, VisualTreeHelper.GetChildrenCount(root)).Any(i => HasLineIcon(VisualTreeHelper.GetChild(root, i)));
 
     private static System.Windows.Shapes.Rectangle FindWidthBar(DependencyObject root)
     {

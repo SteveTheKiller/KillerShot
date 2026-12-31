@@ -115,23 +115,23 @@
                     <icons:SlideSwitch.Resources>
                         <DataTemplate x:Key="AlbumSideWords">
                             <StackPanel Orientation="Horizontal">
-                                <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
                                 <a11y:Glyph Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
                                             FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate x:Key="AlbumSideIcon">
-                            <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
                         </DataTemplate>
                         <DataTemplate x:Key="CameraSideWords">
                             <StackPanel Orientation="Horizontal">
-                                <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
                                 <a11y:Glyph Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
                                             FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate x:Key="CameraSideIcon">
-                            <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
                         </DataTemplate>
                         <!-- 98SE draws each side as a window button, pressed in while it's on. -->
                         <Style x:Key="ClassicSide" TargetType="RadioButton">
@@ -306,7 +306,7 @@
                         Style="{StaticResource TitleNameButton}" Margin="{DynamicResource CaptionSearchMargin}"
                         ToolTip="{DynamicResource Str_Btn_Library}">
                     <StackPanel Orientation="Horizontal">
-                        <a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/>
+                        <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/></kfc:CutIcon>
                         <TextBlock x:Name="TitleLibraryLabel" RenderTransform="{DynamicResource FileNameTransform}"
                                    FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
                                    TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
@@ -448,7 +448,7 @@
                                  Corners="{Binding CornerRadius, ElementName=ContentPane}"/>
                 <Border x:Name="ContentPane"
                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"
-                        Background="{DynamicResource ContentPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
+                        Background="{DynamicResource ContentPaneBrush}" icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}"
                         BorderThickness="{DynamicResource ContentPaneBaseBorderThickness}"
                         CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource ContentPaneMargin}">
                     <Grid x:Name="ContentPaneGrid">
@@ -486,7 +486,7 @@
                         <Border x:Name="ScenesHost" Margin="1" Visibility="Collapsed"/>
 
                         <Border x:Name="ContentPaneOutline" Panel.ZIndex="99" IsHitTestVisible="False"
-                                BorderBrush="{DynamicResource PaneBorderBrush}"
+                                icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}"
                                 BorderThickness="{DynamicResource ContentPaneOutlineThickness}"
                                 CornerRadius="{DynamicResource PanelCornerRadius}"/>
                         <Border Panel.ZIndex="100" IsHitTestVisible="False"
@@ -529,7 +529,7 @@
                             ToolTip="{DynamicResource Str_TT_QrReading}"/>
                     <!-- Shortcuts: a literal ? in Consolas at 22, the family's rail standard. -->
                     <Button x:Name="ShortcutsButton" Style="{StaticResource RailButton}"
-                            Click="ShortcutsButton_Click" Content="?" FontFamily="Consolas"
+                            Click="ShortcutsButton_Click" Content="?" FontFamily="Consolas" kfc:CutIcon.Named="help"
                             FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
                     <Button x:Name="LangButton" Style="{StaticResource RailButton}"
@@ -582,10 +582,12 @@
             <!-- KillerPDF's footer button styles, with the theme accent for hover and the checked
                  underline. FooterView.cs fills and syncs the view cell. -->
             <Border.Resources>
+                <!-- Taller where a cut piece has to show around an icon of 20 (FooterView.cs). -->
+                <sys:Double x:Key="FooterButtonHeight" xmlns:sys="clr-namespace:System;assembly=mscorlib">20</sys:Double>
                 <Style x:Key="FooterNavButton" TargetType="Button">
                     <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
                     <Setter Property="Width" Value="24"/>
-                    <Setter Property="Height" Value="20"/>
+                    <Setter Property="Height" Value="{DynamicResource FooterButtonHeight}"/>
                     <Setter Property="Padding" Value="0"/>
                     <Setter Property="Background" Value="Transparent"/>
                     <Setter Property="Foreground" Value="{DynamicResource TextFooter}"/>
@@ -599,7 +601,7 @@
                             <ControlTemplate TargetType="Button">
                                 <icons:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <kfc:CutIcon Size="20" Source="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></kfc:CutIcon>
                                 </icons:CutFace>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsKeyboardFocused" Value="True">
@@ -621,7 +623,7 @@
                 </Style>
                 <Style x:Key="FooterModeButton" TargetType="RadioButton">
                     <Setter Property="Width" Value="25"/>
-                    <Setter Property="Height" Value="20"/>
+                    <Setter Property="Height" Value="{DynamicResource FooterButtonHeight}"/>
                     <Setter Property="Padding" Value="0"/>
                     <Setter Property="Background" Value="Transparent"/>
                     <Setter Property="Foreground" Value="{DynamicResource TextFooter}"/>
@@ -637,8 +639,9 @@
                                 <icons:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                         BorderBrush="Transparent" BorderThickness="0,0,0,2"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                      Margin="0,3,0,0"/>
+                                    <kfc:CutIcon Size="20" Source="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,3,0,0"/>
+                                    </kfc:CutIcon>
                                 </icons:CutFace>
                                 <Border x:Name="Paper" IsEnabled="{DynamicResource CutPaper}" IsHitTestVisible="False"/>
                                 </Grid>
@@ -1418,7 +1421,7 @@
                                     </Border.Effect>
                                 </Border>
                                 <Border Background="{DynamicResource AboutPanelBrush}"
-                                        BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                        icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
                                     <Grid>
                                         <!-- The pane owns an opaque surface brush, so it must own
@@ -1581,7 +1584,7 @@
                                 </Border.Effect>
                             </Border>
                             <Border Background="{DynamicResource AboutPanelBrush}"
-                                    BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                    icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                     CornerRadius="{DynamicResource ControlCornerRadius}">
                                 <!-- Clipped to the pane's rounded inner edge (About.Extras.cs), so notes scrolling
                                      past the top and bottom stay inside the corners. -->
@@ -1665,7 +1668,7 @@
                         <Grid Margin="0,0,0,4">
                             <Border IsHitTestVisible="False" Background="{DynamicResource ListPaneBrush}"
                                     CornerRadius="{DynamicResource ControlCornerRadius}" Effect="{DynamicResource PaneShadowEffect}"/>
-                            <Border Background="{DynamicResource ListPaneBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                            <Border Background="{DynamicResource ListPaneBrush}" icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                     CornerRadius="{DynamicResource ControlCornerRadius}">
                                 <Grid>
                                 <!-- Grain lies under the rows so it never covers an album's name or details. -->
@@ -1715,7 +1718,7 @@
                         </Grid>
                         <!-- Album actions as card tiles, glyph over caption, the way the right-click cards show them. -->
                         <UniformGrid x:Name="AlbumTiles" Columns="4" Margin="0,0,0,6">
-                            <Button x:Name="AlbumOpenBtn" Style="{StaticResource CardQuickButton}" Content="&#xE8DA;" Tag="{DynamicResource Str_Lib_Open}"
+                            <Button x:Name="AlbumOpenBtn" Style="{StaticResource CardQuickButton}" Content="&#xE8DA;" kfc:CutIcon.Named="library" Tag="{DynamicResource Str_Lib_Open}"
                                     Margin="0,0,4,0" Click="AlbumOpen_Click"/>
                             <Button x:Name="AlbumRenameBtn" Style="{StaticResource CardQuickButton}" Content="&#xE8AC;" Tag="{DynamicResource Str_Lib_Rename}"
                                     Margin="0,0,4,0" Click="AlbumRename_Click"/>

@@ -51,7 +51,7 @@ public partial class MainWindow
                 if (!unit.Main.IsEnabled) return;
                 if (id == "save") Save();
                 else unit.Main.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, unit.Main));
-            })), false, unit.Main.IsEnabled) { Checked = isChecked, Id = id };
+            })), false, unit.Main.IsEnabled) { Checked = isChecked, Id = id, Icon = ToolbarIconName(unit.Glyph) };
         }
         var output = new[] { "copy", "save", "saveas", "print" }.Select(id => ToolbarAction(id));
         var history = new[] { ToolbarAction("undo"), ToolbarAction("redo") };
@@ -67,12 +67,14 @@ public partial class MainWindow
             Mark("selectall", "\uE8B3", "Str_KS_SelectAllMarks", "Str_Ctx_SelectAll", "Ctrl+A", _doc?.State.Items.IsEmpty == false, () => Editor.SelectAll()),
             Mark("delete", "\uE74D", "Str_KS_Delete", "Str_Lib_Delete", "Del", any, () => Editor.DeleteSelected()),
         };
-        CardTile Order(string id, string glyph, string key, string keys, int direction, bool all)
-            => new(glyph, Loc(key), keys, () => Editor.Reorder(direction, all)) { Id = id };
+        CardTile Order(string id, string glyph, string icon, string key, string keys, int direction, bool all)
+            => new(glyph, Loc(key), keys, () => Editor.Reorder(direction, all)) { Id = id, Icon = icon };
         CardTile[] layer =
         [
-            Order("front", "\uE74A", "Str_KS_BringToFront", "Ctrl+Shift+]", 1, true), Order("forward", "\uE70E", "Str_KS_BringForward", "Ctrl+]", 1, false),
-            Order("back", "\uE74B", "Str_KS_SendToBack", "Ctrl+Shift+[", -1, true), Order("backward", "\uE70D", "Str_KS_SendBackward", "Ctrl+[", -1, false),
+            Order("front", "\uE74A", "front", "Str_KS_BringToFront", "Ctrl+Shift+]", 1, true),
+            Order("forward", "\uE70E", "chevron-up", "Str_KS_BringForward", "Ctrl+]", 1, false),
+            Order("back", "\uE74B", "back", "Str_KS_SendToBack", "Ctrl+Shift+[", -1, true),
+            Order("backward", "\uE70D", "chevron-down", "Str_KS_SendBackward", "Ctrl+[", -1, false),
         ];
         // The tool in use is the filled tile, as in the More card.
         var tools = Enum.GetValues<ToolKind>().Select(tool => ToolbarAction(_toolbarUnits.Single(u => u.Main == ToolButton(tool)).Id, Editor.Tool == tool));

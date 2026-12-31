@@ -129,13 +129,12 @@ internal static class SceneArt
         var back = person
             ? Slant(Color.FromRgb(0x5B, 0x6B, 0x78), Color.FromRgb(0x2C, 0x35, 0x3D))
             : Slant(Color.FromRgb(0x3E, 0x44, 0x4B), Color.FromRgb(0x26, 0x2A, 0x2F));
-        var glyph = new FormattedText(((char)(person ? 0xE77B : GlyphOf(kind))).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-            new Typeface("Segoe MDL2 Assets"), 130, new SolidColorBrush(Color.FromArgb(0xC8, 0xE6, 0xEA, 0xEE)), 1);
         var visual = new DrawingVisual();
         using (var draw = visual.RenderOpen())
         {
             draw.DrawRectangle(back, null, new Rect(0, 0, 640, 360));
-            draw.DrawText(glyph, new Point((640 - glyph.Width) / 2, (360 - glyph.Height) / 2));
+            Controls.PaintedIcon.Draw(draw, ((char)(person ? 0xE77B : GlyphOf(kind))).ToString(), new Point(320, 180), 130, 144,
+                new SolidColorBrush(Color.FromArgb(0xC8, 0xE6, 0xEA, 0xEE)));
         }
         return Frame(visual, 640, 360);
     }

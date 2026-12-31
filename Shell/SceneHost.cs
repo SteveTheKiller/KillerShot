@@ -233,7 +233,7 @@ public partial class MainWindow
     private void SyncSceneActions(bool text = true)
     {
         if (_takePicture == null || _selfTimer == null || _recordScene == null || _cameraButton == null) return;
-        void Say(Button button, int? glyph, string name, string keys, bool enabled, Func<double, FrameworkElement>? drawn = null)
+        void Say(Button button, int? glyph, string name, string keys, bool enabled, ButtonArt? drawn = null)
         {
             if (glyph is { } icon) button.Content = BuildToolbarContent(IconSize.Small, text ? LabelMode.Beside : LabelMode.None, icon, name, drawn);
             button.ToolTip = ShortcutHints.WithHint(name, keys);
@@ -595,8 +595,8 @@ public partial class MainWindow
         int at = Studio.Set.Current?.Sources.IndexOf(source) ?? -1, last = (Studio.Set.Current?.Sources.Count ?? 0) - 1;
         menu.Items.Add(ShotCards.Grid(menu,
         [
-            new CardTile("", Loc("Str_KS_BringForward"), "Ctrl+]", () => ReorderSource(source, +1), false, at < last),
-            new CardTile("", Loc("Str_KS_SendBackward"), "Ctrl+[", () => ReorderSource(source, -1), false, at > 0),
+            new CardTile("", Loc("Str_KS_BringForward"), "Ctrl+]", () => ReorderSource(source, +1), false, at < last) { Icon = "chevron-up" },
+            new CardTile("", Loc("Str_KS_SendBackward"), "Ctrl+[", () => ReorderSource(source, -1), false, at > 0) { Icon = "chevron-down" },
             new CardTile("", Loc("Str_Card_DuplicateShort"), "Ctrl+D", () => DuplicateSource(source)),
             new CardTile(source.Visible ? "" : "", Loc(source.Visible ? "Str_Scene_Hide" : "Str_Scene_Show"), null, () => _scenesPage!.ToggleVisible(source))
                 { Drawing = source.Visible ? KillerFamily.Controls.IconDrawing.EyeOff : KillerFamily.Controls.IconDrawing.None },

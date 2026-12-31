@@ -12,6 +12,13 @@ internal static class MenuIcons
     /// <summary>How large a row's icon is. The words start 16 pixels in, so this leaves room between the two.</summary>
     internal const double Size = 12;
 
+    /// <summary>The Killer icons of the commands whose glyph means something else (CutIcon.cs).</summary>
+    private static readonly Dictionary<string, string> Named = new()
+    {
+        ["Str_Mode_Region"] = "region-new", ["Str_Tray_Open"] = "external-link", ["Str_Img_Resize"] = "resize", ["Str_Img_Margin"] = "margin-add",
+        ["Str_Dock_Left"] = "pane-left", ["Str_Dock_Right"] = "pane-right", ["Str_Dock_Top"] = "pane-top", ["Str_Dock_Bottom"] = "pane-bottom",
+    };
+
     private static bool _installed;
     private static readonly (string Key, int Glyph)[] Commands =
     [
@@ -65,12 +72,13 @@ internal static class MenuIcons
             else if (Is("Str_Img_FlipV")) item.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.FlipVertical, Size);
             else if (Is("Str_Toolbar_Hide")) item.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.HideBar, Size);
             // A command without a known glyph gets no icon; a stand-in gear made every unmapped item look like Settings.
-            int glyph = item.Icon == null && item.Header is string header
-                ? Commands.FirstOrDefault(c => LocaleManager.Loc(c.Key) == header).Glyph : 0;
+            var (key, glyph) = item.Icon == null && item.Header is string header
+                ? Commands.FirstOrDefault(c => LocaleManager.Loc(c.Key) == header) : default;
             // The resize presets are plain percentages, not localized commands.
-            if (glyph == 0 && item.Icon == null && item.Header is string percent && percent.EndsWith('%')) glyph = 0xE740;
+            if (glyph == 0 && item.Icon == null && item.Header is string percent && percent.EndsWith('%')) (key, glyph) = ("Str_Img_Resize", 0xE740);
             if (glyph != 0)
             {
+                if (Named.TryGetValue(key, out string? name)) KillerFamily.Controls.CutIcon.SetNamed(item, name);
                 var icon = new Glyph { Text = char.ConvertFromUtf32(glyph),
                     FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = Size, Width = Size, Height = Size,
                     VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };

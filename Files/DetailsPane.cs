@@ -41,6 +41,8 @@ public partial class FilesView
             && saved is >= 0 and <= 2 ? saved : 0;
         if (TryParseSize(Settings.Get("Files.DetailsPaneHeight"), out double height)) _detailsHeight = height;
         if (TryParseSize(Settings.Get("Files.DetailsPaneWidth"), out double width)) _detailsWidth = width;
+        Controls.SideArrow.NameIcon(NavBackBtn, "arrow-left", "arrow-right");
+        Controls.SideArrow.NameIcon(NavForwardBtn, "arrow-right", "arrow-left");
         ResultsList.SelectionChanged += (_, _) => UpdateDetailsPaneForSelection();
         DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneSize();
         ResultsList.SizeChanged += (_, _) => CorrectDetailsPaneSize();
@@ -68,6 +70,8 @@ public partial class FilesView
         bool open = DetailsPosition != 0;
         DetailsPaneBtn.Tag = open ? "on" : null;
         DetailsPaneGlyph.Data = Geometry.Parse(DetailsPosition switch { 1 => DetailsBottomIcon, 2 => DetailsRightIcon, _ => DetailsOffIcon });
+        var (icon, mirrored) = DetailsPosition switch { 1 => ("pane-bottom", "pane-bottom"), 2 => ("pane-right", "pane-left"), _ => ("pane-none", "pane-none") };
+        Controls.SideArrow.NameIcon(DetailsPaneBtn, icon, mirrored);
         // It shuts on the side it is on, and moves to its new one only then.
         if (!open && slide && DetailsPane.IsVisible)
         {

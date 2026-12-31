@@ -133,7 +133,7 @@ internal sealed class CaptureBar : Window
     private static StackPanel Label(string key, int glyph)
     {
         var label = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        label.Children.Add(new Glyph { Text = char.ConvertFromUtf32(glyph), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
+        label.Children.Add(new KillerFamily.Controls.CutIcon(char.ConvertFromUtf32(glyph), classicSize: 14) { Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center });
         label.Children.Add(new TextBlock { Text = LocaleManager.Loc(key), VerticalAlignment = VerticalAlignment.Center });
         return label;
     }

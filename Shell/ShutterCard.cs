@@ -73,6 +73,12 @@ internal sealed class ShutterCard
         _number.Margin = new Thickness(0);
         _number.FontSize = 34;
         _number.FontWeight = FontWeights.Normal;
+        if (_number.Parent is Border glass)
+        {
+            glass.Child = null;
+            glass.Child = new KillerFamily.Controls.CutIcon
+                { Size = 40, Child = _number, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        }
         if (Controls.Anim.Enabled && _curtain is { } curtain)
         {
             curtain.Visibility = Visibility.Visible;

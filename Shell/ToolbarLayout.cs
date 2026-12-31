@@ -339,6 +339,7 @@ namespace KillerShot.Shell
                     })), false, unit.Main.IsEnabled)
                 {
                     Checked = ToolOf(unit.Main) is { } tool ? tool == Editor.Tool : null,
+                    Icon = ToolbarIconName(unit.Glyph),
                     Drawing = target == RecordBtn ? KillerFamily.Controls.IconDrawing.RecordDot : KillerFamily.Controls.IconDrawing.None,
                 });
             }
@@ -379,15 +380,7 @@ namespace KillerShot.Shell
         private FrameworkElement ToolbarUnitIcon(string id, double size = 14)
         {
             ToolbarUnit unit = _toolbarUnits.First(u => u.Id == id);
-            FrameworkElement icon = DrawnIcon(unit.Main) is { } drawn ? drawn(size) : new KillerFamily.Accessibility.Glyph
-            {
-                Text = ToolbarGlyph(unit.Glyph),
-                FontFamily = MdlFont,
-                FontSize = size,
-            };
-            icon.HorizontalAlignment = HorizontalAlignment.Center;
-            icon.VerticalAlignment = VerticalAlignment.Center;
-            return icon;
+            return MakeToolbarIcon(unit.Glyph, DrawnIcon(unit.Main), size, IconSmall);
         }
 
         // ---- hide the toolbar ----
