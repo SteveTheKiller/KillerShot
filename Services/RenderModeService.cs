@@ -49,10 +49,11 @@ internal static class RenderModeService
         _ => RemoteControlDetected(),
     };
 
-    /// <summary>Applies the stored choice. Called at startup before any window exists.</summary>
+    /// <summary>Applies the stored choice. Called at startup before any window exists. A start that follows one the graphics
+    /// driver kept from drawing (Shell/DrawingGuard.cs) stays with the processor, whatever was chosen.</summary>
     public static void Apply()
     {
-        RenderOptions.ProcessRenderMode = UsesSoftware(Choice) ? RenderMode.SoftwareOnly : RenderMode.Default;
+        RenderOptions.ProcessRenderMode = KillerFamily.Shell.DrawingGuard.Again || UsesSoftware(Choice) ? RenderMode.SoftwareOnly : RenderMode.Default;
     }
 
     /// <summary>Stores and applies a new choice. Windows created after this use it; the open

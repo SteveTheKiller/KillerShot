@@ -62,6 +62,8 @@ public partial class App : Application
         Services.LayoutDirection.Install();
 
         // The motif cache builder: a windowless child the editor starts at idle priority (Controls/ThemeMotif.cs).
+        // Nobody would end one that a hung graphics driver keeps from drawing, so it tries that out first.
+        if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) KillerFamily.Shell.DrawingGuard.TryOut();
         if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
         {
             Shutdown(builderExit);
@@ -211,6 +213,8 @@ public partial class App : Application
         }
         // From here on this is the app itself: an exception nobody caught is logged and survived.
         CrashLog.Install(this);
+        // After a start that a hung graphics driver kept from drawing, this waits until that one is gone and its claim below with it.
+        _ = KillerFamily.Shell.DrawingGuard.Again;
         // --demo: a scratch library of real app screenshots (DemoMode.cs), beside a working copy.
         bool demo = DemoMode.TryEnter(e.Args);
 
@@ -236,6 +240,10 @@ public partial class App : Application
                 null, Timeout.Infinite, false);
         }
 
+        // The first drawing. A start that a hung graphics driver keeps from it ends and is tried once more without the graphics
+        // card (Shell/DrawingGuard.cs). Down here a second launch hands over without loading the driver.
+        KillerFamily.Shell.DrawingGuard.Watch(e.Args, "--open", KillerShot.Features.About.AboutController.StartArgument, "--demo", "/demo",
+            Services.FinishUpdate.FailedArgument);
         InitializeKit();
         var update = demo ? null : Features.About.UpdateResult.Take(e.Args);
         if (!demo) OfferInstallConflictRepair();

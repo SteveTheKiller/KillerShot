@@ -6,6 +6,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 
 ### Fixed
 - In 98SE with the toolbar hidden, KillerShot no longer hangs when its window is just wide enough for the Files tabs in the title bar.
+- On Windows, when the graphics driver hangs as KillerShot starts, KillerShot starts again without the graphics card instead of staying invisible and keeping the processor busy.
 - The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
 - In the color picker, Cancel and the words over the Hex field are no longer cut off in German, French, Spanish and other languages.
