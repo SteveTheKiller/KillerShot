@@ -277,6 +277,7 @@ namespace KillerShot.Controls
                     BorderThickness = new Thickness(2),
                     BorderBrush = Brushes.Transparent,
                     SnapsToDevicePixels = true,
+                    Stands = true,
                     Background = AccentStripBrush(family, accent, hex),
                     RenderTransformOrigin = KillerShot.Services.GradientPoint.At(0.5, 0.5),
                     RenderTransform = new ScaleTransform(),

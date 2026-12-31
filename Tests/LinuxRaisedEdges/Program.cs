@@ -76,7 +76,10 @@ internal static class Program
         T("Shell.ScenesPage").GetField("_settings", All)!.SetValue(scenes, new StackPanel { Width = 250 });
         var line = (Control)T("Shell.ScenesPage").GetMethod("Swatch", All)!.Invoke(scenes, [(Func<string>)(() => "#DD504B"), (Action<string>)(_ => { })])!;
         var page = new StackPanel { Spacing = 12, Margin = new Thickness(12), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left };
-        page.Children.AddRange([recording, review, (Control)line.Parent!, picker]);
+        // Vietnam's is red out to every corner, a color no page has.
+        var flag = (Control)T("Controls.LanguageFlags").GetMethod("Badge", All)!.Invoke(null, [Enum.Parse(T("Services.Locale"), "ViVN"), 18.0])!;
+        flag.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left;
+        page.Children.AddRange([flag, recording, review, (Control)line.Parent!, picker]);
         window.Content = page;
         Wait(300);
         Border Of(Control root, double height) => root.GetVisualDescendants().OfType<Border>().First(b => b.Child is null && b.Height == height);
@@ -96,11 +99,25 @@ internal static class Program
             using var frame = window.CaptureRenderedFrame()!;
             if (pictures != null) frame.Save(Path.Combine(pictures, theme + ".png"), new PngBitmapEncoderOptions());
             foreach (var (name, piece) in pieces) Judge(theme, name, piece, window, frame);
+            int corners = Corners(flag, window, frame);
+            Say($"{theme}: a language's flag is {(theme == "SE98" ? "round" : "a cut piece")}", theme == "SE98" ? corners == 0 : corners >= 3, corners + " of 4 corners are filled");
         }
         Console.WriteLine(_failed == 0 ? "PASS" : _failed + " FAILED");
         Directory.Delete(home, true);
         Environment.Exit(_failed);
         return _failed;
+    }
+
+    // How many of an 18px flag's corners aren't the page behind it, where a circle of that size leaves them free.
+    private static unsafe int Corners(Control flag, Window window, WriteableBitmap frame)
+    {
+        Point at = flag.TranslatePoint(new Point(0, 0), window)!.Value;
+        using var bits = frame.Lock();
+        nint start = bits.Address;
+        int row = bits.RowBytes;
+        uint Pixel(double x, double y) => *(uint*)((byte*)start + (int)(at.Y + y) * row + (int)(at.X + x) * 4);
+        uint page = Pixel(-4, -4);
+        return new[] { (1, 1), (16, 1), (1, 16), (16, 16) }.Count(c => Pixel(c.Item1, c.Item2) != page);
     }
 
     private static unsafe void Judge(string theme, string name, Border piece, Window window, WriteableBitmap frame)
