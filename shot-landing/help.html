@@ -45,16 +45,8 @@ html[dir="rtl"] .acc-head > span:first-child { margin-right: 0; margin-left: aut
 html[data-theme] body .content .acc-body .cli-demo { background-color: var(--panel); }
 html[data-theme="light"] .acc-body .cli-demo { color: var(--text); }
 html[data-theme="light"] .acc-body .cli-demo .arg { color: var(--text2); }
-.kbd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
-.kbd-col { min-width: 0; }
-.kbd-group { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; row-gap: 6px; align-items: baseline; margin-bottom: 22px; }
-.kbd-group h4 { grid-column: 1 / -1; font-family: var(--kt-font-section); font-size: 15px; letter-spacing: .5px; color: var(--accent); font-weight: normal; margin-bottom: 4px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
-html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
-.kbd-row { display: contents; }
-.kbd-row .k { font-family: Consolas, monospace; font-size: 12px; color: var(--text2); }
-html[dir="rtl"] .kbd-row .k { direction: ltr; text-align: right; }
-.kbd-row .d { font-size: 13px; color: var(--text); }
-@media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { overflow-wrap: anywhere; } }
+.kbd-group h4 { font-family: var(--kt-font-section); letter-spacing: .5px; color: var(--accent); font-weight: normal; }
+html[data-theme="light"] .help-cat { text-shadow: none; }
 @media (min-width: 766px) { .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
@@ -62,39 +54,19 @@ html[dir="rtl"] .kbd-row .k { direction: ltr; text-align: right; }
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
 @media (max-width: 765px) { .outline { display:flex; flex-direction:row; flex-wrap:wrap; padding:8px; gap:4px; } .outline a { border-left:0; border-radius:5px; padding:6px 10px; } .outline a.on { border-left:0; } }
-@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } }
-/* Interactive keyboard map, the treatment Killendar's technical page and KillerPDF's help page use,
-   driven by the binding table in Shell/ShortcutsOverlay.cs. Neon category colors match the app's
-   KsCat brushes, and the violet is lighter where a theme's keys are; layer tabs, and hover for the action. */
-.kbmap { --kc-file:#00fff9; --kc-view:#f222ff; --kc-nav:#c38aff; --kc-appt:#ffd319; --kc-help:#39ff14; margin: 6px 0 30px; }
-html:is([data-theme="ectoplasm"], [data-theme="delirium"], [data-theme="sepulchre"], [data-theme="mourning"]) .kbmap { --kc-nav:#d6aeff; }
-html:is([data-theme="decay"], [data-theme="malaise"]) .kbmap { --kc-nav:#dcbcff; }
-html[data-theme="hc"] .kbmap { --kc-nav:#a64dff; }
-html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav:#6a11cc; --kc-appt:#a67c00; --kc-help:#128c07; }
+@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } }
+/* Which group of shortcuts has which color. The map, the list and their looks are in landing-keys.css. The names on the keys
+   come from the app (generate-key-names.ps1). */
+html { --kc-file: var(--key-teal); --kc-view: var(--key-magenta); --kc-nav: var(--key-violet); --kc-appt: var(--key-yellow); --kc-help: var(--key-green); }
+.kbmap { margin: 6px 0 30px; }
 .kbmap-layers { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .kbmap-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .kbmap-layers button.on { color: var(--accent); border-color: var(--accent); }
-.kbmap-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-.kbmap-scroll { overflow: hidden; padding-top: 6px; direction: ltr; }
-.kbmap-board { display: inline-block; transform-origin: 0 0; }
-.kbmap-row { display: flex; margin-bottom: 4px; }
-.kb-key { flex: none; margin-right: 4px; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-family: Consolas, monospace; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 2px 3px; transition: transform .09s ease; }
-.kb-key .cap { font-size: 11.5px; line-height: 1; }
-.kb-key .act { font-size: 8.5px; line-height: 1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 2px; visibility: hidden; }
-.kb-key .act > span { display: inline; }
-.kb-key .act.scrolling { text-overflow: clip; }
-.kb-key .act.scrolling > span { display: inline-block; width: max-content; }
-.kb-key .bar { height: 3px; width: calc(100% - 6px); border-radius: 1.5px; visibility: hidden; }
-.kb-key.bound { border-color: var(--kc); }
-.kb-key.bound .act { visibility: visible; color: var(--kc); }
-.kb-key.bound .bar { visibility: visible; background: var(--kc); }
-.kb-key.bound:hover { transform: translateY(-3px); }
-.kb-key.mod-on { border-color: var(--accent); color: var(--accent); }
-.kbmap-detail { font-family: Consolas, monospace; font-size: 13px; color: var(--accent); min-height: 20px; margin-top: 10px; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=13">
 <link rel="stylesheet" href="landing-tab-pick.css?v=2">
 <link rel="stylesheet" href="landing-paper.css?v=1">
+<link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
 <body class="compact-sidebar sidebar-first" data-tabs="help">
 
@@ -380,6 +352,7 @@ html[data-theme="light"] .kbmap { --kc-file:#009e99; --kc-view:#a316b5; --kc-nav
 <div class="kbmap-scroll"><div class="kbmap-board" id="kbmapBoard"></div></div>
 <div class="kbmap-detail" id="kbmapDetail">&nbsp;</div>
 </div>
+<script src="key-names.js?v=1"></script>
 <script>
 (function(){
 // The layers mirror the binding table in Shell/ShortcutsOverlay.cs and the keys in Shell/Shortcuts.cs.
@@ -472,32 +445,27 @@ var KBROWS = [
 var MODS = { base:[], ctrl:['Ctrl','RCtrl'], alt:['Alt','RAlt'], shift:['Shift','RShift'], ctrlshift:['Ctrl','RCtrl','Shift','RShift'], altshift:['Alt','RAlt','Shift','RShift'] };
 var U = 46, board = document.getElementById('kbmapBoard'), detail = document.getElementById('kbmapDetail');
 var layer = 'base', keys = {}, hover = null;
-function startMarquee(h){   // a cut-off caption scrolls, marquee-style
-  var b = KBL[layer][h.id];
-  if (!b || !h.m.animate) return;
-  h.act.classList.add('scrolling');
-  var d = h.m.offsetWidth - h.act.clientWidth + 4;
-  if (d > 2) {
-    h.k._anim = h.m.animate([{transform:'translateX(0)'},{transform:'translateX(' + (getComputedStyle(h.act).direction === 'rtl' ? d : -d) + 'px)'}],
-      {duration: Math.max(600, d * 40), direction: 'alternate', iterations: Infinity, easing: 'linear', delay: 350});
-  } else { h.act.classList.remove('scrolling'); }
+// The line below the map has the whole sentence. The key itself has the short name the app gives it, or both names where it
+// does two things and they fit. A key without a name has only its stroke.
+function say(){
+  var b = hover && KBL[layer][hover];
+  detail.textContent = b ? (kbCategory(b[0]) + ' :: ' + kbText(b[1])) : ' ';
 }
-function stopMarquee(h){
-  if (h.k._anim) { h.k._anim.cancel(); h.k._anim = null; }
-  h.act.classList.remove('scrolling');
+function keyNames(id){
+  var lang = document.documentElement.getAttribute('lang') || 'en';
+  return [].concat(KEY_NAMES.keys[layer][id] || []).map(function(name){
+    return (KEY_NAMES.names[name][lang] || KEY_NAMES.names[name].en).replace('{0}', id.slice(1)); });
 }
-function describe(b){ return b ? (kbCategory(b[0]) + ' :: ' + kbText(b[1])) : ' '; }
 KBROWS.forEach(function(row){
   var r = document.createElement('div'); r.className = 'kbmap-row';
   row.forEach(function(c){
     if (!c[0]) { var g = document.createElement('div'); g.style.cssText = 'flex:none;width:' + (U * c[1]) + 'px'; r.appendChild(g); return; }
     var k = document.createElement('div'); k.className = 'kb-key'; k.style.width = (U * c[2] - 4) + 'px';
-    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span><span class="bar"></span>';
+    k.innerHTML = '<span class="cap"></span><span class="act" dir="auto"><span></span></span>';
     k.firstChild.innerHTML = c[1];
-    var id = c[0], act = k.querySelector('.act'), m = act.firstChild;
-    k._h = { k: k, act: act, m: m, id: id };
-    k.addEventListener('mouseenter', function(){ hover = k._h; startMarquee(k._h); detail.textContent = describe(KBL[layer][id]); });
-    k.addEventListener('mouseleave', function(){ stopMarquee(k._h); hover = null; detail.textContent = ' '; });
+    var id = c[0];
+    k.addEventListener('mouseenter', function(){ hover = id; say(); });
+    k.addEventListener('mouseleave', function(){ hover = null; say(); });
     keys[id] = k; r.appendChild(k);
   });
   board.appendChild(r);
@@ -506,11 +474,16 @@ function paint(){
   Object.keys(keys).forEach(function(id){
     var k = keys[id], b = KBL[layer][id];
     k.classList.toggle('bound', !!b);
-    if (b) { k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')'); k.querySelector('.act').firstChild.textContent = kbText(b[1]); }
+    if (b) {
+      var act = k.querySelector('.act'), names = keyNames(id);
+      k.style.setProperty('--kc', 'var(--kc-' + b[0] + ')');
+      act.dataset.shorter = names.length > 1 ? names[0] : '';
+      act.firstChild.textContent = names.join(' / ');
+    }
     k.classList.toggle('mod-on', MODS[layer].indexOf(id) >= 0);
   });
   document.querySelectorAll('.kbmap-layers button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-kblayer') === layer); });
-  if (hover) { stopMarquee(hover); startMarquee(hover); detail.textContent = describe(KBL[layer][hover.id]); }
+  say();
 }
 document.querySelectorAll('.kbmap-layers button').forEach(function(b){
   b.addEventListener('click', function(){ layer = b.getAttribute('data-kblayer'); paint(); });
@@ -538,19 +511,10 @@ document.addEventListener('kshot-languagechange', function(){
   paint();
 });
 paint();
-// Scale the board down to the column width instead of scrolling, like the app's Viewbox.
-function fit(){
-  var wrap = board.parentNode;
-  board.style.transform = ''; wrap.style.height = '';
-  var s = wrap.clientWidth / board.offsetWidth;
-  if (s < 1) { board.style.transform = 'scale(' + s + ')'; wrap.style.height = (board.offsetHeight * s + 6) + 'px'; }
-}
-fit();
-window.addEventListener('resize', fit);
 })();
 </script>
 <div class="kbd-cols"><div class="kbd-col">
-<div class="kbd-group"><h4 data-i18n="hk_global">Anywhere in Windows</h4>
+<div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="hk_global">Anywhere in Windows</h4>
 <div class="kbd-row"><span class="k">Print Screen</span><span class="d" data-i18n="hk_last">Capture a region</span></div>
 <div class="kbd-row"><span class="k">Alt + Print Screen</span><span class="d" data-i18n="hk_win">Capture the active window</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Print Screen</span><span class="d" data-i18n="hk_mon">Capture the monitor under the mouse</span></div>
@@ -559,7 +523,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + Alt + Print Screen</span><span class="d" data-i18n="hs_repeat">Repeat last region</span></div>
 <div class="kbd-row"><span class="k">Pause</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hk_tools">Tools</h4>
+<div class="kbd-group" style="--kc:var(--kc-nav)"><h4 data-i18n="hk_tools">Tools</h4>
 <div class="kbd-row"><span class="k">V</span><span class="d" data-i18n="hk_v">Select and move</span></div>
 <div class="kbd-row"><span class="k">P</span><span class="d" data-i18n="hk_p">Pen</span></div>
 <div class="kbd-row"><span class="k">H</span><span class="d" data-i18n="hk_h">Highlighter</span></div>
@@ -574,7 +538,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">N</span><span class="d" data-i18n="hs_step">Numbered step</span></div>
 <div class="kbd-row"><span class="k">B</span><span class="d" data-i18n="hs_callout">Callout</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hk_file">File</h4>
+<div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="hk_file">File</h4>
 <div class="kbd-row"><span class="k">Ctrl + N</span><span class="d" data-i18n="hk_new">Capture a region</span></div>
 <div class="kbd-row"><span class="k">Ctrl + R</span><span class="d" data-i18n="hk_record">Start or stop a video recording</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + R</span><span class="d" data-i18n="hk_recpause">Pause or resume a recording</span></div>
@@ -597,7 +561,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + Delete</span><span class="d" data-i18n="hs_discard">Discard</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + X</span><span class="d" data-i18n="hs_exit">Exit</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hs_library">Library</h4>
+<div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="hs_library">Library</h4>
 <div class="kbd-row"><span class="k">Ctrl + Shift + L</span><span class="d" data-i18n="hs_library">Library</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + N</span><span class="d" data-i18n="hs_newcol">New collection</span></div>
 <div class="kbd-row"><span class="k">Ctrl + M</span><span class="d" data-i18n="hs_moveto">Move to</span></div>
@@ -606,7 +570,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Delete</span><span class="d" data-i18n="hs_delcapture">Delete the selected capture; a folder file goes to the Recycle Bin</span></div>
 </div>
 </div><div class="kbd-col">
-<div class="kbd-group"><h4 data-i18n="hk_edit">Edit</h4>
+<div class="kbd-group" style="--kc:var(--kc-appt)"><h4 data-i18n="hk_edit">Edit</h4>
 <div class="kbd-row"><span class="k">Ctrl + Z</span><span class="d" data-i18n="hk_undo">Undo</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Y / Ctrl + Shift + Z</span><span class="d" data-i18n="hk_redo">Redo</span></div>
 <div class="kbd-row"><span class="k">Delete / Backspace</span><span class="d" data-i18n="hk_del">Delete the selected mark</span></div>
@@ -631,7 +595,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Ctrl + M</span><span class="d" data-i18n="hs_margin">Add margin</span></div>
 <div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-i18n="hs_trim">Trim plain border</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hk_view">View</h4>
+<div class="kbd-group" style="--kc:var(--kc-view)"><h4 data-i18n="hk_view">View</h4>
 <div class="kbd-row"><span class="k">Ctrl + 0</span><span class="d" data-i18n="hk_fit">Fit to the window</span></div>
 <div class="kbd-row"><span class="k">Ctrl + 1</span><span class="d" data-i18n="hk_100">Actual size (100%)</span></div>
 <div class="kbd-row"><span class="k">Ctrl + plus / minus</span><span class="d" data-i18n="hk_zoom">Zoom in and out</span></div>
@@ -658,7 +622,7 @@ window.addEventListener('resize', fit);
 <div class="kbd-row"><span class="k">Alt + drag</span><span class="d" data-i18n="hk_altmove">Move the window</span></div>
 <div class="kbd-row"><span class="k">Alt + right-drag</span><span class="d" data-i18n="hk_altresize">Resize the window from the nearest edge or corner</span></div>
 </div>
-<div class="kbd-group"><h4 data-i18n="hk_help">Help</h4>
+<div class="kbd-group" style="--kc:var(--kc-help)"><h4 data-i18n="hk_help">Help</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="hk_f1">Keyboard shortcuts, as a list or a keyboard map</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="hk_f12">About KillerShot</span></div>
 <div class="kbd-row"><span class="k">Ctrl + ,</span><span class="d" data-i18n="hk_appsettings">App Settings</span></div>
@@ -730,5 +694,6 @@ window.addEventListener('resize', fit);
 })();
 </script>
 <script src="landing-fade.js?v=1"></script>
+<script src="landing-keys.js?v=1"></script>
 </body>
 </html>
