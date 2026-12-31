@@ -62,7 +62,8 @@ internal static class Program
         void Toolbar(bool hidden) => Parts.Run(window, "SetToolbarHidden", hidden, true);
         void Search(bool open) => Parts.Run(window, "SetTitleSearchExpanded", open, false, true);
         bool Folded() => (bool)Parts.Get(dock, "IsMinimized");
-        double Side() => (double)window.GetValue((AvaloniaProperty)Parts.GetStatic(window.GetType(), "SlideProperty"))!;
+        // Where the switch's piece ends, as a share of its track: 1 on the camera, less on the album and on its way.
+        double Side() => (((double Start, double End)?)Parts.Run(Parts.Get(window, "SideSwitch"), "Span"))?.End ?? -1;
         Window AppSettings()
         {
             Parts.Run(window, "ShowAppSettings");
