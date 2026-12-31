@@ -233,6 +233,7 @@ namespace KillerShot.Shell
             return new CutIcon
             {
                 Size = iconSize,
+                KeepsRoom = true,   // an icon the font has is smaller, and its caption would stand higher than the others
                 // A contrast theme has one color, which can't show the one that was picked.
                 Icon = art == null ? ToolbarIconName(glyph) : cut || art.Body == null ? art.Icon : null,
                 Body = art?.Body,
