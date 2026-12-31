@@ -10,4 +10,5 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
 </Project>

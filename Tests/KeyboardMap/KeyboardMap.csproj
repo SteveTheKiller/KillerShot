@@ -13,4 +13,5 @@
     <!-- Without the app's manifest every screen has a scale of 100%. -->
     <ApplicationManifest>..\..\app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
 </Project>

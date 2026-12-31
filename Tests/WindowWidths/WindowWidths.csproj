@@ -12,4 +12,5 @@
     <Nullable>enable</Nullable>
     <ApplicationManifest>..\..\app.manifest</ApplicationManifest>
   </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
 </Project>

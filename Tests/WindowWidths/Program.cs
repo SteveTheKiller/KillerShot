@@ -39,10 +39,10 @@ internal static class WindowWidths
         string own = Directory.CreateDirectory(args[1]).FullName;
         _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", Any) != null).GetMethod("UseFolder", Any)!.Invoke(null, [own]);
         Call(null, T("Services.CaptureLibrary"), "UseFolder", Path.Combine(own, "library"));
-        // Its resources only: nothing calls Run, so there is no startup, no tray and no window.
+        // Its resources only: QuietApp takes the startup away, so there is no startup, no tray and no window.
         foreach (var owner in new[] { typeof(Application), typeof(System.Windows.Navigation.BaseUriHelper) })
             owner.GetField("_resourceAssembly", Any)?.SetValue(null, _app);
-        var app = (Application)Activator.CreateInstance(T("App"))!;
+        var app = QuietApp.Create(T("App"));
         app.GetType().GetMethod("InitializeComponent")!.Invoke(app, null);
         Call(null, T("Services.AppTheme"), "Configure");
         Call(null, T("App"), "InitializeKit");

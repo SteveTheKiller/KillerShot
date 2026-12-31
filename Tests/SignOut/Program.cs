@@ -31,8 +31,8 @@ internal static class SignOut
         T("Services.CaptureLibrary").GetMethod("UseFolder", Any)!.Invoke(null, [Path.Combine(own, "library")]);
         foreach (var owner in new[] { typeof(Application), typeof(System.Windows.Navigation.BaseUriHelper) })
             owner.GetField("_resourceAssembly", Any)?.SetValue(null, app);
-        // Its state only: nothing calls Run or turns the message loop, so there is no startup, no tray and no window.
-        object running = Activator.CreateInstance(T("App"))!;
+        // Its state only: QuietApp takes the startup away, so there is no tray and no window.
+        object running = QuietApp.Create(T("App"));
 
         Say("KillerShot answers Windows when it signs out",
             T("App").GetMethod("OnSessionEnding", Any | BindingFlags.DeclaredOnly) != null);

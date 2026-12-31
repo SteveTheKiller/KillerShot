@@ -84,10 +84,10 @@ internal static class RightToLeftNumbers
             Path.Combine(folder, new AssemblyName(e.Name).Name + ".dll") is var path && File.Exists(path) ? Assembly.LoadFrom(path) : null;
         _app = Assembly.LoadFrom(dll);
         _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", Any) != null).GetMethod("UseFolder", Any)!.Invoke(null, [Directory.CreateDirectory(args[1]).FullName]);
-        // Its resources only: nothing calls Run, so there is no startup, no tray and no window.
+        // Its resources only: QuietApp takes the startup away, so there is no startup, no tray and no window.
         foreach (var owner in new[] { typeof(Application), typeof(System.Windows.Navigation.BaseUriHelper) })
             owner.GetField("_resourceAssembly", Any)?.SetValue(null, _app);
-        var running = Activator.CreateInstance(T("App"))!;
+        var running = QuietApp.Create(T("App"));
         running.GetType().GetMethod("InitializeComponent")!.Invoke(running, null);
         T("Services.AppTheme").GetMethod("Configure", Any)!.Invoke(null, null);
         T("App").GetMethod("InitializeKit", Any)!.Invoke(null, null);
