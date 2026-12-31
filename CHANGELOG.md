@@ -5,10 +5,16 @@
 KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Linux no longer closes when you pick a collection in the toolbar.
 
 ### Fixed
+- On Windows, KillerShot asks about unsaved edits when you sign out or shut down.
 - On Linux, picking a collection in the toolbar's list no longer closes KillerShot.
+- On Linux, captures that several commands add to the album at the same moment are all kept.
+- On Linux, deleting a picture removes the right one when two names differ only in capital letters.
 - On Windows, when the graphics driver hangs at the start, KillerShot starts again without the graphics card.
 - On a Windows screen at 125%, an open picture no longer keeps the processor busy at some window sizes.
 - In 98SE with the toolbar hidden, KillerShot no longer hangs at certain window widths.
+- On Linux without a desktop keyring, you can make a new album.
+- On Windows, a scrolling capture, pause or resume from the command line no longer brings KillerShot's window into the picture.
+- A transparent picture saved as a JPEG is white where it was clear, not black.
 - The list of windows you can capture leaves out the hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
 - QR codes with an authenticator sign-in or text encrypted in KillerTools can be read and copied, and a blocked link says why.
