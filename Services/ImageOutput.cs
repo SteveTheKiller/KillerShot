@@ -80,8 +80,31 @@ internal static class ImageOutput
             ".png" => new PngBitmapEncoder(),
             _ => throw new NotSupportedException("Image output requires a PNG or JPEG extension."),
         };
-        encoder.Frames.Add(BitmapFrame.Create(bmp));
+        encoder.Frames.Add(BitmapFrame.Create(encoder is JpegBitmapEncoder ? OnWhite(bmp) : bmp));
         return encoder;
+    }
+
+    /// <summary>A JPEG can't be transparent and would show whatever color hides under a clear pixel, mostly black. So the
+    /// picture is laid on white. One without such pixels is returned as it is.</summary>
+    private static BitmapSource OnWhite(BitmapSource bmp)
+    {
+        var bgra = System.Windows.Media.PixelFormats.Bgra32;
+        int w = bmp.PixelWidth, h = bmp.PixelHeight, stride = checked(w * 4);
+        var px = new byte[checked(stride * h)];
+        (bmp.Format == bgra ? bmp : new FormatConvertedBitmap(bmp, bgra, null, 0)).CopyPixels(px, stride, 0);
+        bool clear = false;
+        for (int i = 3; i < px.Length; i += 4)
+        {
+            int a = px[i];
+            if (a == 255) continue;
+            clear = true;
+            for (int c = i - 3; c < i; c++) px[c] = (byte)((px[c] * a + 255 * (255 - a) + 127) / 255);
+            px[i] = 255;
+        }
+        if (!clear) return bmp;
+        var white = BitmapSource.Create(w, h, bmp.DpiX, bmp.DpiY, bgra, null, px, stride);
+        white.Freeze();
+        return white;
     }
 
     public static bool CanSaveInPlace(string path)

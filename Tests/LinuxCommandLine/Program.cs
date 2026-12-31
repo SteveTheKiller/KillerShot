@@ -128,6 +128,13 @@ internal static class Program
             Check("the answer names the new format and the quality", steps == "convert jpg, quality 20" && Jpeg(small), steps);
             steps = Steps(Edit(jpg, "--quality", "20", "--json"));
             Check("a JPEG is saved again at a lower quality", steps == "quality 20" && Jpeg(Path.Combine(folder, "b edited.jpg")), steps);
+            // A JPEG can't be transparent, so what was clear is white in it, exactly as a white picture is. It came out black.
+            string clear = Path.Combine(folder, "clear.png"), white = Path.Combine(folder, "white.png");
+            File.WriteAllBytes(clear, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAADUlEQVR42mNgGAUgAAABCAABXbcZDQAAAABJRU5ErkJggg=="));
+            File.WriteAllBytes(white, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAD0lEQVR42mP4TwAwjAwFAIS1/wHNOWXHAAAAAElFTkSuQmCC"));
+            steps = Steps(Edit(clear, "--out", clear + ".jpg", "--json")) + " and " + Steps(Edit(white, "--out", white + ".jpg", "--json"));
+            Check("a clear picture is white as a JPEG", Jpeg(clear + ".jpg") && Jpeg(white + ".jpg") &&
+                File.ReadAllBytes(clear + ".jpg").AsSpan().SequenceEqual(File.ReadAllBytes(white + ".jpg")), steps);
             steps = Steps(Edit(png, "--flip", "h", "--quality", "20", "--json"));
             Check("a quality a PNG has no use for isn't named", steps == "flip horizontal", steps);
             steps = Steps(Edit(png, "--quality", "20"));

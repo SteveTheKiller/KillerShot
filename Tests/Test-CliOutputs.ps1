@@ -51,6 +51,18 @@ try {
     }
     Write-Output 'PASS: edit saves a PNG as a JPEG with nothing else done to it'
 
+    # The source is clear all over, and a JPEG can't be. It came out black.
+    $stream = [IO.File]::OpenRead($jpg)
+    try {
+        $shown = [Windows.Media.Imaging.BitmapDecoder]::Create($stream, 'None', 'OnLoad').Frames[0]
+        $gray = [Windows.Media.Imaging.FormatConvertedBitmap]::new($shown, [Windows.Media.PixelFormats]::Gray8, $null, 0)
+        $dot = [byte[]]::new(1)
+        $gray.CopyPixels([Windows.Int32Rect]::new(8, 8, 1, 1), $dot, 1, 0)
+    }
+    finally { $stream.Dispose() }
+    if ($dot[0] -lt 250) { throw "A clear PNG saved as a JPEG has gray $($dot[0]) where it was clear, not white." }
+    Write-Output 'PASS: what is clear in a PNG is white in the JPEG'
+
     # The README's way to read an exit code from a script.
     $run = Start-Process $app -ArgumentList '--cli', 'qr', (Join-Path $work 'missing.png'), '--json' -Wait -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $work 'qr.json') -RedirectStandardError (Join-Path $work 'qr.err')
