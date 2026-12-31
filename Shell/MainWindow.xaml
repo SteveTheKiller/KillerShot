@@ -886,21 +886,20 @@
                             <StackPanel Margin="{DynamicResource AboutBodyMargin}">
                                 <TextBlock Text="{DynamicResource Str_CS_Title}" theme:HeadingAccent.Enabled="True"
                                            FontFamily="{DynamicResource HeadingFont}" FontSize="14" FontWeight="Bold" Margin="0,4,0,12"/>
-                                <!-- Four tabs, the family's segmented toggle. Every page stays laid out in one cell, so
+                                <!-- Four tabs on the kit's sliding switch. Every page stays laid out in one cell, so
                                      the card keeps the tallest page's size and never jumps (CaptureSettingsPanel.cs ShowSettingsPage). -->
-                                <Border Background="{DynamicResource MenuHoverBrush}" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                        Padding="2" Margin="0,0,0,12" HorizontalAlignment="Left">
+                                <icons:SlideSwitch x:Name="SettingsTabs" Margin="0,0,0,12">
                                     <StackPanel Orientation="Horizontal">
-                                        <RadioButton GroupName="CsPages" Tag="CsPageShortcuts" IsChecked="True" Style="{StaticResource CardSegment}"
+                                        <RadioButton GroupName="CsPages" Tag="CsPageShortcuts" IsChecked="True"
                                                      Content="{DynamicResource Str_CS_TabShortcuts}" Checked="SettingsPage_Checked"/>
-                                        <RadioButton GroupName="CsPages" Tag="CsPageAfter" Style="{StaticResource CardSegment}"
+                                        <RadioButton GroupName="CsPages" Tag="CsPageAfter"
                                                      Content="{DynamicResource Str_CS_TabAfter}" Checked="SettingsPage_Checked"/>
-                                        <RadioButton GroupName="CsPages" Tag="CsPageOutput" Style="{StaticResource CardSegment}"
+                                        <RadioButton GroupName="CsPages" Tag="CsPageOutput"
                                                      Content="{DynamicResource Str_CS_TabOutput}" Checked="SettingsPage_Checked"/>
-                                        <RadioButton GroupName="CsPages" Tag="CsPageCapture" Style="{StaticResource CardSegment}"
+                                        <RadioButton GroupName="CsPages" Tag="CsPageCapture"
                                                      Content="{DynamicResource Str_CS_TabCapture}" Checked="SettingsPage_Checked"/>
                                     </StackPanel>
-                                </Border>
+                                </icons:SlideSwitch>
                                 <Grid x:Name="SettingsColumns" Width="420">
                                     <StackPanel x:Name="CsPageShortcuts">
                                         <TextBlock Text="{DynamicResource Str_CS_Shortcuts}" Style="{StaticResource CsHeading}"/>

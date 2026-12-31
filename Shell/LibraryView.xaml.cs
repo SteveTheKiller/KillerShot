@@ -620,6 +620,7 @@ namespace KillerShot.Shell
             };
             title.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             title.SetResourceReference(TextBlock.FontFamilyProperty, "HeadingFont");
+            KillerFamily.Theming.Marker.SetEnabled(title, true);
             var detail = new TextBlock { Text = row.Detail, FontSize = 11, Margin = new Thickness(10, 0, 0, 2), VerticalAlignment = VerticalAlignment.Bottom };
             detail.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             var line = new CollectionHeader { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 14, 0, 8) };

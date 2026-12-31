@@ -145,9 +145,10 @@
                     <ControlTemplate TargetType="ItemsControl">
                         <!-- The family's edge shadows show while rows lie past an edge. Only side
                              padding here: the viewer applies it outside the scrolling rows, so top
-                             or bottom padding clipped the rows short of the pane's edges. -->
+                             or bottom padding clipped the rows short of the pane's edges. The rows keep 8
+                             more to their left themselves, where a heading's stroke runs out. -->
                         <ScrollViewer x:Name="RowsScroll" Focusable="False" HorizontalScrollBarVisibility="Disabled"
-                                      VerticalScrollBarVisibility="Auto" Padding="16,0,8,0"
+                                      VerticalScrollBarVisibility="Auto" Padding="8,0,8,0"
                                       Style="{StaticResource ShadowScrollViewer}">
                             <ItemsPresenter/>
                         </ScrollViewer>
@@ -160,7 +161,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <local:LibraryRowHost/>
+                        <local:LibraryRowHost Margin="8,0,0,0"/>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
