@@ -87,7 +87,12 @@ namespace KillerShot.Shell
                 if (_syncing || _picker.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
                 _followFolderPath = null;
                 _source = tag;
+#if WINDOWS
                 Load(keepCurrent: true);
+#else
+                // Load fills this list again, and Avalonia still reads it until the choice is made.
+                Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() => Load(keepCurrent: true)));
+#endif
             };
             _flow = new CoverFlow { ThumbnailSource = CaptureLibrary.RequestThumb, DeferHiddenLoading = true, Describe = LibraryView.Describe, ViewHeight = 1.2, AlignTop = true };
             _flow.SelectionChanged += () => { if (!_syncing) QueueOpen(_flow.SelectedItem); };

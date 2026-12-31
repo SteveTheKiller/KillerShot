@@ -69,6 +69,36 @@ internal static class Program
             for (int i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
         }
 
+        // Picking a collection in the toolbar's list fills that list again. It must not do so while the click still chooses. A long
+        // name makes the list wider, and then the toolbar has to be fitted again.
+        Parts.RunStatic(T("Services.CaptureLibrary"), "CreateCollection", "Screenshots for the big newsletter in January", null, null);
+        window.Width = 900;
+        Wait(1500);
+        Exception? thrown = null;
+        Dispatcher.UIThread.UnhandledException += (_, e) => { thrown = e.Exception; e.Handled = true; };
+        var picker = (ComboBox)Parts.Need(Parts.Need(window.FindControl<ContentControl>("ToolbarCollectionHost")).Content);
+        int entries = picker.Items.Count;
+        for (int i = 0; i < entries && thrown == null; i++)
+        {
+            picker.IsDropDownOpen = true;
+            Wait(200);
+            var entry = (ComboBoxItem)Parts.Need(picker.Items[i]);
+            string name = (string)Parts.Need(entry.Content);
+            var card = Parts.Need(TopLevel.GetTopLevel(entry));
+            var middle = entry.TranslatePoint(new Point(entry.Bounds.Width / 2, entry.Bounds.Height / 2), card) ?? throw new InvalidOperationException("the entry has no place");
+            card.MouseMove(middle);
+            card.MouseDown(middle, MouseButton.Left);
+            card.MouseUp(middle, MouseButton.Left);
+            Wait(400);
+            string shown = (picker.SelectedItem as ComboBoxItem)?.Content as string ?? "nothing";
+            Say($"a click on {name} in the toolbar's list picks it ({shown}, {picker.Items.Count} entries{(thrown == null ? "" : ", " + thrown.GetType().Name)})", thrown == null && shown == name && picker.Items.Count == entries);
+            double Left(Control one) => one.TranslatePoint(default, window)?.X ?? throw new InvalidOperationException(one.Name + " has no place");
+            double end = Left(picker) + picker.Bounds.Width;
+            var after = Parts.Need(window.FindControl<Panel>("RightBar")).Children.Append(Parts.Need(window.FindControl<Control>("MoreBtn"))).Where(c => c.IsEffectivelyVisible).ToArray();
+            Say($"and no button is under the list or past the window's edge ({end:0} to {after.Min(Left):0}, {after.Max(c => Left(c) + c.Bounds.Width):0} of {window.Bounds.Width:0})",
+                after.Min(Left) >= end && after.All(c => Left(c) + c.Bounds.Width <= window.Bounds.Width));
+        }
+
         Directory.Delete(home, true);
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} FAILED");
         return _failed;
@@ -80,6 +110,7 @@ internal static class Program
             var method = Parts.Need(typeof(HeadlessWindowExtensions).Assembly.GetType("Avalonia.Headless.IHeadlessWindow")?.GetMethod(what));
             method.Invoke(input, [at, MouseButton.Right, what == "MouseDown" ? RawInputModifiers.RightMouseButton : RawInputModifiers.None]);
         }
+        void Wait(int ms) => Dispatcher.UIThread.MainLoop(new CancellationTokenSource(ms).Token);
         // The app's own loop, a piece at a time, until something is there.
         X Until<X>(Func<X?> seen) where X : class
         {
