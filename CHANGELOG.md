@@ -18,10 +18,10 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 - On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
 
 ### Changed
-- Buttons, tabs, menus and whatever is picked look cut from paper by hand and rise a little under the mouse, in every theme but 98SE.
+- Buttons, tabs, menus and whatever is picked look cut from paper by hand and rise a little under the mouse, and windows and cards have square corners, in every theme but 98SE.
 - The icons beside the album are larger and sharper and come in three sizes, picked on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
-- Headings and the names of your collections stand on a marker stroke, in every theme but 98SE.
+- Headings, the open folder tab and the names of your collections stand on a marker stroke, in every theme but 98SE.
 
 ### Added
 - KillerShot speaks Dutch and Thai.

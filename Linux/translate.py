@@ -35,13 +35,13 @@ linux_wording()
 # The styles KillerShot uses. The kit writes ScrollBar, ToolTip, Separator, the menus, the two scroll viewers and Slider by
 # hand, so their WPF versions stay behind. The calendar styles serve only a Windows self-test.
 CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCaptionWidth','CardLabel','CardMenu','CardQuickButton','CardSegment',
- 'CardSlot','CardToggle','CheckBox','ChromeButton','ChromeCloseButton','ColHeaderBtn','ComboBox','ComboBoxItem','DangerRed',
+ 'CardSlot','CardToggle','CheckBox','ChromeButton','ChromeCloseButton','ColHeaderBtn','ComboBox','ComboBoxItem','DangerCloseButton','DangerRed',
  'DarkPasswordBox','PasswordBox','DarkTextBox','DetailsTemplate','DialogCard','DialogPickerTextBox','FlyoutCard','FlyoutGrain','FolderTreeItem','FolderTreeView','GrainTileBrush',
  'GrungeCalendarNavButton','IconTemplate','IsGlyphContent',
  'IsLastChild','KsToggle','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',
  'PickerMeta','PickerName','PickerPlaceRow','PickerRow','PickerRowContent','PickerViewBtn','PrimaryButton','RadioButton','RailButton','SmallGlyphButton','RowTemplate',
  'ScrollBottomCue','ScrollBottomCueBrush','ScrollCueBase','ScrollLeftCue','ScrollLeftCueBrush','ScrollRightCue','ScrollTopCue',
- 'SurfaceButton','SurfaceToggle','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',
+ 'SurfaceButton','SurfaceToggle','TabCloseButton','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',
  'TreeName','ViewToggleBtn','WordmarkAccentFont','WordmarkFont'}
 def rewritten(*pairs):
     """Changes the text of a translated file as it is written; a pair that no longer matches stops the build."""

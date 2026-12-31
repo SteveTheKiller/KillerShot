@@ -115,9 +115,10 @@ public partial class FilesView
                 {
                     Content = "x", Width = 26, Height = 26, FontSize = 14,
                     Padding = new Thickness(0), Margin = new Thickness(10, 0, 0, 0),
-                    Style = (Style)this.FindResource("DangerButton"),
+                    Style = (Style)this.FindResource(Services.ThemeManager.Current == Services.Theme.SE98 ? "ClassicCloseButton" : "TabCloseButton"),
                     VerticalAlignment = VerticalAlignment.Center,
                 };
+                remove.SetResourceReference(Button.FontFamilyProperty, "MonoFont");
                 remove.Click += (_, re) =>
                 {
                     re.Handled = true;

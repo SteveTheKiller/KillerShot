@@ -92,10 +92,12 @@
              <Border x:Name="tabGrain" IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=tabBd}"
                      Margin="{DynamicResource TabGrainMargin}" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
             </Grid>
-            <DockPanel x:Name="tabContents" LastChildFill="True" VerticalAlignment="Center"
+            <!-- A marker stroke fills the active tab, but not in 98SE. -->
+            <theme:MarkerBack x:Name="tabMark" Fills="True" Words="{Binding Title}" Visibility="Collapsed"/>
+            <DockPanel x:Name="tabContents" LastChildFill="True" VerticalAlignment="Center" Tag="{DynamicResource CutPaper}"
                        RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5">
              <Button x:Name="tabClose" DockPanel.Dock="Right" Content="x" Width="24" Height="24" Margin="{DynamicResource TabCloseMargin}"
-                     FontSize="17" Padding="0" VerticalAlignment="Center" FocusVisualStyle="{x:Null}" Style="{StaticResource DangerButton}"
+                     FontFamily="{DynamicResource MonoFont}" FontSize="17" Padding="0" VerticalAlignment="Center" FocusVisualStyle="{x:Null}" Style="{StaticResource TabCloseButton}"
                      ToolTip="{DynamicResource Str_TT_CloseTab}" Tag="{Binding}" Click="CloseTab_Click"
                      AutomationProperties.Name="{Binding CloseLabel}"/>
              <kc:PixelImage x:Name="tabFolderIcon" DockPanel.Dock="Left" Width="{DynamicResource TabIconSize}" Height="{DynamicResource TabIconSize}"
@@ -103,9 +105,6 @@
                     RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding Icon}"/>
              <!-- A title too long for the tab fades out on the right and scrolls to its end while the
                   pointer is on the tab (KillerUI TabTitleScroll). -->
-             <Grid>
-             <!-- The active tab's name stands on a marker stroke, but not in 98SE. -->
-             <theme:MarkerBack x:Name="tabMark" Words="{Binding Title}" Margin="-7,-3,-4,-3" Visibility="Collapsed"/>
              <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
                      kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
               <StackPanel Orientation="Horizontal">
@@ -116,7 +115,6 @@
                </TextBlock>
               </StackPanel>
              </Border>
-             </Grid>
             </DockPanel>
             <!-- The accent line along the active tab's foot, fading out at both ends. -->
             <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8"
@@ -188,7 +186,6 @@
            </MultiDataTrigger>
            <DataTrigger Binding="{Binding IsActive}" Value="True">
             <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabCornerRadius}"/>
-            <Setter TargetName="tabClose" Property="Style" Value="{StaticResource DangerButton}"/>
             <Setter TargetName="tabBd" Property="BlendProgress" Value="0"/>
             <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
             <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabStripeThickness}"/>
@@ -203,7 +200,23 @@
            </DataTrigger>
            <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
             <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
+            <Setter TargetName="tabClose" Property="Style" Value="{StaticResource ClassicCloseButton}"/>
            </DataTrigger>
+           <!-- The icon and the X stand clear of the stroke's ragged ends, on a closed tab too, so nothing moves when it opens.
+                The drawn X is centered by itself, without the letter's lift. -->
+           <DataTrigger Binding="{Binding Tag, ElementName=tabContents}" Value="True">
+            <Setter TargetName="tabContents" Property="Margin" Value="5,0,7,0"/>
+            <Setter TargetName="tabClose" Property="Margin" Value="4,-2,-4,-2"/>
+           </DataTrigger>
+           <!-- The X on the stroke has the name's color until the pointer is on it. -->
+           <MultiDataTrigger>
+            <MultiDataTrigger.Conditions>
+             <Condition Binding="{Binding IsActive}" Value="True"/>
+             <Condition Binding="{Binding Tag, ElementName=tabContents}" Value="True"/>
+             <Condition Binding="{Binding IsMouseOver, ElementName=tabClose}" Value="False"/>
+            </MultiDataTrigger.Conditions>
+            <Setter TargetName="tabClose" Property="Foreground" Value="{DynamicResource TabMarkerTextBrush}"/>
+           </MultiDataTrigger>
            <MultiDataTrigger>
             <MultiDataTrigger.Conditions>
              <Condition Binding="{Binding UseRetroTabChrome}" Value="True"/>

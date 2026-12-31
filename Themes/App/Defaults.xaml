@@ -44,8 +44,8 @@
     <!-- The album's slider track, the toolbar width bar and the selected tile's shadow. -->
     <CornerRadius x:Key="LibrarySliderTrackCornerRadius">0</CornerRadius>
     <sys:Double x:Key="ToolbarWidthBarRadius">0</sys:Double>
-    <!-- Every corner is square. 98SE keeps the ones it had on a tab's X and on a recording's length. -->
-    <CornerRadius x:Key="TabXCornerRadius">0</CornerRadius>
+    <!-- Every corner is square. 98SE keeps the ones it had on a file's tile and on a recording's length. -->
+    <CornerRadius x:Key="FileTileCornerRadius">0</CornerRadius>
     <CornerRadius x:Key="DurationBadgeCornerRadius">0</CornerRadius>
     <sys:Double x:Key="SelectedTileShadowOpacity">0.45</sys:Double>
 </ResourceDictionary>

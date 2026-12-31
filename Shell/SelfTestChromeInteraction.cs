@@ -55,12 +55,11 @@ internal static class SelfTestChromeInteraction
                 window.UpdateLayout();
                 await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 var hwnd = new WindowInteropHelper(window).Handle;
-                int expectedCorner = theme == Theme.SE98 ? 1 : 2;
-                CheckCorner(expectedCorner, theme + " normal");
+                CheckCorner(1, theme + " normal");   // square in every theme
                 window.WindowState = WindowState.Maximized;
                 CheckCorner(1, theme + " maximized");
                 window.WindowState = WindowState.Normal;
-                CheckCorner(expectedCorner, theme + " restored");
+                CheckCorner(1, theme + " restored");
                 void CheckCorner(int expected, string state)
                 {
                     int result = DwmGetWindowAttribute(hwnd, 33, out int actual, sizeof(int));

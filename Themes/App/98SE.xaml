@@ -28,7 +28,7 @@
     <Visibility x:Key="FooterVersionDividerVisibility">Collapsed</Visibility>
     <CornerRadius x:Key="LibrarySliderTrackCornerRadius">0</CornerRadius>
     <sys:Double x:Key="ToolbarWidthBarRadius">0</sys:Double>
-    <CornerRadius x:Key="TabXCornerRadius">4</CornerRadius>
+    <CornerRadius x:Key="FileTileCornerRadius">4</CornerRadius>
     <CornerRadius x:Key="DurationBadgeCornerRadius">2</CornerRadius>
     <sys:Double x:Key="SelectedTileShadowOpacity">0</sys:Double>
     <SolidColorBrush x:Key="InputFieldBrush" Color="#ffffff" po:Freeze="True"/>

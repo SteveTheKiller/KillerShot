@@ -14,7 +14,7 @@
             <local:VirtualizingWrapPanel Orientation="Vertical" ItemWidth="{Binding Tag.ListItemWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" ItemHeight="{Binding Tag.ListItemHeight, RelativeSource={RelativeSource AncestorType=ListBox}}" />
         </ItemsPanelTemplate>
         <DataTemplate x:Key="TileTemplate" DataType="{x:Type files:FileEntry}">
-            <local:CutFace x:Name="TileBd" InRows="True" Grows="True" NoLine="True" CornerRadius="4" Cursor="Hand" BorderThickness="1" Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
+            <local:CutFace x:Name="TileBd" InRows="True" Grows="True" NoLine="True" CornerRadius="{DynamicResource FileTileCornerRadius}" Cursor="Hand" BorderThickness="1" Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}">
                 <local:CutFace.Style>
                     <Style TargetType="local:CutFace">
                         <Setter Property="Background" Value="Transparent" />
@@ -297,7 +297,7 @@
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="Button">
-                                                <local:CutFace x:Name="face" Background="{TemplateBinding Background}" CornerRadius="3">
+                                                <local:CutFace x:Name="face" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource SmallCornerRadius}">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </local:CutFace>
                                                 <ControlTemplate.Triggers>
