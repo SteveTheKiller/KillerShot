@@ -13,7 +13,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 // The switch in the title bar between the album and the virtual camera: a click or F10 goes to the other side and back to
-// what was there, the thumb slides unless the desktop asks for less motion, a screen reader gets two radio buttons, and the
+// what was there, the piece slides unless the desktop asks for less motion, a screen reader gets two radio buttons, and the
 // words give way to their icons when the bar is short. It starts the whole built Linux app without a display and opens no
 // window. Run it on Linux:
 //   dotnet LinuxSideSwitch.dll <folder with KillerShot.dll> [folder for pictures]
@@ -56,23 +56,24 @@ internal static class Program
         window.Activate();
         Run(40);
 
-        var track = (Border)Parts.Get(window, "SideSwitch");
-        var thumb = (Control)Parts.Get(window, "SideThumb");
+        var track = (Control)Parts.Get(window, "SideSwitch");
         var album = (RadioButton)Parts.Get(window, "AlbumSide");
         var camera = (RadioButton)Parts.Get(window, "CameraSide");
         bool Scenes() => (bool)Parts.Get(window, "_scenesShown");
-        bool Words() => Parts.Get(window, "AlbumSideText") is Control { IsVisible: true };
+        bool Words() => (bool)Parts.Get(window, "_sideSaysWords") && album.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text == (string?)album.Content);
         void F10() { window.KeyPress(Key.F10, RawInputModifiers.None, PhysicalKey.F10, null); window.KeyRelease(Key.F10, RawInputModifiers.None, PhysicalKey.F10, null); }
         void Click(Control on)
         {
             var at = on.TranslatePoint(new Point(on.Bounds.Width / 2, on.Bounds.Height / 2), window)!.Value;
             window.MouseMove(at); window.MouseDown(at, MouseButton.Left); window.MouseUp(at, MouseButton.Left);
         }
-        // Where the thumb is, and where the side it belongs to is.
+        // Where the sliding piece is, and where the side it belongs to is. The track slants, so the two are a few pixels apart.
         double Left(Control part) => part.TranslatePoint(default, track)!.Value.X;
-        bool On(RadioButton side) => Math.Abs(Left(thumb) - Left(side)) < .6 && Math.Abs(thumb.Bounds.Width - side.Bounds.Width) < .6;
+        Point[] Piece() => (Point[])Parts.Need(Parts.Run(track, "Piece"));
+        bool On(RadioButton side) => Piece() is var piece && Math.Abs((piece[0].X + piece[3].X) / 2 - Left(side)) < 4
+            && Math.Abs((piece[1].X + piece[2].X) / 2 - Left(side) - side.Bounds.Width) < 4;
 
-        State = () => $"scenes {Scenes()}, on {(album.IsChecked == true ? "Album" : "")}{(camera.IsChecked == true ? "Virtual camera" : "")}, thumb at {Left(thumb):0.##} {thumb.Bounds.Width:0.##} wide, "
+        State = () => $"scenes {Scenes()}, on {(album.IsChecked == true ? "Album" : "")}{(camera.IsChecked == true ? "Virtual camera" : "")}, piece {string.Join(' ', Piece())}, "
             + $"Album {Left(album):0.##} {album.Bounds.Width:0.##}, Virtual camera {Left(camera):0.##} {camera.Bounds.Width:0.##}, tip {ToolTip.GetTip(camera)}, picture {Parts.Get(window, "EditorWorkspaceActive")}";
         Say("the album is on at first", album.IsChecked == true && camera.IsChecked != true && On(album) && !Scenes());
         Say("the rail has no Scenes icon", !((Panel)Parts.Get(window, "RailStack")).Children.OfType<Button>().Any(b => Equals(b.Content, "\uE7F8")));
@@ -91,13 +92,12 @@ internal static class Program
         // The slide is counted on the way back, because the first look at the scenes also builds their page. Nothing is drawn
         // meanwhile: on a busy computer one frame here takes longer than the whole slide.
         int steps = 0;
-        double from = thumb.Margin.Left;
-        void Step(object? sender, AvaloniaPropertyChangedEventArgs e) { if (e.NewValue is Thickness { Left: > 0 } at && at.Left < from) steps++; }
-        thumb.PropertyChanged += Step;
+        void Step(object? sender, AvaloniaPropertyChangedEventArgs e) { if (e.Property.Name == "SlideSwitch_Slide" && e.NewValue is > 0.0 and < 1.0) steps++; }
+        track.PropertyChanged += Step;
         Click(album);
         Run(40, draws: false);
-        thumb.PropertyChanged -= Step;
-        Say($"the thumb slides over after a click ({steps} steps)", steps > 0);
+        track.PropertyChanged -= Step;
+        Say($"the piece slides over after a click ({steps} steps)", steps > 0);
         Run(5);
         Say("a click on Album goes back", !Scenes() && album.IsChecked == true && On(album));
         F10(); Run(40);
@@ -150,7 +150,7 @@ internal static class Program
 
         Parts.SetStatic(T("Controls.Anim"), "Enabled", false);
         F10(); Run(1);
-        Say("with animations off the thumb jumps", On(album));
+        Say("with animations off the piece jumps", On(album));
         Parts.SetStatic(T("Controls.Anim"), "Enabled", true);
 
         // Every language, wide and narrow: the words in a wide window, icons in the narrowest, and never into the window's buttons.

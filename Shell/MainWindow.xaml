@@ -107,24 +107,43 @@
                  instead, as KillerNotes' search bar. LibraryView drives the field (AttachSearch). -->
             <Grid x:Name="TitleSearchSlot" Grid.Column="1">
               <StackPanel x:Name="TitleLead" Orientation="Horizontal" HorizontalAlignment="Left">
-                <!-- The switch between the app's two sides, the album and the virtual camera (SideSwitch.cs): two radio
-                     buttons, the thumb over the one that's on, and the captions once more in the thumb's text color,
-                     cut at its edges while it slides. No shadow anywhere. -->
-                <Border x:Name="SideSwitch" Height="23" Margin="14,0,4,0" VerticalAlignment="Center" BorderThickness="1"
+                <!-- The kit's sliding switch between the app's two sides, the album and the virtual camera (SideSwitch.cs).
+                     It draws each choice twice, so what a choice shows is a template: its icon and its word, or the
+                     icon alone in a narrow bar. -->
+                <icons:SlideSwitch x:Name="SideSwitch" Height="24" Margin="14,0,4,0" VerticalAlignment="Center"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                    <Border.Resources>
-                        <Style x:Key="SideOption" TargetType="RadioButton">
-                            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+                    <icons:SlideSwitch.Resources>
+                        <DataTemplate x:Key="AlbumSideWords">
+                            <StackPanel Orientation="Horizontal">
+                                <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <a11y:Glyph Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate x:Key="AlbumSideIcon">
+                            <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                        <DataTemplate x:Key="CameraSideWords">
+                            <StackPanel Orientation="Horizontal">
+                                <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                                <a11y:Glyph Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
+                                            FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate x:Key="CameraSideIcon">
+                            <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                        <!-- 98SE draws each side as a window button, pressed in while it's on. -->
+                        <Style x:Key="ClassicSide" TargetType="RadioButton">
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                             <Setter Property="Cursor" Value="Hand"/>
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="RadioButton">
                                         <Grid>
-                                            <Border x:Name="Bd" Background="{DynamicResource SideFace}">
-                                                <ContentPresenter x:Name="Words" VerticalAlignment="Center"/>
+                                            <Border x:Name="Bd" Background="{DynamicResource CaptionButtonBrush}" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter x:Name="Face" VerticalAlignment="Center"/>
                                             </Border>
-                                            <!-- 98SE draws each side as a window button, pressed in while it's on. These lines have no
-                                                 width in any other theme. -->
                                             <Border x:Name="Light" IsHitTestVisible="False"
                                                     BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
                                             <Border x:Name="Dark" IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}"
@@ -135,12 +154,9 @@
                                                     BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                                         </Grid>
                                         <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                                            </Trigger>
                                             <Trigger Property="IsChecked" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SideOnFace}"/>
-                                                <Setter TargetName="Words" Property="Margin" Value="{DynamicResource SideOnShift}"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ScrollTrackBrush}"/>
+                                                <Setter TargetName="Face" Property="Margin" Value="1,1,-1,-1"/>
                                                 <Setter TargetName="Light" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
                                                 <Setter TargetName="Dark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
                                                 <Setter TargetName="InnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
@@ -151,43 +167,14 @@
                                 </Setter.Value>
                             </Setter>
                         </Style>
-                    </Border.Resources>
-                    <Grid x:Name="SideInside" Margin="1">
-                        <StackPanel x:Name="SideOptions" Orientation="Horizontal">
-                            <RadioButton x:Name="AlbumSide" GroupName="Side" Style="{StaticResource SideOption}" Checked="Side_Checked"
-                                         AutomationProperties.Name="{DynamicResource Str_Side_Album}">
-                                <StackPanel Orientation="Horizontal" Margin="10,0">
-                                    <a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="AlbumSideText" Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
-                                               FontFamily="{DynamicResource UiFont}" FontSize="13"/>
-                                </StackPanel>
-                            </RadioButton>
-                            <RadioButton x:Name="CameraSide" GroupName="Side" Style="{StaticResource SideOption}" Checked="Side_Checked"
-                                         AutomationProperties.Name="{DynamicResource Str_Side_Camera}">
-                                <StackPanel Orientation="Horizontal" Margin="10,0">
-                                    <a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="CameraSideText" Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
-                                               FontFamily="{DynamicResource UiFont}" FontSize="13"/>
-                                </StackPanel>
-                            </RadioButton>
-                        </StackPanel>
-                        <Border x:Name="SideThumb" HorizontalAlignment="Left" IsHitTestVisible="False">
-                            <Border x:Name="SideThumbGrain" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        </Border>
-                        <StackPanel x:Name="SideCaptions" Orientation="Horizontal" IsHitTestVisible="False">
-                            <StackPanel Orientation="Horizontal" Margin="10,0">
-                                <a11y:Glyph x:Name="AlbumSideGlyphOn" Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
-                                <a11y:Glyph x:Name="AlbumSideTextOn" Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
-                                            FontFamily="{DynamicResource UiFont}" FontSize="13"/>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="10,0">
-                                <a11y:Glyph x:Name="CameraSideGlyphOn" Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/>
-                                <a11y:Glyph x:Name="CameraSideTextOn" Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
-                                            FontFamily="{DynamicResource UiFont}" FontSize="13"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </Grid>
-                </Border>
+                    </icons:SlideSwitch.Resources>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="AlbumSide" GroupName="Side" Padding="10,0" Checked="Side_Checked"
+                                     Content="{DynamicResource Str_Side_Album}" AutomationProperties.Name="{DynamicResource Str_Side_Album}"/>
+                        <RadioButton x:Name="CameraSide" GroupName="Side" Padding="10,0" Checked="Side_Checked"
+                                     Content="{DynamicResource Str_Side_Camera}" AutomationProperties.Name="{DynamicResource Str_Side_Camera}"/>
+                    </StackPanel>
+                </icons:SlideSwitch>
                 <Grid x:Name="TitleSearch" Width="308" Height="24"
                       HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0"
                       shell:WindowChrome.IsHitTestVisibleInChrome="True">
