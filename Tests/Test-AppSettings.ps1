@@ -69,13 +69,13 @@ Assert-Source 'CloseToTrayCheck is not wired to CloseToTray_Changed' $settings '
 Assert-Source 'RenderModeCombo is not wired to RenderMode_SelectionChanged' $settings 'RenderModeCombo\.SelectionChanged \+= RenderMode_SelectionChanged;'
 Assert-Source 'gear tooltip does not carry Ctrl+,' $settings 'WithHint\(Loc\("Str_Settings_Title"\), "Ctrl\+,"\)'
 
-# Dialog spacing: 8 px sides and 16 px between the columns.
+# Dialog spacing: 8 px sides and 32 px between the columns (Tests\SettingsColumns measures them).
 $dialog = [System.Xml.Linq.XDocument]::Load((Join-Path $Root 'Controls\AppSettingsDialog.xaml'))
 $all = @($dialog.Descendants())
 function Get-Named([string]$name) { @($all | Where-Object { $_.Attribute($x + 'Name') -and $_.Attribute($x + 'Name').Value -eq $name }) }
 if (@($all | Where-Object { $_.Name.LocalName -eq 'StackPanel' -and $_.Attribute('Margin') -and $_.Attribute('Margin').Value -eq '8,8,8,8' }).Count -ne 1) { $failures.Add('dialog body is not inset 8 px') }
-$gap = @($all | Where-Object { $_.Name.LocalName -eq 'ColumnDefinition' -and $_.Attribute('Width') -and $_.Attribute('Width').Value -eq '16' })
-if ($gap.Count -ne 1) { $failures.Add('the two columns are not 16 px apart') }
+$gap = @($all | Where-Object { $_.Name.LocalName -eq 'ColumnDefinition' -and $_.Attribute('Width') -and $_.Attribute('Width').Value -eq '32' })
+if ($gap.Count -ne 1) { $failures.Add('the two columns are not 32 px apart') }
 $box = @($all | Where-Object { $_.Name.LocalName -eq 'Style' -and $_.Attribute($x + 'Key') -and $_.Attribute($x + 'Key').Value -eq 'SettingsBox' })
 if ($box.Count -ne 0) { $failures.Add('the settings are boxed in again; App Settings is a plain window') }
 # Every option is a SettingsCheck row, the ThemeCheck row that lights up under the pointer; its own

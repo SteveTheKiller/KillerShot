@@ -3,14 +3,14 @@
      The window only lays the settings out; Shell/AppSettings.cs binds each box to the value it
      stands for every time the window opens and sends each click to the existing handler.
      It is a plain window: the body sits 8px in from the window's sides, headings sit above their
-     settings with no boxes, the columns are 16px apart and rows are 6px apart. -->
+     settings with no boxes, the columns are 32px apart and rows are 6px apart. -->
 <Window x:Class="KillerShot.Controls.AppSettingsDialog" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:kui="clr-namespace:KillerShot.Controls"
         Title="KillerShot - App Settings"
-        Width="560" SizeToContent="Height"
+        Width="576" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -60,13 +60,13 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="32"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
 
                         <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                            <StackPanel Grid.Row="1">
+                            <StackPanel x:Name="BehaviorRows" Grid.Row="1">
                                 <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                     <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
                                 </CheckBox>
@@ -87,22 +87,6 @@
                                           AutomationProperties.Name="{DynamicResource Str_Settings_Animations}">
                                     <TextBlock Text="{DynamicResource Str_Settings_Animations}" TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <!-- Rendering is a dropdown: three radio rows took more room than the choice is
-                                     worth. The Remote Desktop explanation lives in the tooltip. -->
-                                <Grid Margin="0,2,0,0" ToolTip="{DynamicResource Str_About_RenderHint}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{DynamicResource Str_About_Rendering}" Foreground="{DynamicResource TextBrush}"
-                                               Margin="0,0,8,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                                    <ComboBox x:Name="RenderModeBox" Grid.Column="1"
-                                              AutomationProperties.Name="{DynamicResource Str_About_Rendering}">
-                                        <ComboBoxItem Tag="Auto" Content="{DynamicResource Str_About_RenderAuto}"/>
-                                        <ComboBoxItem Tag="Hardware" Content="{DynamicResource Str_About_RenderHardware}"/>
-                                        <ComboBoxItem Tag="Software" Content="{DynamicResource Str_About_RenderSoftware}"/>
-                                    </ComboBox>
-                                </Grid>
                             </StackPanel>
 
                         <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
@@ -120,6 +104,23 @@
                                     <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                         <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                                     </CheckBox>
+                                    <!-- Rendering takes effect at the next start. It is a dropdown: three radio rows took
+                                         more room than the choice is worth. The Remote Desktop explanation lives in the
+                                         tooltip. Linux has fewer rows on the left and moves it there (MainWindow.Linux.cs). -->
+                                    <Grid x:Name="RenderRow" Margin="0,2,0,0" ToolTip="{DynamicResource Str_About_RenderHint}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{DynamicResource Str_About_Rendering}" Foreground="{DynamicResource TextBrush}"
+                                                   Margin="0,0,8,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                        <ComboBox x:Name="RenderModeBox" Grid.Column="1"
+                                                  AutomationProperties.Name="{DynamicResource Str_About_Rendering}">
+                                            <ComboBoxItem Tag="Auto" Content="{DynamicResource Str_About_RenderAuto}"/>
+                                            <ComboBoxItem Tag="Hardware" Content="{DynamicResource Str_About_RenderHardware}"/>
+                                            <ComboBoxItem Tag="Software" Content="{DynamicResource Str_About_RenderSoftware}"/>
+                                        </ComboBox>
+                                    </Grid>
                                 </StackPanel>
                                 <!-- KillerShot has no Clear all Data, so the only button is Close at the right. -->
                                 <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{DynamicResource Str_Sys_Close}" Click="Close_Click"

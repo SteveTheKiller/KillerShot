@@ -232,9 +232,14 @@ public partial class MainWindow
         FadeInContent();
     }
 
-    /// <summary>Without a tray, closing always quits, so App Settings doesn't offer the choice there.</summary>
-    partial void AppSettingsOpening(AppSettingsDialog dialog) =>
+    /// <summary>Without a tray, closing always quits, so App Settings doesn't offer the choice there. Rendering stands on the
+    /// left, where the Print Screen row is missing, so that both columns end about level.</summary>
+    partial void AppSettingsOpening(AppSettingsDialog dialog)
+    {
         dialog.CloseToTrayBox.IsVisible = dialog.CloseToTrayNote.IsVisible = DesktopTray.Available;
+        ((Panel)dialog.RenderRow.Parent!).Children.Remove(dialog.RenderRow);
+        dialog.BehaviorRows.Children.Add(dialog.RenderRow);
+    }
 
     partial void BeforeWorkAreaFit();
     private bool _opened;

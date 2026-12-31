@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The two columns of App Settings end about level and keep a clear gap, and no word is cut off, in every language and theme.
+       It loads the built app's resources. WPF would start the whole app with them, so QuietApp.cs stops that, and it runs on a
+       hidden desktop only:
+         dotnet build, project Tests/SettingsColumns, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
+         SettingsColumns.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures, then what to draw, such as Dark-EnUS] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
+</Project>
