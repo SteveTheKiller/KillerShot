@@ -24,11 +24,12 @@ def controls_local(f):
     return go
 w.themes_and_languages()
 def linux_wording():
-    """A string with a ...Linux twin shows the twin's text here, so shared code and XAML keep asking for one key."""
+    """A string with a ...Linux twin shows the twin's text here, so shared code and XAML keep asking for one key.
+    A key with a ...Windows text too is a pair the code picks from (the tooltip of Killer icons), and the label stays."""
     folder=os.path.join(w.OUT,'Strings')
     for f in os.listdir(folder):
         p=os.path.join(folder,f); s=open(p,encoding='utf-8').read()
-        twins=dict(re.findall(r'x:Key="(\w+)Linux"[^>]*>([^<]*)<',s))
+        twins={k:t for k,t in re.findall(r'x:Key="(\w+)Linux"[^>]*>([^<]*)<',s) if 'x:Key="%sWindows"'%k not in s}
         s=re.sub(r'(x:Key="(\w+)"[^>]*>)([^<]*)',lambda m:m[1]+twins.get(m[2],m[3]),s)
         with open(p,'w',encoding='utf-8',newline='\n') as out: out.write(s)
 linux_wording()
