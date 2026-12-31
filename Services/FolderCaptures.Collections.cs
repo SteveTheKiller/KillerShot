@@ -16,7 +16,7 @@ internal static partial class FolderCaptures
         internal readonly string Path = path;
         /// <summary>The Recordings folder: its MP4 and GIF files, top level only, as videos.</summary>
         internal readonly bool Videos = videos;
-        internal readonly HashSet<string> ScanningPaths = new(StringComparer.OrdinalIgnoreCase);
+        internal readonly HashSet<string> ScanningPaths = new(PathComparer);
         internal IReadOnlyList<CaptureItem> Items = [];
         internal bool Available;
         internal bool Initialized;
@@ -105,7 +105,7 @@ internal static partial class FolderCaptures
                 Linked.Remove(RecordingsSource);
                 PruneLinkedMetadata();
             }
-            else if (current == null || !string.Equals(current.Path, path, StringComparison.OrdinalIgnoreCase))
+            else if (current == null || !string.Equals(current.Path, path, PathComparison))
             {
                 current?.Dispose();
                 Linked[RecordingsSource] = new LinkedFolder(RecordingsSource, path, videos: true);
@@ -139,7 +139,7 @@ internal static partial class FolderCaptures
             string json;
             lock (LinkedGate)
             {
-                if (Linked.Values.FirstOrDefault(folder => string.Equals(folder.Path, path, StringComparison.OrdinalIgnoreCase)) is { } existing)
+                if (Linked.Values.FirstOrDefault(folder => string.Equals(folder.Path, path, PathComparison)) is { } existing)
                     return existing.Source;
                 source = "folder:" + Guid.NewGuid().ToString("N");
                 var paths = Linked.Where(pair => !pair.Value.Videos).ToDictionary(pair => pair.Key, pair => pair.Value.Path);
@@ -503,9 +503,9 @@ internal static partial class FolderCaptures
     private static void PruneLinkedMetadata()
     {
         var retained = Linked.Values.SelectMany(folder => folder.Items).Select(item => item.Id).ToHashSet();
-        var scanning = Linked.Values.SelectMany(folder => folder.ScanningPaths).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var scanning = Linked.Values.SelectMany(folder => folder.ScanningPaths).ToHashSet(PathComparer);
         string screenshots = Folder.TrimEnd(Path.DirectorySeparatorChar);
-        bool IsScreenshotsPath(string path) => string.Equals(Path.GetDirectoryName(path), screenshots, StringComparison.OrdinalIgnoreCase);
+        bool IsScreenshotsPath(string path) => string.Equals(Path.GetDirectoryName(path), screenshots, PathComparison);
         lock (_gate)
         {
             foreach (var (id, path) in _paths.ToArray())

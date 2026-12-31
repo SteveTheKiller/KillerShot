@@ -498,7 +498,7 @@ internal static partial class CaptureLibrary
             bool promotedKey = false;
             try
             {
-                string key = NewRawKey();
+                string key = NewAccountKey();   // none on a Linux desktop without a keyring, as for the first album
                 WriteSealedKey(key, stagingKey);
                 using (var database = OpenAlbumConnection(staging, key, create: true)) { }
                 SqliteConnection.ClearAllPools();
@@ -541,8 +541,7 @@ internal static partial class CaptureLibrary
         while (true)
         {
             try { return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
-            catch (IOException error) when (wait.Elapsed < TimeSpan.FromSeconds(15) &&
-                ((uint)error.HResult == 0x80070020u || (uint)error.HResult == 0x80070021u)) { Thread.Sleep(50); }
+            catch (IOException error) when (wait.Elapsed < TimeSpan.FromSeconds(15) && IsLockHeld(error)) { Thread.Sleep(50); }
         }
     }
 }

@@ -29,9 +29,12 @@ internal static partial class FolderCaptures
 
     private static readonly string[] Extensions = [".png", ".jpg", ".jpeg", ".bmp", ".gif", ".tif", ".tiff"];
     private static readonly object _gate = new();
-    private static readonly Dictionary<string, long> _ids = new(StringComparer.OrdinalIgnoreCase);
+    // Shot.png and shot.png are two files on Linux, and taken for one, deleting the second deleted the first.
+    private static readonly StringComparer PathComparer = Files.FileOps.PathComparer;
+    private const StringComparison PathComparison = Files.FileOps.PathComparison;
+    private static readonly Dictionary<string, long> _ids = new(PathComparer);
     private static readonly Dictionary<long, string> _paths = [];
-    private static readonly Dictionary<string, (DateTime Stamp, int W, int H)> _sizes = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, (DateTime Stamp, int W, int H)> _sizes = new(PathComparer);
     private static readonly HashSet<long> _videoIds = [];
     private static long _nextId = -2;
     private static FileSystemWatcher? _watcher;
@@ -186,10 +189,10 @@ internal static partial class FolderCaptures
     /// <summary>Prunes only after a complete scan, including files hidden by the search.</summary>
     private static void Reconcile(FileInfo[] files)
     {
-        var current = files.Select(f => f.FullName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var current = files.Select(f => f.FullName).ToHashSet(PathComparer);
         lock (_gate)
         {
-            foreach (string path in _ids.Keys.Where(path => string.Equals(Path.GetDirectoryName(path), Folder, StringComparison.OrdinalIgnoreCase)
+            foreach (string path in _ids.Keys.Where(path => string.Equals(Path.GetDirectoryName(path), Folder, PathComparison)
                 && !current.Contains(path)).ToArray())
             {
                 long id = _ids[path];
@@ -198,7 +201,7 @@ internal static partial class FolderCaptures
                 _sizes.Remove(path);
                 RemoveThumb(id);
             }
-            foreach (string path in _sizes.Keys.Where(path => string.Equals(Path.GetDirectoryName(path), Folder, StringComparison.OrdinalIgnoreCase)
+            foreach (string path in _sizes.Keys.Where(path => string.Equals(Path.GetDirectoryName(path), Folder, PathComparison)
                 && !current.Contains(path)).ToArray())
                 _sizes.Remove(path);
             foreach (FileInfo file in files)
@@ -292,7 +295,7 @@ internal static partial class FolderCaptures
             if (!file.Exists || file.LastWriteTimeUtc != stamp || file.Length != length) return null;
             lock (_gate)
             {
-                if (!_paths.TryGetValue(id, out string? current) || !string.Equals(current, path, StringComparison.OrdinalIgnoreCase))
+                if (!_paths.TryGetValue(id, out string? current) || !string.Equals(current, path, PathComparison))
                     return null;
                 RemoveThumb(id);
                 ThumbnailCache.Put(0, id, bmp);
@@ -380,7 +383,7 @@ internal static partial class FolderCaptures
         _ = RefreshScreenshotsAsync();
         string[] sources;
         lock (LinkedGate) sources = Linked.Values.Where(folder => path.StartsWith(Path.TrimEndingDirectorySeparator(folder.Path) + Path.DirectorySeparatorChar,
-            StringComparison.OrdinalIgnoreCase)).Select(folder => folder.Source).ToArray();
+            PathComparison)).Select(folder => folder.Source).ToArray();
         foreach (string source in sources) _ = RefreshFolderAsync(source);
     }
 
@@ -421,7 +424,7 @@ internal static partial class FolderCaptures
     {
         lock (_gate)
         {
-            if (_watcher != null && string.Equals(_watcher.Path, folder, StringComparison.OrdinalIgnoreCase)) return;
+            if (_watcher != null && string.Equals(_watcher.Path, folder, PathComparison)) return;
             _watcher?.Dispose();
             try
             {

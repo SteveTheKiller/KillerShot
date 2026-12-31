@@ -85,10 +85,14 @@ internal static partial class CaptureLibrary
         while (true)
         {
             try { return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
-            catch (IOException ex) when (wait.Elapsed < TimeSpan.FromMinutes(2) &&
-                ((uint)ex.HResult == 0x80070020u || (uint)ex.HResult == 0x80070021u)) { Thread.Sleep(75); }
+            catch (IOException ex) when (wait.Elapsed < TimeSpan.FromMinutes(2) && IsLockHeld(ex)) { Thread.Sleep(75); }
         }
     }
+
+    /// <summary>Whether a lock file couldn't be opened because another process has it. .NET passes on the system's own number,
+    /// which on Linux is EAGAIN.</summary>
+    private static bool IsLockHeld(IOException error) => OperatingSystem.IsWindows()
+        ? (uint)error.HResult is 0x80070020u or 0x80070021u : error.HResult == 11;
 
     /// <summary>The old plain-PNG history folder that the first open imports and empties.</summary>
     private static string _recentFolder = RecentCaptures.Folder;
