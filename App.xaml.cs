@@ -363,7 +363,7 @@ public partial class App : Application
         RenderModeService.Apply();
         Controls.PointerMenus.Register();
         Shell.OpenTip.Watch();
-        Controls.TextFieldCard.Register();  // every text box's right-click tile card
+        Controls.TextFieldCard.Register();   // every text box's right-click tile card
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
         ThemeManager.Initialize();
         Shell.RailSizes.Init();
