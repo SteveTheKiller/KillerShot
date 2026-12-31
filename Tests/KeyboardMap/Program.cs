@@ -118,6 +118,16 @@ internal static class KeyboardMap
         })
             Say($"{layer} {print} says {words}", On(layer, print) is var said && (said == words || said.StartsWith(words + " / ")), said);
 
+        // Both keys of a pair are down on a layer, or neither.
+        var held = main.GetMethod("Held", Any)!;
+        foreach (string layer in new[] { "BASE", "CTRL", "CTRL+SHIFT", "SHIFT", "ALT", "ALT+SHIFT", "CTRL+ALT" })
+        {
+            Layer(layer);
+            string down = string.Join(" ", new[] { "Ctrl", "RCtrl", "Shift", "RShift", "Alt", "RAlt" }.Where(id => (bool)held.Invoke(window, [id])!));
+            string both = layer == "BASE" ? "" : string.Join(" ", layer.Split('+').Select(m => m[0] + m[1..].ToLowerInvariant()).Select(m => $"{m} R{m}"));
+            Say($"on {layer} both keys of each pair are down", string.Join(" ", down.Split(' ').Order()) == string.Join(" ", both.Split(' ').Order()), down);
+        }
+
         // A word too wide for a key gives way to a shorter one, and one that fits stays.
         Talk("De");
         Show(true);

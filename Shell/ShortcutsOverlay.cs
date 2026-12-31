@@ -524,7 +524,7 @@ namespace KillerShot.Shell
         {
             "Ctrl" or "RCtrl" => _ksLayer is KsLayer.Ctrl or KsLayer.CtrlShift or KsLayer.CtrlAlt,
             "Shift" or "RShift" => _ksLayer is KsLayer.Shift or KsLayer.CtrlShift or KsLayer.AltShift,
-            "Alt" => _ksLayer is KsLayer.Alt or KsLayer.AltShift or KsLayer.CtrlAlt,
+            "Alt" or "RAlt" => _ksLayer is KsLayer.Alt or KsLayer.AltShift or KsLayer.CtrlAlt,
             _ => false,
         };
 
