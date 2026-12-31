@@ -131,8 +131,8 @@ public partial class MainWindow
     private void SayOnSideSwitch(bool words)
     {
         _sideSaysWords = words;
-        AlbumSide.ContentTemplate = (DataTemplate)SideSwitch.Resources[words ? "AlbumSideWords" : "AlbumSideIcon"];
-        CameraSide.ContentTemplate = (DataTemplate)SideSwitch.Resources[words ? "CameraSideWords" : "CameraSideIcon"];
+        AlbumSide.ContentTemplate = (DataTemplate)SideSwitch.Resources[words ? "AlbumSideWords" : "AlbumSideIcon"]!;
+        CameraSide.ContentTemplate = (DataTemplate)SideSwitch.Resources[words ? "CameraSideWords" : "CameraSideIcon"]!;
     }
 
     /// <summary>Words or icons, and what is left for the search field and the open picture's name.</summary>

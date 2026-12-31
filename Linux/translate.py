@@ -76,6 +76,9 @@ w.run('App.xaml',app_styles)
 GRAY_ON_HOVER=[(gray+(tag:='\n    <Setter Property="Tag" Value="{DynamicResource CutPaper}"/>'),
     gray+tag+'\n    <Style Selector="^.cut.over">\n      <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>\n    </Style>')
     for gray in('<Setter Property="Foreground" Value="{DynamicResource %sTextBrush}"/>'%k for k in('Muted','Dim'))]
+# The translator needn't name those two, nor a tile's name, which has the color its rule would give it already.
+w.KNOWN|={'MultiDataTrigger in %s: no rule for {Binding Tag, %s and {Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=kui:CutFace}}'%(style,w.SELF) for style in('ResultMuted','ResultDim')}
+w.KNOWN.add('MultiDataTrigger in TileResultText: no rule for {Binding IsMouseOver, ElementName=TileBd} and {Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}')
 w.run('FilesStyles.xaml',but(lambda:w.dictionary('Controls/FilesStyles.xaml'),*GRAY_ON_HOVER))
 def main_window():
     load=w.load
