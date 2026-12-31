@@ -40,7 +40,7 @@ namespace KillerShot.Shell
             []);
 
         // Buttons leave the bar for the More menu in this order as the window narrows, a group at a
-        // time: the most occasional first, the drawing tools late. Capture and Select never leave.
+        // time: the most occasional first, the drawing tools late. Capture never leaves.
         private static readonly string[][] ToolbarShedOrder =
         [
             ["print"],
@@ -67,6 +67,9 @@ namespace KillerShot.Shell
             ["copy"],
             ["save"],
             ["record"],
+            // Only where captions beside the icons are long, in the narrowest window.
+            ["select"],
+            ["back"],
         ];
 
         private readonly List<ToolbarUnit> _toolbarUnits = [];
