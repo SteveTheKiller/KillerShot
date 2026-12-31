@@ -20,7 +20,8 @@ KillerShot is a free, open-source screen capture studio for Windows and Linux. I
 - Browse the album as carousels, a grid, or a timeline
 - Sort captures into collections, and link folders and network shares
 - Mark up with pen, highlighter, arrows, lines, shapes, and fill
-- Add text, numbered steps, and callouts, crop, and undo
+- Add text, numbered steps, and callouts, and undo any of it
+- Crop, trim, rotate, resize, and print pictures
 - Redact for good with solid blocks
 - Cover emails, card numbers, and passwords before a capture is saved or copied
 - Copy the text out of a picture
@@ -34,7 +35,9 @@ KillerShot is a free, open-source screen capture studio for Windows and Linux. I
 - Take a picture of a scene with a self timer, or record it
 - Manage files in tabs, star folders, and export listings as CSV or HTML
 - Turn a folder or collection into one PDF with KillerPDF
-- Use it from the command line, or let AI agents use it through KillerMCP
+- Capture, record, edit, and convert pictures from the command line
+- Let AI agents use it through KillerMCP
+- Put the sidebar on either side, with icons in three sizes
 - Set your own shortcuts, and see them all on a keyboard map
 - Hear KillerShot's messages through the Orca screen reader on Linux
 - Get told about new versions, and let the AppImage update itself

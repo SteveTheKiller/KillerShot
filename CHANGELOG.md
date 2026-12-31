@@ -2,33 +2,32 @@
 
 ## [2.1.0] - Unreleased
 
-KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that grow with the app size, keeps other programs' hidden windows out of the list of windows you can capture, and says when there's no recording to pause or stop.
+KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Linux no longer closes when you pick a collection in the toolbar.
 
 ### Fixed
-- In 98SE with the toolbar hidden, KillerShot no longer hangs when its window is just wide enough for the Files tabs in the title bar.
-- On Windows, when the graphics driver hangs as KillerShot starts, KillerShot starts again without the graphics card instead of staying invisible and keeping the processor busy.
-- The list of windows you can capture, on the command line, in KillerMCP and in Scenes, leaves out the tiny hidden windows other programs keep.
+- On Linux, picking a collection in the toolbar's list no longer closes KillerShot.
+- On Windows, when the graphics driver hangs at the start, KillerShot starts again without the graphics card.
+- On a Windows screen at 125%, an open picture no longer keeps the processor busy at some window sizes.
+- In 98SE with the toolbar hidden, KillerShot no longer hangs at certain window widths.
+- The list of windows you can capture leaves out the hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
-- In the color picker, Cancel and the words over the Hex field are no longer cut off in German, French, Spanish and other languages.
+- QR codes with an authenticator sign-in or text encrypted in KillerTools can be read and copied, and a blocked link says why.
+- A file name typed with a dot at its end is saved with one dot before its type.
+- Color codes, sizes and QR text read in the right order in Arabic, Hebrew, Persian and Urdu.
+- Long words fit in the color picker and in the toolbar of a narrow window.
+- On Linux, About says when KillerShot was updated while it was open, and how to get to the new version.
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
-- A QR code with a sign-in code for an authenticator app, or text encrypted in KillerTools, is shown to read and copy, not as a blocked link. A link that is blocked says why.
-- In Slovenian, Film Grain is called "Filmska zrnatost", as in the other Killer apps.
-- On Linux, About says so when KillerShot was updated while its window was open, and how to get to the new version.
-- A file name typed with a dot at its end is saved with one dot before its type instead of two.
-- In Arabic, Hebrew, Persian and Urdu, color codes, sizes, percentages and the text of a QR code read in the right order. #E53935 showed as E53935#.
-- On Windows, Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
+- Footer text in Chinese, Japanese, Korean, Arabic, Hindi, Thai and similar scripts has its proper size on Windows, and Slovenian names Film Grain correctly.
 
 ### Changed
-- Buttons, tabs, menus and whatever is picked look cut from paper by hand and rise a little under the mouse, and windows and cards have square corners, in every theme but 98SE.
-- Every icon is larger and has a white outline, so it's easy to see on any color, and panes have a light and a dark edge, in every theme but 98SE.
-- The icons beside the album are larger and sharper and come in three sizes, picked on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
+- The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
-- Headings, the open folder tab and the names of your collections stand on a marker stroke, in every theme but 98SE.
-- The F1 keyboard and list have keys of cut paper, and each key says in a word or two what it does on a stroke in its group's color, in every theme but 98SE.
+- Each key on the F1 keyboard says in a word or two what it does.
+- Buttons, tabs, menus and headings look cut from paper by hand, corners are square, and icons are larger with a white outline, in every theme but 98SE.
 
 ### Added
 - KillerShot speaks Dutch and Thai.
-- The edit command, and KillerMCP with it, saves a picture in another format or as a smaller JPEG with nothing else done to it.
+- The edit command, and KillerMCP with it, saves a picture in another format or as a smaller JPEG.
 
 ## [2.0.2] - 2026-12-28
 
