@@ -82,7 +82,10 @@ internal sealed class AlbumMarks
 
     /// <summary>Writes pending marks now. Waits for the write, so the album holds them before the
     /// document is replaced or the album switches.</summary>
-    public bool Flush()
+    public bool Flush() => Flush(TimeSpan.FromSeconds(10));
+
+    /// <summary>The same, for a caller that can't wait that long.</summary>
+    public bool Flush(TimeSpan longest)
     {
         LinkStoredCapture();
         if (_doc != null && _id == null && _awaitingCapture &&
@@ -109,7 +112,7 @@ internal sealed class AlbumMarks
             if (!SaveNow()) return false;
         try
         {
-            if (!_saving.Wait(TimeSpan.FromSeconds(10)))
+            if (!_saving.Wait(longest))
             {
                 CaptureLibrary.ReportWriteFailure(new TimeoutException("Saving album marks timed out."));
                 return false;

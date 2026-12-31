@@ -65,6 +65,7 @@ try {
     Check 'App Settings' { & (Join-Path $PSScriptRoot 'Tests\Test-AppSettings.ps1') }
     Check 'Right-to-left pins' { & (Join-Path $PSScriptRoot 'Tests\Test-RightToLeftPins.ps1') }
     Check 'Text line breaks' { & (Join-Path $PSScriptRoot 'Tests\Test-TextLineBreaks.ps1') }
+    Check 'Background requests' { & (Join-Path $PSScriptRoot 'Tests\Test-BackgroundRequests.ps1') }
     Check 'Site links' { & (Join-Path $PSScriptRoot 'Tests\Test-SiteLinks.ps1') }
 
     Step "Running the style probes"

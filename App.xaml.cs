@@ -232,12 +232,8 @@ public partial class App : Application
         if (!demo)
         {
             _wake = new EventWaitHandle(false, EventResetMode.AutoReset, WakeName);
-            _wakeWait = ThreadPool.RegisterWaitForSingleObject(_wake, (_, _) => Dispatcher.BeginInvoke(() =>
-                {
-                    OpenRequested();
-                    ShowEditor();
-                }),
-                null, Timeout.Infinite, false);
+            // Only the requests: the ones that want the window show it, and "scroll" or "recording pause" must not put it in the picture.
+            _wakeWait = ThreadPool.RegisterWaitForSingleObject(_wake, (_, _) => Dispatcher.BeginInvoke(OpenRequested), null, Timeout.Infinite, false);
         }
 
         // The first drawing. A start that a hung graphics driver keeps from it ends and is tried once more without the graphics
@@ -377,6 +373,13 @@ public partial class App : Application
         Controls.GrainTexture.Publish();
         LocaleManager.Initialize();
         Controls.MenuIcons.Install();
+    }
+
+    /// <summary>Windows is signing out or shutting down, and no window can stop it from ending the app.</summary>
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        base.OnSessionEnding(e);
+        if (!e.Cancel) e.Cancel = HoldsSignOut();
     }
 
     protected override void OnExit(ExitEventArgs e)

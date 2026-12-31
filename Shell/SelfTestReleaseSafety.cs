@@ -70,6 +70,21 @@ internal static class SelfTestReleaseSafety
             exitPrompted = RespondToConfirmation(false, () => exitAttempt = App.Instance.CanExitAsync(), alternative: true);
             Check(exitPrompted && await exitAttempt! && ReferenceEquals(App.Instance.Document, original),
                 "Discard permits exit without replacing the document.");
+            bool held = false;
+            App.Instance.EditorWindow!.Hide();
+            exitPrompted = RespondToConfirmation(false, () =>
+            {
+                held = App.Instance.HoldsSignOut();
+                // The question comes after Windows has its answer.
+                var frame = new DispatcherFrame();
+                var enough = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                enough.Tick += (_, _) => { enough.Stop(); frame.Continue = false; };
+                enough.Start();
+                Dispatcher.PushFrame(frame);
+            }, renderPath: Path.Combine(folder, "sign-out.png"));
+            Check(held && exitPrompted && App.Instance.EditorWindow is { IsVisible: true } && original.Dirty && !App.Instance.IsExiting,
+                "A Windows sign-out waits for an unsaved crop: the window comes out of the tray and asks, and Cancel keeps both.");
+            report.Add("sign_out_asks_about_unsaved_edits=True");
             bool updateGoes = true;
             exitPrompted = RespondToConfirmation(false, () => updateGoes = Features.About.AboutController.AllowsShutdown());
             Check(exitPrompted && !updateGoes && original.Dirty, "Canceling keeps an update from closing the app over an unsaved crop.");
