@@ -54,7 +54,14 @@ namespace KillerShot.Shell
             }
 
             if (e.Key == Key.F1) { ToggleShortcutsOverlay(); e.Handled = true; return; }
-            if (e.Key == Key.F12) { ShowAboutOverlay(); e.Handled = true; return; }
+            // The keys every Killer app has. The release notes open over a card too, as About does.
+            if (SharedKey(dockKey, mods) is { } shared && (dockKey == Key.F12 || !AnyOverlayOpen))
+            {
+                if (!e.IsRepeat) shared();
+                e.Handled = true;
+                return;
+            }
+            if (e.Key == Key.F12 && !shift) { ShowAboutOverlay(); e.Handled = true; return; }
             // Ctrl+, opens App Settings, as in every family app. Like F1 and F12 it works over an
             // open card and with focus in a text field; App Settings puts the card away.
             if (ctrl && !alt && !shift && e.Key == Key.OemComma) { ShowAppSettings(); e.Handled = true; return; }
@@ -152,18 +159,6 @@ namespace KillerShot.Shell
                 return;
             }
 
-            // Alt+Shift+T and Alt+Shift+L open the rail's theme and language menus, beside the
-            // family's Alt+Shift+G film grain chord.
-            if (alt && shift && !ctrl && dockKey is Key.T or Key.L)
-            {
-                if (!e.IsRepeat)
-                {
-                    if (dockKey == Key.T) _themePicker.Toggle(); else _languageMenu.Open();
-                }
-                e.Handled = true;
-                return;
-            }
-
             // Alt+1 to Alt+9 capture the saved regions in the order the Saved regions menu lists them.
             if (alt && !ctrl && !shift && dockKey is >= Key.D1 and <= Key.D9)
             {
@@ -231,10 +226,9 @@ namespace KillerShot.Shell
                     case Key.E when captureView && !TypingInField(): Library.ShowFocusedInExplorer(); break;
                     case Key.M when captureView && !shift && !TypingInField(): Library.MoveFocused(); break;
                     case Key.P when shift: if (!e.IsRepeat && App.Instance.Capture is { } scroller) _ = scroller.ScrollingCapture(); break;
-                    case Key.T when shift && !TypingInField() && _doc != null && !Library.IsVisible: BeginRegionTextRead(); break;
-                    case Key.X when shift && !TypingInField(): App.Instance.RequestExit(); break;
+                    case Key.I when shift && Services.CaptureSettings.IsCaptureKey("Ctrl+Shift+I"): handled = false; break;
+                    case Key.T or Key.I when shift && !TypingInField() && _doc != null && !Library.IsVisible: BeginRegionTextRead(); break;
                     case Key.Q when shift: QrReadingButton_Click(QrReadingButton, new RoutedEventArgs()); break;
-                    case Key.Q: StartCapture(Capture.CaptureMode.Qr); break;
                     case Key.OemComma when shift: ShowVideoSettings(); break;
                     case Key.Delete when InReview && !TypingInField(): DiscardReview(); break;
                     case Key.L when shift: ShowLibrarySettings(); break;
@@ -319,6 +313,27 @@ namespace KillerShot.Shell
             }
             e.Handled = true;
         }
+
+        /// <summary>What a key does that is the same in every Killer app, and the QR code's, which had Ctrl+Q before Exit took it.
+        /// None types a character, so they work in a text field too. Null for another key, and for one somebody gave to a capture:
+        /// it only gets here while Windows or the desktop doesn't have it for KillerShot, and it must not exit then.</summary>
+        private Action? SharedKey(Key key, ModifierKeys mods)
+        {
+            const ModifierKeys altShift = ModifierKeys.Alt | ModifierKeys.Shift;
+            (string Keys, Action Do)? found = (key, mods) switch
+            {
+                (Key.K, altShift) => ("Alt+Shift+K", _themePicker.Toggle),
+                (Key.J, altShift) => ("Alt+Shift+J", _languageMenu.Open),
+                (Key.Q, altShift) => ("Alt+Shift+Q", () => StartCapture(Capture.CaptureMode.Qr)),
+                (Key.Q, ModifierKeys.Control) => ("Ctrl+Q", App.Instance.RequestExit),
+                (Key.F12, ModifierKeys.Shift) => ("Shift+F12", _about.OpenReleaseNotes),
+                _ => null,
+            };
+            return found is { } one && !Services.CaptureSettings.IsCaptureKey(one.Keys) ? one.Do : null;
+        }
+
+        /// <summary>One of those keys as a menu or a tooltip shows it, or null while it belongs to a capture.</summary>
+        private static string? SharedKeys(string keys) => Services.CaptureSettings.IsCaptureKey(keys) ? null : keys;
 
         /// <summary>Editor mark keys apply: the picture is showing and no text field has the keys.</summary>
         private bool EditorKeysApply() => _doc != null && !Library.IsVisible && !TypingInField() && !Editor.IsEditingText

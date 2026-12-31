@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Diese Ergebnisse filtern (Strg+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Neuer Tab  (Strg+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Tab schließen  (Strg+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">nächster Tab (Shift: voriger)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Voriger Tab</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionshinweise</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Alle Tabs</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Details unten / Details rechts / Details aus (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Kein Element ausgewählt</sys:String>
@@ -1039,5 +1040,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Seitenleiste rechts</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karussell oben</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karussell unten</sys:String>
-    <sys:String x:Key="Str_Key_Narrow">Str_Key_Settings=Optionen; Str_TT_VideoSettings=Video-Optionen; Str_TT_CaptureSettings=Aufnahme-Optionen; Str_Key_Reset=Standard; Str_Tool_Crop=Zuschnitt; Str_Toolbar_Header=Toolbar; Str_Key_Shortcuts=Tasten; Str_Tab_ExplorerLinux=Dateien</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Neues; Str_Key_Settings=Optionen; Str_TT_VideoSettings=Video-Optionen; Str_TT_CaptureSettings=Aufnahme-Optionen; Str_Key_Reset=Standard; Str_Tool_Crop=Zuschnitt; Str_Toolbar_Header=Toolbar; Str_Key_Shortcuts=Tasten; Str_Tab_ExplorerLinux=Dateien</sys:String>
 </ResourceDictionary>

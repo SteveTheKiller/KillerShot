@@ -402,7 +402,7 @@ ctrl: { D0:['view','Fit to the window'], D1:['view','Actual size (100%)'], Equal
   Z:['appt','Undo'], Y:['appt','Redo'], C:['appt','Copy the finished picture'],
   N:['file','Capture a region'], L:['file','Show or hide the capture library'], F:['file','Search the library'], R:['file','Start or stop a video recording'],
   O:['file','Open an image'], S:['file','Save'], P:['file','Print'], PrtSc:['file','Capture the monitor under the mouse'],
-  K:['view','Start or stop the camera'], Q:['file','Read QR code'], E:['file','Show in File Explorer'], Enter:['file','Copy and save'], Del:['file','Discard'],
+  K:['view','Start or stop the camera'], Q:['file','Exit'], E:['file','Show in File Explorer'], Enter:['file','Copy and save'], Del:['file','Discard'],
   V:['appt','Paste picture on top'], A:['appt','Select every mark'], D:['appt','Duplicate the selected marks'],
   LBr:['appt','Move the selection forward or back a layer (Shift for all the way)'], RBr:['appt','Move the selection forward or back a layer (Shift for all the way)'],
   Left:['appt','Resize the selected mark (Shift for 10 px)'], Right:['appt','Resize the selected mark (Shift for 10 px)'],
@@ -413,24 +413,25 @@ alt: { M:['view','Hide or show the toolbar'], PrtSc:['file','Capture the active 
   D1:['file','Saved regions'], D2:['file','Saved regions'], D3:['file','Saved regions'], D4:['file','Saved regions'], D5:['file','Saved regions'],
   D6:['file','Saved regions'], D7:['file','Saved regions'], D8:['file','Saved regions'], D9:['file','Saved regions'] },
 shift: { Tab:['appt','Select the next or previous mark'], Enter:['appt','Start a new line of text'], Left:['appt','Move the selected mark 10 px'], Right:['appt','Move the selected mark 10 px'],
-  Up:['appt','Move the selected mark 10 px'], Down:['appt','Move the selected mark 10 px'], PrtSc:['file','Capture all monitors'] },
+  Up:['appt','Move the selected mark 10 px'], Down:['appt','Move the selected mark 10 px'], PrtSc:['file','Capture all monitors'],
+  F12:['help','Release notes'] },
 ctrlshift: { D1:['view','Small icons'], D2:['view','Large icons'], D3:['view','No text'], D4:['view','Text beside the icons'],
   Equals:['view','Zoom the whole app (accessibility)'], Minus:['view','Zoom the whole app (accessibility)'], D0:['view','Zoom the whole app (accessibility)'],
   Tab:['view','Library: previous tab'],
   D5:['view','Text under the icons'], D6:['view','Text only'], Z:['appt','Redo'], S:['file','Save as'], PrtSc:['file','Start or stop a video recording'],
   R:['file','Pause or resume a recording'], D:['file','Discard a recording'], V:['file','Paste as new picture'], P:['file','Scrolling capture'],
-  T:['file','Read a region'], Q:['file','QR code reading'], N:['file','New collection'], X:['file','Exit'],
+  T:['file','Read a region'], I:['file','Read a region'], Q:['file','QR code reading'], N:['file','New collection'],
   Comma:['view','Video settings'], L:['view','Library'],
   C:['appt','Copy text'], H:['appt','Flip horizontally'], G:['appt','Flip vertically'], O:['appt','Insert picture from file'],
   LBr:['appt','Move the selection forward or back a layer (Shift for all the way)'], RBr:['appt','Move the selection forward or back a layer (Shift for all the way)'] },
-altshift: { G:['view','Film Grain'], T:['view','Theme'], L:['view','Language'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
+altshift: { G:['view','Film Grain'], K:['view','Theme'], J:['view','Language'], Q:['file','Read QR code'], Left:['view','Sidebar on the left'], Right:['view','Sidebar on the right'],
   Up:['view','Carousel at the top'], Down:['view','Carousel at the bottom'],
   Equals:['view','Sidebar icon size'], Minus:['view','Sidebar icon size'], D0:['view','Sidebar icon size'] } };
 var CATNAME = { file:'FILE', view:'VIEW', nav:'TOOLS', appt:'EDIT', help:'HELP' };
 
 // Captions follow the page language: the wording of the list below where it matches, kst-i18n-keys.js or
 // kst-i18n-shortcuts.js otherwise. English stays the fallback.
-var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keyboard shortcuts':'kbm_list', 'About KillerShot':'hk_f12',
+var KBK = { 'Close a card, go back from the library, or cancel':'hk_esc', 'Keyboard shortcuts':'kbm_list', 'About KillerShot':'hk_f12', 'Release notes':'hs_releasenotes',
   'Shelves':'kbm_shelves', 'Grid':'kbm_grid', 'Timeline':'kbm_timeline',
   'Select and move':'hk_v', 'Pen':'hk_p', 'Highlighter':'hk_h', 'Arrow':'hk_a', 'Rectangle':'hk_r', 'Ellipse':'hk_e', 'Text':'hk_t', 'Redact':'hk_x', 'Crop':'hk_c',
   'Delete the selected mark':'hk_del', 'Finish the text you are typing':'hk_enter', 'Start a new line of text':'hk_newline',
@@ -581,12 +582,12 @@ paint();
 <div class="kbd-row"><span class="k">Ctrl + Shift + V</span><span class="d" data-i18n="hs_pastenew">Paste as new picture</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + P</span><span class="d" data-i18n="hs_scroll">Scrolling capture</span></div>
 <div class="kbd-row"><span class="k">Alt + 1 to 9</span><span class="d" data-i18n="hs_regions">Saved regions</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Shift + T</span><span class="d" data-i18n="hs_readregion">Read a region</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Q</span><span class="d" data-i18n="hs_qr">Read QR code</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Shift + T / Ctrl + Shift + I</span><span class="d" data-i18n="hs_readregion">Read a region</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + Q</span><span class="d" data-i18n="hs_qr">Read QR code</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + Q</span><span class="d" data-i18n="hs_qrreading">QR code reading</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Enter</span><span class="d" data-i18n="hs_accept">Copy and save</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Delete</span><span class="d" data-i18n="hs_discard">Discard</span></div>
-<div class="kbd-row"><span class="k">Ctrl + Shift + X</span><span class="d" data-i18n="hs_exit">Exit</span></div>
+<div class="kbd-row"><span class="k">Ctrl + Q</span><span class="d" data-i18n="hs_exit">Exit</span></div>
 </div>
 <div class="kbd-group" style="--kc:var(--kc-file)"><h4 data-i18n="hs_library">Library</h4>
 <div class="kbd-row"><span class="k">Ctrl + Shift + L</span><span class="d" data-i18n="hs_library">Library</span></div>
@@ -637,8 +638,8 @@ paint();
 <div class="kbd-row"><span class="k">Space / Ctrl + T</span><span class="d" data-i18n="f_sc_still_t">Take a picture of the scene</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Alt + ,</span><span class="d" data-i18n="hs_capset">Capture settings</span></div>
 <div class="kbd-row"><span class="k">Ctrl + Shift + ,</span><span class="d" data-i18n="hs_vidset">Video settings</span></div>
-<div class="kbd-row"><span class="k">Alt + Shift + T</span><span class="d" data-i18n="hs_theme">Theme</span></div>
-<div class="kbd-row"><span class="k">Alt + Shift + L</span><span class="d" data-i18n="hs_language">Language</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + K</span><span class="d" data-i18n="hs_theme">Theme</span></div>
+<div class="kbd-row"><span class="k">Alt + Shift + J</span><span class="d" data-i18n="hs_language">Language</span></div>
 <div class="kbd-row"><span class="k">Alt + F3</span><span class="d" data-i18n="hs_searchbar">Show search bar</span></div>
 <div class="kbd-row"><span class="k">Ctrl + T</span><span class="d" data-files-key="hk_newtab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_newtab">New tab</span></span></div>
 <div class="kbd-row"><span class="k">Ctrl + W</span><span class="d" data-files-key="hk_closetab"><span data-i18n="hk_files">Files</span>: <span data-i18n="hk_closetab">Close tab</span></span></div>
@@ -652,6 +653,7 @@ paint();
 <div class="kbd-group" style="--kc:var(--kc-help)"><h4 data-i18n="hk_help">Help</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d" data-i18n="hk_f1">Keyboard shortcuts, as a list or a keyboard map</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d" data-i18n="hk_f12">About KillerShot</span></div>
+<div class="kbd-row"><span class="k">Shift + F12</span><span class="d" data-i18n="hs_releasenotes">Release notes</span></div>
 <div class="kbd-row"><span class="k">Ctrl + ,</span><span class="d" data-i18n="hk_appsettings">App Settings</span></div>
 <div class="kbd-row"><span class="k">Esc</span><span class="d" data-i18n="hk_esc">Close a card, go back from the library to the open image, cancel the current mark or text, or cancel a capture</span></div>
 </div>

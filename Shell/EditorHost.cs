@@ -441,7 +441,7 @@ namespace KillerShot.Shell
             {
                 if (!CaptureChoices.Offered(mode)) continue;
                 var m = mode;
-                modes.Add(new CardTile(glyph, Loc(key), Keys(action), () => StartCapture(m)) { Checked = mode == selected });
+                modes.Add(new CardTile(glyph, Loc(key), mode == CaptureMode.Qr ? SharedKeys("Alt+Shift+Q") : Keys(action), () => StartCapture(m)) { Checked = mode == selected });
             }
             var groups = new List<IEnumerable<CardTile>> { modes };
             if (App.Instance.Capture is { } capture)
@@ -597,6 +597,7 @@ namespace KillerShot.Shell
         private void StartCapture(CaptureMode? mode = null)
         {
             Editor.CommitText();
+            if (TestCaptureStarts is { } test) { test(mode); return; }
             _ = App.Instance.Capture?.Start(mode);
         }
 

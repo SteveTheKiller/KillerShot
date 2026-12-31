@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">فیلتر کردن این نتایج (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">زبانه جدید  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">بستن زبانه  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">زبانه بعدی (Shift: قبلی)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">زبانه قبلی</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">یادداشت‌های انتشار</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">همه زبانه‌ها</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">جزئیات در پایین / جزئیات در چپ / جزئیات خاموش (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">موردی انتخاب نشده است</sys:String>

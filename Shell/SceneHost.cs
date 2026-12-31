@@ -672,7 +672,7 @@ public partial class MainWindow
     private static bool SceneAllows(Key key, bool shift) => key switch
     {
         Key.N or Key.O or Key.K or Key.T => !shift,
-        Key.P or Key.X or Key.D => shift,
+        Key.P or Key.D => shift,
         Key.V => shift && !TypingInField(),
         Key.Q or Key.OemComma or Key.L or Key.R => true,
         _ => false,

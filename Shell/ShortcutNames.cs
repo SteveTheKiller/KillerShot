@@ -45,7 +45,6 @@ namespace KillerShot.Shell
             ["Str_KS_ScenePicture"] = "Str_Scene_TakePicture",
             ["Str_TT_NewTab"] = "Str_Key_NewTab",
             ["Str_TT_CloseTab"] = "Str_Key_CloseTab",
-            ["Str_Ks_NextTab"] = "Str_Key_NextTab",
 
             ["Str_Tool_Select"] = "Str_Key_Select",
             ["Str_Btn_Fill"] = "Str_Key_Fill",

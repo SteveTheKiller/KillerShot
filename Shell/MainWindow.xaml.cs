@@ -21,6 +21,7 @@ namespace KillerShot.Shell
         {
             Library.KeysChanged();
             SyncSceneActions();
+            SaySharedKeys();
             ShowWaylandKeys();
         }
         partial void ShowWaylandKeys();

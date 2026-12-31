@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">ان نتائج کو فلٹر کریں (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">نیا ٹیب  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">ٹیب بند کریں  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">اگلا ٹیب (Shift: پچھلا)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">پچھلا ٹیب</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">ریلیز نوٹس</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">تمام ٹیبز</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">تفصیلات نیچے / تفصیلات بائیں / تفصیلات بند (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">کوئی آئٹم منتخب نہیں</sys:String>

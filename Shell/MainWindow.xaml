@@ -533,16 +533,17 @@
                             Click="ShortcutsButton_Click" Content="?" FontFamily="Consolas" kfc:CutIcon.Named="help"
                             FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                             ToolTip="{DynamicResource Str_TT_Shortcuts}"/>
+                    <!-- The tooltips of these two, with their shortcuts, are set in Shell/Language.cs. -->
                     <Button x:Name="LangButton" Style="{StaticResource RailButton}"
                             Click="LangButton_Click" Content="&#xF2B7;" Margin="0,0,0,10"
-                            ToolTip="{DynamicResource Str_TT_Language}">
+                            AutomationProperties.Name="{DynamicResource Str_TT_Language}">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="LangMenu"/>
                         </Button.ContextMenu>
                     </Button>
                     <Button x:Name="ThemeButton" Style="{StaticResource RailButton}"
                             Click="ThemeButton_Click" Content="&#xE790;" Margin="0,0,0,10"
-                            ToolTip="{DynamicResource Str_TT_Theme}">
+                            AutomationProperties.Name="{DynamicResource Str_TT_Theme}">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ThemeMenu">
                                 <ContextMenu.ItemContainerStyle>

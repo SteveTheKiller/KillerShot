@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">この結果を絞り込む (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">新しいタブ  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">タブを閉じる  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">次のタブ (Shift: 前へ)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">前のタブ</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">リリースノート</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">すべてのタブ</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">詳細を下に表示 / 詳細を右に表示 / 詳細を非表示 (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">項目が選択されていません</sys:String>

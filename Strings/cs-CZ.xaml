@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Filtrovat tyto výsledky (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Nová karta  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Zavřít kartu  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">další karta (Shift: předchozí)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Předchozí karta</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Poznámky k vydání</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Všechny karty</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Podrobnosti dole / Podrobnosti vpravo / Vypnout podrobnosti (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Není vybrána žádná položka</sys:String>

@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Отфильтровать эти результаты (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Новая вкладка  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Закрыть вкладку  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">следующая вкладка (Shift: предыдущая)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Прошлая вкладка</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Примечания к выпуску</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Все вкладки</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Сведения снизу / Сведения справа / Скрыть сведения (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Ничего не выбрано</sys:String>
@@ -1039,5 +1040,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Панель справа</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Карусель сверху</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Карусель снизу</sys:String>
-    <sys:String x:Key="Str_Key_Narrow">Str_Lib_ViewTimeline=По датам; Str_Side_Camera=Вирт. камера; Str_Tool_Rectangle=Рамка; Str_Card_DuplicateShort=Дубликат; Str_Btn_Copy=Копия; Str_Btn_CopyText=Копия текста; Str_Toolbar_TextBeside=Текст сбоку; Str_Toolbar_TextUnder=Текст снизу; Str_Toolbar_Header=Панель; Str_Theme_FilmGrain=Зерно плёнки; Str_Key_Settings=Опции; Str_TT_VideoSettings=Опции видео; Str_TT_CaptureSettings=Опции снимков; Str_Scroll_Title=Длинный снимок</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Что нового; Str_Lib_ViewTimeline=По датам; Str_Side_Camera=Вирт. камера; Str_Tool_Rectangle=Рамка; Str_Card_DuplicateShort=Дубликат; Str_Btn_Copy=Копия; Str_Btn_CopyText=Копия текста; Str_Toolbar_TextBeside=Текст сбоку; Str_Toolbar_TextUnder=Текст снизу; Str_Toolbar_Header=Панель; Str_Theme_FilmGrain=Зерно плёнки; Str_Key_Settings=Опции; Str_TT_VideoSettings=Опции видео; Str_TT_CaptureSettings=Опции снимков; Str_Scroll_Title=Длинный снимок</sys:String>
 </ResourceDictionary>

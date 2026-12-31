@@ -155,7 +155,7 @@ internal sealed class TrayHost : IDisposable
             Region("saved", "Str_Region_Saved"),
             Region("scrolling", "Str_Scroll_Title"),
             Region("interval", "Str_Region_Interval", ShortcutAction.Interval),
-            Capture("\uED14", "Str_Mode_Qr", CaptureMode.Qr),
+            Capture("\uED14", "Str_Mode_Qr", CaptureMode.Qr) with { Keys = () => CaptureSettings.IsCaptureKey("Alt+Shift+Q") ? null : "Alt+Shift+Q" },
             new(() => _recording ? "\uE71A" : KeptTrayIcon.RecordDot, () => Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record") + Behind(ShortcutAction.Video), RecordOrStop, null, () => Keys(ShortcutAction.Video)),
             new(() => paused() ? "\uE768" : "\uE769", () => Loc(paused() ? "Str_Rec_Resume" : "Str_Rec_Pause"), () => PauseRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+R"),
             new(() => "\uE711", () => Loc("Str_Rec_Cancel"), () => DiscardRecordingRequested?.Invoke(), recording, () => "Ctrl+Shift+D"),

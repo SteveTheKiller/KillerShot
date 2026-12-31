@@ -822,7 +822,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Filtriraj te rezultate (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Nov zavihek  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Zapri zavihek  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">naslednji zavihek (Shift: prejšnji)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Prejšnji zavihek</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Opombe ob izdaji</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Vsi zavihki</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Podrobnosti spodaj / Podrobnosti desno / Izklopi podrobnosti (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Noben element ni izbran</sys:String>

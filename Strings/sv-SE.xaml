@@ -829,7 +829,8 @@
     <sys:String x:Key="Str_TT_FilterResults">Filtrera de här resultaten (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Ny flik  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Stäng fliken  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">nästa flik (Shift: föregående)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Föregående flik</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionsinformation</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Alla flikar</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Detaljer nederst / Detaljer till höger / Detaljer av (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Inget objekt markerat</sys:String>
@@ -1039,5 +1040,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Sidofält höger</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusell uppe</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusell nere</sys:String>
-    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Genvägar; Str_Tool_Highlighter=Märkpenna; Str_Key_Settings=Alternativ; Str_TT_VideoSettings=Videoval; Str_TT_CaptureSettings=Val för bilder; Str_Key_LibrarySettings=Val för bibliotek; Str_Toolbar_Header=Verktyg; Str_Toolbar_TextBeside=Text bredvid; Str_Tab_ExplorerLinux=Filer</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Nyheter; Str_Key_Shortcuts=Genvägar; Str_Tool_Highlighter=Märkpenna; Str_Key_Settings=Alternativ; Str_TT_VideoSettings=Videoval; Str_TT_CaptureSettings=Val för bilder; Str_Key_LibrarySettings=Val för bibliotek; Str_Toolbar_Header=Verktyg; Str_Toolbar_TextBeside=Text bredvid; Str_Tab_ExplorerLinux=Filer</sys:String>
 </ResourceDictionary>

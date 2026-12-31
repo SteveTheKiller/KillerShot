@@ -82,7 +82,8 @@ namespace KillerShot.Shell
             new("Ctrl+T",   "Str_TT_NewTab", KsCat.File, true, "T"),
             new("Ctrl+T",   "Str_Scene_TakePicture", KsCat.View, true, "T"),
             new("Ctrl+W",   "Str_TT_CloseTab", KsCat.File, true, "W"),
-            new("Ctrl+Tab", "Str_Ks_NextTab", KsCat.File, true, "Tab"),
+            new("Ctrl+Tab", "Str_Key_NextTab", KsCat.File, true, "Tab"),
+            new("Ctrl+Shift+Tab", "Str_Key_PrevTab", KsCat.File, true, "Tab"),
 
             new("V",        "Str_Tool_Select",      KsCat.Nav, false, "V"),
             new("P",        "Str_Tool_Pen",         KsCat.Nav, false, "P"),
@@ -137,12 +138,13 @@ namespace KillerShot.Shell
             new("Ctrl+S",   "Str_KS_Save",       KsCat.File, true, "S"),
             new("Ctrl+Shift+S", "Str_KS_SaveAs", KsCat.File, true, "S"),
             new("Ctrl+P",   "Str_KS_Print",      KsCat.File, true, "P"),
-            new("Ctrl+Q",   "Str_Mode_Qr",       KsCat.File, true, "Q"),
+            new("Alt+Shift+Q", "Str_Mode_Qr",    KsCat.File, false, "Q"),
             new("Ctrl+Shift+Q", "Str_TT_QrReading", KsCat.File, true, "Q"),
             new("Ctrl+Shift+P", "Str_Scroll_Title", KsCat.File, true, "P"),
             new("Ctrl+Shift+T", "Str_Ocr_Region", KsCat.File, true, "T"),
+            new("Ctrl+Shift+I", "Str_Ocr_Region", KsCat.File, true, "I"),
             new("Alt+1…9", "Str_Region_Saved", KsCat.File, false, "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9"),
-            new("Ctrl+Shift+X", "Str_Tray_Exit", KsCat.File, true, "X"),
+            new("Ctrl+Q",   "Str_Tray_Exit",     KsCat.File, true, "Q"),
             new("Ctrl+Delete", "Str_Review_Discard", KsCat.File, true, "Del"),
             new("Ctrl+Alt+,", "Str_TT_CaptureSettings", KsCat.View, false, "Comma"),
             new("Ctrl+Shift+,", "Str_TT_VideoSettings", KsCat.View, true, "Comma"),
@@ -152,14 +154,18 @@ namespace KillerShot.Shell
             new("F2",       "Str_Lib_Note",       KsCat.File, false, "F2"),
             new("Ctrl+E",   "Str_Lib_ShowInExplorer", KsCat.File, true, "E"),
             new("Del",      "Str_KS_DeleteCapture", KsCat.File, false, "Del"),
-            new("Alt+Shift+T", "Str_TT_Theme",    KsCat.View, false, "T"),
-            new("Alt+Shift+L", "Str_TT_Language", KsCat.View, false, "L"),
+            new("Alt+Shift+K", "Str_TT_Theme",    KsCat.View, false, "K"),
+            new("Alt+Shift+J", "Str_TT_Language", KsCat.View, false, "J"),
 
             new("F1",       "Str_KS_ThisList", KsCat.Help, false, "F1"),
             new("F12",      "Str_KS_About",    KsCat.Help, false, "F12"),
+            new("Shift+F12", "Str_KS_ReleaseNotes", KsCat.Help, false, "F12"),
             new("Ctrl+,",   "Str_Settings_Title", KsCat.Help, true, "Comma"),
             new("Esc",      "Str_KS_Close",    KsCat.Help, false, "Esc"),
         ];
+
+        /// <summary>The keys that stay a capture's where somebody chose one for it (Shortcuts.cs).</summary>
+        private static readonly HashSet<string> KsStepAside = ["Alt+Shift+K", "Alt+Shift+J", "Alt+Shift+Q", "Ctrl+Q", "Shift+F12", "Ctrl+Shift+I"];
 
         /// <summary>The fixed bindings plus the global capture shortcuts that work now.
         /// A shortcut the map cannot show (Win, all three modifiers, or another key) still appears on the list.</summary>
@@ -167,7 +173,8 @@ namespace KillerShot.Shell
         {
             get
             {
-                foreach (var b in KsFixed) yield return b;
+                foreach (var b in KsFixed)
+                    if (!KsStepAside.Contains(b.Keys) || SharedKeys(b.Keys) != null) yield return b;
                 foreach (var (action, key) in new[]
                 {
                     (KillerShot.Capture.ShortcutAction.LastMode, "Str_Mode_Region"),

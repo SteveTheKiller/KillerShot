@@ -833,7 +833,8 @@
 <sys:String x:Key="Str_TT_FilterResults">กรอง​ผลลัพธ์​เหล่า​นี้ (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">แท็บใหม่  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">ปิดแท็บ  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">แท็บถัดไป (กด Shift: แท็บ​ก่อน​หน้า)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">แท็บก่อนหน้า</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">บันทึกประจำรุ่น</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">แท็บทั้งหมด</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">ราย​ละเอียด​ด้าน​ล่าง / ราย​ละเอียด​ด้าน​ขวา / ปิด​ราย​ละเอียด (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">ไม่​ได้​เลือก​รายการ</sys:String>

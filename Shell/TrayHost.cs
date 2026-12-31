@@ -397,7 +397,7 @@ internal sealed class TrayHost : IDisposable
         };
         // Repeat region and Saved regions, then Scrolling and Interval, which start hidden.
         if (RegionItems != null) tiles.AddRange(RegionItems(Gesture).SelectMany(g => g));
-        tiles.Add(Tile("qr", "\uED14", Loc("Str_Mode_Qr"), "", () => DeferCapture(null, CaptureMode.Qr)));
+        tiles.Add(Tile("qr", "\uED14", Loc("Str_Mode_Qr"), CaptureSettings.IsCaptureKey("Alt+Shift+Q") ? "" : "Alt+Shift+Q", () => DeferCapture(null, CaptureMode.Qr)));
         // Pause and Discard keep their places, dimmed, while nothing is recording.
         bool paused = _recording && RecordingPaused?.Invoke() == true;
         tiles.Add(Tile("record", _recording ? "\uE71A" : "\uE714", Loc(_recording ? "Str_Tray_StopRecording" : "Str_Tray_Record"), Gesture(ShortcutAction.Video), () =>
@@ -431,7 +431,7 @@ internal sealed class TrayHost : IDisposable
         tiles.Add(Tile("open", "\uE8A7", Loc("Str_Tray_Open"), "", () => OpenEditorRequested?.Invoke()));
         tiles.Add(new CardTile("\uE765", Loc("Str_Tray_PrintScreenKey"), null, TogglePrintScreenKey)
             { Checked = PrintScreenKey.Enabled, KeepsOpen = true, Hint = Loc("Str_CS_PrintScreenKey"), Id = "printscreen" });
-        tiles.Add(Tile("exit", "\uE7E8", Loc("Str_Tray_Exit"), "", () => App.Instance.RequestExit()));
+        tiles.Add(Tile("exit", "\uE7E8", Loc("Str_Tray_Exit"), CaptureSettings.IsCaptureKey("Ctrl+Q") ? "" : "Ctrl+Q", () => App.Instance.RequestExit()));
         // The shortcut repair tiles, dimmed while every shortcut is claimed.
         bool failed = _failed.Count > 0;
         tiles.Add(Tile("winsetting", "\uE713", Loc("Str_CS_OpenWindowsSetting"), "", OpenPrintScreenSetting, failed) with { Shown = Loc("Str_Card_WindowsSettingShort") });

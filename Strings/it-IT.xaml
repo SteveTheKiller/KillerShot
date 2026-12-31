@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Filtra questi risultati (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Nuova scheda  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Chiudi scheda  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">scheda successiva (Shift: precedente)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Scheda precedente</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Note di rilascio</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Tutte le schede</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Dettagli in basso / Dettagli a destra / Nascondi dettagli (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Nessun elemento selezionato</sys:String>

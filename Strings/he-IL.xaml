@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">סינון התוצאות (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">לשונית חדשה  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">סגירת לשונית  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">הלשונית הבאה (Shift: הקודמת)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">הלשונית הקודמת</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">הערות מהדורה</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">כל הלשוניות</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">פרטים בתחתית / פרטים משמאל / פרטים כבויים (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">לא נבחר פריט</sys:String>

@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Filtrar estos resultados (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Nueva pestaña  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Cerrar pestaña  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">pestaña siguiente (Shift: anterior)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Pestaña anterior</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notas de la versión</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Todas las pestañas</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Detalles abajo / Detalles a la derecha / Ocultar detalles (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">No hay ningún elemento seleccionado</sys:String>

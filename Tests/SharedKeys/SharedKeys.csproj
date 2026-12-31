@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The shortcuts every Killer app has in common, and that a capture key somebody chose stays theirs. It loads the built app. WPF
+       would start it whole, so QuietApp.cs stops that, and it runs on a hidden desktop only:
+         dotnet build, project Tests/SharedKeys, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
+         SharedKeys.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
+</Project>

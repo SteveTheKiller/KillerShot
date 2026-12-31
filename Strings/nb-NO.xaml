@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">Filtrer disse resultatene  (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">Ny fane  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">Lukk fane  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">neste fane (Shift: forrige)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">Forrige fane</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versjonsmerknader</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Alle faner</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">Detaljer nederst / Detaljer til høyre / Skjul detaljer (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">Ingen element valgt</sys:String>
@@ -1039,5 +1040,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Sidepanel høyre</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusell oppe</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusell nede</sys:String>
-    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Snarveier; Str_Tool_Callout=Boble; Str_Toolbar_TextBeside=Tekst ved siden; Str_Toolbar_TextUnder=Tekst under; Str_TT_VideoSettings=Videovalg; Str_TT_CaptureSettings=Valg for bilder; Str_Key_LibrarySettings=Valg for bibliotek; Str_Tab_ExplorerLinux=Filer</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Nyheter; Str_Key_Shortcuts=Snarveier; Str_Tool_Callout=Boble; Str_Toolbar_TextBeside=Tekst ved siden; Str_Toolbar_TextUnder=Tekst under; Str_TT_VideoSettings=Videovalg; Str_TT_CaptureSettings=Valg for bilder; Str_Key_LibrarySettings=Valg for bibliotek; Str_Tab_ExplorerLinux=Filer</sys:String>
 </ResourceDictionary>

@@ -76,6 +76,11 @@ internal static class CaptureSettings
     /// have that key; TrayHost.KeyOf knows.</summary>
     public static string? ShortKey(ShortcutAction action) => Shortcut.TryParse(ShortcutText(action), out var shortcut) ? shortcut.Short : null;
 
+    /// <summary>Whether this key is set for a capture, also when another program has it now. KillerShot's own use of it steps
+    /// aside then.</summary>
+    public static bool IsCaptureKey(string keys) => Shortcut.TryParse(keys, out var wanted)
+        && Defaults.Keys.Any(action => Shortcut.TryParse(ShortcutText(action), out var set) && (set.Modifiers, set.Key) == (wanted.Modifiers, wanted.Key));
+
     /// <summary>Stores the shortcut; a chord Windows owns (Shortcut.IsReserved) is refused.</summary>
     public static void SetShortcutText(ShortcutAction action, string text)
     {

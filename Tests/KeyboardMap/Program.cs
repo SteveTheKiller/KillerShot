@@ -112,7 +112,9 @@ internal static class KeyboardMap
             ("BASE", "1", "Scene 1"), ("BASE", "9", "Scene 9"), ("BASE", "V", "Select"), ("BASE", "F10", "Virtual camera"), ("BASE", "Esc", "Close"), ("BASE", "F2", "Edit text"),
             ("CTRL", "T", "New tab"), ("CTRL", "1", "100%"), ("CTRL", "]", "Layer up"), ("CTRL", "[", "Layer down"), ("CTRL", "E", "Explorer"), ("CTRL", "M", "Margin / Move to"),
             ("CTRL+SHIFT", "1", "Small icons"), ("CTRL+SHIFT", "6", "Text only"), ("CTRL+SHIFT", "0", "Reset"), ("SHIFT", "Enter", "New line"),
-            ("ALT", "7", "Region 7"), ("ALT+SHIFT", "L", "Language"), ("CTRL+ALT", ",", "Capture settings"),
+            ("ALT", "7", "Region 7"), ("ALT+SHIFT", "J", "Language"), ("CTRL+ALT", ",", "Capture settings"),
+            ("ALT+SHIFT", "K", "Theme"), ("ALT+SHIFT", "Q", "Read QR code"), ("CTRL", "Q", "Exit"), ("SHIFT", "F12", "Release notes"), ("CTRL", "Tab", "Next tab"),
+            ("CTRL+SHIFT", "Tab", "Previous tab"), ("CTRL+SHIFT", "I", "Read a region"), ("CTRL+SHIFT", "T", "Read a region"),
         })
             Say($"{layer} {print} says {words}", On(layer, print) is var said && (said == words || said.StartsWith(words + " / ")), said);
 

@@ -829,7 +829,8 @@
     <sys:String x:Key="Str_TT_FilterResults">이 결과 필터링 (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">새 탭  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">탭 닫기  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">다음 탭 (Shift: 이전)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">이전 탭</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">릴리스 정보</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">모든 탭</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">아래쪽에 세부 정보 / 오른쪽에 세부 정보 / 세부 정보 끄기 (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">선택한 항목 없음</sys:String>

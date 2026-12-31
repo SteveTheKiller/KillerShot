@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">এই ফলাফলগুলি ফিল্টার করুন (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">নতুন ট্যাব  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">ট্যাব বন্ধ করুন  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">পরের ট্যাব (Shift: আগেরটি)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">আগের ট্যাব</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">রিলিজ নোট</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">সব ট্যাব</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">নিচে বিবরণ / ডান দিকে বিবরণ / বিবরণ বন্ধ (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">কোনো আইটেম নির্বাচিত নয়</sys:String>

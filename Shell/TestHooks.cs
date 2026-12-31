@@ -12,6 +12,9 @@ namespace KillerShot.Shell
     {
         internal void TestRelocalize() => RelocalizeDynamicUi();
 
+        /// <summary>Gets the mode of a capture that would start, in place of the capture.</summary>
+        internal Action<object?>? TestCaptureStarts { get; set; }
+
         internal void TestShowShortcuts(bool map)
         {
             if (ShortcutsOverlay.Visibility != Visibility.Visible) ToggleShortcutsOverlay();

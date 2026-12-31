@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">تصفية هذه النتائج (Ctrl+F)</sys:String>
     <sys:String x:Key="Str_TT_NewTab">علامة تبويب جديدة  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">إغلاق علامة التبويب  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">علامة التبويب التالية (مع Shift: السابقة)</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">التبويب السابق</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">ملاحظات الإصدار</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">جميع علامات التبويب</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">التفاصيل في الأسفل / التفاصيل على اليسار / إيقاف التفاصيل (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">لم يتم تحديد أي عنصر</sys:String>

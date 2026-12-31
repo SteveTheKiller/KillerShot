@@ -61,7 +61,8 @@ internal static class SelfTestEditorLifetime
         bool Shown(IReadOnlyList<string> texts, string key) => texts.Any(t => t.Contains(L(key), StringComparison.Ordinal));
         var missing = new[] { ("CTRL", "Str_Img_Margin"), ("CTRL", "Str_Lib_MoveTo"), ("BASE", "Str_KS_EditText"), ("BASE", "Str_Lib_Note"),
             ("BASE", "Str_KS_Delete"), ("BASE", "Str_KS_DeleteCapture"), ("ALT", "Str_Region_Saved"), ("SHIFT", "Str_KS_NewLine"),
-            ("ALT+SHIFT", "Str_Theme_FilmGrain"), ("ALT+SHIFT", "Str_KS_DockStrip"), ("ALT+SHIFT", "Str_TT_Theme"), ("ALT+SHIFT", "Str_TT_Language"),
+            ("ALT+SHIFT", "Str_Theme_FilmGrain"), ("ALT+SHIFT", "Str_KS_DockStrip"), ("ALT+SHIFT", "Str_TT_Theme"), ("ALT+SHIFT", "Str_TT_Language"), ("ALT+SHIFT", "Str_Mode_Qr"),
+            ("CTRL", "Str_Tray_Exit"), ("SHIFT", "Str_KS_ReleaseNotes"), ("CTRL+SHIFT", "Str_Key_PrevTab"),
             ("BASE", "Str_KS_Scene"), ("CTRL+ALT", "Str_TT_CaptureSettings") }
             .Where(p => !Shown(editor.TestMapTexts(p.Item1), p.Item2)).Select(p => p.Item1 + " " + p.Item2).ToArray();
         if (missing.Length > 0) throw new InvalidOperationException("The keyboard map dropped: " + string.Join(", ", missing));

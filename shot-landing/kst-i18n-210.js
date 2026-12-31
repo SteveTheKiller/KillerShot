@@ -1,5 +1,5 @@
-// KillerShot 2.1.0, in every language: the guide's paragraph on the size of the sidebar's icons, and its row on the edit
-// command. The English text is in help.html. Load after the other kst-i18n files and before kst.js.
+// KillerShot 2.1.0, in every language: the guide's paragraph on the size of the sidebar's icons, its row on the edit command and
+// the release notes in the shortcut list. The English text is in help.html. Load after the other kst-i18n files and before kst.js.
 (function () {
   // The sidebar's icons, then the edit command.
   var text = {
@@ -62,8 +62,18 @@
     "th": ["ไอคอนในแถบด้านข้างมีสามขนาด เลือกได้บนการ์ดเดียวกัน หรือกด <b>Alt+Shift</b> พร้อมปุ่มบวก ลบ หรือ 0 คลิกที่ว่างเหนือไอคอนเพื่อเปิดหรือปิดแถบด้านข้าง",
       "ตัดขอบสีเรียบ หมุน พลิก ปรับขนาดรูปภาพ หรือเพิ่มระยะขอบ หรือบันทึกเป็นรูปแบบอื่นหรือเป็น JPEG ที่เล็กลง"]
   };
+  // The shortcut list's row for Shift+F12, in the app's own words (Str_KS_ReleaseNotes).
+  var releaseNotes = {
+    "es": "Notas de la versión", "fr": "Notes de version", "de": "Versionshinweise", "it": "Note di rilascio", "pt": "Notas da versão",
+    "ru": "Примечания к выпуску", "pl": "Informacje o wydaniu", "cs": "Poznámky k vydání", "tr": "Sürüm notları", "uk": "Примітки до випуску",
+    "sv": "Versionsinformation", "nb": "Versjonsmerknader", "hu": "Kiadási megjegyzések", "ja": "リリースノート", "ko": "릴리스 정보",
+    "vi": "Ghi chú phát hành", "id": "Catatan rilis", "bn": "রিলিজ নোট", "kk": "Шығарылым ескертпелері", "sl": "Opombe ob izdaji",
+    "hi": "रिलीज़ नोट", "zh-cn": "发行说明", "zh": "版本資訊", "ar": "ملاحظات الإصدار", "he": "הערות מהדורה", "fa": "یادداشت‌های انتشار",
+    "ur": "ریلیز نوٹس", "nl": "Releaseopmerkingen", "th": "บันทึกประจำรุ่น"
+  };
   Object.keys(text).forEach(function (locale) {
     if (!I18N[locale]) return;
+    I18N[locale].hs_releasenotes = releaseNotes[locale];
     I18N[locale].h_strip_size = text[locale][0];
     I18N[locale].hc_edit = text[locale][1];
   });

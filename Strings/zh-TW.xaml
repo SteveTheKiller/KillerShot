@@ -829,7 +829,8 @@
 <sys:String x:Key="Str_TT_FilterResults">篩選這些結果（Ctrl+F）</sys:String>
     <sys:String x:Key="Str_TT_NewTab">新增分頁  (Ctrl+T)</sys:String>
     <sys:String x:Key="Str_TT_CloseTab">關閉分頁  (Ctrl+W)</sys:String>
-    <sys:String x:Key="Str_Ks_NextTab">下一個分頁（Shift：上一個）</sys:String>
+    <sys:String x:Key="Str_Key_PrevTab">上一個分頁</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">版本資訊</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">所有分頁</sys:String>
     <sys:String x:Key="Str_TT_DetailsPane">在底部顯示詳細資料 / 在右側顯示詳細資料 / 隱藏詳細資料 (Alt+P)</sys:String>
     <sys:String x:Key="Str_Details_Empty">未選取任何項目</sys:String>
