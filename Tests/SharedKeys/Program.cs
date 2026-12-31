@@ -108,6 +108,17 @@ internal static class SharedKeys
         Say("F12 opens the About card", about.Visibility == Visibility.Visible);
         Say("Shift+F12 works over it", Press(Key.F12, ModifierKeys.Shift) && pages.Count == 2);
         about.Visibility = Visibility.Collapsed;
+        // A tooltip has a window of its own, above the card.
+        foreach (var (key, name) in new[] { (Key.F1, "F1"), (Key.F12, "F12") })
+        {
+            var tip = new ToolTip { Content = "a thumbnail's name", IsOpen = true };
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+            bool there = tip.IsOpen;
+            Press(key, ModifierKeys.None);
+            Say($"an open tooltip closes when the card of {name} opens", there && !tip.IsOpen);
+            tip.IsOpen = false;
+            ((UIElement)window.FindName("ShortcutsOverlay")).Visibility = about.Visibility = Visibility.Collapsed;
+        }
         var asked = new List<object?>();
         void Watch() => main.GetProperty("TestCaptureStarts", Any)!.SetValue(window, (Action<object?>)asked.Add);
         if (main.GetProperty("TestCaptureStarts", Any) == null) { Say("a test can see which capture starts", false); return Done(); }

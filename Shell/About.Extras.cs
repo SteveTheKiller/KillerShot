@@ -129,7 +129,11 @@ namespace KillerShot.Shell
         }
 
 
-        partial void OnOverlayShowing(UIElement overlay) => ClassicFrameChrome.Opacity = 0.42;
+        partial void OnOverlayShowing(UIElement overlay)
+        {
+            ClassicFrameChrome.Opacity = 0.42;
+            OpenTip.Close(this);   // it has a window of its own and would stay above the card
+        }
 
         // A fade that lands after another overlay took its place (Esc on Capture settings, then
         // F1 inside the fade) leaves the frame dimmed behind the overlay now showing.

@@ -22,6 +22,9 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - Color codes, sizes and QR text read in the right order in Arabic, Hebrew, Persian and Urdu.
 - Long words fit in the color picker and in the toolbar of a narrow window.
 - On Linux, About says when KillerShot was updated while it was open, and how to get to the new version.
+- After a start, the password of a locked album can be typed without a click first.
+- A thumbnail's tooltip closes when the F1 or About card opens over it.
+- On Linux, the theme menu's switch says Killer icons, not a whole sentence.
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
 - Footer text in Chinese, Japanese, Korean, Arabic, Hindi, Thai and similar scripts has its proper size on Windows, and Slovenian names Film Grain correctly.
 

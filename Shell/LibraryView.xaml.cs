@@ -233,6 +233,12 @@ namespace KillerShot.Shell
                 CardColors.Changed -= OnLibraryChanged;
             };
             this.IsVisibleChanged += (_, _) => { if (IsVisible && _dirty) Reload(); };
+            // A locked album asks for its password: the field has the keyboard as it comes up, after the window gave it to
+            // the page at a start. Somebody typing in another field keeps it.
+            UnlockBox.IsVisibleChanged += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+            {
+                if (UnlockBox.IsVisible && Keyboard.FocusedElement is not (TextBoxBase or PasswordBox)) UnlockBox.Focus();
+            }));
             SizeChanged += (_, _) =>
             {
                 if (_view is "grid" or "timeline" && TilesPerRow() != _tilesPerRow) BuildRows();

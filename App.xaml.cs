@@ -362,7 +362,8 @@ public partial class App : Application
         Controls.SharpEdges.Install();
         RenderModeService.Apply();
         Controls.PointerMenus.Register();
-        Controls.TextFieldCard.Register();   // every text box's right-click tile card
+        Shell.OpenTip.Watch();
+        Controls.TextFieldCard.Register();  // every text box's right-click tile card
         KillerFamily.Layout.ShortcutHints.Initialize(Settings.Get, Settings.Set);
         ThemeManager.Initialize();
         Shell.RailSizes.Init();
