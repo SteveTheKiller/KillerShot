@@ -809,7 +809,7 @@
 <sys:String x:Key="Str_Status_OpDone">Tamam - {0} öğe</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Atlanan klasör bağlantısı: {0}.</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">Bir klasör kendi içine bırakılamaz</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">Explorer'da göster</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">Dosya Gezgini'nde göster</sys:String>
 <sys:String x:Key="Str_Menu_Properties">Özellikler</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">Diğer Windows seçenekleri...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">Kes</sys:String>
@@ -1002,7 +1002,7 @@
     <sys:String x:Key="Str_Key_LargerIcons">Büyük simgeler</sys:String>
     <sys:String x:Key="Str_Key_SmallerIcons">Küçük simgeler</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">Kenar çubuğu</sys:String>
-    <sys:String x:Key="Str_Key_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Key_Explorer">Dosya Gezgini</sys:String>
     <sys:String x:Key="Str_Key_Select">Seç</sys:String>
     <sys:String x:Key="Str_Key_SelectAll">Tümünü seç</sys:String>
     <sys:String x:Key="Str_Key_Redo">Yinele</sys:String>

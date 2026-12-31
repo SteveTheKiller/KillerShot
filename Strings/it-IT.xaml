@@ -809,7 +809,7 @@
 <sys:String x:Key="Str_Status_OpDone">Fatto - {0} elemento/i</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Collegamenti a cartelle ignorati: {0}.</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">Non si può trascinare una cartella dentro se stessa</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">Mostra in Explorer</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">Mostra in Esplora file</sys:String>
 <sys:String x:Key="Str_Menu_Properties">Proprietà</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">Altre opzioni di Windows...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">Taglia</sys:String>
@@ -1002,7 +1002,7 @@
     <sys:String x:Key="Str_Key_LargerIcons">Icone più grandi</sys:String>
     <sys:String x:Key="Str_Key_SmallerIcons">Icone più piccole</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">Barra laterale</sys:String>
-    <sys:String x:Key="Str_Key_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Key_Explorer">Esplora file</sys:String>
     <sys:String x:Key="Str_Key_Select">Seleziona</sys:String>
     <sys:String x:Key="Str_Key_SelectAll">Seleziona tutto</sys:String>
     <sys:String x:Key="Str_Key_Redo">Ripeti</sys:String>

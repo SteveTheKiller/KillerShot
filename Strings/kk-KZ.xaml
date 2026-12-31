@@ -809,7 +809,7 @@
 <sys:String x:Key="Str_Status_OpDone">Дайын - элементтер: {0}</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Өткізіп жіберілген қалта сілтемелері: {0}.</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">Қалтаны өз ішіне тастауға болмайды</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">Explorer-де көрсету</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">Сілтеушіде көрсету</sys:String>
 <sys:String x:Key="Str_Menu_Properties">Сипаттар</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">Windows-тың басқа мүмкіндіктері...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">Қиып алу</sys:String>
@@ -1002,7 +1002,7 @@
     <sys:String x:Key="Str_Key_LargerIcons">Үлкен белгілер</sys:String>
     <sys:String x:Key="Str_Key_SmallerIcons">Кіші белгілер</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">Бүйірлік панель</sys:String>
-    <sys:String x:Key="Str_Key_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Key_Explorer">Сілтеуші</sys:String>
     <sys:String x:Key="Str_Key_Select">Таңдау</sys:String>
     <sys:String x:Key="Str_Key_SelectAll">Бәрін таңдау</sys:String>
     <sys:String x:Key="Str_Key_Redo">Қайталау</sys:String>

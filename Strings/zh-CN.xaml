@@ -809,7 +809,7 @@
 <sys:String x:Key="Str_Status_OpDone">完成 - {0} 个项目</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">已跳过 {0} 个文件夹链接。</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">无法将文件夹放入其自身</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">在 Explorer 中显示</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">在文件资源管理器中显示</sys:String>
 <sys:String x:Key="Str_Menu_Properties">属性</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">更多 Windows 选项...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">剪切</sys:String>
@@ -1002,7 +1002,7 @@
     <sys:String x:Key="Str_Key_LargerIcons">放大图标</sys:String>
     <sys:String x:Key="Str_Key_SmallerIcons">缩小图标</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">侧边栏</sys:String>
-    <sys:String x:Key="Str_Key_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Key_Explorer">资源管理器</sys:String>
     <sys:String x:Key="Str_Key_Select">选择</sys:String>
     <sys:String x:Key="Str_Key_SelectAll">全选</sys:String>
     <sys:String x:Key="Str_Key_Redo">重做</sys:String>

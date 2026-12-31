@@ -599,8 +599,8 @@
     <sys:String x:Key="Str_CS_RemovePasswordDetail">लाइब्रेरी फिर से आपके Windows खाते से, बिना पूछे खुलेगी।</sys:String>
     <sys:String x:Key="Str_CS_PasswordFailed">पासवर्ड नहीं बदला गया: {0}</sys:String>
     <sys:String x:Key="Str_Busy_OpeningLibrary">कैप्चर लाइब्रेरी खुल रही है...</sys:String>
-    <sys:String x:Key="Str_Lib_OpenFolder">File Explorer में खोलें</sys:String>
-    <sys:String x:Key="Str_Lib_ShowInExplorer">File Explorer में दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolder">फ़ाइल एक्सप्लोरर में खोलें</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorer">फ़ाइल एक्सप्लोरर में दिखाएँ</sys:String>
     <sys:String x:Key="Str_Lib_AddToLibrary">लाइब्रेरी में जोड़ें</sys:String>
     <sys:String x:Key="Str_Lib_Added">लाइब्रेरी में जोड़ा गया।</sys:String>
     <sys:String x:Key="Str_CS_ShowFolder">{0} फ़ोल्डर को संग्रह के रूप में दिखाएँ</sys:String>
@@ -639,7 +639,7 @@
     <sys:String x:Key="Str_Card_EditTextShort">टेक्स्ट संपादित करें</sys:String>
     <sys:String x:Key="Str_Tab_Browse">ब्राउज़ करें</sys:String>
     <sys:String x:Key="Str_Tab_BrowseFolder">फ़ोल्डर को नए फ़ाइल टैब में ब्राउज़ करें</sys:String>
-    <sys:String x:Key="Str_Tab_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Tab_Explorer">एक्सप्लोरर</sys:String>
     <sys:String x:Key="Str_Lib_ColorShort">रंग</sys:String>
     <sys:String x:Key="Str_Files_SelectedCount">{0} आइटम चुने गए</sys:String>
     <sys:String x:Key="Str_Dock_Resize">संग्रह पट्टी का आकार बदलें</sys:String>
@@ -812,7 +812,7 @@
 <sys:String x:Key="Str_Status_OpDone">हो गया - {0} आइटम</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} डायरेक्टरी लिंक छोड़े गए।</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">फ़ोल्डर को उसी के अंदर नहीं छोड़ा जा सकता</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">Explorer में दिखाएँ</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">एक्सप्लोरर में दिखाएँ</sys:String>
 <sys:String x:Key="Str_Menu_Properties">गुण</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">Windows के और विकल्प...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">काटें</sys:String>
@@ -1005,7 +1005,7 @@
     <sys:String x:Key="Str_Key_LargerIcons">बड़े आइकन</sys:String>
     <sys:String x:Key="Str_Key_SmallerIcons">छोटे आइकन</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">साइडबार</sys:String>
-    <sys:String x:Key="Str_Key_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Key_Explorer">एक्सप्लोरर</sys:String>
     <sys:String x:Key="Str_Key_Select">चुनें</sys:String>
     <sys:String x:Key="Str_Key_SelectAll">सभी चुनें</sys:String>
     <sys:String x:Key="Str_Key_Redo">फिर से करें</sys:String>

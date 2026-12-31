@@ -596,8 +596,8 @@
     <sys:String x:Key="Str_CS_RemovePasswordDetail">کتابخانه دوباره بدون پرسش با حساب Windows شما باز می‌شود.</sys:String>
     <sys:String x:Key="Str_CS_PasswordFailed">گذرواژه تغییر نکرد: {0}</sys:String>
     <sys:String x:Key="Str_Busy_OpeningLibrary">در حال باز کردن کتابخانه عکس‌ها...</sys:String>
-    <sys:String x:Key="Str_Lib_OpenFolder">باز کردن در File Explorer</sys:String>
-    <sys:String x:Key="Str_Lib_ShowInExplorer">نمایش در File Explorer</sys:String>
+    <sys:String x:Key="Str_Lib_OpenFolder">باز کردن در کاوشگر</sys:String>
+    <sys:String x:Key="Str_Lib_ShowInExplorer">نمایش در کاوشگر</sys:String>
     <sys:String x:Key="Str_Lib_AddToLibrary">افزودن به کتابخانه</sys:String>
     <sys:String x:Key="Str_Lib_Added">به کتابخانه افزوده شد.</sys:String>
     <sys:String x:Key="Str_CS_ShowFolder">نمایش پوشه {0} به‌صورت مجموعه</sys:String>
@@ -809,7 +809,7 @@
 <sys:String x:Key="Str_Status_OpDone">انجام شد - {0} مورد</sys:String>
 <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} پیوند پوشه نادیده گرفته شد.</sys:String>
 <sys:String x:Key="Str_Status_DropIntoSelf">نمی‌توان پوشه را داخل خودش رها کرد</sys:String>
-<sys:String x:Key="Str_Menu_ShowExplorer">نمایش در Explorer</sys:String>
+<sys:String x:Key="Str_Menu_ShowExplorer">نمایش در کاوشگر</sys:String>
 <sys:String x:Key="Str_Menu_Properties">ویژگی‌ها</sys:String>
 <sys:String x:Key="Str_Menu_ShellMenu">گزینه‌های بیشتر Windows...</sys:String>
 <sys:String x:Key="Str_Menu_Cut">برش</sys:String>
