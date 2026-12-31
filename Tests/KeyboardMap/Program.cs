@@ -81,7 +81,8 @@ internal static class KeyboardMap
         void Show(bool map) { main.GetMethod("ApplyShortcutView", Any)!.Invoke(window, [map, false, false]); Settle(); }
         void Settle()
         {
-            host.FlowDirection = (FlowDirection)window.GetValue(FrameworkElement.FlowDirectionProperty);
+            // The language's own, since a window that is never shown isn't given one.
+            host.FlowDirection = (FlowDirection)T("Services.LayoutDirection").GetProperty("Current", Any)!.GetValue(null)!;
             host.Measure(new Size(host.Width, host.Height));
             host.Arrange(new Rect(0, 0, host.Width, host.Height));
             host.UpdateLayout();
