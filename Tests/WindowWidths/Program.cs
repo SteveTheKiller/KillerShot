@@ -98,6 +98,24 @@ internal static class WindowWidths
         {
             for (int i = 0; i < 2; i++) { host.UpdateLayout(); Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle); }
         }
+        To(1240);
+        // The family's line around the window, on its outermost pixels. A maximized window has none.
+        var edge = (UIElement)window.FindName("SnapEdge");
+        Call(window, main, "SyncSnapEdge");
+        Settle();
+        int across = (int)Math.Round(wide * scale), down = (int)Math.Round(high * scale);
+        var drawn = new RenderTargetBitmap(across, down, 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        drawn.Render(host);
+        var pixels = new int[across * down];
+        drawn.CopyPixels(pixels, across * 4, 0);
+        var ink = ((SolidColorBrush)app.FindResource("AppBorderBrush")).Color;
+        bool Line(int x, int y) => (pixels[y * across + x] & 0xffffff) == (ink.R << 16 | ink.G << 8 | ink.B);
+        Say($"on a {screen} screen the window has a line on all four sides", Enumerable.Range(0, across).All(x => Line(x, 0) && Line(x, down - 1))
+            && Enumerable.Range(0, down).All(y => Line(0, y) && Line(across - 1, y)));
+        window.WindowState = WindowState.Maximized;
+        Call(window, main, "SyncSnapEdge");
+        Say($"on a {screen} screen a maximized window has none", edge.Visibility == Visibility.Collapsed);
+        window.WindowState = WindowState.Normal;
         int turns = 0, most = 0;
         scroller.ScrollChanged += (_, _) =>
         {

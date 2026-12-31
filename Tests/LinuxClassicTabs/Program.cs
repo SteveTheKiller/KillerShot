@@ -138,6 +138,33 @@ internal static class Program
         Say($"dark on Light's bar ({Ink()})", Ink() < 400);
         Theme("SE98");
         Say($"and white again in 98SE ({Ink()})", Ink() > 700);
+        // The window has the family's line around it, on its outermost pixels, in every theme but 98SE and not when it fills the screen.
+        string Around()
+        {
+            using var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn");
+            int right = frame.PixelSize.Width - 1, foot = frame.PixelSize.Height - 1;
+            uint line = ((Avalonia.Media.ISolidColorBrush)Parts.Need(window.FindResource("AppBorderBrush"))).Color.ToUInt32() & 0xffffff;
+            int[] across = [.. Enumerable.Range(1, 19).Select(i => i * right / 20)], down = [.. Enumerable.Range(1, 19).Select(i => i * foot / 20)];
+            return string.Join(" ", new[] { ("top", across.Count(x => Pixel(frame, x, 0) == line)), ("bottom", across.Count(x => Pixel(frame, x, foot) == line)),
+                ("left", down.Count(y => Pixel(frame, 0, y) == line)), ("right", down.Count(y => Pixel(frame, right, y) == line)) }.Where(s => s.Item2 == 19).Select(s => s.Item1));
+        }
+        Say($"98SE has its own frame and no line around the window ({Around()})", Around() == "");
+        Theme("Dark");
+        foreach (double scale in new[] { 1, 1.25, 1.5 })
+        {
+            window.SetRenderScaling(scale);
+            Run(30);
+            Say($"at {scale * 100}% the window has a line on all four sides ({Around()})", Around() == "top bottom left right");
+        }
+        window.SetRenderScaling(1);
+        window.WindowState = WindowState.Maximized;
+        Run(30);
+        Say($"a maximized window has none ({Around()})", Around() == "");
+        window.WindowState = WindowState.Normal;
+        (window.Width, window.Height) = (1280, 720);
+        Run(30);
+        Say($"and it is back afterwards ({Around()})", Around() == "top bottom left right");
+        Theme("SE98");
         foreach (double scale in new[] { 1.25, 1.5 })
         {
             window.SetRenderScaling(scale);

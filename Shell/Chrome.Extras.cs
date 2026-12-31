@@ -35,6 +35,7 @@ namespace KillerShot.Shell
                 LocationChanged += (_, _) => SyncSnapEdge();
                 SizeChanged += (_, _) => SyncSnapEdge();
                 StateChanged += (_, _) => SyncSnapEdge();
+                KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed += SyncSnapEdge;
             };
             // A shortcut recorder suspends every global shortcut while it listens, so leaving the
             // window ends the recording instead of leaving Print Screen dead until the user returns.
@@ -43,6 +44,7 @@ namespace KillerShot.Shell
             {
                 Services.ThemeManager.ThemeChanged -= ApplyWindowFrameTheme;
                 Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
+                KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed -= SyncSnapEdge;
                 StopRecording(apply: null);
                 DetachDocument();
                 _strip?.Dispose();
@@ -95,20 +97,20 @@ namespace KillerShot.Shell
             if (Services.ThemeManager.Current == Services.Theme.SE98 || DwmChrome.IsSnapped(this, out _)) rounded = false;
         }
 
-        // Last (maximized, snapped, fills screen) applied, so the per-pixel moves of a drag cost a compare.
-        private (bool, bool, bool)? _snapEdgeState;
+        // Last (maximized, snapped, fills screen, contrast) applied, so the per-pixel moves of a drag cost a compare.
+        private (bool, bool, bool, bool)? _snapEdgeState;
 
-        /// <summary>Family rule (kit DwmChrome.ShowsClientEdge): square corners and the 1px edge
-        /// on a half or quarter snap, no edge when the window fills the screen. Floating, Windows
-        /// draws the outline and the rounded corners itself.</summary>
+        /// <summary>Family rule (kit DwmChrome.ShowsClientEdge): square corners and the 1px edge, none
+        /// when the window fills the screen. In a Windows contrast theme Windows alone draws the outline
+        /// of a floating window. 98SE has its own frame, and its WindowEdgeThickness is 0.</summary>
         private void SyncSnapEdge()
         {
-            bool maximized = WindowState == WindowState.Maximized;
+            bool maximized = WindowState == WindowState.Maximized, contrast = SystemParameters.HighContrast;
             bool snapped = DwmChrome.IsSnapped(this, out bool fillsScreen);
-            if (_snapEdgeState == (maximized, snapped, fillsScreen)) return;
-            _snapEdgeState = (maximized, snapped, fillsScreen);
+            if (_snapEdgeState == (maximized, snapped, fillsScreen, contrast)) return;
+            _snapEdgeState = (maximized, snapped, fillsScreen, contrast);
             DwmChrome.SetRoundedCorners(this, rounded: RoundedCornersWanted());
-            SnapEdge.Visibility = DwmChrome.ShowsClientEdge(maximized, snapped, fillsScreen, floatingEdge: false)
+            SnapEdge.Visibility = DwmChrome.ShowsClientEdge(maximized, snapped, fillsScreen, floatingEdge: !contrast)
                 ? Visibility.Visible : Visibility.Collapsed;
         }
 

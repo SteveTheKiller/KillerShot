@@ -58,7 +58,9 @@ public partial class MainWindow
             if (e.Property != WindowStateProperty) return;
             UpdateCaptionGlyphs();
             TakeNormalPlace();
+            SyncEdge();
         };
+        SyncEdge();
         Opened += (_, _) => UpdateCaptionGlyphs();
         // A shortcut recorder suspends every global shortcut while it listens, so leaving the
         // window ends the recording instead of leaving Print Screen dead until the user returns.
@@ -72,6 +74,9 @@ public partial class MainWindow
             _navigationStrip?.Dispose();
         };
     }
+
+    /// <summary>The family's 1px line around the window. One that fills the screen has none.</summary>
+    private void SyncEdge() => SnapEdge.IsVisible = WindowState is not (WindowState.Maximized or WindowState.FullScreen);
 
     /// <summary>What leaving the window does. Named like WPF's override so the self-test reaches it.</summary>
     private void OnDeactivated(EventArgs e) => StopRecording(apply: null);
