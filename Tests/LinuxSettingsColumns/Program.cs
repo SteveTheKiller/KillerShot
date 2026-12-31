@@ -51,7 +51,8 @@ internal static class Program
         window.Activate();
         Wait(800);
 
-        SortedSet<string> near = [], uneven = [], cut = [], reach = [];
+        SortedSet<string> near = [], uneven = [], cut = [], reach = [], high = [], trimmed = [];
+        int boxes = 0, wraps = 0;
         var locale = T("Services.Locale");
         var speak = T("Services.LocaleManager").GetMethod("Apply", All, [locale])!;
         foreach (bool tray in new[] { true, false })
@@ -63,18 +64,59 @@ internal static class Program
                 Wait(150);
                 Look((Window)Parts.Get(window, "TestAppSettingsWindow"), language.ToString()!, tray);
             }
+        // Capture and Video Settings, every page of them.
+        foreach (object language in Enum.GetValues(locale))
+        {
+            speak.Invoke(null, [language]);
+            foreach (var (open, held) in new[] { ("TestShowCaptureSettings", "TestCaptureSettingsWindow"), ("TestShowVideoSettings", "TestVideoSettingsWindow") })
+            {
+                Parts.Run(window, open);
+                Wait(150);
+                var dialog = (Window)Parts.Get(window, held);
+                if (open.Contains("Capture"))
+                    foreach (string page in new[] { "CsPageAfter", "CsPageOutput", "CsPageCapture" }) ((Control)Parts.Get(window, page)).IsVisible = true;
+                Wait(100);
+                Boxes(dialog, $"{language} {open[8..]}");
+                if (pictures != null && language.ToString() is "De" or "UkUA" or "HuHU") dialog.CaptureRenderedFrame()?.Save(Path.Combine(pictures!, $"{colors}-{open[8..]}-{language}.png"), new PngBitmapEncoderOptions());
+                dialog.Close();
+                for (int i = 0; i < 20 && Parts.Try(window, held) != null; i++) Wait(50);
+            }
+        }
         Say($"the columns are {Gap} apart or more", near);
         Say("both columns end within a row of each other in English", uneven);
         Say("no word is cut off", cut);
         Say("Rendering stands on the left, after the switches", reach);
+        Say("a box stands at the first line of its label", high);
+        Say($"no label of a box is cut off ({boxes} boxes, {wraps} with two lines or more)", trimmed);
         Console.WriteLine(_failed == 0 ? "PASS" : _failed + " FAILED");
         Directory.Delete(home, true);
         Environment.Exit(_failed);
         return _failed;
 
+        // A box stands at its label's first line: two lines have it where one line does.
+        void Boxes(Window dialog, string where)
+        {
+            var offs = new List<(string Text, double Off, bool Wraps)>();
+            foreach (var box in dialog.GetVisualDescendants().OfType<CheckBox>().Where(b => b.IsEffectivelyVisible && b.Bounds.Width > 0))
+            {
+                if (box.GetVisualDescendants().OfType<TextBlock>().LastOrDefault(t => t.IsEffectivelyVisible && t.Text?.Length > 1) is not { } label) continue;
+                var ring = box.GetVisualDescendants().OfType<Grid>().First(g => g.Width is 15 or 16);
+                var lines = label.TextLayout.TextLines;
+                double Y(Visual part, double y) => part.TranslatePoint(new Point(0, y), dialog)!.Value.Y;
+                offs.Add((label.Text!, Y(ring, ring.Bounds.Height / 2) - Y(label, lines[0].Height / 2), lines.Count > 1));
+                boxes++;
+                if (lines.Count > 1) wraps++;
+                var end = label.TranslatePoint(new Point(label.TextLayout.Width, 0), box)!.Value.X;
+                if (label.TextLayout.Width > label.Bounds.Width + 0.6 || end > box.Bounds.Width + 0.6 || lines.Any(l => l.HasCollapsed)) trimmed.Add($"{where} {label.Text}");
+            }
+            foreach (var (text, off, _) in offs.Where(o => o.Wraps))
+                if (offs.Any(o => !o.Wraps) && Math.Abs(off - offs.Where(o => !o.Wraps).Average(o => o.Off)) > 1.01) high.Add($"{where} {text} {off:0.#}");
+        }
+
         void Look(Window dialog, string language, bool tray)
         {
             string where = language + (tray ? "" : " without a tray");
+            Boxes(dialog, where);
             var mode = (Control)Parts.Get(dialog, "RenderModeBox");
             var close = (Control)Parts.Get(dialog, "CloseButton");
             var columns = close.GetVisualAncestors().OfType<Grid>().First(g => g.ColumnDefinitions.Count == 3);

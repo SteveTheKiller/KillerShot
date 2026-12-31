@@ -10,6 +10,10 @@ internal static class SettingsColumns
 {
     private const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
     private const double Gap = 32, Row = 30;
+    private static readonly string[] OneLine = ["Str_CS_ReviewFirst", "Str_CS_Copy", "Str_CS_SaveToFolder", "Str_CS_AskToSave", "Str_CS_OpenEditor",
+        "Str_CS_CopyPath", "Str_CS_Email", "Str_CS_Notify", "Str_CS_Cursor", "Str_CS_Sound", "Str_CS_PickWindow", "Str_CS_WindowDialogs", "Str_CS_PrintShrink",
+        "Str_CS_PrintEnlarge", "Str_CS_PrintRotate", "Str_VS_Cursor", "Str_VS_Countdown", "Str_VS_CopyFile", "Str_VS_Notify", "Str_VS_ShowRecordings"];
+    private static IEnumerable<string> Keys(ResourceDictionary from) => from.Keys.OfType<string>().Concat(from.MergedDictionaries.SelectMany(Keys));
     private static int _failed;
     private static Assembly _app = null!;
 
@@ -42,6 +46,18 @@ internal static class SettingsColumns
         return width;
     }
 
+    /// <summary>How high one line of a label's text is.</summary>
+    private static double Height(TextBlock words, Canvas beside)
+    {
+        var free = new TextBlock { Text = words.Text, FontFamily = words.FontFamily, FontSize = words.FontSize, FontWeight = words.FontWeight };
+        TextOptions.SetTextFormattingMode(free, TextOptions.GetTextFormattingMode(words));
+        beside.Children.Add(free);
+        free.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        double height = free.DesiredSize.Height;
+        beside.Children.Remove(free);
+        return height;
+    }
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -62,7 +78,9 @@ internal static class SettingsColumns
         var speak = T("Services.LocaleManager").GetMethod("Apply", Any, [locale])!;
         var direction = T("Services.LayoutDirection").GetProperty("Current", Any)!;
 
-        SortedSet<string> near = [], uneven = [], cut = [];
+        SortedSet<string> near = [], uneven = [], cut = [], high = [], wide = [];
+        List<(string Which, double Off)> wrapped = [], single = [];
+        List<string> alone = [];
         int looked = 0;
         foreach (object each in Enum.GetValues(theme))
         {
@@ -71,11 +89,25 @@ internal static class SettingsColumns
             {
                 speak.Invoke(null, [language]);
                 foreach (double scale in new[] { 1.0, 1.25 }) Look(each.ToString()!, language.ToString()!, scale);
+                // Capture and Video Settings have boxes with one line each, in a column 420 wide.
+                foreach (string key in Application.Current.Resources.MergedDictionaries.SelectMany(Keys).Where(k => k.StartsWith("Str_CS_") || k.StartsWith("Str_VS_")).Distinct())
+                {
+                    if (!OneLine.Contains(key)) continue;
+                    var box = new CheckBox { Content = Application.Current.FindResource(key), FontSize = 11 };
+                    var beside = new Grid();
+                    beside.Children.Add(box);
+                    beside.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    if (box.DesiredSize.Width > 420) wide.Add($"{language} {key} {box.DesiredSize.Width:0} in {each}");
+                }
             }
         }
+        Say("the labels in Capture and Video Settings fit in one line", wide);
         Say($"the columns are {Gap} apart or more", near);
         Say("both columns end within a row of each other in English", uneven);
         Say("no word is cut off", cut);
+        Say("a box stands at the first line of its label", high);
+        // Where every box beside one line stands, to compare two builds.
+        if (args.Length > 2) File.WriteAllLines(Path.Combine(Directory.CreateDirectory(args[2]).FullName, "one-line.txt"), alone);
         Console.WriteLine($"{looked} settings windows looked at");
         Console.WriteLine(_failed == 0 ? "PASS" : _failed + " FAILED");
         return _failed;
@@ -121,6 +153,24 @@ internal static class SettingsColumns
             double hole = In(close).Top - right.Where(p => p != close).Max(p => In(p).Bottom), below = columns.ActualHeight - left.Max(p => In(p).Bottom);
             if (language == "EnUS" && (hole > Row || below > Row)) uneven.Add($"{colors} {scale * 100:0}% over Close {hole:0}, under the left {below:0}");
 
+            // A box stands at its label's first line: a label of two lines has it where a label of one line does.
+            foreach (var box in All<CheckBox>(columns))
+            {
+                var label = All<TextBlock>(box).Last();
+                var ring = All<Grid>(box).First(g => g.Width == 16);
+                double line = label.LineHeight is > 0 and < 100 ? label.LineHeight : Height(label, beside);
+                double off = ring.TranslatePoint(new Point(0, ring.ActualHeight / 2), columns).Y - label.TranslatePoint(new Point(0, line / 2), columns).Y;
+                bool wraps = label.ActualHeight > line * 1.5;
+                (wraps ? wrapped : single).Add(($"{language} {colors} {scale * 100:0}% {label.Text}", off));
+            }
+            // The pixels a label takes lie on the screen's grid, so half a pixel is no difference.
+            if (wrapped.Count > 0 && single.Count > 0)
+                foreach (var (which, off) in wrapped)
+                    if (Math.Abs(off - single.Average(s => s.Off)) > 1.01) high.Add($"{which} {off - single.Average(s => s.Off):0.#}");
+            foreach (var (which, off) in single) alone.Add($"{which} {off:0.00}");
+            wrapped.Clear();
+            single.Clear();
+
             foreach (var text in words)
             {
                 double room = text.ActualWidth + 1 / scale;
@@ -131,6 +181,13 @@ internal static class SettingsColumns
 
             if (!args.Skip(3).Contains($"{colors}-{language}")) return;
             Console.WriteLine($"{colors} {language} {scale * 100:0}%: gap {gap:0.#}, over Close {hole:0.#}, under the left {below:0.#}, {host.ActualWidth:0}x{host.ActualHeight:0}");
+            // The stroke behind the app's name is only drawn once the text is loaded, so the picture needs a source, on the hidden desktop.
+            using var source = new System.Windows.Interop.HwndSource(new System.Windows.Interop.HwndSourceParameters("picture", 10, 10) { WindowStyle = unchecked((int)0x80000000) }) { RootVisual = host };
+            host.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+            host.Measure(new Size(window.Width, double.PositiveInfinity));
+            host.Arrange(new Rect(host.DesiredSize));
+            host.UpdateLayout();
+            host.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
             var picture = new RenderTargetBitmap((int)Math.Ceiling(host.ActualWidth * scale), (int)Math.Ceiling(host.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
             picture.Render(host);
             var png = new PngBitmapEncoder();
