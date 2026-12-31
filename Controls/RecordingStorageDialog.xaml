@@ -29,8 +29,9 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
-                        <!-- Cut, a card has a line only while it is picked, pointed at or has the keyboard. -->
-                        <local:CutFace x:Name="card" Grows="True" NoLine="True" Background="{DynamicResource SurfaceBrush}"
+                        <!-- Cut, a card has a line only while it is picked, pointed at or has the keyboard. The trigger takes the line
+                             away: on Linux a value written here would win over every trigger. -->
+                        <local:CutFace x:Name="card" Grows="True" Background="{DynamicResource SurfaceBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
                                 CornerRadius="{DynamicResource PanelCornerRadius}" Padding="15,12,15,12">
                             <Grid>
@@ -50,14 +51,20 @@
                             </Grid>
                         </local:CutFace>
                         <ControlTemplate.Triggers>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="False"/>
+                                    <Condition Property="IsChecked" Value="False"/>
+                                    <Condition Property="IsKeyboardFocused" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="card" Property="NoLine" Value="True"/>
+                            </MultiTrigger>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="card" Property="NoLine" Value="False"/>
                                 <Setter TargetName="card" Property="Lifted" Value="True"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/>
                                 <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="card" Property="NoLine" Value="False"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                 <Setter TargetName="card" Property="BorderThickness" Value="2"/>
                                 <Setter TargetName="card" Property="Padding" Value="14,11,14,11"/>
@@ -65,7 +72,6 @@
                                 <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="card" Property="NoLine" Value="False"/>
                                 <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -159,7 +165,7 @@
                             </Grid>
                         </Border>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource Str_Rec_FirstTitle}" Foreground="{DynamicResource TextBrush}"
+                            <TextBlock Text="{DynamicResource Str_Rec_FirstTitle}" theme:Marker.Enabled="True" Foreground="{DynamicResource TextBrush}"
                                        FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                        TextOptions.TextFormattingMode="Ideal" TextWrapping="Wrap"/>
                             <TextBlock Text="{DynamicResource Str_Rec_FirstQuestion}" Foreground="{DynamicResource MutedTextBrush}"

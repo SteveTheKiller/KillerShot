@@ -84,7 +84,7 @@
                 </Border>
 
                 <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <TextBlock Text="{DynamicResource Str_Redact_Title}" Foreground="{DynamicResource TextBrush}"
+                    <TextBlock Text="{DynamicResource Str_Redact_Title}" theme:Marker.Enabled="True" Foreground="{DynamicResource TextBrush}"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                TextOptions.TextFormattingMode="Ideal" TextWrapping="Wrap"/>
                     <TextBlock Text="{DynamicResource Str_Redact_Intro}" Foreground="{DynamicResource MutedTextBrush}"

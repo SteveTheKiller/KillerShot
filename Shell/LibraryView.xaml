@@ -9,6 +9,7 @@
              xmlns:kc="clr-namespace:KillerShot.Controls"
              xmlns:files="clr-namespace:KillerShot.Files"
              xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
+             xmlns:theme="clr-namespace:KillerFamily.Theming"
              xmlns:local="clr-namespace:KillerShot.Shell">
     <UserControl.Resources>
         <!-- A slim accent slider under each cover flow, in place of the system slider. -->
@@ -188,7 +189,7 @@
 
             <!-- Nothing captured yet, or nothing matches the search. -->
             <StackPanel x:Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
-                <TextBlock x:Name="EmptyTitle" Foreground="{DynamicResource TextBrush}"
+                <TextBlock x:Name="EmptyTitle" theme:Marker.Enabled="True" Foreground="{DynamicResource TextBrush}"
                            FontFamily="{DynamicResource HeadingFont}" FontSize="22" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="EmptyHint" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
                            Margin="0,8,0,16" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420"/>
@@ -200,7 +201,7 @@
             <StackPanel x:Name="LockPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Width="320" Visibility="Collapsed">
                 <a11y:Glyph Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="30" HorizontalAlignment="Center"
                            Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,10"/>
-                <TextBlock x:Name="LockTitle" Text="{DynamicResource Str_Lib_LockedTitle}" Foreground="{DynamicResource TextBrush}"
+                <TextBlock x:Name="LockTitle" Text="{DynamicResource Str_Lib_LockedTitle}" theme:Marker.Enabled="True" Foreground="{DynamicResource TextBrush}"
                            FontFamily="{DynamicResource HeadingFont}" FontSize="20" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="LockDetail" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" TextWrapping="Wrap"
                            TextAlignment="Center" Margin="0,8,0,14"/>
