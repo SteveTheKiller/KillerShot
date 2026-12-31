@@ -875,12 +875,11 @@
 
                         <!-- Two panels that wrap to one column on a narrow window; the scroller covers
                              a short one. -->
-                        <!-- It fills the card, whose corners its shadows follow; the scrollbar keeps clear of the Close button. -->
+                        <!-- It fills the card; the scrollbar keeps clear of the Close button. -->
                         <ScrollViewer x:Name="CaptureSettingsScroll" Style="{StaticResource OverlayScrollViewer}" VerticalScrollBarVisibility="Auto"
                                       HorizontalScrollBarVisibility="Disabled" Focusable="False">
                             <ScrollViewer.Resources>
                                 <Thickness x:Key="ScrollBarClearance">0,32,0,0</Thickness>
-                                <CornerRadius x:Key="ScrollCueCorners">5</CornerRadius>
                             </ScrollViewer.Resources>
                             <StackPanel Margin="{DynamicResource AboutBodyMargin}">
                                 <TextBlock Text="{DynamicResource Str_CS_Title}" theme:HeadingAccent.Enabled="True"
@@ -1084,7 +1083,6 @@
                                       HorizontalScrollBarVisibility="Disabled" Focusable="False">
                             <ScrollViewer.Resources>
                                 <Thickness x:Key="ScrollBarClearance">0,32,0,0</Thickness>
-                                <CornerRadius x:Key="ScrollCueCorners">5</CornerRadius>
                             </ScrollViewer.Resources>
                             <StackPanel Margin="{DynamicResource AboutBodyMargin}">
                                 <TextBlock Text="{DynamicResource Str_VS_Title}" theme:HeadingAccent.Enabled="True"
@@ -1283,9 +1281,6 @@
                             <!-- LIST -->
                             <ScrollViewer x:Name="KsListHostScroll" Grid.Row="2" Padding="24,0" Style="{StaticResource OverlayScrollViewer}" BorderBrush="{DynamicResource OverlayRuleBrush}" BorderThickness="0,1,0,0" VerticalScrollBarVisibility="Auto"
                                           HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" Focusable="False">
-                                <ScrollViewer.Resources>
-                                    <CornerRadius x:Key="ScrollCueCorners">0,0,5,5</CornerRadius>
-                                </ScrollViewer.Resources>
                                 <StackPanel x:Name="KsListHost" Margin="0,0,0,18"/>
                             </ScrollViewer>
 
@@ -1652,7 +1647,6 @@
                 <Grid x:Name="LibrarySettingsHome">
                     <ScrollViewer x:Name="LibrarySettingsScroll" Style="{StaticResource OverlayScrollViewer}"
                                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <ScrollViewer.Resources><CornerRadius x:Key="ScrollCueCorners">5</CornerRadius></ScrollViewer.Resources>
                     <StackPanel x:Name="LibrarySettingsContent" Margin="14"
                                 TextElement.FontFamily="{DynamicResource UiFont}" TextElement.Foreground="{DynamicResource TextBrush}"
                                 KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">

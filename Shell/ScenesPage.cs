@@ -674,6 +674,7 @@ internal sealed class ScenesPage : Grid
     private DockPanel Swatch(Func<string> now, Action<string> set)
     {
         var swatch = new Border { Height = 12, Width = 110, Background = new SolidColorBrush(SceneArt.ColorOf(now())) };
+        StandOut.Give(swatch, null);
         var button = new Button { Content = swatch, Width = FieldWidth, Padding = new Thickness(8, 6, 8, 6) };
         button.SetResourceReference(Control.StyleProperty,"OutlineButton");
         button.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_Color");

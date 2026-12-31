@@ -111,7 +111,7 @@
                                 Width="44" Height="28" Padding="5"
                                 ToolTip="{DynamicResource Str_Redact_Color}"
                                 AutomationProperties.Name="{DynamicResource Str_Redact_Color}">
-                            <Border x:Name="ColorSwatch" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            <Border x:Name="ColorSwatch" BorderThickness="1"
                                     CornerRadius="{DynamicResource SmallCornerRadius}" Width="30" Height="16"/>
                         </Button>
                         <TextBlock Grid.Column="2" Text="{DynamicResource Str_Redact_Feather}" Foreground="{DynamicResource TextBrush}" FontSize="13"

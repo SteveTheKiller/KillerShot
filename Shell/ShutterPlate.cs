@@ -358,6 +358,13 @@ internal sealed class ShutterPlate : Grid
             Services.Theme.TrashPolka => new(PlateKind.Enamel, 0x0B0A0A, 0xE4DFD2, accent, Dots: true),
             _ => new(PlateKind.Enamel, Of("MenuBackgroundBrush", 0x1B1B1C), text, accent),
         };
+        if (_look.Kind != PlateKind.Flat)
+        {
+            static uint Number(Color c) => (uint)(c.R << 16 | c.G << 8 | c.B);
+            // A raised piece, as a pane is, with the edges a pane of this color has.
+            var (light, dark) = Controls.PaneEdge.On(this, new SolidColorBrush(Color.FromRgb((byte)(_look.Plate >> 16), (byte)(_look.Plate >> 8), (byte)_look.Plate)));
+            _look = _look with { EdgeLight = Number(light), EdgeDark = Number(dark) };
+        }
         var ink = new SolidColorBrush(Color.FromRgb((byte)(_look.Ink >> 16), (byte)(_look.Ink >> 8), (byte)_look.Ink));
         for (int i = 0; i < Stops.Length; i++)
         {
@@ -490,8 +497,7 @@ internal sealed class ShutterPlate : Grid
             {
                 uint c = _plate._look.Plate;
                 var plain = new SolidColorBrush(Color.FromRgb((byte)(c >> 16), (byte)(c >> 8), (byte)c));
-                double round = _plate._look.Kind == PlateKind.Flat ? 0 : 6.5;
-                dc.DrawRoundedRectangle(plain, null, new Rect(0, 0, _plate._shape.Width, _plate._shape.Height), round, round);
+                dc.DrawRectangle(plain, null, new Rect(0, 0, _plate._shape.Width, _plate._shape.Height));
                 return;
             }
             void Put(Piece? piece)

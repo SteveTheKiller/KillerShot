@@ -89,7 +89,9 @@ internal sealed class CaptureBar : Window
         var layers = new Grid();
         layers.Children.Add(row);
         layers.Children.Add(new Border { Style = (Style)FindResource("FlyoutGrain") });
-        Content = new PickerBorder { Style = (Style)FindResource("FlyoutCard"), Child = layers };
+        var card = new PickerBorder { Style = (Style)FindResource("FlyoutCard"), Child = layers };
+        StandOut.Give(card, "MenuBorderBrush");
+        Content = card;
         void Place()
         {
             var dpi = VisualTreeHelper.GetDpi(this);

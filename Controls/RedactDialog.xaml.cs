@@ -44,6 +44,7 @@ namespace KillerShot.Controls
                 box.Unchecked += (_, _) => SaveKinds();
             }
             ColorSwatch.Background = new SolidColorBrush(RedactSettings.Fill);
+            StandOut.Give(ColorSwatch, "CardBorderBrush");
             FeatherSlider.Value = RedactSettings.Feather;
             ShowFeather();
             FeatherSlider.ValueChanged += (_, _) =>

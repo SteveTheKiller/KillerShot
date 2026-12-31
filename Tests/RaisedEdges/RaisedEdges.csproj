@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The bars that float over a picture or the desktop, the color squares and the camera's plate are light at the top and left
+       and dark at the bottom and right. 98SE keeps its lines. It loads the built app's resources and opens no window:
+         dotnet build, project Tests/RaisedEdges, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
+         RaisedEdges.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures [one theme, or change]] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>..\..\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
+</Project>

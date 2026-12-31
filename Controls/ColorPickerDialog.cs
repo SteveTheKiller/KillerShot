@@ -232,8 +232,8 @@ namespace KillerShot.Controls
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(InputGap) });
             topRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            _newSwatch = new Border { Height = SwatchRowHeight,
-                BorderBrush = R("InputBorderBrush"), BorderThickness = new Thickness(1) };
+            _newSwatch = new Border { Height = SwatchRowHeight, BorderThickness = new Thickness(1) };
+            KillerShot.Shell.StandOut.Give(_newSwatch, "InputBorderBrush");
             _newSwatch.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
             topRow.Children.Add(_newSwatch);
             var eyedrop = new Button
@@ -464,7 +464,7 @@ namespace KillerShot.Controls
                         ? L("Str_TT_SwatchReplace", "Click to set this swatch to the current color")
                         : L("Str_TT_SwatchUse", "Click to use this color") };
                 AutomationProperties.SetName(sw, L("Str_Color_Name", "Color") + $" #{c.R:X2}{c.G:X2}{c.B:X2}");
-                if (_replaceArmed) sw.SetResourceReference(Control.BorderBrushProperty, "PrimaryBrush"); else sw.BorderBrush = R("InputBorderBrush");
+                if (_replaceArmed) sw.SetResourceReference(Control.BorderBrushProperty, "PrimaryBrush"); else KillerShot.Shell.StandOut.Give(sw, "InputBorderBrush");
                 void Choose()
                 {
                     if (_updating) return;

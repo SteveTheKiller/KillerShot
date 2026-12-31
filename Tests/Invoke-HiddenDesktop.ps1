@@ -53,6 +53,8 @@ try {
     try {
         if ([KillerShotHiddenDesktop]::WaitForSingleObject($made.hProcess, [uint32]($TimeoutSeconds * 1000)) -ne 0) {
             & taskkill.exe /PID $made.dwProcessId /T /F | Out-Null   # cmd and the test under it
+            [KillerShotHiddenDesktop]::WaitForSingleObject($made.hProcess, 5000) | Out-Null
+            Start-Sleep -Milliseconds 500   # until the test has let go of the log too
             Write-Host "TIMEOUT after $TimeoutSeconds seconds"
         }
         else {

@@ -5,8 +5,9 @@ namespace KillerShot.Shell;
 /// <summary>What a plate is made of: black enamel, bead-blasted chrome, or the plain gray of a Windows 98 button.</summary>
 internal enum PlateKind { Enamel, Satin, Flat }
 
-/// <summary>A plate's colors, as 0xRRGGBB.</summary>
-internal sealed record PlateLook(PlateKind Kind, uint Plate, uint Ink, uint Accent, bool Bevel = false, bool Dots = false);
+/// <summary>A plate's colors, as 0xRRGGBB. EdgeLight is along its top and left and EdgeDark along its bottom and right, and a flat one
+/// has neither.</summary>
+internal sealed record PlateLook(PlateKind Kind, uint Plate, uint Ink, uint Accent, bool Bevel = false, bool Dots = false, uint EdgeLight = 0, uint EdgeDark = 0);
 
 /// <summary>Where the lever and the release are on a plate, in the window's units. Turn is how far the lever's Off is from the top.
 /// A part that isn't on it is far to its left.</summary>
@@ -51,7 +52,8 @@ internal sealed class ShutterMetal
     private readonly PlateShape _shape;
     private readonly float _scale, _exposure, _contrast;
     private readonly int _over, _rays;
-    private readonly (float R, float G, float B) _metal, _plate, _ink, _accent;
+    private readonly (float R, float G, float B) _metal, _plate, _ink, _accent, _edgeLight, _edgeDark;
+    private readonly float _wide, _high, _line;   // the plate on whole pixels, and its edge, which is as thick as every other line
     private readonly bool _dark, _yellow;
     private readonly ParallelOptions _threads;
 
@@ -68,6 +70,10 @@ internal sealed class ShutterMetal
         _threads = new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, threads) };
         PixelWidth = (int)Math.Round(shape.Width * scale);
         PixelHeight = (int)Math.Round(shape.Height * scale);
+        bool flat = look.Kind == PlateKind.Flat;
+        (_wide, _high) = flat ? (shape.Width, shape.Height) : (PixelWidth / _scale, PixelHeight / _scale);
+        _line = Max(1, (float)Math.Round(scale)) / _scale;
+        (_edgeLight, _edgeDark) = (Light(look.EdgeLight), Light(look.EdgeDark));
         _dark = look.Kind == PlateKind.Enamel;
         (_plate, _ink, _accent) = (Light(look.Plate), Light(look.Ink), Light(look.Accent));
         _metal = look.Dots ? (.80f, .765f, .70f) : look.Kind switch { PlateKind.Enamel => (.80f, .81f, .82f), PlateKind.Satin => (.82f, .82f, .80f), _ => (.74f, .74f, .74f) };
@@ -125,12 +131,7 @@ internal sealed class ShutterMetal
     }
 
     /// <summary>How far inside the plate's outline a point is.</summary>
-    private float InPlate(float x, float y)
-    {
-        float round = _look.Kind == PlateKind.Flat ? 0 : 6.5f;
-        float dx = Abs(x - _shape.Width / 2) - (_shape.Width / 2 - round), dy = Abs(y - _shape.Height / 2) - (_shape.Height / 2 - round);
-        return round - (Far(Max(dx, 0), Max(dy, 0)) + Min(Max(dx, dy), 0));
-    }
+    private float InPlate(float x, float y) => Min(Min(x, y), Min(_wide - x, _high - y));
 
     private Part PartAt(float x, float y, bool hasLever, Turned lever)
     {
@@ -437,10 +438,11 @@ internal sealed class ShutterMetal
         return new PlatePatch(left, top, width, height, pixels);
     }
 
-    /// <summary>Windows 98's raised edge, or a line in high contrast, on a plate that is flat.</summary>
+    /// <summary>The plate's raised edge: the theme's, or on a plate that is flat Windows 98's, or a line in high contrast.</summary>
     private (float R, float G, float B)? Edge(float x, float y)
     {
-        if (_look.Kind != PlateKind.Flat) return null;
+        if (_look.Kind != PlateKind.Flat)
+            return InPlate(x, y) >= _line ? null : Min(x, y) < Min(_wide - x, _high - y) ? _edgeLight : _edgeDark;
         float right = _shape.Width - x, bottom = _shape.Height - y;
         if (!_look.Bevel) return Min(Min(x, y), Min(right, bottom)) < 1 ? _ink : null;
         return right < 1 || bottom < 1 ? (0, 0, 0) : right < 2 || bottom < 2 ? Light(0x808080) : x < 1 || y < 1 ? (1, 1, 1) : null;

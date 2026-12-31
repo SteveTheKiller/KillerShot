@@ -97,6 +97,7 @@ public partial class MainWindow
                 VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(16, 0, 16, 16), Visibility = Visibility.Collapsed,
             };
             _reviewBar.SetResourceReference(StyleProperty, "FlyoutCard");
+            StandOut.Give(_reviewBar, "MenuBorderBrush");
             _reviewBar.SetResourceReference(AutomationProperties.NameProperty, "Str_Review_Hint");
             Panel.SetZIndex(_reviewBar, 50);
             ContentPaneGrid.Children.Add(_reviewBar);

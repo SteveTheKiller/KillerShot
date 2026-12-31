@@ -130,11 +130,11 @@ internal sealed class ShutterCard
         // The glass over the figures is dark in every theme, as on a camera.
         var glass = new Border
         {
-            Child = _number, Width = 68, Height = 68, CornerRadius = new CornerRadius(6), Background = new SolidColorBrush(Color.FromRgb(0x0C, 0x0C, 0x0D)),
+            Child = _number, Width = 68, Height = 68, Background = new SolidColorBrush(Color.FromRgb(0x0C, 0x0C, 0x0D)),
             BorderBrush = new SolidColorBrush(Color.FromArgb(0x59, 0x80, 0x80, 0x80)), BorderThickness = new Thickness(1),
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0),
         };
-        _curtain = new Border { Background = Brushes.Black, CornerRadius = new CornerRadius(6.5), Visibility = Visibility.Collapsed };
+        _curtain = new Border { Background = Brushes.Black, Visibility = Visibility.Collapsed };
         var card = new Grid { Children = { _plate, glass, _curtain } };
         Window = CaptureChromeWindows.Notice(card, Monitor());
         // Wayland hands a new window the keyboard all the same, and then Escape comes here and nowhere else.
