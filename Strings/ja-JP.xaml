@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">サイドバー右</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">カルーセル上</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">カルーセル下</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">-</sys:String>
 </ResourceDictionary>

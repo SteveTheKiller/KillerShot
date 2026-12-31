@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Pasek po prawej</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karuzela u góry</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karuzela na dole</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_TT_QrReading=Odczyt QR; Str_Scroll_Title=Długi zrzut; Str_TT_CaptureSettings=Opcje zrzutów</sys:String>
 </ResourceDictionary>

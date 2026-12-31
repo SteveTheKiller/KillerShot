@@ -1045,4 +1045,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Zijbalk rechts</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Carrousel boven</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Carrousel onder</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Tool_Highlighter=Markeren; Str_Tool_Redact=Afdekken; Str_Mode_Monitor=Scherm; Str_Mode_AllMonitors=Alle schermen; Str_Toolbar_SmallIcons=Kleine iconen; Str_Toolbar_LargeIcons=Grote iconen; Str_Toolbar_TextBeside=Tekst ernaast; Str_Toolbar_TextUnder=Tekst eronder; Str_Scroll_Title=Lange opname; Str_Key_Shortcuts=Toetsen; Str_Btn_Delete=Wissen; Str_Tab_ExplorerLinux=Bestanden</sys:String>
 </ResourceDictionary>

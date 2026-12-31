@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Thanh bên phải</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Băng chuyền trên</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Băng chuyền dưới</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Toolbar_TextBeside=Chữ bên cạnh; Str_Toolbar_TextUnder=Chữ bên dưới</sys:String>
 </ResourceDictionary>

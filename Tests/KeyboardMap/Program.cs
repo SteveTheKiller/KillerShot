@@ -115,14 +115,24 @@ internal static class KeyboardMap
         })
             Say($"{layer} {print} says {words}", On(layer, print) is var said && (said == words || said.StartsWith(words + " / ")), said);
 
+        // A word too wide for a key gives way to a shorter one, and one that fits stays.
+        Talk("De");
+        Show(true);
+        foreach (var (layer, print, words) in new[] { ("CTRL", ",", "Optionen"), ("BASE", "C", "Zuschnitt"), ("BASE", "V", "Auswählen") })
+            Say($"in German {layer} {print} says {words}", On(layer, print) == words, On(layer, print));
+
         // ---- every language ----
         int looked = 0;
         var scales = new SortedSet<double>();
-        var small = new List<string>(); var broken = new List<string>(); var missing = new List<string>(); var mute = new List<string>();
+        var small = new List<string>(); var broken = new List<string>(); var missing = new List<string>(); var mute = new List<string>(); var odd = new List<string>();
         foreach (string language in Enum.GetNames(locale))
         {
             Talk(language);
             Show(true);
+            string narrow = (string)Application.Current.FindResource("Str_Key_Narrow");
+            foreach (string pair in narrow == "-" ? [] : narrow.Split(';'))
+                if (pair.Split('=') is not [var usual, var word] || Application.Current.TryFindResource(usual.Trim()) is not string whole || word.Trim().Length == 0 || word.Trim() == whole)
+                    odd.Add($"{language} {pair.Trim()}");
             var bare = new List<string>();
             foreach (string layer in Layers)
             {
@@ -156,6 +166,7 @@ internal static class KeyboardMap
         }
         Say("the keys were on screens of four scales", scales.Count == 4, string.Join(", ", scales));
         Say($"every name is in its language ({looked} keys)", missing.Count == 0, string.Join(", ", missing.Take(20)));
+        Say("every short word is for a name of the app, and another word", odd.Count == 0, string.Join(", ", odd.Take(20)));
         Say("no words are smaller than 9", small.Count == 0, string.Join(", ", small.Take(20)));
         Say("no word is broken, and none has three lines", broken.Count == 0, string.Join(", ", broken.Take(20)));
         Say("a screen reader gets the whole action of every key", mute.Count == 0, string.Join(", ", mute.Take(20)));

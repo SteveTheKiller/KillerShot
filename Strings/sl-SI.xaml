@@ -1032,4 +1032,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Vrstica desno</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Vrtiljak zgoraj</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Vrtiljak spodaj</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Tool_Highlighter=Označi; Str_Tool_Redact=Prekrij; Str_Key_Explorer=Pokaži mapo; Str_Scroll_Title=Dolg zajem; Str_Toolbar_TextUnder=Besedilo spodaj</sys:String>
 </ResourceDictionary>

@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">সাইডবার ডানে</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">ক্যারোসেল উপরে</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">ক্যারোসেল নিচে</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_SaveAs=নতুন নামে সংরক্ষণ; Str_Img_FlipH=আড়াআড়ি উল্টান</sys:String>
 </ResourceDictionary>

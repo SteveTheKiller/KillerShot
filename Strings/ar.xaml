@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">الشريط الجانبي يمينًا</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">الدوّار للأعلى</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">الدوّار للأسفل</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Img_RotateLeft=تدوير لليسار; Str_Img_RotateRight=تدوير لليمين</sys:String>
 </ResourceDictionary>

@@ -108,19 +108,31 @@ namespace KillerShot.Shell
         /// <summary>The short name of what <paramref name="binding"/> does with the key <paramref name="cap"/>, in the current language.</summary>
         private string KsName(KsBinding binding, string cap)
         {
-            string name = KsShort.TryGetValue(binding.LabelKey + " " + cap, out var own) || KsShort.TryGetValue(binding.LabelKey, out own) ? own : binding.LabelKey;
+            string name = KsLabel(binding, cap);
             // The strings come from buttons and menus, where some have dots behind them.
             string words = (name.StartsWith("Str_", StringComparison.Ordinal) ? Loc(name) : name).TrimEnd('.', '\u2026', ' ');
             return words.Replace("{0}", cap.TrimStart('D'));
         }
 
+        private static string KsLabel(KsBinding binding, string cap) =>
+            KsShort.TryGetValue(binding.LabelKey + " " + cap, out var own) || KsShort.TryGetValue(binding.LabelKey, out own) ? own : binding.LabelKey;
+
+        /// <summary>A shorter word for the same thing, in a language whose usual one is too wide for a key. Str_Key_Narrow has all of a
+        /// language's as "Str_Usual=short; Str_Other=short", or a - where the usual words all fit.</summary>
+        private string? KsNarrowName(KsBinding binding, string cap)
+        {
+            string label = KsLabel(binding, cap);
+            return Loc("Str_Key_Narrow").Split(';').Select(p => p.Split('=')).FirstOrDefault(p => p.Length == 2 && p[0].Trim() == label)?[1].Trim();
+        }
+
         /// <summary>What a key says. In the editor and in the album a key can do two things, so it has both names where they fit on it
-        /// and the first where they don't.</summary>
+        /// and the first where they don't. The narrow word is for a name that doesn't fit by itself.</summary>
         private IEnumerable<string> KsKeyWords(IReadOnlyList<KsBinding> bound, string cap)
         {
             var names = bound.Select(b => KsName(b, cap)).Distinct().ToArray();
             if (names.Length > 1) yield return string.Join(" / ", names);
             yield return names[0];
+            if (KsNarrowName(bound[0], cap) is { } narrow) yield return narrow;
         }
     }
 }

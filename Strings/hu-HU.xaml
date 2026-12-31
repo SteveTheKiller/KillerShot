@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Oldalsáv jobbra</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Körhinta felül</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Körhinta alul</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Billentyűk; Str_Card_EditTextShort=Szöveg átírása; Str_Tool_Callout=Buborék; Str_Img_Resize=Méret; Str_Toolbar_TextBeside=Szöveg mellette; Str_Theme_FilmGrain=Szemcse; Str_Key_Reset=Alapérték</sys:String>
 </ResourceDictionary>

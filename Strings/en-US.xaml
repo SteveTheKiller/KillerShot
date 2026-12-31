@@ -1046,4 +1046,6 @@
     <sys:String x:Key="Str_Key_SidebarRight">Sidebar right</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Carousel top</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Carousel bottom</sys:String>
+    <!-- Shorter words for the keys of the keyboard map, for when a language's usual ones are too wide: Str_Usual=short; Str_Other=short. A - when none is. -->
+    <sys:String x:Key="Str_Key_Narrow">-</sys:String>
 </ResourceDictionary>

@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Barra à direita</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Carrossel em cima</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Carrossel embaixo</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Settings=Ajustes; Str_TT_VideoSettings=Ajustes de vídeo; Str_TT_CaptureSettings=Ajustes de captura; Str_Img_Resize=Tamanho; Str_Toolbar_TextBeside=Texto ao lado; Str_Toolbar_TextUnder=Texto abaixo; Str_Scroll_Title=Captura longa; Str_Img_FlipV=Inverter na vertical; Str_Img_FlipH=Inverter na horizontal; Str_Toolbar_Header=Barra; Str_Tab_ExplorerLinux=Arquivos</sys:String>
 </ResourceDictionary>

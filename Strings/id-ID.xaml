@@ -1042,4 +1042,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Bilah di kanan</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusel di atas</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusel di bawah</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Toolbar_TextBeside=Teks di samping</sys:String>
 </ResourceDictionary>

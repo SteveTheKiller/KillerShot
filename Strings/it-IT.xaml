@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Barra a destra</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Carosello in alto</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Carosello in basso</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Settings=Opzioni; Str_TT_VideoSettings=Opzioni video; Str_TT_CaptureSettings=Opzioni di cattura; Str_Key_LibrarySettings=Opzioni libreria; Str_Side_Camera=Webcam virtuale; Str_Key_Camera=Webcam; Str_Tool_Highlighter=Evidenzia; Str_Img_Resize=Dimensioni; Str_Img_FlipV=Rifletti in verticale; Str_Img_FlipH=Rifletti in orizzontale; Str_Toolbar_TextBeside=Testo accanto; Str_Scroll_Title=Cattura lunga; Str_Key_PasteNew=Incolla a parte</sys:String>
 </ResourceDictionary>

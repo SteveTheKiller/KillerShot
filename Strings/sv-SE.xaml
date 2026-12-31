@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Sidofält höger</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusell uppe</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusell nere</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Genvägar; Str_Tool_Highlighter=Märkpenna; Str_Key_Settings=Alternativ; Str_TT_VideoSettings=Videoval; Str_TT_CaptureSettings=Val för bilder; Str_Key_LibrarySettings=Val för bibliotek; Str_Toolbar_Header=Verktyg; Str_Toolbar_TextBeside=Text bredvid; Str_Tab_ExplorerLinux=Filer</sys:String>
 </ResourceDictionary>

@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">סרגל צד מימין</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">קרוסלה למעלה</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">קרוסלה למטה</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Toolbar_TextUnder=טקסט מתחת</sys:String>
 </ResourceDictionary>

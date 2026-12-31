@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Панель оңға</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Карусель жоғарыда</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Карусель төменде</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Пернелер; Str_Key_Carousels=Карусель; Str_Key_About=Ақпарат; Str_Tool_Rectangle=Төртбұрыш; Str_Key_Settings=Баптау; Str_TT_VideoSettings=Бейне баптауы; Str_TT_CaptureSettings=Түсіру баптауы; Str_Key_LibrarySettings=Кітапхана баптауы; Str_Toolbar_TextBeside=Мәтін қасында; Str_Toolbar_TextUnder=Мәтін астында; Str_TT_QrReading=QR оқу; Str_Scroll_Title=Ұзын түсірілім; Str_Img_FlipH=Көлденең аудару; Str_Mode_AllMonitors=Барлық экрандар; Str_Card_DuplicateShort=Көшірме; Str_Tab_ExplorerLinux=Файлдар</sys:String>
 </ResourceDictionary>

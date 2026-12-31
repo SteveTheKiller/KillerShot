@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Seitenleiste rechts</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karussell oben</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karussell unten</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Settings=Optionen; Str_TT_VideoSettings=Video-Optionen; Str_TT_CaptureSettings=Aufnahme-Optionen; Str_Key_Reset=Standard; Str_Tool_Crop=Zuschnitt; Str_Toolbar_Header=Toolbar; Str_Key_Shortcuts=Tasten; Str_Tab_ExplorerLinux=Dateien</sys:String>
 </ResourceDictionary>

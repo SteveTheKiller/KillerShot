@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Sidepanel høyre</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusell oppe</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusell nede</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Shortcuts=Snarveier; Str_Tool_Callout=Boble; Str_Toolbar_TextBeside=Tekst ved siden; Str_Toolbar_TextUnder=Tekst under; Str_TT_VideoSettings=Videovalg; Str_TT_CaptureSettings=Valg for bilder; Str_Key_LibrarySettings=Valg for bibliotek; Str_Tab_ExplorerLinux=Filer</sys:String>
 </ResourceDictionary>

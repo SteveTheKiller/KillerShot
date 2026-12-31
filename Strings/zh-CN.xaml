@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">侧边栏在右</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">轮播在上</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">轮播在下</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">-</sys:String>
 </ResourceDictionary>

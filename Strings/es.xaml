@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Barra a la derecha</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Carrusel arriba</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Carrusel abajo</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Key_Settings=Ajustes; Str_TT_VideoSettings=Ajustes de vídeo; Str_TT_CaptureSettings=Ajustes de captura; Str_Scroll_Title=Captura larga; Str_Img_FlipV=Voltear en vertical; Str_Img_FlipH=Voltear en horizontal; Str_Toolbar_Header=Barra</sys:String>
 </ResourceDictionary>

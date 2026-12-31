@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">سائیڈ بار دائیں</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">کیروسل اوپر</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">کیروسل نیچے</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">-</sys:String>
 </ResourceDictionary>

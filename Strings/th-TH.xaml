@@ -1045,4 +1045,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">แถบข้างขวา</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">ภาพหมุนบน</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">ภาพหมุนล่าง</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">-</sys:String>
 </ResourceDictionary>

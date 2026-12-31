@@ -1039,4 +1039,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Panel vpravo</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Karusel nahoře</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Karusel dole</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_Tool_Highlighter=Zvýraznit; Str_Scroll_Title=Dlouhý snímek</sys:String>
 </ResourceDictionary>
