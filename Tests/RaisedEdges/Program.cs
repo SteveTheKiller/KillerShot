@@ -213,8 +213,8 @@ internal static class RaisedEdges
         double Off(char side) => Enumerable.Range(0, thick).Select(deep => Light(side, deep) - Light(side, square ? 5 : thick)).OrderByDescending(Math.Abs).First();
         double[] off = [Off('t'), Off('l'), Off('b'), Off('r')];
         string seen = $"top {off[0]:0}, left {off[1]:0}, bottom {off[2]:0}, right {off[3]:0}";
-        // Nothing is darker than a black bar, and on Trash Polka's artwork the kit takes the dark side from another pane's color.
-        bool Dark(char side, double by) => by < -2 || Light(side, 0) < 8 || piece is Border { Background: not SolidColorBrush };
+        // Nothing is darker than a black bar.
+        bool Dark(char side, double by) => by < -2 || Light(side, 0) < 8;
         bool raised = off[0] > 2 && off[1] > 2 && Dark('b', off[2]) && Dark('r', off[3]);
         // At 150% WPF draws one side of 98SE's line a pixel thinner than the others, and that stays as it was.
         if (theme == "SE98" && square && scale == 1.5) return;

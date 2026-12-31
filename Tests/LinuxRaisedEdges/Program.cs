@@ -138,8 +138,8 @@ internal static class Program
         double[] off = [.. "tlbr".Select(side => Side(side, 0) - Side(side, 2))];
         string seen = $"top {off[0]:0}, left {off[1]:0}, bottom {off[2]:0}, right {off[3]:0}";
         if (theme == "SE98") { Say($"98SE: {name} has the same line all around, or none", off.Max() - off.Min() < 6, seen); return; }
-        // Nothing is darker than a black bar, and on Trash Polka's artwork the kit takes the dark side from another pane's color.
-        bool Dark(char side, double by) => by < -2 || Side(side, 0) < 8 || piece.Background is not ISolidColorBrush;
+        // Nothing is darker than a black bar.
+        bool Dark(char side, double by) => by < -2 || Side(side, 0) < 8;
         Say($"{theme}: {name} is raised", off[0] > 2 && off[1] > 2 && Dark('b', off[2]) && Dark('r', off[3]), seen);
     }
 }
