@@ -5,7 +5,7 @@ using KillerShot.Controls;
 namespace KillerShot.Shell;
 
 /// <summary>A bar that floats over the picture or the desktop, or a color square, stands out from what is under it: 1px, light
-/// at the top and left and dark at the bottom and right, mixed from its own fill as on a pane (kit PaneEdge). Where nothing is cut
+/// at the top and left and dark at the bottom and right, mixed from its own fill as on a tool bar (kit PaneEdge). Where nothing is cut
 /// from paper, in 98SE and a contrast theme, it keeps its plain line.</summary>
 internal sealed class StandOut
 {
@@ -19,6 +19,7 @@ internal sealed class StandOut
     internal static void Give(FrameworkElement piece, string? plain)
     {
         piece.SetValue(PlainProperty, plain);
+        PaneEdge.SetIsBar(piece, true);   // a button's strong light, not a pane's soft one
         piece.SetResourceReference(PaperProperty, "CutPaper");
         Draw(piece);
     }

@@ -141,5 +141,8 @@ internal static class Program
         // Nothing is darker than a black bar.
         bool Dark(char side, double by) => by < -2 || Side(side, 0) < 8;
         Say($"{theme}: {name} is raised", off[0] > 2 && off[1] > 2 && Dark('b', off[2]) && Dark('r', off[3]), seen);
+        // How far the light goes toward white: a button's 38 percent, where a pane has 25.
+        double strength = off[0] / (255 - Side('t', 2));
+        Say($"{theme}: {name} has a bar's strong light, not a pane's soft one", strength > 0.32, $"{strength:0.00}");
     }
 }

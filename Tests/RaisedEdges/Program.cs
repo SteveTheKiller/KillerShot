@@ -114,7 +114,11 @@ internal static class RaisedEdges
                 var (t, l, b, r) = (Side('t'), Side('l'), Side('b'), Side('r'));
                 string seen = $"plate {face:0}, top {t.Least:0} to {t.Most:0}, left {l.Least:0} to {l.Most:0}, bottom {b.Least:0} to {b.Most:0}, right {r.Least:0} to {r.Most:0}";
                 Say(what + " is light at the top and left", Math.Min(t.Least, l.Least) > face + 12, seen);
-                Say(what + " is dark at the bottom and right", Math.Max(b.Most, r.Most) < face - 5, seen);
+                // Against the color it is made of, because its face has a light of its own.
+                double Of(string color) { uint c = Convert.ToUInt32(look.GetType().GetProperty(color, Any)!.GetValue(look)); return (c >> 16 & 255) * 0.3 + (c >> 8 & 255) * 0.59 + (c & 255) * 0.11; }
+                double strength = (t.Least - Of("Plate")) / (255 - Of("Plate"));
+                Say(what + " has a bar's strong light, not a pane's soft one", strength > 0.32, $"{strength:0.00}");
+                Say(what + " is dark at the bottom and right",Math.Max(b.Most, r.Most) < face - 5, seen);
                 Say(what + " has an even edge on each side", new[] { t, l, b, r }.All(s => s.Most - s.Least < 2), seen);
             }
     }
@@ -219,6 +223,13 @@ internal static class RaisedEdges
         // At 150% WPF draws one side of 98SE's line a pixel thinner than the others, and that stays as it was.
         if (theme == "SE98" && square && scale == 1.5) return;
         if (theme == "SE98") Say($"{theme} {scale * 100}%: {part} has the same line all around, or none", off.Max() - off.Min() < 6, seen);
-        else Say($"{theme} {scale * 100}%: {part} is raised", raised, seen);
+        else
+        {
+            Say($"{theme} {scale * 100}%: {part} is raised", raised, seen);
+            // How far the light goes toward white: a button's 38 percent, where a pane has 25. A color cut by hand has no straight row to measure.
+            double face = Light('t', square ? 5 : thick), strength = off[0] / (255 - face);
+            if (part.StartsWith("a kept color")) return;
+            Say($"{theme} {scale * 100}%: {part} has a bar's strong light, not a pane's soft one", strength > 0.32, $"{strength:0.00}");
+        }
     }
 }

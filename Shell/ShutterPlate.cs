@@ -94,7 +94,8 @@ internal sealed class ShutterPlate : Grid
         Width = (only ?? PlateShape.Tall).Width;
         // Only its words turn around in a right-to-left language.
         FlowDirection = FlowDirection.LeftToRight;
-        _face = new Face(this) { IsHitTestVisible = false };
+        Controls.PaneEdge.SetIsBar(this, true);
+        _face =new Face(this) { IsHitTestVisible = false };
         Dial = new Turner(this) { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         Timer.Template = Nothing(typeof(Slider), 6);
         Release.Template = Nothing(typeof(Button), 48);
@@ -361,7 +362,7 @@ internal sealed class ShutterPlate : Grid
         if (_look.Kind != PlateKind.Flat)
         {
             static uint Number(Color c) => (uint)(c.R << 16 | c.G << 8 | c.B);
-            // A raised piece, as a pane is, with the edges a pane of this color has.
+            // A raised piece, with the edges a tool bar of this color has.
             var (light, dark) = Controls.PaneEdge.On(this, new SolidColorBrush(Color.FromRgb((byte)(_look.Plate >> 16), (byte)(_look.Plate >> 8), (byte)_look.Plate)));
             _look = _look with { EdgeLight = Number(light), EdgeDark = Number(dark) };
         }
