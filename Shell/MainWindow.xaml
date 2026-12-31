@@ -644,7 +644,6 @@
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,3,0,0"/>
                                     </kfc:CutIcon>
                                 </icons:CutFace>
-                                <Border x:Name="Paper" IsEnabled="{DynamicResource CutPaper}" IsHitTestVisible="False"/>
                                 </Grid>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsKeyboardFocused" Value="True">
@@ -660,15 +659,11 @@
                                         <Setter TargetName="Bd" Property="Lifted" Value="False"/>
                                     </Trigger>
                                     <Trigger Property="IsChecked" Value="True">
-                                        <Setter Property="Foreground" Value="{DynamicResource SelectionAccent}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource OnTextBrush}"/>
                                         <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource SelectionAccent}"/>
                                         <Setter TargetName="Bd" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
                                         <Setter TargetName="Bd" Property="Lifted" Value="True"/>
                                     </Trigger>
-                                    <MultiTrigger>
-                                        <MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition SourceName="Paper" Property="IsEnabled" Value="True"/></MultiTrigger.Conditions>
-                                        <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
-                                    </MultiTrigger>
                                     <MultiTrigger>
                                         <MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
                                         <Setter TargetName="Bd" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>

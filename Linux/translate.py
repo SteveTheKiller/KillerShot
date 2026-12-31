@@ -71,7 +71,12 @@ def app_styles():
     try: w.dictionary('App.xaml',None,'AppStyles.axaml')
     finally: w.load=load
 w.run('App.xaml',app_styles)
-w.run('FilesStyles.xaml',lambda:w.dictionary('Controls/FilesStyles.xaml'))
+# Two gray words take the name's color while the row under the pointer is cut paper. The kit has no rule for a trigger with two
+# bindings in a dictionary, so it is written here, before the selection's, which wins over it. The words carry both classes (WATCH).
+GRAY_ON_HOVER=[(gray+(tag:='\n    <Setter Property="Tag" Value="{DynamicResource CutPaper}"/>'),
+    gray+tag+'\n    <Style Selector="^.cut.over">\n      <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>\n    </Style>')
+    for gray in('<Setter Property="Foreground" Value="{DynamicResource %sTextBrush}"/>'%k for k in('Muted','Dim'))]
+w.run('FilesStyles.xaml',but(lambda:w.dictionary('Controls/FilesStyles.xaml'),*GRAY_ON_HOVER))
 def main_window():
     load=w.load
     def named(p):
@@ -105,6 +110,8 @@ PLACES=('x:Name="PlacesBox"','x:Name="PlacesBox" x:DataType="controls:PickerPlac
 CONTENT=('RelativeSource={RelativeSource AncestorType=UserControl}}" x:CompileBindings="False"','RelativeSource={RelativeSource AncestorType=files:FilesWorkspace}}"')
 # The words of a selected file take the selection's color. Their styles are in FilesStyles.xaml, so the words themselves say what to watch.
 w.WATCH.update({style:w.WATCH['PickerMeta'] for style in('ResultText','ResultMuted','ResultDim','TileResultText')})
+w.WATCH.update({style:{**w.WATCH[style],'Classes.cut':'{Binding Tag, RelativeSource={RelativeSource Self}}',
+    'Classes.over':'{Binding IsPointerOver, RelativeSource={RelativeSource AncestorType=controls:CutFace}}'} for style in('ResultMuted','ResultDim')})
 # A column's grip shows while its column does. The view answers in WPF's Visibility, and IsVisible takes only true or false.
 GRIPS=[('IsVisible="{Binding ViewState.%sGripVisibility,'%c,'IsVisible="{Binding %s,'%shown) for c,shown in(('Location','!ViewState.LocationHidden'),
     *((c,'ViewState.%sVisible'%c) for c in('Size','Modified','Type','Created')))]

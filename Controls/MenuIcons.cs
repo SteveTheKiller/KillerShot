@@ -74,8 +74,8 @@ internal static class MenuIcons
             // A command without a known glyph gets no icon; a stand-in gear made every unmapped item look like Settings.
             var (key, glyph) = item.Icon == null && item.Header is string header
                 ? Commands.FirstOrDefault(c => LocaleManager.Loc(c.Key) == header) : default;
-            // The resize presets are plain percentages, not localized commands.
-            if (glyph == 0 && item.Icon == null && item.Header is string percent && percent.EndsWith('%')) (key, glyph) = ("Str_Img_Resize", 0xE740);
+            // The resize presets are plain percentages, not localized commands. An invisible mark behind the sign keeps their order.
+            if (glyph == 0 && item.Icon == null && item.Header is string percent && percent.TrimEnd('\u200E').EndsWith('%')) (key, glyph) = ("Str_Img_Resize", 0xE740);
             if (glyph != 0)
             {
                 if (Named.TryGetValue(key, out string? name)) KillerFamily.Controls.CutIcon.SetNamed(item, name);

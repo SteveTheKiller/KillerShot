@@ -122,6 +122,17 @@ internal static class RightToLeftNumbers
             prompt.GetType().GetProperty("TakesNumbers", Any)?.SetValue(prompt, true);
             Say($"{language}: a field for a size", "1280 x 720", Drawn(All<TextBox>(Opened(prompt)).Single(b => b.Text.Length > 0)));
         }
+
+        // The marks that keep the order are part of the text, and the Resize menu finds its sizes by their percent sign.
+        foreach (string language in new[] { "EnUS", "Ar" })
+        {
+            speak.Invoke(null, [Enum.Parse(T("Services.Locale"), language)]);
+            var size = new MenuItem { Header = T("Services.NumberText").GetMethod("Percent", Any)!.Invoke(null, [50]) };
+            var menu = new ContextMenu();
+            menu.Items.Add(size);
+            T("Controls.MenuIcons").GetMethod("Fill", Any)!.Invoke(null, [menu]);
+            Say($"{language}: a size in the Resize menu", "with its icon", size.Icon == null ? "without its icon" : "with its icon");
+        }
         Console.WriteLine(_failed == 0 ? "PASS" : _failed + " FAILED");
         return _failed;
     }

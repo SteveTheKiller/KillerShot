@@ -113,6 +113,11 @@ internal static class Program
         Say("under a showing toolbar the tabs keep their own row", !Up());
         double plain = bar.Bounds.Height;
         Picture("toolbar");
+        // The view in use has its icon in the accent on the gray footer. White is for the other themes, whose icon sits on a filled piece.
+        var used = window.GetVisualDescendants().OfType<RadioButton>().Where(b => b.IsEffectivelyVisible && b.IsChecked == true && In(b).Top > window.Height - 60).ToArray();
+        string accent = $"{(window.FindResource("SelectionAccent") as Avalonia.Media.ISolidColorBrush)?.Color}";
+        string inUse = string.Join(" ", used.Select(b => $"{(b.Foreground as Avalonia.Media.ISolidColorBrush)?.Color}"));
+        Say($"in the footer the view in use has the accent's color ({inUse}, not {accent})", used.Length > 0 && inUse.Split(' ').All(c => c == accent));
         var row = In((Control)Parts.Get(files, "TabBand"));
         using (var frame = window.CaptureRenderedFrame() ?? throw new InvalidOperationException("nothing was drawn"))
         {
