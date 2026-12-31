@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The color picker's buttons have room for their words in every language and theme, at 100 and 125 percent.
-       It loads the built app's resources and starts nothing, and it opens no window:
-         dotnet run, project Tests/ColorPickerLabels, with an artifacts path in a scratch folder, then
-         <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures, then what to draw, such as Dark-NlNL] -->
+       It loads the built app's resources. WPF would start the whole app with them, so QuietApp.cs stops that, and it runs on a
+       hidden desktop only:
+         dotnet build, project Tests/ColorPickerLabels, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
+         ColorPickerLabels.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures, then what to draw, such as Dark-NlNL] -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>

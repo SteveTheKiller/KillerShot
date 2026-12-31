@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The editor at every window width and four screen scales: no toolbar button is cut off or under another, and the picture's
-       scroll area settles. It loads the built app's resources and opens no window. Start the program itself, because "dotnet" has a
-       manifest of its own and then every screen has a scale of 100%:
-         dotnet build, project Tests/WindowWidths, with an artifacts path in a scratch folder, then
+       scroll area settles. It loads the built app's resources. WPF would start the whole app with them, so QuietApp.cs stops
+       that, and it runs on a hidden desktop only. Start the program itself, because "dotnet" has a manifest of its own and then
+       every screen has a scale of 100%:
+         dotnet build, project Tests/WindowWidths, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
          WindowWidths.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

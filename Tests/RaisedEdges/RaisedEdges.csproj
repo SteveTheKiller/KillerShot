@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The bars that float over a picture or the desktop, the color squares and the camera's plate are light at the top and left
-       and dark at the bottom and right. 98SE keeps its lines. It loads the built app's resources and opens no window:
+       and dark at the bottom and right. 98SE keeps its lines. It loads the built app's resources. WPF would start the
+       whole app with them, so QuietApp.cs stops that, and it runs on a hidden desktop only:
          dotnet build, project Tests/RaisedEdges, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
          RaisedEdges.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures [one theme, or change]] -->
   <PropertyGroup>
