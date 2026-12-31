@@ -452,7 +452,7 @@ internal static class Program
             Parts.Run(window, "OnKeysChanged");
             Say($"the tooltip has it as well ({Tip().ReplaceLineEndings(" ")})", Tip().Contains("Ctrl+Alt+Shift+F11"));
             Parts.Run(window, "BuildShortcutsList");
-            var listed = ((Control)Parts.Get(window, "KsListHost")).GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+            var listed = Parts.Listed(window);
             Say("the F1 list has all three", listed.Contains("Space / Ctrl+T") && listed.Contains("Ctrl+Alt+Shift+F11") && listed.Contains("Take a picture of the scene"));
             Parts.Run(window, "BuildShortcutRows");
             Say("Capture Settings can change it", ((Grid)Parts.Get(window, "ShortcutRows")).Children.OfType<Button>().Any(b => Equals(b.Tag, action)));

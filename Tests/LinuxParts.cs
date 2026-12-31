@@ -21,6 +21,15 @@ internal static class Parts
     public static void Set(object on, string name, object? value) => Write(on.GetType(), name, on, value);
     public static void SetStatic(Type type, string name, object? value) => Write(type, name, null, value);
 
+    /// <summary>What the F1 list in a window says: its texts, and each shortcut as a screen reader gets it. A shortcut is drawn as one
+    /// piece per key.</summary>
+    public static List<string> Listed(object window)
+    {
+        var all = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants((Avalonia.Controls.Control)Get(window, "KsListHost")).ToList();
+        return all.OfType<Avalonia.Controls.TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "")
+            .Concat(all.OfType<Avalonia.Controls.Control>().Where(c => c.GetType().Name == "PaperKey").Select(c => Avalonia.Automation.Peers.ControlAutomationPeer.CreatePeerForElement(c).GetName() ?? "")).ToList();
+    }
+
     private static MethodInfo Method(Type type, string name) => Need(type.GetMethod(name, All), $"{type.Name}.{name}");
     private static object Read(Type type, string name, object? on) =>
         Need(type.GetProperty(name, All) is { } property ? property.GetValue(on) : Need(type.GetField(name, All), $"{type.Name}.{name}").GetValue(on), $"the value of {type.Name}.{name}");

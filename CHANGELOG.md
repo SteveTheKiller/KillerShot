@@ -23,6 +23,7 @@ KillerShot 2.1.0 speaks Dutch and Thai, has right-click cards and menus that gro
 - The icons beside the album are larger and sharper and come in three sizes, picked on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - Headings, the open folder tab and the names of your collections stand on a marker stroke, in every theme but 98SE.
+- The F1 keyboard and list have keys of cut paper, and each key says in a word or two what it does on a stroke in its group's color, in every theme but 98SE.
 
 ### Added
 - KillerShot speaks Dutch and Thai.

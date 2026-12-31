@@ -1294,8 +1294,11 @@
                             <Grid x:Name="KsMapHost" Grid.Row="2" Margin="24,0,24,18" Visibility="Collapsed">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="*"/>
                                 </Grid.RowDefinitions>
+                                <!-- Which color is which group, over keys of cut paper. 98SE and a contrast theme have none. -->
+                                <Border x:Name="KsGroupsHost" Grid.Row="1" Margin="0,0,0,8" Visibility="Collapsed"/>
                                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                                     <Button x:Name="KsLayerBase" Style="{StaticResource KsToggle}" Padding="10,3" Tag="on"
                                             Content="BASE" Click="KsLayerBase_Click"/>
@@ -1325,7 +1328,7 @@
                                      its board: it may shrink to fit a narrow window but never blows
                                      up on a wide one, where the card's MaxWidth holds it instead. -->
                                 <Viewbox Stretch="Uniform" StretchDirection="DownOnly"
-                                         Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                         Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <StackPanel x:Name="KsMapRows"/>
                                 </Viewbox>
                             </Grid>

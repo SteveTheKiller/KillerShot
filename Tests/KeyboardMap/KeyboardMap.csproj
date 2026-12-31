@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The F1 keyboard map: every key with a shortcut has a short name on its stroke in every language, or the stroke alone where
+       the name would be smaller than 9 px, and 98SE has its plain keys. It loads the built app's resources, starts nothing and
+       opens no window:
+         dotnet run, project Tests/KeyboardMap, with an artifacts path in a scratch folder, then
+         <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for a picture, then what to draw, such as Dark-De-CTRL or Light-Ar-list] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Without the app's manifest every screen has a scale of 100%. -->
+    <ApplicationManifest>..\..\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+</Project>

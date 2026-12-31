@@ -423,7 +423,7 @@ internal static class Program
         List<string> ShortcutList()
         {
             Parts.Run(window, "BuildShortcutsList");
-            return ((Control)Parts.Get(window, "KsListHost")).GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? t.Inlines?.Text ?? "").ToList();
+            return Parts.Listed(window);
         }
         Control Row(string name)
         {

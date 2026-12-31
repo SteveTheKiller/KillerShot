@@ -486,7 +486,7 @@ internal static class SelfTestShellReview
         await Task.Delay(200);
         var detail = (TextBlock?)typeof(MainWindow).GetField("_kbDetail", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)
             ?? throw new InvalidOperationException("The keyboard map has no detail line.");
-        var keys = Visuals(window.ShortcutsOverlay).OfType<Border>().Where(b => b.Focusable && b.Height == 44).ToArray();
+        var keys = Visuals(window.ShortcutsOverlay).OfType<Border>().Where(b => b.Focusable && b.Height is 44 or KillerShot.Controls.PaperKey.High).ToArray();
         Require(keys.Length > 5, $"Only {keys.Length} keycaps take keyboard focus.");
         foreach (var key in keys)
         {
