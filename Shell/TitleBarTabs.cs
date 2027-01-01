@@ -62,7 +62,8 @@ namespace KillerShot.Shell
             Library.IsVisibleChanged += (_, _) => QueueTitleTabs();
             Library.ViewChanged += QueueTitleTabs;
             NavigationDock.LayoutChanged += QueueTitleTabs;
-            Loaded += (_, _) => QueueTitleTabs();
+            SizeTitleBar();   // from the first frame on: no theme, display scale or app size has to change for it
+            Loaded += (_, _) => RefitTitleTabs();
             DpiChanged += (_, _) => RefitTitleTabs();
             ThemeManager.ThemeChanged += RefitTitleTabs;
             Closed += (_, _) => ThemeManager.ThemeChanged -= RefitTitleTabs;
@@ -160,6 +161,8 @@ namespace KillerShot.Shell
             bool moved = row != TitleTabRow.Own && (Math.Abs(left - _titleTabLeft) > 0.25 || Math.Abs(width - _titleTabWidth) > 0.01
                 || Math.Abs(top - _titleTabTop) > 0.01);
             if (!force && row == _titleTabRow && !moved) return;
+            if (row == TitleTabRow.TitleBar && _titleTabRow == TitleTabRow.Own && ThemeManager.Current == Services.Theme.SE98
+                && !StillFitsInTallerBar()) return;
             _titleTabRow = row;
             _titleTabLeft = left;
             _titleTabWidth = width;
@@ -169,6 +172,27 @@ namespace KillerShot.Shell
             // Moving the band moves the page under it (its own row closes or opens), so fit once more after that
             // layout; the second pass finds nothing moved and stops.
             QueueTitleTabs();
+        }
+
+        /// <summary>98SE's bar grows to its tabs, and the icon and the name grow with it. Where that takes the room the tabs need, they
+        /// went up and down without end and the app hung. So the taller bar is laid out and measured first, and is gone again
+        /// before the next frame if they don't fit in it.</summary>
+        private bool StillFitsInTallerBar()
+        {
+            bool queued = _titleTabsQueued;
+            _titleTabsQueued = true;   // the sizes that change here ask for no new fit
+            try
+            {
+                _titleTabRow = TitleTabRow.TitleBar;
+                SizeTitleBar();
+                RootGrid.UpdateLayout();
+                if (TitleTabsFit(out _, out _, out _) == TitleTabRow.TitleBar) return true;
+                _titleTabRow = TitleTabRow.Own;
+                SizeTitleBar();
+                RootGrid.UpdateLayout();
+                return false;
+            }
+            finally { _titleTabsQueued = queued; }
         }
 
         /// <summary>
