@@ -110,13 +110,11 @@
     <sys:String x:Key="Str_Theme_Dark">Donker</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Verval</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer-pictogrammen</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Toont de Killer-pictogrammen voor bestanden en mappen. Zet dit uit om die van Windows zelf te gebruiken.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Toont de Killer-pictogrammen voor bestanden en mappen. Zet dit uit om die van het thema van je bureaublad te gebruiken.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Filmkorrel</sys:String>
     <sys:String x:Key="Str_Theme_Light">Licht</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Rouw</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">Belichting</sys:String>

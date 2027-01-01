@@ -213,7 +213,7 @@ internal static class SelfTestDemo
                 Dock(KillerFamily.Layout.DockSide.Left, KillerFamily.Layout.DockSide.Top);
                 await Shot("landing-06-editor-strip-top");
 
-                Look(Theme.Ectoplasm, Accent.Green);
+                Look(Theme.Delirium, Accent.Purple);
                 w.Width = 1360; w.Height = 1000;
                 Preview("grid");
                 w.TestOpenLibraryCapture(pdf);

@@ -125,6 +125,36 @@ internal static class SavedTheme
         }
         Say("Mourning: eight windows that differ", windows.Count == 8 ? "" : windows.Count + " do");
         Say("Mourning: Dark keeps its own color", get("DarkAccent") == "Orange" ? "" : "it is " + get("DarkAccent"));
+
+        // Malaise and Ectoplasm were themes of their own and are Delirium's teal and purple now, in their own colors.
+        foreach (var (old, look) in new[] { ("Malaise", "Delirium Teal #563343 #365b58 #ffb199"), ("Ectoplasm", "Delirium Purple #5e1764 #004a4c #ead900") })
+        {
+            set("Theme", old); set("DeliriumAccent", "Blue"); set("BruisedAccent", "Teal"); set("DarkAccent", "Orange");
+            Start();
+            Shows($"{old} opens in its own colors", look);
+            Say($"{old} stays saved until something is picked", get("Theme") == old ? "" : "saved is " + get("Theme"));
+            Pick("Dark");
+            try { Pick("Delirium"); } catch (Exception none) { Say($"{old}: picking Delirium", none.Message); }
+            Start();
+            Shows($"{old}: picked again, and after the next start", look);
+            Say($"{old}: Bruised and Dark keep their own colors", get("BruisedAccent") == "Teal" && get("DarkAccent") == "Orange" ? "" : $"they are {get("BruisedAccent")} and {get("DarkAccent")}");
+            set("Theme", old);
+            Start();
+            manager.GetMethod("ApplyAccent", Any, [theme, accent])!.Invoke(null, [Enum.Parse(theme, "Delirium"), Enum.Parse(accent, "Green")]);
+            Start();
+            Shows($"{old}: another color is still there after a start", "Delirium Green #0e4b31 #522d16 #ff8269");
+        }
+        set("DeliriumAccent", ""); set("Theme", "Delirium");
+        Start();
+        Shows("Delirium opens in red, as it was", "Delirium Red #641d25 #2f2853 #f29200");
+        windows.Clear();
+        foreach (string color in Enum.GetNames(accent))
+        {
+            manager.GetMethod("ApplyAccent", Any, [theme, accent])!.Invoke(null, [Enum.Parse(theme, "Delirium"), Enum.Parse(accent, color)]);
+            windows.Add(Now()[(Now().IndexOf(color) + color.Length)..]);
+        }
+        Say("Delirium: eight windows that differ", windows.Count == 8 ? "" : windows.Count + " do");
+        Say("no theme is called Malaise or Ectoplasm anymore", Enum.GetNames(theme).Intersect(["Malaise", "Ectoplasm"]).Any() ? "one is" : "");
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} failed");
         return _failed == 0 ? 0 : 1;
     }

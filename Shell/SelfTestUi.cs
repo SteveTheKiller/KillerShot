@@ -226,11 +226,13 @@ internal static class SelfTestUi
             w.TestSetLabels(true); await Shot("toolbar-labels");
             w.TestSetLabels(false);
 
-            foreach (var t in new[] { Theme.Dark, Theme.Light, Theme.SE98, Theme.Bruised, Theme.Delirium, Theme.Malaise })
+            foreach (var t in new[] { Theme.Dark, Theme.Light, Theme.SE98, Theme.Bruised, Theme.Delirium })
             {
                 ThemeManager.Apply(t);
                 await Shot("theme-" + t);
             }
+            ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);
+            await Shot("theme-Delirium-Teal");
             ThemeManager.Apply(Theme.Black);
 
             foreach (var loc in new[] { Locale.De, Locale.JaJP, Locale.RuRU })

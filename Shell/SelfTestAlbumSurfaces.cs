@@ -46,7 +46,8 @@ internal static class SelfTestAlbumSurfaces
             window = new MainWindow { Width = 1100, Height = 720, Left = -20000, Top = -20000,
                 ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual };
             window.Show();
-            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.Malaise })
+            ThemeManager.ApplyAccent(Theme.Delirium, Accent.Teal);   // its content pane is lighter than its menus
+            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.Black, Theme.Delirium })
             {
                 ThemeManager.Apply(theme);
                 foreach (string view in new[] { "grid", "timeline", "shelves" })
@@ -113,8 +114,9 @@ internal static class SelfTestAlbumSurfaces
             for (int i = 0; i < 6; i++) File.WriteAllText(Path.Combine(tabsFolder, $"note-{i}.txt"), "tab");
             var workspace = window.Library.FilesWorkspace;
             if (workspace.Tabs.Count < 2) await workspace.NewTab(tabsFolder);
-            foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.Delirium, Theme.Malaise, Theme.SE98, Theme.TrashPolka })
+            foreach (var (theme, color) in new (Theme, Accent?)[] { (Theme.Dark, null), (Theme.Light, null), (Theme.Delirium, Accent.Red), (Theme.Delirium, Accent.Teal), (Theme.SE98, null), (Theme.TrashPolka, null) })
             {
+                if (color is { } own) ThemeManager.ApplyAccent(theme, own);
                 ThemeManager.Apply(theme);
                 await Task.Delay(theme == Theme.TrashPolka ? 1500 : 400);
                 window.UpdateLayout();
@@ -125,7 +127,7 @@ internal static class SelfTestAlbumSurfaces
                     throw new InvalidOperationException($"{theme}/files tabs: the band and the editor pane behind it must be see-through.");
                 var bitmap = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
                 bitmap.Render((Visual)window.Content);
-                ImageOutput.SavePng(bitmap, Path.Combine(folder, $"files-tabs-{theme}.png"));
+                ImageOutput.SavePng(bitmap, Path.Combine(folder, $"files-tabs-{theme}{color}.png"));
                 report.Add($"{theme}/files tabs: band shows the window PASS");
             }
             ThemeManager.Apply(Theme.Dark);

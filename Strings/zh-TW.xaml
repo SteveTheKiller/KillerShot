@@ -106,13 +106,11 @@
     <sys:String x:Key="Str_Theme_Dark">深色</sys:String>
     <sys:String x:Key="Str_Theme_Decay">腐朽</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">譫妄</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">靈質</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Killer 圖示</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">檔案和資料夾顯示 Killer 圖示。關閉後使用 Windows 內建的圖示。</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">檔案和資料夾顯示 Killer 圖示。關閉後使用桌面佈景主題的圖示。</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">底片顆粒</sys:String>
     <sys:String x:Key="Str_Theme_Light">淺色</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">倦怠</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">哀悼</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">垃圾波爾卡</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">曝光</sys:String>

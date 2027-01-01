@@ -18,7 +18,7 @@
        that joins the Files page below it. Collections are never tabs; they are picked from the
        toolbar picker and the sidebar.
        The band is TRANSPARENT, as KillerShell's is, and never paints a background of its own. On
-       Decay, Delirium, Ectoplasm, Malaise and Sepulchre BackgroundBrush is a gradient across the
+       Decay, Delirium and Sepulchre BackgroundBrush is a gradient across the
        whole window, so painting it here ramped the gradient again inside the band, a strip of the
        wrong color above every tab. See-through, the band shows the content row's
        own chrome, grain and Trash Polka ink, the same surface the toolbar row sits on, because the

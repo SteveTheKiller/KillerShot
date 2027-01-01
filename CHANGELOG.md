@@ -21,7 +21,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - The list of windows you can capture leaves out the hidden windows other programs keep.
 - A file name typed with a dot at its end is saved with one dot before its type.
 - Color codes, sizes and QR text read in the right order in Arabic, Hebrew, Persian and Urdu.
-- A list of files saved as a web page has the window's own background in Ectoplasm, Decay, Sepulchre, Delirium and Malaise, not gray.
+- A list of files saved as a web page has the window's own background in Decay, Sepulchre and Delirium, not gray.
 - In the album's carousel, a picture with a QR code fills its card, and a thumbnail's tooltip closes when the F1 or About card opens over it.
 - Long words fit in the color picker and in the toolbar of a narrow window, and on Linux the theme menu's switch says Killer icons, not a whole sentence.
 - On Windows, a window that opens maximized shows the Restore button's mark right away.
@@ -30,7 +30,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 ### Changed
 - Shortcuts match the other Killer apps: Ctrl+Q exits and reading a QR code moves to Alt+Shift+Q, Alt+Shift+K opens the theme menu, Alt+Shift+J the language menu and Shift+F12 the release notes, and Ctrl+Shift+I also reads text from an area. A capture key you chose stays yours.
 - The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
-- Blood, Greed and Cyanotic are now one theme, Bruised, in eight colors, and Sepulchre and Mourning have eight too. You keep the colors you have until you pick others.
+- Blood, Greed and Cyanotic are now one theme, Bruised, in eight colors, and Sepulchre, Mourning and Delirium have eight too. Malaise is now Delirium's teal and Ectoplasm its purple. You keep the colors you have until you pick others.
 - Each key on the F1 keyboard says in a word or two what it does.
 - With a wide sidebar, the Files tabs in the title bar stay there and lean over to their page.
 - Right-click cards and menus grow with the app size. The language menu and the list of languages for reading text have up to three columns, so they fit in a low window.

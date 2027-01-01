@@ -109,13 +109,11 @@
     <sys:String x:Key="Str_Theme_Dark">Gelap</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Pembusukan</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
-    <sys:String x:Key="Str_Theme_Ectoplasm">Ektoplasma</sys:String>
     <sys:String x:Key="Str_Theme_KillerIcons">Ikon Killer</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Menampilkan ikon Killer untuk file dan folder. Matikan untuk memakai ikon Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Menampilkan ikon Killer untuk file dan folder. Matikan untuk memakai ikon dari tema desktop Anda.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Butiran Film</sys:String>
     <sys:String x:Key="Str_Theme_Light">Terang</sys:String>
-    <sys:String x:Key="Str_Theme_Malaise">Malaise</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Berkabung</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Polka Sampah</sys:String>
     <sys:String x:Key="Str_Theme_Exposure">Eksposur</sys:String>
