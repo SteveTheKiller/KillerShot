@@ -27,6 +27,12 @@ foreach ($name in $labels) {
             continue
         }
         $want = $expected[$key]
+        # The open picture's name stands on the line of Album and Virtual camera beside it.
+        if ($name -eq 'TitleFileLabel' -and $key -eq 'RenderTransform') {
+            $shift = $label.Elements() | Where-Object { $_.Name.LocalName -eq 'TextBlock.RenderTransform' } | ForEach-Object { $_.Elements() }
+            if (-not $shift -or $shift.Attribute('Y').Value -ne '-1.75') { $failures.Add("$name isn't on the line of the words beside it") }
+            continue
+        }
         # In its button the library's name stays in the middle. Only a name beside the app's own goes down to its line.
         if ($name -eq 'TitleLibraryLabel' -and $key -eq 'RenderTransform') { $want = '{DynamicResource PlainFileNameTransform}' }
         $value = $label.Attribute($key)
@@ -40,8 +46,8 @@ foreach ($name in $labels) {
     }
 }
 # KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift and file name margin
-# 8,3, with the name centered in the whole bar beside the logo, not inside the logo row. The name drops
-# 3px onto the line of the icon and name in one piece as in the kit, 0 in a flat theme, and the Capture and Video Settings cards inset 16 while
+# 8,3, with the name centered in the whole bar beside the logo, not inside the logo row. The kit drops a
+# name 3px onto the line of the icon and name in one piece, 0 in a flat theme, and the Capture and Video Settings cards inset 16 while
 # the About card has its own AboutCardBodyMargin.
 # Nothing else may set those keys; KillerShot's own -1 shift and 4,4 logo were drift. The title row, the
 # drag band and the pane gutter follow the same bar, or the row stays 32 and the toolbar drops.

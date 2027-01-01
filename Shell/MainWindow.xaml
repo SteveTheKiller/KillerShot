@@ -278,10 +278,14 @@
                 <Grid Visibility="{DynamicResource WordmarkVisibility}">
                 <TextBlock x:Name="TitleFileLabel" Visibility="Collapsed" IsHitTestVisible="False"
                            Foreground="{DynamicResource FilenameBrush}" FontFamily="{DynamicResource FileNameFont}"
-                           FontSize="{DynamicResource FileNameFontSize}" RenderTransform="{DynamicResource FileNameTransform}"
+                           FontSize="{DynamicResource FileNameFontSize}"
                            TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
                            RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="{DynamicResource FileNameMargin}"
-                           MaxWidth="420" TextTrimming="CharacterEllipsis"/>
+                           MaxWidth="420" TextTrimming="CharacterEllipsis">
+                    <!-- It stands beside Album and Virtual camera, not beside the app's name, so it's on their line and not
+                         on the kit's (FileNameTransform). -->
+                    <TextBlock.RenderTransform><TranslateTransform Y="-1.75"/></TextBlock.RenderTransform>
+                </TextBlock>
                 </Grid>
                 <Grid Visibility="{DynamicResource PlainTitleVisibility}">
                 <TextBlock x:Name="PlainTitleFileLabel" Visibility="Collapsed" IsHitTestVisible="False"
