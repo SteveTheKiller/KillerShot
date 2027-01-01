@@ -67,7 +67,7 @@ internal static class SelfTestTitleTabs
                 if (isUp != up) throw new InvalidOperationException($"{label}: the tabs should {(up ? "" : "not ")}be up top.");
                 double barFoot = root.TranslatePoint(new Point(0, root.RowDefinitions[0].ActualHeight), window).Y;
                 // Between the search and the tabs, where the bar has nothing to click.
-                double empty = lead.TranslatePoint(new Point(lead.ActualWidth + 40, 0), window).X;
+                double empty = lead.TranslatePoint(new Point(lead.ActualWidth + 20, 0), window).X;
                 int above = Hit(empty, barFoot - 1), below = Hit(empty, barFoot + 1);
                 report.Add($"  bar foot {barFoot:0.##}, hit a pixel above {above} and below {below}");
                 if (above != 2 || below != 1) throw new InvalidOperationException($"{label}: the strip that drags the window doesn't end with the title bar.");

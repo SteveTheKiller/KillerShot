@@ -170,11 +170,16 @@ internal static class SelfTestSidebarSelection
                     using (var drawing = visual.RenderOpen())
                         drawing.DrawRectangle(new VisualBrush(row), null, new Rect(0, 0, row.ActualWidth, row.ActualHeight));
                     rowBitmap.Render(visual);
-                    // The piece is cut by hand, so its side isn't at 0, and one pixel of it catches the light.
+                    // The piece is cut by hand, so its side isn't at 0, and one pixel of it catches the light. A tilted photo can
+                    // lie over the side somewhere, but an outline would run along all of it.
                     var pixels = new byte[24 * 4];
-                    rowBitmap.CopyPixels(new Int32Rect(0, (int)(row.ActualHeight / 2), 24, 1), pixels, pixels.Length, 0);
-                    int side = Enumerable.Range(0, 24).First(x => pixels[x * 4 + 3] == 255) + 2;
-                    if (side > 18 || Enumerable.Range(0, 3).Any(channel => Enumerable.Range(1, 4).Any(x => Math.Abs(pixels[side * 4 + channel] - pixels[(side + x) * 4 + channel]) > 3)))
+                    bool Filled(double height)
+                    {
+                        rowBitmap.CopyPixels(new Int32Rect(0, (int)(row.ActualHeight * height), 24, 1), pixels, pixels.Length, 0);
+                        int side = Enumerable.Range(0, 24).FirstOrDefault(x => pixels[x * 4 + 3] == 255, 24) + 2;
+                        return side <= 18 && Enumerable.Range(0, 3).All(channel => Enumerable.Range(1, 4).All(x => Math.Abs(pixels[side * 4 + channel] - pixels[(side + x) * 4 + channel]) <= 3));
+                    }
+                    if (!new[] { .3, .5, .7, .85 }.Any(Filled))
                         throw new InvalidOperationException($"Selected {style} row has an accent outline in {theme}: {string.Join(',', pixels)}.");
                     report.Add($"{theme} {style}: filled selection without accent outline PASS");
                 }
