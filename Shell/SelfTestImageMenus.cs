@@ -547,9 +547,9 @@ internal static class SelfTestImageMenus
             if (activeTool.Tag is not "on" || activeTool.Foreground is not SolidColorBrush activeInk
                 || window.FindResource("SelectionFg") is not SolidColorBrush pickedInk || activeInk.Color != pickedInk.Color)
                 throw new InvalidOperationException("The active tool must be a picked piece with the selection's text color.");
-            var sliderPill = Visuals(window.TestStrip!).OfType<Border>().Single(b => b.Name == "pill");
-            if (sliderPill.Background is not SolidColorBrush sliderInk || sliderInk.Color != Color.FromRgb(0xEA, 0x52, 0x4C))
-                throw new InvalidOperationException("The Dark Red carousel slider must use the deeper red accent.");
+            var sliderFill = Visuals(window.TestStrip!).OfType<Border>().Single(b => b.Name == "fill");
+            if (!ReferenceEquals(sliderFill.Background, window.FindResource("PrimaryBrush")))
+                throw new InvalidOperationException("The carousel's slider must be filled with the accent, as the other sliders are.");
             var finalShot = new RenderTargetBitmap((int)Math.Ceiling(window.ActualWidth), (int)Math.Ceiling(window.ActualHeight), 96, 96, PixelFormats.Pbgra32);
             finalShot.Render((Visual)window.Content);
             ImageOutput.SavePng(finalShot, Path.Combine(folder, "compact-editor-red.png"));

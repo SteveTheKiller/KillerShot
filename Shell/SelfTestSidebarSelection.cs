@@ -170,9 +170,11 @@ internal static class SelfTestSidebarSelection
                     using (var drawing = visual.RenderOpen())
                         drawing.DrawRectangle(new VisualBrush(row), null, new Rect(0, 0, row.ActualWidth, row.ActualHeight));
                     rowBitmap.Render(visual);
-                    var pixels = new byte[12];
-                    rowBitmap.CopyPixels(new Int32Rect(0, (int)(row.ActualHeight / 2), 3, 1), pixels, 12, 0);
-                    if (Enumerable.Range(0, 4).Any(channel => Math.Abs(pixels[channel] - pixels[channel + 8]) > 3))
+                    // The piece is cut by hand, so its side isn't at 0, and one pixel of it catches the light.
+                    var pixels = new byte[24 * 4];
+                    rowBitmap.CopyPixels(new Int32Rect(0, (int)(row.ActualHeight / 2), 24, 1), pixels, pixels.Length, 0);
+                    int side = Enumerable.Range(0, 24).First(x => pixels[x * 4 + 3] == 255) + 2;
+                    if (side > 18 || Enumerable.Range(0, 3).Any(channel => Enumerable.Range(1, 4).Any(x => Math.Abs(pixels[side * 4 + channel] - pixels[(side + x) * 4 + channel]) > 3)))
                         throw new InvalidOperationException($"Selected {style} row has an accent outline in {theme}: {string.Join(',', pixels)}.");
                     report.Add($"{theme} {style}: filled selection without accent outline PASS");
                 }

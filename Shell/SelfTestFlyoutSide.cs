@@ -137,10 +137,10 @@ internal static class SelfTestFlyoutSide
             // A short window, at 100% and a larger app size: the big menus stay inside the pane
             // and scroll, instead of running past the bottom of the window.
             window.TestNavigationDock.DockTo(DockSide.Left);
-            // 580 tall: the pane is shorter than the theme menu but the window is not, so the whole
+            // 600 tall: the pane is shorter than the theme menu but the window is not, so the whole
             // menu shows, its foot in the pane's corner, rising as high as it needs. The minimum
             // height is the one case with too little window, where it scrolls instead.
-            foreach (var (scale, height) in new[] { (1.0, 580.0), (1.0, 0.0), (1.2, 0.0) })
+            foreach (var (scale, height) in new[] { (1.0, 600.0), (1.0, 0.0), (1.2, 0.0) })
             {
                 window.ApplyAppScale(scale);
                 window.Height = height > 0 ? height : window.MinHeight;

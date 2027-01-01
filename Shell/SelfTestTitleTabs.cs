@@ -160,8 +160,8 @@ internal static class SelfTestTitleTabs
                     // a caption's, both rounded.
                     double pixel = 1 / VisualTreeHelper.GetDpi(window).DpiScaleY;
                     double near = 0.5 * (grown + 1) * pixel + 0.01, nearWide = (grown + 0.5) * pixel + 0.01;
-                    // 98SE's window buttons fill the bar but for a gap over and under them, and both gaps are whole pixels.
-                    if (classic && part0 is "MinimizeBtn" or "MaximizeBtn" or "CloseBtn" or "LibrarySettingsButton") (near, nearWide) = (near + pixel, nearWide + pixel);
+                    // 98SE's window buttons and its icon fill the bar but for a gap over and under them, and both gaps are whole pixels.
+                    if (classic && part0 is "MinimizeBtn" or "MaximizeBtn" or "CloseBtn" or "LibrarySettingsButton" or "PlainTitleIcon") (near, nearWide) = (near + pixel, nearWide + pixel);
                     if (Math.Abs(foot - top - sizes[name] * grown) > near || part0 != "SideSwitch" && Math.Abs(wide - sizes[name + " wide"] * grown) > nearWide)
                         throw new InvalidOperationException($"{label}: {name} hasn't grown with the bar.");
                     // The bar's height is a whole pixel, which can take up to half of one from the parts.

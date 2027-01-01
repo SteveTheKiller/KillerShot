@@ -300,14 +300,15 @@ internal static class SelfTestAlbumLayout
                 var tabFace = Visuals(library).OfType<KillerShot.Controls.TabSurfaceBorder>().First(face => face.Name == "tabBd" && face.IsVisible);
                 double tabTop = tabFace.TransformToAncestor(root).Transform(new Point()).Y;
                 // Pile photos reach up to 12px above their preview and the list's viewport clips, so the
-                // row stops where the first preview still has those 12px; that is 4px under the tab tops.
+                // row stops where the first preview still has those 12px; that is 4px under the edge of a
+                // tab. The tab's own box starts 3px above that edge, the room its uneven cut needs.
                 var viewport = Visuals(browser).OfType<ScrollContentPresenter>().First();
                 var preview = Visuals(firstRow).OfType<CollectionPreview>().First();
                 double viewportTop = viewport.TransformToAncestor(root).Transform(new Point()).Y;
                 double previewTop = preview.TransformToAncestor(root).Transform(new Point()).Y;
                 report.Add($"files: sidebar_card_top={cardTop:0.##} tab_top={tabTop:0.##} pile_reach={previewTop - viewportTop:0.##}");
                 Render(root, Path.Combine(folder, "files-sidebar-top.png"));
-                Check(cardTop >= tabTop && cardTop - tabTop <= 4.5, $"The sidebar's first card must start within 4px under the Files tabs (card {cardTop:0.##}, tab {tabTop:0.##}).");
+                Check(cardTop >= tabTop && cardTop - tabTop <= 7.5, $"The sidebar's first card must start within 4px under the edge of the Files tabs (card {cardTop:0.##}, tab {tabTop:0.##}).");
                 Check(previewTop - viewportTop >= 12, $"The first collection preview must keep 12px above it for pile photos ({previewTop - viewportTop:0.##}).");
                 library.SetView("timeline");
                 Layout(root);

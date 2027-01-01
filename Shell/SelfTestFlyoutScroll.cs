@@ -148,28 +148,18 @@ internal static class SelfTestFlyoutScroll
 
     private static void CheckCues(ScrollViewer scroll, bool top, bool bottom, Theme theme, string name, List<string> failures)
     {
-        var cues = Descendants<Border>(scroll).Where(b => b.Background is LinearGradientBrush brush
-            && brush.GradientStops.Any(s => s.Color == Color.FromArgb(0x50, 0, 0, 0))
-            && brush.GradientStops.Any(s => s.Color == Color.FromArgb(0x22, 0, 0, 0))).ToArray();
-        var topCue = cues.SingleOrDefault(b => b.VerticalAlignment == VerticalAlignment.Top);
-        var bottomCue = cues.SingleOrDefault(b => b.VerticalAlignment == VerticalAlignment.Bottom);
-        Check(topCue != null && bottomCue != null, name + " must provide the canonical top and bottom scroll shadows", failures);
-        if (topCue == null || bottomCue == null) return;
-        Check(topCue.Visibility == (top ? Visibility.Visible : Visibility.Collapsed), name + " top shadow must follow overflow", failures);
-        Check(bottomCue.Visibility == (bottom ? Visibility.Visible : Visibility.Collapsed), name + " bottom shadow must follow overflow", failures);
-        // The shadow lies on the edge of the card and on the last row in sight: across the whole card, down to its foot, and
-        // the rows run up to it.
+        // What scrolls fades out where it goes on, in every theme but 98SE.
+        var stops = (Descendants<ScrollContentPresenter>(scroll).First().OpacityMask as LinearGradientBrush)?.GradientStops;
+        bool above = stops is { Count: > 0 } && stops[0].Color.A < 255, below = stops is { Count: > 0 } && stops[^1].Color.A < 255;
+        Check(above == (top && theme != Theme.SE98), name + " must fade out at the top only when there is more above", failures);
+        Check(below == (bottom && theme != Theme.SE98), name + " must fade out at the bottom only when there is more below", failures);
+        // The rows fade at the edge of the card, so they run to its top and its foot.
         var card = (FrameworkElement)VisualTreeHelper.GetParent(scroll);
-        Rect all = new(scroll.RenderSize), upper = Bounds(topCue, scroll), lower = Bounds(bottomCue, scroll);
+        Rect all = new(scroll.RenderSize);
         var rows = Descendants<ScrollContentPresenter>(scroll).First();
-        if (bottom) Check(Math.Abs(lower.Left) < 0.6 && Math.Abs(lower.Right - all.Right) < 0.6 && Math.Abs(lower.Bottom - all.Bottom) < 0.6, name + $" bottom shadow must reach the edges ({lower} in {all})", failures);
-        if (top) Check(Math.Abs(upper.Left) < 0.6 && Math.Abs(upper.Right - all.Right) < 0.6 && Math.Abs(upper.Top) < 0.6, name + $" top shadow must reach the edges ({upper} in {all})", failures);
-        Check(Math.Abs(Bounds(rows, scroll).Bottom - all.Bottom) < 0.6 && Math.Abs(Bounds(rows, scroll).Top) < 0.6, name + $" rows must run up to both shadows ({Bounds(rows, scroll)} in {all})", failures);
+        Check(Math.Abs(Bounds(rows, scroll).Bottom - all.Bottom) < 0.6 && Math.Abs(Bounds(rows, scroll).Top) < 0.6, name + $" rows must run to both edges ({Bounds(rows, scroll)} in {all})", failures);
         Rect place = Bounds(scroll, card);
         Check(Math.Abs(place.Left) < 0.6 && Math.Abs(place.Right - card.ActualWidth) < 0.6 && Math.Abs(place.Bottom - card.ActualHeight) < 0.6, name + $" list must fill the card ({place} in {card.RenderSize})", failures);
-        Check(!topCue.IsHitTestVisible && !bottomCue.IsHitTestVisible, name + " shadows must not block controls", failures);
-        Check(theme == Theme.SE98 ? topCue.Opacity == 0 && bottomCue.Opacity == 0 : topCue.Opacity > 0 && bottomCue.Opacity > 0,
-            name + " shadow opacity must follow the theme", failures);
     }
 
     private static bool PositiveIntersection(Rect a, Rect b)

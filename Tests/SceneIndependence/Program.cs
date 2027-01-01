@@ -75,6 +75,8 @@ internal static class Program
             var stage = (FrameworkElement)Parts.Need(Activator.CreateInstance(T("KillerShot.Shell.SceneStage"), true));
             var ask = T("KillerShot.Shell.SceneStage").GetProperty("MessageOf", BindingFlags.Instance | BindingFlags.NonPublic)!;
             ask.SetValue(stage, Message(ask.PropertyType, source => State(source) == "Live" ? null : "Not found"));
+            // The page tells it how much room it has, and it draws nothing outside of that.
+            Parts.Set(stage, "Area", new Rect(0, 0, Wide, High));
             Parts.Run(stage, "Show", scene, null);
             stage.Measure(new Size(Wide, High));
             stage.Arrange(new Rect(0, 0, Wide, High));
