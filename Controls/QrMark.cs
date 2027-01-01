@@ -25,17 +25,20 @@ internal static class QrMark
         return grid;
     }
 
-    internal static DrawingGroup Drawing(Brush image, double width, double height, bool hasQr)
+    /// <summary>A picture, width by height in the carousel's own units, with the mark in its corner.</summary>
+    /// <param name="unit">How many pixels one of those units is on the front card.</param>
+    /// <param name="scale">How many of the app's units one of them is. The mark is as large as in the grid.</param>
+    internal static DrawingGroup Drawing(Brush image, double width, double height, bool hasQr, double unit, double scale)
     {
         var drawing = new DrawingGroup();
         drawing.Children.Add(new GeometryDrawing(image, null, new RectangleGeometry(new Rect(0, 0, width, height))));
         if (!hasQr) return drawing;
         using var dc = drawing.Append();
-        double size = Math.Min(22, Math.Min(width, height) / 3);
-        double x = width - size - 3;
-        double radius = Application.Current.TryFindResource("SmallCornerRadius") is CornerRadius corner ? corner.TopLeft : 3;
-        dc.DrawRoundedRectangle(Brushes.Black, null, new Rect(x, 3, size, size), radius, radius);
-        PaintedIcon.Draw(dc, "\uED14", new Point(x + size / 2, 3 + size / 2), size * 14 / 22, size * 20 / 22, Brushes.White, fonts: IconFonts);
+        double size = Math.Min(22 / scale,Math.Min(width, height) / 3), gap = size * 3 / 22;
+        double x = width - size - gap;
+        double radius = (Application.Current.TryFindResource("SmallCornerRadius") is CornerRadius corner ? corner.TopLeft : 3) * size / 22;
+        dc.DrawRoundedRectangle(Brushes.Black, null, new Rect(x, gap, size, size), radius, radius);
+        PaintedIcon.Draw(dc, "\uED14", new Point(x + size / 2, gap + size / 2), size * 14 / 22, size * 20 / 22, Brushes.White, fonts: IconFonts, unit: unit);
         return drawing;
     }
 

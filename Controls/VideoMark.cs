@@ -31,7 +31,8 @@ internal static class VideoMark
 
     /// <summary>The same mark painted into a card face that is width by height in its own units,
     /// for the carousel, which draws its cards rather than laying out elements.</summary>
-    internal static DrawingGroup Draw(DrawingGroup face, double width, double height, bool isVideo)
+    /// <param name="unit">How many pixels one of those units is on the front card.</param>
+    internal static DrawingGroup Draw(DrawingGroup face, double width, double height, bool isVideo, double unit)
     {
         if (!isVideo) return face;
         using var dc = face.Append();
@@ -41,7 +42,7 @@ internal static class VideoMark
             new Pen(new SolidColorBrush(Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)), radius * .06), center, radius, radius);
         var glyph = new FormattedText("", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
             new Typeface(QrMark.IconFonts), radius * .82, Brushes.White, 1);
-        if (!PaintedIcon.Drawn || !KillerFamily.Controls.CutIcon.Draw(dc, "play", new Rect(center.X - radius * .59, center.Y - radius * .59, radius * 1.18, radius * 1.18)))
+        if (!PaintedIcon.Drawn || !KillerFamily.Controls.CutIcon.Draw(dc, "play", new Rect(center.X - radius * .59, center.Y - radius * .59, radius * 1.18, radius * 1.18), unit: unit))
             dc.DrawText(glyph, new Point(center.X - glyph.Width / 2 + radius * .06, center.Y - glyph.Height / 2));
         return face;
     }

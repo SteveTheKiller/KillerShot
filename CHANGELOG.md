@@ -15,6 +15,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - On Linux without a desktop keyring, you can make a new album.
 - On Windows, a scrolling capture, pause or resume from the command line no longer brings KillerShot's window into the picture.
 - A transparent picture saved as a JPEG is white where it was clear, not black.
+- In the album's carousel, a picture with a QR code fills its card.
 - The list of windows you can capture leaves out the hidden windows other programs keep.
 - On the command line and in KillerMCP, pause, resume, stop and cancel say when nothing is being recorded.
 - QR codes with an authenticator sign-in or text encrypted in KillerTools can be read and copied, and a blocked link says why.

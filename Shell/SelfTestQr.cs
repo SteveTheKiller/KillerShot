@@ -41,6 +41,9 @@ internal static class SelfTestQr
             if (!CaptureLibrary.Items("killershot").Any(item => item.Id == id)) throw new InvalidOperationException("The decoded payload was not indexed for search.");
             if (!CaptureLibrary.Items().Single(item => item.Id == id).HasQr)
                 throw new InvalidOperationException("The album did not identify a capture with QR results.");
+            // A mark past the card's edge would make the picture smaller, because the carousel stretches the whole drawing over the card.
+            var card = KillerShot.Controls.QrMark.Drawing(System.Windows.Media.Brushes.Gray, 1.5, .9, hasQr: true, unit: 390, scale: 260).Bounds;
+            if (card != new System.Windows.Rect(0, 0, 1.5, .9)) throw new InvalidOperationException($"The QR mark reaches past its card in the carousel: {card}.");
             long empty = CaptureLibrary.AddNow(image, DateTime.Now, "region", "No results", "qr-check");
             CaptureLibrary.StoreQr(empty, []);
             if (CaptureLibrary.Items().Single(item => item.Id == empty).HasQr)

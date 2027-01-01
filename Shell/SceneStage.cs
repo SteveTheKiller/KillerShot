@@ -157,7 +157,9 @@ internal sealed class SceneStage :
         double dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var ink = new SolidColorBrush(Color.FromRgb(0xE6, 0xE8, 0xEA));
         double icon = Controls.PaintedIcon.Drawn ? 24 : 22;
-        void Icon(double middle) => Controls.PaintedIcon.Draw(draw, ((char)SceneArt.GlyphOf(kind)).ToString(), new Point(box.Left + box.Width / 2, middle), icon, icon, ink, dpi);
+        var (unit, corner) = Controls.PaintedIcon.Place(this);
+        void Icon(double middle) => Controls.PaintedIcon.Draw(draw, ((char)SceneArt.GlyphOf(kind)).ToString(), new Point(box.Left + box.Width / 2, middle), icon, icon, ink, dpi,
+            unit: unit, corner: corner);
         var font = TryFindResource("UiFont") as FontFamily ?? new FontFamily("Segoe UI");
         var text = new FormattedText(message, CultureInfo.CurrentUICulture, Services.LayoutDirection.Current, new Typeface(font, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), 12, ink, dpi)
         {

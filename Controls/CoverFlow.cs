@@ -405,12 +405,17 @@ internal sealed partial class CoverFlow :
         Brush faceBrush = thumb != null
             ? new ImageBrush(thumb) { Stretch = Stretch.Fill }
             : new SolidColorBrush(Color.FromRgb(60, 60, 60));
-        var cardDrawing = VideoMark.Draw(QrMark.Drawing(faceBrush, w, h, item.HasQr), w, h, VideoCaptures.IsVideo(item));
+        const double inset = .035, captionBand = .22;
+        double cardWidth = Math.Max(.5, w), cardHeight = Math.Min(MaxPictureHeight, h + captionBand + inset * 2);
+        // How large one unit of the picture is on the front card, in the app's units and in pixels. An info card makes it smaller.
+        double unit = ActualWidth > 0 && _visibleWidth > 0
+            ? ActualWidth / _visibleWidth * CameraDistance / (CameraDistance - .9 * _perspectiveZoom) : 260;
+        if (ShowInfoCards) unit *= Math.Min(cardWidth - inset * 2, (cardHeight - captionBand - inset) * aspect) / w;
+        double pixels = unit * PaintedIcon.Place(this).Unit;
+        var cardDrawing = VideoMark.Draw(QrMark.Drawing(faceBrush, w, h, item.HasQr, pixels, unit), w, h, VideoCaptures.IsVideo(item), pixels);
         if (ShowInfoCards)
         {
-            const double inset = .035, captionBand = .22;
-            w = Math.Max(.5, w);
-            h = Math.Min(MaxPictureHeight, h + captionBand + inset * 2);
+            (w, h) = (cardWidth, cardHeight);
             var stock = CardColors.StripCard();
             var drawing = new DrawingGroup();
             double corner = ThemeManager.Current == Services.Theme.SE98 ? 0 : .015;
