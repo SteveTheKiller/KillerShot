@@ -62,14 +62,15 @@
             <!-- The logo and the file name are side by side, each centered in the whole bar, as KillerPDF lays
                  them out in their own columns. Inside the logo row the name would take the logo's top margin
                  too and sit below "Killer". -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left"
-                        Visibility="{DynamicResource WordmarkVisibility}">
-            <StackPanel x:Name="LogoBar" Orientation="Horizontal" VerticalAlignment="Center"
-                        Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
-                        Background="Transparent"
+            <!-- The icon and the name in one piece (Controls/AppMark.cs). The row in it is what a contrast theme and
+                 an app without the artwork have. 98SE has the plain title after it. -->
+            <icons:AppMark x:Name="TitleMark" HorizontalAlignment="Left"
+                        Visibility="{DynamicResource WordmarkVisibility}" Margin="{DynamicResource TitleLogoMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel"
                         MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
+            <StackPanel x:Name="LogoBar" icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center"
+                        RenderTransform="{DynamicResource TitleLogoTransform}" Background="Transparent">
                 <icons:AppIcon x:Name="WordmarkTitleIcon"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                        Margin="{DynamicResource MainTitleIconMargin}" VerticalAlignment="Center"
@@ -87,7 +88,7 @@
                     <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shot" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                 </Grid>
             </StackPanel>
-            </StackPanel>
+            </icons:AppMark>
 
             <StackPanel Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"
@@ -1379,8 +1380,11 @@
 
                         <StackPanel Margin="{DynamicResource AboutCardBodyMargin}">
                             <!-- Header: icon left of the wordmark, width pinned to the info panel so a
-                                 long tagline wraps instead of widening the card. -->
-                            <Grid Margin="0,4,0,14" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
+                                 long tagline wraps instead of widening the card. With the icon and the name in
+                                 one piece (Controls/AppMark.cs) the tagline stands below it (About.Extras.cs). -->
+                            <StackPanel Margin="0,4,0,14" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
+                            <icons:AppMark x:Name="AboutMark" Scale="2" SizeChanged="AboutMark_SizeChanged">
+                            <Grid icons:AppMark.Plain="True">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
@@ -1405,6 +1409,9 @@
                                     <TextBlock FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
                                 </StackPanel>
                             </Grid>
+                            </icons:AppMark>
+                            <TextBlock x:Name="AboutMarkTagline" Visibility="Collapsed" Margin="0,10,0,0" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
+                            </StackPanel>
 
                             <Grid x:Name="AboutInfoGrid">
                                 <Border Background="{DynamicResource AboutPanelBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
@@ -1534,9 +1541,10 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <StackPanel x:Name="WhatsNewLogo" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
-                                        Margin="{DynamicResource TitleLogoMargin}" RenderTransform="{DynamicResource TitleLogoTransform}"
-                                        Visibility="{DynamicResource WordmarkVisibility}" IsHitTestVisible="False">
+                            <icons:AppMark x:Name="WhatsNewMark" Grid.Column="0" Margin="{DynamicResource TitleLogoMargin}"
+                                           Visibility="{DynamicResource WordmarkVisibility}" IsHitTestVisible="False">
+                            <StackPanel x:Name="WhatsNewLogo" icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center"
+                                        RenderTransform="{DynamicResource TitleLogoTransform}">
                                 <icons:AppIcon x:Name="WhatsNewTitleIcon"
                                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                        Margin="{DynamicResource MainTitleIconMargin}" VerticalAlignment="Center"
@@ -1552,6 +1560,7 @@
                                     <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shot" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                                 </Grid>
                             </StackPanel>
+                            </icons:AppMark>
                             <StackPanel x:Name="WhatsNewActions" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                 <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0" Padding="8,0,0,0"
                                           Style="{StaticResource ThemeCheck}" FontSize="11"

@@ -92,6 +92,7 @@ internal static class SelfTestWhatsNewCard
     {
         var header = (FrameworkElement)window.FindName("WhatsNewHeader");
         var logo = (Panel)window.FindName("WhatsNewLogo");
+        var mark = (KillerShot.Controls.AppMark)window.FindName("WhatsNewMark");   // around the logo, with the icon and name in one piece
         var actions = (FrameworkElement)window.FindName("WhatsNewActions");
         var notes = (FrameworkElement)window.FindName("WhatsNewNotes");
         var gotIt = (FrameworkElement)window.FindName("WhatsNewGotIt");
@@ -104,15 +105,15 @@ internal static class SelfTestWhatsNewCard
         if (gotIt.ActualHeight > 24.5 + pixel) failures.Add($"{when}: Got it is {gotIt.ActualHeight:0.##} tall, want KillerPDF's small button.");
         Rect h = Bounds(header, window), n = Bounds(notes, window), a = Bounds(actions, window), g = Bounds(gotIt, window);
         if (a.Right > h.Right + 0.5) failures.Add($"{when}: the buttons run past the header.");
-        report.Add($"{when}: header {h.Height:0.#}, Got it {g.Width:0.#}x{g.Height:0.#}, box {check.ActualHeight:0.#}, notes start {n.Top - h.Bottom:0.#} under the header, logo {(logo.IsVisible ? "shown" : "hidden")}.");
+        report.Add($"{when}: header {h.Height:0.#}, Got it {g.Width:0.#}x{g.Height:0.#}, box {check.ActualHeight:0.#}, notes start {n.Top - h.Bottom:0.#} under the header, logo {(mark.IsVisible ? "shown" : "hidden")}.");
         if (theme == Theme.SE98)
         {
             if (!((FrameworkElement)window.FindName("WhatsNewCaption")).IsVisible) failures.Add("98SE: the card has no caption band.");
-            if (logo.IsVisible) failures.Add("98SE: the header repeats the icon and wordmark under the caption band.");
+            if (mark.IsVisible) failures.Add("98SE: the header repeats the icon and wordmark under the caption band.");
             if (Math.Abs(n.Top - h.Bottom) > 0.5) failures.Add($"98SE: the notes sit {n.Top - h.Bottom:0.#} under the header, want 0.");
             return;
         }
-        if (!logo.IsVisible) { failures.Add($"{when}: the header has no logo."); return; }
+        if (!mark.IsVisible) { failures.Add($"{when}: the header has no logo."); return; }
         // The card's icon and wordmark sit where the title bar's do, measured from each row's top-left.
         var titleLogo = (Panel)window.FindName("LogoBar");
         var title = (FrameworkElement)((FrameworkElement)titleLogo.Parent).Parent;
@@ -122,6 +123,17 @@ internal static class SelfTestWhatsNewCard
         var cardWord = (FrameworkElement)logo.Children[1];
         Rect t = Bounds(title, window);
         Vector Offset(FrameworkElement e, Rect row) => Bounds(e, window).TopLeft - row.TopLeft;
+        if (mark.HasPiece)
+        {
+            var cardPiece = (FrameworkElement)mark.Children[0];
+            var titlePiece = (FrameworkElement)((Panel)titleLogo.Parent).Children[0];
+            Vector off = Offset(cardPiece, h) - Offset(titlePiece, t);
+            report.Add($"{when}: the piece is {cardPiece.ActualWidth:0.##}x{cardPiece.ActualHeight:0.##}, {off.X:0.##},{off.Y:0.##} off the title bar's.");
+            if (Math.Abs(off.X) > 0.5 || Math.Abs(off.Y) > 0.5) failures.Add($"{when}: the card's icon and name sit {off.X:0.#},{off.Y:0.#} off the title bar's.");
+            if (logo.IsVisible) failures.Add($"{when}: the name in letters shows with the piece.");
+            if (Bounds(cardPiece, window).Bottom > n.Top) failures.Add($"{when}: the icon and name run into the notes.");
+            return;
+        }
         foreach (var (mine, theirs, name) in new[] { (cardIcon, titleIcon, "icon"), (cardWord, titleWord, "wordmark") })
         {
             Vector d = Offset(mine, h) - Offset(theirs, t);

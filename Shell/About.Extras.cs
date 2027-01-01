@@ -49,12 +49,18 @@ namespace KillerShot.Shell
             ClipWhatsNewNotes();
         }
 
+        /// <summary>The About card's tagline is beside the icon under the name in letters, or below the icon and name in one piece.
+        /// The mark changes its size with every change between the two.</summary>
+        private void AboutMark_SizeChanged(object sender, SizeChangedEventArgs e) =>
+            AboutMarkTagline.Visibility = AboutMark.HasPiece ? Visibility.Visible : Visibility.Collapsed;
+
         private bool _whatsNewClipFollowsTheme;
 
         /// <summary>KillerPDF's header: it copies the title bar, whose 27px icon sits 4px down and hangs
         /// past the 29px bar into the toolbar. The card has no toolbar, so the notes pane drops to leave
         /// the same gap under the icon as over it. 98SE names the card in its caption band and hides
-        /// the logo with the title bar's wordmark (WordmarkVisibility), so the pane needs no drop.</summary>
+        /// the logo with the title bar's wordmark (WordmarkVisibility), so the pane needs no drop.
+        /// The icon and name in one piece (AppMark.cs) fills the bar, and the same drop leaves room for its border's shadow.</summary>
         private void SpaceWhatsNewNotes()
         {
             double top = 0;
