@@ -127,7 +127,8 @@ internal static class SelfTestTitleTabs
                 mark.Opacity = 0;
                 byte[] without = Pixels(window!, out _);
                 mark.ClearValue(UIElement.OpacityProperty);
-                var ink = Enumerable.Range(0, with.Length / 4).Where(i => with[i * 4] != without[i * 4] || with[i * 4 + 1] != without[i * 4 + 1] || with[i * 4 + 2] != without[i * 4 + 2])
+                // The color fade of 98SE's bar is rounded anew for each picture, so a few of its pixels differ by a step or two.
+                var ink = Enumerable.Range(0, with.Length / 4).Where(i => Enumerable.Range(0, 3).Any(c => Math.Abs(with[i * 4 + c] - without[i * 4 + c]) > 3))
                     .Select(i => (X: i % (stride / 4), Y: i / (stride / 4), Color: BitConverter.ToInt32(with, i * 4))).ToList();
                 if (ink.Count == 0) throw new InvalidOperationException(label + ": there is no +.");
                 int left = ink.Min(p => p.X), top = ink.Min(p => p.Y), wide = ink.Max(p => p.X) + 1 - left, tall = ink.Max(p => p.Y) + 1 - top;
@@ -135,7 +136,8 @@ internal static class SelfTestTitleTabs
                 int line = Math.Max(1, (int)(unit + 0.001)), arm = (wide - line) / 2;
                 bool whole = wide == tall && Math.Abs(wide - 11 * unit) <= 2 && ink.Select(p => p.Color).Distinct().Count() == 1 && ink.Count == 2 * wide * line - line * line
                     && ink.All(p => p.X - left >= arm && p.X - left < arm + line || p.Y - top >= arm && p.Y - top < arm + line);
-                if (!whole) throw new InvalidOperationException($"{label}: the + is {wide} by {tall} with {ink.Count} pixels in {ink.Select(p => p.Color).Distinct().Count()} colors.");
+                if (!whole) throw new InvalidOperationException($"{label}: the + is {wide} by {tall} with {ink.Count} pixels in {ink.Select(p => p.Color).Distinct().Count()} colors: "
+                    + string.Join(' ', ink.Take(40).Select(p => $"{p.X},{p.Y}:{p.Color:x8}<{BitConverter.ToInt32(without, p.Y * stride + p.X * 4):x8}")));
             }
 
             // The bar and everything in it have grown by the same factor, and the buttons stand inside the bar.
