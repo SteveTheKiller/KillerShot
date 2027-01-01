@@ -66,7 +66,7 @@
          <DataTrigger Binding="{Binding IsActive}" Value="True"><Setter Property="Panel.ZIndex" Value="1"/></DataTrigger>
          <DataTrigger Binding="{Binding IsStripVisible}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
         </Style.Triggers></Style></ItemsControl.ItemContainerStyle>
-        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><files:TabRow Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
          <DataTemplate DataType="{x:Type files:FilesTab}">
           <!-- KillerPDF's tab (#528), as KillerShell's FilePane draws it: 165px at most, rounded on top,
@@ -94,6 +94,7 @@
             </Grid>
             <!-- A marker stroke fills the active tab, but not in 98SE. -->
             <theme:MarkerBack x:Name="tabMark" Fills="True" Words="{Binding Title}" Visibility="Collapsed"/>
+            <Grid Margin="{Binding LeanRoom}">
             <DockPanel x:Name="tabContents" LastChildFill="True" VerticalAlignment="Center" Tag="{DynamicResource CutPaper}"
                        RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5">
              <Button x:Name="tabClose" DockPanel.Dock="Right" Content="x" Width="24" Height="24" Margin="{DynamicResource TabCloseMargin}"
@@ -116,6 +117,7 @@
               </StackPanel>
              </Border>
             </DockPanel>
+            </Grid>
             <!-- The accent line along the active tab's foot, fading out at both ends. -->
             <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8"
                     Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"

@@ -54,6 +54,15 @@ public sealed class FilesTab : INotifyPropertyChanged
     public KillerShot.Controls.PickerBorder? FootEdge => View?.PaneFrame;
     public bool IsStripVisible { get; internal set; } = true;
     public bool UseRetroTabChrome => Services.ThemeManager.Current == Services.Theme.SE98;
+    /// <summary>The tab's place while the row leans after its page (Shell/TitleBarTabs.cs), and null while it is upright.</summary>
+    internal KillerFamily.Windowing.LeaningTab? Lean { get; set; }
+    // From an upright tab's sides to its icon and to where its X ends.
+    private const double UprightStart = 6, UprightEnd = 12;
+    /// <summary>What the narrowest upright tab has for its icon, name and X. A longer name fades out, upright or not.</summary>
+    internal const double Contents = Shell.MainWindow.TitleTabMin - UprightStart - UprightEnd;
+    /// <summary>How much further in the icon, name and X stand, to be clear of leaning edges.</summary>
+    public Thickness LeanRoom => Lean is not { } lean ? default
+        : new((lean.NameFrom - lean.Left - UprightStart) * lean.Amount, 0, (lean.Left + lean.Width - lean.NameTo - UprightEnd) * lean.Amount, 0);
     internal FilesTabState? Pending;
     internal Task<bool>? Loading;
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -463,16 +472,39 @@ public partial class FilesWorkspace : UserControl, IDisposable
     /// <summary>Raised after every tab layout, so the window can fit the band in its title bar again.</summary>
     internal event Action? TabLayoutChanged;
 
-    /// <summary>The window's title bar takes the band (on) or gives it back (off), with the tab widths to use.</summary>
-    internal void SetTitleTabs(bool on, double min, double max)
+    // How many tabs the window wants to show, 0 for as many as fit, and their places when they lean.
+    private int _titleShown;
+    private KillerFamily.Windowing.LeaningTab[] _leanRow = [];
+
+    /// <summary>The window's title bar takes the band (on) or gives it back (off), with the tab widths to use. Shown and row are
+    /// for a row that leans after its page.</summary>
+    internal void SetTitleTabs(bool on, double min, double max, int shown = 0, KillerFamily.Windowing.LeaningTab[]? row = null)
     {
         TabsInTitle = on;
         _tabMin = on ? min : 160;
         _tabMax = on ? max : 165;
-        TabBar.Resources["FilesTabMinWidth"] = _tabMin;
+        _titleShown = shown;
+        _leanRow = row ?? [];
+        // A leaning tab has the width of its place.
+        TabBar.Resources["FilesTabMinWidth"] = _leanRow.Length > 0 ? 0.0 : _tabMin;
         DressClassicTabs();
         UpdateTabLayout(notify: false);
     }
+
+    /// <summary>Which of the tabs in the row is the open one, when it shows this many.</summary>
+    internal int OpenPlace(int count) => Math.Max(0, _tabs.IndexOf(ActiveTab) - FirstShown(count));
+
+    // The first tab in the row when it shows this many: the one it was, unless the open tab would be hidden.
+    private int FirstShown(int count)
+    {
+        int first = Math.Clamp(_tabWindow, 0, Math.Max(0, _tabs.Count - count)), active = _tabs.IndexOf(ActiveTab);
+        if (active >= 0 && active < first) return active;
+        return active >= first + count ? active - count + 1 : first;
+    }
+
+    /// <summary>How far the last tab's top reaches past its place, where the + has to make way for it.</summary>
+    internal static double Overhang(KillerFamily.Windowing.LeaningTab[] row) =>
+        row.Length == 0 ? 0 : Math.Max(0, row[^1].End.Max(corner => corner.X) - row[^1].Left - row[^1].Width);
 
     /// <summary>How tall 98SE's open tab is: the band's height less what the theme leaves above it.</summary>
     private double ClassicTabHeight => this.TryFindResource("TabBandHeight") is double band && this.TryFindResource("TabActiveMargin") is Thickness open
@@ -511,7 +543,7 @@ public partial class FilesWorkspace : UserControl, IDisposable
         foreach (string key in TabSizeKeys) TabBar.Resources.Remove(key);
         bool classic = Services.ThemeManager.Current == Services.Theme.SE98;
         // The strip's own width already holds a tab to its widest (UpdateTabLayout). 98SE's open tab is wider than its place.
-        TabBar.Resources["FilesTabMaxWidth"] = classic ? double.PositiveInfinity : _tabMax;
+        TabBar.Resources["FilesTabMaxWidth"] = classic || _leanRow.Length > 0 ? double.PositiveInfinity : _tabMax;
         // In 98SE's title bar the + and the arrow for the tabs that don't fit are raised buttons like their neighbors there.
         // Everywhere else they are flat, as the page's own.
         bool raised = TabsInTitle && classic;
@@ -573,20 +605,19 @@ public partial class FilesWorkspace : UserControl, IDisposable
         bool retroTabs = Services.ThemeManager.Current == Services.Theme.SE98;
         // In its own row 98SE's first tab stands on the page's edge, so only the last one needs room beside it.
         double end = retroTabs ? ClassicTabEnd(TabsInTitle) : 0;
-        var ends = new Thickness(TabsInTitle ? end : 0, 0, end, 0);
+        bool leans = _leanRow.Length > 0;
+        var ends = new Thickness(TabsInTitle ? end : 0, 0, leans ? Overhang(_leanRow) : end, 0);
         if (TabStripHost.Margin != ends) TabStripHost.Margin = ends;
         double available = Math.Max(0, (TabBar.ActualWidth > 0 ? TabBar.ActualWidth : this.ActualWidth) - TabButtonRoom - ends.Left - ends.Right);
-        bool overflow = available / _tabMin < _tabs.Count;
-        int count = overflow ? Math.Max(1, (int)((available - TabButtonRoom) / _tabMin)) : _tabs.Count;
+        bool overflow = _titleShown > 0 ? _titleShown < _tabs.Count : available / _tabMin < _tabs.Count;
+        int count = _titleShown > 0 ? _titleShown : overflow ? Math.Max(1, (int)((available - TabButtonRoom) / _tabMin)) : _tabs.Count;
         count = Math.Min(count, _tabs.Count);
         TabOverflowButton.Visibility = overflow ? Visibility.Visible : Visibility.Collapsed;
         double stripAvailable = Math.Max(0, available - (overflow ? TabButtonRoom : 0));
         // KillerPDF's 165px tab (#528), matching the tab face's MaxWidth in FilesWorkspace.xaml.
-        TabStripHost.Width = Math.Max(0, Math.Min(stripAvailable, count * _tabMax));
-        _tabWindow = Math.Clamp(_tabWindow, 0, Math.Max(0, _tabs.Count - count));
+        TabStripHost.Width = leans ? _leanRow.Sum(place => place.Width) : Math.Max(0, Math.Min(stripAvailable, count * _tabMax));
+        _tabWindow = FirstShown(count);
         int active = _tabs.IndexOf(ActiveTab);
-        if (active >= 0 && active < _tabWindow) _tabWindow = active;
-        else if (active >= _tabWindow + count) _tabWindow = active - count + 1;
         // In the title bar the strip stands clear of the page's rounded corners, so no tab squares one.
         bool fills = !TabsInTitle && !overflow && TabStripHost.Width >= available - 0.5;
         var radius = (CornerRadius)this.FindResource("PanelCornerRadius");
@@ -597,11 +628,13 @@ public partial class FilesWorkspace : UserControl, IDisposable
             tab.IsFirst = !TabsInTitle && i == _tabWindow;
             tab.IsLast = fills && i == _tabWindow + count - 1;
             tab.BeforeActive = !retroTabs && i + 1 == active && i >= _tabWindow;
+            tab.Lean = tab.IsStripVisible && i - _tabWindow < _leanRow.Length ? _leanRow[i - _tabWindow] : null;
             if (tab.View != null)
                 tab.View.PaneFrame.CornerRadius = new CornerRadius(show && tab.IsActive && tab.IsFirst ? 0 : radius.TopLeft,
                     show && tab.IsActive && tab.IsLast ? 0 : radius.TopRight, radius.BottomRight, radius.BottomLeft);
             tab.Notify();
         }
+        LayOutRow();
         UpdateRetroPage(show, retroTabs);
         // The page tucks 1px under the strip, and one stroke more off whole device rows, by app size and
         // Windows scaling together, or its border shows as a line under the active tab (KillerUI
@@ -612,6 +645,22 @@ public partial class FilesWorkspace : UserControl, IDisposable
         var margin = show && !TabsInTitle ? new Thickness(0, -tuck, 0, 0) : new Thickness(0);
         if (Pages.Margin != margin) Pages.Margin = margin;
         if (notify) TabLayoutChanged?.Invoke();
+    }
+
+    // Has the row read the tabs' places again (TabRow). A row that has no tab yet is laid out anyway.
+    private void LayOutRow()
+    {
+        foreach (var tab in _tabs)
+        {
+#if WINDOWS
+            var holder = TabStrip.ItemContainerGenerator.ContainerFromItem(tab);
+#else
+            var holder = TabStrip.ContainerFromItem(tab);
+#endif
+            if (holder is null || VisualTreeHelper.GetParent(holder) is not TabRow row) continue;
+            row.InvalidateMeasure();
+            return;
+        }
     }
 
     /// <summary>

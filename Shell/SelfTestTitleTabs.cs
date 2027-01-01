@@ -10,7 +10,8 @@ namespace KillerShot.Shell;
 /// <summary>
 /// The Files tabs go in the title bar while the toolbar is hidden (TitleBarTabs.cs), and keep their own
 /// row under a showing toolbar and with the setting off. Up top, the active tab's foot lands on
-/// the page's top edge and the band stays inside the page's rounded corners. 98SE's gray tabs stand as
+/// the page's top edge and the band stays inside the page's rounded corners, as the sidebar has its usual width here
+/// (Tests/LinuxLeaningTabs has the wide ones). 98SE's gray tabs stand as
 /// KillerUI's TitleTabs says. The strip that drags the window ends where the title bar does in every state.
 /// </summary>
 internal static class SelfTestTitleTabs

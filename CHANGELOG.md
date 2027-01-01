@@ -32,6 +32,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Blood, Greed and Cyanotic are now one theme, Bruised, in eight colors, and Sepulchre and Mourning have eight too. You keep the colors you have until you pick others.
 - Each key on the F1 keyboard says in a word or two what it does.
+- With a wide sidebar, the Files tabs in the title bar stay there and lean over to their page.
 - Right-click cards and menus grow with the app size. The language menu and the list of languages for reading text have up to three columns, so they fit in a low window.
 - Buttons, tabs, menus, flags, headings and the columns in Files look cut from paper by hand, corners are square, icons are larger with a silver or white outline, KillerShot's icon and name are one piece with one border, and the window has a thin line around it, in every theme but 98SE. Everything that scrolls fades out where it goes on, instead of having a shadow there.
 

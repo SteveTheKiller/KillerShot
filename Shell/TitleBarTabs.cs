@@ -20,9 +20,11 @@ using KillerShot.Services;
 //     right end of its row, read as more toolbar, not as the page's tabs.
 //   - 98SE does the same with its own gray tabs, and its caption, which is shorter, grows to them
 //     (KillerUI Controls/TitleTabs.cs, FilesWorkspace.DressClassicTabs).
-// The strip stays inside the page's rounded top corners. When the title bar is too short for
-// TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row; the setting stays on and they
-// come back up once there is room again.
+// A wide sidebar pushes the page's edge in under the tabs. Then the row leans after the page, so the open
+// tab still stands on it (KillerUI TitleTabs.Lean), and where that leaves the names too little room, a tab
+// less shows. In 98SE and a Windows contrast theme nothing leans and the strip stays over the page.
+// When the title bar is too short for TitleTabsShown tabs at TitleTabMin, the tabs sit in their own row;
+// the setting stays on and they come back up once there is room again.
 //
 // The band lives in TitleTabHost while it is up, across the title bar and content rows and above
 // both. The title bar grows with the app as one piece, the tabs with it (SizeTitleBar).
@@ -43,6 +45,10 @@ namespace KillerShot.Shell
         private TitleTabRow _titleTabRow = TitleTabRow.Own;
         private double _titleTabLeft, _titleTabWidth, _titleTabTop;
         private bool _titleTabsQueued;
+        // For a row that leans: how many tabs show (0 for as many as fit), their places, and what they were worked out from.
+        private int _titleTabCount;
+        private KillerFamily.Windowing.LeaningTab[] _titleTabLean = [];
+        private (double From, double To, double PageFrom, double PageTo) _titleTabRoom;
 
         private Files.FilesWorkspace TitleTabWorkspace => Library.FilesWorkspace;
 
@@ -51,14 +57,14 @@ namespace KillerShot.Shell
         {
             _tabsInTitleSetting = Settings.Get(TabsInTitleBarSetting) != "0";
             var workspace = TitleTabWorkspace;
-            workspace.TabLayoutChanged += QueueTitleTabs;
+            workspace.TabLayoutChanged += () => { LeanWithTabs(); QueueTitleTabs(); };
             RootGrid.SizeChanged += (_, _) => QueueTitleTabs();
             TitleLead.SizeChanged += (_, _) => QueueTitleTabs();
             if (CloseBtn.Parent is FrameworkElement captionButtons) captionButtons.SizeChanged += (_, _) => QueueTitleTabs();
             ToolbarGrid.IsVisibleChanged += (_, _) => QueueTitleTabs();
             if (ToolbarGrid.Parent is FrameworkElement toolbarRows) toolbarRows.SizeChanged += (_, _) => QueueTitleTabs();
             WorkspaceGrid.SizeChanged += (_, _) => QueueTitleTabs();
-            ContentPane.SizeChanged += (_, _) => QueueTitleTabs();
+            ContentPane.SizeChanged += (_, _) => { LeanWithPage(); QueueTitleTabs(); };
             Library.IsVisibleChanged += (_, _) => QueueTitleTabs();
             Library.ViewChanged += QueueTitleTabs;
             NavigationDock.LayoutChanged += QueueTitleTabs;
@@ -157,9 +163,11 @@ namespace KillerShot.Shell
         /// <summary>Puts the tabs in the title bar or their own row, whichever applies now.</summary>
         private void UpdateTitleTabs(bool force = false)
         {
+            int count = _titleTabCount;
+            var lean = _titleTabLean;
             var row = TitleTabsFit(out double left, out double width, out double top);
             bool moved = row != TitleTabRow.Own && (Math.Abs(left - _titleTabLeft) > 0.25 || Math.Abs(width - _titleTabWidth) > 0.01
-                || Math.Abs(top - _titleTabTop) > 0.01);
+                || Math.Abs(top - _titleTabTop) > 0.01 || count != _titleTabCount || !SameLean(lean, _titleTabLean));
             if (!force && row == _titleTabRow && !moved) return;
             if (row == TitleTabRow.TitleBar && _titleTabRow == TitleTabRow.Own && ThemeManager.Current == Services.Theme.SE98
                 && !StillFitsInTallerBar()) return;
@@ -172,6 +180,31 @@ namespace KillerShot.Shell
             // Moving the band moves the page under it (its own row closes or opens), so fit once more after that
             // layout; the second pass finds nothing moved and stops.
             QueueTitleTabs();
+        }
+
+        /// <summary>98SE and a Windows contrast theme have upright tabs, which stay over the page.</summary>
+        private bool TitleTabsLean => TryFindResource("CutPaper") is true && !SystemParameters.HighContrast;
+
+        private static bool SameLean(KillerFamily.Windowing.LeaningTab[] one, KillerFamily.Windowing.LeaningTab[] other) =>
+            one.Length == other.Length && one.Zip(other).All(pair => pair.First.Open == pair.Second.Open && Math.Abs(pair.First.Left - pair.Second.Left) < 0.01
+                && Math.Abs(pair.First.Width - pair.Second.Width) < 0.01 && Math.Abs(pair.First.Amount - pair.Second.Amount) < 0.001);
+
+        // The queued fit comes a frame late, and a leaning row shows that: the open tab would have a closed one's edges, or stand
+        // beside its page. So a row that is up and stays up follows at once, here another open tab and below the page's edge.
+        private void LeanWithTabs()
+        {
+            if (_titleTabRow == TitleTabRow.Own || !TitleTabsLean || !TitleTabWorkspace.TabsShown) return;
+            if (!FitLeaningTabs(out double left, out double width)) return;
+            (_titleTabLeft, _titleTabWidth) = (left, width);
+            PlaceTitleTabBand();
+        }
+
+        private void LeanWithPage()
+        {
+            if (_titleTabRow == TitleTabRow.Own || !TitleTabsLean) return;
+            if (TitleTabsFit(out double left, out double width, out _) == TitleTabRow.Own) return;
+            (_titleTabLeft, _titleTabWidth) = (left, width);
+            PlaceTitleTabBand();
         }
 
         /// <summary>98SE's bar grows to its tabs, and the icon and the name grow with it. Where that takes the room the tabs need, they
@@ -222,8 +255,16 @@ namespace KillerShot.Shell
             double to = Math.Min(buttons - ClassicButtonsGrowth() - TitleTabGap, cardRight);
             bool classic = ThemeManager.Current == Services.Theme.SE98;
             double ends = classic ? 2 * workspace.ClassicTabEnd(inTitle: true) : 0;
+            (_titleTabCount, _titleTabLean) = (0, []);
+            if (TitleTabsLean)
+            {
+                // The whole room, and the page's own sides: the tabs keep to the page by leaning.
+                _titleTabRoom = (titleEnd + TitleTabGrab, buttons - TitleTabGap, card.TranslatePoint(new Point(0, 0), TitleTabHost).X,
+                    card.TranslatePoint(new Point(card.ActualWidth, 0), TitleTabHost).X);
+                if (!FitLeaningTabs(out left, out width)) return TitleTabRow.Own;
+            }
             // In a grown bar layout rounds nothing, so the tabs' sides are put on whole pixels here.
-            if (!FitTitleTabs(from + ends, to, workspace.TabCount, out left, out width, TitleBarPixels)) return TitleTabRow.Own;
+            else if (!FitTitleTabs(from + ends, to, workspace.TabCount, out left, out width, TitleBarPixels)) return TitleTabRow.Own;
             left -= ends;
             width += ends;
 
@@ -246,6 +287,49 @@ namespace KillerShot.Shell
                 : band.ActualHeight > 0 ? band.ActualHeight : band.DesiredSize.Height;
             top = edge.Y + tuck - height;
             return TitleTabRow.TitleBar;
+        }
+
+        /// <summary>
+        /// The row where it is with the sidebar closed, leaned after the page when that has come in under it. When the names have too
+        /// little room then, one more tab goes behind the arrow, down to TitleTabsShown. False when that isn't enough either.
+        /// Every tab asks for the same, so the answer doesn't change with the open tab.
+        /// </summary>
+        private bool FitLeaningTabs(out double left, out double width)
+        {
+            var workspace = TitleTabWorkspace;
+            var (from, to, pageFrom, pageTo) = _titleTabRoom;
+            int tabs = workspace.TabCount;
+            double pixels = TitleBarPixels, button = Files.FilesWorkspace.TabButtonRoom, least = NarrowestTab(pixels);
+            (_titleTabCount, _titleTabLean) = (0, []);
+            if (!FitTitleTabs(from, to, tabs, out left, out width, pixels)) return false;
+            double Whole(double size) => pixels > 0 ? Math.Floor(size * pixels + 0.001) / pixels : size;
+            int most = tabs * least + button <= to - from ? tabs : Math.Min(tabs, (int)((to - from - 2 * button) / least));
+            for (int shown = most; shown >= Math.Min(TitleTabsShown, tabs); shown--)
+            {
+                double buttons = shown < tabs ? 2 * button : button, tab = Whole(Math.Min(TitleTabMax, (to - buttons - from) / shown));
+                double begin = Whole(to - buttons - tab * shown);
+                var row = KillerFamily.Windowing.TitleTabs.Lean(begin, begin + tab * shown, pageFrom, pageTo, workspace.OpenPlace(shown),
+                    Enumerable.Repeat(Files.FilesTab.Contents, shown).ToArray(), out bool fits);
+                if (!fits) continue;
+                if (row.Length == 0)
+                {
+                    // The page reaches past this row, which stands upright.
+                    if (shown < most) (_titleTabCount, left, width) = (shown, begin, tab * shown + buttons);
+                    return true;
+                }
+                // Layout would round each tab by itself, and neighbors would overlap or part. The edges keep their own places.
+                double dots = VisualTreeHelper.GetDpi(this).DpiScaleX * TitleBarScale;
+                foreach (var place in row)
+                {
+                    double start = Math.Round(place.Left * dots) / dots;
+                    (place.Left, place.Width) = (start, Math.Round((place.Left + place.Width) * dots) / dots - start);
+                }
+                (_titleTabCount, _titleTabLean) = (shown, row);
+                left = row[0].Left;
+                width = row.Sum(place => place.Width) + Files.FilesWorkspace.Overhang(row) + buttons;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>How much wider the window's buttons get once 98SE's tabs are up beside them, as in KillerShell. Without it
@@ -312,7 +396,7 @@ namespace KillerShot.Shell
                 var margin = new Thickness(_titleTabLeft, _titleTabTop, 0, 0);
                 if (band.Margin != margin) band.Margin = margin;
                 // A hair less in a grown bar, where the sizes aren't round numbers.
-                workspace.SetTitleTabs(true, TitleBarScale == 1 ? TitleTabMin : NarrowestTab(TitleBarPixels) - 0.001, TitleTabMax);
+                workspace.SetTitleTabs(true, TitleBarScale == 1 ? TitleTabMin : NarrowestTab(TitleBarPixels) - 0.001, TitleTabMax, _titleTabCount, _titleTabLean);
             }
             else
             {
