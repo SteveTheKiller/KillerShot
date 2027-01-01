@@ -1,11 +1,11 @@
 # KillerShot Changelog
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2027-01-01
 
 KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Linux no longer closes when you pick a collection in the toolbar.
 
 ### Fixed
-- On Windows, KillerShot asks about unsaved edits when you sign out or shut down.
+- KillerShot asks about unsaved edits when you sign out or shut down.
 - On Linux, picking a collection in the toolbar's list no longer closes KillerShot.
 - On Linux, captures that several commands add to the album at the same moment are all kept.
 - On Linux, deleting a picture removes the right one when two names differ only in capital letters.

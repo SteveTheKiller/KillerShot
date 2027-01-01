@@ -137,6 +137,7 @@ public partial class App : Application
             return;
         }
         life.Exit += (_, _) => ReleaseOnExit(demo);
+        WatchForSessionEnd(life);
         if (!demo)
         {
             TidyDecryptedCopies();

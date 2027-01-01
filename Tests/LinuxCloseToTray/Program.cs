@@ -7,19 +7,24 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Tmds.DBus.Protocol;
 
 // "Close to system tray" on Linux. Where the desktop shows tray icons, closing the window leaves KillerShot running and it comes
 // back as it was, also when the tray goes away. Elsewhere closing quits, and App Settings doesn't offer the box. It starts the
 // whole built Linux app without a display, on settings and a session bus of its own, and opens no window. Run it on Linux with
 // dbus-daemon installed, once each way:
-//   dotnet LinuxCloseToTray.dll <folder with KillerShot.dll> <tray, off, logout, none or start>
-// "tray" has a desktop with a tray, "off" has one too but the box isn't ticked, "logout" ends the session, "none" has no tray,
+//   dotnet LinuxCloseToTray.dll <folder with KillerShot.dll> <tray, off, logout, term, edits, edits-session, none or start>
+// "tray" has a desktop with a tray, "off" has one too but the box isn't ticked, "logout" ends the session and "term"
+// does it with SIGTERM, "edits" and "edits-session" do the same with an edit nobody saved, "none" has no tray,
 // and "start" has none either and starts KillerShot out of sight, as at sign-in.
 internal static class Program
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
     private static int _failed;
+
+    [System.Runtime.InteropServices.DllImport("libc", EntryPoint = "kill")]
+    private static extern int Kill(int process, int signal);
 
     private static int Main(string[] args)
     {
@@ -124,9 +129,30 @@ internal static class Program
             Say("when the tray goes away, the window comes back", !window.IsVisible && Until(() => window.IsVisible, 12));
             Say("and App Settings doesn't offer the box any more", Offered() == (false, false));
         }
-        if (way == "logout") life.TryShutdown(); else PressX();
+        if (way is "edits" or "edits-session")
+        {
+            string file = Path.Combine(home, "picture.png");
+            new Avalonia.Media.Imaging.WriteableBitmap(new PixelSize(40, 30), new Vector(96, 96), Avalonia.Platform.PixelFormat.Bgra8888, Avalonia.Platform.AlphaFormat.Opaque)
+                .Save(file, new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+            Say("a picture opens", Parts.Run(running, "OpenImage", file) is true);
+            object document = Parts.Get(running, "Document");
+            var crop = Parts.Need(document.GetType().GetMethod("Crop", All), "Crop");
+            crop.Invoke(document, [Activator.CreateInstance(crop.GetParameters()[0].ParameterType, 0, 0, 20, 15)]);
+            PressX();
+            Until(() => !window.IsVisible, 5);
+            Say("it's in the tray with an edit nobody saved", !window.IsVisible && (bool)Parts.Get(document, "Dirty"));
+
+            string discard = (string)Parts.Need(Parts.RunStatic(T("Services.LocaleManager"), "Loc", "Str_Rec_Cancel"));
+            Say("the end of the session asks first", Ends(b => b.Name == "CancelButton"));
+            Wait(1);
+            Say("Cancel keeps KillerShot and the edit", exits == 0 && !closed && (bool)Parts.Get(document, "Dirty") && Question() == null);
+            Say("the next one asks again", Ends(b => Equals(b.Content, discard)));
+        }
+        else if (way == "term") Kill(Environment.ProcessId, 15);
+        else if (way == "logout") life.TryShutdown();
+        else PressX();
         Until(() => exits > 0, 10);
-        Say(way switch { "logout" => "a logout ends KillerShot instead of hiding it", "tray" => "without the tray the X quits", "off" => "the X quits with the box off", _ => "the X quits on a desktop without a tray" }, exits == 1 && closed);
+        Say(way switch { "logout" or "term" => "a logout ends KillerShot instead of hiding it", "edits" or "edits-session" => "and once it's answered KillerShot ends", "tray" => "without the tray the X quits", "off" => "the X quits with the box off", _ => "the X quits on a desktop without a tray" }, exits == 1 && closed);
         Console.WriteLine(_failed == 0 ? $"PASS {way}" : $"{_failed} FAILED {way}");
         return _failed;
 
@@ -143,6 +169,27 @@ internal static class Program
             Wait(0.3);
             return shown;
         }
+        // Most desktops end a session with SIGTERM, and one with an X session manager asks the toolkit.
+        // The question has a loop of its own, so a timer looks for it and presses the button.
+        bool Ends(Func<Button, bool> which)
+        {
+            bool? asked = null;
+            var look = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+            look.Tick += (_, _) =>
+            {
+                if (Question()?.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.IsVisible && which(b)) is not { } button) return;
+                look.Stop();
+                asked = exits == 0 && window.IsVisible;
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            };
+            look.Start();
+            if (way == "edits") Kill(Environment.ProcessId, 15);
+            else Say("the session waits", !life.TryShutdown());
+            Until(() => asked != null, 15);
+            look.Stop();
+            return asked == true;
+        }
+        Window? Question() => life.Windows.FirstOrDefault(w => w.GetType().Name == "ConfirmDialog" && w.IsVisible);
         void PressX() => ((Button)Parts.Get(window, "CloseBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         void Wait(double seconds) => Until(() => false, seconds);
         // The app's own loop, a piece at a time. RunJobs alone runs no timers.
@@ -150,6 +197,7 @@ internal static class Program
         {
             for (var clock = Stopwatch.StartNew(); clock.Elapsed.TotalSeconds < seconds;)
             {
+                if (exits > 0) return seen();   // its loop is over
                 Dispatcher.UIThread.MainLoop(new CancellationTokenSource(20).Token);
                 if (seen()) return true;
             }

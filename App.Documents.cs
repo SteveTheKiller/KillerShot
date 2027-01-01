@@ -411,7 +411,6 @@ public partial class App
         finally { _exitRequested = false; }
     }
 
-#if WINDOWS
     /// <summary>Whether ending now would lose something. Windows waits only a few seconds for the answer to a sign-out, so
     /// the album gets three to take the last marks.</summary>
     internal bool HasUnsavedWork()
@@ -424,7 +423,7 @@ public partial class App
     }
 
     /// <summary>Stops a sign-out that would lose work, shows the window and asks what Exit asks. Once that is answered the app
-    /// closes, and Windows goes on.</summary>
+    /// closes, and the sign-out goes on.</summary>
     internal bool HoldsSignOut()
     {
         if (!HasUnsavedWork()) return false;
@@ -432,7 +431,6 @@ public partial class App
         Dispatcher.BeginInvoke(new Action(RequestExit));
         return true;
     }
-#endif
 
     /// <summary>Everything is saved by now, so a webcam, a driver or another program that doesn't answer while KillerShot
     /// lets go of it can't keep it running unseen.</summary>
