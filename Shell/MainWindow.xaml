@@ -301,14 +301,14 @@
                         Visibility="Collapsed" ToolTip="{DynamicResource Str_CustomizeToolbar_More}"
                         Click="TitleToolbarOverflow_Click"/>
                 <!-- The library icon and the open library's name are one button (the kit's TitleNameButton), as in
-                     Killendar and KillerNotes. The name draws exactly like the file name, on the "Killer"
-                     baseline. CaptionSearchMargin parts the button from minimize on 98SE and is 0 elsewhere. -->
+                     Killendar and KillerNotes. The name draws exactly like the file name, in the middle of
+                     its button. CaptionSearchMargin parts the button from minimize on 98SE and is 0 elsewhere. -->
                 <Button x:Name="LibrarySettingsButton" Click="LibrarySettingsButton_Click"
                         Style="{StaticResource TitleNameButton}" Margin="{DynamicResource CaptionSearchMargin}"
                         ToolTip="{DynamicResource Str_Btn_Library}">
                     <StackPanel Orientation="Horizontal">
                         <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="16" VerticalAlignment="Center"/></kfc:CutIcon>
-                        <TextBlock x:Name="TitleLibraryLabel" RenderTransform="{DynamicResource FileNameTransform}"
+                        <TextBlock x:Name="TitleLibraryLabel" RenderTransform="{DynamicResource PlainFileNameTransform}"
                                    FontFamily="{DynamicResource FileNameFont}" FontSize="{DynamicResource FileNameFontSize}"
                                    TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType"
                                    RenderOptions.ClearTypeHint="Enabled" VerticalAlignment="Center" Margin="6,0,0,0"

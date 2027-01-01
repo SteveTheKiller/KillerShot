@@ -26,8 +26,11 @@ foreach ($name in $labels) {
             if ($label.Attribute($key)) { $failures.Add("$name sets its own Foreground instead of the button's") }
             continue
         }
+        $want = $expected[$key]
+        # In its button the library's name stays in the middle. Only a name beside the app's own goes down to its line.
+        if ($name -eq 'TitleLibraryLabel' -and $key -eq 'RenderTransform') { $want = '{DynamicResource PlainFileNameTransform}' }
         $value = $label.Attribute($key)
-        if (-not $value -or $value.Value -ne $expected[$key]) { $failures.Add("$name $key is not $($expected[$key])") }
+        if (-not $value -or $value.Value -ne $want) { $failures.Add("$name $key is not $want") }
     }
     foreach ($element in $label.AncestorsAndSelf()) {
         $hasEffect = $element.Attribute('Effect') -or
@@ -37,8 +40,8 @@ foreach ($name in $labels) {
     }
 }
 # KillerPDF 1.9.7's title block on its 29px bar: logo margin 4,0 with a 3px logo shift and file name margin
-# 16,3, with the name centered in the whole bar beside the logo, not inside the logo row. The name drops
-# 1px onto the wordmark's baseline as in the kit, 0 in a flat theme, and the Capture and Video Settings cards inset 16 while
+# 8,3, with the name centered in the whole bar beside the logo, not inside the logo row. The name drops
+# 3px onto the line of the icon and name in one piece as in the kit, 0 in a flat theme, and the Capture and Video Settings cards inset 16 while
 # the About card has its own AboutCardBodyMargin.
 # Nothing else may set those keys; KillerShot's own -1 shift and 4,4 logo were drift. The title row, the
 # drag band and the pane gutter follow the same bar, or the row stays 32 and the toolbar drops.
@@ -66,8 +69,8 @@ $manager = Get-Content -Raw -LiteralPath (Join-Path $Root 'Services\ThemeManager
 foreach ($line in 'SetIfAbsent("TitleBarHeight", 29.0);',
                   '? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));',
                   'new TranslateTransform(0, captionLogo ? 0 : 3);',
-                  'var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 1);',
-                  'SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));') {
+                  'var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 3);',
+                  'SetIfAbsent("FileNameMargin", new Thickness(flatTitle ? 16 : 8, flatTitle ? 0 : 3, 12, 0));') {
     if (-not $manager.Contains($line)) { $failures.Add("ThemeManager is missing: $line") }
 }
 $others = @(Get-ChildItem -LiteralPath (Join-Path $Root 'Themes') -Recurse -Filter *.xaml) +

@@ -29,6 +29,7 @@ namespace KillerShot.Services
             Controls.DialogChrome.AppName = "KillerShot";
             Controls.DialogChrome.WordmarkSplit = 6;
             Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/Resources/kst-icon.ico");
+            Controls.AppMark.Art = KillerFamily.Controls.WordmarkArt.Own;   // the icon and the name in one piece
 
             // KillerShot has no switch for a translator's external strings file, so the kit's
             // live-reload hook stays off. Stated here so the compiler knows it is deliberate.

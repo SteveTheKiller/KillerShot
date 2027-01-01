@@ -33,7 +33,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - Each key on the F1 keyboard says in a word or two what it does.
-- Buttons, tabs, menus, flags, headings and the columns in Files look cut from paper by hand, corners are square, icons are larger with a white outline, and the window has a thin line around it, in every theme but 98SE. Everything that scrolls fades out where it goes on, instead of having a shadow there.
+- Buttons, tabs, menus, flags, headings and the columns in Files look cut from paper by hand, corners are square, icons are larger with a white outline, KillerShot's icon and name are one piece with one border, and the window has a thin line around it, in every theme but 98SE. Everything that scrolls fades out where it goes on, instead of having a shadow there.
 - The language menu has up to three columns, so it fits in a low window.
 
 ### Added
