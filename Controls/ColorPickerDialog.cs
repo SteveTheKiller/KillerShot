@@ -155,8 +155,8 @@ namespace KillerShot.Controls
             Loaded += (_, _) => Anim.FadeIn(this);
 
             // A real caption band across the top of the card, draggable like the family dialog
-            // title bars: the ColorShot wordmark with the color wheel icon, Color in the neutral run
-            // and Shot in the accent, plus the family close X.
+            // title bars: ColorShot's name and color wheel in one piece (98SE and a contrast theme show
+            // the icon and the name in letters), plus the family close X.
             var titleBand = new Border { Padding = new Thickness(14, 0, 0, 0), Cursor = DragCursors.Open };
             titleBand.SetResourceReference(Border.BackgroundProperty, "DialogTitleBarBrush");
             titleBand.SetResourceReference(FrameworkElement.HeightProperty, "DialogTitleBarHeight");
@@ -166,7 +166,7 @@ namespace KillerShot.Controls
                 DragCursors.BeginDrag();
                 try { DragMove(); } catch { } finally { DragCursors.EndDrag(); }
             };
-            var caption = DialogChrome.Wordmark("", ColorShotTitle, 5, ColorIconUri);
+            var caption = DialogChrome.Wordmark("", ColorShotTitle, 5, ColorIconUri, KillerFamily.Controls.WordmarkArtColor.Own);
             var close = DialogChrome.CloseGlyph(L("Str_Btn_Cancel", "Cancel"), Cancel);
             var bandGrid = new Grid();
             bandGrid.Children.Add(caption);
