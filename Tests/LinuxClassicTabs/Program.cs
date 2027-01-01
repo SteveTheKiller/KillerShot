@@ -223,7 +223,7 @@ internal static class Program
                 Run(40);
                 Picture($"app-{theme}-{size * 100}");
                 // Three tabs, their two buttons and the strip to drag by take more than 1040 of the bar's own units.
-                Say($"{theme} at {size * 100}% has a bar {29 * size} tall ({bar.Bounds.Height}) with the tabs in it", Math.Abs(bar.Bounds.Height - 29 * size) <= 0.51 && (size == 2 || Up()));
+                Say($"{theme} at {size * 100}% has a bar {34 * size} tall ({bar.Bounds.Height}) with the tabs in it", Math.Abs(bar.Bounds.Height - 34 * size) <= 0.51 && (size == 2 || Up()));
                 Inside($"{theme} at {size * 100}%", size);
             }
         }
@@ -261,7 +261,7 @@ internal static class Program
         Say("the window card's tile for it isn't dimmed", (bool)Parts.Get(Parts.Need(Parts.Run(window, "TabsInTitleTile")), "Enabled"));
 
         Theme("Dark");
-        Say($"Dark's bar keeps its height ({bar.Bounds.Height})", bar.Bounds.Height == 29 && Up());
+        Say($"Dark's bar keeps its height ({bar.Bounds.Height})", bar.Bounds.Height == 34 && Up());
         Theme("SE98");
         Classic("back from Dark");
 

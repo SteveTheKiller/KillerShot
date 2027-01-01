@@ -527,9 +527,16 @@ public partial class FilesWorkspace : UserControl, IDisposable
         if (!classic)
         {
             if (!TabsInTitle) return;
+            // As much taller as the bar is for the app's name (TitleBarSize), with 3 of it under the tab's name, which puts both on one line.
+            double over = 0, under = 0;
+            if (!SystemParameters.HighContrast)
+            {
+                under = 3;
+                over = KillerFamily.Windowing.TitleBarSize.Above + KillerFamily.Windowing.TitleBarSize.Below - under;
+            }
             foreach (string key in TabSizeKeys)
                 Change(key, m => key.EndsWith("Margin", StringComparison.Ordinal) ? new Thickness(m.Left, m.Top + 3, m.Right, m.Bottom)
-                    : new Thickness(m.Left, m.Top - 3, m.Right, m.Bottom - 2));
+                    : new Thickness(m.Left, m.Top - 3 + over, m.Right, m.Bottom - 2 + under));
             return;
         }
 

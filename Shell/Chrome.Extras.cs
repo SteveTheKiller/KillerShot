@@ -36,6 +36,8 @@ namespace KillerShot.Shell
                 SizeChanged += (_, _) => SyncSnapEdge();
                 StateChanged += (_, _) => SyncSnapEdge();
                 KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed += SyncSnapEdge;
+                // A contrast theme has no room added to the title bar. On Linux one comes and goes as a new theme.
+                KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed += RefitTitleTabs;
             };
             // A shortcut recorder suspends every global shortcut while it listens, so leaving the
             // window ends the recording instead of leaving Print Screen dead until the user returns.
@@ -45,6 +47,7 @@ namespace KillerShot.Shell
                 Services.ThemeManager.ThemeChanged -= ApplyWindowFrameTheme;
                 Services.ThemeManager.ThemeChanged -= SyncCaptionHeight;
                 KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed -= SyncSnapEdge;
+                KillerFamily.Accessibility.HighContrastResources.SystemColorsRefreshed -= RefitTitleTabs;
                 StopRecording(apply: null);
                 DetachDocument();
                 _strip?.Dispose();

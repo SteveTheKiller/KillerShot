@@ -144,7 +144,7 @@ internal static class SelfTestTitleTabs
             {
                 bool up = ReferenceEquals(workspace.TabBand.Parent, host);
                 bool classic = ThemeManager.Current == Theme.SE98;
-                double bar = root.RowDefinitions[0].ActualHeight, was = !classic ? 29 : up ? 25 : 22;
+                double bar = root.RowDefinitions[0].ActualHeight, was = !classic ? SystemParameters.HighContrast ? 29 : 34 : up ? 25 : 22;
                 report.Add($"  bar {bar:0.##} for {was} at {grown:0%}");
                 if (Math.Abs(bar - was * grown) > 0.51) throw new InvalidOperationException($"{label}: the bar is {bar:0.##} tall, not {was * grown:0.##}.");
                 foreach (string part0 in new[] { "MinimizeBtn", "MaximizeBtn", "CloseBtn", "LibrarySettingsButton", "SideSwitch", "TitleSearchIcon", "PlainTitleIcon" })

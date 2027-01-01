@@ -108,10 +108,8 @@ namespace KillerShot.Shell
             double tall = classic && _titleTabRow == TitleTabRow.TitleBar ? TitleTabWorkspace.ClassicTitleBar : own;
             double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarHost, tall, BarSize, classic, TitleTabHost);
             if (bar != own) Resources[key] = new GridLength(bar);
-            // The theme gives Close a height of its own, a row short of the bar. 98SE's is as tall as the two beside it.
-            const string close = "CaptionCloseHeight";
-            if (classic) TitleBarHost.Resources[close] = TitleBarHost.Resources["CaptionButtonHeight"];
-            else TitleBarHost.Resources.Remove(close);
+            // Close is a row short of the bar, so its red never touches the page. 98SE's is as tall as the two beside it.
+            TitleBarHost.Resources["CaptionCloseHeight"] = classic ? TitleBarHost.Resources["CaptionButtonHeight"] : bar / TitleBarScale - 1;
             foreach (var part in new[] { TitleBarHost, TitleTabHost })
             {
                 // Letters in a grown bar are gray at the edges, as in the page (AppScale.cs).
