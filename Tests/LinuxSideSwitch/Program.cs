@@ -235,13 +235,13 @@ internal static class Program
             for (int i = 0; i < 300 && !opening.IsCompleted; i++) Run(1);
         }
         Parts.Run(window, "TestSetToolbarHidden", true);
-        foreach (var (width, up) in new[] { (1320.0, true), (1150.0, false) })
+        foreach (var (width, up) in new[] { (1320.0, true), (1150.0, true), (1030.0, false) })
         {
             window.Width = width; Run(60);
             var band = (Control)Parts.Get(files, "TabBand");
             double tabs = band.TranslatePoint(default, window)!.Value.X, end = track.TranslatePoint(new Point(track.Bounds.Width, 0), window)!.Value.X;
             Say($"at {width} four folder tabs are {(up ? "in the title bar, clear of it" : "in their own row")} ({end:0}, {tabs:0})",
-                (int)Parts.Get(window, "_titleTabRow") == (up ? 1 : 0) && (!up || tabs > end + 100));
+                (int)Parts.Get(window, "_titleTabRow") == (up ? 1 : 0) && (!up || tabs > end + 32));   // the search is between them
         }
 
         Directory.Delete(home, true);
