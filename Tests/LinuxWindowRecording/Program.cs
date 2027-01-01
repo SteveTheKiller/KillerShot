@@ -168,7 +168,7 @@ internal static class Program
             var open = (System.Collections.IEnumerable)Parts.Need(Parts.RunStatic(T("Scenes.WindowFeed"), "OpenWindows"));
             object target = open.Cast<object>().Single(w => (long)Parts.Get(w, "Handle") == (long)window);
             _feed = New("Scenes.WindowFeed", target.ToString(), IntPtr.Zero, true);
-            Parts.Run(_feed, "Start");
+            Parts.Run(_feed, "Start", (object)null!);   // no feed before it to wait for
         }
 
         public string State => $"{Parts.Get(_feed, "State")}, {Parts.Get(_feed, "Problem")}";

@@ -356,7 +356,7 @@ internal static class Program
             }
             Say($"{theme} is back in place at 100%", names.Select(n => Placed(Named(n))).SequenceEqual(first));
 
-            // The shortcuts scroll in the kit's viewer, which fills the card's foot from side to side.
+            // The shortcuts scroll in the kit's viewer, which fades out where the list goes on. 98SE's ends sharply.
             window.Height = 520;
             Parts.Run(window, "TestShowShortcuts", false);
             Run(60);
@@ -364,14 +364,9 @@ internal static class Program
             list.Offset = new Vector(0, 60);
             Run(20);
             Picture($"scroll-{theme}");
-            var card = list.GetVisualAncestors().OfType<Border>().First(b => b.BorderThickness.Bottom > 0);
-            foreach (string cue in new[] { "TopCue", "BottomCue" })
-            {
-                var shadow = list.GetVisualDescendants().OfType<Border>().Single(b => b.Name == cue);
-                Rect at = Placed(shadow), inside = Placed(card).Deflate(1);
-                Say($"{theme} the list's {cue} shows and reaches both sides of the card ({at} in {inside})", shadow.IsVisible && Math.Abs(at.Left - inside.Left) < 0.6 && Math.Abs(at.Right - inside.Right) < 0.6
-                    && (cue == "TopCue" || Math.Abs(at.Bottom - inside.Bottom) < 0.6));
-            }
+            var stops = (list.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ScrollContentPresenter>().First().OpacityMask as Avalonia.Media.IGradientBrush)?.GradientStops;
+            bool above = stops is { Count: > 0 } && stops[0].Color.A == 0, below = stops is { Count: > 0 } && stops[^1].Color.A == 0;
+            Say($"{theme} the shortcuts {(theme == "SE98" ? "end sharply" : "fade out above and below")} ({above}, {below})", above == (theme != "SE98") && below == (theme != "SE98"));
             Parts.Run(window, "TestCloseOverlays");
             window.Height = 720;
             Run(40);
