@@ -456,7 +456,8 @@ public sealed class ResultsViewState : INotifyPropertyChanged
     // Tiles. The name keeps its two lines at every level - trimming a file name to one line
     // is lost information, which is the opposite of what density is for.
     private static readonly double[] TileExtraW = [30, 16, 12, 8, 4];
-    private static readonly double[] TileExtraH = [62, 52, 46, 40, 34];
+    // Under the art: the tile's margin, edge and padding, the gap over the name, and 30 for its two lines.
+    private static readonly double[] TileExtraH = [68, 56, 48, 40, 35];
 
     private static readonly Thickness[] TilePads =
     [
