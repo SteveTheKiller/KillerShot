@@ -206,8 +206,8 @@ internal static class SelfTestTitleTabs
                 window.Width = 2080;   // a new app size fits the window to the screen, and a small screen keeps it there
                 await Settle(window);
                 window.TestSetToolbarHidden(true);
-                // Three tabs, their two buttons and the strip to drag by take about 1030 of the bar's own units.
-                // The other themes have a wider name, switch and buttons.
+                // Three tabs and their two buttons have room from here on, in the bar's own units. The other themes have a wider
+                // name, switch and buttons.
                 if (window.ActualWidth / size >= (theme == Theme.SE98 ? 1035 : 1250))
                 {
                     await Expect($"{prefix}-{size * 100}-titlebar", up: true);
