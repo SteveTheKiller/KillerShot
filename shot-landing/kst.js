@@ -169,10 +169,10 @@
       var color = (NEUTRAL.indexOf(theme) >= 0) ? curAccent : 'teal';
       src = variant + '-' + color;
     }
-    // The icon and the name in one piece, except where the name stands beside KillerMCP's icon.
+    // The icon and the name in one piece. Only a place without the icon (wm-words) has the name alone.
     var imgs = document.querySelectorAll('img.wm-logo');
     for (var i = 0; i < imgs.length; i++)
-      imgs[i].src = 'brand/killershot-' + (imgs[i].classList.contains('mcp-brand-wordmark') ? 'logo-' : 'whole-') + src + '.svg';
+      imgs[i].src = 'brand/killershot-' + (imgs[i].classList.contains('wm-words') ? 'logo-' : 'whole-') + src + '.svg';
   }
 
   function setTheme(name) {

@@ -702,37 +702,19 @@ body img.help-wm {
   object-fit: contain;
 }
 /*90*/@media(min-width:766px){body .page-hero > img.wm-logo, body img.help-wm{height:round(clamp(90px, 17.2559vw, 149px), 1px)}}/*09*/
-/* The icon and the name are one picture with its own shadow, and its box has room for that shadow (WORDMARK-SPEC.md in Killer
-   Branding). So every height here is 1.295 times that of the older files of the name alone, which keeps "Killer" as large as
-   it was, and the margins take the added room out again, 11.3 percent above and 11.5 below. In the top bar the piece moves
-   down by 8.74 percent of its height, which puts the middle of the icon and the stroke on the middle of the bar. */
-html img.wm-logo { filter: none; }
-html .topbar > .tb-home > img.tb-wm { --tb-wm-h: 47.2266px; height: calc(var(--tb-wm-h) * 1.295); margin-block: calc(-6px - var(--tb-wm-h) * .146) calc(-6px - var(--tb-wm-h) * .149); transform: translateY(8.74%); }
-/*90*/@media(min-width:766px){html .topbar > .tb-home > img.tb-wm{--tb-wm-h:43px;margin-block:calc(-5px - var(--tb-wm-h) * .146) calc(-5px - var(--tb-wm-h) * .149)}}/*09*/
-html .hero2 .hero-lockup img.wm-logo { --mark-h: clamp(98.4px, 10.1vw, 139.9px); height: var(--mark-h); margin: calc(var(--mark-h) * -.113) 0 calc(var(--mark-h) * -.115); filter: none; }
-/*90*/@media(min-width:766px){html .hero2 .hero-lockup img.wm-logo{--mark-h:round(clamp(88px, 10.1vw, 125.6px), 1px)}}/*09*/
-html .about-brand { --fit: 4.91; }
-html :is(#paper, .about-brand) > img.wm-logo { height: calc(var(--wm) * 1.295); margin: calc(var(--wm) * -.146) 0 calc(var(--wm) * -.149); }
-html .sums-bar > img.sums-wm { height: 28.5px; margin-block: -3.2px -3.3px; filter: none; }
-/*90*/@media(min-width:766px){html .sums-bar > img.sums-wm{height:25.9px;margin-block:-3px}}/*09*/
-/* On the KillerMCP page the name stands beside KillerMCP's icon, so it's the picture of the words alone. */
+/* The picture of icon and name in one piece has its sizes in the shared files (landing-bar, landing-tabs, landing-paper, sums).
+   On the KillerMCP page the name stands beside KillerMCP's icon, so it's the picture of the words alone. */
 html .mcp-brand > img.mcp-brand-wordmark { --mark-w: min(368px, 67.5vw); width: var(--mark-w) !important; margin: calc(var(--mark-w) * -.0376) 0 calc(var(--mark-w) * -.0383) calc(var(--mark-w) * -.0273); }
 /*90*/@media(min-width:766px){html .mcp-brand > img.mcp-brand-wordmark{--mark-w:round(min(331px, 67.5vw), 1px)}}/*09*/
 body .engine-lockup img.wm-logo { height: 81.7383px; }
 /*90*/@media(min-width:766px){body .engine-lockup img.wm-logo{height:74px}}/*09*/
 @media (max-width: 600px) {
-  html .topbar > .tb-home > img.tb-wm { --tb-wm-h: 38.1445px; }
   html .mcp-brand > img.mcp-brand-wordmark { --mark-w: min(49.1vw, 184px); }
   body .engine-lockup img.wm-logo { height: 65.3906px; }
 }
 @media (max-width: 560px) {
-  /* It shrinks with the screen so the bar still fits. */
-  html .topbar > .tb-home > img.tb-wm { --tb-wm-h: min(28px, 6.5vw); }
   body .hero-info .hash { white-space: normal; overflow-wrap: anywhere; }
 }
-/* On a phone the one in the hero follows the screen's width (landing-tabs.css, .hero2 .wm-logo). */
-@media (max-width: 560px) { html .hero2 .hero-lockup img.wm-logo { --mark-h: min(81.7px, 19.74vw); width: auto; max-width: none; } }
-@media (max-width: 335px) { html .topbar.tb-tight > .tb-home > img.tb-wm { --tb-wm-h: 19px; } }
 
 /* Shared reading sizes for help, technical pages and engine documentation. */
 :root { --kt-body-size: 14px; --kt-body-leading: 1.7; --kt-heading-size: 24px; --kt-subheading-size: 15px; --kt-nav-size: 13px; }
