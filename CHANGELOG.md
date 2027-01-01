@@ -10,8 +10,8 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - On Linux, captures that several commands add to the album at the same moment are all kept.
 - On Linux, deleting a picture removes the right one when two names differ only in capital letters.
 - On Windows, when the graphics driver hangs at the start, KillerShot starts again without the graphics card.
-- On a Windows screen at 125%, an open picture no longer keeps the processor busy at some window sizes.
 - In 98SE with the toolbar hidden, KillerShot no longer hangs at certain window widths.
+- On a Windows screen at 125%, an open picture no longer keeps the processor busy at some window sizes.
 - On Linux without a desktop keyring, you can make a new album.
 - On Windows, a scrolling capture, pause or resume from the command line no longer brings KillerShot's window into the picture.
 - A transparent picture saved as a JPEG is white where it was clear, not black.
@@ -34,13 +34,13 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Right-click cards and menus grow with the app size.
 - Each key on the F1 keyboard says in a word or two what it does.
-- Buttons, tabs, menus, flags, headings and the columns in Files look cut from paper by hand, corners are square, icons are larger with a silver or white outline, KillerShot's icon and name are one piece with one border, and the window has a thin line around it, in every theme but 98SE. Everything that scrolls fades out where it goes on, instead of having a shadow there.
 - The language menu has up to three columns, so it fits in a low window, and the list of languages for reading text looks the same.
+- Buttons, tabs, menus, flags, headings and the columns in Files look cut from paper by hand, corners are square, icons are larger with a silver or white outline, KillerShot's icon and name are one piece with one border, and the window has a thin line around it, in every theme but 98SE. Everything that scrolls fades out where it goes on, instead of having a shadow there.
 
 ### Added
 - KillerShot speaks Dutch and Thai.
-- A new theme, Exposure.
 - The edit command, and KillerMCP with it, saves a picture in another format or as a smaller JPEG.
+- A new theme, Exposure.
 
 ## [2.0.2] - 2026-12-28
 
