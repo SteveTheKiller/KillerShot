@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">マレーズ</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">モーニング</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">トラッシュポルカ</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">露出</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">セパルカー</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">ツールバー</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">大きいアイコン</sys:String>

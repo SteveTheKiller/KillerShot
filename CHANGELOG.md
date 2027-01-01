@@ -39,6 +39,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 
 ### Added
 - KillerShot speaks Dutch and Thai.
+- A new theme, Exposure.
 - The edit command, and KillerMCP with it, saves a picture in another format or as a smaller JPEG.
 
 ## [2.0.2] - 2026-12-28

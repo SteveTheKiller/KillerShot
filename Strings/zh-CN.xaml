@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">倦怠</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">哀悼</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">垃圾波尔卡</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">曝光</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">陵墓</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">工具栏</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">大图标</sys:String>

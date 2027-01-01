@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">Unwohlsein</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Trauer</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Müllpolka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Belichtung</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Grabmal</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">Symbolleiste</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">Große Symbole</sys:String>

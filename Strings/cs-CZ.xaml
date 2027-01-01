@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">Malátnost</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Smutek</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Odpadková polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Expozice</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Hrobka</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">Panel nástrojů</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">Velké ikony</sys:String>

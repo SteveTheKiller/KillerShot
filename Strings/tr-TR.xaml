@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">Halsizlik</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Yas</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Çöp Polka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Pozlama</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Kabir</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">Araç çubuğu</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">Büyük simgeler</sys:String>

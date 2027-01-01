@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">Науқастық</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Аза</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Треш-полька</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Экспозиция</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Кесене</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">Құралдар тақтасы</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">Үлкен белгішелер</sys:String>

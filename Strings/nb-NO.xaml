@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">Ubehag</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Sorg</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">Søppelpolka</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">Eksponering</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">Gravkammer</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">Verktøylinje</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">Store ikoner</sys:String>

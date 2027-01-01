@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">অস্বস্তি</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">শোক</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">আবর্জনা পোলকা</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">এক্সপোজার</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">সমাধি</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">টুলবার</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">বড় আইকন</sys:String>

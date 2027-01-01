@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">애도</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">트래시 폴카</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">노출</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">무덤</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">도구 모음</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">큰 아이콘</sys:String>

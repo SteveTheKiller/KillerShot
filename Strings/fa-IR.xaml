@@ -117,6 +117,7 @@
     <sys:String x:Key="Str_Theme_Malaise">کسالت</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">سوگواری</sys:String>
     <sys:String x:Key="Str_Theme_TrashPolka">پولکای زباله</sys:String>
+    <sys:String x:Key="Str_Theme_Exposure">نوردهی</sys:String>
     <sys:String x:Key="Str_Theme_Sepulchre">آرامگاه</sys:String>
     <sys:String x:Key="Str_Toolbar_Header">نوار ابزار</sys:String>
     <sys:String x:Key="Str_Toolbar_LargeIcons">نمادهای بزرگ</sys:String>
