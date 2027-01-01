@@ -43,11 +43,29 @@
     nb: "Blåmerke", pt: "Hematoma", sl: "Modrica", sv: "Blåmärke", ko: "멍", ar: "الكدمات", fa: "کبودی", he: "חבול",
     hi: "चोटिल", id: "Memar", ur: "چوٹ زدہ", nl: "Gekneusd", th: "ฟกช้ำ"
   };
+  // Most themes come in eight colors, not only the neutral ones: [the words before, the words now].
+  var most = {
+    ru: ["для нейтральных тем", "для большинства тем"], uk: ["для нейтральних тем", "для більшості тем"],
+    it: ["sui temi neutri", "sulla maggior parte dei temi"], hu: ["a semleges témákhoz", "a legtöbb témához"],
+    pl: ["w motywach neutralnych", "w większości motywów"], cs: ["u neutrálních motivů", "u většiny motivů"],
+    es: ["en los temas neutros", "en la mayoría de los temas"], de: ["für die neutralen Themes", "für die meisten Themes"],
+    fr: ["sur les thèmes neutres", "sur la plupart des thèmes"], tr: ["nötr temalarda", "temaların çoğunda"],
+    zh: ["中性佈景主題提供", "多數佈景主題提供"], "zh-cn": ["中性主题提供", "多数主题提供"],
+    bn: ["নিউট্রাল থিমগুলোতে", "বেশিরভাগ থিমে"], ja: ["ニュートラル系テーマで", "多くのテーマで"],
+    kk: ["бейтарап тақырыптар үшін", "тақырыптардың көбі үшін"], vi: ["trên các giao diện trung tính", "trên phần lớn giao diện"],
+    nb: ["på de nøytrale temaene", "på de fleste temaene"], pt: ["nos temas neutros", "na maioria dos temas"],
+    sl: ["za nevtralne teme", "za večino tem"], sv: ["på de neutrala temana", "på de flesta temana"],
+    ko: ["중립 테마에서", "대부분의 테마에서"], ar: ["على السمات المحايدة", "على معظم السمات"],
+    fa: ["برای طرح‌های خنثی", "برای بیشتر طرح‌ها"], he: ["בערכות הנייטרליות", "ברוב הערכות"],
+    hi: ["न्यूट्रल थीम पर", "ज़्यादातर थीम पर"], id: ["pada tema netral", "pada sebagian besar tema"],
+    ur: ["غیر جانبدار تھیمز پر", "زیادہ تر تھیمز پر"], nl: ["op de neutrale thema's", "op de meeste thema's"],
+    th: ["บนธีมโทนกลาง", "บนธีมส่วนใหญ่"]
+  };
   Object.keys(texts).forEach(function (locale) {
     var text = I18N[locale], now = texts[locale];
     if (!text) return;
     text.ui_theme_bruised = names[locale];
-    if (text.f_themes_d) text.f_themes_d = text.f_themes_d.replace(now[0], now[1]);
+    if (text.f_themes_d) text.f_themes_d = text.f_themes_d.replace(now[0], now[1]).replace(most[locale][0], most[locale][1]);
     text.shot_grid_collection = now[2].replace('{bruised}', names[locale]);
   });
 }());
