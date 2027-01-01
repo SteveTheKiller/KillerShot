@@ -47,7 +47,7 @@
             </Border.Background>
         </Border>
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the content row below. -->
-        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1">
+        <Grid x:Name="TitleBarGrid" Grid.Row="0" Background="Transparent" Panel.ZIndex="1" icons:ThemeMotif.EdgePrint="True">
         <!-- Everything in the bar grows with the app as one piece (TitleBarTabs.cs SizeTitleBar). No background here: on
              Linux it would reach past the bar and take the clicks below it. -->
         <Grid x:Name="TitleBarHost">
