@@ -83,6 +83,31 @@ function say(what, wrong) { console.log((wrong ? 'FAIL: ' : 'PASS: ') + what + (
     say(`${kind}: eight pages, eight dots and eight pieces in the theme menu that differ`, seen.page.size === 8 && seen.dot.size === 8 && seen.piece.size === 8 ? '' : `${seen.page.size}, ${seen.dot.size} and ${seen.piece.size}`);
     say(`${kind}: words can be read in all eight`, unread.slice(0, 4).join('; '));
     await v.end();
+
+    // Sepulchre had one color, teal, and has eight now.
+    const sepulchre = { accent: '#8ccac8', bg: '#3a352f', sidebar: 'linear-gradient(90deg,#25282b 0%,#2c5458 100%)', 'sel-top': '#487074', 'sel-foot': '#204a4d' };
+    for (const early of [true, false]) {
+      const s = await visit({ 'kshot-theme': 'sepulchre', ...other }, early), wrong = [];
+      for (const p of pages) {
+        await s.open(p);
+        const got = await colors(s.page, Object.keys(sepulchre)), mark = await s.page.evaluate(() => document.documentElement.getAttribute('data-sepulchre'));
+        for (const n of Object.keys(sepulchre)) if (got[n].replace(/,\s+/g, ',') !== sepulchre[n]) wrong.push(`${p} --${n} ${got[n]}`);
+        if (mark !== 'teal') wrong.push(p + ' is marked ' + mark);
+      }
+      say(`${kind}, Sepulchre: ${early ? 'the first paint' : 'the running site'} is teal as it was, whatever Dark has`, wrong[0]);
+      if (!early) {
+        const all = new Set(), windows = new Set();
+        for (const color of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta']) {
+          await s.page.evaluate(c => document.querySelector('.acc[data-accent="' + c + '"]').click(), color);
+          windows.add((await colors(s.page, ['sidebar'])).sidebar);
+          all.add(await s.page.evaluate(c => getComputedStyle(document.querySelector('.acc[data-accent="' + c + '"]')).backgroundColor, color));
+        }
+        await s.open('help');
+        say(`${kind}, Sepulchre: eight windows and eight dots that differ`, all.size === 8 && windows.size === 8 ? '' : `${windows.size} and ${all.size}`);
+        say(`${kind}, Sepulchre: the last color is still there on the next page`, await s.page.evaluate(() => document.documentElement.getAttribute('data-sepulchre')) === 'magenta' ? '' : 'it is gone');
+      }
+      await s.end();
+    }
     await browser.close();
   }
   console.log(failed ? failed + ' failed' : 'PASS');
