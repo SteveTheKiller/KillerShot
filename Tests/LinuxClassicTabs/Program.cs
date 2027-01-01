@@ -194,7 +194,7 @@ internal static class Program
         // The window's buttons are wider once the tabs are up. Right where that takes the tabs' room they went up and down
         // without end, and the app hung.
         int up = 0, down = 0;
-        for (int wide = 1070; wide >= 1010; wide--)
+        for (int wide = 970; wide >= 880; wide--)
         {
             window.Width = wide;
             Run(4);

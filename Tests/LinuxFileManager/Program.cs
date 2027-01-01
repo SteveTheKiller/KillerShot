@@ -14,7 +14,10 @@ internal static class Program
     {
         string folder = Path.GetFullPath(args[0]), work = Directory.CreateTempSubdirectory("kst-manager").FullName, file = Path.Combine(work, "a picture.png");
         File.WriteAllText(file, "");
-        using var daemon = Parts.Need(Process.Start(new ProcessStartInfo("dbus-daemon", "--session --nofork --print-address=1 --address=unix:tmpdir=/tmp") { RedirectStandardOutput = true }));
+        // A bus that starts nothing by itself: the usual one starts this computer's own file manager when it is asked for one.
+        string plain = Path.Combine(work, "bus.conf");
+        File.WriteAllText(plain, "<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen><policy context=\"default\"><allow send_destination=\"*\" eavesdrop=\"true\"/><allow eavesdrop=\"true\"/><allow own=\"*\"/></policy></busconfig>");
+        using var daemon = Parts.Need(Process.Start(new ProcessStartInfo("dbus-daemon", $"--config-file={plain} --nofork --print-address=1") { RedirectStandardOutput = true }));
         try
         {
             string address = Parts.Need(daemon.StandardOutput.ReadLine());

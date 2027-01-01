@@ -115,7 +115,14 @@ internal static class Program
             double zoom = scene.Width / stage.Bounds.Width;
             // Everything but the gray area looks the same wherever the source's frame lies. The list of scenes shows the scene, so it is left out.
             Put(.2, .2, .3, .3);
+            // After a new app size the camera's dial is drawn on another thread, and shows its old picture, stretched, until then.
+            var dial = Parts.Get(page, "Plate");
+            for (int i = 0; i < 2000 && !(bool)Parts.Get(dial, "Drawn"); i++) Run(1);
+            Say($"{at}: the dial is drawn", (bool)Parts.Get(dial, "Drawn"));
+            Run(25);
             using (var inside = Shot())
+            {
+                if (pictures != null) inside.Save(Path.Combine(pictures, $"{at.Replace('%', ' ')} inside.png"), new PngBitmapEncoderOptions());
                 foreach (var (side, x, y) in new[] { ("right and bottom", .56, .58), ("left and top", -.27, -.25) })
                 {
                     Put(x, y, .7, .7);
@@ -132,6 +139,7 @@ internal static class Program
                             if (!gray.Contains(new Point(px, py)) && ReferenceEquals(window.InputHitTest(new Point(px, py)), stage)) caught++;
                     Say($"{at}: past the {side}, and nothing of it is caught there ({caught} places)", caught == 0);
                 }
+            }
 
             // Each handle that would lie outside is at the edge of the gray area, and a drag from it is only as long as the mouse goes.
             const double edge = 6;
@@ -239,8 +247,8 @@ internal static class Program
             return pixels;
         }
         byte[] a = Read(one), b = Read(other);
-        // Grain drawn again can come out a few steps lighter or darker.
-        return Enumerable.Range(0, a.Length / 4).Count(i => Enumerable.Range(i * 4, 3).Any(c => Math.Abs(a[c] - b[c]) > 12));
+        // Grain and the soft edge of cut paper can come out a few steps lighter or darker when they are drawn again.
+        return Enumerable.Range(0, a.Length / 4).Count(i => Enumerable.Range(i * 4, 3).Any(c => Math.Abs(a[c] - b[c]) > 24));
     }
 
     private static void Plain(string file)

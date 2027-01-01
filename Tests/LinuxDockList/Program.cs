@@ -198,8 +198,9 @@ internal static class Program
         var tag => $"Name[{tag.Split('-')[0]}]",
     };
 
+    // Without the marks that show where a Thai line may break: nobody sees them, and the desktop's file has none.
     private static string Words(string file, string key) =>
-        XDocument.Load(file).Root!.Elements().Single(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == key)).Value;
+        XDocument.Load(file).Root!.Elements().Single(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == key)).Value.Replace("\u200B", "");
 
     private static void Say(string what, bool ok)
     {
