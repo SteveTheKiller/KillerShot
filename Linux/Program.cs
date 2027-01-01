@@ -42,11 +42,11 @@ public partial class App : Application
         ThemeManager.Initialize();
         KillerShot.Controls.AnimationSwitch.Start();
         RequestedThemeVariant = Option("theme") is "98SE" or "Light" ? Avalonia.Styling.ThemeVariant.Light : Avalonia.Styling.ThemeVariant.Dark;
-        if (Option("theme") is { } name)
+        if (ThemeManager.Named(Option("theme")) is { } named)
         {
-            var theme = name == "98SE" ? Theme.SE98 : Enum.Parse<Theme>(name);
-            ThemeManager.Apply(theme);
-            if (Option("accent") is { } accent) ThemeManager.ApplyAccent(theme, Enum.Parse<Accent>(accent));
+            ThemeManager.Apply(named.Theme);
+            var accent = Option("accent") is { } asked ? Enum.Parse<Accent>(asked) : named.Color;
+            if (accent is { } color) ThemeManager.ApplyAccent(named.Theme, color);
         }
         KillerFamily.Compat.TreeExtensions.TrackInput();
         SelectedText.Track();

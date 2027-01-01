@@ -102,8 +102,7 @@
     <sys:String x:Key="Str_TT_ViewList">Dạng danh sách</sys:String>
     <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Black">Đen</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Máu</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Tím tái</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Bầm tím</sys:String>
     <sys:String x:Key="Str_Theme_Dark">Tối</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Mục rữa</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Mê sảng</sys:String>
@@ -112,7 +111,6 @@
     <sys:String x:Key="Str_Theme_KillerIconsWindows">Hiển thị biểu tượng Killer cho tệp và thư mục. Tắt đi để dùng biểu tượng của Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">Hiển thị biểu tượng Killer cho tệp và thư mục. Tắt đi để dùng biểu tượng trong chủ đề màn hình nền của bạn.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Hạt phim</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Tham lam</sys:String>
     <sys:String x:Key="Str_Theme_Light">Sáng</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">Uể oải</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Tang tóc</sys:String>

@@ -102,8 +102,7 @@
     <sys:String x:Key="Str_TT_ViewList">清單檢視</sys:String>
     <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Black">黑色</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">血紅</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">藍紫</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">瘀青</sys:String>
     <sys:String x:Key="Str_Theme_Dark">深色</sys:String>
     <sys:String x:Key="Str_Theme_Decay">腐朽</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">譫妄</sys:String>
@@ -112,7 +111,6 @@
     <sys:String x:Key="Str_Theme_KillerIconsWindows">檔案和資料夾顯示 Killer 圖示。關閉後使用 Windows 內建的圖示。</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">檔案和資料夾顯示 Killer 圖示。關閉後使用桌面佈景主題的圖示。</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">底片顆粒</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">貪婪綠</sys:String>
     <sys:String x:Key="Str_Theme_Light">淺色</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">倦怠</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">哀悼</sys:String>

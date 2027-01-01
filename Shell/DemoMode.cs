@@ -174,13 +174,13 @@ internal static class SelfTestDemo
                 view.TestSet("shelves", "collection", "");
                 await Shot("landing-01-shelves-dark");
 
-                Look(Theme.Blood, Accent.Red);
+                Look(Theme.Bruised, Accent.Red);
                 w.Width = 1400; w.Height = 900;
                 Dock(KillerFamily.Layout.DockSide.Right, KillerFamily.Layout.DockSide.Top);
                 Preview("stack");
                 w.TestStrip!.TestScrollTo(0.35);
                 view.TestSet("shelves", "collection", "");
-                await Shot("landing-02-carousel-blood");
+                await Shot("landing-02-carousel-bruised-red");
 
                 Look(Theme.Light, Accent.Blue);
                 w.Width = 1280; w.Height = 960;
@@ -198,13 +198,13 @@ internal static class SelfTestDemo
                 view.TestSet("timeline", "date", "");
                 await Shot("landing-04-timeline-black");
 
-                Look(Theme.Cyanotic, Accent.Blue);
+                Look(Theme.Bruised, Accent.Blue);
                 w.Width = 1200; w.Height = 900;
                 Dock(KillerFamily.Layout.DockSide.Left, KillerFamily.Layout.DockSide.Top);
                 Preview("pile");
                 w.TestStrip!.TestScrollTo(0.5);
                 view.TestSet("grid", "date", "theme");
-                await Shot("landing-05-search-cyanotic");
+                await Shot("landing-05-search-bruised-blue");
 
                 Look(Theme.Dark, Accent.Orange);
                 w.Width = 1600; w.Height = 1000;

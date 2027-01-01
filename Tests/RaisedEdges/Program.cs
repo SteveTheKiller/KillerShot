@@ -59,7 +59,7 @@ internal static class RaisedEdges
 
         // One theme, or "change", to have the parts run beside each other.
         string? only = args.Length > 3 ? args[3] : null;
-        foreach (string name in new[] { "Dark", "Light", "Blood", "TrashPolka", "SE98" }.Where(name => only == null || only == name))
+        foreach (string name in new[] { "Dark", "Light", "Bruised", "TrashPolka", "SE98" }.Where(name => only == null || only == name))
         {
             apply.Invoke(null, [Enum.Parse(theme, name)]);
             foreach (double scale in new[] { 1, 1.25, 1.5 })

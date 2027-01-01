@@ -1,0 +1,90 @@
+using System.IO;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Threading;
+
+internal static class SavedTheme
+{
+    private const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+    private static int _failed;
+    private static Assembly _app = null!;
+
+    private static void Say(string what, string wrong)
+    {
+        Console.WriteLine((wrong.Length == 0 ? "PASS: " : "FAIL: ") + what + (wrong.Length > 0 ? ": " + wrong : ""));
+        if (wrong.Length > 0) _failed++;
+    }
+
+    private static Type T(string name) => _app.GetTypes().Single(t => t.FullName == "KillerShot." + name);
+
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        string dll = Path.GetFullPath(args[0]), folder = Path.GetDirectoryName(dll)!;
+        AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+            Path.Combine(folder, new AssemblyName(e.Name).Name + ".dll") is var path && File.Exists(path) ? Assembly.LoadFrom(path) : null;
+        _app = Assembly.LoadFrom(dll);
+        SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+        string own = Directory.CreateDirectory(args[1]).FullName;
+        _app.GetTypes().Single(t => t.Name == "Settings" && t.GetMethod("UseFolder", Any) != null).GetMethod("UseFolder", Any)!.Invoke(null, [own]);
+        foreach (var owner in new[] { typeof(Application), typeof(System.Windows.Navigation.BaseUriHelper) })
+            owner.GetField("_resourceAssembly", Any)?.SetValue(null, _app);
+        var app = QuietApp.Create(T("App"));
+        app.GetType().GetMethod("InitializeComponent")!.Invoke(app, null);
+        T("Services.AppTheme").GetMethod("Configure", Any)!.Invoke(null, null);
+
+        Type theme = T("Services.Theme"), accent = T("Services.Accent"), manager = T("Services.ThemeManager");
+        var get = (Func<string, string?>)manager.GetProperty("GetSetting", Any)!.GetValue(null)!;
+        var set = (Action<string, string>)manager.GetProperty("SetSetting", Any)!.GetValue(null)!;
+        void Start() => manager.GetMethod("Initialize", Any)!.Invoke(null, null);
+        void Pick(string name) => manager.GetMethod("Apply", Any, [theme])!.Invoke(null, [Enum.Parse(theme, name)]);
+        string Brush(string key) => app.TryFindResource(key) is SolidColorBrush b ? $"#{b.Color.R:x2}{b.Color.G:x2}{b.Color.B:x2}" : "none";
+
+        // What KillerShot 2.0.2 had.
+        foreach (var (old, color, window, surface, pane, line) in new[]
+        {
+            ("Blood", "Red", "#240c0d", "#2c1012", "#4c2328", "#e8485a"),
+            ("Greed", "Green", "#002115", "#002e1c", "#00462d", "#3fbf6f"),
+            ("Cyanotic", "Blue", "#001a28", "#00263a", "#003a5a", "#3aa0d8"),
+        })
+        {
+            string Off(string name, string tone)
+            {
+                object current = manager.GetProperty("Current", Any)!.GetValue(null)!;
+                if (current.ToString() != name) return "the theme is " + current;
+                string has = manager.GetMethod("AccentChoiceFor", Any)!.Invoke(null, [current])!.ToString()!;
+                if (has != tone) return "the color is " + has;
+                string shown = string.Join(" ", new[] { "BackgroundBrush", "SurfaceBrush", "PaneBrush", "HeaderLineBrush" }.Select(Brush)), was = $"{window} {surface} {pane} {line}";
+                return tone != color || name != "Bruised" || shown == was ? "" : $"it has {shown}, was {was}";
+            }
+            void Save() { set("Theme", old); set("BruisedAccent", "Teal"); set("DarkAccent", "Orange"); }
+
+            Save();
+            Start();
+            Say($"{old} opens in its own colors", Off("Bruised", color));
+            Start();
+            Say($"{old} opens in them again", Off("Bruised", color));
+            Say($"{old} stays saved until something is picked", get("Theme") == old ? "" : "saved is " + get("Theme"));
+
+            try
+            {
+                Pick("Dark");
+                Say($"{old}: Dark keeps its own color", Off("Dark", "Orange"));
+                Pick("Bruised");
+                Say($"{old}: and back to Bruised", Off("Bruised", color));
+                Start();
+                Say($"{old}: and after the next start", Off("Bruised", color));
+
+                Save();
+                Start();
+                manager.GetMethod("ApplyAccent", Any, [theme, accent])!.Invoke(null, [Enum.Parse(theme, "Bruised"), Enum.Parse(accent, "Purple")]);
+                Start();
+                Say($"{old}: another color is still there after a start", Off("Bruised", "Purple"));
+            }
+            catch (ArgumentException none) { Say($"{old}: picking Bruised", none.Message); }
+        }
+        Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} failed");
+        return _failed == 0 ? 0 : 1;
+    }
+}

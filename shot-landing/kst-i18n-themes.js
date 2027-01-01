@@ -36,10 +36,18 @@
     nl: ["Vijftien", "Dertien", "Thema {bruised} met een blauwe accentkleur: het raster per verzameling, met de fotocarrousel bovenaan."],
     th: ["สิบห้า", "สิบสาม", "ธีม {bruised} กับสีเน้นน้ำเงิน: ตารางแยกตามคอลเลกชัน โดยมีภาพหมุนอยู่ด้านบน"]
   };
+  // The theme's name, the same as in the app.
+  var names = {
+    ru: "Синяк", uk: "Синець", it: "Livido", hu: "Zúzódás", pl: "Siniak", cs: "Pohmožděný", es: "Amoratado", de: "Bluterguss",
+    fr: "Meurtri", tr: "Morluk", zh: "瘀青", "zh-cn": "淤青", bn: "কালশিটে", ja: "ブルーズド", kk: "Көгерген", vi: "Bầm tím",
+    nb: "Blåmerke", pt: "Hematoma", sl: "Modrica", sv: "Blåmärke", ko: "멍", ar: "الكدمات", fa: "کبودی", he: "חבול",
+    hi: "चोटिल", id: "Memar", ur: "چوٹ زدہ", nl: "Gekneusd", th: "ฟกช้ำ"
+  };
   Object.keys(texts).forEach(function (locale) {
     var text = I18N[locale], now = texts[locale];
     if (!text) return;
+    text.ui_theme_bruised = names[locale];
     if (text.f_themes_d) text.f_themes_d = text.f_themes_d.replace(now[0], now[1]);
-    text.shot_grid_collection = now[2].replace('{bruised}', text.ui_theme_bruised || 'Bruised');
+    text.shot_grid_collection = now[2].replace('{bruised}', names[locale]);
   });
 }());

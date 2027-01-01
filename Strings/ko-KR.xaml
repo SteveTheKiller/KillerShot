@@ -102,8 +102,7 @@
     <sys:String x:Key="Str_TT_ViewList">목록 보기</sys:String>
     <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Black">블랙</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">블러드</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">청색증</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">멍</sys:String>
     <sys:String x:Key="Str_Theme_Dark">어둡게</sys:String>
     <sys:String x:Key="Str_Theme_Decay">부패</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">섬망</sys:String>
@@ -112,7 +111,6 @@
     <sys:String x:Key="Str_Theme_KillerIconsWindows">파일과 폴더에 Killer 아이콘을 표시합니다. 끄면 Windows 아이콘이 표시됩니다.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">파일과 폴더에 Killer 아이콘을 표시합니다. 끄면 데스크톱 테마의 아이콘이 표시됩니다.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">필름 그레인</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">탐욕</sys:String>
     <sys:String x:Key="Str_Theme_Light">밝게</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">애도</sys:String>

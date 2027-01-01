@@ -92,7 +92,7 @@ internal static class Program
         var themes = T("Services.Theme");
         var apply = T("Services.ThemeManager").GetMethod("Apply", All, [themes])!;
         // There and back, on the same pieces.
-        foreach (string theme in new[] { "Dark", "Light", "SE98", "Blood", "TrashPolka", "SE98", "Dark" })
+        foreach (string theme in new[] { "Dark", "Light", "SE98", "Bruised", "TrashPolka", "SE98", "Dark" })
         {
             apply.Invoke(null, [Enum.Parse(themes, theme)]);
             Wait(400);

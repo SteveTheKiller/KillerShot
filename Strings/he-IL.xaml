@@ -102,8 +102,7 @@
     <sys:String x:Key="Str_TT_ViewList">תצוגת רשימה</sys:String>
     <sys:String x:Key="Str_Theme_98SE">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Black">שחור</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">דם</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">כחלון</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">חבול</sys:String>
     <sys:String x:Key="Str_Theme_Dark">כהה</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ריקבון</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">הזיה</sys:String>
@@ -112,7 +111,6 @@
     <sys:String x:Key="Str_Theme_KillerIconsWindows">מציג את סמלי Killer לקבצים ולתיקיות. כשזה כבוי, מוצגים הסמלים של Windows.</sys:String>
     <sys:String x:Key="Str_Theme_KillerIconsLinux">מציג את סמלי Killer לקבצים ולתיקיות. כשזה כבוי, מוצגים הסמלים של ערכת הנושא בשולחן העבודה.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">גרגר פילם</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">חמדנות</sys:String>
     <sys:String x:Key="Str_Theme_Light">בהיר</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">חוסר נוחות</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">אבל</sys:String>

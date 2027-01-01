@@ -39,8 +39,8 @@ namespace KillerShot.Services
         private static SolidColorBrush Solid(ResourceDictionary palette, string key) =>
             palette[key] as SolidColorBrush ?? throw new InvalidOperationException("The theme has no plain color named " + key + ".");
 
-        /// <summary>A solid brush's colour, or a gradient's last stop: Blood, Cyanotic and Greed
-        /// select rows with a cream gradient, and its foot is the base the selection is built on.</summary>
+        /// <summary>A solid brush's colour, or a gradient's last stop: Bruised
+        /// selects rows with a cream gradient, and its foot is the base the selection is built on.</summary>
         private static Color ColorOf(object? brush) => brush switch
         {
             SolidColorBrush solid => solid.Color,
