@@ -705,7 +705,7 @@ body img.help-wm {
 /* The picture of icon and name in one piece has its sizes in the shared files (landing-bar, landing-tabs, landing-paper, sums).
    On the KillerMCP page the name stands beside KillerMCP's icon, so it's the picture of the words alone. */
 html .mcp-brand > img.mcp-brand-wordmark { --mark-w: min(368px, 67.5vw); width: var(--mark-w) !important; margin: calc(var(--mark-w) * -.0376) 0 calc(var(--mark-w) * -.0383) calc(var(--mark-w) * -.0273); }
-/*90*/@media(min-width:766px){html .mcp-brand > img.mcp-brand-wordmark{--mark-w:round(min(331px, 67.5vw), 1px)}}/*09*/
+/*90*/@media(min-width:766px){html .mcp-brand > img.mcp-brand-wordmark{--mark-w:min(331px, 67.5vw)}}/*09*/
 body .engine-lockup img.wm-logo { height: 81.7383px; }
 /*90*/@media(min-width:766px){body .engine-lockup img.wm-logo{height:74px}}/*09*/
 @media (max-width: 600px) {
