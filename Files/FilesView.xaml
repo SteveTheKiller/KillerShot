@@ -76,30 +76,23 @@
             </local:CutFace>
         </DataTemplate>
         <DataTemplate x:Key="DetailsRowTemplate" DataType="{x:Type files:FileEntry}">
-            <local:CutFace InRows="True" Cursor="Hand" Tag="{Binding FilePath}">
-                <local:CutFace.Style>
-                    <Style TargetType="local:CutFace">
-                        <Setter Property="Background" Value="Transparent" />
+            <!-- The kit's strip, as in its file window: every second one is tinted. 98SE has no stripes here. -->
+            <local:FileStrip Cursor="Hand" Tag="{Binding FilePath}">
+                <local:FileStrip.Style>
+                    <Style TargetType="local:FileStrip">
                         <Style.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+                                <Setter Property="Lit" Value="{DynamicResource RowHoverBrush}" />
                             </Trigger>
                             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource SelectionBg}" />
+                                <Setter Property="Lit" Value="{DynamicResource SelectionBg}" />
                                 <Setter Property="TextElement.Foreground" Value="{DynamicResource SelectionFg}" />
                             </DataTrigger>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
-                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Tint" Value="{DynamicResource OnHoverTintBrush}" />
-                            </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
-                </local:CutFace.Style>
+                </local:FileStrip.Style>
                 <Grid>
-                <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                <Grid Margin="{Binding Tag.RowPad,RelativeSource={RelativeSource AncestorType=ListBox}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="{Binding Tag.RowIconColumn, RelativeSource={RelativeSource AncestorType=ListBox}}" />
                         <ColumnDefinition Width="{Binding Tag.NameWidth, RelativeSource={RelativeSource AncestorType=ListBox}}" />
@@ -119,7 +112,7 @@
                     <TextBlock Grid.Column="6" Text="{Binding CreatedLabel}" Style="{StaticResource ResultMuted}" FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </Grid>
                 </Grid>
-            </local:CutFace>
+            </local:FileStrip>
         </DataTemplate>
     </UserControl.Resources>
     <Grid>
@@ -415,7 +408,7 @@
                                 </Style>
                             </Grid.Resources>
                             <Border Background="{DynamicResource MenuBackgroundBrush}" CornerRadius="{DynamicResource PanelCornerRadius}" IsHitTestVisible="False" Opacity="{DynamicResource MenuShadowOpacity}" Effect="{DynamicResource MenuShadowEffect}" />
-                            <Border Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}" Padding="6">
+                            <Border Background="{DynamicResource MenuBackgroundBrush}" local:PaneEdge.Line="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}" Padding="6">
                                 <StackPanel MinWidth="200">
                                     <Button Style="{StaticResource ExportRow}" Margin="0,0,0,2" Click="ExportCsv_Click">
                                         <DockPanel LastChildFill="True">
@@ -449,7 +442,7 @@
                                     <DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="2" Direction="270" Opacity="{DynamicResource OverflowShadowOpacity}" />
                                 </Border.Effect>
                             </Border>
-                            <Border Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource OverflowCornerRadius}" Padding="6">
+                            <Border Background="{DynamicResource MenuBackgroundBrush}" local:PaneEdge.Line="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource OverflowCornerRadius}" Padding="6">
                                 <StackPanel x:Name="OverflowPanel" Orientation="Horizontal" />
                             </Border>
                             <Border Style="{StaticResource FlyoutGrain}" Margin="1" CornerRadius="{DynamicResource OverflowCornerRadius}" />
@@ -457,16 +450,27 @@
                     </Popup>
                 </StackPanel>
             </Grid>
-            <!-- The column header wears the toolbar's surface above it, so Trash Polka's sleeve runs
-                 through both rows instead of stopping at a flat gray band. -->
-            <Border x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource HeaderLineBrush}" BorderThickness="0,0,0,1" ContextMenuOpening="DetailsHeader_ContextMenuOpening">
+            <!-- The kit's table headings (HeadFace in CutFace.cs): each is a cut piece on the list's own paper, with
+                 nothing behind them and no line below. 98SE and a contrast theme have the toolbar's surface with
+                 a line instead. Transparent, so the gaps take the right click. -->
+            <Border x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed" Background="Transparent" ContextMenuOpening="DetailsHeader_ContextMenuOpening">
                 <Border.ContextMenu>
                     <ContextMenu Placement="Bottom" />
                 </Border.ContextMenu>
                 <Grid>
-                    <Border IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}" />
-                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" FocusVisualStyle="{x:Null}" Margin="{Binding ViewState.HeaderPad, RelativeSource={RelativeSource AncestorType=files:FilesView}}">
-                        <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.RowSpan="2" IsHitTestVisible="False" Background="{DynamicResource ListPaneBrush}" Visibility="{DynamicResource CutVisibility}"
+                            local:ThemeMotif.Part="Window" local:ThemeMotif.BaseBrush="ListPaneBrush" />
+                    <Border IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}" Visibility="{DynamicResource UncutVisibility}" />
+                    <Border Grid.Row="1" Height="1" IsHitTestVisible="False" Background="{DynamicResource HeaderLineBrush}" Visibility="{DynamicResource UncutVisibility}" />
+                    <Border Grid.RowSpan="2" IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}" />
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" FocusVisualStyle="{x:Null}">
+                        <!-- Ends where the rows do, with the scroll bar and without it (RowStrip.KeepOver in FilesView.xaml.cs). -->
+                        <Grid x:Name="DetailsHeadings">
+                        <Grid local:HeadFace.IsRow="True" Margin="{Binding ViewState.HeaderPad, RelativeSource={RelativeSource AncestorType=files:FilesView}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="{Binding ViewState.RowIconColumn, RelativeSource={RelativeSource AncestorType=files:FilesView}}" />
                                 <ColumnDefinition Width="{Binding ViewState.NameWidth, RelativeSource={RelativeSource AncestorType=files:FilesView}}" />
@@ -477,41 +481,44 @@
                                 <ColumnDefinition Width="{Binding ViewState.CreatedWidth, RelativeSource={RelativeSource AncestorType=files:FilesView}}" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Button Grid.Column="1" AutomationProperties.Name="{DynamicResource Str_Col_Name}" Style="{StaticResource ColHeaderBtn}" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Name}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColNameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <!-- An arrow is docked before the words get the rest, so words that don't fit end with three dots and it stays.
+                                 The first piece begins where the rows do, over the icons too. -->
+                            <Button x:Name="ColNameHead" Grid.Column="1" AutomationProperties.Name="{DynamicResource Str_Col_Name}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="{Binding ViewState.NameHeadRoom, RelativeSource={RelativeSource AncestorType=files:FilesView}}" Click="Header_Click">
+                                <DockPanel>
+                                    <TextBlock x:Name="ColNameArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Name}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
-                            <Button Grid.Column="2" Visibility="{Binding ViewState.LocationGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Folder}" Style="{StaticResource ColHeaderBtn}" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Folder}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColFolderArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <Button Grid.Column="2" Visibility="{Binding ViewState.LocationGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Folder}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="2,3,2,1" Click="Header_Click">
+                                <DockPanel>
+                                    <TextBlock x:Name="ColFolderArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Folder}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
-                            <Button Grid.Column="3" Visibility="{Binding ViewState.SizeVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Size}" Style="{StaticResource ColHeaderBtn}" HorizontalContentAlignment="Right" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Size}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColSizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <Button Grid.Column="3" Visibility="{Binding ViewState.SizeVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Size}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="2,3,0,1" HorizontalContentAlignment="Right" Padding="6,0,4,0" Click="Header_Click">
+                                <!-- The arrow stands first here, so the heading ends where the numbers do. -->
+                                <DockPanel>
+                                    <TextBlock x:Name="ColSizeArrow" DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Size}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
-                            <Button Grid.Column="4" Visibility="{Binding ViewState.ModifiedVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Modified}" Style="{StaticResource ColHeaderBtn}" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Modified}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColModifiedArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <Button Grid.Column="4" Visibility="{Binding ViewState.ModifiedVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Modified}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="2,3,2,1" Click="Header_Click">
+                                <DockPanel>
+                                    <TextBlock x:Name="ColModifiedArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Modified}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
-                            <Button Grid.Column="5" Visibility="{Binding ViewState.TypeVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Type}" Style="{StaticResource ColHeaderBtn}" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Type}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColTypeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <Button Grid.Column="5" Visibility="{Binding ViewState.TypeVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Type}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="2,3,2,1" Click="Header_Click">
+                                <DockPanel>
+                                    <TextBlock x:Name="ColTypeArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Type}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
-                            <Button Grid.Column="6" Visibility="{Binding ViewState.CreatedVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Created}" Style="{StaticResource ColHeaderBtn}" Click="Header_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{DynamicResource Str_Col_Created}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
-                                    <TextBlock x:Name="ColCreatedArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
-                                </StackPanel>
+                            <Button Grid.Column="6" Visibility="{Binding ViewState.CreatedVisible, Converter={StaticResource BoolToVis}, RelativeSource={RelativeSource AncestorType=files:FilesView}}" AutomationProperties.Name="{DynamicResource Str_Col_Created}" Style="{StaticResource ColHeaderBtn}" local:HeadFace.Room="2,3,2,1" Click="Header_Click">
+                                <DockPanel>
+                                    <TextBlock x:Name="ColCreatedArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock local:HeadFace.Words="{DynamicResource Str_Col_Created}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold" />
+                                </DockPanel>
                             </Button>
                             <Border Grid.Column="1" Tag="1" Width="6" Margin="0,0,-3,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" PreviewMouseLeftButtonDown="ColGrip_MouseDown" PreviewMouseMove="ColGrip_MouseMove" PreviewMouseLeftButtonUp="ColGrip_MouseUp" ToolTip="{DynamicResource Str_TT_ColResize}" />
                             <Border Grid.Column="2" Tag="2" Width="6" Margin="0,0,-3,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Visibility="{Binding ViewState.LocationGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" PreviewMouseLeftButtonDown="ColGrip_MouseDown" PreviewMouseMove="ColGrip_MouseMove" PreviewMouseLeftButtonUp="ColGrip_MouseUp" ToolTip="{DynamicResource Str_TT_ColResize}" />
@@ -519,6 +526,7 @@
                             <Border Grid.Column="4" Tag="4" Width="6" Margin="0,0,-3,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Visibility="{Binding ViewState.ModifiedGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" PreviewMouseLeftButtonDown="ColGrip_MouseDown" PreviewMouseMove="ColGrip_MouseMove" PreviewMouseLeftButtonUp="ColGrip_MouseUp" ToolTip="{DynamicResource Str_TT_ColResize}" />
                             <Border Grid.Column="5" Tag="5" Width="6" Margin="0,0,-3,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Visibility="{Binding ViewState.TypeGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" PreviewMouseLeftButtonDown="ColGrip_MouseDown" PreviewMouseMove="ColGrip_MouseMove" PreviewMouseLeftButtonUp="ColGrip_MouseUp" ToolTip="{DynamicResource Str_TT_ColResize}" />
                             <Border Grid.Column="6" Tag="6" Width="6" Margin="0,0,-3,0" HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE" Visibility="{Binding ViewState.CreatedGripVisibility, RelativeSource={RelativeSource AncestorType=files:FilesView}}" PreviewMouseLeftButtonDown="ColGrip_MouseDown" PreviewMouseMove="ColGrip_MouseMove" PreviewMouseLeftButtonUp="ColGrip_MouseUp" ToolTip="{DynamicResource Str_TT_ColResize}" />
+                        </Grid>
                         </Grid>
                     </ScrollViewer>
                 </Grid>

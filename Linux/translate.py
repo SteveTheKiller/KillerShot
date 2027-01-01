@@ -78,7 +78,7 @@ GRAY_ON_HOVER=[(gray+(tag:='\n    <Setter Property="Tag" Value="{DynamicResource
     gray+tag+'\n    <Style Selector="^.cut.over">\n      <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>\n    </Style>')
     for gray in('<Setter Property="Foreground" Value="{DynamicResource %sTextBrush}"/>'%k for k in('Muted','Dim'))]
 # The translator needn't name those two, nor a tile's name, which has the color its rule would give it already.
-w.KNOWN|={'MultiDataTrigger in %s: no rule for {Binding Tag, %s and {Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=kui:CutFace}}'%(style,w.SELF) for style in('ResultMuted','ResultDim')}
+w.KNOWN|={'MultiDataTrigger in %s: no rule for {Binding Tag, %s and {Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=kui:FileStrip}}'%(style,w.SELF) for style in('ResultMuted','ResultDim')}
 w.KNOWN.add('MultiDataTrigger in TileResultText: no rule for {Binding IsMouseOver, ElementName=TileBd} and {Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}')
 w.run('FilesStyles.xaml',but(lambda:w.dictionary('Controls/FilesStyles.xaml'),*GRAY_ON_HOVER))
 def main_window():
@@ -115,7 +115,7 @@ CONTENT=('RelativeSource={RelativeSource AncestorType=UserControl}}" x:CompileBi
 # The words of a selected file take the selection's color. Their styles are in FilesStyles.xaml, so the words themselves say what to watch.
 w.WATCH.update({style:w.WATCH['PickerMeta'] for style in('ResultText','ResultMuted','ResultDim','TileResultText')})
 w.WATCH.update({style:{**w.WATCH[style],'Classes.cut':'{Binding Tag, RelativeSource={RelativeSource Self}}',
-    'Classes.over':'{Binding IsPointerOver, RelativeSource={RelativeSource AncestorType=controls:CutFace}}'} for style in('ResultMuted','ResultDim')})
+    'Classes.over':'{Binding IsPointerOver, RelativeSource={RelativeSource AncestorType=controls:FileStrip}}'} for style in('ResultMuted','ResultDim')})
 # A column's grip shows while its column does. The view answers in WPF's Visibility, and IsVisible takes only true or false.
 GRIPS=[('IsVisible="{Binding ViewState.%sGripVisibility,'%c,'IsVisible="{Binding %s,'%shown) for c,shown in(('Location','!ViewState.LocationHidden'),
     *((c,'ViewState.%sVisible'%c) for c in('Size','Modified','Type','Created')))]

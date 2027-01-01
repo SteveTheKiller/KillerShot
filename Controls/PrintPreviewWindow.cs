@@ -112,7 +112,7 @@ internal sealed class PrintPreviewWindow : Window
         body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(260) });
         body.ColumnDefinitions.Add(new ColumnDefinition());
         var scroller = new ScrollViewer { Content = settings, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        SidebarEdgeFade.Attach(scroller);
+        ScrollFade.SetEdges(scroller, FadeEdges.All);
         body.Children.Add(scroller);
         var previewBackground = new Border { Margin = new Thickness(0, 8, 16, 12), Padding = new Thickness(18) };
         previewBackground.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");

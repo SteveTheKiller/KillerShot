@@ -39,7 +39,7 @@ internal sealed class SceneSidebar : Border
         _list.SetResourceReference(AutomationProperties.NameProperty, "Str_Scenes");
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         ScrollViewer.SetCanContentScroll(_list, false);
-        Controls.SidebarEdgeFade.Attach(_list);
+        Controls.ScrollFade.SetEdges(_list, Controls.FadeEdges.All);
         _list.SelectionChanged += (_, _) =>
         {
             if (!_syncing && _list.SelectedItem is ListBoxItem { Tag: string id }) _studio.SwitchTo(id);

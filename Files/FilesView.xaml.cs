@@ -39,10 +39,16 @@ public partial class FilesView : UserControl, IDisposable
         ((System.Collections.Specialized.INotifyCollectionChanged)CollectionViewSource.GetDefaultView(Navigation.Results))
             .CollectionChanged += (_, _) => ResultsChanged?.Invoke();
         ResultsList.Tag = ViewState;
-        SidebarEdgeFade.Attach(ResultsList);
+        ScrollFade.SetEdges(ResultsList, FadeEdges.All);
+        // The headings end where the rows' strips do.
+        RowStrip.KeepOver(DetailsHeadings, ResultsList, 0);
         ViewState.LocationHidden = true;
         ResultsList.SizeChanged += (_, _) => FitColumns();
-        ViewState.PropertyChanged += (_, _) => FitColumns();
+        ViewState.PropertyChanged += (_, e) =>
+        {
+            FitColumns();
+            if (e.PropertyName == nameof(ResultsViewState.NameHeadRoom)) (ColNameHead.Template?.FindName("bg", ColNameHead) as UIElement)?.InvalidateVisual();
+        };
         RestoreOptions();
         InitToolbar();
         InitAddress();

@@ -477,14 +477,12 @@ internal static class SelfTestAlbumLayout
             Layout(root);
             await Task.Delay(100);
             Layout(root);
-            Border? Cue(string style) => Visuals(rowsScroll).OfType<Border>()
-                .FirstOrDefault(border => ReferenceEquals(border.Style, App.Instance.TryFindResource(style)));
+            var presenter = Visuals(rowsScroll).OfType<ScrollContentPresenter>().First();
+            (bool Top, bool Foot) Fades() => presenter.OpacityMask is LinearGradientBrush { GradientStops: { Count: > 0 } stops } ? (stops[0].Color.A == 0, stops[^1].Color.A == 0) : (false, false);
             Render(root, Path.Combine(folder, "shelves-scrolled.png"));
             report.Add($"shelves: scrollable={rowsScroll.ScrollableHeight:0.#} offset={rowsScroll.VerticalOffset:0.#} padding={rowsScroll.Padding}");
             Check(rowsScroll.ScrollableHeight > 0, "The shelves fixture must scroll.");
-            Check(Cue("ScrollTopCue")?.IsVisible == true && Cue("ScrollBottomCue")?.IsVisible == true,
-                "Scrolled shelves must show the edge shadows at the top and bottom.");
-            var presenter = Visuals(rowsScroll).OfType<ScrollContentPresenter>().First();
+            Check(Fades() == (true, true), "Scrolled shelves must fade out at the top and bottom.");
             var presenterBounds = presenter.TransformToAncestor(rowsScroll).TransformBounds(new Rect(presenter.RenderSize));
             report.Add($"shelves: viewer={rowsScroll.ActualHeight:0.#} presenter_top={presenterBounds.Top:0.#} presenter_bottom={presenterBounds.Bottom:0.#}");
             Check(presenterBounds.Top < 0.5 && rowsScroll.ActualHeight - presenterBounds.Bottom < 0.5,
@@ -494,9 +492,8 @@ internal static class SelfTestAlbumLayout
             await Task.Delay(100);
             Layout(root);
             Render(root, Path.Combine(folder, "shelves-end.png"));
-            Check(Cue("ScrollTopCue")?.IsVisible == true && Cue("ScrollBottomCue")?.IsVisible != true,
-                "Shelves scrolled to the end must drop the bottom shadow and keep the top one.");
-            report.Add("shelves_scroll_edge_shadows_and_full_height=True");
+            Check(Fades() == (true, false), "Shelves scrolled to the end must be whole at the bottom and fade out at the top.");
+            report.Add("shelves_scroll_edge_fades_and_full_height=True");
 
             // A window capture of KillerShot keeps its own dialog open over it, the way it keeps
             // its menus: Graphics Capture reads only the main window, so the dialog has to come

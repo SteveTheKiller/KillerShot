@@ -158,9 +158,8 @@ internal sealed class ScenesPage : Grid
         panel.SetResourceReference(TextElement.FontFamilyProperty, "UiFont");
         panel.SetResourceReference(TextElement.ForegroundProperty, "TextBrush");
         var scroll = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Focusable = false };
-        // The plate below lies on the same surface, where an edge shadow would end in a line across the panel. The settings fade out instead.
         scroll.SetResourceReference(Control.StyleProperty,"BareScrollViewer");
-        SidebarEdgeFade.Attach(scroll);
+        ScrollFade.SetEdges(scroll, FadeEdges.All);
         Plate = new ShutterPlate(_side) { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(14, 0, 0, 14) };
         SetRow(Plate, 1);
         _side.Child = new Grid { RowDefinitions = { new RowDefinition(), new RowDefinition { Height = GridLength.Auto } }, Children = { scroll, Plate } };

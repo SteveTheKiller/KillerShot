@@ -156,7 +156,7 @@ public partial class MainWindow
         content.Children.Add(language);
 
         var scroll = new ScrollViewer { Content = content, Padding = new Thickness(14), VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        SidebarEdgeFade.Attach(scroll);
+        ScrollFade.SetEdges(scroll, FadeEdges.All);
         var card = new Border { Width = 420, Child = scroll };
         card.SetResourceReference(StyleProperty, "FlyoutCard");
         _textPopup = new Popup { Child = card, AllowsTransparency = true, StaysOpen = false };

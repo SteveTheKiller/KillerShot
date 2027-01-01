@@ -144,7 +144,7 @@ internal sealed partial class CollectionBrowser : ListBox
         Background = Brushes.Transparent;
         BorderThickness = new Thickness(0);
         Padding = new Thickness(0);
-        Controls.SidebarEdgeFade.Attach(this);
+        Controls.ScrollFade.SetEdges(this, Controls.FadeEdges.All);
         this.ContextMenuOpening += List_ContextMenuOpening;
 #if !WINDOWS
         AddHandler(PointerPressedEvent, RightPressPreview, Avalonia.Interactivity.RoutingStrategies.Tunnel);
