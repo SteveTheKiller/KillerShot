@@ -14,8 +14,8 @@ using KillerShot.Services;
 //
 // KillerShot keeps its toolbar in a row of its own between the title bar and the page, so "the row
 // right above the page" depends on the toolbar:
-//   - Toolbar hidden: the title bar, right-aligned before the caption buttons, leaving at least
-//     TitleTabGrab of empty bar after the search to drag the window by, as in KillerNotes.
+//   - Toolbar hidden: the title bar, right-aligned before the caption buttons. They may begin right
+//     after the search, because the icon and the name are there to drag the window by.
 //   - Toolbar showing: their own row under the toolbar. Tabs after the toolbar's buttons, at the
 //     right end of its row, read as more toolbar, not as the page's tabs.
 //   - 98SE does the same with its own gray tabs, and its caption, which is shorter, grows to them
@@ -34,7 +34,7 @@ namespace KillerShot.Shell
     public partial class MainWindow
     {
         private const string TabsInTitleBarSetting = "TabsInTitleBar";
-        internal const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGrab = 120, TitleTabGap = 8;
+        internal const double TitleTabMax = 150, TitleTabMin = 120, TitleTabGrab = KillerFamily.Windowing.TitleTabs.Grab, TitleTabGap = 8;
         internal const int TitleTabsShown = 3;
 
         private enum TitleTabRow { Own, TitleBar }

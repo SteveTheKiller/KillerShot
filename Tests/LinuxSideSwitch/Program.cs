@@ -153,7 +153,7 @@ internal static class Program
         Say("with animations off the piece jumps", On(album));
         Parts.SetStatic(T("Controls.Anim"), "Enabled", true);
 
-        // Every language, wide and narrow: the words in a wide window, icons in the narrowest, and never into the window's buttons.
+        // Every language, wide and narrow: the words in a wide window, in the narrowest only where they fit, and never into the window's buttons.
         var languages = T("Services.Locale");
         var slot = (Control)Parts.Get(window, "TitleSearchSlot");
         var search = (Control)Parts.Get(window, "TitleSearch");
@@ -167,19 +167,20 @@ internal static class Program
                 Run(8);
                 bool mirrored = window.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
                 double foot = search.TranslatePoint(new Point(search.Bounds.Width, 0), slot)!.Value.X;
-                if (Words() != width > 700 || !On(album) || foot > slot.Bounds.Width) wrong.Add($"{language} (words {Words()}, search ends at {foot:0} of {slot.Bounds.Width:0})");
+                if (width > 700 && !Words() || !On(album) || foot > slot.Bounds.Width) wrong.Add($"{language} (words {Words()}, search ends at {foot:0} of {slot.Bounds.Width:0})");
                 double first = album.TranslatePoint(default, window)!.Value.X, second = camera.TranslatePoint(default, window)!.Value.X;
                 if (first < second == mirrored) wrong.Add($"{language} (Album at {first:0}, Virtual camera at {second:0})");
                 if (pictures != null && width == 900) window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, $"{language}.png"), new PngBitmapEncoderOptions());
             }
-            Say($"in all languages at {width} it {(width > 700 ? "says its words" : "shows its icons only")} and leaves the search in the bar{(wrong.Count > 0 ? ": " + string.Join(", ", wrong) : "")}", wrong.Count == 0);
+            Say($"in all languages at {width} it {(width > 700 ? "says its words" : "has words only where they fit")} and leaves the search in the bar{(wrong.Count > 0 ? ": " + string.Join(", ", wrong) : "")}", wrong.Count == 0);
         }
         Parts.RunStatic(T("Services.LocaleManager"), "Apply", Enum.Parse(languages, "EnUS"));
         string Tip(RadioButton side) => string.Concat(((Panel)Parts.Need(ToolTip.GetTip(side))).Children.OfType<TextBlock>().Select(t => t.Text));
         Run(10);
         Say($"a side's tooltip says its name, and F10 on the side that isn't showing ({Tip(album)}, {Tip(camera)})",
             Tip(album) == "Album" && Tip(camera) == "Virtual camera (F10)");
-        // A larger app has a larger bar, and the words stay for as long as they fit with 120 pixels to drag the window by.
+        // A larger app has a larger bar, and the words stay for as long as they fit. The icon and the name are there to drag
+        // the window by, so no more than a small gap is kept.
         double Free() => ((Control)Parts.Get(window, "LibrarySettingsButton")).TranslatePoint(default, window)!.Value.X
             - search.TranslatePoint(new Point(search.Bounds.Width, 0), window)!.Value.X;
         foreach (double size in new[] { 1, 1.25, 1.5 })
@@ -194,7 +195,7 @@ internal static class Program
                 (narrowest, left) = (width, Free());
                 window.Width = width - 4; Run(4);
             }
-            Say($"at {size * 100}% the words ({withWords:0} wide) show in a window from {narrowest} on, with {left:0} pixels free there", wide && left is > 110 and < 150);
+            Say($"at {size * 100}% the words ({withWords:0} wide) show in a window from {narrowest} on, with {left:0} pixels free there", wide && left is >= 7 and < 30);
             if (pictures == null) continue;
             foreach (double width in new[] { narrowest, narrowest - 8, 1024, 1500 })
             {
