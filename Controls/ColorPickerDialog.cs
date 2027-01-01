@@ -158,6 +158,8 @@ namespace KillerShot.Controls
             // title bars: ColorShot's name and color wheel in one piece (98SE and a contrast theme show
             // the icon and the name in letters), plus the family close X.
             var titleBand = new Border { Padding = new Thickness(14, 0, 0, 0), Cursor = DragCursors.Open };
+            // In 98SE the icon stands at the band's edge, as in the other dialogs.
+            if (ThemeManager.Current == KillerShot.Services.Theme.SE98) titleBand.SetResourceReference(Border.PaddingProperty, "DialogTitleBarPadding");
             titleBand.SetResourceReference(Border.BackgroundProperty, "DialogTitleBarBrush");
             titleBand.SetResourceReference(FrameworkElement.HeightProperty, "DialogTitleBarHeight");
             titleBand.MouseLeftButtonDown += (_, e) =>

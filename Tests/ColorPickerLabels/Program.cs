@@ -63,7 +63,7 @@ internal static class ColorPickerLabels
         var apply = T("Services.ThemeManager").GetMethod("Apply", Any, [theme])!;
         var speak = T("Services.LocaleManager").GetMethod("Apply", Any, [locale])!;
 
-        SortedSet<string> answers = [], swatches = [], captions = [], fields = [], outside = [], low = [];
+        SortedSet<string> answers = [], swatches = [], captions = [], fields = [], outside = [], low = [], bands = [], round = [];
         int looked = 0;
         foreach (object each in Enum.GetValues(theme))
         {
@@ -80,6 +80,8 @@ internal static class ColorPickerLabels
         Say("the fields stand in one line with room for three digits", fields);
         Say("Cancel and OK stay inside the card", outside);
         Say("Cancel and OK are as high as each other and no lower than a field", low);
+        Say("the title band has 98SE's own room there and 14 at the left elsewhere", bands);
+        Say("98SE has no round corner", round);
         Console.WriteLine($"{looked} pickers looked at");
         Console.WriteLine(_failed == 0 ? "PASS" : _failed + " FAILED");
         return _failed;
@@ -133,6 +135,15 @@ internal static class ColorPickerLabels
             double left = pair.Min(b => b.TranslatePoint(new Point(), inner).X), right = pair.Max(b => b.TranslatePoint(new Point(b.ActualWidth, 0), inner).X);
             if (pair.Count != 2 || left < -0.5 || right > inner.ActualWidth + 0.5) outside.Add($"{language} {colors}");
             if (Math.Abs(pair[0].ActualHeight - pair[1].ActualHeight) > 0.01 || pair[0].ActualHeight < 24) low.Add($"{language} {colors} {pair[0].ActualHeight}, {pair[1].ActualHeight}");
+
+            // 98SE's icon stands at the band's left edge, as in the other dialogs. Everywhere else the band keeps its room.
+            bool classic = colors == "SE98";
+            var band = All<Border>(host).First(b => b.Child is Grid { Children.Count: 2 } parts && parts.Children[1] is Button);
+            var due = classic ? new Thickness(1, 0, 2, 0) : new Thickness(14, 0, 0, 0);
+            if (band.Padding != due) bands.Add($"{colors} {band.Padding}");
+            if (classic)
+                foreach (var edge in All<Border>(host).Where(b => b.IsVisible || b.ActualWidth > 0))
+                    if (edge.CornerRadius != new CornerRadius()) round.Add($"{edge.Name} {edge.ActualWidth:0} x {edge.ActualHeight:0}: {edge.CornerRadius}");
 
             if (!args.Skip(3).Contains($"{colors}-{language}")) return;
             var picture = new RenderTargetBitmap((int)Math.Ceiling(host.ActualWidth * scale), (int)Math.Ceiling(host.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
