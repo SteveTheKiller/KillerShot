@@ -2,7 +2,7 @@
 <html lang="en" data-theme="hc">
 <head>
 <meta charset="utf-8">
-<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kshot-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshot-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
+<script>/* Apply saved theme + accent before first paint to avoid a reload flash */(function(){try{var d=document.documentElement,t=localStorage.getItem('kshot-theme');if(t){var o={blood:'red',greed:'green',cyanotic:'blue'}[t];if(o)t='bruised';d.setAttribute('data-theme',t);if(t==='bruised')d.setAttribute('data-bruised',o||localStorage.getItem('kshot-br-accent')||'red');if({dark:1,light:1,hc:1,trashpolka:1,exposure:1}[t]){var v=localStorage.getItem('kshot-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -210,8 +210,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <link rel="stylesheet" href="sums.css?v=9">
 <link rel="stylesheet" href="killersetup.css?v=4">
 <link rel="stylesheet" href="landing-paper.css?v=3">
-<link rel="stylesheet" href="landing-exposure.css?v=1">
-</head>
+<link rel="stylesheet" href="landing-exposure.css?v=1"></head>
 <body class="kp-tabbed" data-tabs="home">
 
 <div class="topbar">
@@ -233,9 +232,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <button class="swatch sw-dark"     data-theme="dark"     title="Dark"></button>
 <button class="swatch sw-light"    data-theme="light"    title="Light"></button>
 <button class="swatch sw-hc"       data-theme="hc"       title="Black"></button>
-<button class="swatch sw-blood"    data-theme="blood"    title="Blood"></button>
-<button class="swatch sw-greed"    data-theme="greed"    title="Greed"></button>
-<button class="swatch sw-cyanotic" data-theme="cyanotic" title="Cyanotic"></button>
+<button class="swatch sw-bruised"  data-theme="bruised"  title="Bruised"></button>
 <button class="swatch sw-ectoplasm" data-theme="ectoplasm" title="Ectoplasm"></button>
 <button class="swatch sw-decay" data-theme="decay" title="Decay"></button>
 <button class="swatch sw-malaise" data-theme="malaise" title="Malaise"></button>
@@ -478,7 +475,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <button class="fx-shot" type="button" data-idx="3"><img src="screenshots/01.jpg" alt="" width="1240" height="788" loading="lazy"></button>
 <div class="fx-list">
 <div class="feature-card"><h3 data-i18n="f_private_t">You decide what you share</h3><ul class="blurb-list"><li data-i18n="f_private_1">Your captures live in an encrypted album on your own computer.</li><li data-i18n="f_private_2">You choose when one leaves it: by pasting, saving or sharing it.</li><li data-i18n="f_private_3">KillerShot can cover email addresses, card numbers and passwords on every new capture before it's copied or saved.</li></ul></div>
-<div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Fifteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 30 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
+<div class="feature-card"><h3 data-i18n="f_themes_t">Themes and languages</h3><p data-i18n="f_themes_d">Thirteen themes with Dark and Teal as the default, eight accent colors on the neutral themes, Film Grain on or off with Alt+Shift+G, and 30 languages. F1 shows every shortcut as a list or a keyboard map.</p></div>
 <div class="feature-card"><h3 data-i18n="f_tray_t">Lives in the tray</h3><p data-i18n="f_tray_d">KillerShot can start with Windows and wait in the notification area. The tray menu captures in each mode, records, saves or prints the last capture and opens the output folder.</p></div>
 </div>
 </div>
@@ -535,7 +532,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 
 <div hidden id="screenshotDescriptions">
 <span data-i18n="shot_shelves">Dark theme with a red accent: shelves by collection, one carousel per app, with the sidebar on the left.</span>
-<span data-i18n="shot_grid_collection">Cyanotic theme: the grid by collection, with the photo carousel across the top.</span>
+<span data-i18n="shot_grid_collection">Bruised theme with a blue accent: the grid by collection, with the photo carousel across the top.</span>
 <span data-i18n="shot_editor">Delirium theme: a KillerShell capture open in the editor, with its collection running along the bottom.</span>
 <span data-i18n="shot_files_icons">Light theme: the Files view in icons, browsing the Screenshots folder.</span>
 <span data-i18n="shot_settings">Dark theme with a magenta accent: capture settings with global shortcuts, what happens after a capture, and the output file.</span>
@@ -553,7 +550,7 @@ html[dir="rtl"] .lin-copy { right: auto; left: 0; }
 <script src="kst-i18n-ar.js?v=9"></script><script src="kst-i18n-he.js?v=9"></script><script src="kst-i18n-fa.js?v=9"></script><script src="kst-i18n-ur.js?v=9"></script><script src="kst-i18n-hi.js?v=9"></script><script src="kst-i18n-id.js?v=9"></script><script src="kst-i18n-nl.js?v=2"></script><script src="kst-i18n-th.js?v=2"></script>
 <script src="kst-i18n-downloads.js?v=1"></script>
 <script src="kst-i18n-linux.js?v=5"></script><script src="kst-i18n-201.js?v=2"></script>
-<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script><script src="kst-i18n-shots.js?v=3"></script>
+<script src="kst-i18n-scenes.js?v=4"></script><script src="kst-i18n-202.js?v=5"></script><script src="kst-i18n-camera.js?v=3"></script><script src="kst-i18n-shots.js?v=3"></script><script src="kst-i18n-themes.js?v=1"></script>
 <script src="killersetup.js?v=3" data-app="KillerShot"></script>
 <script src="trash-polka.js?v=3"></script><script src="landing-exposure.js?v=1"></script>
 <script src="kst.js?v=13"></script>

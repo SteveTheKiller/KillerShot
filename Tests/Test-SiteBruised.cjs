@@ -1,0 +1,90 @@
+// Blood, Greed and Cyanotic are three colors of Bruised. Whoever has one of them saved on the site keeps exactly its colors, from
+// the first paint on, and the saved word stays until they pick something. Hidden Edge and Firefox, no server, nothing from outside.
+//   node Tests\Test-SiteBruised.cjs <folder with the playwright package> [folder for pictures]
+const { chromium, firefox } = require(process.argv[2]);
+const fs = require('fs');
+const path = require('path');
+const site = path.resolve(__dirname, '../shot-landing'), host = 'http://site.test/';
+const pages = ['index', 'help', 'about', 'mcp', 'technical'];
+const old = {
+  blood: { color: 'red', bg: '#4c2328', surface: '#2c1012', panel: '#2c1012', sidebar: '#240c0d', canvas: '#4c2328', border: '#361619', 'pane-border': '#3a1a1d', dragline: '#3e1e21', accent: '#f8c99e', 'accent-text': '#2c1012', text: '#fffde8', text2: '#b09e9c', muted: '#f8c99e', 'footer-text': '#b09e9c', grain: '0.32', 'btn-text': '#2c1012', chrome: '#240c0d', modal: '#160607', 'sel-top': '#f8c99e', 'sel-foot': '#d0a884', 'sel-text': '#2c1012', 'sel-tint': '30%' },
+  greed: { color: 'green', bg: '#00462d', surface: '#002e1c', panel: '#002e1c', sidebar: '#002115', canvas: '#00462d', border: '#07371f', 'pane-border': '#07371f', dragline: '#0b3b23', accent: '#e0d49a', 'accent-text': '#002e1c', text: '#fffde8', text2: '#b4b7aa', muted: '#e0d49a', 'footer-text': '#b4b7aa', grain: '0.26', 'btn-text': '#002e1c', chrome: '#002115', modal: '#00140c', 'sel-top': '#e0d49a', 'sel-foot': '#bcb281', 'sel-text': '#002e1c', 'sel-tint': '30%' },
+  cyanotic: { color: 'blue', bg: '#003a5a', surface: '#00263a', panel: '#00263a', sidebar: '#001a28', canvas: '#003a5a', border: '#093250', 'pane-border': '#093250', dragline: '#0d3654', accent: '#e0d49a', 'accent-text': '#00263a', text: '#fffde8', text2: '#adb4bb', muted: '#e0d49a', 'footer-text': '#adb4bb', grain: '0.26', 'btn-text': '#00263a', chrome: '#001a28', modal: '#000f1a', 'sel-top': '#e0d49a', 'sel-foot': '#bcb281', 'sel-text': '#00263a', 'sel-tint': '30%' },
+};
+let failed = 0;
+function say(what, wrong) { console.log((wrong ? 'FAIL: ' : 'PASS: ') + what + (wrong ? ': ' + wrong : '')); if (wrong) failed++; }
+
+(async () => {
+  for (const [kind, start] of [['Edge', () => chromium.launch({ channel: 'msedge', headless: true })], ['Firefox', () => firefox.launch({ headless: true })]]) {
+    const browser = await start();
+    // A visitor with these things saved. early: the page's own script never comes, so what shows is the first paint.
+    async function visit(saved, early) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await context.newPage();
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url()), file = path.join(site, decodeURIComponent(url.pathname));
+        if (url.href === host + 'empty') return route.fulfill({ contentType: 'text/html', body: '<p>empty</p>' });
+        if (url.origin + '/' !== host || early && /\/kst\.js$/.test(url.pathname) || !fs.existsSync(file)) return route.abort();
+        return route.fulfill({ path: file });
+      });
+      await page.goto(host + 'empty');
+      await page.evaluate(s => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)), saved);
+      return { page, open: name => page.goto(host + name + '.html', { waitUntil: 'load' }), end: () => context.close() };
+    }
+    const colors = (page, names) => page.evaluate(names => { const s = getComputedStyle(document.documentElement); return Object.fromEntries(names.map(n => [n, s.getPropertyValue('--' + n).trim().toLowerCase().replace(/^\./, '0.')])); }, names);
+    const store = page => page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+    const on = page => page.evaluate(() => document.documentElement.getAttribute('data-theme') + ' ' + document.documentElement.getAttribute('data-bruised'));
+    async function off(page, name) {
+      const { color, ...want } = old[name], got = await colors(page, Object.keys(want));
+      const wrong = Object.keys(want).filter(n => got[n] !== want[n]).map(n => '--' + n + ' ' + got[n] + ', was ' + want[n]);
+      return await on(page) !== 'bruised ' + color ? 'it is ' + await on(page) : wrong.slice(0, 3).join('; ');
+    }
+    const other = { 'kshot-av': '#E8962C|#F29A28', 'kshot-accent': 'orange' };
+
+    for (const name of Object.keys(old)) {
+      for (const early of [true, false]) {
+        const wrong = [], v = await visit({ 'kshot-theme': name, ...other, 'kshot-br-accent': 'purple' }, early);
+        for (const p of pages) { await v.open(p); const w = await off(v.page, name); if (w) wrong.push(p + ' ' + w); }
+        say(`${kind}, ${name}: ${early ? 'the first paint' : 'the running site'} has its colors on all five pages`, wrong[0]);
+        const s = await store(v.page);
+        if (!early) say(`${kind}, ${name}: the saved word stays, and Dark's color too`, s['kshot-theme'] === name && s['kshot-accent'] === 'orange' ? '' : JSON.stringify(s));
+        await v.end();
+      }
+      const v = await visit({ 'kshot-theme': name, ...other });
+      const pick = (attribute, value) => v.page.evaluate(([a, n]) => document.querySelector((a === 'theme' ? '.swatch' : '.acc') + '[data-' + a + '="' + n + '"]').click(), [attribute, value]);
+      await v.open('index');
+      await pick('theme', 'dark');
+      const dark = (await colors(v.page, ['accent'])).accent;
+      await pick('theme', 'bruised');
+      say(`${kind}, ${name}: Dark in orange and back to Bruised`, dark !== '#e8962c' ? 'Dark has ' + dark : await off(v.page, name));
+      await v.end();
+      const w = await visit({ 'kshot-theme': name, ...other });
+      await w.open('index');
+      await w.page.evaluate(() => document.querySelector('.acc[data-accent="purple"]').click());
+      await w.open('help');
+      say(`${kind}, ${name}: another color is still there on the next page`, await on(w.page) === 'bruised purple' ? '' : 'it is ' + await on(w.page));
+      await w.end();
+    }
+
+    const v = await visit({ 'kshot-theme': 'bruised', ...other });
+    await v.open('index');
+    say(`${kind}: Bruised starts in red`, await off(v.page, 'blood'));
+    const seen = { page: new Set(), dot: new Set(), piece: new Set() }, unread = [];
+    for (const color of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta']) {
+      await v.page.evaluate(c => document.querySelector('.acc[data-accent="' + c + '"]').click(), color);
+      seen.page.add((await colors(v.page, ['bg'])).bg);
+      const [dot, piece] = await v.page.evaluate(c => [getComputedStyle(document.querySelector('.acc[data-accent="' + c + '"]')).backgroundColor, getComputedStyle(document.querySelector('.tgrp .sw-bruised') || document.body).backgroundColor], color);
+      seen.dot.add(dot); seen.piece.add(piece);
+      const got = await colors(v.page, ['bg', 'surface', 'sidebar', 'modal', 'text', 'text2', 'muted', 'accent', 'btn-text', 'accent-text']);
+      const light = h => { const [r, g, b] = [1, 3, 5].map(i => { const x = parseInt(h.substr(i, 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+      const contrast = (a, b) => { const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x); return (hi + .05) / (lo + .05); };
+      for (const [words, under] of [['text', 'bg'], ['text2', 'bg'], ['text2', 'surface'], ['muted', 'bg'], ['accent', 'bg'], ['accent', 'modal'], ['btn-text', 'accent']]) if (!(contrast(got[words], got[under]) >= 4.5)) unread.push(`${color} ${words} on ${under}`);
+      if (process.argv[3] && kind === 'Firefox') { fs.mkdirSync(process.argv[3], { recursive: true }); await v.page.screenshot({ path: path.join(process.argv[3], color + '.png') }); }
+    }
+    say(`${kind}: eight pages, eight dots and eight pieces in the theme menu that differ`, seen.page.size === 8 && seen.dot.size === 8 && seen.piece.size === 8 ? '' : `${seen.page.size}, ${seen.dot.size} and ${seen.piece.size}`);
+    say(`${kind}: words can be read in all eight`, unread.slice(0, 4).join('; '));
+    await v.end();
+    await browser.close();
+  }
+  console.log(failed ? failed + ' failed' : 'PASS');
+  process.exit(failed ? 1 : 0);
+})();
