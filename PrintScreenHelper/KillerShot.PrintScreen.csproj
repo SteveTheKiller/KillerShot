@@ -29,7 +29,7 @@
     <Product>KillerShot</Product>
     <Description>KillerShot Print Screen helper</Description>
     <Authors>Steve the Killer</Authors>
-    <Copyright>Copyright (c) 2026 Steve the Killer</Copyright>
+    <Copyright>Copyright (c) 2027 Steve the Killer</Copyright>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- Self-tests build it with PrintScreenUiAccess=false: a UI Access file only starts from
          Program Files with a trusted signature, and a test copy has neither. -->
