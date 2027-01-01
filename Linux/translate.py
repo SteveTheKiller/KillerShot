@@ -39,7 +39,7 @@ CONTROLS={'AccentDot','BareButton','BoolToVis','BrandSansFont','Card','CardCapti
  'CardSlot','CardToggle','CheckBox','ChromeButton','ChromeCloseButton','ColHeaderBtn','ComboBox','ComboBoxItem','DangerCloseButton','DangerRed',
  'DarkPasswordBox','PasswordBox','DarkTextBox','DetailsTemplate','DialogCard','DialogPickerTextBox','FlyoutCard','FlyoutGrain','FolderTreeItem','FolderTreeView','GrainTileBrush',
  'GrungeCalendarNavButton','IconTemplate','IsGlyphContent',
- 'IsLastChild','KsToggle','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',
+ 'IsLastChild','KsToggle','LanguageRow','MenuIcon','OutlineButton','OverlayCloseButton','PanelIconGrid','PanelListCols','PanelMenuItem','PanelStack','PickerColBtn',
  'PickerMeta','PickerName','PickerPlaceRow','PickerRow','PickerRowContent','PickerViewBtn','PrimaryButton','RadioButton','RailButton','SmallGlyphButton','RowTemplate',
  'ScrollBottomCue','ScrollBottomCueBrush','ScrollCueBase','ScrollLeftCue','ScrollLeftCueBrush','ScrollRightCue','ScrollTopCue',
  'SurfaceButton','SurfaceToggle','TabCloseButton','TextBox','TextInputContextMenu','ThemeCheck','ThemeRadio','TitleNameButton','ToolbarButton','TreeExpander',

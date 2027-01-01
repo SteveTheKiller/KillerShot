@@ -43,7 +43,7 @@
   </ItemGroup>
   <!-- Windows-only files. Kit/ has the Linux versions of the kit's; Linux/ the rest. -->
   <ItemGroup>
-    <WindowsOnly Include="..\Controls\ThemeMotif.cs;..\Controls\AppIcon.cs;..\Services\ShellIcons.cs" />
+    <WindowsOnly Include="..\Controls\ThemeMotif.cs;..\Controls\AppIcon.cs;..\Controls\ScrollFade.cs;..\Services\ShellIcons.cs" />
     <!-- The Windows motif's brush builder and rasterizer and the UI Automation audit; the kit's Linux
          ThemeMotif and Accessible.cs stand in for them. -->
     <WindowsOnly Include="..\Controls\TrashPolkaMotif.cs;..\Controls\TrashPolkaRaster.cs;..\Controls\AccessibilityAudit.cs" />
