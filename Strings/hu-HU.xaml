@@ -47,7 +47,7 @@
     <sys:String x:Key="Str_Ctx_Copy">Másolás</sys:String>
     <sys:String x:Key="Str_Ctx_Cut">Kivágás</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Beillesztés</sys:String>
-    <sys:String x:Key="Str_Ctx_SelectAll">Válassza ki az összeset</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">Összes kijelölése</sys:String>
     <sys:String x:Key="Str_Dlg_AllFiles">Minden fájl</sys:String>
     <sys:String x:Key="Str_Dlg_FileName">Fájlnév:</sys:String>
     <sys:String x:Key="Str_Dlg_FileType">Fájl típusa:</sys:String>
@@ -1004,13 +1004,13 @@
     <sys:String x:Key="Str_Key_SmallerIcons">Kisebb ikonok</sys:String>
     <sys:String x:Key="Str_Key_Sidebar">Oldalsáv</sys:String>
     <sys:String x:Key="Str_Key_Explorer">Fájlkezelő</sys:String>
-    <sys:String x:Key="Str_Key_Select">Válassza ki</sys:String>
-    <sys:String x:Key="Str_Key_SelectAll">Válassza ki az összeset</sys:String>
+    <sys:String x:Key="Str_Key_Select">Kijelölés</sys:String>
+    <sys:String x:Key="Str_Key_SelectAll">Összes kijelölése</sys:String>
     <sys:String x:Key="Str_Key_Redo">Újra</sys:String>
     <sys:String x:Key="Str_Key_Search">Keresés</sys:String>
     <sys:String x:Key="Str_Key_SaveAs">Mentés másként</sys:String>
     <sys:String x:Key="Str_Key_Theme">Téma</sys:String>
-    <sys:String x:Key="Str_Key_Shortcuts">Parancsikonok</sys:String>
+    <sys:String x:Key="Str_Key_Shortcuts">Billentyűk</sys:String>
     <sys:String x:Key="Str_Key_About">Névjegy</sys:String>
     <sys:String x:Key="Str_Key_Settings">Beállítások</sys:String>
     <sys:String x:Key="Str_Key_Carousels">Körhinták</sys:String>
@@ -1041,5 +1041,5 @@
     <sys:String x:Key="Str_Key_SidebarRight">Oldalsáv jobbra</sys:String>
     <sys:String x:Key="Str_Key_CarouselTop">Körhinta felül</sys:String>
     <sys:String x:Key="Str_Key_CarouselBottom">Körhinta alul</sys:String>
-    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Mi új?; Str_Key_Shortcuts=Billentyűk; Str_Card_EditTextShort=Szöveg átírása; Str_Tool_Callout=Buborék; Str_Img_Resize=Méret; Str_Toolbar_TextBeside=Szöveg mellette; Str_Theme_FilmGrain=Szemcse; Str_Key_Reset=Alapérték</sys:String>
+    <sys:String x:Key="Str_Key_Narrow">Str_KS_ReleaseNotes=Mi új?; Str_TT_VideoSettings=Videó; Str_Key_Shorter=Kisebb; Str_Card_EditTextShort=Szöveg átírása; Str_Tool_Callout=Buborék; Str_Img_Resize=Méret; Str_Toolbar_TextBeside=Szöveg mellette; Str_Theme_FilmGrain=Szemcse; Str_Key_Reset=Alapérték</sys:String>
 </ResourceDictionary>
