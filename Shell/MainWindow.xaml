@@ -91,14 +91,14 @@
             </icons:AppMark>
 
             <StackPanel Orientation="Horizontal" Visibility="{DynamicResource PlainTitleVisibility}"
-                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                         Background="Transparent" shell:WindowChrome.IsHitTestVisibleInChrome="True"
                         PreviewMouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
                 <icons:AppIcon x:Name="PlainTitleIcon"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                        Margin="{DynamicResource MainTitleIconMargin}" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                 <TextBlock Text="KillerShot" VerticalAlignment="Center"
-                           FontFamily="Microsoft Sans Serif" FontSize="11" FontWeight="Bold"
+                           FontFamily="{DynamicResource ChromeFontFamily}" FontSize="{DynamicResource PlainTitleSize}" FontWeight="Bold"
                            Foreground="{DynamicResource ChromeTextBrush}"/>
             </StackPanel>
 
@@ -116,23 +116,23 @@
                     <icons:SlideSwitch.Resources>
                         <DataTemplate x:Key="AlbumSideWords">
                             <StackPanel Orientation="Horizontal">
-                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" VerticalAlignment="Center"/></kfc:CutIcon>
                                 <a11y:Glyph Text="{DynamicResource Str_Side_Album}" Margin="6,0,0,0" VerticalAlignment="Center"
                                             FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate x:Key="AlbumSideIcon">
-                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
+                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" VerticalAlignment="Center"/></kfc:CutIcon>
                         </DataTemplate>
                         <DataTemplate x:Key="CameraSideWords">
                             <StackPanel Orientation="Horizontal">
-                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
+                                <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" VerticalAlignment="Center"/></kfc:CutIcon>
                                 <a11y:Glyph Text="{DynamicResource Str_Side_Camera}" Margin="6,0,0,0" VerticalAlignment="Center"
                                             FontFamily="{DynamicResource UiFont}" FontSize="{DynamicResource SideFontSize}"/>
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate x:Key="CameraSideIcon">
-                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center"/></kfc:CutIcon>
+                            <kfc:CutIcon Size="20" VerticalAlignment="Center"><a11y:Glyph Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource CaptionSymbolSize}" VerticalAlignment="Center"/></kfc:CutIcon>
                         </DataTemplate>
                         <!-- 98SE draws each side as a window button, pressed in while it's on. -->
                         <Style x:Key="ClassicSide" TargetType="RadioButton">
@@ -209,7 +209,7 @@
                             <!-- Its right-click card shows or hides the search bar (TitleSearch.cs). -->
                             <Button x:Name="TitleSearchIcon" Grid.Column="0" Content="&#xE721;"
                                     AutomationProperties.Name="{DynamicResource Str_Lib_Search}"
-                                    Style="{StaticResource SmallGlyphButton}" FontSize="14" Width="26" Height="20"
+                                    Style="{StaticResource SmallGlyphButton}" FontSize="{DynamicResource CaptionSymbolSize}" Width="26" Height="20"
                                     Foreground="{DynamicResource DimTextBrush}" Margin="1,0,0,0" VerticalAlignment="Center"
                                     Focusable="False" Click="TitleSearchIcon_Click"
                                     ContextMenuOpening="TitleSearchIcon_ContextMenuOpening">
