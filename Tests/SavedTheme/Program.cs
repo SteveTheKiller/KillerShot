@@ -100,6 +100,31 @@ internal static class SavedTheme
         Start();
         Shows("Sepulchre: another color is still there after a start", "Sepulchre Purple #25282b #53436e #cbb5f5");
         Say("Sepulchre: Dark keeps its own color", get("DarkAccent") == "Orange" ? "" : "it is " + get("DarkAccent"));
+
+        // Mourning opens in lavender, whatever Dark has. Its seven others have dark words in a light window and white ones in a dark pane.
+        set("Theme", "Mourning");
+        Start();
+        Say("Mourning opens in purple", Now().StartsWith("Mourning Purple ") ? "" : "it is " + Now());
+        static double Light(Brush? brush) => brush switch
+        {
+            SolidColorBrush b => (0.2126 * b.Color.R + 0.7152 * b.Color.G + 0.0722 * b.Color.B) / 255,
+            GradientBrush g => g.GradientStops.Average(s => Light(new SolidColorBrush(s.Color))),
+            _ => double.NaN,
+        };
+        var windows = new HashSet<string>();
+        foreach (string color in Enum.GetNames(accent))
+        {
+            manager.GetMethod("ApplyAccent", Any, [theme, accent])!.Invoke(null, [Enum.Parse(theme, "Mourning"), Enum.Parse(accent, color)]);
+            Start();
+            windows.Add(Now()[(Now().IndexOf(color) + color.Length)..]);
+            var panes = app.TryFindResource("PaneResources") as ResourceDictionary;
+            Brush? InPane(string key) => (panes != null && panes.Contains(key) ? panes[key] : app.TryFindResource(key)) as Brush;
+            double window = Light(app.TryFindResource("BackgroundBrush") as Brush), words = Light(app.TryFindResource("TextBrush") as Brush), pane = Light(InPane("PaneBrush")), inPane = Light(InPane("TextBrush"));
+            bool right = pane < 0.5 && inPane > 0.9 && (color == "Purple" ? window < 0.5 && words > 0.9 : window > 0.5 && words < 0.3);
+            Say($"Mourning {color}: words on the window and in a pane", right ? "" : $"window {window:0.00} with {words:0.00}, pane {pane:0.00} with {inPane:0.00}");
+        }
+        Say("Mourning: eight windows that differ", windows.Count == 8 ? "" : windows.Count + " do");
+        Say("Mourning: Dark keeps its own color", get("DarkAccent") == "Orange" ? "" : "it is " + get("DarkAccent"));
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} failed");
         return _failed == 0 ? 0 : 1;
     }

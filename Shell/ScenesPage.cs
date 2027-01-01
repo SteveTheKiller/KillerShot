@@ -185,7 +185,7 @@ internal sealed class ScenesPage : Grid
         // The shared check box is drawn for the dark settings cards. On the pane an empty one needs a
         // ring that can be seen. A theme with sunken boxes has its own.
         bool sunken = Application.Current?.TryFindResource("CheckBoxSunkenDarkThickness") is Thickness { Left: > 0 };
-        if (!sunken && Application.Current?.TryFindResource("DimTextBrush") is Brush ring) _settings.Resources["CheckBoxBorderBrush"] = ring;
+        if (!sunken && KillerFamily.Theming.PaneColors.Find("DimTextBrush") is Brush ring) _settings.Resources["CheckBoxBorderBrush"] = ring;
         else _settings.Resources.Remove("CheckBoxBorderBrush");
         // Win98: the settings lie on button gray, and the list is a white box in it.
         bool classic = Application.Current?.TryFindResource("UseDialogCaption") is true;

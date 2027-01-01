@@ -115,6 +115,7 @@ internal sealed class PrintPreviewWindow : Window
         ScrollFade.SetEdges(scroller, FadeEdges.All);
         body.Children.Add(scroller);
         var previewBackground = new Border { Margin = new Thickness(0, 8, 16, 12), Padding = new Thickness(18) };
+        KillerFamily.Theming.PaneColors.SetOn(previewBackground, "Pane");
         previewBackground.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
         previewBackground.SetResourceReference(Border.CornerRadiusProperty, "PanelCornerRadius");
         // The sheet shows the page as the printer gets it, so its margins stay put in a right-to-left language.

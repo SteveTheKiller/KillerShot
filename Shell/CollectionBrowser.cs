@@ -272,6 +272,7 @@ public sealed partial class CollectionPreview : StackPanel
                 Child = image, Padding = new Thickness(1), HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center, RenderTransform = new TranslateTransform(i * 5 - 8, -i * 3),
             };
+            KillerFamily.Theming.PaneColors.SetOn(frame, "Pane");
             frame.SetResourceReference(BackgroundProperty, "ContentPaneBrush");
             frame.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
             frame.BorderThickness = new Thickness(1);

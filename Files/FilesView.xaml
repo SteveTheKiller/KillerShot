@@ -453,7 +453,7 @@
             <!-- The kit's table headings (HeadFace in CutFace.cs): each is a cut piece on the list's own paper, with
                  nothing behind them and no line below. 98SE and a contrast theme have the toolbar's surface with
                  a line instead. Transparent, so the gaps take the right click. -->
-            <Border x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed" Background="Transparent" ContextMenuOpening="DetailsHeader_ContextMenuOpening">
+            <Border theme:PaneColors.On="Pane" x:Name="DetailsHeader" DockPanel.Dock="Top" Visibility="Collapsed" Background="Transparent" ContextMenuOpening="DetailsHeader_ContextMenuOpening">
                 <Border.ContextMenu>
                     <ContextMenu Placement="Bottom" />
                 </Border.ContextMenu>
@@ -531,7 +531,7 @@
                     </ScrollViewer>
                 </Grid>
             </Border>
-            <Grid>
+            <Grid theme:PaneColors.On="Pane">
                 <Border x:Name="ResultsSurfaceGrain" IsHitTestVisible="False" CornerRadius="0" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}" />
                 <!-- Trash Polka shows its lighter pane stretch of the sleeve here, like KillerPDF's document card
                      and KillerScan's results pane. -->
