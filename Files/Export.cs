@@ -119,7 +119,7 @@ internal static class ListingCsv
     }
 }
 
-// The styled listing report: fourteen theme switcher, accent picker, click-to-sort columns.
+// The styled listing report: a switcher for every theme, accent picker, click-to-sort columns.
 // It opens in the theme, accent and language the app was in at export time.
 internal static class ListingHtml
 {
@@ -131,6 +131,7 @@ internal static class ListingHtml
         ("blood", "Blood", "Blood"), ("greed", "Greed", "Greed"), ("cyanotic", "Cyanotic", "Cyanotic"),
         ("ectoplasm", "Ectoplasm", "Ectoplasm"), ("decay", "Decay", "Decay"), ("mourning", "Mourning", "Mourning"),
         ("sepulchre", "Sepulchre", "Sepulchre"), ("delirium", "Delirium", "Delirium"), ("malaise", "Malaise", "Malaise"),
+        ("trashpolka", "Trash Polka", "TrashPolka"), ("exposure", "Exposure", "Exposure"),
     ];
 
     private sealed record Palette(string Key, string Label, string Bg, string Surface, string Pane, string Accent,
