@@ -196,7 +196,7 @@ I18N["nl"] = {
  "shot_scene_circle": "Thema Donker met een blauwgroene accentkleur: de webcam in een cirkel met een vervaagde achtergrond.",
  "shot_scene_headline": "Thema Licht met een roze accentkleur: een turquoise kop over een scène, met de kleurkiezer open.",
  "shot_scene_pair": "Thema 98SE: twee afbeeldingen met randen naast elkaar, onder een omlijnde kop.",
- "shot_scene_layouts": "Thema Ectoplasma: de kaart Nieuwe scène met de zes kant-en-klare indelingen.",
+ "shot_scene_layouts": "Thema Delirium: de kaart Nieuwe scène met de zes kant-en-klare indelingen.",
  "page_index_description": "Een versleuteld, doorzoekbaar album voor schermafbeeldingen en een virtuele camera voor videogesprekken, op Windows en Linux. KillerShot legt vast met Print Screen, markeert en maakt zwart, neemt MP4 of GIF op en toont je scènes in Teams en Zoom.",
  "page_help_title": "KillerShot | Help",
  "hp_1": "Zo gebruik je",
