@@ -37,7 +37,11 @@ internal sealed class LabelStroke : BorderBase
     /// <summary>The picked collection's row is filled with the accent, so its stroke is in the window's own color.</summary>
     internal bool Picked { get => _picked; set { if (_picked != value) { _picked = value; Dress(); } } }
 
-    internal Color Color => Picked ? Of("BackgroundBrush") : TryFindResource("MarkerBrush") is SolidColorBrush ink ? ink.Color : Of("PrimaryBrush");
+    /// <summary>Exposure's accent is bright only where it's thin. What is filled has the dark color of its markers.</summary>
+    private bool DarkMarkers => TryFindResource("WordmarkNameBrush") is SolidColorBrush;
+
+    internal Color Color => Picked ? Of("BackgroundBrush") : DarkMarkers ? Of("HeadingMarkerBrush")
+        : TryFindResource("MarkerBrush") is SolidColorBrush ink ? ink.Color : Of("PrimaryBrush");
 
     internal bool On
     {
@@ -58,7 +62,7 @@ internal sealed class LabelStroke : BorderBase
         {
             // Black on a bright stroke, because thin letters wash out in anything paler, and white on a dark one.
             Color ink = Color;
-            Color dark = !Picked && TryFindResource("MarkerBrush") is SolidColorBrush ? Of("TextBrush") : Colors.Black;
+            Color dark = DarkMarkers ? Of("HeadingMarkerTextBrush") : !Picked && TryFindResource("MarkerBrush") is SolidColorBrush ? Of("TextBrush") : Colors.Black;
             var letters = new SolidColorBrush(ColorContrast.Contrast(dark, ink) >= ColorContrast.Contrast(Colors.White, ink) ? dark : Colors.White);
             _name.Foreground = _count.Foreground = letters;
             double shade = TryFindResource("BarShadowOpacity") is double weight ? weight : 0;
