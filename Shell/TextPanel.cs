@@ -9,7 +9,9 @@ using KillerShot.Controls;
 using KillerShot.Services;
 #if WINDOWS
 using TextClipboard = System.Windows.Clipboard;
+using DropDownFace = System.Windows.Controls.Border;
 #else
+using DropDownFace = Avalonia.Controls.Decorator;   // a cut piece is no Border on Linux
 // Inside a window, a bare Clipboard is Avalonia's own TopLevel.Clipboard property.
 using TextClipboard = KillerFamily.Compat.Clipboard;
 #endif
@@ -152,6 +154,9 @@ public partial class MainWindow
             TextRecognition.LanguageTag = tag as string;
             _ = ReadPictureTextAsync(null, copy: false);
         };
+        // It has its template once it is on the screen, and another one after a change to 98SE or back.
+        _textLanguage.Loaded += (_, _) => ShowLanguageRows();
+        _textLanguage.MaxDropDownHeight = 600;
         language.Children.Add(_textLanguage);
         content.Children.Add(language);
 
@@ -179,15 +184,80 @@ public partial class MainWindow
             var windows = new ComboBoxItem { Content = Loc(TextRecognition.DefaultKey), Tag = null };
             _textLanguage.Items.Add(windows);
             ComboBoxItem chosen = windows;
-            foreach (var (tag, name) in TextRecognition.Languages)
+            // English first and then by code, as in the language menu.
+            foreach (var (tag, name) in InstalledRecognition().OrderBy(l => TextRecognition.CultureOf(l.Tag)?.TwoLetterISOLanguageName != "en").ThenBy(l => l.Tag, StringComparer.Ordinal))
             {
-                var item = new ComboBoxItem { Content = name, Tag = tag };
+                var item = new ComboBoxItem { Content = OwnName(tag) ?? name, Tag = tag };
                 _textLanguage.Items.Add(item);
                 if (string.Equals(tag, TextRecognition.LanguageTag, StringComparison.OrdinalIgnoreCase)) chosen = item;
             }
             _textLanguage.SelectedItem = chosen;
         }
         finally { _syncingTextLanguage = false; }
+        ShowLanguageRows();
+    }
+
+    /// <summary>The languages that can be read. A test has its own.</summary>
+    internal Func<IReadOnlyList<(string Tag, string Name)>> InstalledRecognition { get; set; } = () => TextRecognition.Languages;
+
+    /// <summary>A language in its own words, without its country, which the code beside it says. Null for one the system doesn't know.</summary>
+    private static string? OwnName(string tag)
+    {
+        if (TextRecognition.CultureOf(tag) is not { } culture) return null;
+        if (!culture.IsNeutralCulture && culture.Parent.Name.Length > 0) culture = culture.Parent;
+        string name = culture.NativeName;
+        return name.Length == 0 ? null : culture.TextInfo.ToUpper(name[..1]) + name[1..];
+    }
+
+    /// <summary>Puts the language menu's rows and columns into the drop-down in place of its plain list. The drop-down opens, closes
+    /// and keeps its choice as before.</summary>
+    private void ShowLanguageRows()
+    {
+        if (_textLanguage is not { } combo || combo.Template?.FindName("PART_Popup", combo) is not Popup { Child: DropDownFace { Child: Grid inside } }
+            || inside.Children.OfType<ScrollViewer>().FirstOrDefault() is not { } viewer) return;
+        // The drop-down has 4 of its own above and below.
+        var columns = new LanguageColumns { Margin = new Thickness(15, 3, 5, 3), MaxWidth = Math.Max(240, RootGrid.ActualWidth - 16) };
+        foreach (var item in combo.Items.OfType<ComboBoxItem>())
+        {
+            string tag = item.Tag as string ?? "";
+            var culture = tag.Length > 0 ? TextRecognition.CultureOf(tag) : null;
+            var content = new Grid();
+            content.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });   // a flag of 18 and 8 beside it
+            content.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            content.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            // An unknown language is English to the app, and has no flag here.
+            if (culture != null && LocaleManager.LocaleForCulture(culture) is var locale && (locale != Locale.EnUS || culture.TwoLetterISOLanguageName == "en"))
+            {
+                var flag = LanguageFlags.Badge(locale);
+                flag.HorizontalAlignment = HorizontalAlignment.Left;
+                content.Children.Add(flag);
+            }
+            var name = new TextBlock { Text = item.Content as string ?? tag, VerticalAlignment = VerticalAlignment.Center };
+            if (culture != null) name.FlowDirection = LayoutDirection.For(culture);
+            Grid.SetColumn(name, 1);
+            content.Children.Add(name);
+            TextBlock? code = null;
+            if (tag.Length > 0)
+            {
+                code = new TextBlock { Text = tag, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right };
+                Grid.SetColumn(code, 2);
+                content.Children.Add(code);
+            }
+            var row = new RadioButton { Content = content, GroupName = "RecognitionLanguage", IsChecked = ReferenceEquals(item, combo.SelectedItem) };
+            row.SetResourceReference(StyleProperty, "LanguageRow");
+            AutomationProperties.SetName(row, name.Text);
+            void Shade() => code?.SetResourceReference(TextBlock.ForegroundProperty, row.IsChecked == true ? "LanguagePickedCodeBrush" : "MutedTextBrush");
+            Shade();
+            row.Unchecked += (_, _) => Shade();
+            row.Checked += (_, _) =>
+            {
+                Shade();
+                combo.SelectedItem = item;
+                combo.IsDropDownOpen = false;
+            };
+            columns.Children.Add(row);
+        }
+        viewer.Content = columns;
     }
 
     /// <summary>Read a region (Ctrl+Shift+T): drag over part of the open picture and its text is copied.</summary>

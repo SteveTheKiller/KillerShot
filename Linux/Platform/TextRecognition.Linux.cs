@@ -61,12 +61,14 @@ internal static partial class TextRecognition
         set => Settings.Set("OcrLanguage", value ?? "");
     }
 
-    private static CultureInfo? CultureOf(string code)
+    /// <summary>The language of a code, or null for one the system doesn't know.</summary>
+    internal static CultureInfo? CultureOf(string code)
     {
         // The Chinese models name their script; the rest are three-letter language codes.
         string? named = code switch { "chi_sim" => "zh-Hans", "chi_tra" => "zh-Hant", _ => null };
         if (named != null) return CultureInfo.GetCultureInfo(named);
         string language = code.Split('_')[0];
+        if (language == "nor") return CultureInfo.GetCultureInfo("nb");
         return CultureInfo.GetCultures(CultureTypes.NeutralCultures)
             .FirstOrDefault(c => c.ThreeLetterISOLanguageName == language);
     }
@@ -84,6 +86,8 @@ internal static partial class TextRecognition
             string three = culture.ThreeLetterISOLanguageName;
             if (culture.Name.StartsWith("zh", StringComparison.Ordinal))
                 three = culture.Name.Contains("Hant") || culture.Name is "zh-TW" or "zh-HK" or "zh-MO" ? "chi_tra" : "chi_sim";
+            // Tesseract has one Norwegian for both written forms.
+            if (three is "nob" or "nno") three = "nor";
             return installed.Contains(three) ? three : null;
         }
         catch (CultureNotFoundException) { return null; }

@@ -66,6 +66,13 @@ internal static class TextRecognition
         }
     }
 
+    /// <summary>The language of a tag, or null for one Windows doesn't know.</summary>
+    internal static System.Globalization.CultureInfo? CultureOf(string tag)
+    {
+        try { return System.Globalization.CultureInfo.GetCultureInfo(tag); }
+        catch (System.Globalization.CultureNotFoundException) { return null; }
+    }
+
     /// <summary>The chosen language tag, or null for the Windows language.</summary>
     public static string? LanguageTag
     {
