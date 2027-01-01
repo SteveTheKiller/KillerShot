@@ -162,15 +162,17 @@
     if (THEMED.indexOf(theme) >= 0) {
       // Fixed-color themes carry their own wordmark art, colored with the theme's in-app
       // PrimaryBrush (make-logo-svgs.py --themes).
-      src = 'brand/killershot-logo-' + theme + '.svg';
+      src = theme;
     } else {
       // Trash Polka has no wordmark art of its own yet, so it uses the Black one in its accent.
       var variant = theme === 'light' ? 'light' : (theme === 'hc' || theme === 'trashpolka') ? 'black' : 'dark';
       var color = (NEUTRAL.indexOf(theme) >= 0) ? curAccent : 'teal';
-      src = 'brand/killershot-logo-' + variant + '-' + color + '.svg';
+      src = variant + '-' + color;
     }
+    // The icon and the name in one piece, except where the name stands beside KillerMCP's icon.
     var imgs = document.querySelectorAll('img.wm-logo');
-    for (var i = 0; i < imgs.length; i++) imgs[i].src = src;
+    for (var i = 0; i < imgs.length; i++)
+      imgs[i].src = 'brand/killershot-' + (imgs[i].classList.contains('mcp-brand-wordmark') ? 'logo-' : 'whole-') + src + '.svg';
   }
 
   function setTheme(name) {
