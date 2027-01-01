@@ -84,6 +84,22 @@ internal static class SavedTheme
             }
             catch (ArgumentException none) { Say($"{old}: picking Bruised", none.Message); }
         }
+
+        // Sepulchre had one color, teal, and has eight now. Whoever has it keeps teal, whatever Dark has.
+        string Now()
+        {
+            object current = manager.GetProperty("Current", Any)!.GetValue(null)!;
+            string ends = app.TryFindResource("BackgroundBrush") is LinearGradientBrush b ? string.Join(" ", b.GradientStops.Select(s => $"#{s.Color.R:x2}{s.Color.G:x2}{s.Color.B:x2}")) : Brush("BackgroundBrush");
+            return $"{current} {manager.GetMethod("AccentChoiceFor", Any)!.Invoke(null, [current])} {ends} {Brush("PrimaryBrush")}";
+        }
+        void Shows(string what, string wanted) => Say(what, Now() == wanted ? "" : $"it is {Now()}, not {wanted}");
+        set("Theme", "Sepulchre"); set("DarkAccent", "Orange");
+        Start();
+        Shows("Sepulchre opens in teal, as it was", "Sepulchre Teal #25282b #2c5458 #8ccac8");
+        manager.GetMethod("ApplyAccent", Any, [theme, accent])!.Invoke(null, [Enum.Parse(theme, "Sepulchre"), Enum.Parse(accent, "Purple")]);
+        Start();
+        Shows("Sepulchre: another color is still there after a start", "Sepulchre Purple #25282b #53436e #cbb5f5");
+        Say("Sepulchre: Dark keeps its own color", get("DarkAccent") == "Orange" ? "" : "it is " + get("DarkAccent"));
         Console.WriteLine(_failed == 0 ? "PASS" : $"{_failed} failed");
         return _failed == 0 ? 0 : 1;
     }

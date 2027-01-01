@@ -34,6 +34,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - Shortcuts match the other Killer apps: Ctrl+Q exits and reading a QR code moves to Alt+Shift+Q, Alt+Shift+K opens the theme menu, Alt+Shift+J the language menu and Shift+F12 the release notes, and Ctrl+Shift+I also reads text from an area. A capture key you chose stays yours.
 - The icons beside the album come in three sizes, on their right-click card or with Alt+Shift+Plus, Minus and 0. A click in the free space above them opens or closes the sidebar.
 - Blood, Greed and Cyanotic are now one theme, Bruised, in eight colors. If you use one of them, you keep its colors.
+- Sepulchre has eight colors too, and stays teal until you pick another.
 - Right-click cards and menus grow with the app size.
 - Each key on the F1 keyboard says in a word or two what it does.
 - The language menu has up to three columns, so it fits in a low window, and the list of languages for reading text looks the same.
