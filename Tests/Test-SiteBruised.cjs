@@ -108,6 +108,37 @@ function say(what, wrong) { console.log((wrong ? 'FAIL: ' : 'PASS: ') + what + (
       }
       await s.end();
     }
+
+    // Mourning starts in lavender. Seven of its colors have a light window around a dark page.
+    const bars = { red: '209, 151, 161', orange: '219, 166, 130', yellow: '219, 205, 136', green: '156, 185, 153', teal: '153, 206, 194', blue: '158, 197, 225', purple: '105, 96, 124', magenta: '200, 158, 195' };
+    for (const early of [true, false]) for (const color of [null, ...Object.keys(bars)]) {
+      const s = await visit({ 'kshot-theme': 'mourning', ...other, ...(color ? { 'kshot-mo-accent': color } : {}) }, early), name = color || 'purple', wrong = [];
+      for (const p of pages) {
+        await s.open(p);
+        const got = await s.page.evaluate(() => {
+          const look = q => { const c = getComputedStyle(document.querySelector(q)); return Object.fromEntries(['bg', 'text', 'text2', 'muted', 'accent', 'modal', 'surface'].map(n => [n, c.getPropertyValue('--' + n).trim()])); };
+          return { mark: document.documentElement.getAttribute('data-mourning'), bar: getComputedStyle(document.querySelector('.topbar')).backgroundColor, window: look('html'), page: look('.content'), image: document.querySelector('img.wm-logo').getAttribute('src'), dots: [...document.querySelectorAll('.acc')].map(d => getComputedStyle(d).backgroundColor) };
+        });
+        if (got.mark !== name) wrong.push(`${p} is marked ${got.mark}`);
+        if (got.bar !== `rgb(${bars[name]})`) wrong.push(`${p} has a bar in ${got.bar}`);
+        if (!/^#f/i.test(got.page.text) || (name === 'purple') !== (got.window.text === got.page.text)) wrong.push(`${p} has words in ${got.window.text} and ${got.page.text}`);
+        for (const at of ['window', 'page']) for (const [words, under] of [['text', 'bg'], ['text2', 'bg'], ['muted', 'bg'], ['accent', 'bg'], ['text', 'modal'], ['text', 'surface']]) {
+          const light = h => { const [r, g, b] = [1, 3, 5].map(i => { const x = parseInt(h.substr(i, 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+          const [lo, hi] = [light(got[at][words]), light(got[at][under])].sort((x, y) => x - y);
+          if (!((hi + .05) / (lo + .05) >= 4.5)) wrong.push(`${p} ${words} on ${under} in the ${at}`);
+        }
+        if (!early && (!new RegExp(`-mourning-${name}\\.svg$`).test(got.image) || !fs.existsSync(path.join(site, got.image)))) wrong.push(`${p} has the name ${got.image}`);
+        if (!early && new Set(got.dots).size !== 8) wrong.push(`${p} has ${new Set(got.dots).size} dots`);
+      }
+      say(`${kind}, Mourning in ${color || 'no saved color'}: ${early ? 'the first paint' : 'the running site'}, all five pages`, wrong[0]);
+      if (!early && !color) {
+        await s.page.evaluate(() => document.querySelector('.acc[data-accent="teal"]').click());
+        await s.open('help');
+        const mark = await s.page.evaluate(() => document.documentElement.getAttribute('data-mourning')), kept = await store(s.page);
+        say(`${kind}, Mourning: the last color is still there on the next page, and Dark's stays`, mark === 'teal' && kept['kshot-accent'] === 'orange' ? '' : mark + ' ' + JSON.stringify(kept));
+      }
+      await s.end();
+    }
     await browser.close();
   }
   console.log(failed ? failed + ' failed' : 'PASS');
