@@ -21,6 +21,7 @@ KillerShot 2.1.0 has a new look with new icons, speaks Dutch and Thai, and on Li
 - QR codes with an authenticator sign-in or text encrypted in KillerTools can be read and copied, and a blocked link says why.
 - A file name typed with a dot at its end is saved with one dot before its type.
 - Color codes, sizes and QR text read in the right order in Arabic, Hebrew, Persian and Urdu.
+- A list of files saved as a web page has the window's own background in Ectoplasm, Decay, Sepulchre, Delirium and Malaise, not gray.
 - Long words fit in the color picker and in the toolbar of a narrow window.
 - On Linux, About says when KillerShot was updated while it was open, and how to get to the new version.
 - After a start, the password of a locked album can be typed without a click first.

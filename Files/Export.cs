@@ -125,14 +125,7 @@ internal static class ListingHtml
 {
     private const string SiteUrl = "https://killershot.net";
 
-    private static readonly (string Key, string Label, string File)[] ThemeFiles =
-    [
-        ("dark", "Dark", "Dark"), ("light", "Light", "Light"), ("black", "Black", "Black"), ("98se", "98SE", "98SE"),
-        ("blood", "Blood", "Blood"), ("greed", "Greed", "Greed"), ("cyanotic", "Cyanotic", "Cyanotic"),
-        ("ectoplasm", "Ectoplasm", "Ectoplasm"), ("decay", "Decay", "Decay"), ("mourning", "Mourning", "Mourning"),
-        ("sepulchre", "Sepulchre", "Sepulchre"), ("delirium", "Delirium", "Delirium"), ("malaise", "Malaise", "Malaise"),
-        ("trashpolka", "Trash Polka", "TrashPolka"), ("exposure", "Exposure", "Exposure"),
-    ];
+    private static string FileName(Theme theme) => theme == Theme.SE98 ? "98SE" : theme.ToString();
 
     private sealed record Palette(string Key, string Label, string Bg, string Surface, string Pane, string Accent,
         string Text, string Muted, string Border, string Hover);
@@ -140,12 +133,17 @@ internal static class ListingHtml
     private static List<Palette> LoadPalettes()
     {
         var result = new List<Palette>();
-        foreach (var (key, label, file) in ThemeFiles)
+        foreach (Theme theme in Enum.GetValues<Theme>())
         {
+            string file = FileName(theme), key = file.ToLowerInvariant(), label = theme == Theme.TrashPolka ? "Trash Polka" : file;
             try
             {
-                var d = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Themes/{file}.xaml") };
-                string H(string name) => Hex(d[name], "#808080");
+                static ResourceDictionary Read(string path) => new() { Source = new Uri($"pack://application:,,,/Themes/{path}.xaml") };
+                var d = Read(file);
+                // The accent color the theme has in the app. In some themes it changes the whole window.
+                string accent = ThemeManager.AccentChoiceFor(theme).ToString();
+                var own = ThemeAccentRules.TakesAccents(file) && accent != ThemeAccentRules.BakedAccent(file) ? Read($"Accents/{file}/{accent}") : d;
+                string H(string name) => Hex(own.Contains(name) ? own[name] : d[name], "#808080");
                 result.Add(new Palette(key, label, H("BackgroundBrush"), H("SurfaceBrush"), H("PaneBrush"), H("PrimaryBrush"),
                     H("TextBrush"), H("MutedTextBrush"), H("PaneBorderBrush"), H("RowHoverBrush")));
             }
@@ -154,8 +152,15 @@ internal static class ListingHtml
         return result;
     }
 
-    private static string Hex(object? value, string fallback) =>
-        value is SolidColorBrush b ? $"#{b.Color.R:X2}{b.Color.G:X2}{b.Color.B:X2}" : fallback;
+    private static string Hex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
+
+    // The themes' color fades all run from left to right.
+    private static string Hex(object? value, string fallback) => value switch
+    {
+        SolidColorBrush b => Hex(b.Color),
+        LinearGradientBrush b => $"linear-gradient(90deg,{string.Join(",", b.GradientStops.OrderBy(s => s.Offset).Select(s => Hex(s.Color)))})",
+        _ => fallback,
+    };
 
     private static string L(string key, string fallback) => Application.Current?.TryFindResource(key) as string ?? fallback;
 
@@ -174,7 +179,7 @@ internal static class ListingHtml
 
     internal static string Build(IReadOnlyList<FileEntry> rows, string folder)
     {
-        string current = ThemeManager.Current == Theme.SE98 ? "98se" : ThemeManager.Current.ToString().ToLowerInvariant();
+        string current = FileName(ThemeManager.Current).ToLowerInvariant();
         string accent = Hex(Application.Current?.TryFindResource("PrimaryBrush"), "#50AEE8");
         string ts = DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
         var palettes = LoadPalettes();
