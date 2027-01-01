@@ -30,15 +30,18 @@ namespace KillerShot.Shell
 
         private void InitFooterView()
         {
-            foreach (var (view, glyph, key, keys) in new[]
+            // The glyph is 98SE's and the contrast themes', the name is the cut icon's.
+            foreach (var (view, glyph, icon, key, keys) in new[]
             {
-                ("shelves", "\uECA5", "Str_Lib_ViewShelves", "F5"),
-                ("grid", "\uE80A", "Str_Lib_ViewGrid", "F7"), ("timeline", "\uE823", "Str_Lib_ViewTimeline", "F8"),
-                ("files", "\uE8B7", "Str_Lib_ViewFiles", "F6"),
+                ("shelves", "\uECA5", "footer-album", "Str_Lib_ViewShelves", "F5"),
+                ("grid", "\uE80A", "footer-list", "Str_Lib_ViewGrid", "F7"),
+                ("timeline", "\uE823", "footer-timeline", "Str_Lib_ViewTimeline", "F8"),
+                ("files", "\uE8B7", "footer-folder", "Str_Lib_ViewFiles", "F6"),
             })
             {
                 string target = view;
                 var button = FooterRadio("FooterLibraryView", glyph, key, keys, () => ShowLibraryView(target));
+                KillerFamily.Controls.CutIcon.SetNamed(button, icon);
                 _footerViews.Add((button, view));
                 FooterLibraryViews.Children.Add(button);
             }

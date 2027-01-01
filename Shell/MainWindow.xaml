@@ -646,7 +646,7 @@
                                 <icons:CutFace x:Name="Bd" Background="{TemplateBinding Background}"
                                         BorderBrush="Transparent" BorderThickness="0,0,0,2"
                                         CornerRadius="{DynamicResource ControlCornerRadius}">
-                                    <kfc:CutIcon Size="20" Source="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <kfc:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding kfc:CutIcon.Named}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,3,0,0"/>
                                     </kfc:CutIcon>
                                 </icons:CutFace>
