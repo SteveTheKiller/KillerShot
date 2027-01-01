@@ -6,16 +6,16 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','sepulchre','ectoplasm','decay','malaise','delirium'];
-  // Themes that take an accent. Trash Polka, Exposure, Bruised, Mourning and Sepulchre each keep their own, stored apart from the others.
-  var NEUTRAL = ['dark','light','hc','trashpolka','exposure','bruised','mourning','sepulchre'];
-  var OWN = { trashpolka: { key: 'kshot-tp-accent', first: 'red' }, exposure: { key: 'kshot-ex-accent', first: 'orange' }, bruised: { key: 'kshot-br-accent', first: 'red' }, mourning: { key: 'kshot-mo-accent', first: 'purple' }, sepulchre: { key: 'kshot-se-accent', first: 'teal' } };
-  // In these a color changes the whole page. landing-paper.css has their colors, by data-bruised, data-mourning and data-sepulchre, the dots to pick and the piece in the menu included.
-  var WHOLE = ['bruised', 'mourning', 'sepulchre'];
+  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','delirium','sepulchre','decay'];
+  // Themes that take an accent. Trash Polka, Exposure, Bruised, Mourning, Delirium and Sepulchre each keep their own, stored apart from the others.
+  var NEUTRAL = ['dark','light','hc','trashpolka','exposure','bruised','mourning','delirium','sepulchre'];
+  var OWN = { trashpolka: { key: 'kshot-tp-accent', first: 'red' }, exposure: { key: 'kshot-ex-accent', first: 'orange' }, bruised: { key: 'kshot-br-accent', first: 'red' }, mourning: { key: 'kshot-mo-accent', first: 'purple' }, delirium: { key: 'kshot-de-accent', first: 'red' }, sepulchre: { key: 'kshot-se-accent', first: 'teal' } };
+  // In these a color changes the whole page. landing-paper.css has their colors, by data-bruised, data-mourning, data-delirium and data-sepulchre, the dots to pick and the piece in the menu included.
+  var WHOLE = ['bruised', 'mourning', 'delirium', 'sepulchre'];
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kshot-accent'; }
-  // Three colors of Bruised were themes of their own. The saved word stays until the visitor picks something, so the script at the top of every page knows them too.
-  var OLD = { blood: 'red', greed: 'green', cyanotic: 'blue' };
-  var THEMED = ['ectoplasm','decay','malaise','delirium'];  // fixed-color wordmark art
+  // Three colors of Bruised and two of Delirium were themes of their own. The saved word stays until the visitor picks something, so the script at the top of every page knows them too.
+  var OLD = { blood: ['bruised','red'], greed: ['bruised','green'], cyanotic: ['bruised','blue'], malaise: ['delirium','teal'], ectoplasm: ['delirium','purple'] };
+  var THEMED = ['decay'];  // fixed-color wordmark art
   // Per-family palette copied from the app: [ Accent (bright: text/links/logo/outlines), SelectionBg (darker fill: solid buttons, selected tab edges) ].
   var ACCENTS = {
     dark:  { red:['#FF7C77','#5E1C1C'], orange:['#E8962C','#F29A28'], yellow:['#EAD900','#F2E500'], green:['#22BB56','#1C5E38'], teal:['#1FB8A8','#1C5E5C'], blue:['#50AEE8','#1C3B5E'], purple:['#C08FE6','#411C5E'], magenta:['#FF6CD1','#F664CB'] },
@@ -25,7 +25,8 @@
     trashpolka: { red:['#D7263D','#D7263D'], orange:['#EE7B22','#EE7B22'], yellow:['#EED500','#EED500'], green:['#7A9A3A','#7A9A3A'], teal:['#1E9A96','#1E9A96'], blue:['#3A6FD0','#3A6FD0'], purple:['#8A4CC2','#8A4CC2'], magenta:['#E4588E','#E4588E'] },
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
     exposure: { red:['#F06661','#57070A'], orange:['#F26727','#662108'], yellow:['#F2A218','#5C3605'], green:['#46B855','#0B381A'], teal:['#39BDB8','#053C40'], blue:['#50A2EB','#082852'], purple:['#B770E0','#3C154C'], magenta:['#F068B0','#540A2D'] },
-    // Bruised, Mourning and Sepulchre: only what stands in for their accent here. landing-paper.css has the rest.
+    // Bruised, Mourning, Delirium and Sepulchre: only what stands in for their accent here. landing-paper.css has the rest.
+    delirium: { red:['#F29200','#F29200'], orange:['#35D3C6','#35D3C6'], yellow:['#8CCDFF','#8CCDFF'], green:['#FF8269','#FF8269'], teal:['#FFB199','#FFB199'], blue:['#FF93C4','#FF93C4'], purple:['#EAD900','#EAD900'], magenta:['#C6F135','#C6F135'] },
     mourning: { red:['#B0F2F2','#B0F2F2'], orange:['#B2DFFE','#B2DFFE'], yellow:['#DCC0FB','#DCC0FB'], green:['#F7BBF0','#F7BBF0'], teal:['#FDB8B0','#FDB8B0'], blue:['#FFB9CF','#FFB9CF'], purple:['#FFB199','#FFB199'], magenta:['#AEF5C6','#AEF5C6'] },
     sepulchre: { red:['#FEA9A5','#FEA9A5'], orange:['#FFAC76','#FFAC76'], yellow:['#EFD55F','#EFD55F'], green:['#97CD9C','#97CD9C'], teal:['#8CCAC8','#8CCAC8'], blue:['#9BC2F6','#9BC2F6'], purple:['#CBB5F5','#CBB5F5'], magenta:['#F3A9D3','#F3A9D3'] },
     bruised: { red:['#F8C99E','#F8C99E'], orange:['#F8C99E','#F8C99E'], yellow:['#F0DC78','#F0DC78'], green:['#E0D49A','#E0D49A'], teal:['#E0D49A','#E0D49A'], blue:['#E0D49A','#E0D49A'], purple:['#E0D49A','#E0D49A'], magenta:['#F8C99E','#F8C99E'] }
@@ -190,10 +191,10 @@
   }
 
   function keepTheme() { try { localStorage.setItem('kshot-theme', root.getAttribute('data-theme')); } catch (e) {} }
-  // was: the color of a saved theme that is a part of Bruised now. Its saved name stays.
+  // was: the theme and the color that a saved old name stands for now. The old name stays saved.
   function setTheme(name, was) {
     if (THEMES.indexOf(name) < 0) name = 'dark';
-    if (was) curAccent = was;
+    if (was) curAccent = was[1];
     else if (accentKey(name) !== accentKey(root.getAttribute('data-theme'))) {
       var stored = null;
       try { stored = localStorage.getItem(accentKey(name)); } catch (e) {}
@@ -559,15 +560,15 @@
     savedLang   = localStorage.getItem('kshot-lang')   || savedLang;
   } catch (e) {}
   savedTheme = savedTheme || 'hc';
-  var wasColor = OLD[savedTheme];
-  if (wasColor) { savedTheme = 'bruised'; savedAccent = wasColor; }
+  var was = OLD[savedTheme];
+  if (was) { savedTheme = was[0]; savedAccent = was[1]; }
   else if (OWN[savedTheme] && !localPreviewSetting('accent')) {
     try { savedAccent = localStorage.getItem(accentKey(savedTheme)); } catch (e) { savedAccent = null; }
     savedAccent = savedAccent || OWN[savedTheme].first;
   }
   savedAccent = savedAccent || 'teal';
   curAccent = savedAccent;
-  setTheme(savedTheme, wasColor);
+  setTheme(savedTheme, was);
   applyLang(savedLang);
 })();
 /* Top bar fit: the bar never wraps. When it runs out of room, the navigation links move into a More
