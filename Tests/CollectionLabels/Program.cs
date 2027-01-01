@@ -5,8 +5,8 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-// Each name stands on a marker stroke with a slight shadow, its letters read on it in every theme and accent, picked or not,
-// and it has as much room as before. 98SE keeps its plain card.
+// Each name stands on a marker stroke with a slight shadow, its letters read on it in every theme and accent, and it has as much
+// room as before. A picked row is one piece in the selection's color, and its words stand on that. 98SE keeps its plain card.
 internal static class CollectionLabels
 {
     private const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
@@ -46,7 +46,9 @@ internal static class CollectionLabels
         object choice = Activator.CreateInstance(T("Shell.CollectionChoice"), Any, null, ["c" + name.Length, name, Array.CreateInstance(item, 0), 4, "pile", null, null], null)!;
         var preview = (FrameworkElement)Activator.CreateInstance(T("Shell.CollectionPreview"))!;
         var row = new ListBoxItem { Content = preview, IsSelected = picked, HorizontalContentAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(18, 20, 18, 0) };
-        row.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
+        // The app's own row, which gives a picked one its piece and its letters.
+        if (picked) { row.Style = (Style)T("Shell.CollectionBrowser").GetMethod("RowStyle", Any)!.Invoke(null, null)!; row.Margin = new Thickness(13, 15, 13, 0); }
+        else row.Template = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
             "<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='ListBoxItem'><ContentPresenter/></ControlTemplate>");
         preview.DataContext = choice;
         var host = new Grid { Width = 230, Height = 90 };
@@ -78,7 +80,7 @@ internal static class CollectionLabels
         var apply = themes.GetMethod("Apply", Any, [theme])!;
 
         double worst = 99;
-        string where = "", off = "", plain = "", shadows = "", trimmed = "", wide = "";
+        string where = "", off = "", plain = "", shadows = "", trimmed = "", wide = "", own = "";
         foreach (object each in Enum.GetValues(theme))
         {
             apply.Invoke(null, [each]);
@@ -91,6 +93,7 @@ internal static class CollectionLabels
             }
         }
         Say("every name and count stands on its stroke, letter for letter", off == "", off);
+        Say("a picked row has no stroke, and its words are the selection's", own == "", own);
         Say("the letters read on it", worst is >= 4.5 and < 99, $"lowest {worst:0.0}, {where}");
         Say("the stroke has the shadow, and nothing else does", shadows == "", shadows);
         Say("no card is left behind it, and 98SE keeps its own", plain == "", plain);
@@ -110,6 +113,28 @@ internal static class CollectionLabels
             if (classic) { if (drawn || Of(label.Background).A == 0) plain = at; return; }
             if (!drawn) { off = at + ", no stroke"; return; }
             if (Of(label.Background).A != 0) plain = at + ", a card behind the stroke";
+            if (picked)
+            {
+                if (stroke!.Effect != null || label.Effect != null) shadows = at;
+                var light = Of(Application.Current.FindResource("SelectionFg") as Brush);
+                if (Of(words.Foreground) != light || Of(count.Foreground) != light) own = at + ", other letters";
+                words.Opacity = count.Opacity = 0;
+                host.UpdateLayout();
+                // Only the row's own piece is left, which the stroke alone would add to.
+                var with = Pixels(host, 230, 90);
+                stroke.Opacity = 0;
+                host.UpdateLayout();
+                var without = Pixels(host, 230, 90);
+                if (!with.SequenceEqual(without)) own = at + ", a stroke";
+                // Over photos the row's own color is under the words, and they read on it.
+                stroke.Opacity = 1;
+                stroke.GetType().GetProperty("OverPhotos", Any)!.SetValue(stroke, true);
+                host.UpdateLayout();
+                if (Pixels(host, 230, 90).SequenceEqual(without)) own = at + ", nothing over its photos";
+                var under = (Color)stroke.GetType().GetProperty("Color", Any)!.GetValue(stroke)!;
+                if (Contrast(light, under) is var read && read < worst) (worst, where) = (read, at);
+                return;
+            }
             if (stroke!.Effect == null || label.Effect != null) shadows = at;
             var ink = (Color)stroke.GetType().GetProperty("Color", Any)!.GetValue(stroke)!;
             foreach (var text in new[] { words, count })

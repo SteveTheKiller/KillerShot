@@ -242,6 +242,7 @@ public sealed partial class CollectionPreview : StackPanel
         bool stroke = choice.Style == "pile" && LabelStroke.Used;
         _captions.Margin = stroke ? LabelStroke.Around : choice.Style == "pile" ? new Thickness(2, 0, 2, 0) : default;
         _label.Margin = stroke ? LabelStroke.Hang : default;
+        _stroke.OverPhotos = choice.Preview.Count > 0;
         _stroke.On = stroke;
         PaintLabel();
         _photos.ClipToBounds = choice.Style != "pile";

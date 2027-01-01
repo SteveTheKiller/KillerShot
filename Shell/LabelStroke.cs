@@ -22,7 +22,7 @@ internal sealed class LabelStroke : BorderBase
     internal static readonly Thickness Hang = new(-5, 0, -6, -3);
 
     private readonly TextBlock _name, _count;
-    private bool _picked;
+    private bool _picked, _overPhotos;
 
     internal LabelStroke(TextBlock name, TextBlock count)
     {
@@ -34,14 +34,30 @@ internal sealed class LabelStroke : BorderBase
     /// <summary>98SE and High Contrast keep the plain card.</summary>
     internal static bool Used => ThemeManager.Current != Services.Theme.SE98 && !SystemParameters.HighContrast;
 
-    /// <summary>The picked collection's row is filled with the accent, so its stroke is in the window's own color.</summary>
+    /// <summary>The picked collection's row is one piece in the selection's color. Its words stand on that, without a stroke.</summary>
     internal bool Picked { get => _picked; set { if (_picked != value) { _picked = value; Dress(); } } }
+
+    /// <summary>Photos lie under the words. On a picked row those words need the row's own color under them too, or the photos
+    /// show through the letters.</summary>
+    internal bool OverPhotos { get => _overPhotos; set { if (_overPhotos != value) { _overPhotos = value; InvalidateVisual(); } } }
 
     /// <summary>Exposure's accent is bright only where it's thin. What is filled has the dark color of its markers.</summary>
     private bool DarkMarkers => TryFindResource("WordmarkNameBrush") is SolidColorBrush;
 
-    internal Color Color => Picked ? Of("BackgroundBrush") : DarkMarkers ? Of("HeadingMarkerBrush")
+    internal Color Color => Picked ? RowAtTheWords : DarkMarkers ? Of("HeadingMarkerBrush")
         : TryFindResource("MarkerBrush") is SolidColorBrush ink ? ink.Color : Of("PrimaryBrush");
+
+    /// <summary>The selection's color runs down the row, and the words are near its foot.</summary>
+    private Color RowAtTheWords
+    {
+        get
+        {
+            if (TryFindResource("SelectionBg") is not GradientBrush row || row.GradientStops.Count < 2) return Of("SelectionBg");
+            Color top = row.GradientStops[0].Color, foot = row.GradientStops[row.GradientStops.Count - 1].Color;
+            byte At(byte a, byte b) => (byte)Math.Round(a + (b - a) * .88);
+            return Color.FromRgb(At(top.R, foot.R), At(top.G, foot.G), At(top.B, foot.B));
+        }
+    }
 
     internal bool On
     {
@@ -58,11 +74,11 @@ internal sealed class LabelStroke : BorderBase
 
     private void Dress()
     {
-        if (On)
+        if (On && !Picked)
         {
             // Black on a bright stroke, because thin letters wash out in anything paler, and white on a dark one.
             Color ink = Color;
-            Color dark = DarkMarkers ? Of("HeadingMarkerTextBrush") : !Picked && TryFindResource("MarkerBrush") is SolidColorBrush ? Of("TextBrush") : Colors.Black;
+            Color dark = DarkMarkers ? Of("HeadingMarkerTextBrush") : TryFindResource("MarkerBrush") is SolidColorBrush ? Of("TextBrush") : Colors.Black;
             var letters = new SolidColorBrush(ColorContrast.Contrast(dark, ink) >= ColorContrast.Contrast(Colors.White, ink) ? dark : Colors.White);
             _name.Foreground = _count.Foreground = letters;
             double shade = TryFindResource("BarShadowOpacity") is double weight ? weight : 0;
@@ -80,7 +96,7 @@ internal sealed class LabelStroke : BorderBase
     protected override void OnRender(DrawingContext dc)
     {
         double w = ActualWidth, h = ActualHeight;
-        if (!On || w < 24 || h < 12) return;
+        if (!On || (Picked && !OverPhotos) || w < 24 || h < 12) return;
         var ink = new SolidColorBrush(Color);
         // The strands overlap, so each is a shape of its own and no overlap is left empty.
         foreach (double[] p in MarkerStroke.Behind(w, h, _name.Text ?? ""))

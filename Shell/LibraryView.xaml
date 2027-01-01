@@ -13,7 +13,7 @@
              xmlns:theme="clr-namespace:KillerFamily.Theming"
              xmlns:local="clr-namespace:KillerShot.Shell">
     <UserControl.Resources>
-        <!-- A slim accent slider under each cover flow, in place of the system slider. -->
+        <!-- The slider under each row of pictures, which goes through the row. It is the kit's thin one, and in 98SE a slim one of its own. -->
         <Style x:Key="LibSliderThumb" TargetType="Thumb">
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Template">
@@ -42,29 +42,37 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <Style x:Key="LibSlider" TargetType="Slider">
+        <Style x:Key="LibSlider" TargetType="Slider" BasedOn="{StaticResource ThinSlider}">
             <Setter Property="IsSnapToTickEnabled" Value="True"/>
             <Setter Property="TickFrequency" Value="1"/>
             <Setter Property="SmallChange" Value="1"/>
             <Setter Property="LargeChange" Value="5"/>
-            <Setter Property="Height" Value="18"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Slider">
-                        <Track x:Name="PART_Track">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Style="{StaticResource LibSliderTrack}" Command="Slider.DecreaseLarge"/>
-                            </Track.DecreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb Style="{StaticResource LibSliderThumb}"/>
-                            </Track.Thumb>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Style="{StaticResource LibSliderTrack}" Command="Slider.IncreaseLarge"/>
-                            </Track.IncreaseRepeatButton>
-                        </Track>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Tag" Value="{DynamicResource UseDialogCaption}"/>
+            <Style.Triggers>
+                <!-- 98SE keeps the slim one. -->
+                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="Height" Value="18"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                    <Setter Property="IsMoveToPointEnabled" Value="False"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Slider">
+                                <Track x:Name="PART_Track">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Style="{StaticResource LibSliderTrack}" Command="Slider.DecreaseLarge"/>
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb Style="{StaticResource LibSliderThumb}"/>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Style="{StaticResource LibSliderTrack}" Command="Slider.IncreaseLarge"/>
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <!-- Grid and timeline cards use a two-tone frame around every edge. -->
