@@ -516,6 +516,14 @@ public sealed partial class EditorCanvas :
             CaretBrush = new SolidColorBrush(Color),
             Text = initial,
         };
+        // Selected words keep their own color. The theme's would be white on a white picture in the dark themes.
+#if WINDOWS
+        _textBox.SelectionTextBrush = _textBox.Foreground;
+        _textBox.SelectionOpacity = 0.4;
+#else
+        _textBox.SelectionForegroundBrush = _textBox.Foreground;
+        KillerFamily.Compat.Wpf.SetSelectionOpacity(_textBox, 0.4);
+#endif
         var v = ToView(imagePoint);
         SetLeft(_textBox, v.X - 1);
         SetTop(_textBox, v.Y - 1);

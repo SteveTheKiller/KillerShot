@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Selected words in the text tool's box can be read on a white and on a black picture, in every theme and color.
+       It draws the built app's own editor in a window of its own, so it runs on a hidden desktop only:
+         dotnet build, project Tests/SelectedText, with an artifacts path in a scratch folder, then with Tests\Invoke-HiddenDesktop.ps1
+         SelectedText.exe <folder with KillerShot.dll>\KillerShot.dll <new folder for settings> [folder for pictures] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="..\QuietApp.cs" /></ItemGroup>
+</Project>
